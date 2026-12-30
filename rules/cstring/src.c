@@ -65,3 +65,11 @@ int f28(int errnum, char *buf, size_t buflen) {
 #else
 #error "Unsupported platform for strerror_r"
 #endif
+
+char *f29(char *a0, const char *a1) { return strcpy(a0, a1); }
+
+char *f30(char *a0, const char *a1, size_t a2) { return strncpy(a0, a1, a2); }
+
+char *f31(char *a0, const char *a1) { return strcat(a0, a1); }
+
+char *f32(char *a0, const char *a1, size_t a2) { return strncat(a0, a1, a2); }

@@ -11,11 +11,11 @@ pub type Color = u32;
 pub const Color_RED: Color = 0;
 pub const Color_GREEN: Color = 1;
 pub const Color_BLUE: Color = 2;
-pub type Option = u32;
-pub const Option_OPT_NONE: Option = 0;
-pub const Option_OPT_A: Option = 10;
-pub const Option_OPT_B: Option = 20;
-pub const Option_OPT_C: Option = 30;
+pub type Option_ = u32;
+pub const Option__OPT_NONE: Option_ = 0;
+pub const Option__OPT_A: Option_ = 10;
+pub const Option__OPT_B: Option_ = 20;
+pub const Option__OPT_C: Option_ = 30;
 pub type Tag = u32;
 pub const Tag_TAG_ZERO: Tag = 0;
 pub const Tag_TAG_ONE: Tag = 1;
@@ -28,12 +28,12 @@ pub const Tag_TAG_TWO: Tag = 2;
 pub struct Entry {
     pub name: *const libc::c_char,
     pub color: Color,
-    pub opt: Option,
+    pub opt: Option_,
 }
 pub static mut global_color_0: std::cell::LazyCell<Color> =
     std::cell::LazyCell::new(|| unsafe { Color_GREEN });
-pub static mut global_opt_1: std::cell::LazyCell<Option> =
-    std::cell::LazyCell::new(|| unsafe { Option_OPT_B });
+pub static mut global_opt_1: std::cell::LazyCell<Option_> =
+    std::cell::LazyCell::new(|| unsafe { Option__OPT_B });
 pub static mut global_tag_2: std::cell::LazyCell<Tag> =
     std::cell::LazyCell::new(|| unsafe { Tag_TAG_TWO });
 pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell::new(|| unsafe {
@@ -41,17 +41,17 @@ pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell:
         Entry {
             name: c"first".as_ptr(),
             color: Color_RED,
-            opt: Option_OPT_NONE,
+            opt: Option__OPT_NONE,
         },
         Entry {
             name: c"second".as_ptr(),
             color: Color_GREEN,
-            opt: Option_OPT_A,
+            opt: Option__OPT_A,
         },
         Entry {
             name: c"third".as_ptr(),
             color: Color_BLUE,
-            opt: Option_OPT_C,
+            opt: Option__OPT_C,
         },
     ]
 });
@@ -61,16 +61,16 @@ pub unsafe fn as_int_4(mut c: Color) -> i32 {
 pub unsafe fn classify_option_5(mut option: i32) -> i32 {
     'switch: {
         match { option } {
-            __v if __v == (Option_OPT_NONE as i32) => {
+            __v if __v == (Option__OPT_NONE as i32) => {
                 return -1_i32;
             }
-            __v if __v == (Option_OPT_A as i32) => {
+            __v if __v == (Option__OPT_A as i32) => {
                 return 1;
             }
-            __v if __v == (Option_OPT_B as i32) => {
+            __v if __v == (Option__OPT_B as i32) => {
                 return 2;
             }
-            __v if __v == (Option_OPT_C as i32) => {
+            __v if __v == (Option__OPT_C as i32) => {
                 return 3;
             }
             _ => {
@@ -124,18 +124,18 @@ unsafe fn main_0() -> i32 {
     assert!(((c as i32) == (Color_GREEN as i32)));
     let mut cmp: Color = (((c as i32) + (1)) as Color);
     assert!(((cmp as i32) == (Color_BLUE as i32)));
-    let mut o: Option = Option_OPT_A;
-    assert!(((o as i32) == (Option_OPT_A as i32)));
+    let mut o: Option_ = Option__OPT_A;
+    assert!(((o as i32) == (Option__OPT_A as i32)));
     assert!(((o as i32) == (10)));
     let mut oi: i32 = (o as i32);
     assert!(((oi) == (10)));
-    o = ((20) as Option);
-    assert!(((o as i32) == (Option_OPT_B as i32)));
+    o = ((20) as Option_);
+    assert!(((o as i32) == (Option__OPT_B as i32)));
     let mut rc: i32 = classify_option_5((o as i32));
     assert!(((rc) == (2)));
     rc = classify_option_5(20);
     assert!(((rc) == (2)));
-    rc = classify_option_5((Option_OPT_C as i32));
+    rc = classify_option_5((Option__OPT_C as i32));
     assert!(((rc) == (3)));
     let mut t: Tag = Tag_TAG_ONE;
     assert!(((t as i32) == (1)));
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_opt_1)) as i32)
-            == (Option_OPT_B as i32))
+            == (Option__OPT_B as i32))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_tag_2)) as i32)
@@ -178,7 +178,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(0) as usize].opt as i32)
-            == (Option_OPT_NONE as i32))
+            == (Option__OPT_NONE as i32))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(1) as usize].color as i32)
@@ -186,7 +186,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(1) as usize].opt as i32)
-            == (Option_OPT_A as i32))
+            == (Option__OPT_A as i32))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(2) as usize].color as i32)
@@ -194,7 +194,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(2) as usize].opt as i32)
-            == (Option_OPT_C as i32))
+            == (Option__OPT_C as i32))
     );
     return 0;
 }

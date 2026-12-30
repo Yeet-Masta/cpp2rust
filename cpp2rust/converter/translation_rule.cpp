@@ -513,11 +513,22 @@ bool ExprRule::isFlatExpression() const {
   });
 }
 
+// Whether expr names a variable, whose rule may return its value, e.g.,
+// std::string::npos.
+static bool NamesVariable(const clang::Expr *expr) {
+  if (auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
+    return llvm::isa<clang::VarDecl>(ref->getDecl());
+  }
+  auto *member = llvm::dyn_cast<clang::MemberExpr>(expr);
+  return member && llvm::isa<clang::VarDecl>(member->getMemberDecl());
+}
+
 bool ExprRule::returnsMarker(clang::ASTContext &ctx,
                              const clang::Expr *call) const {
-  return call->isGLValue() && !return_type.is_pointer() &&
-         !return_type.is_reference && !returns_place &&
-         !return_type.type.empty() && !RuleRegistry::ReturnsObject(ctx, call);
+  return call->isGLValue() && !NamesVariable(call) &&
+         !return_type.is_pointer() && !return_type.is_reference &&
+         !returns_place && !return_type.type.empty() &&
+         !RuleRegistry::ReturnsObject(ctx, call);
 }
 
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,

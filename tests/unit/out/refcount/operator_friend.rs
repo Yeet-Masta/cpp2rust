@@ -35,7 +35,7 @@ pub fn operator_cmp_1(
                 std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
             )));
         if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-            return (*cmp.borrow_mut());
+            return (*cmp.borrow());
         }
     }
     return (*libcc2rs::strong_ordering_equal().upgrade().deref());

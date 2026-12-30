@@ -130,3 +130,7 @@ unsafe extern "C" {
 unsafe extern "C" {
     fn f29(a0: *const libc::c_char, ...) -> i32;
 }
+
+unsafe fn f30(a0: *const libc::c_char) -> i32 {
+    libc::remove(a0)
+}

@@ -79,3 +79,5 @@ int f27(void) { return SEEK_END; }
 int (*f28)(FILE *, const char *, ...) = fprintf;
 
 int (*f29)(const char *, ...) = printf;
+
+int f30(const char *a0) { return remove(a0); }

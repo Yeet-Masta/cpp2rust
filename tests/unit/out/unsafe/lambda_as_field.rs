@@ -88,6 +88,13 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
 }
+#[repr(C)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+pub struct Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {
+    pub f: Moving__lambda_at_lambda_as_field_cpp_64_12__,
+    pub moves: i32,
+}
+impl Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {}
 pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     return lambda!(
         {

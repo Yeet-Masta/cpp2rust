@@ -40,11 +40,6 @@ void f12(T1 first, T1 last, const T2 &value) {
   return std::fill(first, last, value);
 }
 
-template <typename T1>
-std::ostream_iterator<char> f13(T1 a0, T1 a1, std::ostream_iterator<char> a2) {
-  return std::copy(a0, a1, a2);
-}
-
 template <typename T1> const T1 &f16(const T1 &a, const T1 &b) {
   return std::min(a, b);
 }

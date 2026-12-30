@@ -765,7 +765,7 @@ impl table29_other_operator_shapes_Length {
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());

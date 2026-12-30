@@ -27,13 +27,13 @@ impl Lt {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Eq {
+pub struct Eq_ {
     pub v: i32,
 }
-impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
-        let this = (this.as_ptr() as *const Eq);
-        let o = (o.as_ptr() as *const Eq);
+impl Eq_ {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq_>>) -> bool {
+        let this = (this.as_ptr() as *const Eq_);
+        let o = (o.as_ptr() as *const Eq_);
         return (((*this).v) == ((*o).v));
     }
 }
@@ -152,20 +152,20 @@ unsafe fn main_0() -> i32 {
         (((((*(lts).element((0_usize))).v) == (1)) && (((*(lts).element((1_usize))).v) == (2)))
             && (((*(lts).element((2_usize))).v) == (3)))
     );
-    object!(eqs, (CxxVector<Eq>), |eqs| Constructor::construct(
+    object!(eqs, (CxxVector<Eq_>), |eqs| Constructor::construct(
         (eqs),
         ((&mut (CxxInitializerList::new(
-            (&mut ([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 },]) as *const Eq),
+            (&mut ([Eq_ { v: 1 }, Eq_ { v: 2 }, Eq_ { v: 3 },]) as *const Eq_),
             3
         )))
             .bind_parameter_object(),)
     ));
-    let mut two: Eq = Eq { v: 2 };
-    let mut nine: Eq = Eq { v: 9 };
+    let mut two: Eq_ = Eq_ { v: 2 };
+    let mut nine: Eq_ = Eq_ { v: 9 };
     {
-        temporary!(__tmp_3: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_2, {
@@ -193,9 +193,9 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_6: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<Eq_> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(__tmp_5, {
@@ -419,7 +419,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         ));
     }
 }
-impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq_ {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *mut Self);
@@ -491,7 +491,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
         __return.write((*args));
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
+impl Constructor<(LvalueRef<Const<Self>>,)> for Eq_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
@@ -512,7 +512,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
         __return.write((*args));
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Eq {
+impl Constructor<(RvalueRef<Self>,)> for Eq_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);

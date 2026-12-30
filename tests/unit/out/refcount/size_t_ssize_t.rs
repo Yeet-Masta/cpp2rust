@@ -184,11 +184,14 @@ pub fn size_t_in_rules_3() {
     let _dtor_ua = DestroyGuard::new(&ua);
     ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
     assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
-    let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
+    let u: Value<UniquePtr<u64>> = Rc::new(RefCell::new(UniquePtr::default()));
     let _dtor_u = DestroyGuard::new(&u);
-    (*u.borrow_mut()) = (Ptr::alloc((3_usize as u64))).to_owned_opt();
-    let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
-    assert!((((up.read()) == 3_usize) && ((({ (*u.borrow()).as_pointer() }).read()) == 3_u64)));
+    UniquePtr::reset(
+        (u.as_pointer()).bind_lvalue(),
+        (Ptr::alloc((3_usize as u64))),
+    );
+    let mut up: Ptr<usize> = ({ (*u.borrow()).get() }).reinterpret_cast::<usize>();
+    assert!((((up.read()) == 3_usize) && ((({ (*u.borrow()).get() }).read()) == 3_u64)));
     object!(v, (CxxVector<u64>), |v| CxxVector::construct(
         (v.clone()),
         ((3_usize),)
@@ -306,7 +309,7 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
     )));
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
-    ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
+    ({ (*u.borrow()).get() }).write({ ((*k.borrow()) as u64) });
     ({ (*ua.borrow()).decay().offset((0_usize)) }).write({ ((*k.borrow()) as u64) });
     object!(v3, (CxxVector<u64>), |v3| CxxVector::construct(
         (v3.clone()),

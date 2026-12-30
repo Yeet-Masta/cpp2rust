@@ -101,3 +101,95 @@ std::string f36(unsigned v) { return std::to_string(v); }
 std::string f37(unsigned long v) { return std::to_string(v); }
 
 std::string f38(unsigned long long v) { return std::to_string(v); }
+
+std::size_t f42() { return std::string::npos; }
+
+std::string f43(const std::string &a, const std::string &b) { return a + b; }
+
+std::string f44(std::string &&a, const std::string &b) {
+  return std::move(a) + b;
+}
+
+std::string f45(const std::string &a, std::string &&b) {
+  return a + std::move(b);
+}
+
+std::string f46(std::string &&a, std::string &&b) {
+  return std::move(a) + std::move(b);
+}
+
+std::string f47(const char *a, const std::string &b) { return a + b; }
+
+std::string f48(const char *a, std::string &&b) { return a + std::move(b); }
+
+std::string f49(const std::string &a, char b) { return a + b; }
+
+std::string f50(std::string &&a, char b) { return std::move(a) + b; }
+
+std::string f51(char a, const std::string &b) { return a + b; }
+
+std::string f52(char a, std::string &&b) { return a + std::move(b); }
+
+std::string &f53(std::string &s, const std::string &t) { return s += t; }
+
+std::string &f54(std::string &s, const char *t) { return s += t; }
+
+std::string &f55(std::string &s, char c) { return s += c; }
+
+std::string &f56(std::string &s, const std::string &t) { return s.append(t); }
+
+std::string &f57(std::string &s, const char *t) { return s.append(t); }
+
+std::string &f58(std::string &s, const char *t) { return s = t; }
+
+std::string &f59(std::string &s, char c) { return s = c; }
+
+bool f60(const std::string &a, const std::string &b) { return a == b; }
+
+int f61(const std::string &a, const std::string &b) { return a.compare(b); }
+
+int f62(const std::string &a, const char *b) { return a.compare(b); }
+
+std::size_t f63(const std::string &s, char c, std::size_t pos) {
+  return s.find(c, pos);
+}
+
+std::size_t f64(const std::string &s, const std::string &t, std::size_t pos) {
+  return s.find(t, pos);
+}
+
+std::size_t f65(const std::string &s, char c, std::size_t pos) {
+  return s.rfind(c, pos);
+}
+
+std::size_t f66(const std::string &s, const std::string &t, std::size_t pos) {
+  return s.rfind(t, pos);
+}
+
+std::size_t f67(const std::string &s, const char *t, std::size_t pos) {
+  return s.rfind(t, pos);
+}
+
+void f68(std::string &s) { return s.pop_back(); }
+
+char &f69(std::string &s) { return s.back(); }
+
+const char &f70(const std::string &s) { return s.back(); }
+
+char &f71(std::string &s) { return s.front(); }
+
+const char &f72(const std::string &s) { return s.front(); }
+
+std::string &f73(std::string &s, std::size_t pos, std::size_t n) {
+  return s.erase(pos, n);
+}
+
+std::string &f74(std::string &s, std::size_t pos, const std::string &t) {
+  return s.insert(pos, t);
+}
+
+std::string &f75(std::string &s, std::size_t pos, const char *t) {
+  return s.insert(pos, t);
+}
+
+void f76(std::string &s, std::size_t n) { return s.reserve(n); }

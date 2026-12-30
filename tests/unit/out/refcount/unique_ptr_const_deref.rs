@@ -14,23 +14,22 @@ use std::rc::{Rc, Weak};
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
-    pub val: Option<Value<i32>>,
+    pub val: UniquePtr<i32>,
 }
 impl Holder {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, val)
-            .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(this, val).write(field!(_a0, val).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, val).write(None);
+        field!(this, val).write(UniquePtr::default());
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
-    return (({ ((*h.upgrade().deref()).val).as_pointer() }).read());
+    return (({ ((*h.upgrade().deref()).val).get() }).read());
 }
 pub fn write_val_1(mut h: Ptr<Holder>, mut v: i32) {
-    ({ ((*h.upgrade().deref()).val).as_pointer() }).write(v);
+    ({ ((*h.upgrade().deref()).val).get() }).write(v);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -39,11 +38,11 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<UniquePtr<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*h.borrow_mut()).val =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            let __p = (temporary!(__tmp_0 = Rc::new(RefCell::new(UniquePtr::<i32>::make(10)))))
+                .with_mut(|__v: &mut UniquePtr<i32>| __v.release());
+            UniquePtr::reset((field_ptr!(h.as_pointer(), val)).bind_lvalue(), __p);
         }
     };
     ({ write_val_1((h.as_pointer()), 42) });

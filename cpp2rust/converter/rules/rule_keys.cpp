@@ -247,6 +247,29 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
   return std::nullopt;
 }
 
+std::optional<ExprKey> GetInheritedMemberKey(clang::ASTContext &ctx,
+                                             const clang::Expr *use) {
+  use = RuleDecls::SkipImplicit(use);
+  const clang::Expr *object = nullptr;
+  const clang::Decl *callee = nullptr;
+  if (auto op = llvm::dyn_cast<clang::CXXOperatorCallExpr>(use)) {
+    callee = op->getDirectCallee();
+    object = op->getNumArgs() ? op->getArg(0) : nullptr;
+  } else if (auto call = llvm::dyn_cast<clang::CXXMemberCallExpr>(use)) {
+    callee = call->getMethodDecl();
+    object = call->getImplicitObjectArgument();
+  }
+  auto method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
+  if (!method || !object || IsUserDefinedDecl(method)) {
+    return std::nullopt;
+  }
+  auto parent = getParent(object->IgnoreParenImpCasts()->getType());
+  if (!parent || parent == getParent(method)) {
+    return std::nullopt;
+  }
+  return getMemberKey(parent, method->getDeclName());
+}
+
 std::vector<ExprKey> GetExprKeys(clang::Sema &sema,
                                  const clang::NamedDecl *rule) {
   auto &ctx = sema.Context;

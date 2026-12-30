@@ -188,7 +188,7 @@ pub struct Owner {
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(8)]
-    pub p: Option<Value<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Owner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
@@ -201,13 +201,13 @@ impl Owner {
         field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
         )));
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         CxxVector::construct((field_ptr!(this, data)), ());
         field!(this, n).write(0_i32);
         field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, p).write(None);
+        field!(this, p).write(UniquePtr::default());
     }
 }
 #[derive(TypeTraits)]
@@ -216,13 +216,13 @@ impl Owner {
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
-pub struct Copyable {
+pub struct Copyable_ {
     #[offset(0)]
     #[byte_size(24)]
     pub data: CxxVector<i32>,
 }
-impl Copyable {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Copyable>) {
+impl Copyable_ {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Copyable_>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
             (field_ptr!(this, data)),
@@ -247,19 +247,19 @@ pub struct Holder {
     pub e: Explicit,
     #[offset(24)]
     #[byte_size(8)]
-    pub p: Option<Value<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, inner).write(Inner { x: v });
         Explicit::constructor_1(field_ptr!(this, e), v);
-        field!(this, p).write(None);
+        field!(this, p).write(UniquePtr::default());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         field!(this, inner).write({ (*_a0.upgrade().deref()).inner });
         field!(this, e).write({ (*_a0.upgrade().deref()).e.clone() });
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
 }
 pub fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
@@ -752,30 +752,29 @@ fn main_0() -> i32 {
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
-    (*o1.borrow_mut()).p = (Ptr::alloc(7)).to_owned_opt();
+    UniquePtr::reset(
+        (field_ptr!(o1.as_pointer(), p)).bind_lvalue(),
+        (Ptr::alloc(7)),
+    );
     object!(o2, Owner::constructor_3(RvalueRef::bind(o1.as_pointer())));
     assert!(
         ({
             ((({ (*o2.borrow()).n } == 5) && (((*o2.borrow()).data).size() == 1_usize))
                 && ((array_elem!(o2.as_pointer(), arr, 1).read()) == 6))
-                && ((({ ((*o2.borrow()).p).as_pointer() }).read()) == 7)
+                && ((({ ((*o2.borrow()).p).get() }).read()) == 7)
         })
     );
-    assert!(
-        ({ (((*o1.borrow()).data).empty()) && (({ ((*o1.borrow()).p).as_pointer() }).is_null()) })
-    );
+    assert!(({ (((*o1.borrow()).data).empty()) && (({ ((*o1.borrow()).p).get() }).is_null()) }));
     object!(o3, Owner::constructor_1());
     assign!(o3 = RvalueRef(o2));
     assert!(
         (((({ (*o3.borrow()).n } == 5)
             && ((({ ((*o3.borrow()).data).element((0_usize)) }).read()) == 5))
             && ((array_elem!(o3.as_pointer(), arr, 0).read()) == 5))
-            && ((({ ((*o3.borrow()).p).as_pointer() }).read()) == 7))
+            && ((({ ((*o3.borrow()).p).get() }).read()) == 7))
     );
-    assert!(
-        ({ (((*o2.borrow()).data).empty()) && (({ ((*o2.borrow()).p).as_pointer() }).is_null()) })
-    );
-    object!(c1, (Copyable), |c1| {
+    assert!(({ (((*o2.borrow()).data).empty()) && (({ ((*o2.borrow()).p).get() }).is_null()) }));
+    object!(c1, (Copyable_), |c1| {
         CxxVector::construct(
             (field_ptr!(c1.clone(), data)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -786,11 +785,11 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         );
     });
-    let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
+    let c2: Value<Copyable_> = Rc::new(RefCell::new((*c1.borrow()).clone()));
     let _dtor_c2 = DestroyGuard::new(&c2);
     object!(
         c3,
-        Copyable::constructor_3(RvalueRef::bind(c1.as_pointer()))
+        Copyable_::constructor_3(RvalueRef::bind(c1.as_pointer()))
     );
     assert!(
         ({
@@ -798,7 +797,7 @@ fn main_0() -> i32 {
         })
     );
     assert!(({ ((*c1.borrow()).data).empty() }));
-    object!(c4, Copyable::constructor_1());
+    object!(c4, Copyable_::constructor_1());
     assign!(c4 = RvalueRef(c3));
     assert!(
         ({
@@ -807,20 +806,23 @@ fn main_0() -> i32 {
         })
     );
     object!(h1, Holder::constructor_1(4));
-    (*h1.borrow_mut()).p = (Ptr::alloc(9)).to_owned_opt();
+    UniquePtr::reset(
+        (field_ptr!(h1.as_pointer(), p)).bind_lvalue(),
+        (Ptr::alloc(9)),
+    );
     object!(h2, Holder::constructor_4(RvalueRef::bind(h1.as_pointer())));
     assert!(
         (((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
-            && ((({ ((*h2.borrow()).p).as_pointer() }).read()) == 9))
-            && (({ ((*h1.borrow()).p).as_pointer() }).is_null()))
+            && ((({ ((*h2.borrow()).p).get() }).read()) == 9))
+            && (({ ((*h1.borrow()).p).get() }).is_null()))
     );
     object!(h3, Holder::constructor_1(1));
     assign!(h3 = RvalueRef(h2));
     assert!(
         (((({ (*h3.borrow()).inner.x } == 4)
             && ((array_elem!(field_ptr!(h3.as_pointer(), e), arr, 1).read()) == 5))
-            && ((({ ((*h3.borrow()).p).as_pointer() }).read()) == 9))
-            && (({ ((*h2.borrow()).p).as_pointer() }).is_null()))
+            && ((({ ((*h3.borrow()).p).get() }).read()) == 9))
+            && (({ ((*h2.borrow()).p).get() }).is_null()))
     );
     object!(t1, HasSeesThis::constructor_1());
     object!(t2, HasSeesThis::constructor_1());

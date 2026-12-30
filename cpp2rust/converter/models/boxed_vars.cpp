@@ -165,6 +165,12 @@ public:
 
   bool TraverseDecltypeType(clang::DecltypeType *, bool) { return true; }
 
+  // The bound is emitted as a constant, so it uses no variable. Depending on
+  // its version, clang keeps the bound without the conversion to an rvalue.
+  bool TraverseConstantArrayTypeLoc(clang::ConstantArrayTypeLoc loc, bool) {
+    return TraverseTypeLoc(loc.getElementLoc());
+  }
+
   bool VisitVarDecl(clang::VarDecl *decl) {
     if (IsConstructedWithAccess(ctx_, decl)) {
       objects_.push_back(decl);

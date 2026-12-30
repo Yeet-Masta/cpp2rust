@@ -64,8 +64,7 @@ pub fn test_3() {
         (temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
         3,
     )));
-    let moved: Value<CxxInitializerList<i32>> =
-        Rc::new(RefCell::new((*source.borrow_mut()).clone()));
+    let moved: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new((*source.borrow()).clone()));
     assert!(({ ((*moved.borrow()).size() == 3_usize) }));
     assert!(({ ((*source.borrow()).size() == 3_usize) }));
     object!(mut values, (CxxVector<i32>), |values| CxxVector::construct(

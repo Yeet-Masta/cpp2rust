@@ -65,12 +65,99 @@ bool IsCodeUnitStringLiteral(const clang::StringLiteral *expr);
 
 bool IsUserDefinedDecl(const clang::Decl *decl);
 
+// A RecursiveASTVisitor visits the specializations of a class template at its
+// first declaration. Calls fn, until it returns false, on those of a template
+// that decl defines, if that first declaration is in a system header.
+bool ForEachHiddenSpecialization(clang::Decl *decl,
+                                 llvm::function_ref<bool(clang::Decl *)> fn);
+
 bool IsAbstractUserClass(const clang::RecordDecl *decl);
+
+// Base classes with state are fields of the Rust struct of a class (__base,
+// __base_1, ...). They are fields that only the converter knows about: the AST
+// of the class doesn't have them.
+
+// Forgets the fields of the bases of the previous translation unit.
+void ResetBaseFields();
+
+// Whether a base needs no field: an abstract class, which is a trait, or an
+// empty library class.
+bool IsBaseWithoutState(const clang::CXXRecordDecl *base);
+
+// The base that field holds, or null for a field that the class declares.
+const clang::CXXBaseSpecifier *GetBaseOfField(const clang::FieldDecl *field);
+
+// The class whose struct has field.
+const clang::CXXRecordDecl *GetRecordOfField(const clang::FieldDecl *field);
+
+// The field of decl that holds base, or null if the base has no state.
+clang::FieldDecl *GetBaseField(const clang::CXXRecordDecl *decl,
+                               const clang::CXXBaseSpecifier *base);
+
+// The fields that hold the bases of decl, and then those that it declares, in
+// the order of their construction.
+std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl);
+
+// The offset of a field, which may hold a base, in the C++ layout of its class.
+uint64_t GetFieldByteOffset(const clang::FieldDecl *field);
+
+// The fields that lead from the derived class to the base class of a cast
+// between them. Empty if a base on the way has no field.
+using BasePath = std::vector<clang::FieldDecl *>;
+BasePath GetBasePath(const clang::CastExpr *expr);
+
+// The path from decl to its base, or the first one if there are more.
+BasePath GetPathToBase(const clang::CXXRecordDecl *decl,
+                       const clang::CXXRecordDecl *base);
+
+// Classes with virtual methods are translated in one of two ways. If a
+// hierarchy only has abstract classes without state, and classes that derive
+// from a single one of them, the abstract classes are traits. The methods of
+// the classes of any other hierarchy are called through virtual tables:
+// each class that introduces virtual methods has a pointer to a table with
+// them, __vptr, which the constructors of the derived classes set.
+
+// Finds the hierarchies of a translation unit. The translation of a hierarchy
+// depends on all the translation units that use it, so they must all be given
+// to this function before any is converted.
+void CollectHierarchies(clang::ASTContext &ctx);
+
+bool UsesVTable(const clang::CXXRecordDecl *decl);
+
+// Whether method is called through a trait.
+bool IsTraitMethod(const clang::CXXMethodDecl *method);
+
+// Whether decl introduces virtual methods, and has a virtual table pointer.
+bool HasVPtr(const clang::CXXRecordDecl *decl);
+
+bool IntroducesVirtualDestructor(const clang::CXXRecordDecl *decl);
+
+// Whether delete calls the destructor of an object of decl through its virtual
+// table.
+bool HasVirtualDelete(const clang::CXXRecordDecl *decl);
+
+// The paths to the bases of decl that have a virtual table pointer, and an
+// empty path if decl has one, in the order of their construction.
+std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl);
+
+// The first declaration of a virtual method, whose class has it in its virtual
+// table.
+const clang::CXXMethodDecl *
+GetIntroducingMethod(const clang::CXXMethodDecl *method);
+
+// The method that decl, without its bases, overrides method with, or null.
+const clang::CXXMethodDecl *GetOverrider(const clang::CXXRecordDecl *decl,
+                                         const clang::CXXMethodDecl *method);
 
 bool IsLibraryOnlySpecialization(
     const clang::ClassTemplateSpecializationDecl *decl);
 
 bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl);
+
+// The value of a constant of the library, such as a static member of a class, if
+// expr is one that has no translation rule.
+std::optional<llvm::APSInt> GetLibraryConstant(clang::ASTContext &ctx,
+                                               const clang::Expr *expr);
 
 bool ExprHasUserDefinedDecl(const clang::Expr *expr);
 
@@ -275,6 +362,12 @@ bool IsComparisonOperator(const clang::FunctionDecl *fn);
 
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
 
+// The construction of the base of ctor, which inherits the constructor of the
+// base, with the parameters of ctor.
+clang::Expr *BuildInheritedConstruct(clang::Sema &sema,
+                                     clang::CXXConstructorDecl *ctor,
+                                     clang::CXXInheritedCtorInitExpr *init);
+
 bool IsEmittableMethod(clang::CXXMethodDecl *method);
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method);
@@ -285,13 +378,7 @@ bool IsConvertibleFunctionDecl(const clang::FunctionDecl *decl);
 
 bool IsStdDecl(const clang::NamedDecl *decl, llvm::StringRef name);
 
-bool IsCallToOstream(clang::CallExpr *expr);
-
 bool IsCDecl(const clang::NamedDecl *decl, llvm::StringRef name);
-
-bool IsStdFunction(const clang::Expr *expr, llvm::StringRef name);
-
-bool IsAsciiStringLiteral(const clang::StringLiteral *str);
 
 bool IsInitExprOfStringLiteral(const clang::InitListExpr *expr);
 
@@ -596,6 +683,9 @@ struct SwitchArm {
 };
 
 std::vector<SwitchArm> AnalyzeSwitchArms(clang::CompoundStmt *body);
+
+// A case label that is not directly in the body of the switch, if any.
+const clang::SwitchCase *FindNestedSwitchCase(const clang::SwitchStmt *stmt);
 
 bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound);
 

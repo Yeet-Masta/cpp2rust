@@ -48,7 +48,7 @@ pub struct HoldsTracker {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct TriviallyDestructible {
+pub struct TriviallyDestructible_ {
     #[offset(0)]
     pub value: i32,
 }
@@ -149,8 +149,8 @@ thread_local!(
     };
 );
 thread_local!(
-    pub static trivial_9: Value<TriviallyDestructible> =
-        Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
+    pub static trivial_9: Value<TriviallyDestructible_> =
+        Rc::new(RefCell::new(TriviallyDestructible_ { value: 6 }));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

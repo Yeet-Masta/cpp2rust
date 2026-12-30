@@ -141,7 +141,7 @@ pub unsafe fn test_memmove_3() {
         let mut __tmp_3 = { (buf.as_mut_ptr().offset((1) as isize) as *mut ::libc::c_void) };
         let mut __tmp_4 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_4), (__tmp_3), (4_usize))
+            ::std::ptr::copy((__tmp_4), (__tmp_3), (4_usize))
         }
         (__tmp_3)
     };

@@ -22,12 +22,56 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut i1: i32 = 0;
     let mut i2: i32 = 1;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (true as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (false as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) != (i2)) as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) == (i2)) as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (foo_0() as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (bar_1() as u8),);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((true));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((false));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put(((i1) != (i2)));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put(((i1) == (i2)));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        {
+            let mut __tmp_0 = { foo_0() };
+            (*libcc2rs::cout_unsafe()).put((__tmp_0));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        {
+            let mut __tmp_1 = { bar_1() };
+            (*libcc2rs::cout_unsafe()).put((__tmp_1));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

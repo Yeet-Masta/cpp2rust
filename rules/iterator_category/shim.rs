@@ -103,21 +103,43 @@ pub trait RandomAccessIteratorCategory: BidirectionalIteratorCategory {}
 
 pub trait ContiguousIteratorCategory: RandomAccessIteratorCategory {}
 
+#[derive(Clone, Copy, Default)]
 pub struct InputIteratorTag;
 
+#[derive(Clone, Copy, Default)]
 pub struct OutputIteratorTag;
 
+#[derive(Clone, Copy, Default)]
 pub struct ForwardIteratorTag;
 
+#[derive(Clone, Copy, Default)]
 pub struct BidirectionalIteratorTag;
 
+#[derive(Clone, Copy, Default)]
 pub struct RandomAccessIteratorTag;
 
+#[derive(Clone, Copy, Default)]
 pub struct ContiguousIteratorTag;
 
 macro_rules! iterator_tag {
     ($tag:ty: $($category:ident),*) => {
         $(impl $category for $tag {})*
+
+        impl ByteRepr for $tag {}
+
+        impl crate::ZeroInitialization for $tag {
+            fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+
+        impl ZeroInitializationUnsafe for $tag {
+            unsafe fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+
+        crate::constructor::impl_trivial_copy_move!($tag);
     };
 }
 
@@ -336,6 +358,13 @@ macro_rules! bidirectional_operators_unsafe {
 // whose copy is $copy; the destructor does nothing.
 macro_rules! iterator_copy_move {
     (<T: $bound:tt> $ty:ty, |$src:ident| $copy:expr) => {
+        impl<T: $bound> Clone for $ty {
+            fn clone(&self) -> Self {
+                let $src = self;
+                $copy
+            }
+        }
+
         impl<T: $bound> crate::Constructor<(LvalueRef<Const<Self>>,)> for $ty {
             fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
                 this.write(src.as_pointer().with(|$src: &Self| $copy));
@@ -382,6 +411,13 @@ macro_rules! iterator_copy_move {
 
 macro_rules! iterator_copy_move_unsafe {
     ($ty:ty, |$src:ident| $copy:expr) => {
+        impl<T> Clone for $ty {
+            fn clone(&self) -> Self {
+                let $src = self;
+                $copy
+            }
+        }
+
         impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $ty {
             unsafe fn construct(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let $src: &Self = unsafe { &*src.as_const_ptr() };

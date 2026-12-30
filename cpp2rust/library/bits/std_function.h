@@ -1,0 +1,161 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [func.wrap.func]: std::function owns a copy of the callable object, behind a
+// class with a virtual function that calls it.
+#ifndef _GLIBCXX_STD_FUNCTION_H
+#define _GLIBCXX_STD_FUNCTION_H 1
+
+#include <bits/invoke.h>
+#include <bits/refwrap.h>
+#include <cstdlib>
+#include <new>
+#include <typeinfo>
+
+// Not a system header, even if one includes it.
+# 18 "bits/std_function.h"
+namespace std {
+template <class Signature> class function;
+
+template <class R, class... Args> class __cpp2rust_callable_base {
+public:
+  virtual ~__cpp2rust_callable_base() {}
+  virtual R call(Args... args) = 0;
+  virtual __cpp2rust_callable_base *clone() const = 0;
+};
+
+template <class F, class R, class... Args>
+class __cpp2rust_callable : public __cpp2rust_callable_base<R, Args...> {
+public:
+  explicit __cpp2rust_callable(const F &f) : f_(f) {}
+  explicit __cpp2rust_callable(F &&f) : f_(std::move(f)) {}
+  R call(Args... args) override { return f_(std::forward<Args>(args)...); }
+  __cpp2rust_callable_base<R, Args...> *clone() const override {
+    return new __cpp2rust_callable(f_);
+  }
+
+private:
+  F f_;
+};
+
+template <class R, class, class F, class... Args>
+struct __cpp2rust_is_callable : false_type {};
+template <class R, class F, class... Args>
+struct __cpp2rust_is_callable<
+    R, __void_t<decltype(declval<F>()(declval<Args>()...))>, F, Args...>
+    : integral_constant<
+          bool, is_void<R>::value ||
+                    is_convertible<decltype(declval<F>()(declval<Args>()...)),
+                                   R>::value> {};
+
+template <class R, class... Args> class function<R(Args...)> {
+  template <class F>
+  using enable_callable = typename enable_if<
+      !is_same<typename decay<F>::type, function>::value &&
+          __cpp2rust_is_callable<R, void, typename decay<F>::type &,
+                                 Args...>::value,
+      int>::type;
+
+public:
+  typedef R result_type;
+
+  function() noexcept : callable_(nullptr) {}
+  function(nullptr_t) noexcept : callable_(nullptr) {}
+  function(const function &other) : callable_(nullptr) {
+    if (other.callable_ != nullptr) {
+      callable_ = other.callable_->clone();
+    }
+  }
+  function(function &&other) noexcept : callable_(other.callable_) {
+    other.callable_ = nullptr;
+  }
+  template <class F, enable_callable<F> = 0>
+  function(F &&f)
+      : callable_(new __cpp2rust_callable<typename decay<F>::type, R, Args...>(
+            std::forward<F>(f))) {}
+  ~function() { delete callable_; }
+
+  function &operator=(const function &other) {
+    if (this != &other) {
+      delete callable_;
+      callable_ = nullptr;
+      if (other.callable_ != nullptr) {
+        callable_ = other.callable_->clone();
+      }
+    }
+    return *this;
+  }
+  function &operator=(function &&other) noexcept {
+    if (this != &other) {
+      delete callable_;
+      callable_ = other.callable_;
+      other.callable_ = nullptr;
+    }
+    return *this;
+  }
+  function &operator=(nullptr_t) noexcept {
+    delete callable_;
+    callable_ = nullptr;
+    return *this;
+  }
+  template <class F, enable_callable<F> = 0> function &operator=(F &&f) {
+    __cpp2rust_callable_base<R, Args...> *callable =
+        new __cpp2rust_callable<typename decay<F>::type, R, Args...>(
+            std::forward<F>(f));
+    delete callable_;
+    callable_ = callable;
+    return *this;
+  }
+
+  void swap(function &other) noexcept {
+    __cpp2rust_callable_base<R, Args...> *callable = callable_;
+    callable_ = other.callable_;
+    other.callable_ = callable;
+  }
+  explicit operator bool() const noexcept { return callable_ != nullptr; }
+  R operator()(Args... args) const {
+    if (callable_ == nullptr) {
+      abort();
+    }
+    return callable_->call(std::forward<Args>(args)...);
+  }
+
+private:
+  __cpp2rust_callable_base<R, Args...> *callable_;
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class> struct __function_guide_helper {};
+template <class R, class F, bool N, class... Args>
+struct __function_guide_helper<R (F::*)(Args...) noexcept(N)> {
+  using type = R(Args...);
+};
+template <class R, class F, bool N, class... Args>
+struct __function_guide_helper<R (F::*)(Args...) const noexcept(N)> {
+  using type = R(Args...);
+};
+template <class R, class... Args>
+function(R (*)(Args...)) -> function<R(Args...)>;
+template <class F, class S = typename __function_guide_helper<
+                       decltype(&F::operator())>::type>
+function(F) -> function<S>;
+#endif
+
+template <class R, class... Args>
+bool operator==(const function<R(Args...)> &f, nullptr_t) noexcept {
+  return !static_cast<bool>(f);
+}
+#if __cplusplus < 202002L
+template <class R, class... Args>
+bool operator!=(const function<R(Args...)> &f, nullptr_t) noexcept {
+  return static_cast<bool>(f);
+}
+#endif
+template <class R, class... Args>
+void swap(function<R(Args...)> &a, function<R(Args...)> &b) noexcept {
+  a.swap(b);
+}
+} // namespace std
+
+#endif

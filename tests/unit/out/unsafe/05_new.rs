@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: D = ZeroInitialization::zero_init());
         D::operator_call(
             LvalueRef::bind(&(*(temporary!(__tmp_0 = <D>::default())))),
-            (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),
+            (Box::leak(Box::<A>::new(<A>::default())) as *mut A).cast_const(),
         )
     };
     return 0;

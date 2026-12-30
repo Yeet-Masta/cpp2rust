@@ -28,7 +28,7 @@ fn t7() -> libc::c_char {
 }
 
 fn f1(a0: &Vec<libc::c_char>, a1: usize, a2: usize) -> Vec<libc::c_char> {
-    let __range = a1..::std::cmp::min(a1 + a2, a0.len() - 1);
+    let __range = a1..::std::cmp::min(a1.saturating_add(a2), a0.len() - 1);
     let mut __tmp1 = a0[__range].to_vec();
     __tmp1.push(0);
     __tmp1
@@ -73,16 +73,8 @@ unsafe fn f7(a0: *const libc::c_char, a1: usize) -> Vec<libc::c_char> {
         .collect()
 }
 // TODO: this does not care for a1
-use std::io::Read;
-
-unsafe fn f8(a0: *mut std::fs::File, a1: *mut std::fs::File) -> Vec<libc::c_char> {
-    let mut __bytes: Vec<u8> = Vec::new();
-    (&*a0)
-        .read_to_end(&mut __bytes)
-        .expect("couldn't read the file");
-    let mut __buf: Vec<libc::c_char> = __bytes.iter().map(|&b| b as libc::c_char).collect();
-    __buf.push(0);
-    __buf
+unsafe fn f8(a0: *mut Stream, a1: *mut Stream) -> Vec<libc::c_char> {
+    bytes_to_string((*a0).read_to_end())
 }
 
 fn f9(a0: usize, a1: libc::c_char) -> Vec<libc::c_char> {
@@ -113,7 +105,9 @@ unsafe fn f14(
     a3: *const libc::c_char,
     a4: usize,
 ) -> &mut Vec<libc::c_char> {
-    a0.splice(a1..a1 + a2, ::std::slice::from_raw_parts(a3, a4).to_vec());
+    // The characters may be in a0.
+    let __s = ::std::slice::from_raw_parts(a3, a4).to_vec();
+    a0.replace_chars(a1, a2, &__s);
     a0
 }
 unsafe fn f15(a0: &mut Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
@@ -281,4 +275,228 @@ fn f40(a0: f64) -> Vec<libc::c_char> {
         .map(|__b| __b as libc::c_char)
         .chain([0])
         .collect::<Vec<_>>()
+}
+
+fn f42() -> usize {
+    usize::MAX
+}
+
+fn f43(a0: Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f44(a0: Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f45(a0: Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f46(a0: Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+unsafe fn f47(a0: *const libc::c_char, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = ::std::slice::from_raw_parts(a0, libc::strlen(a0)).to_vec();
+    __s.extend_from_slice(a1);
+    __s
+}
+
+unsafe fn f48(a0: *const libc::c_char, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = ::std::slice::from_raw_parts(a0, libc::strlen(a0)).to_vec();
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f49(a0: Vec<libc::c_char>, a1: libc::c_char) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(&[a1]);
+    __s
+}
+
+fn f50(a0: Vec<libc::c_char>, a1: libc::c_char) -> Vec<libc::c_char> {
+    let mut __s = a0;
+    __s.append_chars(&[a1]);
+    __s
+}
+
+fn f51(a0: libc::c_char, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = vec![a0];
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f52(a0: libc::c_char, a1: &Vec<libc::c_char>) -> Vec<libc::c_char> {
+    let mut __s = vec![a0];
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f53<'a>(a0: &'a mut Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
+    a0.append_chars(a1.chars());
+    a0
+}
+
+unsafe fn f54(a0: &mut Vec<libc::c_char>, a1: *const libc::c_char) -> &mut Vec<libc::c_char> {
+    // The characters may be in a0.
+    let __s = ::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec();
+    a0.append_chars(&__s);
+    a0
+}
+
+fn f55(a0: &mut Vec<libc::c_char>, a1: libc::c_char) -> &mut Vec<libc::c_char> {
+    a0.append_chars(&[a1]);
+    a0
+}
+
+fn f56<'a>(a0: &'a mut Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
+    a0.append_chars(a1.chars());
+    a0
+}
+
+unsafe fn f57(a0: &mut Vec<libc::c_char>, a1: *const libc::c_char) -> &mut Vec<libc::c_char> {
+    // The characters may be in a0.
+    let __s = ::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec();
+    a0.append_chars(&__s);
+    a0
+}
+
+unsafe fn f58(a0: &mut Vec<libc::c_char>, a1: *const libc::c_char) -> &mut Vec<libc::c_char> {
+    // The characters may be in a0.
+    let mut __s = ::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec();
+    __s.push(0);
+    *a0 = __s;
+    a0
+}
+
+fn f59(a0: &mut Vec<libc::c_char>, a1: libc::c_char) -> &mut Vec<libc::c_char> {
+    *a0 = vec![a1, 0];
+    a0
+}
+
+fn f60(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0 == a1
+}
+
+fn f61(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> i32 {
+    a0.compare_chars(a1.chars()) as i32
+}
+
+unsafe fn f62(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> i32 {
+    a0.compare_chars(&::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec()) as i32
+}
+
+fn f63(a0: &Vec<libc::c_char>, a1: libc::c_char, a2: usize) -> usize {
+    a0.find_chars(&[a1], a2)
+}
+
+fn f64(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>, a2: usize) -> usize {
+    a0.find_chars(a1.chars(), a2)
+}
+
+fn f65(a0: &Vec<libc::c_char>, a1: libc::c_char, a2: usize) -> usize {
+    a0.rfind_chars(&[a1], a2)
+}
+
+fn f66(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>, a2: usize) -> usize {
+    a0.rfind_chars(a1.chars(), a2)
+}
+
+unsafe fn f67(a0: &Vec<libc::c_char>, a1: *const libc::c_char, a2: usize) -> usize {
+    a0.rfind_chars(
+        &::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec(),
+        a2,
+    )
+}
+
+fn f68(a0: &mut Vec<libc::c_char>) {
+    a0.pop();
+    a0.pop();
+    a0.push(0)
+}
+
+fn f69(a0: &mut Vec<libc::c_char>) -> &mut libc::c_char {
+    let __n = a0.len() - 2;
+    &mut a0[__n]
+}
+
+fn f70(a0: &Vec<libc::c_char>) -> &libc::c_char {
+    let __n = a0.len() - 2;
+    &a0[__n]
+}
+
+fn f71(a0: &mut Vec<libc::c_char>) -> &mut libc::c_char {
+    &mut a0[0]
+}
+
+fn f72(a0: &Vec<libc::c_char>) -> &libc::c_char {
+    &a0[0]
+}
+
+fn f73(a0: &mut Vec<libc::c_char>, a1: usize, a2: usize) -> &mut Vec<libc::c_char> {
+    a0.replace_chars(a1, a2, &[]);
+    a0
+}
+
+fn f74<'a>(
+    a0: &'a mut Vec<libc::c_char>,
+    a1: usize,
+    a2: &Vec<libc::c_char>,
+) -> &'a mut Vec<libc::c_char> {
+    a0.insert_chars(a1, a2.chars());
+    a0
+}
+
+unsafe fn f75(
+    a0: &mut Vec<libc::c_char>,
+    a1: usize,
+    a2: *const libc::c_char,
+) -> &mut Vec<libc::c_char> {
+    // The characters may be in a0.
+    let __s = ::std::slice::from_raw_parts(a2, libc::strlen(a2)).to_vec();
+    a0.insert_chars(a1, &__s);
+    a0
+}
+
+fn f76(a0: &mut Vec<libc::c_char>, a1: usize) {
+    a0.reserve((a1 + 1).saturating_sub(a0.len()))
+}
+
+fn f77(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0 != a1
+}
+
+fn f78(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0.compare_chars(a1.chars()).is_lt()
+}
+
+fn f79(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0.compare_chars(a1.chars()).is_gt()
+}
+
+fn f80(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0.compare_chars(a1.chars()).is_le()
+}
+
+fn f81(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
+    a0.compare_chars(a1.chars()).is_ge()
+}
+
+fn f82(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> StrongOrdering {
+    StrongOrdering::from(a0.compare_chars(a1.chars()))
+}
+
+unsafe fn f83(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> StrongOrdering {
+    StrongOrdering::from(
+        a0.compare_chars(&::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec()),
+    )
 }

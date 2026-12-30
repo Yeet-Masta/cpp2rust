@@ -22,3 +22,11 @@ fn f2<T1>(a0: *mut T1) -> *mut T1 {
 fn f3<T1>(a0: *mut T1) -> *mut T1 {
     a0
 }
+
+fn t3() -> StringHash {
+    StringHash
+}
+
+fn f4(a0: &StringHash, a1: &Vec<libc::c_char>) -> usize {
+    StringHash::hash(a1)
+}

@@ -17,6 +17,7 @@
 #endif
 
 #include <llvm/Support/CommandLine.h>
+#include <llvm/Support/PrettyStackTrace.h>
 
 #include "cpp2rust_lib.h"
 #include "logging.h"
@@ -117,6 +118,7 @@ static bool ResolveRulesDir() {
 }
 
 int main(int argc, char *argv[]) {
+  llvm::EnablePrettyStackTrace();
   llvm::cl::HideUnrelatedOptions(cpp2rust_cmdargs);
   llvm::cl::ParseCommandLineOptions(argc, argv);
 

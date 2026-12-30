@@ -65,7 +65,8 @@ static std::string NormalizeType(std::string type) {
 // it.
 bool ConverterRefCount::NeedsMutAccess(const clang::CXXMethodDecl *method,
                                        clang::QualType base_type) {
-  return !method->isConst() && (IsBoxedType(base_type) || method->isVirtual());
+  return !method->isConst() &&
+         (IsBoxedType(base_type) || IsTraitMethod(method));
 }
 
 // Whether `expr` is an array field whose elements are accessed through
@@ -680,7 +681,7 @@ bool ConverterRefCount::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
   if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     return false;
   }
-  return llvm::all_of(decl->fields(), [&](const clang::FieldDecl *field) {
+  return llvm::all_of(GetAllFields(decl), [&](const clang::FieldDecl *field) {
     return TypeIsCopyable(field->getType());
   });
 }
@@ -694,6 +695,113 @@ void ConverterRefCount::ConvertDefaultValue(
     const clang::CXXRecordDecl *decl, const clang::CXXConstructorDecl *ctor) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
   Converter::ConvertDefaultValue(decl, ctor);
+}
+
+std::string
+ConverterRefCount::ConvertUpcast(std::string ptr, clang::QualType type,
+                                 llvm::ArrayRef<clang::FieldDecl *> path) {
+  std::string base = "__p";
+  for (auto *field : path) {
+    base = std::format("field_ptr!({}, {})", base, GetNamedDeclAsString(field));
+  }
+  return std::format("({}).map_non_null(|__p| {})", ptr, base);
+}
+
+std::string
+ConverterRefCount::ConvertDowncast(std::string ptr, clang::QualType type,
+                                   llvm::ArrayRef<clang::FieldDecl *> path,
+                                   bool never_null) {
+  std::string derived = never_null ? std::format("({})", ptr) : "__p";
+  for (auto *field : llvm::reverse(path)) {
+    auto record = GetRecordName(GetRecordOfField(field));
+    derived += std::format(".derived_ptr::<{0}>(offset_of_field!({0}, {1}))",
+                           record, GetNamedDeclAsString(field));
+  }
+  return never_null ? derived
+                    : std::format("({}).map_non_null(|__p| {})", ptr, derived);
+}
+
+std::vector<std::string> ConverterRefCount::GetFunctionPointerParamTypes(
+    const clang::FunctionProtoType *proto) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return Converter::GetFunctionPointerParamTypes(proto);
+}
+
+void ConverterRefCount::EmitVPtrField(const clang::CXXRecordDecl *decl) {
+  // In C++ the pointer may be shared with a base.
+  StrCat(std::format("#[offset(0)] #[byte_size({})]",
+                     ctx_.getTypeSizeInChars(ctx_.VoidPtrTy).getQuantity()));
+  Converter::EmitVPtrField(decl);
+}
+
+std::string ConverterRefCount::ConvertVPtrWrite(const BasePath &path,
+                                                const std::string &value) {
+  std::string object = SelfName();
+  for (auto *field : path) {
+    object = std::format("field!({}, {})", object, GetNamedDeclAsString(field));
+  }
+  return std::format("field!({}, __vptr).write({});", object, value);
+}
+
+std::string ConverterRefCount::ReadVPtr(const std::string &ptr) {
+  return std::format("{}.with(|__s| __s.__vptr).get()", ptr);
+}
+
+std::string ConverterRefCount::CopyPointer(const std::string &ptr) {
+  return ptr + ".clone()";
+}
+
+std::string
+ConverterRefCount::ConvertDeletedObject(const clang::CXXRecordDecl *decl) {
+  std::string destroy;
+  if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
+    destroy =
+        "Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));";
+  }
+  return destroy + "__p.delete();";
+}
+
+std::string ConverterRefCount::ConvertCastResult(const std::string &ptr) {
+  return ptr.empty() ? "None" : std::format("Some(Box::new({}.clone()))", ptr);
+}
+
+const char *ConverterRefCount::GetCastResultType() const {
+  return "Option<Box<dyn ::std::any::Any>>";
+}
+
+std::string ConverterRefCount::ConvertToVoidPointer(const std::string &ptr) {
+  return ptr + ".to_any()";
+}
+
+std::string
+ConverterRefCount::ConvertDynamicCastResult(const std::string &result,
+                                            clang::QualType type) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return std::format("{}.map_or({}, |__r| *__r.downcast().unwrap())", result,
+                     GetDefaultAsString(type));
+}
+
+std::string
+ConverterRefCount::GetGenericPointer(const std::string &type) const {
+  return std::format("Ptr<{}>", type);
+}
+
+const char *ConverterRefCount::GetNullPointer() const { return "Ptr::null()"; }
+
+std::string
+ConverterRefCount::ConvertGenericCastResult(const std::string &result,
+                                            const std::string &type) const {
+  return std::format(
+      "{}.map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<{}>>().unwrap())",
+      result, type);
+}
+
+std::string
+ConverterRefCount::ConvertToVPtrBase(const std::string &ptr,
+                                     const clang::CXXRecordDecl *decl,
+                                     const BasePath &path) {
+  return path.empty() ? ptr + ".clone()"
+                      : Converter::ConvertToVPtrBase(ptr, decl, path);
 }
 
 void ConverterRefCount::EmitNullPointer() {
@@ -791,9 +899,7 @@ static std::vector<uint64_t> GetArrayLengths(const clang::ASTContext &ctx,
 
 bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
   // The C offset of the field, which locates it for pointers to it.
-  const auto &layout = ctx_.getASTRecordLayout(decl->getParent());
-  StrCat(std::format("#[offset({})]",
-                     layout.getFieldOffset(decl->getFieldIndex()) / 8));
+  StrCat(std::format("#[offset({})]", GetFieldByteOffset(decl)));
   // Only arithmetic types have the same size in Rust as in C.
   auto type = decl->getType().getCanonicalType();
   if (!type->isIntegerType() &&
@@ -1725,6 +1831,7 @@ void ConverterRefCount::ConvertUnionMemberAccessor(clang::MemberExpr *expr) {
 }
 
 bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
+  ResolveBaseObject(expr);
   auto *member = expr->getMemberDecl();
   if (!member->isCXXInstanceMember()) {
     ConvertDeclRefValue(expr, member);
@@ -1757,7 +1864,8 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
       method && !known) {
     if (IsMethodOnPtr(method)) {
       SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-      StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
+      StrCat(GetUFCSName(method), token::kDoubleColon,
+             GetCalledMethodName(method, expr));
       MarkFresh();
       return false;
     }
@@ -2036,6 +2144,8 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     } else if (pointee) {
       StrCat(ConvertScalarCast(ToString(expr->getInitializer()),
                                expr->getAllocatedType(), *pointee));
+    } else if (expr->getAllocatedType()->isRecordType()) {
+      StrCat(ConvertFreshRValue(expr->getInitializer()));
     } else {
       Convert(expr->getInitializer());
     }
@@ -2057,6 +2167,9 @@ std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
 }
 
 bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
+  if (ConvertVirtualDelete(expr)) {
+    return false;
+  }
   if (!TypeNeedsDestruction(expr->getDestroyedType())) {
     Convert(expr->getArgument());
     StrCat(".delete()");
@@ -2106,14 +2219,6 @@ void ConverterRefCount::ConvertArrayCXXConstructExpr(
   Convert(GetElementConstruct(expr));
 }
 
-std::string ConverterRefCount::ConvertStream(clang::Expr *expr) {
-  return ConvertPointer(expr);
-}
-
-std::string ConverterRefCount::GetCStrBytes(std::string_view ptr) const {
-  return std::format("&({}).to_c_u8_bytes()", ptr);
-}
-
 bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
     auto *source = expr->getArg(0)->IgnoreImplicit();
@@ -2156,7 +2261,9 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
 
   if (IsRValueConvertingConstructor(ctor) ||
       (ctor->isMoveConstructor() && !IsUserDefinedDecl(ctor->getParent()))) {
-    StrCat(ConvertLValue(expr->getArg(0)));
+    StrCat(ctor->isMoveConstructor() && ctor->isTrivial()
+               ? ConvertFreshRValue(expr->getArg(0))
+               : ConvertLValue(expr->getArg(0)));
     return false;
   }
 
@@ -2369,8 +2476,14 @@ ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
 
 std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
                                                    clang::Expr *expr) {
+  auto *temporary = expr->IgnoreImpCasts();
+  bool binds_temporary =
+      qual_type->isReferenceType() &&
+      llvm::isa<clang::MaterializeTemporaryExpr>(temporary) &&
+      !IsExtendedTemporary(temporary);
   if (auto lambda = clang::dyn_cast<clang::LambdaExpr>(
-          expr->IgnoreUnlessSpelledInSource())) {
+          expr->IgnoreUnlessSpelledInSource());
+      lambda && !binds_temporary) {
     Buffer buf(*this);
     VisitLambdaExpr(lambda);
     return std::move(buf).str();
@@ -3444,7 +3557,8 @@ std::string ConverterRefCount::ConvertPointerToArg(clang::Expr *arg,
   }
   if (index.empty()) {
     PushExprKind push(*this, ExprKind::Object);
-    return ConvertPointerReceiver(arg, {}, std::nullopt);
+    // A variable that holds the pointer keeps it.
+    return MakeFresh(ConvertPointerReceiver(arg, {}, std::nullopt));
   }
   PushConversionKind push(*this, ConversionKind::Unboxed);
   auto elems = ConvertObject(arg, ObjectShape::Element);

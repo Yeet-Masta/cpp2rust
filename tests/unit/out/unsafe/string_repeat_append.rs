@@ -388,10 +388,9 @@ unsafe fn main_0() -> i32 {
         })
     );
     {
-        (own).splice(
-            (0_usize)..(0_usize) + (1_usize),
-            ::std::slice::from_raw_parts(((own).as_ptr().offset((2) as isize)), (2_usize)).to_vec(),
-        );
+        let __s =
+            ::std::slice::from_raw_parts(((own).as_ptr().offset((2) as isize)), (2_usize)).to_vec();
+        (own).replace_chars((0_usize), (1_usize), &__s);
     };
     assert!(
         ((own) == {

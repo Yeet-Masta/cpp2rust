@@ -14,12 +14,30 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         destroyed.extend(data.fields.members());
     }
     destroyed.reverse();
+    let virtual_delete = input
+        .attrs
+        .iter()
+        .any(|attr| attr.path().is_ident("virtual_delete"));
+    let delete = match (virtual_delete, is_unsafe) {
+        (false, _) => quote!(),
+        (true, true) => quote! {
+            unsafe fn delete_object(this: *mut Self) {
+                unsafe { Self::delete_virtual(this) }
+            }
+        },
+        (true, false) => quote! {
+            fn delete_object(this: ::libcc2rs::Ptr<Self>) {
+                Self::delete_virtual(this)
+            }
+        },
+    };
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
                 unsafe fn destroy(this: ::libcc2rs::LvalueRefUnsafe<Self>) {
                     #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#destroyed)) };)*
                 }
+                #delete
             }
         }
     } else {
@@ -33,6 +51,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                 fn destroy(#this: ::libcc2rs::LvalueRef<Self>) {
                     #(::libcc2rs::Destructible::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #destroyed)));)*
                 }
+                #delete
             }
         }
     };

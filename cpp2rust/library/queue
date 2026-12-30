@@ -1,0 +1,144 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [queue], [priority.queue].
+#ifndef CPP2RUST_LIBRARY_QUEUE
+#define CPP2RUST_LIBRARY_QUEUE
+
+#include <algorithm>
+#include <bits/cpp2rust_container.h>
+#include <deque>
+#include <vector>
+
+// Not a system header, even if one includes it.
+# 16 "queue"
+namespace std {
+template <class T, class Container = deque<T>> class queue {
+public:
+  typedef typename Container::value_type value_type;
+  typedef typename Container::size_type size_type;
+  typedef typename Container::reference reference;
+  typedef typename Container::const_reference const_reference;
+  typedef Container container_type;
+#if __cplusplus >= 201703L
+  typedef reference __emplaced;
+#else
+  typedef void __emplaced;
+#endif
+
+  queue() : c() {}
+  explicit queue(const Container &container) : c(container) {}
+  explicit queue(Container &&container) : c(std::move(container)) {}
+
+  bool empty() const { return c.empty(); }
+  size_type size() const { return c.size(); }
+  reference front() { return c.front(); }
+  const_reference front() const { return c.front(); }
+  reference back() { return c.back(); }
+  const_reference back() const { return c.back(); }
+  void push(const T &value) { c.push_back(value); }
+  void push(T &&value) { c.push_back(std::move(value)); }
+  template <class... Args> __emplaced emplace(Args &&...args) {
+    return static_cast<__emplaced>(c.emplace_back(std::forward<Args>(args)...));
+  }
+  void pop() { c.pop_front(); }
+  void swap(queue &other) { c.swap(other.c); }
+
+  const Container &__container() const { return c; }
+
+protected:
+  Container c;
+};
+
+template <class T, class C>
+bool operator==(const queue<T, C> &a, const queue<T, C> &b) {
+  return a.__container() == b.__container();
+}
+template <class T, class C>
+bool operator<(const queue<T, C> &a, const queue<T, C> &b) {
+  return a.__container() < b.__container();
+}
+#if __cplusplus < 202002L
+template <class T, class C>
+bool operator!=(const queue<T, C> &a, const queue<T, C> &b) {
+  return !(a == b);
+}
+#endif
+template <class T, class C> void swap(queue<T, C> &a, queue<T, C> &b) {
+  a.swap(b);
+}
+
+template <class T, class Container = vector<T>,
+          class Compare = less<typename Container::value_type>>
+class priority_queue {
+public:
+  typedef typename Container::value_type value_type;
+  typedef typename Container::size_type size_type;
+  typedef typename Container::reference reference;
+  typedef typename Container::const_reference const_reference;
+  typedef Container container_type;
+  typedef Compare value_compare;
+
+  priority_queue() : c(), comp() {}
+  explicit priority_queue(const Compare &compare) : c(), comp(compare) {}
+  priority_queue(const Compare &compare, const Container &container)
+      : c(container), comp(compare) {
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+  priority_queue(const Compare &compare, Container &&container)
+      : c(std::move(container)), comp(compare) {
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  priority_queue(It first, It last, const Compare &compare = Compare())
+      : c(), comp(compare) {
+    while (first != last) {
+      c.push_back(*first);
+      ++first;
+    }
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+
+  bool empty() const { return c.empty(); }
+  size_type size() const { return c.size(); }
+  const_reference top() const { return c.front(); }
+  void push(const T &value) {
+    c.push_back(value);
+    std::push_heap(c.begin(), c.end(), comp);
+  }
+  void push(T &&value) {
+    c.push_back(std::move(value));
+    std::push_heap(c.begin(), c.end(), comp);
+  }
+  template <class... Args> void emplace(Args &&...args) {
+    c.emplace_back(std::forward<Args>(args)...);
+    std::push_heap(c.begin(), c.end(), comp);
+  }
+  void pop() {
+    std::pop_heap(c.begin(), c.end(), comp);
+    c.pop_back();
+  }
+  void swap(priority_queue &other) {
+    c.swap(other.c);
+    std::swap(comp, other.comp);
+  }
+
+protected:
+  Container c;
+  Compare comp;
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class Compare, class Container>
+priority_queue(Compare, Container)
+    -> priority_queue<typename Container::value_type, Container, Compare>;
+#endif
+
+template <class T, class C, class P>
+void swap(priority_queue<T, C, P> &a, priority_queue<T, C, P> &b) {
+  a.swap(b);
+}
+} // namespace std
+
+#endif

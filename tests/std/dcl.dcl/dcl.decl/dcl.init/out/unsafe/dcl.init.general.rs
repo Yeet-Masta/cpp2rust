@@ -174,8 +174,9 @@ pub unsafe fn test_15() {
         <p6_2_zero_initialized_class_Outer>::default();
     check_14(LvalueRef::bind(&value_outer));
     let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
-        (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
-            as *mut p6_2_zero_initialized_class_Outer);
+        (Box::leak(Box::<p6_2_zero_initialized_class_Outer>::new(
+            <p6_2_zero_initialized_class_Outer>::default(),
+        )) as *mut p6_2_zero_initialized_class_Outer);
     check_14(LvalueRef::bind(&(*heap_outer)));
     {
         let __p = heap_outer;
@@ -477,9 +478,11 @@ pub unsafe fn test_24() {
         <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
     assert!(((value.zeroed) == (0)));
     assert!(((value.five) == (5)));
-    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = (Box::leak(
-        Box::new(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default()),
-    )
+    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = (Box::leak(Box::<
+        p9_1_2_zero_then_default_initialized_WithDefaultMember,
+    >::new(
+        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default(),
+    ))
         as *mut p9_1_2_zero_then_default_initialized_WithDefaultMember);
     assert!((((*heap).zeroed) == (0)));
     assert!((((*heap).five) == (5)));
@@ -494,7 +497,9 @@ pub unsafe fn test_24() {
     assert!(((holder.number) == (0)));
     assert!(((holder.member.untouched) == (0)));
     let mut heap_holder: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
-        (Box::leak(Box::new(
+        (Box::leak(Box::<
+            p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone,
+        >::new(
             <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default(),
         )) as *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone);
     assert!((((*heap_holder).number) == (0)));

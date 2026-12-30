@@ -155,7 +155,7 @@ pub struct Owner {
     pub data: CxxVector<i32>,
     pub n: i32,
     pub arr: [i32; 2],
-    pub p: Option<Box<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Owner {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
@@ -171,7 +171,7 @@ impl Owner {
         Constructor::construct((&raw mut (*this).data), ());
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).arr).write([0_i32; 2]);
-        (&raw mut (*this).p).write(None);
+        (&raw mut (*this).p).write(UniquePtr::default());
     }
 }
 #[repr(C)]
@@ -180,12 +180,12 @@ impl Owner {
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-pub struct Copyable {
+pub struct Copyable_ {
     pub data: CxxVector<i32>,
 }
-impl Copyable {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Copyable>) {
-        let _a0 = (_a0.as_ptr() as *mut Copyable);
+impl Copyable_ {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Copyable_>) {
+        let _a0 = (_a0.as_ptr() as *mut Copyable_);
         Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -200,13 +200,13 @@ impl Copyable {
 pub struct Holder {
     pub inner: Inner,
     pub e: Explicit,
-    pub p: Option<Box<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).inner).write(Inner { x: v });
         Explicit::constructor_1(&raw mut (*this).e, v);
-        (&raw mut (*this).p).write(None);
+        (&raw mut (*this).p).write(UniquePtr::default());
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
@@ -623,48 +623,26 @@ unsafe fn main_0() -> i32 {
     o1.n = 5;
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
-    {
-        let mut __tmp_1 = { (Box::leak(Box::new(7)) as *mut i32) };
-        o1.p = if (__tmp_1).is_null() {
-            None
-        } else {
-            Some(Box::from_raw((__tmp_1)))
-        }
-    };
+    UniquePtr::reset(
+        (&mut o1.p).bind_lvalue(),
+        (Box::leak(Box::new(7)) as *mut i32),
+    );
     object!(o2, Owner::constructor_3(RvalueRef::bind(&mut o1)));
     assert!(
         (((((o2.n) == (5)) && (((o2.data).size()) == (1_usize)))
             && ((o2.arr[(1) as usize]) == (6)))
-            && ((*(o2.p)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (7)))
+            && ((*(o2.p).get()) == (7)))
     );
-    assert!(
-        (((o1.data).empty())
-            && (((o1.p)
-                .as_deref_mut()
-                .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            .is_null()))
-    );
+    assert!((((o1.data).empty()) && (((o1.p).get()).is_null())));
     object!(o3, Owner::constructor_1());
     assign!(o3 = RvalueRef(o2));
     assert!(
         (((((o3.n) == (5)) && ((*(o3.data).element((0_usize))) == (5)))
             && ((o3.arr[(0) as usize]) == (5)))
-            && ((*(o3.p)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (7)))
+            && ((*(o3.p).get()) == (7)))
     );
-    assert!(
-        (((o2.data).empty())
-            && (((o2.p)
-                .as_deref_mut()
-                .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            .is_null()))
-    );
-    object!(c1, (Copyable), |c1| {
+    assert!((((o2.data).empty()) && (((o2.p).get()).is_null())));
+    object!(c1, (Copyable_), |c1| {
         Constructor::construct(
             (&raw mut (*c1).data),
             (
@@ -673,47 +651,30 @@ unsafe fn main_0() -> i32 {
             ),
         );
     });
-    let mut c2: Copyable = c1.clone();
+    let mut c2: Copyable_ = c1.clone();
     let _dtor_c2 = DestroyGuard::new(&raw mut c2);
-    object!(c3, Copyable::constructor_3(RvalueRef::bind(&mut c1)));
+    object!(c3, Copyable_::constructor_3(RvalueRef::bind(&mut c1)));
     assert!(((((c2.data).size()) == (2_usize)) && (((c3.data).size()) == (2_usize))));
     assert!(((c1.data).empty()));
-    object!(c4, Copyable::constructor_1());
+    object!(c4, Copyable_::constructor_1());
     assign!(c4 = RvalueRef(c3));
     assert!((((*(c4.data).element((1_usize))) == (2)) && ((c3.data).empty())));
     object!(h1, Holder::constructor_1(4));
-    {
-        let mut __tmp_2 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if (__tmp_2).is_null() {
-            None
-        } else {
-            Some(Box::from_raw((__tmp_2)))
-        }
-    };
+    UniquePtr::reset(
+        (&mut h1.p).bind_lvalue(),
+        (Box::leak(Box::new(9)) as *mut i32),
+    );
     object!(h2, Holder::constructor_4(RvalueRef::bind(&mut h1)));
     assert!(
-        (((((h2.inner.x) == (4)) && ((h2.e.v) == (4)))
-            && ((*(h2.p)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (9)))
-            && (((h1.p)
-                .as_deref_mut()
-                .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            .is_null()))
+        (((((h2.inner.x) == (4)) && ((h2.e.v) == (4))) && ((*(h2.p).get()) == (9)))
+            && (((h1.p).get()).is_null()))
     );
     object!(h3, Holder::constructor_1(1));
     assign!(h3 = RvalueRef(h2));
     assert!(
         (((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))
-            && ((*(h3.p)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (9)))
-            && (((h2.p)
-                .as_deref_mut()
-                .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            .is_null()))
+            && ((*(h3.p).get()) == (9)))
+            && (((h2.p).get()).is_null()))
     );
     object!(t1, HasSeesThis::constructor_1());
     object!(t2, HasSeesThis::constructor_1());

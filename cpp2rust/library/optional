@@ -1,0 +1,203 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [optional]: the value is on the heap, as both models represent pointers to
+// objects, but not storage without an object.
+#ifndef CPP2RUST_LIBRARY_OPTIONAL
+#define CPP2RUST_LIBRARY_OPTIONAL
+
+#include <compare>
+#include <cstdlib>
+#include <initializer_list>
+#include <type_traits>
+#include <utility>
+
+// Not a system header, even if one includes it.
+# 18 "optional"
+namespace std {
+struct nullopt_t {
+  explicit constexpr nullopt_t(int) {}
+};
+
+inline constexpr nullopt_t nullopt{0};
+
+template <class T> class optional;
+
+template <class T> struct cpp2rust_is_optional : false_type {};
+template <class T> struct cpp2rust_is_optional<optional<T>> : true_type {};
+
+template <class T> class optional {
+public:
+  using value_type = T;
+
+  optional() noexcept : value_(nullptr) {}
+  optional(nullopt_t) noexcept : value_(nullptr) {}
+  optional(const optional &other) : value_(nullptr) {
+    if (other.value_ != nullptr) {
+      value_ = new T(*other.value_);
+    }
+  }
+  optional(optional &&other) : value_(nullptr) {
+    if (other.value_ != nullptr) {
+      value_ = new T(std::move(*other.value_));
+    }
+  }
+  template <class U,
+            enable_if_t<is_constructible_v<T, U &&> &&
+                            !is_same_v<remove_cvref_t<U>, optional> &&
+                            !is_same_v<remove_cvref_t<U>, in_place_t> &&
+                            !is_same_v<remove_cvref_t<U>, nullopt_t> &&
+                            !cpp2rust_is_optional<remove_cvref_t<U>>::value,
+                        int> = 0>
+  explicit(!is_convertible_v<U &&, T>) optional(U &&value)
+      : value_(new T(std::forward<U>(value))) {}
+  template <class U,
+            enable_if_t<!is_same_v<T, U> && is_constructible_v<T, const U &>,
+                        int> = 0>
+  explicit(!is_convertible_v<const U &, T>) optional(const optional<U> &other)
+      : value_(nullptr) {
+    if (other.has_value()) {
+      value_ = new T(*other);
+    }
+  }
+  template <class... Args>
+  explicit optional(in_place_t, Args &&...args)
+      : value_(new T(std::forward<Args>(args)...)) {}
+  ~optional() { delete value_; }
+
+  optional &operator=(nullopt_t) noexcept {
+    reset();
+    return *this;
+  }
+  optional &operator=(const optional &other) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.value_ == nullptr) {
+      reset();
+    } else if (value_ != nullptr) {
+      *value_ = *other.value_;
+    } else {
+      value_ = new T(*other.value_);
+    }
+    return *this;
+  }
+  optional &operator=(optional &&other) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.value_ == nullptr) {
+      reset();
+    } else if (value_ != nullptr) {
+      *value_ = std::move(*other.value_);
+    } else {
+      value_ = new T(std::move(*other.value_));
+    }
+    return *this;
+  }
+  template <class U = T,
+            enable_if_t<!is_same_v<remove_cvref_t<U>, optional> &&
+                            !cpp2rust_is_optional<remove_cvref_t<U>>::value &&
+                            is_constructible_v<T, U> && is_assignable_v<T &, U>,
+                        int> = 0>
+  optional &operator=(U &&value) {
+    if (value_ != nullptr) {
+      *value_ = std::forward<U>(value);
+    } else {
+      value_ = new T(std::forward<U>(value));
+    }
+    return *this;
+  }
+
+  template <class... Args> T &emplace(Args &&...args) {
+    reset();
+    value_ = new T(std::forward<Args>(args)...);
+    return *value_;
+  }
+  void swap(optional &other) noexcept {
+    T *value = value_;
+    value_ = other.value_;
+    other.value_ = value;
+  }
+  void reset() noexcept {
+    delete value_;
+    value_ = nullptr;
+  }
+
+  const T *operator->() const noexcept { return value_; }
+  T *operator->() noexcept { return value_; }
+  const T &operator*() const & noexcept { return *value_; }
+  T &operator*() & noexcept { return *value_; }
+  T &&operator*() && noexcept { return std::move(*value_); }
+  explicit operator bool() const noexcept { return value_ != nullptr; }
+  bool has_value() const noexcept { return value_ != nullptr; }
+  const T &value() const & {
+    check();
+    return *value_;
+  }
+  T &value() & {
+    check();
+    return *value_;
+  }
+  T &&value() && {
+    check();
+    return std::move(*value_);
+  }
+  template <class U = remove_cv_t<T>> T value_or(U &&other) const & {
+    if (value_ != nullptr) {
+      return *value_;
+    }
+    return static_cast<T>(std::forward<U>(other));
+  }
+  template <class U = remove_cv_t<T>> T value_or(U &&other) && {
+    if (value_ != nullptr) {
+      return std::move(*value_);
+    }
+    return static_cast<T>(std::forward<U>(other));
+  }
+
+private:
+  void check() const {
+    if (value_ == nullptr) {
+      abort();
+    }
+  }
+
+  T *value_;
+};
+
+template <class T> optional(T) -> optional<T>;
+
+template <class T, class U>
+bool operator==(const optional<T> &a, const optional<U> &b) {
+  if (a.has_value() != b.has_value()) {
+    return false;
+  }
+  return !a.has_value() || *a == *b;
+}
+template <class T, class U>
+bool operator<(const optional<T> &a, const optional<U> &b) {
+  return b.has_value() && (!a.has_value() || *a < *b);
+}
+template <class T> bool operator==(const optional<T> &a, nullopt_t) noexcept {
+  return !a.has_value();
+}
+template <class T, class U,
+          enable_if_t<!cpp2rust_is_optional<U>::value, int> = 0>
+bool operator==(const optional<T> &a, const U &b) {
+  return a.has_value() && *a == b;
+}
+
+template <class T> void swap(optional<T> &a, optional<T> &b) noexcept {
+  a.swap(b);
+}
+template <class T> optional<decay_t<T>> make_optional(T &&value) {
+  return optional<decay_t<T>>(std::forward<T>(value));
+}
+template <class T, class... Args> optional<T> make_optional(Args &&...args) {
+  return optional<T>(in_place, std::forward<Args>(args)...);
+}
+} // namespace std
+
+#endif

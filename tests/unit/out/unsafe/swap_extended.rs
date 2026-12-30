@@ -30,13 +30,34 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", x,);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((x));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     let mut a: i32 = 1;
     let mut b: i32 = identity_0(a);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", b,);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((b));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     let mut c: i32 = 2;
     let mut p: *mut i32 = (&mut c as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*p),);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((*p));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     let mut d: i32 = 3;
     let mut e: i32 = 4;
     swap_by_ptr_1((&mut d as *mut i32), (&mut e as *mut i32));
@@ -44,7 +65,14 @@ unsafe fn main_0() -> i32 {
     let mut g: i32 = 5;
     swap_by_ref_2(LvalueRef::bind(&mut f), LvalueRef::bind(&mut g));
     let mut h: *mut i32 = (Box::leak(Box::new(6)) as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*h),);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((*h));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     {
         let __p = h;
         if !__p.is_null() {
@@ -52,12 +80,24 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut i: *mut i32 = Box::leak(Box::new([7, 8, 0_i32])).as_mut_ptr();
-    write!(
-        (*libcc2rs::cout_unsafe()),
-        "{:} {:}\n",
-        (*i.offset((0) as isize)),
-        (*i.offset((1) as isize)),
-    );
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put((*i.offset((0) as isize)));
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put((*i.offset((1) as isize)));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     {
         let __p = i;
         if !__p.is_null() {
@@ -84,18 +124,28 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut (*(Box::leak(Box::new(9)) as *mut i32).offset((0) as isize))),
         LvalueRef::bind(&mut (*(Box::leak(Box::new(10)) as *mut i32).offset((0) as isize))),
     );
-    let mut j: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(11)) as *mut i32)));
+    let mut j: UniquePtr<i32> = UniquePtr::new((Box::leak(Box::new(11)) as *mut i32));
     let _dtor_j = DestroyGuard::new(&raw mut j);
-    let mut k: *mut i32 = (j)
-        .as_deref_mut()
-        .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
-    let mut l: Option<Box<i32>> = Some(new_object::<i32, _, _>(11));
+    let mut k: *mut i32 = (j).get();
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((*k));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    let mut l: UniquePtr<i32> = UniquePtr::<i32>::make(11);
     let _dtor_l = DestroyGuard::new(&raw mut l);
-    let mut m: *mut i32 = (l)
-        .as_deref_mut()
-        .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*m),);
+    let mut m: *mut i32 = (l).get();
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((*m));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     assert!(((c) == (2)));
     return 0;
 }

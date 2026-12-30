@@ -63,6 +63,17 @@ private:
   std::vector<RuleRegistry::RequirementImpl> requirements_;
 };
 
+// Collects the classes with virtual methods of a translation unit. The
+// translation of a class depends on the classes derived from it, which may be
+// in other translation units.
+class HierarchyAction : public clang::ASTFrontendAction {
+public:
+  std::unique_ptr<clang::ASTConsumer>
+  CreateASTConsumer(clang::CompilerInstance &, llvm::StringRef) override {
+    return std::make_unique<HierarchyConsumer>();
+  }
+};
+
 class FrontendActionFactory : public clang::tooling::FrontendActionFactory {
 public:
   explicit FrontendActionFactory(std::string &rs_code, Model model,

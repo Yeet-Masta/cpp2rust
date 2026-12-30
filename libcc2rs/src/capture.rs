@@ -33,6 +33,13 @@ use crate::reinterpret::ByteRepr;
 // The C++ destructor of a type, in the refcount model.
 pub trait Destructible: ByteRepr + Sized {
     fn destroy(this: crate::LvalueRef<Self>);
+
+    // The C++ `delete this`. A class with a virtual destructor deletes the
+    // object that `this` is a base of.
+    fn delete_object(this: Ptr<Self>) {
+        Self::destroy(crate::LvalueRef::bind(this.clone()));
+        this.delete();
+    }
 }
 
 // The C++ destructor of a type, in the unsafe model.
@@ -40,6 +47,17 @@ pub trait DestructibleUnsafe: Sized {
     /// # Safety
     /// `self` must be a live value.
     unsafe fn destroy(this: crate::LvalueRefUnsafe<Self>);
+
+    /// The C++ `delete this`. A class with a virtual destructor deletes the
+    /// object that `this` is a base of.
+    /// # Safety
+    /// `this` must point to a live object made with `new`.
+    unsafe fn delete_object(this: *mut Self) {
+        unsafe {
+            Self::destroy(crate::LvalueRefUnsafe::bind(this));
+            drop(Box::from_raw(this));
+        }
+    }
 }
 
 pub trait TriviallyDestructible: Destructible {}
@@ -67,6 +85,30 @@ macro_rules! impl_destructible_unsafe_fn {
         impl<R, $($arg),*> DestructibleUnsafe for Option<unsafe fn($($arg),*) -> R> {
             unsafe fn destroy(_this: crate::LvalueRefUnsafe<Self>) {}
         }
+        impl<R, $($arg),*> TriviallyDestructibleUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R, $($arg),*> crate::MoveAssignableUnsafe for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn move_assign(
+                this: crate::LvalueRefUnsafe<Self>,
+                src: crate::RvalueRefUnsafe<Self>,
+            ) -> crate::LvalueRefUnsafe<Self> {
+                unsafe { *this.as_ptr() = *src.as_ptr() };
+                this
+            }
+        }
+        impl<R, $($arg),*> crate::CopyAssignableUnsafe for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn copy_assign(
+                this: crate::LvalueRefUnsafe<Self>,
+                src: crate::LvalueRefUnsafe<crate::Const<Self>>,
+            ) -> crate::LvalueRefUnsafe<Self> {
+                unsafe { *this.as_ptr() = *src.as_const_ptr() };
+                this
+            }
+        }
+        impl<R, $($arg),*> crate::constructor::TriviallyMoveAssignableUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R, $($arg),*> crate::constructor::TriviallyCopyAssignableUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
     };
 }
 

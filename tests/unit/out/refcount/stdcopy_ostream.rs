@@ -6,6 +6,66 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_ostream_iterator_char__char__std_char_traits_char__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    stream_: Ptr<Stream>,
+    #[offset(8)]
+    #[byte_size(8)]
+    delimiter_: Ptr<i8>,
+}
+impl std_ostream_iterator_char__char__std_char_traits_char__ {
+    pub fn constructor_1(this: Ptr<Self>, stream: LvalueRef<Stream>) {
+        let stream = stream.as_pointer();
+        field!(this, stream_).write((stream).clone());
+        field!(this, delimiter_).write(Ptr::<i8>::null());
+    }
+    pub fn operator_assign_3(
+        this: LvalueRef<Self>,
+        value: LvalueRef<Const<i8>>,
+    ) -> LvalueRef<std_ostream_iterator_char__char__std_char_traits_char__> {
+        let this = this.as_pointer();
+        let value = value.const_cast();
+        {
+            let mut __tmp_0 = { (value.read()) };
+            this.with(|__s| __s.stream_.clone())
+                .with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+        };
+        if !((this.with(|__s| __s.delimiter_.clone())).is_null()) {
+            {
+                let mut __tmp_1 = { this.with(|__s| __s.delimiter_.clone()) };
+                let __bytes = (__tmp_1).to_c_u8_bytes();
+                this.with(|__s| __s.stream_.clone())
+                    .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            };
+        }
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn operator_deref(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std_ostream_iterator_char__char__std_char_traits_char__> {
+        let this = this.as_pointer();
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn operator_inc_5(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std_ostream_iterator_char__char__std_char_traits_char__> {
+        let this = this.as_pointer();
+        return LvalueRef::bind((this).clone());
+    }
+}
+impl IteratorTraits for std_ostream_iterator_char__char__std_char_traits_char__ {
+    type DifferenceType = ();
+    type ValueType = ();
+    type Pointer = ();
+    type Reference = ();
+    type IteratorCategory = OutputIteratorTag;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -21,53 +81,41 @@ fn main_0() -> i32 {
         b"test_stdcopy_ostream\xc3\xa9.txt\0",
     )));
     {
-        let ofs: Value<::std::fs::File> = Rc::new(RefCell::new(
-            (file.decay())
-                .with_c_os_str(|__path| ::std::fs::File::create(__path))
-                .expect("Failed to open file"),
-        ));
+        let ofs: Value<Stream> =
+            Rc::new(RefCell::new((file.decay()).with_c_bytes(|__path| {
+                Stream::from_file(__path, (Stream::BINARY) | Stream::OUT)
+            })));
         let _dtor_ofs = DestroyGuard::new(&ofs);
         {
-            temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_2: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (
+            ({
                 temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(RandomAccessIterator::Vec((str.decay()))))
-                ),
+                    __tmp_2 = Rc::new(RefCell::new(RandomAccessIterator::Vec((str.decay()))))
+                );
                 temporary!(
                     __tmp_3 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                         (str.decay()).to_last()
                     )))
-                ),
-                { (ofs.as_pointer()).bind_lvalue().as_pointer() },
-            ) {
-                (__tmp_0, __tmp_2, mut __tmp_4) => {
-                    let __it = ((__tmp_0).clone()).bind_parameter_object();
-                    let __last = ((__tmp_2).clone()).bind_parameter_object();
-                    let mut __bytes: Vec<u8> = Vec::new();
-                    while NotEqualComparable::is_not_equal(
-                        __it.as_pointer().bind_lvalue_const(),
-                        __last.as_pointer().bind_lvalue_const(),
-                    ) {
-                        let __c: Value<i8> = Rc::new(RefCell::new(0));
-                        let __r: Value<
-                            <RandomAccessIterator<i8> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(Indirection::indirection(
-                            __it.as_pointer().bind_lvalue_const(),
-                        )));
-                        ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
-                        __bytes.push(__c.as_pointer().read() as u8);
-                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                    }
-                    (__tmp_4).with(|__out| {
-                        let mut __out: &::std::fs::File = __out;
-                        __out.write_all(&__bytes)
-                    });
-                    ((__tmp_4).clone())
-                }
-            }
+                );
+                copy_0(
+                    ParameterObject::bind(__tmp_2.as_pointer()),
+                    ParameterObject::bind(__tmp_3.as_pointer()),
+                    {
+                        let __v: Value<std_ostream_iterator_char__char__std_char_traits_char__> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        std_ostream_iterator_char__char__std_char_traits_char__::constructor_1(
+                            __v.as_pointer(),
+                            LvalueRef::bind(ofs.as_pointer()),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                )
+            })
         };
-        write!(ofs.as_pointer(), "{:}", 42,);
+        {
+            (*ofs.borrow_mut()).put((42));
+        };
     }
     let mut f: Ptr<CFile> = match CFile::open(
         &(file.decay()).to_c_u8_bytes(),
@@ -103,5 +151,40 @@ fn main_0() -> i32 {
         }
     };
     return 0;
+}
+pub fn copy_0(
+    first: ParameterObject<RandomAccessIterator<i8>>,
+    last: ParameterObject<RandomAccessIterator<i8>>,
+    out: std_ostream_iterator_char__char__std_char_traits_char__,
+) -> std_ostream_iterator_char__char__std_char_traits_char__ {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    let out: Value<std_ostream_iterator_char__char__std_char_traits_char__> =
+        Rc::new(RefCell::new(out));
+    'loop_: while NotEqualComparable::is_not_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        'for_body: {
+            std_ostream_iterator_char__char__std_char_traits_char__::operator_assign_3(
+                LvalueRef::bind(
+                    ({
+                        std_ostream_iterator_char__char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(out.as_pointer()),
+                        )
+                    })
+                    .as_pointer(),
+                ),
+                LvalueRef::bind(
+                    (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
+                ),
+            );
+            std_ostream_iterator_char__char__std_char_traits_char__::operator_inc_5(
+                LvalueRef::bind(out.as_pointer()),
+            );
+        }
+        PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
+    }
+    return (*out.borrow()).clone();
 }
 pub fn __cpp2rust_init_globals() {}

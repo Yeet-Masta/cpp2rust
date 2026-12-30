@@ -25,20 +25,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>(Point {
-            x: 3,
-            y: 4,
-        }))));
+    let p: Value<UniquePtr<Point>> =
+        Rc::new(RefCell::new(UniquePtr::<Point>::make(Point { x: 3, y: 4 })));
     let _dtor_p = DestroyGuard::new(&p);
     {
-        field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
+        field!(({ (*p.borrow()).get() }), x).with_mut(|__v| *__v = *__v + 10)
     };
-    field!(({ (*p.borrow()).as_pointer() }), y).write(
-        (({ (*p.borrow()).as_pointer() }).with(|__s| __s.x)
-            + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.y)),
+    field!(({ (*p.borrow()).get() }), y).write(
+        (({ (*p.borrow()).get() }).with(|__s| __s.x) + ({ (*p.borrow()).get() }).with(|__s| __s.y)),
     );
-    let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).as_pointer() }).upgrade().deref()) }) });
+    let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).get() }).upgrade().deref()) }) });
     assert!((s == 30));
     return 0;
 }

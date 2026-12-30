@@ -12,22 +12,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut cond: bool = true;
-    let mut os1: Ptr<std::fs::File> = if cond {
+    let mut os1: Ptr<Stream> = if cond {
         (libcc2rs::cout())
     } else {
         (libcc2rs::cerr())
     };
-    write!(os1, "hello\n",);
-    let os2: Ptr<std::fs::File> = if cond {
+    {
+        let __bytes = (Ptr::<i8>::from_string_literal(b"hello\n")).to_c_u8_bytes();
+        os1.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+    };
+    let os2: Ptr<Stream> = if cond {
         (libcc2rs::cout())
     } else {
         (libcc2rs::cerr())
     };
-    write!(os2, "hello\n",);
-    let is: Ptr<std::fs::File> = libcc2rs::cin();
-    assert!((is.with_mut(|__b0| libcc2rs::istream_get(__b0)) == -1_i32));
-    let mut is_ptr: Ptr<std::fs::File> = (libcc2rs::cin());
-    assert!((is_ptr.with_mut(|__b0| libcc2rs::istream_get(__b0)) == -1_i32));
+    {
+        let __bytes = (Ptr::<i8>::from_string_literal(b"hello\n")).to_c_u8_bytes();
+        os2.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+    };
+    let is: Ptr<Stream> = libcc2rs::cin();
+    assert!((is.with_mut(|__v: &mut Stream| __v.get()) == -1_i32));
+    let mut is_ptr: Ptr<Stream> = (libcc2rs::cin());
+    assert!((is_ptr.with_mut(|__v: &mut Stream| __v.get()) == -1_i32));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

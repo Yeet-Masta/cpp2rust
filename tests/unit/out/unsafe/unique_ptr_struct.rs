@@ -26,27 +26,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: Option<Box<Point>> = Some(new_object::<Point, _, _>(Point { x: 3, y: 4 }));
+    let mut p: UniquePtr<Point> = UniquePtr::<Point>::make(Point { x: 3, y: 4 });
     let _dtor_p = DestroyGuard::new(&raw mut p);
-    (*(p)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x += 10;
-    (*(p)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .y = (((*(p)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x) + ((*(p)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .y));
-    let mut s: i32 = sum_0(
-        (*(p)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
-    );
+    (*(p).get()).x += 10;
+    (*(p).get()).y = (((*(p).get()).x) + ((*(p).get()).y));
+    let mut s: i32 = sum_0((*(p).get()));
     assert!(((s) == (30)));
     return 0;
 }

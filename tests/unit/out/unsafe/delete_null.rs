@@ -72,17 +72,11 @@ unsafe fn main_0() -> i32 {
     {
         let __p = c2;
         if !__p.is_null() {
-            for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                / ::std::mem::size_of::<Counter>())
-                .rev()
-            {
+            let __n = libcc2rs::take_array_length(__p);
+            for __i in (0..__n).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Counter>(),
-            )))
+            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(__p, __n)))
         }
     };
     let mut r1: *mut Reader = std::ptr::null_mut();
@@ -97,17 +91,11 @@ unsafe fn main_0() -> i32 {
     {
         let __p = r2;
         if !__p.is_null() {
-            for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                / ::std::mem::size_of::<Reader>())
-                .rev()
-            {
+            let __n = libcc2rs::take_array_length(__p);
+            for __i in (0..__n).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Reader>(),
-            )))
+            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(__p, __n)))
         }
     };
     let mut w1: *mut Wrapper = std::ptr::null_mut();
@@ -122,17 +110,11 @@ unsafe fn main_0() -> i32 {
     {
         let __p = w2;
         if !__p.is_null() {
-            for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                / ::std::mem::size_of::<Wrapper>())
-                .rev()
-            {
+            let __n = libcc2rs::take_array_length(__p);
+            for __i in (0..__n).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Wrapper>(),
-            )))
+            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(__p, __n)))
         }
     };
     {
@@ -145,17 +127,11 @@ unsafe fn main_0() -> i32 {
     {
         let __p = get_null_3();
         if !__p.is_null() {
-            for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                / ::std::mem::size_of::<Reader>())
-                .rev()
-            {
+            let __n = libcc2rs::take_array_length(__p);
+            for __i in (0..__n).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Reader>(),
-            )))
+            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(__p, __n)))
         }
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) == (0)));

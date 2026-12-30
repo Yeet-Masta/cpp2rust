@@ -38,7 +38,7 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Result {
+pub struct Result_ {
     pub r: i32,
 }
 #[repr(C)]
@@ -53,10 +53,10 @@ impl Custom {
     pub unsafe fn operator_cmp(
         this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<Custom>>,
-    ) -> Result {
+    ) -> Result_ {
         let this = (this.as_ptr() as *const Custom);
         let o = (o.as_ptr() as *const Custom);
-        return Result {
+        return Result_ {
             r: (((*this).v) - ((*o).v)),
         };
     }
@@ -70,10 +70,13 @@ pub struct Mixed {
     pub v: i32,
 }
 impl Mixed {
-    pub unsafe fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> Result {
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        o: LvalueRef<Const<Mixed>>,
+    ) -> Result_ {
         let this = (this.as_ptr() as *const Mixed);
         let o = (o.as_ptr() as *const Mixed);
-        return Result {
+        return Result_ {
             r: (((*this).v) - ((*o).v)),
         };
     }
@@ -273,7 +276,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: Custom = Custom { v: 5 };
     let mut q: Custom = Custom { v: 2 };
-    let mut r: Result = Custom::operator_cmp(LvalueRef::bind(&raw const p), LvalueRef::bind(&q));
+    let mut r: Result_ = Custom::operator_cmp(LvalueRef::bind(&raw const p), LvalueRef::bind(&q));
     assert!(((r.r) == (3)));
     let mut m: Mixed = Mixed { v: 4 };
     let mut n: Mixed = Mixed { v: 4 };

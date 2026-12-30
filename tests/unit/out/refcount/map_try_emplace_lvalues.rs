@@ -113,23 +113,20 @@ pub fn make_nested_6() -> Nested {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    pub ptr: Option<Value<Temporary>>,
+    pub ptr: UniquePtr<Temporary>,
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(Some(new_object::<Temporary, _, _>(())));
+        field!(this, ptr).write(UniquePtr::<Temporary>::make(()));
     }
     pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(field_ptr!(
-            ({ ((*this.upgrade().deref()).ptr).as_pointer() }),
-            n
-        ));
+        return LvalueRef::bind(field_ptr!(({ ((*this.upgrade().deref()).ptr).get() }), n));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
         field!(this, ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
+            .write(field!(_a0, ptr).with_mut(|__v: &mut UniquePtr<Temporary>| __v.take()));
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -257,15 +254,13 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __args = {
-                (*temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(Some(new_object::<Temporary, _, _>(()))))
-                )
-                .upgrade()
-                .deref())
-                .as_pointer()
+                (*temporary!(__tmp_0 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(()))))
+                    .upgrade()
+                    .deref())
+                .get()
                 .with(|__s| __s.n)
             };
             let (__it, __inserted) = Map::try_emplace(
@@ -1780,16 +1775,15 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_52: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_52: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (*temporary!(
-                                __tmp_52 =
-                                    Rc::new(RefCell::new(Some(new_object::<Temporary, _, _>(()))))
+                                __tmp_52 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
                             )
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .with(|__s| __s.n)
                         };
                         let (__it, __inserted) = Map::try_emplace(
@@ -1814,16 +1808,15 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_53: Value<Option<Value<Nested>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_53: Value<UniquePtr<Nested> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (*temporary!(
-                                __tmp_53 =
-                                    Rc::new(RefCell::new(Some(new_object::<Nested, _, _>(()))))
+                                __tmp_53 = Rc::new(RefCell::new(UniquePtr::<Nested>::make(())))
                             )
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .with(|__s| __s.inner.n)
                         };
                         let (__it, __inserted) = Map::try_emplace(
@@ -1848,19 +1841,17 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_54: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_54: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (array_elem!(
                                 (*temporary!(
                                     __tmp_54 =
-                                        Rc::new(RefCell::new(Some(new_object::<Temporary, _, _>(
-                                            ()
-                                        ))))
+                                        Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
                                 )
                                 .upgrade()
                                 .deref())
-                                .as_pointer(),
+                                .get(),
                                 data,
                                 index.postfix_inc()
                             )
@@ -1888,16 +1879,15 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_55: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_55: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (*temporary!(
-                                __tmp_55 =
-                                    Rc::new(RefCell::new(Some(new_object::<Temporary, _, _>(()))))
+                                __tmp_55 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
                             )
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .with(|__s| __s.n)
                         };
                         let (__it, __inserted) = Map::try_emplace(
@@ -1922,16 +1912,15 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_56: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_56: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (*temporary!(
-                                __tmp_56 =
-                                    Rc::new(RefCell::new(Some(new_object::<Temporary, _, _>(()))))
+                                __tmp_56 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
                             )
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .with(|__s| (__s).n)
                         };
                         let (__it, __inserted) = Map::try_emplace(
@@ -1956,35 +1945,26 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_58: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    temporary!(__tmp_57: Value<Option<Value<Option<Value<Temporary>>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_58: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_57: Value<UniquePtr<UniquePtr<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = {
                             (*(*temporary!(
-                                __tmp_57 = Rc::new(RefCell::new(Some(new_object::<
-                                    Option<Value<Temporary>>,
-                                    _,
-                                    _,
-                                >(
-                                    (
-                                    <RvalueRef<Option<Value<Temporary>>>>::bind(temporary!(
-                                        __tmp_58 = Rc::new(RefCell::new(Some(new_object::<
-                                            Temporary,
-                                            _,
-                                            _,
-                                        >(
-                                            ()
-                                        ))))
-                                    )),
-                                )
-                                ))))
+                                __tmp_57 =
+                                    Rc::new(RefCell::new(UniquePtr::<UniquePtr<Temporary>>::make(
+                                        (<RvalueRef<UniquePtr<Temporary>>>::bind(temporary!(
+                                            __tmp_58 = Rc::new(RefCell::new(
+                                                UniquePtr::<Temporary>::make(())
+                                            ))
+                                        )),)
+                                    )))
                             )
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .upgrade()
                             .deref())
-                            .as_pointer()
+                            .get()
                             .with(|__s| (__s).n)
                         };
                         let (__it, __inserted) = Map::try_emplace(
@@ -2072,33 +2052,39 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_59: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_60: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_59: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_60: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     {
                                         let __args = (<LvalueRef<i32>>::bind({
                                             if (choose != 0) {
                                                 (field_ptr!(
                                                     (*temporary!(
-                                                        __tmp_59 = Rc::new(RefCell::new(Some(
-                                                            new_object::<Temporary, _, _>(())
-                                                        )))
+                                                        __tmp_59 =
+                                                            Rc::new(RefCell::new(UniquePtr::<
+                                                                Temporary,
+                                                            >::make(
+                                                                ()
+                                                            )))
                                                     )
                                                     .upgrade()
                                                     .deref())
-                                                    .as_pointer(),
+                                                    .get(),
                                                     n
                                                 ))
                                             } else {
                                                 (array_field_ptr!(
                                                     (*temporary!(
-                                                        __tmp_60 = Rc::new(RefCell::new(Some(
-                                                            new_object::<Temporary, _, _>(())
-                                                        )))
+                                                        __tmp_60 =
+                                                            Rc::new(RefCell::new(UniquePtr::<
+                                                                Temporary,
+                                                            >::make(
+                                                                ()
+                                                            )))
                                                     )
                                                     .upgrade()
                                                     .deref())
-                                                    .as_pointer(),
+                                                    .get(),
                                                     data
                                                 )
                                                 .offset((index.postfix_inc()) as isize))
@@ -2195,31 +2181,19 @@ fn main_0() -> i32 {
             hit.prefix_inc();
         }
     }
-    let move_only: Value<
-        Map<
-            i32,
-            (
-                Value<i32>,
-                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-            ),
-        >,
-    > = Rc::new(RefCell::new(Map::new()));
+    let move_only: Value<Map<i32, (Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>> =
+        Rc::new(RefCell::new(Map::new()));
     let _dtor_move_only = DestroyGuard::new(&move_only);
     let move_new: Value<(
-        Value<
-            BidirectionalIterator<(
-                Value<i32>,
-                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-            )>,
-        >,
+        Value<BidirectionalIterator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_62: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_62: Value<UniquePtr<Noncopy> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_63: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __args = (
-                <RvalueRef<Option<Value<Noncopy>>>>::bind(temporary!(
-                    __tmp_62 = Rc::new(RefCell::new(Some(new_object::<Noncopy, _, _>(()))))
+                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
+                    __tmp_62 = Rc::new(RefCell::new(UniquePtr::<Noncopy>::make(())))
                 )),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_63 = Rc::new(RefCell::new(7)))),
             );
@@ -2228,11 +2202,8 @@ fn main_0() -> i32 {
                 (key),
                 || {
                     map_emplace_constructed::<
-                        (Value<Option<Value<Noncopy>>>, Value<i32>),
-                        CxxAllocator<(
-                            Value<i32>,
-                            Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-                        )>,
+                        (Value<UniquePtr<Noncopy>>, Value<i32>),
+                        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
                         _,
                         _,
                     >(__args)
@@ -2245,20 +2216,15 @@ fn main_0() -> i32 {
         }
     }));
     let move_hit: Value<(
-        Value<
-            BidirectionalIterator<(
-                Value<i32>,
-                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-            )>,
-        >,
+        Value<BidirectionalIterator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_64: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_64: Value<UniquePtr<Noncopy> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_65: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __args = (
-                <RvalueRef<Option<Value<Noncopy>>>>::bind(temporary!(
-                    __tmp_64 = Rc::new(RefCell::new(Some(new_object::<Noncopy, _, _>(()))))
+                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
+                    __tmp_64 = Rc::new(RefCell::new(UniquePtr::<Noncopy>::make(())))
                 )),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(9)))),
             );
@@ -2267,11 +2233,8 @@ fn main_0() -> i32 {
                 (key),
                 || {
                     map_emplace_constructed::<
-                        (Value<Option<Value<Noncopy>>>, Value<i32>),
-                        CxxAllocator<(
-                            Value<i32>,
-                            Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-                        )>,
+                        (Value<UniquePtr<Noncopy>>, Value<i32>),
+                        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
                         _,
                         _,
                     >(__args)
@@ -2297,7 +2260,7 @@ fn main_0() -> i32 {
                 .borrow())
                 .0
                 .borrow())
-                .as_pointer()
+                .get()
             })
             .with(|__s| __s.n)
                 == 5)
@@ -2531,18 +2494,15 @@ impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
         });
     }
 }
-impl ConstructibleFrom<(RvalueRef<Option<Value<Temporary>>>,), OrphanRuleMarker>
-    for Option<Value<Temporary>>
+impl ConstructibleFrom<(RvalueRef<UniquePtr<Temporary>>,), OrphanRuleMarker>
+    for UniquePtr<Temporary>
 {
-    fn construct_from(
-        p: Ptr<Option<Value<Temporary>>>,
-        __args: (RvalueRef<Option<Value<Temporary>>>,),
-    ) {
+    fn construct_from(p: Ptr<UniquePtr<Temporary>>, __args: (RvalueRef<UniquePtr<Temporary>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         &({
-            let __p = ((p).to_any()).reinterpret_cast::<Option<Value<Temporary>>>();
-            (__p.clone()).write(args.with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
+            let __p = ((p).to_any()).reinterpret_cast::<UniquePtr<Temporary>>();
+            (__p.clone()).write(args.with_mut(|__v: &mut UniquePtr<Temporary>| __v.take()));
             __p
         });
     }
@@ -2571,34 +2531,25 @@ impl
 }
 impl
     Cpp17EmplaceConstructible<
-        CxxAllocator<(
-            Value<i32>,
-            Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-        )>,
-        (RvalueRef<Option<Value<Noncopy>>>, RvalueRef<i32>),
+        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
+        (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
         OrphanRuleMarker,
-    > for (Value<Option<Value<Noncopy>>>, Value<i32>)
+    > for (Value<UniquePtr<Noncopy>>, Value<i32>)
 {
     fn emplace_construct(
-        a: LvalueRef<
-            CxxAllocator<(
-                Value<i32>,
-                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-            )>,
-        >,
-        p: Ptr<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
-        __args: (RvalueRef<Option<Value<Noncopy>>>, RvalueRef<i32>),
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
+        p: Ptr<(Value<UniquePtr<Noncopy>>, Value<i32>)>,
+        __args: (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
     ) {
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
         let args_2 = args_2.as_pointer();
         let args_3 = args_3.as_pointer();
         &({
-            let __p =
-                ((p).to_any()).reinterpret_cast::<(Value<Option<Value<Noncopy>>>, Value<i32>)>();
+            let __p = ((p).to_any()).reinterpret_cast::<(Value<UniquePtr<Noncopy>>, Value<i32>)>();
             (__p.clone()).write((
                 Rc::new(RefCell::new(
-                    (args_2.with_mut(|__v: &mut Option<Value<Noncopy>>| __v.take())),
+                    (args_2.with_mut(|__v: &mut UniquePtr<Noncopy>| __v.take())),
                 )),
                 Rc::new(RefCell::new((args_3.read()))),
             ));

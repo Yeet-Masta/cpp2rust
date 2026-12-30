@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { (buf.as_mut_ptr().offset((2) as isize) as *mut ::libc::c_void) };
         let mut __tmp_1 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (4_usize))
+            ::std::ptr::copy((__tmp_1), (__tmp_0), (4_usize))
         }
         (__tmp_0)
     };

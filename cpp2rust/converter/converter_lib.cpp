@@ -9,6 +9,8 @@
 #include <clang/AST/ExprConcepts.h>
 #include <clang/AST/Mangle.h>
 #include <clang/AST/ParentMapContext.h>
+#include <clang/AST/RecordLayout.h>
+#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/Version.h>
@@ -26,11 +28,17 @@
 #include <cctype>
 #include <filesystem>
 #include <format>
+#include <functional>
+#include <map>
 #include <ranges>
+#include <set>
+#include <string>
 #include <unordered_set>
 
+#include "compiler.h"
 #include "converter/converter.h"
 #include "converter/lex.h"
+#include "converter/library_uses.h"
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
@@ -80,6 +88,9 @@ static const char rust_keywords[][12] = {
     // Standard library keywords
     "vec",
     "Err",
+    "None",
+    "Ok",
+    "Some",
 };
 
 namespace cpp2rust {
@@ -371,15 +382,505 @@ bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl) {
          HasLibraryInternalArgument(ctx, args->asArray());
 }
 
+bool ForEachHiddenSpecialization(clang::Decl *decl,
+                                 llvm::function_ref<bool(clang::Decl *)> fn) {
+  auto *tmpl = llvm::dyn_cast_or_null<clang::RedeclarableTemplateDecl>(decl);
+  if (!tmpl || tmpl->isCanonicalDecl() ||
+      !decl->getASTContext().getSourceManager().isInSystemHeader(
+          tmpl->getCanonicalDecl()->getLocation())) {
+    return true;
+  }
+  auto visit = [&](auto *tmpl) {
+    if (!tmpl->isThisDeclarationADefinition()) {
+      return true;
+    }
+    for (auto *spec : tmpl->specializations()) {
+      if (spec->getTemplateSpecializationKind() !=
+              clang::TSK_ExplicitSpecialization &&
+          !fn(spec)) {
+        return false;
+      }
+    }
+    return true;
+  };
+  if (auto *function = llvm::dyn_cast<clang::FunctionTemplateDecl>(tmpl)) {
+    return visit(function);
+  }
+  if (auto *record = llvm::dyn_cast<clang::ClassTemplateDecl>(tmpl)) {
+    return visit(record);
+  }
+  return true;
+}
+
 bool IsAbstractUserClass(const clang::RecordDecl *decl) {
   auto cxx = llvm::dyn_cast<clang::CXXRecordDecl>(decl);
   auto definition = cxx ? cxx->getDefinition() : nullptr;
   return definition && IsUserDefinedDecl(definition) &&
-         definition->isAbstract();
+         definition->isAbstract() && !UsesVTable(definition);
+}
+
+namespace {
+// The classes with virtual methods of the program, by name, as each
+// translation unit has its own declarations of them.
+struct Hierarchies {
+  struct Class {
+    // The classes related to it by inheritance.
+    std::set<std::string> relatives;
+    // Whether traits can't represent it, or how it is used.
+    bool needs_vtable = false;
+  };
+  std::map<std::string, Class> classes;
+  std::set<std::string> with_vtable;
+  llvm::DenseMap<const clang::CXXRecordDecl *, bool> cache;
+};
+Hierarchies hierarchies;
+
+std::string GetHierarchyKey(const clang::CXXRecordDecl *decl) {
+  clang::QualType type = decl->getASTContext().getCanonicalTagType(decl);
+  return type.getAsString();
+}
+
+bool HasEmptyBody(const clang::FunctionDecl *fn) {
+  auto *body = clang::dyn_cast_or_null<clang::CompoundStmt>(fn->getBody());
+  return !fn->isUserProvided() || (body && body->body_empty());
+}
+
+// Whether decl only has virtual methods, such that it can be a trait.
+bool IsInterface(const clang::CXXRecordDecl *decl) {
+  return decl->isAbstract() && decl->field_empty() &&
+         decl->getNumBases() == 0 &&
+         llvm::all_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
+           if (clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
+                   method)) {
+             return HasEmptyBody(method);
+           }
+           return method->isImplicit() || method->isVirtual();
+         });
+}
+
+// Whether decl only has the virtual methods of an interface, which it
+// implements the trait of.
+bool IsImplementor(const clang::CXXRecordDecl *decl) {
+  if (decl->isAbstract() || decl->getNumBases() != 1) {
+    return false;
+  }
+  auto *base = decl->bases_begin()->getType()->getAsCXXRecordDecl();
+  return base && !decl->bases_begin()->isVirtual() && IsUserDefinedDecl(base) &&
+         IsInterface(base->getDefinition()) &&
+         llvm::all_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
+           return !method->isVirtual() ||
+                  clang::isa<clang::CXXDestructorDecl>(method) ||
+                  method->size_overridden_methods() != 0;
+         });
+}
+
+// Whether the only virtual method of decl is its destructor, which then isn't
+// called through a pointer to a base.
+bool OnlyHasVirtualDestructor(const clang::CXXRecordDecl *decl) {
+  return !decl->isAbstract() && decl->getNumBases() == 0 &&
+         llvm::all_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
+           return !method->isVirtual() ||
+                  clang::isa<clang::CXXDestructorDecl>(method);
+         });
+}
+
+class HierarchyVisitor : public clang::RecursiveASTVisitor<HierarchyVisitor> {
+public:
+  explicit HierarchyVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
+
+  bool shouldVisitTemplateInstantiations() const { return true; }
+  bool shouldVisitImplicitCode() const { return true; }
+
+  bool TraverseDecl(clang::Decl *decl) {
+    if (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&
+        ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
+      return true;
+    }
+    if (!ForEachHiddenSpecialization(
+            decl, [&](clang::Decl *spec) { return TraverseDecl(spec); })) {
+      return false;
+    }
+    return RecursiveASTVisitor::TraverseDecl(decl);
+  }
+
+  bool VisitCXXRecordDecl(const clang::CXXRecordDecl *decl) {
+    if (!decl->isThisDeclarationADefinition() || decl->isDependentContext() ||
+        decl->isInvalidDecl() || !decl->isPolymorphic()) {
+      return true;
+    }
+    auto key = GetHierarchyKey(decl);
+    auto &entry = hierarchies.classes[key];
+    entry.needs_vtable |= !IsInterface(decl) && !IsImplementor(decl) &&
+                          !OnlyHasVirtualDestructor(decl);
+    for (const auto &specifier : decl->bases()) {
+      auto *base = specifier.getType()->getAsCXXRecordDecl();
+      if (!base || !base->isPolymorphic() || !IsUserDefinedDecl(base)) {
+        continue;
+      }
+      auto base_key = GetHierarchyKey(base);
+      auto &base_entry = hierarchies.classes[base_key];
+      base_entry.relatives.insert(key);
+      hierarchies.classes[key].relatives.insert(base_key);
+      base_entry.needs_vtable |= !IsInterface(base->getDefinition());
+    }
+    return true;
+  }
+
+  bool VisitExpr(const clang::Expr *expr) {
+    AddType(expr->getType());
+    return true;
+  }
+
+  bool VisitValueDecl(const clang::ValueDecl *decl) {
+    AddType(decl->getType());
+    return true;
+  }
+
+  bool VisitCXXDynamicCastExpr(const clang::CXXDynamicCastExpr *expr) {
+    RequireVTable(expr->getSubExpr()->getType());
+    return true;
+  }
+
+  bool VisitCXXTypeidExpr(const clang::CXXTypeidExpr *expr) {
+    if (!expr->isTypeOperand()) {
+      RequireVTable(expr->getExprOperand()->getType());
+    }
+    return true;
+  }
+
+  bool VisitCXXDeleteExpr(const clang::CXXDeleteExpr *expr) {
+    RequireVTable(expr->getDestroyedType());
+    return true;
+  }
+
+  bool VisitCastExpr(const clang::CastExpr *expr) {
+    if (expr->getCastKind() == clang::CK_BaseToDerived) {
+      RequireVTable(expr->getSubExpr()->getType());
+    }
+    return true;
+  }
+
+private:
+  // The library classes that take an abstract class, such as
+  // std::unique_ptr<T>, delete its objects.
+  void AddType(clang::QualType type) {
+    if (type.isNull() || type->isDependentType()) {
+      return;
+    }
+    type = StripPointersAndArrays(type.getCanonicalType());
+    if (!seen_.insert(type.getTypePtr()).second) {
+      return;
+    }
+    if (auto *fn = type->getAs<clang::FunctionProtoType>()) {
+      AddType(fn->getReturnType());
+      for (auto param : fn->param_types()) {
+        AddType(param);
+      }
+      return;
+    }
+    auto *spec = llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+        type->getAsCXXRecordDecl());
+    if (!spec || IsUserDefinedDecl(spec)) {
+      return;
+    }
+    for (const auto &arg : spec->getTemplateArgs().asArray()) {
+      if (arg.getKind() == clang::TemplateArgument::Type) {
+        RequireVTable(arg.getAsType(), /*through_pointer=*/false);
+        AddType(arg.getAsType());
+      }
+    }
+  }
+
+  // A trait object can't be converted back to its class, or deleted.
+  void RequireVTable(clang::QualType type, bool through_pointer = true) {
+    if (type.isNull() || type->isDependentType()) {
+      return;
+    }
+    if (through_pointer && type->isPointerType()) {
+      type = type->getPointeeType();
+    }
+    auto *decl = type->getAsCXXRecordDecl();
+    if (decl && decl->hasDefinition() && decl->isAbstract()) {
+      hierarchies.classes[GetHierarchyKey(decl)].needs_vtable = true;
+    }
+  }
+
+  clang::ASTContext &ctx_;
+  llvm::DenseSet<const clang::Type *> seen_;
+};
+} // namespace
+
+void CollectHierarchies(clang::ASTContext &ctx) {
+  hierarchies.cache.clear();
+  HierarchyVisitor(ctx).TraverseDecl(ctx.getTranslationUnitDecl());
+  // A whole hierarchy is translated in the same way.
+  hierarchies.with_vtable.clear();
+  std::vector<std::string> pending;
+  for (const auto &[name, entry] : hierarchies.classes) {
+    if (entry.needs_vtable) {
+      pending.push_back(name);
+    }
+  }
+  while (!pending.empty()) {
+    auto name = std::move(pending.back());
+    pending.pop_back();
+    if (hierarchies.with_vtable.insert(name).second) {
+      const auto &relatives = hierarchies.classes[name].relatives;
+      pending.insert(pending.end(), relatives.begin(), relatives.end());
+    }
+  }
+}
+
+bool UsesVTable(const clang::CXXRecordDecl *decl) {
+  if (hierarchies.with_vtable.empty() || !decl->hasDefinition() ||
+      decl->isDependentContext() || !decl->isPolymorphic()) {
+    return false;
+  }
+  auto [it, inserted] =
+      hierarchies.cache.try_emplace(decl->getCanonicalDecl(), false);
+  if (inserted) {
+    it->second = hierarchies.with_vtable.contains(GetHierarchyKey(decl));
+  }
+  return it->second;
+}
+
+const clang::CXXMethodDecl *
+GetIntroducingMethod(const clang::CXXMethodDecl *method) {
+  while (true) {
+    auto overridden =
+        llvm::find_if(method->overridden_methods(), [](const auto *base) {
+          return UsesVTable(base->getParent());
+        });
+    if (overridden == method->overridden_methods().end()) {
+      return method->getCanonicalDecl();
+    }
+    method = *overridden;
+  }
+}
+
+bool HasVPtr(const clang::CXXRecordDecl *decl) {
+  decl = decl->getDefinition();
+  return decl && UsesVTable(decl) &&
+         llvm::any_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
+           return method->isVirtual() &&
+                  GetIntroducingMethod(method) == method->getCanonicalDecl();
+         });
+}
+
+bool IntroducesVirtualDestructor(const clang::CXXRecordDecl *decl) {
+  auto *dtor = decl->getDefinition()->getDestructor();
+  return dtor && dtor->isVirtual() &&
+         GetIntroducingMethod(dtor) == dtor->getCanonicalDecl();
+}
+
+bool HasVirtualDelete(const clang::CXXRecordDecl *decl) {
+  auto *definition = decl->getDefinition();
+  auto *dtor = definition ? definition->getDestructor() : nullptr;
+  return dtor && dtor->isVirtual() && UsesVTable(definition);
+}
+
+std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl) {
+  std::vector<BasePath> paths;
+  for (auto *field : GetAllFields(decl->getDefinition())) {
+    if (!GetBaseOfField(field)) {
+      break;
+    }
+    for (auto &rest : GetVPtrPaths(field->getType()->getAsCXXRecordDecl())) {
+      rest.insert(rest.begin(), field);
+      paths.push_back(std::move(rest));
+    }
+  }
+  if (HasVPtr(decl)) {
+    paths.emplace_back();
+  }
+  return paths;
+}
+
+BasePath GetPathToBase(const clang::CXXRecordDecl *decl,
+                       const clang::CXXRecordDecl *base) {
+  if (decl->getCanonicalDecl() == base->getCanonicalDecl()) {
+    return {};
+  }
+  for (auto *field : GetAllFields(decl->getDefinition())) {
+    if (!GetBaseOfField(field)) {
+      break;
+    }
+    auto *record = field->getType()->getAsCXXRecordDecl();
+    if (record->getCanonicalDecl() == base->getCanonicalDecl() ||
+        record->isDerivedFrom(base)) {
+      auto path = GetPathToBase(record, base);
+      path.insert(path.begin(), field);
+      return path;
+    }
+  }
+  return {};
+}
+
+const clang::CXXMethodDecl *GetOverrider(const clang::CXXRecordDecl *decl,
+                                         const clang::CXXMethodDecl *method) {
+  std::function<bool(const clang::CXXMethodDecl *)> overrides =
+      [&](const clang::CXXMethodDecl *candidate) {
+        return candidate->getCanonicalDecl() == method->getCanonicalDecl() ||
+               llvm::any_of(candidate->overridden_methods(), overrides);
+      };
+  auto it = llvm::find_if(decl->getDefinition()->methods(), [&](auto *own) {
+    return own->isVirtual() && overrides(own);
+  });
+  return it == decl->getDefinition()->methods().end() ? nullptr : *it;
+}
+
+bool IsTraitMethod(const clang::CXXMethodDecl *method) {
+  return method->isVirtual() && !UsesVTable(method->getParent());
+}
+
+namespace {
+// The fields that hold the base classes of the records of a translation unit,
+// which are not in the AST of the records.
+struct BaseFields {
+  llvm::DenseMap<const clang::CXXRecordDecl *, std::vector<clang::FieldDecl *>>
+      by_record;
+  struct Base {
+    const clang::CXXRecordDecl *derived;
+    const clang::CXXBaseSpecifier *specifier;
+  };
+  llvm::DenseMap<const clang::FieldDecl *, Base> bases;
+};
+BaseFields base_fields;
+} // namespace
+
+void ResetBaseFields() {
+  base_fields.by_record.clear();
+  base_fields.bases.clear();
+}
+
+bool IsBaseWithoutState(const clang::CXXRecordDecl *base) {
+  // The base of a class is complete, unless the class is a template.
+  if (!base || !base->hasDefinition()) {
+    return true;
+  }
+  if (IsUserDefinedDecl(base)) {
+    return IsAbstractUserClass(base);
+  }
+  // E.g., std::true_type, or std::iterator.
+  return base->isEmpty() && base->hasTrivialDefaultConstructor() &&
+         base->hasTrivialDestructor();
+}
+
+static const std::vector<clang::FieldDecl *> &
+GetBaseFields(const clang::CXXRecordDecl *decl) {
+  auto [it, inserted] = base_fields.by_record.try_emplace(decl);
+  if (!inserted || !decl->hasDefinition() || decl->isDependentContext() ||
+      decl->isLambda() || !IsUserDefinedDecl(decl)) {
+    return it->second;
+  }
+  auto &ctx = decl->getASTContext();
+  std::vector<clang::FieldDecl *> fields;
+  // The fields are in a class of their own, as clang doesn't expect decl to
+  // have them. It is invalid so that clang doesn't evaluate accesses to them.
+  auto *parent = clang::CXXRecordDecl::Create(
+      ctx, decl->getTagKind(),
+      const_cast<clang::DeclContext *>(decl->getDeclContext()),
+      decl->getBeginLoc(), decl->getLocation(), decl->getIdentifier());
+  parent->setImplicit();
+  parent->setInvalidDecl();
+  unsigned index = 0;
+  for (const auto &base : decl->bases()) {
+    auto *record = base.getType()->getAsCXXRecordDecl();
+    if (IsBaseWithoutState(record)) {
+      continue;
+    }
+    auto name =
+        index == 0 ? std::string("__base") : std::format("__base_{}", index);
+    ++index;
+    auto type = base.getType().getUnqualifiedType();
+    auto *field = clang::FieldDecl::Create(
+        ctx, parent, base.getBeginLoc(), base.getBeginLoc(),
+        &ctx.Idents.get(name), type,
+        ctx.getTrivialTypeSourceInfo(type, base.getBeginLoc()),
+        /*BW=*/nullptr, /*Mutable=*/false, clang::ICIS_NoInit);
+    field->setImplicit();
+    field->setAccess(clang::AS_public);
+    base_fields.bases[field] = {decl, &base};
+    fields.push_back(field);
+  }
+  return base_fields.by_record[decl] = std::move(fields);
+}
+
+const clang::CXXBaseSpecifier *GetBaseOfField(const clang::FieldDecl *field) {
+  auto it = base_fields.bases.find(field);
+  return it == base_fields.bases.end() ? nullptr : it->second.specifier;
+}
+
+const clang::CXXRecordDecl *GetRecordOfField(const clang::FieldDecl *field) {
+  auto it = base_fields.bases.find(field);
+  return it == base_fields.bases.end()
+             ? clang::dyn_cast<clang::CXXRecordDecl>(field->getParent())
+             : it->second.derived;
+}
+
+clang::FieldDecl *GetBaseField(const clang::CXXRecordDecl *decl,
+                               const clang::CXXBaseSpecifier *base) {
+  auto type = base->getType()->getCanonicalTypeUnqualified();
+  for (auto *field : GetBaseFields(decl->getDefinition())) {
+    if (field->getType()->getCanonicalTypeUnqualified() == type) {
+      return field;
+    }
+  }
+  return nullptr;
+}
+
+std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl) {
+  std::vector<clang::FieldDecl *> fields;
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
+    fields = GetBaseFields(cxx);
+  }
+  fields.insert(fields.end(), decl->field_begin(), decl->field_end());
+  return fields;
+}
+
+uint64_t GetFieldByteOffset(const clang::FieldDecl *field) {
+  auto &ctx = field->getASTContext();
+  if (auto *base = GetBaseOfField(field)) {
+    const auto &layout = ctx.getASTRecordLayout(GetRecordOfField(field));
+    auto *record = base->getType()->getAsCXXRecordDecl();
+    return (base->isVirtual() ? layout.getVBaseClassOffset(record)
+                              : layout.getBaseClassOffset(record))
+        .getQuantity();
+  }
+  return ctx.getASTRecordLayout(field->getParent())
+             .getFieldOffset(field->getFieldIndex()) /
+         8;
+}
+
+BasePath GetBasePath(const clang::CastExpr *expr) {
+  bool to_derived = expr->getCastKind() == clang::CK_BaseToDerived;
+  auto type = to_derived ? expr->getType() : expr->getSubExpr()->getType();
+  if (type->isPointerType()) {
+    type = type->getPointeeType();
+  }
+  auto *record = type->getAsCXXRecordDecl();
+  std::vector<clang::FieldDecl *> fields;
+  for (const auto *base : expr->path()) {
+    // A library class is not converted between its own bases.
+    if (!fields.empty() && !IsUserDefinedDecl(record)) {
+      break;
+    }
+    auto *field = record ? GetBaseField(record, base) : nullptr;
+    if (!field) {
+      return {};
+    }
+    fields.push_back(field);
+    record = base->getType()->getAsCXXRecordDecl();
+  }
+  return fields;
 }
 
 bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
   expr = expr->IgnoreParenImpCasts();
+  if (const auto *rewritten =
+          llvm::dyn_cast<clang::CXXRewrittenBinaryOperator>(expr)) {
+    expr = rewritten->getDecomposedForm().InnerBinOp;
+  }
   const clang::Decl *decl = nullptr;
   if (const auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
     decl = call->getDirectCallee();
@@ -391,6 +892,23 @@ bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
     decl = ctor->getConstructor();
   }
   return decl && IsUserDefinedDecl(decl);
+}
+
+std::optional<llvm::APSInt> GetLibraryConstant(clang::ASTContext &ctx,
+                                               const clang::Expr *expr) {
+  auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(expr->IgnoreParens());
+  auto *var = ref ? llvm::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  if (!var || !var->isFileVarDecl() || var->isExternC() ||
+      !var->getType()->isIntegralOrEnumerationType() ||
+      (IsUserDefinedDecl(var) && !IsInLibraryHeader(var)) ||
+      Mapper::Contains(ctx, ref) || !var->isUsableInConstantExpressions(ctx)) {
+    return std::nullopt;
+  }
+  auto *value = var->evaluateValue();
+  if (!value || !value->isInt()) {
+    return std::nullopt;
+  }
+  return value->getInt();
 }
 
 const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {
@@ -640,6 +1158,11 @@ static bool HasUserCopyConstructor(
     auto *record = type->getBaseElementTypeUnsafe()->getAsRecordDecl();
     return record && HasUserCopyConstructor(record, visited);
   };
+  // The copy of an object doesn't copy its virtual table pointer, as the
+  // source may be the base of an object of a derived class.
+  if (UsesVTable(cxx)) {
+    return true;
+  }
   // A library type, such as std::vector<T>, copies the objects of its type
   // arguments.
   if (!IsUserDefinedDecl(cxx)) {
@@ -671,7 +1194,8 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
-    return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
+    return IsConvertedDestructor(dtor) &&
+                   !IsAbstractUserClass(dtor->getParent())
                ? &kDestructible
                : nullptr;
   }
@@ -720,7 +1244,7 @@ static bool HasInitMethod(const clang::CXXConstructorDecl *ctor) {
   }
   auto *record = ctor->getParent();
   return IsUserDefinedDecl(record) && !record->isLambda() &&
-         !record->isAbstract() && !record->isDependentContext() &&
+         !IsAbstractUserClass(record) && !record->isDependentContext() &&
          !record->isUnion();
 }
 
@@ -752,8 +1276,10 @@ bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor) {
 
 static bool
 IsConvertibleImplicitMemberParent(const clang::CXXRecordDecl *decl) {
-  return IsUserDefinedDecl(decl) && !decl->isAbstract() &&
-         decl->getNumBases() == 0;
+  return IsUserDefinedDecl(decl) && !IsAbstractUserClass(decl) &&
+         llvm::none_of(decl->bases(), [](const clang::CXXBaseSpecifier &base) {
+           return IsAbstractUserClass(base.getType()->getAsCXXRecordDecl());
+         });
 }
 
 // Whether a base, or a base of it, has a copy or move member that the user
@@ -777,7 +1303,7 @@ static bool HasUserCopyOrMoveBases(const clang::CXXRecordDecl *decl) {
 // state, as long as copying or moving the bases runs no user code.
 static bool IsConvertibleCopyOrMoveParent(const clang::CXXRecordDecl *decl) {
   return IsConvertibleImplicitMemberParent(decl) ||
-         (IsUserDefinedDecl(decl) && !decl->isAbstract() &&
+         (IsUserDefinedDecl(decl) && !IsAbstractUserClass(decl) &&
           HasUserCopyConstructor(decl) && !HasUserCopyOrMoveBases(decl));
 }
 
@@ -795,14 +1321,14 @@ bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
   return ctor->isDefaultConstructor() && !ctor->isUserProvided() &&
          !ctor->isDeleted() && IsUserDefinedDecl(parent) &&
-         !parent->isAbstract() && !ctor->isTrivial();
+         !IsAbstractUserClass(parent) && !ctor->isTrivial();
 }
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
 // move_from method, or a library type that moves its contents (e.g.,
 // std::deque).
 static bool HasFieldWithMoveFrom(const clang::RecordDecl *decl) {
-  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+  return llvm::any_of(GetAllFields(decl), [](const clang::FieldDecl *field) {
     auto *record =
         field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
     if (!record) {
@@ -903,7 +1429,7 @@ bool MovesFromArg(clang::Expr *expr, unsigned arg_idx, clang::Expr *arg) {
 // Whether move assigning a field of decl isn't a copy: the field is a record
 // with a move_assign method, or a library type that moves its contents.
 static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
-  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+  return llvm::any_of(GetAllFields(decl), [](const clang::FieldDecl *field) {
     auto *record =
         field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
     if (!record) {
@@ -975,7 +1501,7 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 // an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
   return !decl->canPassInRegisters() || GetUserDefinedCopyConstructor(decl) ||
-         llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+         llvm::any_of(GetAllFields(decl), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
            return record && HasCopyAssignOperator(record);
@@ -1004,7 +1530,8 @@ bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method) {
 
 bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl) {
   if (decl->isOutOfLine() ||
-      (decl->isImplicit() && !IsConvertibleImplicitMember(decl))) {
+      (decl->isImplicit() && !IsConvertibleImplicitMember(decl) &&
+       !decl->isInheritingConstructor())) {
     return false;
   }
   return !decl->isCopyOrMoveConstructor() || decl->isUserProvided() ||
@@ -1052,7 +1579,7 @@ bool IsTriviallyCopyable(const clang::RecordDecl *decl) {
 }
 
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl) {
-  for (auto *field : decl->fields()) {
+  for (auto *field : GetAllFields(decl)) {
     if (!field->getType()->isReferenceType()) {
       return false;
     }
@@ -1091,7 +1618,7 @@ bool HasCallableCopyConstructor(const clang::RecordDecl *decl) {
     return false;
   }
   auto &ctx = cxx->getASTContext();
-  return std::ranges::all_of(cxx->fields(), [&](const clang::FieldDecl *f) {
+  return std::ranges::all_of(GetAllFields(cxx), [&](const clang::FieldDecl *f) {
     auto *record = ctx.getBaseElementType(f->getType())->getAsCXXRecordDecl();
     return !record || !IsUserDefinedDecl(record) ||
            HasCallableCopyConstructor(record);
@@ -1290,6 +1817,10 @@ bool IsConvertibleCXXMethodDecl(const clang::CXXMethodDecl *decl) {
   if (auto *dtor = llvm::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     return IsConvertedDestructor(dtor);
   }
+  if (auto *ctor = llvm::dyn_cast<clang::CXXConstructorDecl>(decl);
+      ctor && ctor->isInheritingConstructor()) {
+    return ctor->hasBody();
+  }
   return !decl->isImplicit() || IsComparisonOperator(decl) ||
          IsConvertibleImplicitMember(decl);
 }
@@ -1303,37 +1834,10 @@ bool IsStdDecl(const clang::NamedDecl *decl, llvm::StringRef name) {
          decl->getName() == name;
 }
 
-bool IsCallToOstream(clang::CallExpr *expr) {
-  auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
-  return op &&
-         op->getOperator() == clang::OverloadedOperatorKind::OO_LessLess &&
-         IsStdDecl(expr->getType()->getAsCXXRecordDecl(), "basic_ostream");
-}
-
 bool IsCDecl(const clang::NamedDecl *decl, llvm::StringRef name) {
   auto *function = clang::dyn_cast_or_null<clang::FunctionDecl>(decl);
   return function && function->isExternC() && function->getIdentifier() &&
          function->getName() == name;
-}
-
-bool IsStdFunction(const clang::Expr *expr, llvm::StringRef name) {
-  expr = expr->IgnoreUnlessSpelledInSource();
-  const clang::NamedDecl *decl = nullptr;
-  if (auto *call = clang::dyn_cast<clang::CallExpr>(expr)) {
-    decl = call->getDirectCallee();
-  } else if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
-    decl = clang::dyn_cast<clang::FunctionDecl>(ref->getDecl());
-  }
-  return IsStdDecl(decl, name);
-}
-
-bool IsAsciiStringLiteral(const clang::StringLiteral *str) {
-  for (unsigned char c : str->getString()) {
-    if (c > 0x7F) {
-      return false;
-    }
-  }
-  return true;
 }
 
 bool IsLiteral(const clang::Expr *expr) {
@@ -1450,6 +1954,11 @@ unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor) {
     if (decl->getCanonicalDecl() == target) {
       return declared;
     }
+  }
+  // The constructors that a class inherits are declared when they are used, so
+  // they are numbered as in the base.
+  if (auto inherited = ctor->getInheritedConstructor()) {
+    return declared + 3 + GetDeclaredCtorIndex(inherited.getConstructor());
   }
   if (ctor->isDefaultConstructor()) {
     return declared + 1;
@@ -2250,7 +2759,7 @@ bool TypeNeedsDestruction(clang::QualType type) {
     return !record->hasTrivialDestructor();
   }
   return GetUserDefinedDestructor(record) ||
-         llvm::any_of(record->fields(), [](const clang::FieldDecl *field) {
+         llvm::any_of(GetAllFields(record), [](const clang::FieldDecl *field) {
            return TypeNeedsDestruction(field->getType());
          });
 }
@@ -2258,7 +2767,7 @@ bool TypeNeedsDestruction(clang::QualType type) {
 std::vector<const clang::FieldDecl *>
 FieldsToDestroy(const clang::CXXRecordDecl *decl) {
   std::vector<const clang::FieldDecl *> fields;
-  for (auto *field : decl->fields()) {
+  for (auto *field : GetAllFields(decl)) {
     if (TypeNeedsDestruction(field->getType())) {
       fields.push_back(field);
     }
@@ -2344,7 +2853,55 @@ bool SatisfiesStdConcept(clang::Sema &sema, llvm::StringRef name,
       ->isSatisfied();
 }
 
+clang::Expr *BuildInheritedConstruct(clang::Sema &sema,
+                                     clang::CXXConstructorDecl *ctor,
+                                     clang::CXXInheritedCtorInitExpr *init) {
+  TranslationUnitScope tu_scope(sema);
+  auto &ctx = sema.getASTContext();
+  auto loc = ctor->getLocation();
+  auto *base_ctor = init->getConstructor();
+  llvm::SmallVector<clang::Expr *> args;
+  for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
+    auto *param = ctor->getParamDecl(i);
+    auto type = param->getType();
+    // The parameters are forwarded.
+    auto kind =
+        type->isLValueReferenceType() ? clang::VK_LValue : clang::VK_XValue;
+    clang::Expr *arg = clang::DeclRefExpr::Create(
+        ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), param,
+        /*RefersToEnclosingVariableOrCapture=*/false, loc,
+        type.getNonReferenceType(), clang::VK_LValue);
+    if (kind == clang::VK_XValue) {
+      arg = clang::ImplicitCastExpr::Create(ctx, arg->getType(), clang::CK_NoOp,
+                                            arg, /*BasePath=*/nullptr, kind,
+                                            clang::FPOptionsOverride());
+    }
+    auto entity = clang::InitializedEntity::InitializeParameter(
+        ctx, base_ctor->getParamDecl(i));
+    auto result = sema.PerformCopyInitialization(entity, loc, arg);
+    ENSURE(!result.isInvalid());
+    args.push_back(result.get());
+  }
+  auto result = sema.BuildCXXConstructExpr(
+      loc, init->getType(), base_ctor, /*Elidable=*/false, args,
+      /*HadMultipleCandidates=*/false, /*IsListInitialization=*/false,
+      /*IsStdInitListInitialization=*/false, /*RequiresZeroInit=*/false,
+      clang::CXXConstructionKind::NonVirtualBase, clang::SourceRange());
+  ENSURE(!result.isInvalid());
+  return result.get();
+}
+
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
+  // The parameters of inherited constructors have no names.
+  for (auto *ctor : decl->ctors()) {
+    if (ctor->isInheritingConstructor()) {
+      unsigned index = 0;
+      for (auto *param : ctor->parameters()) {
+        param->setDeclName(
+            &sema.getASTContext().Idents.get(std::format("__a{}", index++)));
+      }
+    }
+  }
   TranslationUnitScope tu_scope(sema);
   sema.ForceDeclarationOfImplicitMembers(decl);
   for (auto *field : decl->fields()) {
@@ -2443,7 +3000,10 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
            method->isThisDeclarationADefinition();
   }
   // Virtual methods go into the base trait impl
-  if (method->isVirtual()) {
+  if (IsTraitMethod(method)) {
+    return false;
+  }
+  if (method->isPureVirtual() && !method->hasBody()) {
     return false;
   }
   if (IsComparisonOperator(method)) {
@@ -2455,6 +3015,10 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
   // Compiler-generated members are covered by derived traits, but
   // constructors defaulted out of line are translated from their definitions,
   // as other translation units can't know that they are defaulted.
+  if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+      ctor && ctor->isInheritingConstructor()) {
+    return ctor->hasBody();
+  }
   if (method->isImplicit()) {
     return false;
   }
@@ -2470,14 +3034,14 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
 
 bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
   return method->isImplicitObjectMemberFunction() &&
-         (!method->isVirtual() ||
+         (!IsTraitMethod(method) ||
           clang::isa<clang::CXXDestructorDecl>(method)) &&
          !method->getParent()->isLambda() &&
          !clang::isa<clang::CXXConstructorDecl>(method);
 }
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
-  if (method->isDeleted() || method->isStatic() || method->isVirtual() ||
+  if (method->isDeleted() || method->isStatic() || IsTraitMethod(method) ||
       clang::isa<clang::CXXConstructorDecl>(method)) {
     return false;
   }
@@ -2723,6 +3287,16 @@ bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
 
 clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
                                  const clang::FieldDecl *field) {
+  if (GetBaseOfField(field)) {
+    for (const auto *init : ctor->inits()) {
+      if (init->isBaseInitializer() &&
+          field->getASTContext().hasSameUnqualifiedType(
+              clang::QualType(init->getBaseClass(), 0), field->getType())) {
+        return init->getInit();
+      }
+    }
+    return nullptr;
+  }
   for (const auto *init : ctor->inits()) {
     if (init->isMemberInitializer() && init->getMember() == field) {
       return init->getInit();
@@ -2780,7 +3354,7 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
   auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
   auto *ctor = GetConvertedDefaultConstructor(cxx);
   if (!ctor || ctor->getNumParams() != 0 || cxx->isPolymorphic() ||
-      cxx->getNumBases() != 0) {
+      cxx->getNumBases() != GetBaseFields(cxx).size()) {
     return false;
   }
   auto *definition =
@@ -2799,7 +3373,7 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
       return false;
     }
   }
-  return llvm::all_of(cxx->fields(), [&](const clang::FieldDecl *field) {
+  return llvm::all_of(GetAllFields(cxx), [&](const clang::FieldDecl *field) {
     return IsValueDefaultFieldInit(field,
                                    GetFieldInitializer(definition, field));
   });
@@ -2985,6 +3559,14 @@ std::optional<clang::QualType> GetParamImplicitConvertTarget(clang::Expr *expr,
 
 bool IsAliasOfInit(clang::ASTContext &ctx, const clang::VarDecl *var) {
   auto *init = var->getInit();
+  // The temporary lives as long as the variable, and is made only once.
+  if (auto *full = clang::dyn_cast_or_null<clang::FullExpr>(init)) {
+    init = full->getSubExpr();
+  }
+  if (init &&
+      clang::isa<clang::MaterializeTemporaryExpr>(init->IgnoreParens())) {
+    return false;
+  }
   return var->isImplicit() && var->getType()->isReferenceType() && init &&
          init->isGLValue() && !init->HasSideEffects(ctx);
 }
@@ -3364,6 +3946,31 @@ std::vector<SwitchArm> AnalyzeSwitchArms(clang::CompoundStmt *body) {
         arm.body.empty() || SwitchCaseHasFallthrough(arm.body.back());
   }
   return arms;
+}
+
+const clang::SwitchCase *FindNestedSwitchCase(const clang::SwitchStmt *stmt) {
+  llvm::SmallPtrSet<const clang::SwitchCase *, 16> direct;
+  for (const clang::Stmt *child :
+       clang::cast<clang::CompoundStmt>(stmt->getBody())->body()) {
+    while (child) {
+      if (auto *label = clang::dyn_cast<clang::LabelStmt>(child)) {
+        child = label->getSubStmt();
+      } else if (auto *attr = clang::dyn_cast<clang::AttributedStmt>(child)) {
+        child = attr->getSubStmt();
+      } else if (auto *sc = clang::dyn_cast<clang::SwitchCase>(child)) {
+        direct.insert(sc);
+        child = sc->getSubStmt();
+      } else {
+        break;
+      }
+    }
+  }
+  for (auto *sc = stmt->getSwitchCaseList(); sc; sc = sc->getNextSwitchCase()) {
+    if (!direct.contains(sc)) {
+      return sc;
+    }
+  }
+  return nullptr;
 }
 
 bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound) {

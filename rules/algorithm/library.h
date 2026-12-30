@@ -1,0 +1,1518 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// Definitions of the standard algorithms that have no translation rule. A call
+// to std::f is redirected to the f below with the same template parameters and
+// type, which is translated as the code of the program is. Hence, each has the
+// template parameters and the signature that the standard gives it. They call
+// each other with cpp2rust_library::, as an unqualified call would also find
+// the functions of std, and functions with translation rules with std::.
+//
+// This file is not compiled on its own, but in the namespace cpp2rust_library.
+
+// [pairs.spec], of an array or a function, that decays.
+template <class T1, class T2>
+std::pair<typename std::decay<T1>::type, typename std::decay<T2>::type>
+make_pair(T1 &&x, T2 &&y) {
+  typedef typename std::decay<T1>::type D1;
+  typedef typename std::decay<T2>::type D2;
+  if constexpr (std::is_same<
+                    D1, typename std::remove_cv<typename std::remove_reference<
+                            T1>::type>::type>::value) {
+    D2 second = y;
+    return std::pair<D1, D2>(std::forward<T1>(x), second);
+  } else if constexpr (std::is_same<D2, typename std::remove_cv<
+                                            typename std::remove_reference<
+                                                T2>::type>::type>::value) {
+    D1 first = x;
+    return std::pair<D1, D2>(first, std::forward<T2>(y));
+  } else {
+    D1 first = x;
+    D2 second = y;
+    return std::pair<D1, D2>(first, second);
+  }
+}
+
+// [func.invoke].
+template <class F, class... Args>
+typename std::__invoke_result<F, Args...>::type invoke(F &&f, Args &&...args) {
+  return std::__invoke(std::forward<F>(f), std::forward<Args>(args)...);
+}
+
+// [iterator.operations]
+template <class It, class Distance>
+void advance_by(It &it, Distance n, std::input_iterator_tag) {
+  for (; n > 0; --n) {
+    ++it;
+  }
+}
+
+template <class It, class Distance>
+void advance_by(It &it, Distance n, std::bidirectional_iterator_tag) {
+  for (; n > 0; --n) {
+    ++it;
+  }
+  for (; n < 0; ++n) {
+    --it;
+  }
+}
+
+template <class It, class Distance>
+void advance_by(It &it, Distance n, std::random_access_iterator_tag) {
+  it += n;
+}
+
+template <class It, class Distance> void advance(It &it, Distance n) {
+  cpp2rust_library::advance_by(
+      it, n, typename std::iterator_traits<It>::iterator_category());
+}
+
+template <class It>
+typename std::iterator_traits<It>::difference_type
+distance_between(It first, It last, std::input_iterator_tag) {
+  typename std::iterator_traits<It>::difference_type n = 0;
+  for (; first != last; ++first) {
+    ++n;
+  }
+  return n;
+}
+
+template <class It>
+typename std::iterator_traits<It>::difference_type
+distance_between(It first, It last, std::random_access_iterator_tag) {
+  return last - first;
+}
+
+template <class It>
+typename std::iterator_traits<It>::difference_type distance(It first, It last) {
+  return cpp2rust_library::distance_between(
+      first, last, typename std::iterator_traits<It>::iterator_category());
+}
+
+template <class It>
+It next(It it, typename std::iterator_traits<It>::difference_type n) {
+  cpp2rust_library::advance(it, n);
+  return it;
+}
+
+template <class It>
+It prev(It it, typename std::iterator_traits<It>::difference_type n) {
+  cpp2rust_library::advance(it, -n);
+  return it;
+}
+
+// [alg.all.of], [alg.any.of], [alg.none.of]
+template <class It, class Pred> bool all_of(It first, It last, Pred pred) {
+  for (; first != last; ++first) {
+    if (!pred(*first)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+template <class It, class Pred> bool any_of(It first, It last, Pred pred) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+template <class It, class Pred> bool none_of(It first, It last, Pred pred) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// [alg.foreach]
+template <class It, class Function>
+Function for_each(It first, It last, Function f) {
+  for (; first != last; ++first) {
+    f(*first);
+  }
+  return f;
+}
+
+template <class It, class Size, class Function>
+It for_each_n(It first, Size n, Function f) {
+  for (Size i = 0; i < n; ++i) {
+    f(*first);
+    ++first;
+  }
+  return first;
+}
+
+// [alg.find]
+template <class It, class Pred> It find_if(It first, It last, Pred pred) {
+  while (first != last && !pred(*first)) {
+    ++first;
+  }
+  return first;
+}
+
+template <class It, class Pred> It find_if_not(It first, It last, Pred pred) {
+  while (first != last && pred(*first)) {
+    ++first;
+  }
+  return first;
+}
+
+// [alg.find.first.of]
+template <class It1, class It2>
+It1 find_first_of(It1 first1, It1 last1, It2 first2, It2 last2) {
+  for (; first1 != last1; ++first1) {
+    for (It2 it = first2; it != last2; ++it) {
+      if (*first1 == *it) {
+        return first1;
+      }
+    }
+  }
+  return last1;
+}
+
+template <class It1, class It2, class Pred>
+It1 find_first_of(It1 first1, It1 last1, It2 first2, It2 last2, Pred pred) {
+  for (; first1 != last1; ++first1) {
+    for (It2 it = first2; it != last2; ++it) {
+      if (pred(*first1, *it)) {
+        return first1;
+      }
+    }
+  }
+  return last1;
+}
+
+// [alg.adjacent.find]
+template <class It> It adjacent_find(It first, It last) {
+  if (first == last) {
+    return last;
+  }
+  It next = first;
+  ++next;
+  while (next != last) {
+    if (*first == *next) {
+      return first;
+    }
+    ++first;
+    ++next;
+  }
+  return last;
+}
+
+template <class It, class Pred> It adjacent_find(It first, It last, Pred pred) {
+  if (first == last) {
+    return last;
+  }
+  It next = first;
+  ++next;
+  while (next != last) {
+    if (pred(*first, *next)) {
+      return first;
+    }
+    ++first;
+    ++next;
+  }
+  return last;
+}
+
+// [alg.count]
+template <class It, class T>
+typename std::iterator_traits<It>::difference_type count(It first, It last,
+                                                         const T &value) {
+  typename std::iterator_traits<It>::difference_type n = 0;
+  for (; first != last; ++first) {
+    if (*first == value) {
+      ++n;
+    }
+  }
+  return n;
+}
+
+template <class It, class Pred>
+typename std::iterator_traits<It>::difference_type count_if(It first, It last,
+                                                            Pred pred) {
+  typename std::iterator_traits<It>::difference_type n = 0;
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      ++n;
+    }
+  }
+  return n;
+}
+
+// [alg.mismatch]
+template <class It1, class It2>
+std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2) {
+  while (first1 != last1 && *first1 == *first2) {
+    ++first1;
+    ++first2;
+  }
+  return std::pair<It1, It2>(first1, first2);
+}
+
+template <class It1, class It2>
+std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2, It2 last2) {
+  while (first1 != last1 && first2 != last2 && *first1 == *first2) {
+    ++first1;
+    ++first2;
+  }
+  return std::pair<It1, It2>(first1, first2);
+}
+
+// [alg.equal]
+template <class It1, class It2> bool equal(It1 first1, It1 last1, It2 first2) {
+  for (; first1 != last1; ++first1) {
+    if (!(*first1 == *first2)) {
+      return false;
+    }
+    ++first2;
+  }
+  return true;
+}
+
+template <class It1, class It2, class Pred>
+bool equal(It1 first1, It1 last1, It2 first2, Pred pred) {
+  for (; first1 != last1; ++first1) {
+    if (!pred(*first1, *first2)) {
+      return false;
+    }
+    ++first2;
+  }
+  return true;
+}
+
+template <class It1, class It2>
+bool equal(It1 first1, It1 last1, It2 first2, It2 last2) {
+  while (first1 != last1 && first2 != last2) {
+    if (!(*first1 == *first2)) {
+      return false;
+    }
+    ++first1;
+    ++first2;
+  }
+  return first1 == last1 && first2 == last2;
+}
+
+template <class It1, class It2, class Pred>
+bool equal(It1 first1, It1 last1, It2 first2, It2 last2, Pred pred) {
+  while (first1 != last1 && first2 != last2) {
+    if (!pred(*first1, *first2)) {
+      return false;
+    }
+    ++first1;
+    ++first2;
+  }
+  return first1 == last1 && first2 == last2;
+}
+
+// [alg.is.permutation]
+template <class It1, class It2>
+bool is_permutation(It1 first1, It1 last1, It2 first2) {
+  It2 last2 = first2;
+  for (It1 it = first1; it != last1; ++it) {
+    ++last2;
+  }
+  for (It1 it = first1; it != last1; ++it) {
+    long difference = 0;
+    for (It1 other = first1; other != last1; ++other) {
+      if (*other == *it) {
+        ++difference;
+      }
+    }
+    for (It2 other = first2; other != last2; ++other) {
+      if (*other == *it) {
+        --difference;
+      }
+    }
+    if (difference != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// [alg.search]
+template <class It1, class It2>
+It1 search(It1 first, It1 last, It2 s_first, It2 s_last) {
+  for (;; ++first) {
+    It1 it = first;
+    for (It2 s_it = s_first;; ++s_it) {
+      if (s_it == s_last) {
+        return first;
+      }
+      if (it == last) {
+        return last;
+      }
+      if (!(*it == *s_it)) {
+        break;
+      }
+      ++it;
+    }
+  }
+}
+
+template <class It1, class It2, class Pred>
+It1 search(It1 first, It1 last, It2 s_first, It2 s_last, Pred pred) {
+  for (;; ++first) {
+    It1 it = first;
+    for (It2 s_it = s_first;; ++s_it) {
+      if (s_it == s_last) {
+        return first;
+      }
+      if (it == last) {
+        return last;
+      }
+      if (!pred(*it, *s_it)) {
+        break;
+      }
+      ++it;
+    }
+  }
+}
+
+template <class It, class Size, class T>
+It search_n(It first, It last, Size n, const T &value) {
+  if (n <= 0) {
+    return first;
+  }
+  while (first != last) {
+    if (!(*first == value)) {
+      ++first;
+      continue;
+    }
+    It start = first;
+    Size found = 0;
+    while (first != last && *first == value) {
+      ++found;
+      if (found == n) {
+        return start;
+      }
+      ++first;
+    }
+  }
+  return last;
+}
+
+template <class It1, class It2>
+It1 find_end(It1 first, It1 last, It2 s_first, It2 s_last) {
+  if (s_first == s_last) {
+    return last;
+  }
+  It1 result = last;
+  for (;;) {
+    It1 found = cpp2rust_library::search(first, last, s_first, s_last);
+    if (found == last) {
+      return result;
+    }
+    result = found;
+    first = found;
+    ++first;
+  }
+}
+
+// [alg.copy], [alg.move]
+// The other iterators have a translation rule.
+template <class It, class Out>
+typename std::enable_if<
+    std::is_same<typename std::iterator_traits<Out>::iterator_category,
+                 std::output_iterator_tag>::value,
+    Out>::type
+copy(It first, It last, Out out) {
+  for (; first != last; ++first) {
+    *out = *first;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Pred>
+Out copy_if(It first, It last, Out out, Pred pred) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      *out = *first;
+      ++out;
+    }
+  }
+  return out;
+}
+
+template <class It, class Size, class Out>
+Out copy_n(It first, Size n, Out out) {
+  for (Size i = 0; i < n; ++i) {
+    *out = *first;
+    ++out;
+    ++first;
+  }
+  return out;
+}
+
+template <class It1, class It2>
+It2 copy_backward(It1 first, It1 last, It2 out) {
+  while (first != last) {
+    *--out = *--last;
+  }
+  return out;
+}
+
+template <class It, class Out> Out move(It first, It last, Out out) {
+  for (; first != last; ++first) {
+    *out = std::move(*first);
+    ++out;
+  }
+  return out;
+}
+
+template <class It1, class It2>
+It2 move_backward(It1 first, It1 last, It2 out) {
+  while (first != last) {
+    *--out = std::move(*--last);
+  }
+  return out;
+}
+
+// [alg.swap]
+template <class It1, class It2> void iter_swap(It1 a, It2 b) {
+  std::swap(*a, *b);
+}
+
+template <class It1, class It2>
+It2 swap_ranges(It1 first1, It1 last1, It2 first2) {
+  for (; first1 != last1; ++first1) {
+    std::swap(*first1, *first2);
+    ++first2;
+  }
+  return first2;
+}
+
+// [alg.transform]
+template <class It, class Out, class Op>
+Out transform(It first, It last, Out out, Op op) {
+  for (; first != last; ++first) {
+    *out = op(*first);
+    ++out;
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out, class Op>
+Out transform(It1 first1, It1 last1, It2 first2, Out out, Op op) {
+  for (; first1 != last1; ++first1) {
+    *out = op(*first1, *first2);
+    ++first2;
+    ++out;
+  }
+  return out;
+}
+
+// [alg.replace]
+template <class It, class T>
+void replace(It first, It last, const T &old_value, const T &new_value) {
+  for (; first != last; ++first) {
+    if (*first == old_value) {
+      *first = new_value;
+    }
+  }
+}
+
+template <class It, class Pred, class T>
+void replace_if(It first, It last, Pred pred, const T &new_value) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      *first = new_value;
+    }
+  }
+}
+
+template <class It, class Out, class T>
+Out replace_copy(It first, It last, Out out, const T &old_value,
+                 const T &new_value) {
+  for (; first != last; ++first) {
+    if (*first == old_value) {
+      *out = new_value;
+    } else {
+      *out = *first;
+    }
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Pred, class T>
+Out replace_copy_if(It first, It last, Out out, Pred pred, const T &new_value) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      *out = new_value;
+    } else {
+      *out = *first;
+    }
+    ++out;
+  }
+  return out;
+}
+
+// [alg.fill], [alg.generate]
+template <class Out, class Size, class T>
+Out fill_n(Out first, Size n, const T &value) {
+  for (Size i = 0; i < n; ++i) {
+    *first = value;
+    ++first;
+  }
+  return first;
+}
+
+template <class It, class Generator>
+void generate(It first, It last, Generator gen) {
+  for (; first != last; ++first) {
+    *first = gen();
+  }
+}
+
+template <class Out, class Size, class Generator>
+Out generate_n(Out first, Size n, Generator gen) {
+  for (Size i = 0; i < n; ++i) {
+    *first = gen();
+    ++first;
+  }
+  return first;
+}
+
+// [alg.remove]
+template <class It, class T> It remove(It first, It last, const T &value) {
+  while (first != last && !(*first == value)) {
+    ++first;
+  }
+  if (first == last) {
+    return first;
+  }
+  It out = first;
+  for (++first; first != last; ++first) {
+    if (!(*first == value)) {
+      *out = std::move(*first);
+      ++out;
+    }
+  }
+  return out;
+}
+
+template <class It, class Pred> It remove_if(It first, It last, Pred pred) {
+  while (first != last && !pred(*first)) {
+    ++first;
+  }
+  if (first == last) {
+    return first;
+  }
+  It out = first;
+  for (++first; first != last; ++first) {
+    if (!pred(*first)) {
+      *out = std::move(*first);
+      ++out;
+    }
+  }
+  return out;
+}
+
+template <class It, class Out, class T>
+Out remove_copy(It first, It last, Out out, const T &value) {
+  for (; first != last; ++first) {
+    if (!(*first == value)) {
+      *out = *first;
+      ++out;
+    }
+  }
+  return out;
+}
+
+template <class It, class Out, class Pred>
+Out remove_copy_if(It first, It last, Out out, Pred pred) {
+  for (; first != last; ++first) {
+    if (!pred(*first)) {
+      *out = *first;
+      ++out;
+    }
+  }
+  return out;
+}
+
+// [alg.unique]
+template <class It, class Pred> It unique(It first, It last, Pred pred) {
+  if (first == last) {
+    return last;
+  }
+  It out = first;
+  for (++first; first != last; ++first) {
+    if (!pred(*out, *first)) {
+      ++out;
+      if (out != first) {
+        *out = std::move(*first);
+      }
+    }
+  }
+  ++out;
+  return out;
+}
+
+template <class It, class Out> Out unique_copy(It first, It last, Out out) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type value = *first;
+  *out = value;
+  ++out;
+  for (++first; first != last; ++first) {
+    if (!(value == *first)) {
+      value = *first;
+      *out = value;
+      ++out;
+    }
+  }
+  return out;
+}
+
+// [alg.reverse], [alg.rotate]
+template <class It> void reverse(It first, It last) {
+  while (first != last) {
+    --last;
+    if (first == last) {
+      return;
+    }
+    std::swap(*first, *last);
+    ++first;
+  }
+}
+
+template <class It, class Out> Out reverse_copy(It first, It last, Out out) {
+  while (first != last) {
+    --last;
+    *out = *last;
+    ++out;
+  }
+  return out;
+}
+
+template <class It> It rotate(It first, It middle, It last) {
+  if (first == middle) {
+    return last;
+  }
+  if (middle == last) {
+    return first;
+  }
+  It write = first;
+  It next_read = first;
+  for (It read = middle; read != last; ++read) {
+    if (write == next_read) {
+      next_read = read;
+    }
+    std::swap(*write, *read);
+    ++write;
+  }
+  cpp2rust_library::rotate(write, next_read, last);
+  return write;
+}
+
+template <class It, class Out>
+Out rotate_copy(It first, It middle, It last, Out out) {
+  for (It it = middle; it != last; ++it) {
+    *out = *it;
+    ++out;
+  }
+  for (; first != middle; ++first) {
+    *out = *first;
+    ++out;
+  }
+  return out;
+}
+
+// [alg.partitions]
+template <class It, class Pred>
+bool is_partitioned(It first, It last, Pred pred) {
+  while (first != last && pred(*first)) {
+    ++first;
+  }
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+template <class It, class Pred> It partition(It first, It last, Pred pred) {
+  while (first != last && pred(*first)) {
+    ++first;
+  }
+  if (first == last) {
+    return first;
+  }
+  It it = first;
+  for (++it; it != last; ++it) {
+    if (pred(*it)) {
+      std::swap(*first, *it);
+      ++first;
+    }
+  }
+  return first;
+}
+
+template <class It, class Pred>
+It stable_partition(It first, It last, Pred pred) {
+  while (first != last && pred(*first)) {
+    ++first;
+  }
+  if (first == last) {
+    return first;
+  }
+  It it = first;
+  for (++it; it != last; ++it) {
+    if (pred(*it)) {
+      It next = it;
+      ++next;
+      cpp2rust_library::rotate(first, it, next);
+      ++first;
+    }
+  }
+  return first;
+}
+
+template <class It, class Out1, class Out2, class Pred>
+std::pair<Out1, Out2> partition_copy(It first, It last, Out1 out_true,
+                                     Out2 out_false, Pred pred) {
+  for (; first != last; ++first) {
+    if (pred(*first)) {
+      *out_true = *first;
+      ++out_true;
+    } else {
+      *out_false = *first;
+      ++out_false;
+    }
+  }
+  return std::pair<Out1, Out2>(out_true, out_false);
+}
+
+template <class It, class Pred>
+It partition_point(It first, It last, Pred pred) {
+  typename std::iterator_traits<It>::difference_type n =
+      cpp2rust_library::distance(first, last);
+  while (n > 0) {
+    typename std::iterator_traits<It>::difference_type half = n / 2;
+    It middle = first;
+    cpp2rust_library::advance(middle, half);
+    if (pred(*middle)) {
+      ++middle;
+      first = middle;
+      n -= half + 1;
+    } else {
+      n = half;
+    }
+  }
+  return first;
+}
+
+// [is.sorted]
+template <class It> It is_sorted_until(It first, It last) {
+  if (first == last) {
+    return last;
+  }
+  It next = first;
+  for (++next; next != last; ++next) {
+    if (*next < *first) {
+      return next;
+    }
+    first = next;
+  }
+  return last;
+}
+
+template <class It, class Compare>
+It is_sorted_until(It first, It last, Compare comp) {
+  if (first == last) {
+    return last;
+  }
+  It next = first;
+  for (++next; next != last; ++next) {
+    if (comp(*next, *first)) {
+      return next;
+    }
+    first = next;
+  }
+  return last;
+}
+
+template <class It> bool is_sorted(It first, It last) {
+  return cpp2rust_library::is_sorted_until(first, last) == last;
+}
+
+template <class It, class Compare>
+bool is_sorted(It first, It last, Compare comp) {
+  return cpp2rust_library::is_sorted_until(first, last, comp) == last;
+}
+
+// [alg.binary.search]
+template <class It, class T, class Compare>
+It lower_bound(It first, It last, const T &value, Compare comp) {
+  typename std::iterator_traits<It>::difference_type n =
+      cpp2rust_library::distance(first, last);
+  while (n > 0) {
+    typename std::iterator_traits<It>::difference_type half = n / 2;
+    It middle = first;
+    cpp2rust_library::advance(middle, half);
+    if (comp(*middle, value)) {
+      ++middle;
+      first = middle;
+      n -= half + 1;
+    } else {
+      n = half;
+    }
+  }
+  return first;
+}
+
+template <class It, class T> It lower_bound(It first, It last, const T &value) {
+  typename std::iterator_traits<It>::difference_type n =
+      cpp2rust_library::distance(first, last);
+  while (n > 0) {
+    typename std::iterator_traits<It>::difference_type half = n / 2;
+    It middle = first;
+    cpp2rust_library::advance(middle, half);
+    if (*middle < value) {
+      ++middle;
+      first = middle;
+      n -= half + 1;
+    } else {
+      n = half;
+    }
+  }
+  return first;
+}
+
+template <class It, class T, class Compare>
+It upper_bound(It first, It last, const T &value, Compare comp) {
+  typename std::iterator_traits<It>::difference_type n =
+      cpp2rust_library::distance(first, last);
+  while (n > 0) {
+    typename std::iterator_traits<It>::difference_type half = n / 2;
+    It middle = first;
+    cpp2rust_library::advance(middle, half);
+    if (comp(value, *middle)) {
+      n = half;
+    } else {
+      ++middle;
+      first = middle;
+      n -= half + 1;
+    }
+  }
+  return first;
+}
+
+template <class It, class T> It upper_bound(It first, It last, const T &value) {
+  typename std::iterator_traits<It>::difference_type n =
+      cpp2rust_library::distance(first, last);
+  while (n > 0) {
+    typename std::iterator_traits<It>::difference_type half = n / 2;
+    It middle = first;
+    cpp2rust_library::advance(middle, half);
+    if (value < *middle) {
+      n = half;
+    } else {
+      ++middle;
+      first = middle;
+      n -= half + 1;
+    }
+  }
+  return first;
+}
+
+template <class It, class T>
+std::pair<It, It> equal_range(It first, It last, const T &value) {
+  return std::pair<It, It>(cpp2rust_library::lower_bound(first, last, value),
+                           cpp2rust_library::upper_bound(first, last, value));
+}
+
+template <class It, class T, class Compare>
+std::pair<It, It> equal_range(It first, It last, const T &value, Compare comp) {
+  return std::pair<It, It>(
+      cpp2rust_library::lower_bound(first, last, value, comp),
+      cpp2rust_library::upper_bound(first, last, value, comp));
+}
+
+template <class It, class T>
+bool binary_search(It first, It last, const T &value) {
+  It it = cpp2rust_library::lower_bound(first, last, value);
+  return it != last && !(value < *it);
+}
+
+template <class It, class T, class Compare>
+bool binary_search(It first, It last, const T &value, Compare comp) {
+  It it = cpp2rust_library::lower_bound(first, last, value, comp);
+  return it != last && !comp(value, *it);
+}
+
+// [alg.merge]
+template <class It1, class It2, class Out>
+Out merge(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
+  while (first1 != last1 || first2 != last2) {
+    if (first1 == last1 || (first2 != last2 && *first2 < *first1)) {
+      *out = *first2;
+      ++first2;
+    } else {
+      *out = *first1;
+      ++first1;
+    }
+    ++out;
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out, class Compare>
+Out merge(It1 first1, It1 last1, It2 first2, It2 last2, Out out, Compare comp) {
+  while (first1 != last1 || first2 != last2) {
+    if (first1 == last1 || (first2 != last2 && comp(*first2, *first1))) {
+      *out = *first2;
+      ++first2;
+    } else {
+      *out = *first1;
+      ++first1;
+    }
+    ++out;
+  }
+  return out;
+}
+
+template <class It> void inplace_merge(It first, It middle, It last) {
+  for (; middle != last; ++middle) {
+    It position = cpp2rust_library::upper_bound(first, middle, *middle);
+    It next = middle;
+    ++next;
+    cpp2rust_library::rotate(position, middle, next);
+  }
+}
+
+// [alg.set.operations]
+template <class It1, class It2>
+bool includes(It1 first1, It1 last1, It2 first2, It2 last2) {
+  for (; first2 != last2; ++first1) {
+    if (first1 == last1 || *first2 < *first1) {
+      return false;
+    }
+    if (!(*first1 < *first2)) {
+      ++first2;
+    }
+  }
+  return true;
+}
+
+template <class It1, class It2, class Out>
+Out set_union(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
+  while (first1 != last1 || first2 != last2) {
+    if (first1 == last1 || (first2 != last2 && *first2 < *first1)) {
+      *out = *first2;
+      ++first2;
+    } else {
+      if (first2 != last2 && !(*first1 < *first2)) {
+        ++first2;
+      }
+      *out = *first1;
+      ++first1;
+    }
+    ++out;
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out>
+Out set_intersection(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
+  while (first1 != last1 && first2 != last2) {
+    if (*first1 < *first2) {
+      ++first1;
+    } else if (*first2 < *first1) {
+      ++first2;
+    } else {
+      *out = *first1;
+      ++out;
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out>
+Out set_difference(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
+  while (first1 != last1) {
+    if (first2 == last2 || *first1 < *first2) {
+      *out = *first1;
+      ++out;
+      ++first1;
+    } else if (*first2 < *first1) {
+      ++first2;
+    } else {
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out>
+Out set_symmetric_difference(It1 first1, It1 last1, It2 first2, It2 last2,
+                             Out out) {
+  while (first1 != last1 || first2 != last2) {
+    if (first2 == last2 || (first1 != last1 && *first1 < *first2)) {
+      *out = *first1;
+      ++out;
+      ++first1;
+    } else if (first1 == last1 || *first2 < *first1) {
+      *out = *first2;
+      ++out;
+      ++first2;
+    } else {
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
+// [alg.heap.operations]
+template <class It, class Compare>
+void push_heap(It first, It last, Compare comp) {
+  typename std::iterator_traits<It>::difference_type child = last - first - 1;
+  while (child > 0) {
+    typename std::iterator_traits<It>::difference_type parent = (child - 1) / 2;
+    if (!comp(first[parent], first[child])) {
+      return;
+    }
+    std::swap(first[parent], first[child]);
+    child = parent;
+  }
+}
+
+template <class It> void push_heap(It first, It last) {
+  typename std::iterator_traits<It>::difference_type child = last - first - 1;
+  while (child > 0) {
+    typename std::iterator_traits<It>::difference_type parent = (child - 1) / 2;
+    if (!(first[parent] < first[child])) {
+      return;
+    }
+    std::swap(first[parent], first[child]);
+    child = parent;
+  }
+}
+
+// Not in the standard: moves the element at `parent` down a heap of n.
+template <class It, class Distance, class Compare>
+void sift_down(It first, Distance parent, Distance n, Compare comp) {
+  for (;;) {
+    Distance child = 2 * parent + 1;
+    if (child >= n) {
+      return;
+    }
+    if (child + 1 < n && comp(first[child], first[child + 1])) {
+      ++child;
+    }
+    if (!comp(first[parent], first[child])) {
+      return;
+    }
+    std::swap(first[parent], first[child]);
+    parent = child;
+  }
+}
+
+template <class It, class Distance>
+void sift_down(It first, Distance parent, Distance n) {
+  for (;;) {
+    Distance child = 2 * parent + 1;
+    if (child >= n) {
+      return;
+    }
+    if (child + 1 < n && first[child] < first[child + 1]) {
+      ++child;
+    }
+    if (!(first[parent] < first[child])) {
+      return;
+    }
+    std::swap(first[parent], first[child]);
+    parent = child;
+  }
+}
+
+template <class It, class Compare>
+void pop_heap(It first, It last, Compare comp) {
+  typename std::iterator_traits<It>::difference_type n = last - first - 1;
+  if (n > 0) {
+    std::swap(first[0], first[n]);
+    cpp2rust_library::sift_down(first, n - n, n, comp);
+  }
+}
+
+template <class It> void pop_heap(It first, It last) {
+  typename std::iterator_traits<It>::difference_type n = last - first - 1;
+  if (n > 0) {
+    std::swap(first[0], first[n]);
+    cpp2rust_library::sift_down(first, n - n, n);
+  }
+}
+
+template <class It, class Compare>
+void make_heap(It first, It last, Compare comp) {
+  typename std::iterator_traits<It>::difference_type n = last - first;
+  for (typename std::iterator_traits<It>::difference_type i = n / 2; i > 0;) {
+    --i;
+    cpp2rust_library::sift_down(first, i, n, comp);
+  }
+}
+
+template <class It> void make_heap(It first, It last) {
+  typename std::iterator_traits<It>::difference_type n = last - first;
+  for (typename std::iterator_traits<It>::difference_type i = n / 2; i > 0;) {
+    --i;
+    cpp2rust_library::sift_down(first, i, n);
+  }
+}
+
+template <class It, class Compare>
+void sort_heap(It first, It last, Compare comp) {
+  for (; last - first > 1; --last) {
+    cpp2rust_library::pop_heap(first, last, comp);
+  }
+}
+
+template <class It> void sort_heap(It first, It last) {
+  for (; last - first > 1; --last) {
+    cpp2rust_library::pop_heap(first, last);
+  }
+}
+
+template <class It> bool is_heap(It first, It last) {
+  typename std::iterator_traits<It>::difference_type n = last - first;
+  for (typename std::iterator_traits<It>::difference_type i = 1; i < n; ++i) {
+    if (first[(i - 1) / 2] < first[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// [alg.sort]
+template <class It, class Compare> void sort(It first, It last, Compare comp) {
+  std::stable_sort(first, last, comp);
+}
+
+template <class It> void stable_sort(It first, It last) {
+  std::sort(first, last);
+}
+
+template <class It> void partial_sort(It first, It middle, It last) {
+  cpp2rust_library::make_heap(first, middle);
+  for (It it = middle; it != last; ++it) {
+    if (*it < *first) {
+      std::swap(*it, *first);
+      cpp2rust_library::sift_down(first, middle - middle, middle - first);
+    }
+  }
+  cpp2rust_library::sort_heap(first, middle);
+}
+
+template <class It, class Compare>
+void partial_sort(It first, It middle, It last, Compare comp) {
+  cpp2rust_library::make_heap(first, middle, comp);
+  for (It it = middle; it != last; ++it) {
+    if (comp(*it, *first)) {
+      std::swap(*it, *first);
+      cpp2rust_library::sift_down(first, middle - middle, middle - first, comp);
+    }
+  }
+  cpp2rust_library::sort_heap(first, middle, comp);
+}
+
+template <class It>
+void nth_element(It first, [[maybe_unused]] It nth, It last) {
+  std::sort(first, last);
+}
+
+template <class It, class Compare>
+void nth_element(It first, [[maybe_unused]] It nth, It last, Compare comp) {
+  std::stable_sort(first, last, comp);
+}
+
+// [alg.min.max]
+template <class T, class Compare>
+const T &min(const T &a, const T &b, Compare comp) {
+  return comp(b, a) ? b : a;
+}
+
+template <class T, class Compare>
+const T &max(const T &a, const T &b, Compare comp) {
+  return comp(a, b) ? b : a;
+}
+
+template <class T> T min(std::initializer_list<T> list) {
+  const T *result = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (*it < *result) {
+      result = it;
+    }
+  }
+  return *result;
+}
+
+template <class T> T max(std::initializer_list<T> list) {
+  const T *result = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (*result < *it) {
+      result = it;
+    }
+  }
+  return *result;
+}
+
+template <class T> const T &clamp(const T &value, const T &low, const T &high) {
+  return value < low ? low : high < value ? high : value;
+}
+
+template <class T, class Compare>
+const T &clamp(const T &value, const T &low, const T &high, Compare comp) {
+  return comp(value, low) ? low : comp(high, value) ? high : value;
+}
+
+template <class It> It min_element(It first, It last) {
+  if (first == last) {
+    return last;
+  }
+  It result = first;
+  for (++first; first != last; ++first) {
+    if (*first < *result) {
+      result = first;
+    }
+  }
+  return result;
+}
+
+template <class It, class Compare>
+It min_element(It first, It last, Compare comp) {
+  if (first == last) {
+    return last;
+  }
+  It result = first;
+  for (++first; first != last; ++first) {
+    if (comp(*first, *result)) {
+      result = first;
+    }
+  }
+  return result;
+}
+
+template <class It, class Compare>
+It max_element(It first, It last, Compare comp) {
+  if (first == last) {
+    return last;
+  }
+  It result = first;
+  for (++first; first != last; ++first) {
+    if (comp(*result, *first)) {
+      result = first;
+    }
+  }
+  return result;
+}
+
+template <class It> std::pair<It, It> minmax_element(It first, It last) {
+  It low = first;
+  It high = first;
+  for (It it = first; it != last; ++it) {
+    if (*it < *low) {
+      low = it;
+    }
+    if (!(*it < *high)) {
+      high = it;
+    }
+  }
+  return std::pair<It, It>(low, high);
+}
+
+// [alg.lex.comparison]
+template <class It1, class It2>
+bool lexicographical_compare(It1 first1, It1 last1, It2 first2, It2 last2) {
+  for (; first2 != last2; ++first1) {
+    if (first1 == last1 || *first1 < *first2) {
+      return true;
+    }
+    if (*first2 < *first1) {
+      return false;
+    }
+    ++first2;
+  }
+  return false;
+}
+
+template <class It1, class It2, class Compare>
+bool lexicographical_compare(It1 first1, It1 last1, It2 first2, It2 last2,
+                             Compare comp) {
+  for (; first2 != last2; ++first1) {
+    if (first1 == last1 || comp(*first1, *first2)) {
+      return true;
+    }
+    if (comp(*first2, *first1)) {
+      return false;
+    }
+    ++first2;
+  }
+  return false;
+}
+
+// [alg.permutation.generators]
+template <class It> bool next_permutation(It first, It last) {
+  if (first == last) {
+    return false;
+  }
+  It i = last;
+  --i;
+  while (i != first) {
+    It next = i;
+    --i;
+    if (*i < *next) {
+      It j = last;
+      --j;
+      while (!(*i < *j)) {
+        --j;
+      }
+      std::swap(*i, *j);
+      cpp2rust_library::reverse(next, last);
+      return true;
+    }
+  }
+  cpp2rust_library::reverse(first, last);
+  return false;
+}
+
+template <class It> bool prev_permutation(It first, It last) {
+  if (first == last) {
+    return false;
+  }
+  It i = last;
+  --i;
+  while (i != first) {
+    It next = i;
+    --i;
+    if (*next < *i) {
+      It j = last;
+      --j;
+      while (!(*j < *i)) {
+        --j;
+      }
+      std::swap(*i, *j);
+      cpp2rust_library::reverse(next, last);
+      return true;
+    }
+  }
+  cpp2rust_library::reverse(first, last);
+  return false;
+}
+
+// [numeric.ops]
+template <class It, class T> T accumulate(It first, It last, T init) {
+  for (; first != last; ++first) {
+    init = std::move(init) + *first;
+  }
+  return init;
+}
+
+template <class It, class T, class Op>
+T accumulate(It first, It last, T init, Op op) {
+  for (; first != last; ++first) {
+    init = op(std::move(init), *first);
+  }
+  return init;
+}
+
+template <class It, class T> T reduce(It first, It last, T init) {
+  for (; first != last; ++first) {
+    init = std::move(init) + *first;
+  }
+  return init;
+}
+
+template <class It1, class It2, class T>
+T inner_product(It1 first1, It1 last1, It2 first2, T init) {
+  for (; first1 != last1; ++first1) {
+    init = std::move(init) + *first1 * *first2;
+    ++first2;
+  }
+  return init;
+}
+
+template <class It1, class It2, class T, class Op1, class Op2>
+T inner_product(It1 first1, It1 last1, It2 first2, T init, Op1 op1, Op2 op2) {
+  for (; first1 != last1; ++first1) {
+    init = op1(std::move(init), op2(*first1, *first2));
+    ++first2;
+  }
+  return init;
+}
+
+template <class It, class Out> Out partial_sum(It first, It last, Out out) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type sum = *first;
+  *out = sum;
+  ++out;
+  for (++first; first != last; ++first) {
+    sum = std::move(sum) + *first;
+    *out = sum;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out>
+Out adjacent_difference(It first, It last, Out out) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type previous = *first;
+  *out = previous;
+  ++out;
+  for (++first; first != last; ++first) {
+    typename std::iterator_traits<It>::value_type value = *first;
+    *out = value - previous;
+    previous = std::move(value);
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class T> void iota(It first, It last, T value) {
+  for (; first != last; ++first) {
+    *first = value;
+    ++value;
+  }
+}
+
+template <class M, class N>
+typename std::common_type<M, N>::type gcd(M m, N n) {
+  using T = typename std::common_type<M, N>::type;
+  T a = m < 0 ? -static_cast<T>(m) : static_cast<T>(m);
+  T b = n < 0 ? -static_cast<T>(n) : static_cast<T>(n);
+  while (b != 0) {
+    T rest = a % b;
+    a = b;
+    b = rest;
+  }
+  return a;
+}
+
+template <class M, class N>
+typename std::common_type<M, N>::type lcm(M m, N n) {
+  using T = typename std::common_type<M, N>::type;
+  if (m == 0 || n == 0) {
+    return 0;
+  }
+  T a = m < 0 ? -static_cast<T>(m) : static_cast<T>(m);
+  T b = n < 0 ? -static_cast<T>(n) : static_cast<T>(n);
+  return a / cpp2rust_library::gcd(a, b) * b;
+}

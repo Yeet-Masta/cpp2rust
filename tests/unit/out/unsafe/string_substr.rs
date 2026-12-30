@@ -62,7 +62,8 @@ unsafe fn main_0() -> i32 {
         { (calls as usize) },
     ) {
         (__tmp_0, mut __tmp_1) => {
-            let __range = (__tmp_1)..::std::cmp::min((__tmp_1) + (2_usize), (*__tmp_0).len() - 1);
+            let __range = (__tmp_1)
+                ..::std::cmp::min((__tmp_1).saturating_add((2_usize)), (*__tmp_0).len() - 1);
             let mut __tmp1 = (&(*__tmp_0))[__range].to_vec();
             __tmp1.push(0);
             __tmp1
@@ -89,7 +90,10 @@ unsafe fn main_0() -> i32 {
                         (__tmp_3,) => {
                             {
                                 let __range = (1_usize)
-                                    ..::std::cmp::min((1_usize) + (2_usize), (*__tmp_3).len() - 1);
+                                    ..::std::cmp::min(
+                                        (1_usize).saturating_add((2_usize)),
+                                        (*__tmp_3).len() - 1,
+                                    );
                                 let mut __tmp1 = (&(*__tmp_3))[__range].to_vec();
                                 __tmp1.push(0);
                                 __tmp1
@@ -118,8 +122,8 @@ unsafe fn main_0() -> i32 {
                                 0
                             } as usize)
                         };
-                        let __range =
-                            (__tmp_6)..::std::cmp::min((__tmp_6) + (2_usize), (s).len() - 1);
+                        let __range = (__tmp_6)
+                            ..::std::cmp::min((__tmp_6).saturating_add((2_usize)), (s).len() - 1);
                         let mut __tmp1 = (s)[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
@@ -146,8 +150,8 @@ unsafe fn main_0() -> i32 {
                                 2
                             } as usize)
                         };
-                        let __range =
-                            (0_usize)..::std::cmp::min((0_usize) + (__tmp_8), (s).len() - 1);
+                        let __range = (0_usize)
+                            ..::std::cmp::min((0_usize).saturating_add((__tmp_8)), (s).len() - 1);
                         let mut __tmp1 = (s)[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
@@ -176,8 +180,8 @@ unsafe fn main_0() -> i32 {
             out = std::mem::replace(
                 (&mut (*(temporary!(
                     __tmp_9 = {
-                        let __range =
-                            (1_usize)..::std::cmp::min((1_usize) + (2_usize), (*p).len() - 1);
+                        let __range = (1_usize)
+                            ..::std::cmp::min((1_usize).saturating_add((2_usize)), (*p).len() - 1);
                         let mut __tmp1 = (&(*p))[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
@@ -214,7 +218,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     let __range = (1_usize)
                                         ..::std::cmp::min(
-                                            (1_usize) + (3_usize),
+                                            (1_usize).saturating_add((3_usize)),
                                             (*__tmp_13).len() - 1,
                                         );
                                     let mut __tmp1 = (&(*__tmp_13))[__range].to_vec();
@@ -228,7 +232,10 @@ unsafe fn main_0() -> i32 {
                         (__tmp_11,) => {
                             {
                                 let __range = (1_usize)
-                                    ..::std::cmp::min((1_usize) + (1_usize), (*__tmp_11).len() - 1);
+                                    ..::std::cmp::min(
+                                        (1_usize).saturating_add((1_usize)),
+                                        (*__tmp_11).len() - 1,
+                                    );
                                 let mut __tmp1 = (&(*__tmp_11))[__range].to_vec();
                                 __tmp1.push(0);
                                 __tmp1
@@ -251,8 +258,8 @@ unsafe fn main_0() -> i32 {
                 (&mut (*(temporary!(
                     __tmp_15 = {
                         let mut __tmp_16 = { ((s).len() - 1) };
-                        let __range =
-                            (__tmp_16)..::std::cmp::min((__tmp_16) + (0_usize), (s).len() - 1);
+                        let __range = (__tmp_16)
+                            ..::std::cmp::min((__tmp_16).saturating_add((0_usize)), (s).len() - 1);
                         let mut __tmp1 = (s)[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
@@ -283,7 +290,10 @@ unsafe fn main_0() -> i32 {
                 (&mut (*(temporary!(
                     __tmp_17 = {
                         let __range = (1_usize)
-                            ..::std::cmp::min((1_usize) + (2_usize), (*text.value).len() - 1);
+                            ..::std::cmp::min(
+                                (1_usize).saturating_add((2_usize)),
+                                (*text.value).len() - 1,
+                            );
                         let mut __tmp1 = (&(*text.value))[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
@@ -340,7 +350,10 @@ unsafe fn main_0() -> i32 {
                         (__tmp_20,) => {
                             {
                                 let __range = (1_usize)
-                                    ..::std::cmp::min((1_usize) + (2_usize), (*__tmp_20).len() - 1);
+                                    ..::std::cmp::min(
+                                        (1_usize).saturating_add((2_usize)),
+                                        (*__tmp_20).len() - 1,
+                                    );
                                 let mut __tmp1 = (&(*__tmp_20))[__range].to_vec();
                                 __tmp1.push(0);
                                 __tmp1

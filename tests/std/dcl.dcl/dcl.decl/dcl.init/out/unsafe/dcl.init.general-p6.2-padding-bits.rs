@@ -93,8 +93,9 @@ pub unsafe fn test_5() {
         (::std::mem::size_of::<p6_2_zero_initialized_padding_HoldsPadded>() as u64),
     );
     let mut heap_padded: *mut p6_2_zero_initialized_padding_Padded =
-        (Box::leak(Box::new(<p6_2_zero_initialized_padding_Padded>::default()))
-            as *mut p6_2_zero_initialized_padding_Padded);
+        (Box::leak(Box::<p6_2_zero_initialized_padding_Padded>::new(
+            <p6_2_zero_initialized_padding_Padded>::default(),
+        )) as *mut p6_2_zero_initialized_padding_Padded);
     check_zero_bytes_4(
         (heap_padded as *const u8),
         (::std::mem::size_of::<p6_2_zero_initialized_padding_Padded>() as u64),
@@ -105,10 +106,10 @@ pub unsafe fn test_5() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut heap_tail_padded: *mut p6_2_zero_initialized_padding_TailPadded = (Box::leak(Box::new(
-        <p6_2_zero_initialized_padding_TailPadded>::default(),
-    ))
-        as *mut p6_2_zero_initialized_padding_TailPadded);
+    let mut heap_tail_padded: *mut p6_2_zero_initialized_padding_TailPadded =
+        (Box::leak(Box::<p6_2_zero_initialized_padding_TailPadded>::new(
+            <p6_2_zero_initialized_padding_TailPadded>::default(),
+        )) as *mut p6_2_zero_initialized_padding_TailPadded);
     check_zero_bytes_4(
         (heap_tail_padded as *const u8),
         (::std::mem::size_of::<p6_2_zero_initialized_padding_TailPadded>() as u64),

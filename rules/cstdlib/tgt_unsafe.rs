@@ -70,3 +70,31 @@ unsafe fn f9(a0: *const libc::c_char, a1: *mut libc::c_char) -> *mut libc::c_cha
 fn f10(a0: i32) {
     libcc2rs::cpp2rust_exit(a0);
 }
+
+unsafe fn f11(a0: *const libc::c_char) -> i32 {
+    libc::atoi(a0)
+}
+
+unsafe fn f12(a0: *const libc::c_char) -> i64 {
+    libc::atol(a0)
+}
+
+unsafe fn f13(a0: *const libc::c_char) -> i64 {
+    libc::atoll(a0)
+}
+
+unsafe fn f14(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> i64 {
+    libc::strtol(a0, a1, a2)
+}
+
+unsafe fn f15(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> u64 {
+    libc::strtoul(a0, a1, a2)
+}
+
+unsafe fn f16(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> i64 {
+    libc::strtoll(a0, a1, a2)
+}
+
+unsafe fn f17(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> u64 {
+    libc::strtoull(a0, a1, a2)
+}

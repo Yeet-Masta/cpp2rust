@@ -71,6 +71,14 @@ std::string TranspileDir(std::string_view build_dir, Model model,
         return result;
       });
 
+  if (files.size() > 1) {
+    // The second run reports the errors.
+    clang::IgnoringDiagConsumer ignore_diagnostics;
+    Tool.setDiagnosticConsumer(&ignore_diagnostics);
+    Tool.run(clang::tooling::newFrontendActionFactory<HierarchyAction>().get());
+    Tool.setDiagnosticConsumer(nullptr);
+  }
+
   std::string rs_code;
   FrontendActionFactory factory(rs_code, model, rules_dir);
   Tool.run(&factory);

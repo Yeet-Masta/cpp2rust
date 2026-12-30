@@ -1,0 +1,69 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [stack].
+#ifndef CPP2RUST_LIBRARY_STACK
+#define CPP2RUST_LIBRARY_STACK
+
+#include <bits/cpp2rust_container.h>
+#include <deque>
+
+// Not a system header, even if one includes it.
+# 14 "stack"
+namespace std {
+template <class T, class Container = deque<T>> class stack {
+public:
+  typedef typename Container::value_type value_type;
+  typedef typename Container::size_type size_type;
+  typedef typename Container::reference reference;
+  typedef typename Container::const_reference const_reference;
+  typedef Container container_type;
+#if __cplusplus >= 201703L
+  typedef reference __emplaced;
+#else
+  typedef void __emplaced;
+#endif
+
+  stack() : c() {}
+  explicit stack(const Container &container) : c(container) {}
+  explicit stack(Container &&container) : c(std::move(container)) {}
+
+  bool empty() const { return c.empty(); }
+  size_type size() const { return c.size(); }
+  reference top() { return c.back(); }
+  const_reference top() const { return c.back(); }
+  void push(const T &value) { c.push_back(value); }
+  void push(T &&value) { c.push_back(std::move(value)); }
+  template <class... Args> __emplaced emplace(Args &&...args) {
+    return static_cast<__emplaced>(c.emplace_back(std::forward<Args>(args)...));
+  }
+  void pop() { c.pop_back(); }
+  void swap(stack &other) { c.swap(other.c); }
+
+  const Container &__container() const { return c; }
+
+protected:
+  Container c;
+};
+
+template <class T, class C>
+bool operator==(const stack<T, C> &a, const stack<T, C> &b) {
+  return a.__container() == b.__container();
+}
+template <class T, class C>
+bool operator<(const stack<T, C> &a, const stack<T, C> &b) {
+  return a.__container() < b.__container();
+}
+#if __cplusplus < 202002L
+template <class T, class C>
+bool operator!=(const stack<T, C> &a, const stack<T, C> &b) {
+  return !(a == b);
+}
+#endif
+template <class T, class C> void swap(stack<T, C> &a, stack<T, C> &b) {
+  a.swap(b);
+}
+} // namespace std
+
+#endif

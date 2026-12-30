@@ -11,14 +11,14 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
-pub struct Eq {
+pub struct Eq_ {
     #[offset(0)]
     pub a: i32,
     #[offset(4)]
     pub b: i32,
 }
-impl Eq {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
+impl Eq_ {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq_>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
@@ -50,7 +50,7 @@ impl Cmp {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -59,7 +59,7 @@ impl Cmp {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.b)), &(_a0.with(|__s| __s.b))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -99,7 +99,7 @@ impl Both {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -127,7 +127,7 @@ impl OrdOnly {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -156,7 +156,7 @@ impl Inner {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.x)), &(_a0.with(|__s| __s.x))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -197,7 +197,7 @@ impl Outer {
                 }),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -206,7 +206,7 @@ impl Outer {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.y)), &(_a0.with(|__s| __s.y))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -260,7 +260,7 @@ impl Secondary {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -316,7 +316,7 @@ impl PtrMember {
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -332,12 +332,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let e1: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 2 }));
-    let e2: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 2 }));
-    let e3: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 3 }));
+    let e1: Value<Eq_> = Rc::new(RefCell::new(Eq_ { a: 1, b: 2 }));
+    let e2: Value<Eq_> = Rc::new(RefCell::new(Eq_ { a: 1, b: 2 }));
+    let e3: Value<Eq_> = Rc::new(RefCell::new(Eq_ { a: 1, b: 3 }));
     assert!(
         ({
-            Eq::operator_eq(
+            Eq_::operator_eq(
                 LvalueRef::bind(e1.as_pointer()),
                 LvalueRef::bind(e2.as_pointer()),
             )
@@ -345,7 +345,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (!({
-            Eq::operator_eq(
+            Eq_::operator_eq(
                 LvalueRef::bind(e1.as_pointer()),
                 LvalueRef::bind(e3.as_pointer()),
             )

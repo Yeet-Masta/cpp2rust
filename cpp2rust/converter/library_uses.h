@@ -1,0 +1,30 @@
+#pragma once
+
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+#include <clang/AST/ASTContext.h>
+#include <clang/AST/DeclBase.h>
+#include <llvm/ADT/DenseSet.h>
+
+namespace cpp2rust {
+// Whether decl is in one of the headers of cpp2rust/library, the parts of the
+// standard library that are written in C++ and translated with the program.
+bool IsInLibraryHeader(const clang::Decl *decl);
+
+// The declarations of those headers that a translation unit uses, directly or
+// not. Only they are translated.
+class LibraryUses {
+public:
+  explicit LibraryUses(clang::ASTContext &ctx);
+
+  // Whether decl is a function, class or variable of a library header, that is
+  // only translated if it is used.
+  static bool IsCandidate(const clang::Decl *decl);
+
+  bool IsUnused(const clang::Decl *decl) const;
+
+private:
+  llvm::DenseSet<const clang::Decl *> used_;
+};
+} // namespace cpp2rust

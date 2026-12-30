@@ -137,6 +137,12 @@ pub trait SliceParent<T> {
         None
     }
 
+    // The pointer to the struct that the only element is a field of, if the
+    // parent is such a struct.
+    fn container(&self) -> Option<&dyn Any> {
+        None
+    }
+
     // Calls `f` with element `idx`.
     fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
         let root = self.root();

@@ -646,6 +646,10 @@ where
         struct_root(&self.base)
     }
 
+    fn container(&self) -> Option<&dyn std::any::Any> {
+        Some(&self.base)
+    }
+
     fn elem_storage(&self) -> ElemStorage {
         if C::INLINE
             && let Some(storage) = field_of_storage(&self.base, self.offset)

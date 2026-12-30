@@ -371,7 +371,8 @@ pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
 //     }
 //
 // Implements the C++ implicit destructor of S, which destroys the fields in
-// reverse declaration order.
+// reverse declaration order. If the destructor is virtual, as #[virtual_delete]
+// says, S::delete_virtual deletes an object that has an S as a base.
 
 #[proc_macro_derive(TriviallyDefaultConstructible)]
 pub fn derive_trivially_default_constructible(input: TokenStream) -> TokenStream {
@@ -399,12 +400,12 @@ pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(Destructible)]
+#[proc_macro_derive(Destructible, attributes(virtual_delete))]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
 }
 
-#[proc_macro_derive(DestructibleUnsafe)]
+#[proc_macro_derive(DestructibleUnsafe, attributes(virtual_delete))]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }

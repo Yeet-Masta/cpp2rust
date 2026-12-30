@@ -35,20 +35,79 @@ unsafe fn main_0() -> i32 {
     (*(ref_1)) = 20;
     let i2: *mut i32 = (ref_1);
     (*i2) += 5;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", i1,);
+    {
+        {
+            (*libcc2rs::cout_unsafe()).put((i1));
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     let mut i3: i32 = 1;
     let mut i4: i32 = 2;
     let mut ref_3: *mut i32 = (&mut i3).bind_lvalue().as_ptr();
     let mut ref_4: *mut i32 = (&mut i4).bind_lvalue().as_ptr();
     (*(ref_3)) = (*(ref_4));
-    write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i3, i4,);
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put((i3));
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put((i4));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     set_0(ref_1, 99);
-    write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i1, read_1(ref_1,),);
+    {
+        match (({
+            {
+                (*libcc2rs::cout_unsafe()).put((i1));
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                &raw mut (*libcc2rs::cout_unsafe())
+            }
+        } as *mut Stream),)
+        {
+            (__tmp_0,) => {
+                (*__tmp_0).put((read_1(ref_1)));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     let mut point: Point = Point { x: 3, y: 4 };
     let mut point_ref: *mut Point = (&mut point).bind_lvalue().as_ptr();
     (*(point_ref)).x = 30;
     (*(point_ref)).y = 40;
-    write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", point.x, point.y,);
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put((point.x));
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put((point.y));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

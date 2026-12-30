@@ -1,0 +1,82 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [set], [multiset].
+#ifndef CPP2RUST_LIBRARY_SET
+#define CPP2RUST_LIBRARY_SET
+
+#include <bits/cpp2rust_tree.h>
+
+// Not a system header, even if one includes it.
+# 13 "set"
+namespace std {
+template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>>
+class set : public __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>,
+                                   Compare, true> {
+  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, true>
+      Base;
+
+public:
+  typedef Compare value_compare;
+
+  set() : Base() {}
+  using Base::Base;
+  using Base::operator=;
+  Compare value_comp() const { return this->compare_; }
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class Key, class Compare = less<Key>>
+set(initializer_list<Key>, Compare = Compare()) -> set<Key, Compare>;
+template <class It,
+          class Compare = less<typename iterator_traits<It>::value_type>,
+          __cpp2rust_enable_iterator<It> = 0>
+set(It, It, Compare = Compare())
+    -> set<typename iterator_traits<It>::value_type, Compare>;
+#endif
+
+__CPP2RUST_COMPARE(set, __CPP2RUST_LIST(class K, class C, class A),
+                   __CPP2RUST_LIST(K, C, A))
+
+template <class K, class C, class A, class Pred>
+size_t erase_if(set<K, C, A> &container, Pred pred) {
+  return std::__cpp2rust_erase_nodes_if(container, pred);
+}
+
+template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>>
+class multiset : public __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>,
+                                        Compare, false> {
+  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, false>
+      Base;
+
+public:
+  typedef Compare value_compare;
+
+  multiset() : Base() {}
+  using Base::Base;
+  using Base::operator=;
+  Compare value_comp() const { return this->compare_; }
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class Key, class Compare = less<Key>>
+multiset(initializer_list<Key>, Compare = Compare()) -> multiset<Key, Compare>;
+template <class It,
+          class Compare = less<typename iterator_traits<It>::value_type>,
+          __cpp2rust_enable_iterator<It> = 0>
+multiset(It, It, Compare = Compare())
+    -> multiset<typename iterator_traits<It>::value_type, Compare>;
+#endif
+
+__CPP2RUST_COMPARE(multiset, __CPP2RUST_LIST(class K, class C, class A),
+                   __CPP2RUST_LIST(K, C, A))
+
+template <class K, class C, class A, class Pred>
+size_t erase_if(multiset<K, C, A> &container, Pred pred) {
+  return std::__cpp2rust_erase_nodes_if(container, pred);
+}
+
+} // namespace std
+
+#endif

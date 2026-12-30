@@ -238,18 +238,32 @@ pub struct EmptyBase {
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct Derived {
+    pub __base: EmptyBase,
     pub c: Counted,
+}
+impl Upcast<EmptyBase> for Derived {
+    unsafe fn upcast(__p: *mut Derived) -> *mut EmptyBase {
+        (base_ptr!(__p, __base) as *mut EmptyBase)
+    }
+}
+impl Downcast<Derived> for EmptyBase {
+    unsafe fn downcast(__p: *mut EmptyBase) -> *mut Derived {
+        (derived_ptr!(__p, Derived, __base) as *mut Derived)
+    }
 }
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__base).write(<EmptyBase>::default());
         Counted::constructor_1(&raw mut (*this).c, 20);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = (_a0.as_ptr() as *const Derived);
+        (&raw mut (*this).__base).write((*_a0).__base);
         Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Derived>) {
         let _a0 = (_a0.as_ptr() as *mut Derived);
+        (&raw mut (*this).__base).write((*_a0).__base);
         Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
 }

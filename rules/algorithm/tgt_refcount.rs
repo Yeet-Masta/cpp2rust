@@ -218,36 +218,6 @@ fn f12<
     }
 }
 
-fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
-    a0: ParameterObject<T1>,
-    a1: ParameterObject<T1>,
-    a2: Ptr<::std::fs::File>,
-) -> Ptr<::std::fs::File>
-where
-    <T1 as Indirection>::IndirectionResult: ConvertibleTo<i8>,
-{
-    let __it = a0;
-    let __last = a1;
-    let mut __bytes: Vec<u8> = Vec::new();
-    while NotEqualComparable::is_not_equal(
-        __it.as_pointer().bind_lvalue_const(),
-        __last.as_pointer().bind_lvalue_const(),
-    ) {
-        let __c: Value<i8> = Rc::new(RefCell::new(0));
-        let __r: Value<<T1 as Indirection>::IndirectionResult> = Rc::new(RefCell::new(
-            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-        ));
-        ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
-        __bytes.push(__c.as_pointer().read() as u8);
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-    }
-    a2.with(|__out| {
-        let mut __out: &::std::fs::File = __out;
-        __out.write_all(&__bytes)
-    });
-    a2
-}
-
 fn f16<T1: LessThanComparable, T2: LessThanOperand>(a0: T2, a1: T2) -> T2 {
     libcc2rs::min(a0, a1)
 }

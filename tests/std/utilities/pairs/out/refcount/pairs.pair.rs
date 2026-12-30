@@ -7,31 +7,29 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
+    let source: Value<(Value<UniquePtr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new((UniquePtr::new((Ptr::alloc(1)))))),
         Rc::new(RefCell::new((2))),
     )));
     let _dtor_source = DestroyGuard::new(&source);
-    object!(
-        target,
-        ((Value<Option<Value<i32>>>, Value<i32>)),
-        |target| Constructor::construct((target.clone()), ((source.as_pointer()).bind_rvalue(),))
-    );
-    assert!(((({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) == 1));
+    object!(target, ((Value<UniquePtr<i32>>, Value<i32>)), |target| {
+        Constructor::construct((target.clone()), ((source.as_pointer()).bind_rvalue(),))
+    });
+    assert!(((({ (*(*target.borrow()).0.borrow()).get() }).read()) == 1));
     assert!(({ ((*(*target.borrow()).1.borrow()) == 2) }));
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
+    assert!(({ (*(*source.borrow()).0.borrow()).is_null() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn test_1() {
-    let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(3)).to_owned_opt()));
+    let owner: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::new((Ptr::alloc(3)))));
     let _dtor_owner = DestroyGuard::new(&owner);
-    let moved: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
+    let moved: Value<(Value<UniquePtr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(({ (*owner.borrow_mut()).take() }))),
         Rc::new(RefCell::new((1))),
     )));
     let _dtor_moved = DestroyGuard::new(&moved);
-    assert!((({ (*owner.borrow()).as_pointer() }).is_null()));
-    assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
+    assert!((({ (*owner.borrow()).get() }).is_null()));
+    assert!(((({ (*(*moved.borrow()).0.borrow()).get() }).read()) == 3));
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
@@ -84,35 +82,35 @@ pub fn test_1() {
     assert!(({ (((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32)) }));
 }
 pub fn test_2() {
-    let source: Value<(Value<i32>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
+    let source: Value<(Value<i32>, Value<UniquePtr<i32>>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((0))),
-        Rc::new(RefCell::new(((Ptr::alloc(81)).to_owned_opt()))),
+        Rc::new(RefCell::new((UniquePtr::new((Ptr::alloc(81)))))),
     )));
     let _dtor_source = DestroyGuard::new(&source);
-    let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
+    let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).get() });
     object!(
         converted,
-        ((Value<i64>, Value<Option<Value<i32>>>)),
+        ((Value<i64>, Value<UniquePtr<i32>>)),
         |converted| Constructor::construct(
             (converted.clone()),
             ((source.as_pointer()).bind_rvalue(),)
         )
     );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
-    assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
-    assert!(((({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) == 81));
-    assert!((({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null()));
+    assert!(({ ({ (*(*converted.borrow()).1.borrow()).get() }) } == { (original).clone() }));
+    assert!(((({ (*(*converted.borrow()).1.borrow()).get() }).read()) == 81));
+    assert!((({ (*(*source.borrow()).1.borrow()).get() }).is_null()));
 }
 pub fn test_3() {
-    let source: Value<(Value<i32>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
+    let source: Value<(Value<i32>, Value<UniquePtr<i32>>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((4))),
-        Rc::new(RefCell::new(((Ptr::alloc(9)).to_owned_opt()))),
+        Rc::new(RefCell::new((UniquePtr::new((Ptr::alloc(9)))))),
     )));
     let _dtor_source = DestroyGuard::new(&source);
-    let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
-    let target: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
+    let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).get() });
+    let target: Value<(Value<i64>, Value<UniquePtr<i32>>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(0_i64)),
-        Rc::new(RefCell::new(None)),
+        Rc::new(RefCell::new(UniquePtr::default())),
     )));
     let _dtor_target = DestroyGuard::new(&target);
     AssignableFrom::assign_from(
@@ -121,9 +119,9 @@ pub fn test_3() {
     )
     .as_pointer();
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
-    assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
-    assert!(((({ (*(*target.borrow()).1.borrow()).as_pointer() }).read()) == 9));
-    assert!((({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null()));
+    assert!(({ ({ (*(*target.borrow()).1.borrow()).get() }) } == { (original).clone() }));
+    assert!(((({ (*(*target.borrow()).1.borrow()).get() }).read()) == 9));
+    assert!((({ (*(*source.borrow()).1.borrow()).get() }).is_null()));
 }
 pub fn test_4() {
     let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((

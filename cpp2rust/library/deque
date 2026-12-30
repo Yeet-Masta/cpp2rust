@@ -1,0 +1,498 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [deque]: each element is on the heap, as references to elements stay valid
+// when others are added or removed at the ends.
+#ifndef CPP2RUST_LIBRARY_DEQUE
+#define CPP2RUST_LIBRARY_DEQUE
+
+#include <bits/cpp2rust_container.h>
+#include <cstdlib>
+
+// Not a system header, even if one includes it.
+# 15 "deque"
+namespace std {
+// A position counts the elements from an arbitrary origin, and wraps around.
+template <class T, bool Const> class __cpp2rust_deque_iterator {
+public:
+  typedef random_access_iterator_tag iterator_category;
+  typedef T value_type;
+  typedef ptrdiff_t difference_type;
+  typedef typename conditional<Const, const T *, T *>::type pointer;
+  typedef typename conditional<Const, const T &, T &>::type reference;
+
+  __cpp2rust_deque_iterator() noexcept
+      : __slots_(nullptr), __mask_(0), __position_(0) {}
+  __cpp2rust_deque_iterator(T **slots, size_t mask, size_t position) noexcept
+      : __slots_(slots), __mask_(mask), __position_(position) {}
+  template <bool C, typename enable_if<Const && !C, int>::type = 0>
+  __cpp2rust_deque_iterator(
+      const __cpp2rust_deque_iterator<T, C> &other) noexcept
+      : __slots_(other.__slots_), __mask_(other.__mask_),
+        __position_(other.__position_) {}
+
+  reference operator*() const { return *__slots_[__position_ & __mask_]; }
+  pointer operator->() const { return __slots_[__position_ & __mask_]; }
+  reference operator[](difference_type n) const {
+    return *__slots_[(__position_ + static_cast<size_t>(n)) & __mask_];
+  }
+  __cpp2rust_deque_iterator &operator++() {
+    ++__position_;
+    return *this;
+  }
+  __cpp2rust_deque_iterator operator++(int) {
+    __cpp2rust_deque_iterator old = *this;
+    ++__position_;
+    return old;
+  }
+  __cpp2rust_deque_iterator &operator--() {
+    --__position_;
+    return *this;
+  }
+  __cpp2rust_deque_iterator operator--(int) {
+    __cpp2rust_deque_iterator old = *this;
+    --__position_;
+    return old;
+  }
+  __cpp2rust_deque_iterator &operator+=(difference_type n) {
+    __position_ += static_cast<size_t>(n);
+    return *this;
+  }
+  __cpp2rust_deque_iterator &operator-=(difference_type n) {
+    __position_ -= static_cast<size_t>(n);
+    return *this;
+  }
+  __cpp2rust_deque_iterator operator+(difference_type n) const {
+    return __cpp2rust_deque_iterator(__slots_, __mask_,
+                                     __position_ + static_cast<size_t>(n));
+  }
+  __cpp2rust_deque_iterator operator-(difference_type n) const {
+    return __cpp2rust_deque_iterator(__slots_, __mask_,
+                                     __position_ - static_cast<size_t>(n));
+  }
+
+  T **__slots_;
+  size_t __mask_;
+  size_t __position_;
+};
+
+template <class T, bool C>
+__cpp2rust_deque_iterator<T, C>
+operator+(ptrdiff_t n, const __cpp2rust_deque_iterator<T, C> &it) {
+  return it + n;
+}
+template <class T, bool C, bool D>
+ptrdiff_t operator-(const __cpp2rust_deque_iterator<T, C> &a,
+                    const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return static_cast<ptrdiff_t>(a.__position_ - b.__position_);
+}
+template <class T, bool C, bool D>
+bool operator==(const __cpp2rust_deque_iterator<T, C> &a,
+                const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a.__position_ == b.__position_;
+}
+#if __cplusplus >= 202002L
+template <class T, bool C, bool D>
+strong_ordering operator<=>(const __cpp2rust_deque_iterator<T, C> &a,
+                            const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a - b <=> 0;
+}
+#else
+template <class T, bool C, bool D>
+bool operator!=(const __cpp2rust_deque_iterator<T, C> &a,
+                const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a.__position_ != b.__position_;
+}
+template <class T, bool C, bool D>
+bool operator<(const __cpp2rust_deque_iterator<T, C> &a,
+               const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a - b < 0;
+}
+template <class T, bool C, bool D>
+bool operator>(const __cpp2rust_deque_iterator<T, C> &a,
+               const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a - b > 0;
+}
+template <class T, bool C, bool D>
+bool operator<=(const __cpp2rust_deque_iterator<T, C> &a,
+                const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a - b <= 0;
+}
+template <class T, bool C, bool D>
+bool operator>=(const __cpp2rust_deque_iterator<T, C> &a,
+                const __cpp2rust_deque_iterator<T, D> &b) noexcept {
+  return a - b >= 0;
+}
+#endif
+
+template <class T, class Alloc = allocator<T>> class deque {
+public:
+  typedef T value_type;
+  typedef Alloc allocator_type;
+  typedef size_t size_type;
+  typedef ptrdiff_t difference_type;
+  typedef T &reference;
+  typedef const T &const_reference;
+  typedef T *pointer;
+  typedef const T *const_pointer;
+  typedef __cpp2rust_deque_iterator<T, false> iterator;
+  typedef __cpp2rust_deque_iterator<T, true> const_iterator;
+  typedef __cpp2rust_reverse_iterator<iterator> reverse_iterator;
+  typedef __cpp2rust_reverse_iterator<const_iterator> const_reverse_iterator;
+
+  deque() : slots_(nullptr), capacity_(0), first_(0), size_(0) {}
+  explicit deque(size_type count)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+    resize(count);
+  }
+  deque(size_type count, const T &value)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+    resize(count, value);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  deque(It first, It last)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+    __append(first, last);
+  }
+  deque(initializer_list<T> values)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+    __append(values.begin(), values.end());
+  }
+  deque(const deque &other)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+    __append(other.begin(), other.end());
+  }
+  deque(deque &&other)
+      : slots_(other.slots_), capacity_(other.capacity_), first_(other.first_),
+        size_(other.size_) {
+    other.slots_ = nullptr;
+    other.capacity_ = 0;
+    other.first_ = 0;
+    other.size_ = 0;
+  }
+  ~deque() {
+    clear();
+    delete[] slots_;
+  }
+
+  deque &operator=(const deque &other) {
+    if (this != &other) {
+      assign(other.begin(), other.end());
+    }
+    return *this;
+  }
+  deque &operator=(deque &&other) {
+    if (this != &other) {
+      clear();
+      swap(other);
+    }
+    return *this;
+  }
+  deque &operator=(initializer_list<T> values) {
+    assign(values.begin(), values.end());
+    return *this;
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  void assign(It first, It last) {
+    size_type assigned = 0;
+    while (assigned < size_ && first != last) {
+      (*this)[assigned] = *first;
+      ++assigned;
+      ++first;
+    }
+    while (size_ > assigned) {
+      pop_back();
+    }
+    __append(first, last);
+  }
+  void assign(size_type count, const T &value) {
+    for (size_type i = 0; i < size_ && i < count; ++i) {
+      (*this)[i] = value;
+    }
+    resize(count, value);
+  }
+  void assign(initializer_list<T> values) {
+    assign(values.begin(), values.end());
+  }
+  allocator_type get_allocator() const noexcept { return allocator_type(); }
+
+  iterator begin() noexcept { return __iterator(0); }
+  const_iterator begin() const noexcept { return __const_iterator(0); }
+  const_iterator cbegin() const noexcept { return __const_iterator(0); }
+  iterator end() noexcept { return __iterator(size_); }
+  const_iterator end() const noexcept { return __const_iterator(size_); }
+  const_iterator cend() const noexcept { return __const_iterator(size_); }
+  reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+  const_reverse_iterator rbegin() const noexcept {
+    return const_reverse_iterator(end());
+  }
+  const_reverse_iterator crbegin() const noexcept {
+    return const_reverse_iterator(end());
+  }
+  reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+  const_reverse_iterator rend() const noexcept {
+    return const_reverse_iterator(begin());
+  }
+  const_reverse_iterator crend() const noexcept {
+    return const_reverse_iterator(begin());
+  }
+
+  bool empty() const noexcept { return size_ == 0; }
+  size_type size() const noexcept { return size_; }
+  size_type max_size() const noexcept {
+    return static_cast<size_type>(-1) / 2 / sizeof(T);
+  }
+  void shrink_to_fit() {}
+  void resize(size_type count) {
+    while (size_ > count) {
+      pop_back();
+    }
+    while (size_ < count) {
+      emplace_back();
+    }
+  }
+  void resize(size_type count, const T &value) {
+    while (size_ > count) {
+      pop_back();
+    }
+    while (size_ < count) {
+      push_back(value);
+    }
+  }
+
+  T &operator[](size_type i) { return *slots_[(first_ + i) & (capacity_ - 1)]; }
+  const T &operator[](size_type i) const {
+    return *slots_[(first_ + i) & (capacity_ - 1)];
+  }
+  T &at(size_type i) {
+    if (i >= size_) {
+      abort();
+    }
+    return (*this)[i];
+  }
+  const T &at(size_type i) const {
+    if (i >= size_) {
+      abort();
+    }
+    return (*this)[i];
+  }
+  T &front() { return (*this)[0]; }
+  const T &front() const { return (*this)[0]; }
+  T &back() { return (*this)[size_ - 1]; }
+  const T &back() const { return (*this)[size_ - 1]; }
+
+  void push_back(const T &value) { __link_back(new T(value)); }
+  void push_back(T &&value) { __link_back(new T(std::move(value))); }
+  template <class... Args> T &emplace_back(Args &&...args) {
+    __link_back(new T(std::forward<Args>(args)...));
+    return back();
+  }
+  void push_front(const T &value) { __link_front(new T(value)); }
+  void push_front(T &&value) { __link_front(new T(std::move(value))); }
+  template <class... Args> T &emplace_front(Args &&...args) {
+    __link_front(new T(std::forward<Args>(args)...));
+    return front();
+  }
+  void pop_back() {
+    --size_;
+    delete slots_[(first_ + size_) & (capacity_ - 1)];
+  }
+  void pop_front() {
+    delete slots_[first_ & (capacity_ - 1)];
+    ++first_;
+    --size_;
+  }
+
+  template <class... Args>
+  iterator emplace(const_iterator position, Args &&...args) {
+    size_type index = __index(position);
+    __link(index, new T(std::forward<Args>(args)...));
+    return __iterator(index);
+  }
+  iterator insert(const_iterator position, const T &value) {
+    size_type index = __index(position);
+    __link(index, new T(value));
+    return __iterator(index);
+  }
+  iterator insert(const_iterator position, T &&value) {
+    size_type index = __index(position);
+    __link(index, new T(std::move(value)));
+    return __iterator(index);
+  }
+  iterator insert(const_iterator position, size_type count, const T &value) {
+    size_type index = __index(position);
+    size_type old_size = size_;
+    resize(size_ + count, value);
+    __rotate(index, old_size);
+    return __iterator(index);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  iterator insert(const_iterator position, It first, It last) {
+    size_type index = __index(position);
+    size_type old_size = size_;
+    __append(first, last);
+    __rotate(index, old_size);
+    return __iterator(index);
+  }
+  iterator insert(const_iterator position, initializer_list<T> values) {
+    return insert(position, values.begin(), values.end());
+  }
+  iterator erase(const_iterator position) {
+    return erase(position, position + 1);
+  }
+  iterator erase(const_iterator first, const_iterator last) {
+    size_type from = __index(first);
+    size_type to = __index(last);
+    size_type count = to - from;
+    if (count == 0) {
+      return __iterator(from);
+    }
+    // The elements are moved, as the program can observe.
+    if (from < size_ - to) {
+      for (size_type i = from; i > 0; --i) {
+        (*this)[i + count - 1] = std::move((*this)[i - 1]);
+      }
+      for (; count > 0; --count) {
+        pop_front();
+      }
+    } else {
+      for (size_type i = to; i < size_; ++i) {
+        (*this)[i - count] = std::move((*this)[i]);
+      }
+      for (; count > 0; --count) {
+        pop_back();
+      }
+    }
+    return __iterator(from);
+  }
+  void clear() noexcept {
+    while (size_ > 0) {
+      pop_front();
+    }
+  }
+  void swap(deque &other) noexcept {
+    std::swap(slots_, other.slots_);
+    std::swap(capacity_, other.capacity_);
+    std::swap(first_, other.first_);
+    std::swap(size_, other.size_);
+  }
+
+private:
+  iterator __iterator(size_type index) const {
+    return iterator(slots_, capacity_ - 1, first_ + index);
+  }
+  const_iterator __const_iterator(size_type index) const {
+    return const_iterator(slots_, capacity_ - 1, first_ + index);
+  }
+  size_type __index(const_iterator position) const {
+    return position.__position_ - first_;
+  }
+
+  template <class It> void __append(It first, It last) {
+    while (first != last) {
+      push_back(*first);
+      ++first;
+    }
+  }
+
+  void __reserve_one() {
+    if (size_ < capacity_) {
+      return;
+    }
+    size_type capacity = capacity_ == 0 ? 8 : capacity_ * 2;
+    T **slots = new T *[capacity];
+    for (size_type i = 0; i < size_; ++i) {
+      slots[i] = slots_[(first_ + i) & (capacity_ - 1)];
+    }
+    delete[] slots_;
+    slots_ = slots;
+    capacity_ = capacity;
+    first_ = 0;
+  }
+  void __link_back(T *value) {
+    __reserve_one();
+    slots_[(first_ + size_) & (capacity_ - 1)] = value;
+    ++size_;
+  }
+  void __link_front(T *value) {
+    __reserve_one();
+    --first_;
+    slots_[first_ & (capacity_ - 1)] = value;
+    ++size_;
+  }
+  void __link(size_type index, T *value) {
+    __link_back(value);
+    __rotate(index, size_ - 1);
+  }
+  // Moves the elements from the middle on to before the first one.
+  void __rotate(size_type first, size_type middle) {
+    if (first == middle || middle == size_) {
+      return;
+    }
+    __reverse(first, middle);
+    __reverse(middle, size_);
+    __reverse(first, size_);
+  }
+  void __reverse(size_type first, size_type last) {
+    while (first + 1 < last) {
+      --last;
+      std::swap(slots_[(first_ + first) & (capacity_ - 1)],
+                slots_[(first_ + last) & (capacity_ - 1)]);
+      ++first;
+    }
+  }
+
+  T **slots_;
+  // Zero or a power of two.
+  size_type capacity_;
+  // The position of the first element.
+  size_type first_;
+  size_type size_;
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class It, __cpp2rust_enable_iterator<It> = 0>
+deque(It, It) -> deque<typename iterator_traits<It>::value_type>;
+#endif
+
+__CPP2RUST_COMPARE(deque, __CPP2RUST_LIST(class T, class A),
+                   __CPP2RUST_LIST(T, A))
+
+template <class T, class A, class Pred>
+size_t erase_if(deque<T, A> &container, Pred pred) {
+  size_t kept = 0;
+  size_t old_size = container.size();
+  for (size_t i = 0; i < old_size; ++i) {
+    if (!pred(container[i])) {
+      if (kept != i) {
+        container[kept] = std::move(container[i]);
+      }
+      ++kept;
+    }
+  }
+  while (container.size() > kept) {
+    container.pop_back();
+  }
+  return old_size - kept;
+}
+template <class T, class A, class U>
+size_t erase(deque<T, A> &container, const U &value) {
+  size_t kept = 0;
+  size_t old_size = container.size();
+  for (size_t i = 0; i < old_size; ++i) {
+    if (!(container[i] == value)) {
+      if (kept != i) {
+        container[kept] = std::move(container[i]);
+      }
+      ++kept;
+    }
+  }
+  while (container.size() > kept) {
+    container.pop_back();
+  }
+  return old_size - kept;
+}
+} // namespace std
+
+#endif

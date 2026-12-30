@@ -50,7 +50,7 @@ pub struct Holder {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct NonCopyable {
-    pub value: Option<Box<i32>>,
+    pub value: UniquePtr<i32>,
 }
 impl NonCopyable {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopyable>) {
@@ -58,7 +58,7 @@ impl NonCopyable {
         (&raw mut (*this).value).write(((*_a0).value).take());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(None);
+        (&raw mut (*this).value).write(UniquePtr::default());
     }
 }
 pub unsafe fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
@@ -117,17 +117,12 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(LvalueRef::bind(&nt));
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = NonCopyable {
-        value: Some(new_object::<i32, _, _>(9)),
+        value: UniquePtr::<i32>::make(9),
     };
     let _dtor_g = DestroyGuard::new(&raw mut g);
     ();
     unused_noncopyable_param_5(LvalueRef::bind(&g));
-    assert!(
-        ((*(g.value)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (9))
-    );
+    assert!(((*(g.value).get()) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

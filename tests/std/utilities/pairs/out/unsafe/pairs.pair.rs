@@ -8,41 +8,24 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let mut source: (Option<Box<i32>>, i32) = (
-        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
-        (2),
-    );
+    let mut source: (UniquePtr<i32>, i32) =
+        ((UniquePtr::new((Box::leak(Box::new(1)) as *mut i32))), (2));
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    object!(target, ((Option<Box<i32>>, i32)), |target| {
+    object!(target, ((UniquePtr<i32>, i32)), |target| {
         Constructor::construct((target), ((&mut source).bind_rvalue(),))
     });
-    assert!(
-        ((*((target).0)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (1))
-    );
+    assert!(((*((target).0).get()) == (1)));
     assert!((((target).1) == (2)));
-    assert!((((source).0).is_none()));
+    assert!((((source).0).is_null()));
     assert!((((source).1) == (2)));
 }
 pub unsafe fn test_1() {
-    let mut owner: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(3)) as *mut i32)));
+    let mut owner: UniquePtr<i32> = UniquePtr::new((Box::leak(Box::new(3)) as *mut i32));
     let _dtor_owner = DestroyGuard::new(&raw mut owner);
-    let mut moved: (Option<Box<i32>>, i32) = (((owner).take()), (1));
+    let mut moved: (UniquePtr<i32>, i32) = (((owner).take()), (1));
     let _dtor_moved = DestroyGuard::new(&raw mut moved);
-    assert!(
-        (((owner)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-        .is_null())
-    );
-    assert!(
-        ((*((moved).0)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (3))
-    );
+    assert!((((owner).get()).is_null()));
+    assert!(((*((moved).0).get()) == (3)));
     assert!((((moved).1) == (1)));
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         (c"abc".as_ptr()),
@@ -84,68 +67,30 @@ pub unsafe fn test_1() {
     assert!(((((bound).1) as i32) == (('c' as libc::c_char) as i32)));
 }
 pub unsafe fn test_2() {
-    let mut source: (i32, Option<Box<i32>>) = (
-        (0),
-        (Some(Box::from_raw((Box::leak(Box::new(81)) as *mut i32)))),
-    );
+    let mut source: (i32, UniquePtr<i32>) =
+        ((0), (UniquePtr::new((Box::leak(Box::new(81)) as *mut i32))));
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    let mut original: *mut i32 = ((source).1)
-        .as_deref_mut()
-        .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    object!(converted, ((i64, Option<Box<i32>>)), |converted| {
+    let mut original: *mut i32 = ((source).1).get();
+    object!(converted, ((i64, UniquePtr<i32>)), |converted| {
         Constructor::construct((converted), ((&mut source).bind_rvalue(),))
     });
     assert!((((converted).0) == (0_i64)));
-    assert!(
-        ((((converted).1)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            == (original))
-    );
-    assert!(
-        ((*((converted).1)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (81))
-    );
-    assert!(
-        ((((source).1)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-        .is_null())
-    );
+    assert!(((((converted).1).get()) == (original)));
+    assert!(((*((converted).1).get()) == (81)));
+    assert!(((((source).1).get()).is_null()));
 }
 pub unsafe fn test_3() {
-    let mut source: (i32, Option<Box<i32>>) = (
-        (4),
-        (Some(Box::from_raw((Box::leak(Box::new(9)) as *mut i32)))),
-    );
+    let mut source: (i32, UniquePtr<i32>) =
+        ((4), (UniquePtr::new((Box::leak(Box::new(9)) as *mut i32))));
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    let mut original: *mut i32 = ((source).1)
-        .as_deref_mut()
-        .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
+    let mut original: *mut i32 = ((source).1).get();
+    let mut target: (i64, UniquePtr<i32>) = (0_i64, UniquePtr::default());
     let _dtor_target = DestroyGuard::new(&raw mut target);
     AssignableFrom::assign_from((&mut target).bind_lvalue(), (&mut source).bind_rvalue()).as_ptr();
     assert!((((target).0) == (4_i64)));
-    assert!(
-        ((((target).1)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-            == (original))
-    );
-    assert!(
-        ((*((target).1)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (9))
-    );
-    assert!(
-        ((((source).1)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-        .is_null())
-    );
+    assert!(((((target).1).get()) == (original)));
+    assert!(((*((target).1).get()) == (9)));
+    assert!(((((source).1).get()).is_null()));
 }
 pub unsafe fn test_4() {
     let mut a: (i32, i32) = ((1), (2));

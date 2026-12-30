@@ -335,15 +335,15 @@ pub fn swapped_once_6() -> bool {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    pub p: Option<Value<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Owner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(None);
+        field!(this, p).write(UniquePtr::default());
     }
 }
 pub fn main() {
@@ -814,11 +814,11 @@ fn main_0() -> i32 {
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let o1: Value<Owner> = Rc::new(RefCell::new(Owner {
-        p: Some(new_object::<i32, _, _>(1)),
+        p: UniquePtr::<i32>::make(1),
     }));
     let _dtor_o1 = DestroyGuard::new(&o1);
     let o2: Value<Owner> = Rc::new(RefCell::new(Owner {
-        p: Some(new_object::<i32, _, _>(2)),
+        p: UniquePtr::<i32>::make(2),
     }));
     let _dtor_o2 = DestroyGuard::new(&o2);
     swap(
@@ -826,8 +826,8 @@ fn main_0() -> i32 {
         (o2.as_pointer()).bind_lvalue(),
     );
     assert!(
-        (((({ ((*o1.borrow()).p).as_pointer() }).read()) == 2)
-            && ((({ ((*o2.borrow()).p).as_pointer() }).read()) == 1))
+        (((({ ((*o1.borrow()).p).get() }).read()) == 2)
+            && ((({ ((*o2.borrow()).p).get() }).read()) == 1))
     );
     return copies_0.with(|rc| *rc.borrow());
 }

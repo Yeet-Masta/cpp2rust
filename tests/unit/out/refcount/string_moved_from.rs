@@ -16,7 +16,7 @@ pub fn print_moved_from_0(
     let sub: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __tmp1 = (*from.upgrade().deref())[(0_usize)
             ..::std::cmp::min(
-                (0_usize) + (0_usize),
+                (0_usize).saturating_add((0_usize)),
                 (*from.upgrade().deref()).len().saturating_sub(1),
             )]
             .to_vec();

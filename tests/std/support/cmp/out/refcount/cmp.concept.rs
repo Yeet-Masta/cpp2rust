@@ -31,7 +31,7 @@ impl p1_defaulted_three_way_Version {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.major)), &(_a0.with(|__s| __s.major))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -40,7 +40,7 @@ impl p1_defaulted_three_way_Version {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.minor)), &(_a0.with(|__s| __s.minor))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());

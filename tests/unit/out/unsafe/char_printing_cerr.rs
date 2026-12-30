@@ -31,43 +31,214 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_str = DestroyGuard::new(&raw mut str);
-    write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
-    (*libcc2rs::cerr_unsafe()).write_all(
-        &([
-            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
-            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
-            (&[('o' as libc::c_char) as u8] as &[u8]),
-            (&(str)
-                .split_last()
-                .unwrap()
-                .1
-                .iter()
-                .map(|&c| c as u8)
-                .collect::<Vec<u8>>() as &[u8]),
-            (b"\n" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!((*libcc2rs::cerr_unsafe()), "0x{:x}", 27,);
-    (*libcc2rs::cerr_unsafe()).write_all(
-        &([
-            (b" a\xc3\xa7ordas?" as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (b"Sim, 0x" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", i,);
-    write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
-    (*libcc2rs::cerr_unsafe()).write_all(
-        &([
-            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-        ]
-        .concat()),
-    );
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        match ((match (({
+                                                            {
+                                                                (*libcc2rs::cerr_unsafe()).put((i));
+                                                            };
+                                                            {
+                                                                (*libcc2rs::cerr_unsafe()).put_str(
+                                                                    ::std::ffi::CStr::from_ptr(
+                                                                        (c" a".as_ptr())
+                                                                            as *const libc::c_char,
+                                                                    )
+                                                                    .to_bytes(),
+                                                                );
+                                                                &raw mut (*libcc2rs::cerr_unsafe())
+                                                            }
+                                                        }
+                                                            as *mut Stream),)
+                                                        {
+                                                            (__tmp_1,) => {
+                                                                (*__tmp_1).put(
+                                                                    (*(vec_).element((0_usize))),
+                                                                );
+                                                                &raw mut (*__tmp_1)
+                                                            }
+                                                        }
+                                                            as *mut Stream),)
+                                                        {
+                                                            (__tmp_0,) => {
+                                                                (*__tmp_0).put(
+                                                                    (*(vec_).element((1_usize))),
+                                                                );
+                                                            }
+                                                        };
+                                                        {
+                                                            (*libcc2rs::cerr_unsafe())
+                                                                .put(('o' as libc::c_char));
+                                                        }
+                                                    };
+                                                    {
+                                                        (*libcc2rs::cerr_unsafe())
+                                                            .put_str(&string_bytes((&str)));
+                                                    }
+                                                };
+                                                {
+                                                    (*libcc2rs::cerr_unsafe()).endl();
+                                                }
+                                            };
+                                            {
+                                                (*libcc2rs::cerr_unsafe())
+                                                    .with_flags(Stream::HEX, Stream::BASEFIELD);
+                                            }
+                                        };
+                                        {
+                                            (*libcc2rs::cerr_unsafe()).put_str(
+                                                ::std::ffi::CStr::from_ptr(
+                                                    (c"0x".as_ptr()) as *const libc::c_char,
+                                                )
+                                                .to_bytes(),
+                                            );
+                                        }
+                                    };
+                                    {
+                                        (*libcc2rs::cerr_unsafe()).put((27));
+                                    }
+                                };
+                                {
+                                    (*libcc2rs::cerr_unsafe()).put_str(
+                                        ::std::ffi::CStr::from_ptr(
+                                            (c" a\xc3\xa7ordas?".as_ptr()) as *const libc::c_char,
+                                        )
+                                        .to_bytes(),
+                                    );
+                                }
+                            };
+                            {
+                                (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+                            }
+                        };
+                        {
+                            (*libcc2rs::cerr_unsafe()).put_str(
+                                ::std::ffi::CStr::from_ptr(
+                                    (c"Sim, 0x".as_ptr()) as *const libc::c_char,
+                                )
+                                .to_bytes(),
+                            );
+                        }
+                    };
+                    {
+                        (*libcc2rs::cerr_unsafe()).put((i));
+                    }
+                };
+                {
+                    (*libcc2rs::cerr_unsafe()).put(('.' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cerr_unsafe()).endl();
+            }
+        };
+        {
+            (*libcc2rs::cerr_unsafe()).with_flags(Stream::DEC, Stream::BASEFIELD);
+        }
+    };
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        {
+                                                            (*libcc2rs::cerr_unsafe())
+                                                                .put(('H' as libc::c_char));
+                                                        };
+                                                        {
+                                                            (*libcc2rs::cerr_unsafe())
+                                                                .put(('e' as libc::c_char));
+                                                        }
+                                                    };
+                                                    {
+                                                        (*libcc2rs::cerr_unsafe())
+                                                            .put(('l' as libc::c_char));
+                                                    }
+                                                };
+                                                {
+                                                    (*libcc2rs::cerr_unsafe())
+                                                        .put(('l' as libc::c_char));
+                                                }
+                                            };
+                                            {
+                                                (*libcc2rs::cerr_unsafe())
+                                                    .put(('o' as libc::c_char));
+                                            }
+                                        };
+                                        {
+                                            (*libcc2rs::cerr_unsafe()).put((',' as libc::c_char));
+                                        }
+                                    };
+                                    {
+                                        (*libcc2rs::cerr_unsafe()).put((' ' as libc::c_char));
+                                    }
+                                };
+                                {
+                                    (*libcc2rs::cerr_unsafe()).put(('W' as libc::c_char));
+                                }
+                            };
+                            {
+                                (*libcc2rs::cerr_unsafe()).put(('o' as libc::c_char));
+                            }
+                        };
+                        {
+                            (*libcc2rs::cerr_unsafe()).put(('r' as libc::c_char));
+                        }
+                    };
+                    {
+                        (*libcc2rs::cerr_unsafe()).put(('l' as libc::c_char));
+                    }
+                };
+                {
+                    (*libcc2rs::cerr_unsafe()).put(('d' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cerr_unsafe()).put(('!' as libc::c_char));
+            }
+        };
+        {
+            (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        match (({
+            {
+                let mut __tmp_3 = { (*(vec_).element((0_usize))) };
+                (*libcc2rs::cerr_unsafe()).put((__tmp_3));
+            };
+            {
+                (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+                &raw mut (*libcc2rs::cerr_unsafe())
+            }
+        } as *mut Stream),)
+        {
+            (__tmp_2,) => {
+                (*__tmp_2).put((*(vec_).element((1_usize))));
+            }
+        };
+        {
+            (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

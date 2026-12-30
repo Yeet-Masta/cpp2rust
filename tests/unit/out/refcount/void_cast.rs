@@ -58,16 +58,16 @@ pub struct Holder {
 pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
-    pub value: Option<Value<i32>>,
+    pub value: UniquePtr<i32>,
 }
 impl NonCopyable {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopyable>) {
         let _a0 = _a0.as_pointer();
         field!(this, value)
-            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+            .write(field!(_a0, value).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+        field!(this, value).write(UniquePtr::default());
     }
 }
 pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
@@ -124,12 +124,12 @@ fn main_0() -> i32 {
     ({ unused_ref_param_1(LvalueRef::bind(nt.as_pointer())) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
-        value: Some(new_object::<i32, _, _>(9)),
+        value: UniquePtr::<i32>::make(9),
     }));
     let _dtor_g = DestroyGuard::new(&g);
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });
-    assert!(((({ ((*g.borrow()).value).as_pointer() }).read()) == 9));
+    assert!(((({ ((*g.borrow()).value).get() }).read()) == 9));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

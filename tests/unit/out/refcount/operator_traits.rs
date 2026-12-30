@@ -27,12 +27,12 @@ impl Lt {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct Eq {
+pub struct Eq_ {
     #[offset(0)]
     pub v: i32,
 }
-impl Eq {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
+impl Eq_ {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq_>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
@@ -148,13 +148,13 @@ fn main_0() -> i32 {
             && ((lts).element((1_usize)).with(|__s| __s.v) == 2))
             && ((lts).element((2_usize)).with(|__s| __s.v) == 3))
     );
-    object!(mut eqs, (CxxVector<Eq>), |eqs| CxxVector::construct(
+    object!(mut eqs, (CxxVector<Eq_>), |eqs| CxxVector::construct(
         (eqs),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
-                Eq { v: 1 },
-                Eq { v: 2 },
-                Eq { v: 3 },
+                Eq_ { v: 1 },
+                Eq_ { v: 2 },
+                Eq_ { v: 3 },
             ]))))
             .decay()),
             3
@@ -162,12 +162,12 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let two: Value<Eq> = Rc::new(RefCell::new(Eq { v: 2 }));
-    let nine: Value<Eq> = Rc::new(RefCell::new(Eq { v: 9 }));
+    let two: Value<Eq_> = Rc::new(RefCell::new(Eq_ { v: 2 }));
+    let nine: Value<Eq_> = Rc::new(RefCell::new(Eq_ { v: 9 }));
     {
-        temporary!(__tmp_3: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_4: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_2: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Indirection::indirection(
                 (temporary!(__tmp_2, {
@@ -175,7 +175,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object();
                     let __last = (temporary!(__tmp_4 = Rc::new(RefCell::new((eqs).end()))))
                         .bind_parameter_object();
-                    let __value = <Eq>::reference_from((two.as_pointer()).bind_lvalue_const());
+                    let __value = <Eq_>::reference_from((two.as_pointer()).bind_lvalue_const());
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
@@ -198,9 +198,9 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_6: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_7: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<RandomAccessIterator<Eq_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(__tmp_5, {
@@ -208,7 +208,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object();
                     let __last = (temporary!(__tmp_7 = Rc::new(RefCell::new((eqs).end()))))
                         .bind_parameter_object();
-                    let __value = <Eq>::reference_from((nine.as_pointer()).bind_lvalue_const());
+                    let __value = <Eq_>::reference_from((nine.as_pointer()).bind_lvalue_const());
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
@@ -436,7 +436,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
-impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq_ {
     type EqualResult = bool;
     fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
@@ -498,7 +498,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
         __return.write(args.read());
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
+impl Constructor<(LvalueRef<Const<Self>>,)> for Eq_ {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
@@ -519,7 +519,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
         __return.write(args.read());
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Eq {
+impl Constructor<(RvalueRef<Self>,)> for Eq_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

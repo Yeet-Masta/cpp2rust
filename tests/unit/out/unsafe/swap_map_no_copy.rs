@@ -301,7 +301,7 @@ pub unsafe fn swapped_once_6() -> bool {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Owner {
-    pub p: Option<Box<i32>>,
+    pub p: UniquePtr<i32>,
 }
 impl Owner {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
@@ -309,7 +309,7 @@ impl Owner {
         (&raw mut (*this).p).write(((*_a0).p).take());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(None);
+        (&raw mut (*this).p).write(UniquePtr::default());
     }
 }
 pub fn main() {
@@ -605,24 +605,15 @@ unsafe fn main_0() -> i32 {
     assert!((swapped_once_6()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = Owner {
-        p: Some(new_object::<i32, _, _>(1)),
+        p: UniquePtr::<i32>::make(1),
     };
     let _dtor_o1 = DestroyGuard::new(&raw mut o1);
     let mut o2: Owner = Owner {
-        p: Some(new_object::<i32, _, _>(2)),
+        p: UniquePtr::<i32>::make(2),
     };
     let _dtor_o2 = DestroyGuard::new(&raw mut o2);
     swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
-    assert!(
-        (((*(o1.p)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (2))
-            && ((*(o2.p)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (1)))
-    );
+    assert!((((*(o1.p).get()) == (2)) && ((*(o2.p).get()) == (1))));
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
 pub struct OrphanRuleMarker;

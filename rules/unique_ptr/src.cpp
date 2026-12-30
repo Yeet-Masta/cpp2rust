@@ -81,3 +81,38 @@ template <typename T1> bool f20(const std::unique_ptr<T1> &o, std::nullptr_t) {
 template <typename T1> bool f21(const std::unique_ptr<T1> &o, std::nullptr_t) {
   return o != nullptr;
 }
+
+template <typename T1, typename T2>
+std::unique_ptr<T1> f22(std::unique_ptr<T2> &&o) {
+  return std::unique_ptr<T1>(std::move(o));
+}
+
+template <typename T1, typename T2>
+std::unique_ptr<T1> &f23(std::unique_ptr<T1> &dst, std::unique_ptr<T2> &&src) {
+  return dst = std::move(src);
+}
+
+template <typename T1> T1 *f24(std::unique_ptr<T1> &o) { return o.release(); }
+
+template <typename T1>
+std::unique_ptr<T1> &f25(std::unique_ptr<T1> &o, std::nullptr_t) {
+  return o = nullptr;
+}
+
+template <typename T1> std::unique_ptr<T1> f26(std::nullptr_t) {
+  return std::unique_ptr<T1>(nullptr);
+}
+
+template <typename T1> bool f27(const std::unique_ptr<T1> &o) {
+  return o.operator bool();
+}
+
+template <typename T1>
+void f28(std::unique_ptr<T1> &a, std::unique_ptr<T1> &b) {
+  return a.swap(b);
+}
+
+template <typename T1, typename T2>
+bool f29(const std::unique_ptr<T1> &a, const std::unique_ptr<T2> &b) {
+  return a == b;
+}

@@ -1,27 +1,79 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{AnyPtr, AsPointer, CFile, Ptr, VaArg, Value};
+use crate::{AnyPtr, AsPointer, CFile, Ptr, StandardStream, Stream, VaArg, Value};
 use std::cell::{RefCell, UnsafeCell};
-use std::os::fd::AsFd;
 use std::rc::Rc;
 
-// A File with a duplicate of the descriptor of a standard stream, which C++
-// streams read from and write to.
-fn dup(fd: std::os::fd::BorrowedFd<'_>) -> std::fs::File {
-    std::fs::File::from(fd.try_clone_to_owned().unwrap())
+fn get(stream: Ptr<CFile>) -> Option<u8> {
+    u8::try_from(stream.with_mut(CFile::getc)).ok()
+}
+
+fn put(stream: Ptr<CFile>, bytes: &[u8]) -> bool {
+    stream.with_mut(|f| f.write(bytes)) == bytes.len()
+}
+
+// The streams of the unsafe model share the buffers of the C library.
+fn get_unsafe(stream: *mut libc::FILE) -> Option<u8> {
+    u8::try_from(unsafe { libc::fgetc(stream) }).ok()
+}
+
+fn put_unsafe(stream: *mut libc::FILE, bytes: &[u8]) -> bool {
+    unsafe { libc::fwrite(bytes.as_ptr().cast(), 1, bytes.len(), stream) == bytes.len() }
+}
+
+fn flush_unsafe(stream: *mut libc::FILE) {
+    unsafe { libc::fflush(stream) };
+}
+
+const STDIN: StandardStream = StandardStream {
+    get: || get(c_stdin()),
+    write: |_| false,
+    flush: || {},
+};
+const STDOUT: StandardStream = StandardStream {
+    get: || None,
+    write: |bytes| put(c_stdout(), bytes),
+    flush: || {},
+};
+const STDERR: StandardStream = StandardStream {
+    get: || None,
+    write: |bytes| put(c_stderr(), bytes),
+    flush: || {},
+};
+const STDIN_UNSAFE: StandardStream = StandardStream {
+    get: || {
+        // std::cin is tied to std::cout.
+        flush_unsafe(unsafe { LIBC_STDOUT });
+        get_unsafe(unsafe { LIBC_STDIN })
+    },
+    write: |_| false,
+    flush: || {},
+};
+const STDOUT_UNSAFE: StandardStream = StandardStream {
+    get: || None,
+    write: |bytes| put_unsafe(unsafe { LIBC_STDOUT }, bytes),
+    flush: || flush_unsafe(unsafe { LIBC_STDOUT }),
+};
+const STDERR_UNSAFE: StandardStream = StandardStream {
+    get: || None,
+    write: |bytes| put_unsafe(unsafe { LIBC_STDERR }, bytes),
+    flush: || flush_unsafe(unsafe { LIBC_STDERR }),
+};
+
+fn shared(stream: StandardStream) -> Value<Stream> {
+    Rc::new(RefCell::new(Stream::standard(stream)))
 }
 
 thread_local! {
-    static SAFE_STDIN: Value<std::fs::File> =
-        Rc::new(RefCell::new(dup(std::io::stdin().as_fd())));
-    static SAFE_STDOUT: Value<std::fs::File> =
-        Rc::new(RefCell::new(dup(std::io::stdout().as_fd())));
-    static SAFE_STDERR: Value<std::fs::File> =
-        Rc::new(RefCell::new(dup(std::io::stderr().as_fd())));
-    static UNSAFE_STDIN: UnsafeCell<std::fs::File> = UnsafeCell::new(dup(std::io::stdin().as_fd()));
-    static UNSAFE_STDOUT: UnsafeCell<std::fs::File> = UnsafeCell::new(dup(std::io::stdout().as_fd()));
-    static UNSAFE_STDERR: UnsafeCell<std::fs::File> = UnsafeCell::new(dup(std::io::stderr().as_fd()));
+    static CIN: Value<Stream> = shared(STDIN);
+    static COUT: Value<Stream> = shared(STDOUT);
+    static CERR: Value<Stream> = shared(STDERR);
+    static CLOG: Value<Stream> = shared(STDERR);
+    static CIN_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDIN_UNSAFE));
+    static COUT_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDOUT_UNSAFE));
+    static CERR_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDERR_UNSAFE));
+    static CLOG_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDERR_UNSAFE));
 }
 
 thread_local! {
@@ -68,50 +120,41 @@ pub fn c_stderr() -> Ptr<CFile> {
     C_STDERR.with(AsPointer::as_pointer)
 }
 
-pub fn cin() -> Ptr<std::fs::File> {
-    SAFE_STDIN.with(AsPointer::as_pointer)
+macro_rules! standard_streams {
+    ($($name:ident $unsafe_name:ident $safe:ident $unsafe:ident)*) => {$(
+        pub fn $name() -> Ptr<Stream> {
+            $safe.with(AsPointer::as_pointer)
+        }
+
+        /// # Safety
+        ///
+        /// The caller must ensure that the returned pointer is not used after
+        /// the thread finishes.
+        pub unsafe fn $unsafe_name() -> *mut Stream {
+            $unsafe.with(UnsafeCell::get)
+        }
+    )*};
 }
 
-pub fn cout() -> Ptr<std::fs::File> {
-    SAFE_STDOUT.with(AsPointer::as_pointer)
+standard_streams! {
+    cin cin_unsafe CIN CIN_UNSAFE
+    cout cout_unsafe COUT COUT_UNSAFE
+    cerr cerr_unsafe CERR CERR_UNSAFE
+    clog clog_unsafe CLOG CLOG_UNSAFE
 }
 
-pub fn cerr() -> Ptr<std::fs::File> {
-    SAFE_STDERR.with(AsPointer::as_pointer)
+/// The characters of a std::string, without its terminator.
+pub fn string_bytes(string: &[libc::c_char]) -> Vec<u8> {
+    string[..string.len() - 1]
+        .iter()
+        .map(|&c| c as u8)
+        .collect()
 }
 
-/// # Safety
-///
-/// The caller must ensure that the returned pointer is not used after the
-/// thread finishes.
-pub unsafe fn cin_unsafe() -> *mut std::fs::File {
-    UNSAFE_STDIN.with(UnsafeCell::get)
-}
-
-/// # Safety
-///
-/// The caller must ensure that the returned pointer is not used after the
-/// thread finishes.
-pub unsafe fn cout_unsafe() -> *mut std::fs::File {
-    UNSAFE_STDOUT.with(UnsafeCell::get)
-}
-
-/// # Safety
-///
-/// The caller must ensure that the returned pointer is not used after the
-/// thread finishes.
-pub unsafe fn cerr_unsafe() -> *mut std::fs::File {
-    UNSAFE_STDERR.with(UnsafeCell::get)
-}
-
-// std::istream::get: the next byte of the stream, or EOF (-1).
-pub fn istream_get(file: &mut std::fs::File) -> i32 {
-    use std::io::Read;
-    let mut byte = [0u8; 1];
-    match file.read(&mut byte) {
-        Ok(1) => byte[0] as i32,
-        _ => -1,
-    }
+/// The std::string with the characters.
+pub fn bytes_to_string(bytes: Vec<u8>) -> Vec<libc::c_char> {
+    let terminated = bytes.into_iter().chain(std::iter::once(0));
+    terminated.map(|b| b as libc::c_char).collect()
 }
 
 pub fn c_fread(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {

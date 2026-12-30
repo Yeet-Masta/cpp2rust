@@ -16,8 +16,8 @@ const _: () = assert!(
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct Sized {}
-impl Sized {
+pub struct Sized_ {}
+impl Sized_ {
     pub fn size(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return 4;

@@ -31,6 +31,7 @@
 
 namespace cpp2rust {
 class BoxedVars;
+class LibraryUses;
 
 inline constexpr const char kDestructorName[] = "destructor";
 // The name of the constructor of a record that has one converting constructor.
@@ -159,6 +160,11 @@ public:
   virtual std::string
   ConvertFunctionPointerType(const clang::FunctionProtoType *proto);
 
+  // The types of the parameters of a function, and of the storage of its
+  // result before them, if it takes it.
+  virtual std::vector<std::string>
+  GetFunctionPointerParamTypes(const clang::FunctionProtoType *proto);
+
   virtual bool VisitDecayedType(clang::DecayedType *type);
 
   virtual bool VisitTypedefType(clang::TypedefType *type);
@@ -252,6 +258,80 @@ public:
   virtual void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
 
   virtual std::string DestroyMembers(const clang::CXXRecordDecl *decl);
+
+  // Conversions of pointers and references between the classes of a
+  // hierarchy, through the fields that hold the bases (see GetAllFields).
+  bool ConvertHierarchyCast(clang::CastExpr *expr);
+  void ConvertDynamicCast(clang::CXXDynamicCastExpr *expr);
+
+  // An access to the base at path of object, which is a pointer if is_arrow.
+  clang::Expr *BuildBaseAccess(clang::Expr *object, bool is_arrow,
+                               clang::QualType type,
+                               llvm::ArrayRef<clang::FieldDecl *> path);
+
+  // Makes an access to an inherited member of the object that a pointer points
+  // to, or of this, go through the field that holds the base.
+  void ResolveBaseObject(clang::MemberExpr *expr);
+
+  static bool IsNeverNull(const clang::Expr *expr);
+
+  std::string GetBaseFieldPath(llvm::ArrayRef<clang::FieldDecl *> path);
+
+  virtual std::string ConvertUpcast(std::string ptr, clang::QualType type,
+                                    llvm::ArrayRef<clang::FieldDecl *> path);
+  virtual std::string ConvertDowncast(std::string ptr, clang::QualType type,
+                                      llvm::ArrayRef<clang::FieldDecl *> path,
+                                      bool never_null);
+
+  // Virtual tables (see UsesVTable). A class that introduces virtual methods
+  // has a struct for its table, whose entries take an object of the class, and
+  // a pointer to one, __vptr. Each class has a constant with the table of each
+  // of its bases, and a method m_virtual for each virtual method m, which
+  // calls the entry of the table of the object.
+  struct VirtualSignature {
+    std::string object;
+    std::vector<std::string> params;
+    std::string result;
+
+    std::string Args() const;
+  };
+  VirtualSignature GetVirtualSignature(const clang::CXXMethodDecl *method);
+  std::string GetVirtualMethodName(const clang::CXXMethodDecl *method);
+  // The name of the method that a call to method calls, through member unless
+  // it is an operator.
+  std::string GetCalledMethodName(const clang::CXXMethodDecl *method,
+                                  const clang::MemberExpr *member);
+  virtual void EmitVPtrField(const clang::CXXRecordDecl *decl);
+  static std::string GetVTableName(size_t index);
+  void EmitVPtrWrites(const clang::CXXRecordDecl *decl);
+  virtual std::string ConvertVPtrWrite(const BasePath &path,
+                                       const std::string &value);
+  virtual std::string ReadVPtr(const std::string &ptr);
+  virtual std::string CopyPointer(const std::string &ptr);
+  virtual std::string ConvertDeletedObject(const clang::CXXRecordDecl *decl);
+  std::string ConvertThunk(const clang::CXXRecordDecl *decl,
+                           const BasePath &path,
+                           const clang::CXXMethodDecl *method);
+  std::string ConvertCovariantResult(const std::string &call,
+                                     clang::QualType from, clang::QualType to);
+  std::string ConvertVTable(const clang::CXXRecordDecl *decl,
+                            const BasePath &path);
+  virtual std::string ConvertCastResult(const std::string &ptr);
+  virtual const char *GetCastResultType() const;
+  virtual std::string ConvertToVoidPointer(const std::string &ptr);
+  virtual std::string ConvertDynamicCastResult(const std::string &result,
+                                               clang::QualType type);
+  virtual std::string ConvertToVPtrBase(const std::string &ptr,
+                                        const clang::CXXRecordDecl *decl,
+                                        const BasePath &path);
+  std::string ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl);
+  bool ConvertVirtualDelete(clang::CXXDeleteExpr *expr);
+  void EmitPointerConversions(const clang::CXXRecordDecl *decl);
+  virtual std::string GetGenericPointer(const std::string &type) const;
+  virtual const char *GetNullPointer() const;
+  virtual std::string ConvertGenericCastResult(const std::string &result,
+                                               const std::string &type) const;
+  void EmitVTables(clang::CXXRecordDecl *decl);
 
   bool NeedsScopedDestructor(const clang::VarDecl *decl) const;
 
@@ -384,16 +464,6 @@ public:
   virtual bool VisitBreakStmt(clang::BreakStmt *stmt);
 
   virtual bool VisitContinueStmt(clang::ContinueStmt *stmt);
-
-  bool GetFmtArg(clang::Expr *arg, std::string &fmt, std::string &fmt_args,
-                 const char *&fmt_trait, std::string &fmt_width);
-
-  bool GetRawArg(clang::Expr *arg, std::vector<std::string> &raw_args);
-
-  void ConvertCallToOstream(clang::CallExpr *expr);
-  virtual std::string ConvertStream(clang::Expr *expr);
-  // The bytes, without the NUL, of the C string that `ptr` points to.
-  virtual std::string GetCStrBytes(std::string_view ptr) const;
 
   struct TempMaterializationCtx {
     std::vector<std::optional<clang::QualType>> materialized_args;
@@ -637,8 +707,6 @@ public:
 
   bool IsArrayInitContext() const;
 
-  std::string GetEscapedUTF8CharLiteral(clang::Expr *expr) const;
-
   std::string GetEscapedStringLiteral(clang::Expr *expr,
                                       uint64_t pad_nulls = 0) const;
   virtual bool VisitStringLiteral(clang::StringLiteral *expr);
@@ -873,6 +941,14 @@ public:
   bool TraverseExplicitInstantiationDecl(clang::ExplicitInstantiationDecl *) {
     return true;
   }
+
+  // Record the source code being converted, for the diagnostics.
+  bool TraverseStmt(clang::Stmt *stmt);
+  bool TraverseDecl(clang::Decl *decl);
+  bool IsUnusedLibraryDecl(const clang::Decl *decl);
+
+  // Prints the source code being converted, if any.
+  void PrintLocation(llvm::raw_ostream &os) const;
 
   virtual bool
   VisitCXXStdInitializerListExpr(clang::CXXStdInitializerListExpr *expr);
@@ -1232,6 +1308,8 @@ protected:
   // The variables that must be stored in a Value, as pointers to them are
   // made. Computed on first use, if not given.
   std::shared_ptr<const BoxedVars> boxed_vars_;
+  // The parts of the library headers to translate. Computed on first use.
+  std::shared_ptr<const LibraryUses> library_uses_;
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
   bool in_function_formals_ = false;
@@ -1551,6 +1629,16 @@ protected:
   bool IsCastRedundantInRust(clang::Expr *expr, clang::QualType target_type);
 
 private:
+  // Warns, once per declaration, that decl belongs to a library but has no
+  // translation rule, so that the generated code can't use it.
+  void WarnIfUnmapped(const clang::NamedDecl *decl);
+
+  // Reports an error at the source code being converted, and exits.
+  [[noreturn]] void ReportUnsupported(const llvm::Twine &message);
+
+  clang::SourceLocation curr_loc_;
+  std::unordered_set<const clang::Decl *> unmapped_decls_;
+
   std::string getIntegerLiteral(clang::IntegerLiteral *expr, bool incl_type,
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;

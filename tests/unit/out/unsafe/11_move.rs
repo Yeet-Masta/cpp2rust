@@ -7,19 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
-    let n = (n.as_ptr() as *mut Option<Box<i32>>);
-    let mut m: Option<Box<i32>> = Some(new_object::<i32, _, _>(20));
+pub unsafe fn change_0(n: LvalueRef<UniquePtr<i32>>) {
+    let n = (n.as_ptr() as *mut UniquePtr<i32>);
+    let mut m: UniquePtr<i32> = UniquePtr::<i32>::make(20);
     let _dtor_m = DestroyGuard::new(&raw mut m);
     {
-        (*n) = (m).take();
+        let __p = (m).release();
+        UniquePtr::reset((n).bind_lvalue(), __p);
     };
-    assert!(
-        (((m)
-            .as_deref_mut()
-            .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-        .is_null())
-    );
+    assert!((((m).get()).is_null()));
 }
 pub fn main() {
     unsafe {
@@ -28,15 +24,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
+    let mut n: UniquePtr<i32> = UniquePtr::<i32>::make(10);
     let _dtor_n = DestroyGuard::new(&raw mut n);
     change_0(LvalueRef::bind(&mut n));
-    assert!(
-        ((*(n)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (20))
-    );
+    assert!(((*(n).get()) == (20)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

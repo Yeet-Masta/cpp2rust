@@ -16,24 +16,24 @@ thread_local!(
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-pub struct Movable {
+pub struct Movable_ {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
 }
-impl Movable {
+impl Movable_ {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable>>) {
+    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable_>>) {
         let other = other.const_cast();
         field!(this, x).write(other.with(|__s| __s.x));
         field!(this, y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable>) {
+    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable_>) {
         let other = other.as_pointer();
         field!(this, x).write(other.with(|__s| __s.x));
         field!(this, y).write(other.with(|__s| __s.y));
@@ -92,10 +92,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(m, Movable::constructor_1(3, 4));
+    object!(m, Movable_::constructor_1(3, 4));
     object!(
         __decomp_2,
-        Movable::constructor_3(RvalueRef::bind(m.as_pointer()))
+        Movable_::constructor_3(RvalueRef::bind(m.as_pointer()))
     );
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));

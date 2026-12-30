@@ -30,3 +30,21 @@ char *f9(const char *path, char *resolved_path) {
 }
 
 void f10(int a0) { return exit(a0); }
+
+int f11(const char *a0) { return atoi(a0); }
+
+long f12(const char *a0) { return atol(a0); }
+
+long long f13(const char *a0) { return atoll(a0); }
+
+long f14(const char *a0, char **a1, int a2) { return strtol(a0, a1, a2); }
+
+unsigned long f15(const char *a0, char **a1, int a2) {
+  return strtoul(a0, a1, a2);
+}
+
+long long f16(const char *a0, char **a1, int a2) { return strtoll(a0, a1, a2); }
+
+unsigned long long f17(const char *a0, char **a1, int a2) {
+  return strtoull(a0, a1, a2);
+}

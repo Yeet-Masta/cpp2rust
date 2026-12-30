@@ -11,6 +11,730 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__false__ {
+    base_: std___cpp2rust_deque_iterator_Pair__false_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__false__ {}
+impl IteratorTraits
+    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__false__
+{
+    type DifferenceType = isize;
+    type ValueType = Pair;
+    type Pointer = *mut Pair;
+    type Reference = LvalueRef<Pair>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__true__ {
+    base_: std___cpp2rust_deque_iterator_Pair__true_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__true__ {}
+impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Pair__true__ {
+    type DifferenceType = isize;
+    type ValueType = Pair;
+    type Pointer = *const Pair;
+    type Reference = LvalueRef<Const<Pair>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__false__ {
+    base_: std___cpp2rust_deque_iterator_Owner__false_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__false__ {}
+impl IteratorTraits
+    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__false__
+{
+    type DifferenceType = isize;
+    type ValueType = Owner;
+    type Pointer = *mut Owner;
+    type Reference = LvalueRef<Owner>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__true__ {
+    base_: std___cpp2rust_deque_iterator_Owner__true_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__true__ {}
+impl IteratorTraits
+    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_Owner__true__
+{
+    type DifferenceType = isize;
+    type ValueType = Owner;
+    type Pointer = *const Owner;
+    type Reference = LvalueRef<Const<Owner>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+    base_: std___cpp2rust_deque_iterator_int__false_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
+impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+    base_: std___cpp2rust_deque_iterator_int__true_,
+}
+impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
+impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *const i32;
+    type Reference = LvalueRef<Const<i32>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_Pair__false_ {
+    pub __slots_: *mut *mut Pair,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_Pair__false_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_Pair__false_ {
+    type DifferenceType = isize;
+    type ValueType = Pair;
+    type Pointer = *mut Pair;
+    type Reference = LvalueRef<Pair>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_Pair__true_ {
+    pub __slots_: *mut *mut Pair,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_Pair__true_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_Pair__true_ {
+    type DifferenceType = isize;
+    type ValueType = Pair;
+    type Pointer = *const Pair;
+    type Reference = LvalueRef<Const<Pair>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_Owner__false_ {
+    pub __slots_: *mut *mut Owner,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_Owner__false_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_Owner__false_ {
+    type DifferenceType = isize;
+    type ValueType = Owner;
+    type Pointer = *mut Owner;
+    type Reference = LvalueRef<Owner>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_Owner__true_ {
+    pub __slots_: *mut *mut Owner,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_Owner__true_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_Owner__true_ {
+    type DifferenceType = isize;
+    type ValueType = Owner;
+    type Pointer = *const Owner;
+    type Reference = LvalueRef<Const<Owner>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_int__false_ {
+    pub __slots_: *mut *mut i32,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_int__false_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_int__false_ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_deque_iterator_int__true_ {
+    pub __slots_: *mut *mut i32,
+    pub __mask_: usize,
+    pub __position_: usize,
+}
+impl std___cpp2rust_deque_iterator_int__true_ {}
+impl IteratorTraits for std___cpp2rust_deque_iterator_int__true_ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *const i32;
+    type Reference = LvalueRef<Const<i32>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+pub struct std_deque_Pair__std_allocator_Pair__ {
+    slots_: *mut *mut Pair,
+    capacity_: usize,
+    first_: usize,
+    size_: usize,
+}
+impl std_deque_Pair__std_allocator_Pair__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn operator_index_34(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        return LvalueRef::bind(
+            &mut (*(*(*this).slots_.offset(
+                ((((*this).first_).wrapping_add(i)) & (((*this).capacity_).wrapping_sub(1_usize)))
+                    as isize,
+            ))),
+        );
+    }
+    pub unsafe fn front_38(this: LvalueRef<Self>) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        return LvalueRef::bind(
+            &mut (*((std_deque_Pair__std_allocator_Pair__::operator_index_34(
+                LvalueRef::bind(&raw mut (*this)),
+                0_usize,
+            ))
+            .as_ptr() as *mut Pair)),
+        );
+    }
+    pub unsafe fn back_40(this: LvalueRef<Self>) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        return LvalueRef::bind(
+            &mut (*(({
+                let _i: usize = ((*this).size_).wrapping_sub(1_usize);
+                std_deque_Pair__std_allocator_Pair__::operator_index_34(
+                    LvalueRef::bind(&raw mut (*this)),
+                    _i,
+                )
+            })
+            .as_ptr() as *mut Pair)),
+        );
+    }
+    pub unsafe fn pop_front(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        {
+            let __p = (*(*this)
+                .slots_
+                .offset((((*this).first_) & (((*this).capacity_).wrapping_sub(1_usize))) as isize));
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+        (*this).first_.prefix_inc();
+        (*this).size_.prefix_dec();
+    }
+    pub unsafe fn clear(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        'loop_: while (((*this).size_) > (0_usize)) {
+            std_deque_Pair__std_allocator_Pair__::pop_front(LvalueRef::bind(this));
+        }
+    }
+    unsafe fn __reserve_one(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        if (((*this).size_) < ((*this).capacity_)) {
+            return;
+        }
+        let mut capacity: usize = if (((*this).capacity_) == (0_usize)) {
+            8_usize
+        } else {
+            ((*this).capacity_).wrapping_mul(2_usize)
+        };
+        let mut slots: *mut *mut Pair = Box::leak(
+            (0..capacity)
+                .map(|_| std::ptr::null_mut())
+                .collect::<Box<[*mut Pair]>>(),
+        )
+        .as_mut_ptr();
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while ((i) < ((*this).size_)) {
+                'for_body: {
+                    (*slots.offset((i) as isize)) = (*(*this).slots_.offset(
+                        ((((*this).first_).wrapping_add(i))
+                            & (((*this).capacity_).wrapping_sub(1_usize)))
+                            as isize,
+                    ));
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut Pair>(),
+                )))
+            }
+        };
+        (*this).slots_ = slots;
+        (*this).capacity_ = capacity;
+        (*this).first_ = 0_usize;
+    }
+    unsafe fn __link_back(this: LvalueRef<Self>, mut value: *mut Pair) {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        std_deque_Pair__std_allocator_Pair__::__reserve_one(LvalueRef::bind(this));
+        (*(*this).slots_.offset(
+            ((((*this).first_).wrapping_add((*this).size_))
+                & (((*this).capacity_).wrapping_sub(1_usize))) as isize,
+        )) = value;
+        (*this).size_.prefix_inc();
+    }
+    pub unsafe fn emplace_back_44_int_int(
+        this: LvalueRef<Self>,
+        args_0: RvalueRef<i32>,
+        args_1: RvalueRef<i32>,
+    ) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        let args_0 = (args_0.as_ptr() as *mut i32);
+        let args_1 = (args_1.as_ptr() as *mut i32);
+        std_deque_Pair__std_allocator_Pair__::__link_back(LvalueRef::bind(this), {
+            let __p: *mut Pair = Box::leak(Box::new(<Pair>::zero_init()));
+            Pair::constructor_3(__p, (*args_0), (*args_1));
+            __p
+        });
+        return LvalueRef::bind(
+            ((std_deque_Pair__std_allocator_Pair__::back_40(LvalueRef::bind(this))).as_ptr()
+                as *mut Pair),
+        );
+    }
+    pub unsafe fn emplace_back_44(this: LvalueRef<Self>) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        std_deque_Pair__std_allocator_Pair__::__link_back(
+            LvalueRef::bind(this),
+            (Box::leak(Box::<Pair>::new(<Pair>::default())) as *mut Pair),
+        );
+        return LvalueRef::bind(
+            ((std_deque_Pair__std_allocator_Pair__::back_40(LvalueRef::bind(this))).as_ptr()
+                as *mut Pair),
+        );
+    }
+    pub unsafe fn emplace_back_44_struct_Pair_ref(
+        this: LvalueRef<Self>,
+        args: LvalueRef<Pair>,
+    ) -> LvalueRef<Pair> {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        let args = (args.as_ptr() as *mut Pair);
+        std_deque_Pair__std_allocator_Pair__::__link_back(
+            LvalueRef::bind(this),
+            (Box::leak(Box::new((*args))) as *mut Pair),
+        );
+        return LvalueRef::bind(
+            ((std_deque_Pair__std_allocator_Pair__::back_40(LvalueRef::bind(this))).as_ptr()
+                as *mut Pair),
+        );
+    }
+}
+impl Destructible for std_deque_Pair__std_allocator_Pair__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+        std_deque_Pair__std_allocator_Pair__::clear(LvalueRef::bind(this));
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut Pair>(),
+                )))
+            }
+        };
+    }
+}
+impl Default for std_deque_Pair__std_allocator_Pair__ {
+    fn default() -> Self {
+        unsafe {
+            std_deque_Pair__std_allocator_Pair__ {
+                slots_: std::ptr::null_mut(),
+                capacity_: 0_usize,
+                first_: 0_usize,
+                size_: 0_usize,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+pub struct std_deque_Owner__std_allocator_Owner__ {
+    slots_: *mut *mut Owner,
+    capacity_: usize,
+    first_: usize,
+    size_: usize,
+}
+impl std_deque_Owner__std_allocator_Owner__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn operator_index_34(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<Owner> {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        return LvalueRef::bind(
+            &mut (*(*(*this).slots_.offset(
+                ((((*this).first_).wrapping_add(i)) & (((*this).capacity_).wrapping_sub(1_usize)))
+                    as isize,
+            ))),
+        );
+    }
+    pub unsafe fn front_38(this: LvalueRef<Self>) -> LvalueRef<Owner> {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        return LvalueRef::bind(
+            &mut (*((std_deque_Owner__std_allocator_Owner__::operator_index_34(
+                LvalueRef::bind(&raw mut (*this)),
+                0_usize,
+            ))
+            .as_ptr() as *mut Owner)),
+        );
+    }
+    pub unsafe fn back_40(this: LvalueRef<Self>) -> LvalueRef<Owner> {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        return LvalueRef::bind(
+            &mut (*(({
+                let _i: usize = ((*this).size_).wrapping_sub(1_usize);
+                std_deque_Owner__std_allocator_Owner__::operator_index_34(
+                    LvalueRef::bind(&raw mut (*this)),
+                    _i,
+                )
+            })
+            .as_ptr() as *mut Owner)),
+        );
+    }
+    pub unsafe fn pop_front(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        {
+            let __p = (*(*this)
+                .slots_
+                .offset((((*this).first_) & (((*this).capacity_).wrapping_sub(1_usize))) as isize));
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+        (*this).first_.prefix_inc();
+        (*this).size_.prefix_dec();
+    }
+    pub unsafe fn clear(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        'loop_: while (((*this).size_) > (0_usize)) {
+            std_deque_Owner__std_allocator_Owner__::pop_front(LvalueRef::bind(this));
+        }
+    }
+    unsafe fn __reserve_one(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        if (((*this).size_) < ((*this).capacity_)) {
+            return;
+        }
+        let mut capacity: usize = if (((*this).capacity_) == (0_usize)) {
+            8_usize
+        } else {
+            ((*this).capacity_).wrapping_mul(2_usize)
+        };
+        let mut slots: *mut *mut Owner = Box::leak(
+            (0..capacity)
+                .map(|_| std::ptr::null_mut())
+                .collect::<Box<[*mut Owner]>>(),
+        )
+        .as_mut_ptr();
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while ((i) < ((*this).size_)) {
+                'for_body: {
+                    (*slots.offset((i) as isize)) = (*(*this).slots_.offset(
+                        ((((*this).first_).wrapping_add(i))
+                            & (((*this).capacity_).wrapping_sub(1_usize)))
+                            as isize,
+                    ));
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut Owner>(),
+                )))
+            }
+        };
+        (*this).slots_ = slots;
+        (*this).capacity_ = capacity;
+        (*this).first_ = 0_usize;
+    }
+    unsafe fn __link_back(this: LvalueRef<Self>, mut value: *mut Owner) {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        std_deque_Owner__std_allocator_Owner__::__reserve_one(LvalueRef::bind(this));
+        (*(*this).slots_.offset(
+            ((((*this).first_).wrapping_add((*this).size_))
+                & (((*this).capacity_).wrapping_sub(1_usize))) as isize,
+        )) = value;
+        (*this).size_.prefix_inc();
+    }
+    pub unsafe fn emplace_back_44_struct_Owner(
+        this: LvalueRef<Self>,
+        args: RvalueRef<Owner>,
+    ) -> LvalueRef<Owner> {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        let args = (args.as_ptr() as *mut Owner);
+        std_deque_Owner__std_allocator_Owner__::__link_back(LvalueRef::bind(this), {
+            let __p: *mut Owner = Box::leak(Box::new(<Owner>::zero_init()));
+            Owner::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+        return LvalueRef::bind(
+            ((std_deque_Owner__std_allocator_Owner__::back_40(LvalueRef::bind(this))).as_ptr()
+                as *mut Owner),
+        );
+    }
+}
+impl Destructible for std_deque_Owner__std_allocator_Owner__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+        std_deque_Owner__std_allocator_Owner__::clear(LvalueRef::bind(this));
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut Owner>(),
+                )))
+            }
+        };
+    }
+}
+impl Default for std_deque_Owner__std_allocator_Owner__ {
+    fn default() -> Self {
+        unsafe {
+            std_deque_Owner__std_allocator_Owner__ {
+                slots_: std::ptr::null_mut(),
+                capacity_: 0_usize,
+                first_: 0_usize,
+                size_: 0_usize,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+pub struct std_deque_int__std_allocator_int__ {
+    slots_: *mut *mut i32,
+    capacity_: usize,
+    first_: usize,
+    size_: usize,
+}
+impl std_deque_int__std_allocator_int__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn operator_index_34(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        return LvalueRef::bind(
+            &mut (*(*(*this).slots_.offset(
+                ((((*this).first_).wrapping_add(i)) & (((*this).capacity_).wrapping_sub(1_usize)))
+                    as isize,
+            ))),
+        );
+    }
+    pub unsafe fn front_38(this: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        return LvalueRef::bind(
+            &mut (*((std_deque_int__std_allocator_int__::operator_index_34(
+                LvalueRef::bind(&raw mut (*this)),
+                0_usize,
+            ))
+            .as_ptr() as *mut i32)),
+        );
+    }
+    pub unsafe fn back_40(this: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        return LvalueRef::bind(
+            &mut (*(({
+                let _i: usize = ((*this).size_).wrapping_sub(1_usize);
+                std_deque_int__std_allocator_int__::operator_index_34(
+                    LvalueRef::bind(&raw mut (*this)),
+                    _i,
+                )
+            })
+            .as_ptr() as *mut i32)),
+        );
+    }
+    pub unsafe fn pop_front(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        {
+            let __p = (*(*this)
+                .slots_
+                .offset((((*this).first_) & (((*this).capacity_).wrapping_sub(1_usize))) as isize));
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+        (*this).first_.prefix_inc();
+        (*this).size_.prefix_dec();
+    }
+    pub unsafe fn clear(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        'loop_: while (((*this).size_) > (0_usize)) {
+            std_deque_int__std_allocator_int__::pop_front(LvalueRef::bind(this));
+        }
+    }
+    unsafe fn __reserve_one(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        if (((*this).size_) < ((*this).capacity_)) {
+            return;
+        }
+        let mut capacity: usize = if (((*this).capacity_) == (0_usize)) {
+            8_usize
+        } else {
+            ((*this).capacity_).wrapping_mul(2_usize)
+        };
+        let mut slots: *mut *mut i32 = Box::leak(
+            (0..capacity)
+                .map(|_| std::ptr::null_mut())
+                .collect::<Box<[*mut i32]>>(),
+        )
+        .as_mut_ptr();
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while ((i) < ((*this).size_)) {
+                'for_body: {
+                    (*slots.offset((i) as isize)) = (*(*this).slots_.offset(
+                        ((((*this).first_).wrapping_add(i))
+                            & (((*this).capacity_).wrapping_sub(1_usize)))
+                            as isize,
+                    ));
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut i32>(),
+                )))
+            }
+        };
+        (*this).slots_ = slots;
+        (*this).capacity_ = capacity;
+        (*this).first_ = 0_usize;
+    }
+    unsafe fn __link_back(this: LvalueRef<Self>, mut value: *mut i32) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        std_deque_int__std_allocator_int__::__reserve_one(LvalueRef::bind(this));
+        (*(*this).slots_.offset(
+            ((((*this).first_).wrapping_add((*this).size_))
+                & (((*this).capacity_).wrapping_sub(1_usize))) as isize,
+        )) = value;
+        (*this).size_.prefix_inc();
+    }
+    pub unsafe fn emplace_back_44_int(
+        this: LvalueRef<Self>,
+        args: RvalueRef<i32>,
+    ) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        let args = (args.as_ptr() as *mut i32);
+        std_deque_int__std_allocator_int__::__link_back(
+            LvalueRef::bind(this),
+            (Box::leak(Box::new((*args))) as *mut i32),
+        );
+        return LvalueRef::bind(
+            ((std_deque_int__std_allocator_int__::back_40(LvalueRef::bind(this))).as_ptr()
+                as *mut i32),
+        );
+    }
+}
+impl Destructible for std_deque_int__std_allocator_int__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        std_deque_int__std_allocator_int__::clear(LvalueRef::bind(this));
+        {
+            let __p = (*this).slots_;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<*mut i32>(),
+                )))
+            }
+        };
+    }
+}
+impl Default for std_deque_int__std_allocator_int__ {
+    fn default() -> Self {
+        unsafe {
+            std_deque_int__std_allocator_int__ {
+                slots_: std::ptr::null_mut(),
+                capacity_: 0_usize,
+                first_: 0_usize,
+                size_: 0_usize,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Chunk {
     pub data: i32,
@@ -174,19 +898,33 @@ pub unsafe fn emplace_reads_last_8(mut pairs: *mut CxxVector<Pair>) {
         ),
     );
 }
-pub unsafe fn emplace_deque_9(mut queue: *mut Vec<Pair>) {
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>(
-        (&mut (*queue)),
-        (
-            <RvalueRef<i32>>::bind(&mut (6)),
-            <RvalueRef<i32>>::bind(&mut (7)),
-        ),
-    );
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((&mut (*queue)), <Pair>::default());
+pub unsafe fn emplace_deque_9(mut queue: *mut std_deque_Pair__std_allocator_Pair__) {
+    {
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_4 = 6);
+            temporary!(__tmp_5 = 7);
+            std_deque_Pair__std_allocator_Pair__::emplace_back_44_int_int(
+                LvalueRef::bind(&raw mut (*queue)),
+                RvalueRef::bind(&mut __tmp_4),
+                RvalueRef::bind(&mut __tmp_5),
+            )
+        })
+    };
+    std_deque_Pair__std_allocator_Pair__::emplace_back_44(LvalueRef::bind(&raw mut (*queue)));
 }
-pub unsafe fn emplace_deque_self_read_10(queue: LvalueRef<Vec<Pair>>) {
-    let queue = (queue.as_ptr() as *mut Vec<Pair>);
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((&mut (*queue)), ((&mut (*queue))[0]));
+pub unsafe fn emplace_deque_self_read_10(queue: LvalueRef<std_deque_Pair__std_allocator_Pair__>) {
+    let queue = (queue.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__);
+    ({
+        let _args: *mut Pair =
+            ((std_deque_Pair__std_allocator_Pair__::front_38(LvalueRef::bind(&raw mut (*queue))))
+                .as_ptr() as *mut Pair);
+        std_deque_Pair__std_allocator_Pair__::emplace_back_44_struct_Pair_ref(
+            LvalueRef::bind(&raw mut (*queue)),
+            LvalueRef::bind(_args),
+        )
+    });
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -194,7 +932,7 @@ pub unsafe fn emplace_deque_self_read_10(queue: LvalueRef<Vec<Pair>>) {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Owner {
-    pub value: Option<Box<i32>>,
+    pub value: UniquePtr<i32>,
 }
 impl Owner {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
@@ -202,15 +940,20 @@ impl Owner {
         (&raw mut (*this).value).write(((*_a0).value).take());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(None);
+        (&raw mut (*this).value).write(UniquePtr::default());
     }
 }
-pub unsafe fn emplace_deque_self_move_11(queue: LvalueRef<Vec<Owner>>) {
-    let queue = (queue.as_ptr() as *mut Vec<Owner>);
-    deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
-        (&mut (*queue)),
-        (<RvalueRef<Owner>>::bind(&raw mut (&mut (*queue))[0]),),
-    );
+pub unsafe fn emplace_deque_self_move_11(queue: LvalueRef<std_deque_Owner__std_allocator_Owner__>) {
+    let queue = (queue.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__);
+    ({
+        let _args: *mut Owner =
+            ((std_deque_Owner__std_allocator_Owner__::front_38(LvalueRef::bind(&raw mut (*queue))))
+                .as_ptr() as *mut Owner);
+        std_deque_Owner__std_allocator_Owner__::emplace_back_44_struct_Owner(
+            LvalueRef::bind(&raw mut (*queue)),
+            RvalueRef::bind(_args),
+        )
+    });
 }
 pub unsafe fn emplace_scalar_12(mut values: *mut CxxVector<i64>, mut x: i32) {
     &mut *CxxVector::emplace_back((values).bind_lvalue(), 0_i64);
@@ -349,16 +1092,12 @@ pub unsafe fn emplace_from_arrays_19() {
             && ((array[(0) as usize]) == (0)))
     );
     {
-        temporary!(__tmp_4: Option<Box<FromArray>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: UniquePtr<FromArray> = ZeroInitialization::zero_init());
         assert!(
             (((*(*temporary!(
-                __tmp_4 = Some(new_object::<FromArray, _, _>((
-                    (&constant as *const [i32; 3]),
-                )))
+                __tmp_6 = UniquePtr::<FromArray>::make(((&constant as *const [i32; 3]),))
             ))
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const FromArray
-                as *mut FromArray))
+            .get())
             .n) == (15))
         )
     };
@@ -440,13 +1179,13 @@ pub unsafe fn push_values_24(v: LvalueRef<CxxVector<i32>>) {
     &mut *CxxVector::emplace_back((v).bind_lvalue(), x);
     CxxVector::push_back((v).bind_lvalue(), (5));
     {
-        temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::insert(
             (v).bind_lvalue(),
             (temporary!(
-                __tmp_5,
+                __tmp_7,
                 Constructor::construct(
-                    (&raw mut __tmp_5),
+                    (&raw mut __tmp_7),
                     ((&mut ((*v).begin())).bind_lvalue_const(),)
                 )
             ))
@@ -455,18 +1194,18 @@ pub unsafe fn push_values_24(v: LvalueRef<CxxVector<i32>>) {
         )
     };
     {
-        temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::insert(
             (v).bind_lvalue(),
             (temporary!(
-                __tmp_6,
+                __tmp_8,
                 Constructor::construct(
-                    (&raw mut __tmp_6),
+                    (&raw mut __tmp_8),
                     ((temporary!(
-                        __tmp_7,
+                        __tmp_9,
                         Addition::addition(
-                            (&raw mut __tmp_7),
+                            (&raw mut __tmp_9),
                             (&mut ((*v).begin())).bind_lvalue_const(),
                             (&(1_isize)).bind_lvalue_const()
                         )
@@ -498,13 +1237,13 @@ pub unsafe fn push_self_reads_25(mut v: *mut CxxVector<i32>) {
     );
     CxxVector::push_back((v).bind_lvalue(), (*(*v).back()));
     {
-        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::insert(
             (v).bind_lvalue(),
             (temporary!(
-                __tmp_8,
+                __tmp_10,
                 Constructor::construct(
-                    (&raw mut __tmp_8),
+                    (&raw mut __tmp_10),
                     ((&mut ((*v).begin())).bind_lvalue_const(),)
                 )
             ))
@@ -539,10 +1278,10 @@ pub unsafe fn push_copied_26() {
     object!(c, Copied::constructor_1(1));
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_lvalue_const());
     {
-        temporary!(__tmp_9: Copied = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: Copied = ZeroInitialization::zero_init());
         CxxVector::push_back(
             (&mut v).bind_lvalue(),
-            (temporary!(__tmp_9, Copied::constructor_1(&raw mut __tmp_9, 2))).bind_rvalue(),
+            (temporary!(__tmp_11, Copied::constructor_1(&raw mut __tmp_11, 2))).bind_rvalue(),
         )
     };
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_rvalue());
@@ -564,18 +1303,18 @@ pub unsafe fn fill_scalars_27() {
     );
     x = 8;
     {
-        temporary!(__tmp_11: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::insert_fill(
             (&mut v).bind_lvalue(),
             (temporary!(
-                __tmp_10,
+                __tmp_12,
                 Constructor::construct(
-                    (&raw mut __tmp_10),
+                    (&raw mut __tmp_12),
                     ((temporary!(
-                        __tmp_11,
+                        __tmp_13,
                         Addition::addition(
-                            (&raw mut __tmp_11),
+                            (&raw mut __tmp_13),
                             (&mut ((v).begin())).bind_lvalue_const(),
                             (&(1_isize)).bind_lvalue_const()
                         )
@@ -707,64 +1446,44 @@ unsafe fn main_0() -> i32 {
         ((((*(pairs).element((3_usize))).first) == (6))
             && (((*(pairs).element((3_usize))).second) == (10)))
     );
-    let mut queue: Vec<Pair> = Vec::new();
+    let mut queue: std_deque_Pair__std_allocator_Pair__ =
+        <std_deque_Pair__std_allocator_Pair__>::default();
     let _dtor_queue = DestroyGuard::new(&raw mut queue);
-    emplace_deque_9((&mut queue as *mut Vec<Pair>));
-    assert!((((((queue)[0]).first) == (6)) && ((((queue)[0]).second) == (14))));
+    emplace_deque_9((&mut queue as *mut std_deque_Pair__std_allocator_Pair__));
     assert!(
-        ((((*{
-            let __n = (queue).len() - 1;
-            &mut (queue)[__n]
-        })
-        .first)
-            == (-1_i32))
-            && (((*{
-                let __n = (queue).len() - 1;
-                &mut (queue)[__n]
-            })
-            .second)
-                == (-1_i32)))
-    );
-    emplace_deque_self_read_10(LvalueRef::bind(&mut queue));
-    assert!(
-        ((((*{
-            let __n = (queue).len() - 1;
-            &mut (queue)[__n]
-        })
-        .first)
+        ((((*((std_deque_Pair__std_allocator_Pair__::front_38(LvalueRef::bind(&raw mut queue),))
+            .as_ptr() as *mut Pair))
+            .first)
             == (6))
-            && (((*{
-                let __n = (queue).len() - 1;
-                &mut (queue)[__n]
-            })
-            .second)
+            && (((*((std_deque_Pair__std_allocator_Pair__::front_38(LvalueRef::bind(
+                &raw mut queue
+            ),))
+            .as_ptr() as *mut Pair))
+                .second)
                 == (14)))
     );
-    let mut owners: Vec<Owner> = Vec::new();
+    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( - 1_i32 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( - 1_i32 ) ) ) ));
+    emplace_deque_self_read_10(LvalueRef::bind(&mut queue));
+    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( 6 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( 14 ) ) ) ));
+    let mut owners: std_deque_Owner__std_allocator_Owner__ =
+        <std_deque_Owner__std_allocator_Owner__>::default();
     let _dtor_owners = DestroyGuard::new(&raw mut owners);
     {
-        temporary!(__tmp_12: Owner = ZeroInitialization::zero_init());
-        deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
-            (&mut owners),
-            (<RvalueRef<Owner>>::bind(temporary!(
-                __tmp_12 = Owner {
-                    value: Some(new_object::<i32, _, _>(3)),
+        temporary!(__tmp_14: Owner = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_14 = Owner {
+                    value: UniquePtr::<i32>::make(3),
                 }
-            )),),
-        )
+            );
+            std_deque_Owner__std_allocator_Owner__::emplace_back_44_struct_Owner(
+                LvalueRef::bind(&raw mut owners),
+                RvalueRef::bind(&mut __tmp_14),
+            )
+        })
     };
     emplace_deque_self_move_11(LvalueRef::bind(&mut owners));
-    assert!(
-        (((((owners)[0]).value).is_none())
-            && ((*((*{
-                let __n = (owners).len() - 1;
-                &mut (owners)[__n]
-            })
-            .value)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-                == (3)))
-    );
+    assert!((( (( * ((std_deque_Owner__std_allocator_Owner__ :: front_38 ( LvalueRef::bind(&raw mut owners ) , ) ).as_ptr() as *mut Owner ) ) . value ).is_null() ) && ( ( ( ( * (( * ((std_deque_Owner__std_allocator_Owner__ :: back_40 ( LvalueRef::bind(&raw mut owners ) , ) ).as_ptr() as *mut Owner ) ) . value ).get() ) ) == ( 3 ) ) ) ));
     object!(values, (CxxVector<i64>), |values| Constructor::construct(
         (values),
         ()
@@ -786,10 +1505,25 @@ unsafe fn main_0() -> i32 {
         (((((ints).size()) == (3_usize)) && ((*(ints).element((1_usize))) == (5)))
             && ((*(ints).element((2_usize))) == (10)))
     );
-    let mut ints_queue: Vec<i32> = Vec::new();
+    let mut ints_queue: std_deque_int__std_allocator_int__ =
+        <std_deque_int__std_allocator_int__>::default();
     let _dtor_ints_queue = DestroyGuard::new(&raw mut ints_queue);
-    (*deque_emplace_back::<i32, CxxAllocator<i32>, _, _>((&mut ints_queue), 2)) += 3;
-    assert!((((ints_queue)[0]) == (5)));
+    {
+        temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
+        (*(({
+            temporary!(__tmp_15 = 2);
+            std_deque_int__std_allocator_int__::emplace_back_44_int(
+                LvalueRef::bind(&raw mut ints_queue),
+                RvalueRef::bind(&mut __tmp_15),
+            )
+        })
+        .as_ptr() as *mut i32)) += 3
+    };
+    assert!(
+        ((*((std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(&raw mut ints_queue),))
+            .as_ptr() as *mut i32))
+            == (5))
+    );
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
         Constructor::construct((more_pairs), ())
     });
@@ -841,13 +1575,13 @@ unsafe fn main_0() -> i32 {
             && (((*(self_pairs).element((2_usize))).second) == (4)))
     );
     object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
-        temporary!(__tmp_13: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
         Constructor::construct(
             (rows),
             ((&mut (CxxInitializerList::new(
-                (temporary!(__tmp_13, {
+                (temporary!(__tmp_16, {
                     Constructor::construct(
-                        (&raw mut (*&raw mut __tmp_13)[0]),
+                        (&raw mut (*&raw mut __tmp_16)[0]),
                         ((&mut (CxxInitializerList::new(
                             (&mut ([1_u8, 2_u8, 3_u8]) as *const u8),
                             3,
@@ -931,20 +1665,20 @@ unsafe fn main_0() -> i32 {
     push_copied_26();
     fill_scalars_27();
     {
-        temporary!(__tmp_14: CxxVector<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
-                    __tmp_14,
+                    __tmp_17,
                     Constructor::construct(
-                        (&raw mut __tmp_14),
+                        (&raw mut __tmp_17),
                         (
                             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                                 .bind_parameter_object(),
                         )
                     )
                 );
-                sum_const_parameter_28(ParameterObject::bind(&mut __tmp_14))
+                sum_const_parameter_28(ParameterObject::bind(&mut __tmp_17))
             }) == (6))
         )
     };
@@ -969,16 +1703,16 @@ impl
         &({
             let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
             {
-                temporary!(__tmp_15: *mut u8 = ZeroInitialization::zero_init());
-                temporary!(__tmp_16: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_18: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_19: *mut u8 = ZeroInitialization::zero_init());
                 {
                     Constructor::construct((__p), ());
                     let mut __pos = (*(__p)).end();
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                         (__p).bind_lvalue(),
                         ParameterObject::bind(&raw mut __pos),
-                        (temporary!(__tmp_15 = (*args_2).as_mut_ptr())).bind_parameter_object(),
-                        (temporary!(__tmp_16 = (*args_3))).bind_parameter_object(),
+                        (temporary!(__tmp_18 = (*args_2).as_mut_ptr())).bind_parameter_object(),
+                        (temporary!(__tmp_19 = (*args_3))).bind_parameter_object(),
                     );
                 }
             };
@@ -1032,22 +1766,6 @@ impl
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker> for Owner {
-    unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<Self>>,
-        p: *mut Self,
-        __args: (RvalueRef<Self>,),
-    ) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
-        let args = (args.as_ptr() as *mut Self);
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            Owner::constructor_3(__p, RvalueRef::bind(args));
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<CxxVector<u8>>,
@@ -1067,16 +1785,16 @@ impl
         &({
             let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
             {
-                temporary!(__tmp_17: *mut u8 = ZeroInitialization::zero_init());
-                temporary!(__tmp_18: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_20: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_21: *mut u8 = ZeroInitialization::zero_init());
                 {
                     Constructor::construct((__p), ());
                     let mut __pos = (*(__p)).end();
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                         (__p).bind_lvalue(),
                         ParameterObject::bind(&raw mut __pos),
-                        (temporary!(__tmp_17 = (*args_2))).bind_parameter_object(),
-                        (temporary!(__tmp_18 = (*args_3))).bind_parameter_object(),
+                        (temporary!(__tmp_20 = (*args_2))).bind_parameter_object(),
+                        (temporary!(__tmp_21 = (*args_3))).bind_parameter_object(),
                     );
                 }
             };
@@ -1145,10 +1863,10 @@ impl
         &({
             let __p: *mut Vec<libc::c_char> = (p as *mut ::libc::c_void).cast();
             (__p).write({
-                let mut __tmp_19 = { (*args).as_ptr() };
+                let mut __tmp_22 = { (*args).as_ptr() };
                 std::slice::from_raw_parts(
-                    (__tmp_19),
-                    (0..).take_while(|&i| *(__tmp_19).add(i) != 0).count() + 1,
+                    (__tmp_22),
+                    (0..).take_while(|&i| *(__tmp_22).add(i) != 0).count() + 1,
                 )
                 .to_vec()
             });
@@ -1228,6 +1946,36 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Copied {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         Copied::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl CopyAssignable for std_deque_Owner__std_allocator_Owner__ {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        unreachable!("std_deque_Owner__std_allocator_Owner__::copy_assign is never defined")
+    }
+}
+impl MoveAssignable for std_deque_Owner__std_allocator_Owner__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_deque_Owner__std_allocator_Owner__::move_assign is never defined")
+    }
+}
+impl CopyAssignable for std_deque_Pair__std_allocator_Pair__ {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        unreachable!("std_deque_Pair__std_allocator_Pair__::copy_assign is never defined")
+    }
+}
+impl MoveAssignable for std_deque_Pair__std_allocator_Pair__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_deque_Pair__std_allocator_Pair__::move_assign is never defined")
+    }
+}
+impl CopyAssignable for std_deque_int__std_allocator_int__ {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        unreachable!("std_deque_int__std_allocator_int__::copy_assign is never defined")
+    }
+}
+impl MoveAssignable for std_deque_int__std_allocator_int__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_deque_int__std_allocator_int__::move_assign is never defined")
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

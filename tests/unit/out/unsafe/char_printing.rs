@@ -44,86 +44,277 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_str = DestroyGuard::new(&raw mut str);
-    write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
-    (*libcc2rs::cout_unsafe()).write_all(
-        &([
-            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
-            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
-            (&[('o' as libc::c_char) as u8] as &[u8]),
-            (&(str)
-                .split_last()
-                .unwrap()
-                .1
-                .iter()
-                .map(|&c| c as u8)
-                .collect::<Vec<u8>>() as &[u8]),
-            (b"\n" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!((*libcc2rs::cout_unsafe()), "0x{:x}", 27,);
-    (*libcc2rs::cout_unsafe()).write_all(
-        &([
-            (b" a\xc3\xa7ordas?" as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (b"Sim, 0x" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!((*libcc2rs::cout_unsafe()), "{:x}.\n", i,);
-    write!((*libcc2rs::cout_unsafe()), "Hello, World!\n",);
-    (*libcc2rs::cout_unsafe()).write_all(
-        &([
-            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-        ]
-        .concat()),
-    );
     {
-        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        (*libcc2rs::cout_unsafe()).write_all(
-            &([
-                (&(*temporary!(__tmp_1, make_1(&raw mut __tmp_1, c"once".as_ptr(),)))
-                    .split_last()
-                    .unwrap()
-                    .1
-                    .iter()
-                    .map(|&c| c as u8)
-                    .collect::<Vec<u8>>() as &[u8]),
-                (&[('\n' as libc::c_char) as u8] as &[u8]),
-            ]
-            .concat()),
-        );
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        match ((match (({
+                                                            {
+                                                                (*libcc2rs::cout_unsafe()).put((i));
+                                                            };
+                                                            {
+                                                                (*libcc2rs::cout_unsafe()).put_str(
+                                                                    ::std::ffi::CStr::from_ptr(
+                                                                        (c" a".as_ptr())
+                                                                            as *const libc::c_char,
+                                                                    )
+                                                                    .to_bytes(),
+                                                                );
+                                                                &raw mut (*libcc2rs::cout_unsafe())
+                                                            }
+                                                        }
+                                                            as *mut Stream),)
+                                                        {
+                                                            (__tmp_2,) => {
+                                                                (*__tmp_2).put(
+                                                                    (*(vec_).element((0_usize))),
+                                                                );
+                                                                &raw mut (*__tmp_2)
+                                                            }
+                                                        }
+                                                            as *mut Stream),)
+                                                        {
+                                                            (__tmp_1,) => {
+                                                                (*__tmp_1).put(
+                                                                    (*(vec_).element((1_usize))),
+                                                                );
+                                                            }
+                                                        };
+                                                        {
+                                                            (*libcc2rs::cout_unsafe())
+                                                                .put(('o' as libc::c_char));
+                                                        }
+                                                    };
+                                                    {
+                                                        (*libcc2rs::cout_unsafe())
+                                                            .put_str(&string_bytes((&str)));
+                                                    }
+                                                };
+                                                {
+                                                    (*libcc2rs::cout_unsafe()).endl();
+                                                }
+                                            };
+                                            {
+                                                (*libcc2rs::cout_unsafe())
+                                                    .with_flags(Stream::HEX, Stream::BASEFIELD);
+                                            }
+                                        };
+                                        {
+                                            (*libcc2rs::cout_unsafe()).put_str(
+                                                ::std::ffi::CStr::from_ptr(
+                                                    (c"0x".as_ptr()) as *const libc::c_char,
+                                                )
+                                                .to_bytes(),
+                                            );
+                                        }
+                                    };
+                                    {
+                                        (*libcc2rs::cout_unsafe()).put((27));
+                                    }
+                                };
+                                {
+                                    (*libcc2rs::cout_unsafe()).put_str(
+                                        ::std::ffi::CStr::from_ptr(
+                                            (c" a\xc3\xa7ordas?".as_ptr()) as *const libc::c_char,
+                                        )
+                                        .to_bytes(),
+                                    );
+                                }
+                            };
+                            {
+                                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                            }
+                        };
+                        {
+                            (*libcc2rs::cout_unsafe()).put_str(
+                                ::std::ffi::CStr::from_ptr(
+                                    (c"Sim, 0x".as_ptr()) as *const libc::c_char,
+                                )
+                                .to_bytes(),
+                            );
+                        }
+                    };
+                    {
+                        (*libcc2rs::cout_unsafe()).put((i));
+                    }
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put(('.' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).endl();
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).with_flags(Stream::DEC, Stream::BASEFIELD);
+        }
     };
     {
-        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        (*libcc2rs::cout_unsafe()).write_all(
-            &(*temporary!(__tmp_2, make_1(&raw mut __tmp_2, c"alone".as_ptr(),)))
-                .split_last()
-                .unwrap()
-                .1
-                .iter()
-                .map(|&c| c as u8)
-                .collect::<Vec<u8>>(),
-        );
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        {
+                                                            (*libcc2rs::cout_unsafe())
+                                                                .put(('H' as libc::c_char));
+                                                        };
+                                                        {
+                                                            (*libcc2rs::cout_unsafe())
+                                                                .put(('e' as libc::c_char));
+                                                        }
+                                                    };
+                                                    {
+                                                        (*libcc2rs::cout_unsafe())
+                                                            .put(('l' as libc::c_char));
+                                                    }
+                                                };
+                                                {
+                                                    (*libcc2rs::cout_unsafe())
+                                                        .put(('l' as libc::c_char));
+                                                }
+                                            };
+                                            {
+                                                (*libcc2rs::cout_unsafe())
+                                                    .put(('o' as libc::c_char));
+                                            }
+                                        };
+                                        {
+                                            (*libcc2rs::cout_unsafe()).put((',' as libc::c_char));
+                                        }
+                                    };
+                                    {
+                                        (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                                    }
+                                };
+                                {
+                                    (*libcc2rs::cout_unsafe()).put(('W' as libc::c_char));
+                                }
+                            };
+                            {
+                                (*libcc2rs::cout_unsafe()).put(('o' as libc::c_char));
+                            }
+                        };
+                        {
+                            (*libcc2rs::cout_unsafe()).put(('r' as libc::c_char));
+                        }
+                    };
+                    {
+                        (*libcc2rs::cout_unsafe()).put(('l' as libc::c_char));
+                    }
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put(('d' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put(('!' as libc::c_char));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
     };
-    write!((*libcc2rs::cout_unsafe()), "\n",);
+    {
+        match (({
+            {
+                let mut __tmp_4 = { (*(vec_).element((0_usize))) };
+                (*libcc2rs::cout_unsafe()).put((__tmp_4));
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                &raw mut (*libcc2rs::cout_unsafe())
+            }
+        } as *mut Stream),)
+        {
+            (__tmp_3,) => {
+                (*__tmp_3).put((*(vec_).element((1_usize))));
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        }
+    };
+    {
+        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            {
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
+                    (&(*temporary!(__tmp_5, make_1(&raw mut __tmp_5, c"once".as_ptr(),)))),
+                ));
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            }
+        }
+    };
+    {
+        temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
+                (&(*temporary!(__tmp_6, make_1(&raw mut __tmp_6, c"alone".as_ptr(),)))),
+            ));
+        }
+    };
+    {
+        (*libcc2rs::cout_unsafe()).endl();
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     let mut ubytes: *const u8 = (bytes as *const u8);
-    (*libcc2rs::cout_unsafe()).write_all(
-        &([
-            (::std::ffi::CStr::from_ptr(bytes as *const libc::c_char).to_bytes() as &[u8]),
-            (&[('|' as libc::c_char) as u8] as &[u8]),
-            (::std::ffi::CStr::from_ptr(ubytes as *const libc::c_char).to_bytes() as &[u8]),
-            (&[('|' as libc::c_char) as u8] as &[u8]),
-            (b"\xff" as &[u8]),
-            (b"\n" as &[u8]),
-        ]
-        .concat()),
-    );
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            (*libcc2rs::cout_unsafe()).put_str(
+                                ::std::ffi::CStr::from_ptr((bytes) as *const libc::c_char)
+                                    .to_bytes(),
+                            );
+                        };
+                        {
+                            (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+                        }
+                    };
+                    {
+                        (*libcc2rs::cout_unsafe()).put_str(
+                            ::std::ffi::CStr::from_ptr((ubytes) as *const libc::c_char).to_bytes(),
+                        );
+                    }
+                };
+                {
+                    (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_str(
+                    ::std::ffi::CStr::from_ptr((c"\xff".as_ptr()) as *const libc::c_char)
+                        .to_bytes(),
+                );
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).endl();
+        }
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

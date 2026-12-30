@@ -22,8 +22,16 @@ pub mod __field {
     };
 }
 
+mod hierarchy;
+pub use hierarchy::{
+    Downcast, DowncastUnsafe, Polymorphic, PolymorphicUnsafe, Upcast, UpcastUnsafe,
+};
+
 mod member_ptr;
 pub use member_ptr::DataMemberPointer;
+
+mod vtable;
+pub use vtable::{TypeInfo, VPtr, pure_virtual_call};
 
 mod cstr;
 pub use cstr::CChar;
@@ -229,6 +237,7 @@ pub mod unsafe_model {
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::DivisionAssignmentUnsafe as DivisionAssignment;
     pub use crate::DivisionUnsafe as Division;
+    pub use crate::DowncastUnsafe as Downcast;
     pub use crate::EqualityComparableUnsafe as EqualityComparable;
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
@@ -257,6 +266,7 @@ pub mod unsafe_model {
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerToMemberUnsafe as PointerToMember;
+    pub use crate::PolymorphicUnsafe as Polymorphic;
     pub use crate::PostfixDecrementUnsafe as PostfixDecrement;
     pub use crate::PostfixIncrementUnsafe as PostfixIncrement;
     pub use crate::PredicateUnsafe as Predicate;
@@ -273,6 +283,7 @@ pub mod unsafe_model {
     pub use crate::RightShiftAssignmentUnsafe as RightShiftAssignment;
     pub use crate::RightShiftUnsafe as RightShift;
     pub use crate::RvalueRefUnsafe as RvalueRef;
+    pub use crate::SharedPtrUnsafe as SharedPtr;
     pub use crate::SubscriptingUnsafe as Subscripting;
     pub use crate::SubtractionAssignmentUnsafe as SubtractionAssignment;
     pub use crate::SubtractionUnsafe as Subtraction;
@@ -293,7 +304,10 @@ pub mod unsafe_model {
     pub use crate::TriviallyMoveConstructibleUnsafe as TriviallyMoveConstructible;
     pub use crate::UnaryMinusUnsafe as UnaryMinus;
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
+    pub use crate::UniquePtrUnsafe as UniquePtr;
+    pub use crate::UpcastUnsafe as Upcast;
     pub use crate::ValueInitializationUnsafe as ValueInitialization;
+    pub use crate::WeakPtrUnsafe as WeakPtr;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::array_three_way_unsafe as array_three_way;
@@ -310,10 +324,10 @@ pub mod unsafe_model {
     pub use crate::c_strdup_unsafe as c_strdup;
     pub use crate::cerr_unsafe as cerr;
     pub use crate::cin_unsafe as cin;
+    pub use crate::clog_unsafe as clog;
     pub use crate::copy_constructed_unsafe as copy_constructed;
     pub use crate::cout_unsafe as cout;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
-    pub use crate::deque_emplace_back_unsafe as deque_emplace_back;
     pub use crate::lambda_unsafe as lambda;
     pub use crate::map_emplace_constructed_unsafe as map_emplace_constructed;
     pub use crate::move_constructed_unsafe as move_constructed;
@@ -321,6 +335,7 @@ pub mod unsafe_model {
     pub use crate::new_object_unsafe as new_object;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
+    pub use crate::reset_array_unsafe as reset_array;
     pub use crate::stable_sort_unsafe as stable_sort;
     pub use crate::swap_unsafe as swap;
     pub use crate::temporary_unsafe as temporary;

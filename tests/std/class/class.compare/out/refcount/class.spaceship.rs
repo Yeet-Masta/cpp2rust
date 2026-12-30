@@ -33,7 +33,7 @@ impl p1_memberwise_in_declaration_order_Date {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.year)), &(_a0.with(|__s| __s.year))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -42,7 +42,7 @@ impl p1_memberwise_in_declaration_order_Date {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.month)), &(_a0.with(|__s| __s.month))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -51,7 +51,7 @@ impl p1_memberwise_in_declaration_order_Date {
                     std::cmp::Ord::cmp(&(this.with(|__s| __s.day)), &(_a0.with(|__s| __s.day))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -201,7 +201,7 @@ impl p2_common_comparison_category_Reading {
                     ))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         {
@@ -212,7 +212,7 @@ impl p2_common_comparison_category_Reading {
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
+                return (*cmp.borrow());
             }
         }
         return libcc2rs::PartialOrdering::from(

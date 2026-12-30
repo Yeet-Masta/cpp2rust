@@ -14,22 +14,21 @@ use std::rc::{Rc, Weak};
 pub struct SafePointer {
     #[offset(0)]
     #[byte_size(8)]
-    pub ptr: Option<Value<i32>>,
+    pub ptr: UniquePtr<i32>,
 }
 impl SafePointer {
     pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ ((*this.upgrade().deref()).ptr).as_pointer() }).with_mut(|__v| {
+        ({ ((*this.upgrade().deref()).ptr).get() }).with_mut(|__v| {
             __v.prefix_inc();
         });
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
         let _a0 = _a0.as_pointer();
-        field!(this, ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(this, ptr).write(field!(_a0, ptr).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(None);
+        field!(this, ptr).write(UniquePtr::default());
     }
 }
 #[derive(TypeTraits)]
@@ -54,94 +53,70 @@ impl Pair {
         };
     }
 }
-pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>) {
+pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<UniquePtr<SafePointer>>) {
     let safe_ptr = safe_ptr.as_pointer();
-    let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
+    let x1: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(0)));
     let _dtor_x1 = DestroyGuard::new(&x1);
-    let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
+    let x2: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(0)));
     let _dtor_x2 = DestroyGuard::new(&x2);
-    ({ (*x2.borrow()).as_pointer() }).write(1);
+    ({ (*x2.borrow()).get() }).write(1);
     {
-        (*x1.borrow_mut()) = { (*x2.borrow_mut()).take() };
+        let __p = (*x2.borrow_mut()).release();
+        UniquePtr::reset((x1.as_pointer()).bind_lvalue(), __p);
     };
-    let mut raw_ptr1: Ptr<i32> = ({ (*x1.borrow()).as_pointer() });
+    let mut raw_ptr1: Ptr<i32> = ({ (*x1.borrow()).get() });
     raw_ptr1.with_mut(|__v| {
         __v.prefix_inc();
     });
-    match (field_ptr!(
-        ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
-        ptr
-    ),)
-    {
+    match (field_ptr!(({ (*safe_ptr.upgrade().deref()).get() }), ptr),) {
         (__tmp_0,) => {
-            __tmp_0.write({ (*x1.borrow_mut()).take() });
+            let __p = (*x1.borrow_mut()).release();
+            UniquePtr::reset(((__tmp_0).clone()).bind_lvalue(), __p);
         }
     };
-    ({
-        SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
-        ))
-    });
-    ({
-        SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
-        ))
-    });
-    let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))));
+    ({ SafePointer::inc(LvalueRef::bind(({ (*safe_ptr.upgrade().deref()).get() }))) });
+    ({ SafePointer::inc(LvalueRef::bind(({ (*safe_ptr.upgrade().deref()).get() }))) });
+    let x3: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(10)));
     let _dtor_x3 = DestroyGuard::new(&x3);
-    let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(20))));
+    let x4: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(20)));
     let _dtor_x4 = DestroyGuard::new(&x4);
-    ({ (*x3.borrow()).as_pointer() }).write(
-        ((({ (*x3.borrow()).as_pointer() }).read()) + (({ (*x4.borrow()).as_pointer() }).read())),
-    );
+    ({ (*x3.borrow()).get() })
+        .write(((({ (*x3.borrow()).get() }).read()) + (({ (*x4.borrow()).get() }).read())));
     {
-        (*x4.borrow_mut()) = { (*x3.borrow_mut()).take() };
+        let __p = (*x3.borrow_mut()).release();
+        UniquePtr::reset((x4.as_pointer()).bind_lvalue(), __p);
     };
-    let mut raw_ptr2: Ptr<i32> = ({ (*x4.borrow()).as_pointer() });
+    let mut raw_ptr2: Ptr<i32> = ({ (*x4.borrow()).get() });
     {
         raw_ptr2.with_mut(|__v| *__v = *__v + 1)
     };
-    let pair: Value<Option<Value<Pair>>> =
-        Rc::new(RefCell::new(Some(new_object::<Pair, _, _>(Pair {
-            x: (raw_ptr2.read()),
-            y: 5,
-        }))));
+    let pair: Value<UniquePtr<Pair>> = Rc::new(RefCell::new(UniquePtr::<Pair>::make(Pair {
+        x: (raw_ptr2.read()),
+        y: 5,
+    })));
     let _dtor_pair = DestroyGuard::new(&pair);
-    ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
-    ({
-        ((*({ (*safe_ptr.upgrade().deref()).as_pointer() })
-            .upgrade()
-            .deref())
-        .ptr)
-            .as_pointer()
-    })
-    .write(
+    ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).get() })), 10) });
+    ({ ((*({ (*safe_ptr.upgrade().deref()).get() }).upgrade().deref()).ptr).get() }).write(
         ({
             ({
-                (({
-                    ((*({ (*safe_ptr.upgrade().deref()).as_pointer() })
-                        .upgrade()
-                        .deref())
-                    .ptr)
-                        .as_pointer()
-                })
-                .read())
-            } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).x) })
-        } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).y) }),
+                (({ ((*({ (*safe_ptr.upgrade().deref()).get() }).upgrade().deref()).ptr).get() })
+                    .read())
+            } + { ({ (*pair.borrow()).get() }).with(|__s| (__s).x) })
+        } + { ({ (*pair.borrow()).get() }).with(|__s| (__s).y) }),
     );
 }
-pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
+pub fn Consume_1(safe_ptr: ParameterObject<UniquePtr<SafePointer>>) -> i32 {
     let safe_ptr = safe_ptr.as_pointer();
-    let x: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new(
-        safe_ptr.with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take()),
+    let x: Value<UniquePtr<SafePointer>> = Rc::new(RefCell::new(
+        safe_ptr.with_mut(|__v: &mut UniquePtr<SafePointer>| __v.take()),
     ));
     let _dtor_x = DestroyGuard::new(&x);
-    let p: Value<Option<Value<Pair>>> =
-        Rc::new(RefCell::new((Ptr::alloc(<Pair>::default())).to_owned_opt()));
+    let p: Value<UniquePtr<Pair>> = Rc::new(RefCell::new(UniquePtr::new(
+        (Ptr::alloc(<Pair>::default())),
+    )));
     let _dtor_p = DestroyGuard::new(&p);
-    return ((({ ((*({ (*x.borrow()).as_pointer() }).upgrade().deref()).ptr).as_pointer() })
-        .read())
-        + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
+    return ((({ ((*({ (*x.borrow()).get() }).upgrade().deref()).ptr).get() }).read())
+        + ({ (*p.borrow()).get() }).with(|__s| __s.x));
 }
 pub fn RndStuff_2() {
     let x1: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(None));
@@ -159,8 +134,10 @@ pub fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    (*x2.borrow_mut()) =
-        (Ptr::alloc_array((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>())).to_owned_opt();
+    reset_array(
+        (x2.as_pointer()).bind_lvalue(),
+        (Ptr::alloc_array((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>())).to_owned_opt(),
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < 200) {
@@ -214,12 +191,15 @@ pub fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    (*x3.borrow_mut()) = (Ptr::alloc_array(
-        (0..50_usize)
-            .map(|_| <Pair>::default())
-            .collect::<Box<[Pair]>>(),
-    ))
-    .to_owned_opt();
+    reset_array(
+        (x3.as_pointer()).bind_lvalue(),
+        (Ptr::alloc_array(
+            (0..50_usize)
+                .map(|_| <Pair>::default())
+                .collect::<Box<[Pair]>>(),
+        ))
+        .to_owned_opt(),
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < 50) {
@@ -388,136 +368,135 @@ impl Text {
 }
 pub fn make_unique_constructors_4() {
     let k: Value<i32> = Rc::new(RefCell::new(5));
-    let simple: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
-            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Point::constructor_1(__v.as_pointer(), 3, 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))));
+    let simple: Value<UniquePtr<Point>> = Rc::new(RefCell::new(UniquePtr::<Point>::make({
+        let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Point::constructor_1(__v.as_pointer(), 3, 4);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    })));
     let _dtor_simple = DestroyGuard::new(&simple);
-    let lvalues: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
-            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Point::constructor_1(__v.as_pointer(), { (*k.borrow()) }, { (*k.borrow()) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))));
+    let lvalues: Value<UniquePtr<Point>> = Rc::new(RefCell::new(UniquePtr::<Point>::make({
+        let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Point::constructor_1(__v.as_pointer(), { (*k.borrow()) }, { (*k.borrow()) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    })));
     let _dtor_lvalues = DestroyGuard::new(&lvalues);
-    let copy: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
-            (*({ (*simple.borrow()).as_pointer() }).upgrade().deref())
-        }))));
+    let copy: Value<UniquePtr<Point>> = Rc::new(RefCell::new(UniquePtr::<Point>::make({
+        (*({ (*simple.borrow()).get() }).upgrade().deref())
+    })));
     let _dtor_copy = DestroyGuard::new(&copy);
     assert!(
-        ((({ (*simple.borrow()).as_pointer() }).with(|__s| __s.x) == 3)
-            && (({ (*simple.borrow()).as_pointer() }).with(|__s| __s.y) == 4_i64))
+        ((({ (*simple.borrow()).get() }).with(|__s| __s.x) == 3)
+            && (({ (*simple.borrow()).get() }).with(|__s| __s.y) == 4_i64))
     );
     assert!(
-        ((({ (*lvalues.borrow()).as_pointer() }).with(|__s| __s.x) == 5)
-            && (({ (*lvalues.borrow()).as_pointer() }).with(|__s| __s.y) == 5_i64))
+        ((({ (*lvalues.borrow()).get() }).with(|__s| __s.x) == 5)
+            && (({ (*lvalues.borrow()).get() }).with(|__s| __s.y) == 5_i64))
     );
     assert!(
-        ((({ (*copy.borrow()).as_pointer() }).with(|__s| __s.x) == 3)
-            && (({ (*copy.borrow()).as_pointer() }).with(|__s| __s.y) == 4_i64))
+        ((({ (*copy.borrow()).get() }).with(|__s| __s.x) == 3)
+            && (({ (*copy.borrow()).get() }).with(|__s| __s.y) == 4_i64))
     );
-    let reads_last: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>((
-            <LvalueRef<i32>>::bind(k.as_pointer()),
-            <RvalueRef<i32>>::bind(
-                ({ Rc::new(RefCell::new((*k.borrow_mut()).postfix_inc())) }).as_pointer(),
-            ),
-        )))));
+    let reads_last: Value<UniquePtr<Point>> = Rc::new(RefCell::new(UniquePtr::<Point>::make((
+        <LvalueRef<i32>>::bind(k.as_pointer()),
+        <RvalueRef<i32>>::bind(
+            ({ Rc::new(RefCell::new((*k.borrow_mut()).postfix_inc())) }).as_pointer(),
+        ),
+    ))));
     let _dtor_reads_last = DestroyGuard::new(&reads_last);
     assert!(
-        ((({ (*reads_last.borrow()).as_pointer() }).with(|__s| __s.x) == 6)
-            && (({ (*reads_last.borrow()).as_pointer() }).with(|__s| __s.y) == 5_i64))
+        ((({ (*reads_last.borrow()).get() }).with(|__s| __s.x) == 6)
+            && (({ (*reads_last.borrow()).get() }).with(|__s| __s.y) == 5_i64))
     );
-    let self_: Value<Option<Value<SelfPointer>>> =
-        Rc::new(RefCell::new(Some(new_object::<SelfPointer, _, _>((
-            <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
-        )))));
+    let self_: Value<UniquePtr<SelfPointer>> =
+        Rc::new(RefCell::new(UniquePtr::<SelfPointer>::make((<RvalueRef<
+            i32,
+        >>::bind(
+            (Rc::new(RefCell::new(1))).as_pointer(),
+        ),))));
     let _dtor_self_ = DestroyGuard::new(&self_);
     assert!(
-        ({ ({ (*self_.borrow()).as_pointer() }).with(|__s| __s.self_.clone()) } == {
-            ({ (*self_.borrow()).as_pointer() })
+        ({ ({ (*self_.borrow()).get() }).with(|__s| __s.self_.clone()) } == {
+            ({ (*self_.borrow()).get() })
         })
     );
-    let body: Value<Option<Value<Incremented>>> =
-        Rc::new(RefCell::new(Some(new_object::<Incremented, _, _>((
-            <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
-        )))));
+    let body: Value<UniquePtr<Incremented>> =
+        Rc::new(RefCell::new(UniquePtr::<Incremented>::make((<RvalueRef<
+            i32,
+        >>::bind(
+            (Rc::new(RefCell::new(1))).as_pointer(),
+        ),))));
     let _dtor_body = DestroyGuard::new(&body);
-    assert!((({ (*body.borrow()).as_pointer() }).with(|__s| __s.n) == 2));
-    let in_place: Value<Option<Value<MoveCounter>>> =
-        Rc::new(RefCell::new(Some(new_object::<MoveCounter, _, _>((
-            <RvalueRef<i32>>::bind((Rc::new(RefCell::new(0))).as_pointer()),
-        )))));
+    assert!((({ (*body.borrow()).get() }).with(|__s| __s.n) == 2));
+    let in_place: Value<UniquePtr<MoveCounter>> =
+        Rc::new(RefCell::new(UniquePtr::<MoveCounter>::make((<RvalueRef<
+            i32,
+        >>::bind(
+            (Rc::new(RefCell::new(0))).as_pointer(),
+        ),))));
     let _dtor_in_place = DestroyGuard::new(&in_place);
-    let moved: Value<Option<Value<MoveCounter>>> = Rc::new(RefCell::new({
+    let moved: Value<UniquePtr<MoveCounter>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<MoveCounter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(new_object::<MoveCounter, _, _>((
-            <RvalueRef<MoveCounter>>::bind(temporary!(
-                __tmp_1,
-                MoveCounter::constructor_1(__tmp_1.as_pointer(), 0)
-            )),
-        )))
+        UniquePtr::<MoveCounter>::make((<RvalueRef<MoveCounter>>::bind(temporary!(
+            __tmp_1,
+            MoveCounter::constructor_1(__tmp_1.as_pointer(), 0)
+        )),))
     }));
     let _dtor_moved = DestroyGuard::new(&moved);
     assert!(
-        ((({ (*in_place.borrow()).as_pointer() }).with(|__s| __s.moves) == 0)
-            && (({ (*moved.borrow()).as_pointer() }).with(|__s| __s.moves) == 1))
+        ((({ (*in_place.borrow()).get() }).with(|__s| __s.moves) == 0)
+            && (({ (*moved.borrow()).get() }).with(|__s| __s.moves) == 1))
     );
     let buffer: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"a\0")));
     let text: Value<Ptr<i8>> = Rc::new(RefCell::new(buffer.decay()));
     let constant_text: Value<Ptr<i8>> = Rc::new(RefCell::new(buffer.decay()));
     {
-        temporary!(__tmp_2: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<UniquePtr<Text> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (!((*temporary!(
-                __tmp_2 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((<LvalueRef<
-                    Ptr<i8>,
-                >>::bind(
-                    text.as_pointer()
-                ),)))))
+                __tmp_2 = Rc::new(RefCell::new(UniquePtr::<Text>::make((
+                    <LvalueRef<Ptr<i8>>>::bind(text.as_pointer()),
+                ))))
             )
             .upgrade()
             .deref())
-            .as_pointer()
+            .get()
             .with(|__s| __s.constant)))
         )
     };
     {
-        temporary!(__tmp_3: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<UniquePtr<Text> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*temporary!(
-                __tmp_3 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((
+                __tmp_3 = Rc::new(RefCell::new(UniquePtr::<Text>::make((
                     <LvalueRef<Ptr<i8>>>::bind(constant_text.as_pointer()),
                     OverloadMarker::<1>,
-                )))))
+                ))))
             )
             .upgrade()
             .deref())
-            .as_pointer()
+            .get()
             .with(|__s| __s.constant))
         )
     };
     let size: Value<usize> = Rc::new(RefCell::new(6_usize));
-    let from_size: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
-            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Point::constructor_1(__v.as_pointer(), { ((*size.borrow()) as i32) }, {
-                ((*size.borrow()) as i32)
-            });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))));
+    let from_size: Value<UniquePtr<Point>> = Rc::new(RefCell::new(UniquePtr::<Point>::make({
+        let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Point::constructor_1(__v.as_pointer(), { ((*size.borrow()) as i32) }, {
+            ((*size.borrow()) as i32)
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    })));
     let _dtor_from_size = DestroyGuard::new(&from_size);
-    let moves: Value<Option<Value<MoveCounter>>> =
-        Rc::new(RefCell::new(Some(new_object::<MoveCounter, _, _>((
-            <LvalueRef<u64>>::bind((size.as_pointer()).reinterpret_cast::<u64>()),
-        )))));
+    let moves: Value<UniquePtr<MoveCounter>> =
+        Rc::new(RefCell::new(UniquePtr::<MoveCounter>::make((<LvalueRef<
+            u64,
+        >>::bind(
+            (size.as_pointer()).reinterpret_cast::<u64>(),
+        ),))));
     let _dtor_moves = DestroyGuard::new(&moves);
-    let scalar: Value<Option<Value<u64>>> = Rc::new(RefCell::new(Some(new_object::<u64, _, _>({
+    let scalar: Value<UniquePtr<u64>> = Rc::new(RefCell::new(UniquePtr::<u64>::make({
         ((*size.borrow()) as u64)
-    }))));
+    })));
     let _dtor_scalar = DestroyGuard::new(&scalar);
     let array: Value<Option<Value<Box<[i32]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -527,9 +506,9 @@ pub fn make_unique_constructors_4() {
         )))));
     let _dtor_array = DestroyGuard::new(&array);
     assert!(
-        (((({ (*from_size.borrow()).as_pointer() }).with(|__s| __s.y) == 6_i64)
-            && (({ (*moves.borrow()).as_pointer() }).with(|__s| __s.moves) == 6))
-            && ((({ (*scalar.borrow()).as_pointer() }).read()) == 6_u64))
+        (((({ (*from_size.borrow()).get() }).with(|__s| __s.y) == 6_i64)
+            && (({ (*moves.borrow()).get() }).with(|__s| __s.moves) == 6))
+            && ((({ (*scalar.borrow()).get() }).read()) == 6_u64))
     );
     assert!(
         ((({
@@ -541,17 +520,16 @@ pub fn make_unique_constructors_4() {
             == 0)
     );
     let destroyed: Value<i32> = Rc::new(RefCell::new(0));
-    let counter: Value<Option<Value<DestroyCounter>>> =
-        Rc::new(RefCell::new(Some(new_object::<DestroyCounter, _, _>((
-            <RvalueRef<Ptr<i32>>>::bind(
-                (Rc::new(RefCell::new((destroyed.as_pointer())))).as_pointer(),
-            ),
-        )))));
+    let counter: Value<UniquePtr<DestroyCounter>> = Rc::new(RefCell::new(UniquePtr::<
+        DestroyCounter,
+    >::make((
+        <RvalueRef<Ptr<i32>>>::bind((Rc::new(RefCell::new((destroyed.as_pointer())))).as_pointer()),
+    ))));
     let _dtor_counter = DestroyGuard::new(&counter);
     assert!(
         ({
             ((*destroyed.borrow()) == 0)
-                && ({ ({ (*counter.borrow()).as_pointer() }).with(|__s| __s.target.clone()) } == {
+                && ({ ({ (*counter.borrow()).get() }).with(|__s| __s.target.clone()) } == {
                     (destroyed.as_pointer())
                 })
         })
@@ -562,22 +540,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
+    let x: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(0)));
     let _dtor_x = DestroyGuard::new(&x);
-    let safe_ptr: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new({
+    let safe_ptr: Value<UniquePtr<SafePointer>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(new_object::<SafePointer, _, _>((
-            <RvalueRef<SafePointer>>::bind(temporary!(
-                __tmp_4 = Rc::new(RefCell::new(SafePointer {
-                    ptr: (*x.borrow_mut()).take(),
-                }))
-            )),
-        )))
+        UniquePtr::<SafePointer>::make((<RvalueRef<SafePointer>>::bind(temporary!(
+            __tmp_4 = Rc::new(RefCell::new(SafePointer {
+                ptr: (*x.borrow_mut()).take(),
+            }))
+        )),))
     }));
     let _dtor_safe_ptr = DestroyGuard::new(&safe_ptr);
     ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
-        temporary!(__tmp_5: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<UniquePtr<SafePointer> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_5 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
@@ -585,12 +561,12 @@ fn main_0() -> i32 {
             }) == 60)
         )
     };
-    let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(1)).to_owned_opt()));
+    let p: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::new((Ptr::alloc(1)))));
     let _dtor_p = DestroyGuard::new(&p);
-    (*p.borrow_mut()) = (Ptr::alloc(2)).to_owned_opt();
-    assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
-    (*p.borrow_mut()) = None;
-    assert!(({ (*p.borrow()).is_none() }));
+    UniquePtr::reset((p.as_pointer()).bind_lvalue(), (Ptr::alloc(2)));
+    assert!(((({ (*p.borrow()).get() }).read()) == 2));
+    UniquePtr::reset((p.as_pointer()).bind_lvalue(), Ptr::null());
+    assert!(({ (*p.borrow()).is_null() }));
     ({ unique_ptr_that_wraps_container_3() });
     ({ make_unique_constructors_4() });
     return 0;

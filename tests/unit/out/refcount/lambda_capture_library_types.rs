@@ -43,12 +43,11 @@ fn main_0() -> i32 {
     assert!(({ (({ (*f.borrow()).call() }) == 0) }));
     let p: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let u: Value<Option<Value<i32>>> =
-                Rc::new(RefCell::new(Some(new_object::<i32, _, _>(5))));
+            let u: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(5)));
         },
         || -> i32 {
-            return if !({ (*u.borrow()).as_pointer() }).is_null() {
-                (({ (*u.borrow()).as_pointer() }).read())
+            return if !({ (*u.borrow()).get() }).is_null() {
+                (({ (*u.borrow()).get() }).read())
             } else {
                 0
             };

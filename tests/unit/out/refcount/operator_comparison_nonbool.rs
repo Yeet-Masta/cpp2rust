@@ -38,7 +38,7 @@ pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct Result {
+pub struct Result_ {
     #[offset(0)]
     pub r: i32,
 }
@@ -52,10 +52,10 @@ pub struct Custom {
     pub v: i32,
 }
 impl Custom {
-    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Custom>>) -> Result {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Custom>>) -> Result_ {
         let this = this.const_cast();
         let o = o.const_cast();
-        return Result {
+        return Result_ {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
@@ -70,10 +70,10 @@ pub struct Mixed {
     pub v: i32,
 }
 impl Mixed {
-    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> Result {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> Result_ {
         let this = this.const_cast();
         let o = o.const_cast();
-        return Result {
+        return Result_ {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
@@ -237,7 +237,7 @@ fn main_0() -> i32 {
     );
     let p: Value<Custom> = Rc::new(RefCell::new(Custom { v: 5 }));
     let q: Value<Custom> = Rc::new(RefCell::new(Custom { v: 2 }));
-    let mut r: Result = ({
+    let mut r: Result_ = ({
         Custom::operator_cmp(
             LvalueRef::bind(p.as_pointer()),
             LvalueRef::bind(q.as_pointer()),

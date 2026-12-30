@@ -33,7 +33,7 @@ unsafe fn f3(a0: *const u8, a1: *const u8, a2: usize) -> i32 {
 
 unsafe fn f4(a0: *mut u8, a1: *const u8, a2: usize) -> *mut u8 {
     if a2 != 0 {
-        ::std::ptr::copy_nonoverlapping(a1, a0, a2)
+        ::std::ptr::copy(a1, a0, a2)
     }
     a0
 }
@@ -149,4 +149,20 @@ unsafe fn f28(a0: i32, a1: *mut libc::c_char, a2: usize) -> *mut libc::c_char {
 #[cfg(target_os = "macos")]
 unsafe fn f28(a0: i32, a1: *mut libc::c_char, a2: usize) -> i32 {
     libc::strerror_r(a0, a1, a2)
+}
+
+unsafe fn f29(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::strcpy(a0, a1)
+}
+
+unsafe fn f30(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> *mut libc::c_char {
+    libc::strncpy(a0, a1, a2)
+}
+
+unsafe fn f31(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::strcat(a0, a1)
+}
+
+unsafe fn f32(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> *mut libc::c_char {
+    libc::strncat(a0, a1, a2)
 }

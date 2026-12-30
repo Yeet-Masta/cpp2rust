@@ -49,7 +49,7 @@ pub struct HoldsTracker {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct TriviallyDestructible {
+pub struct TriviallyDestructible_ {
     pub value: i32,
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
@@ -146,8 +146,8 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
         __static
     }
 });
-pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
-    std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
+pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible_> =
+    std::cell::LazyCell::new(|| unsafe { TriviallyDestructible_ { value: 6 } });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

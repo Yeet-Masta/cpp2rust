@@ -262,19 +262,35 @@ pub struct EmptyBase {}
 #[byte_size(4)]
 pub struct Derived {
     #[offset(0)]
+    #[byte_size(1)]
+    pub __base: EmptyBase,
+    #[offset(0)]
     #[byte_size(4)]
     pub c: Counted,
 }
+impl Upcast<EmptyBase> for Derived {
+    fn upcast(__p: Ptr<Derived>) -> Ptr<EmptyBase> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<Derived> for EmptyBase {
+    fn downcast(__p: Ptr<EmptyBase>) -> Ptr<Derived> {
+        (__p).map_non_null(|__p| __p.derived_ptr::<Derived>(offset_of_field!(Derived, __base)))
+    }
+}
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __base).write(<EmptyBase>::default());
         Counted::constructor_1(field_ptr!(this, c), 20);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = _a0.const_cast();
+        field!(this, __base).write(_a0.with(|__s| __s.__base));
         Counted::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Derived>) {
         let _a0 = _a0.as_pointer();
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
         Counted::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
     }
 }

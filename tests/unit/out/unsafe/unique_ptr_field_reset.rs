@@ -21,17 +21,13 @@ pub struct Data {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Holder {
-    pub data: Option<Box<Data>>,
+    pub data: UniquePtr<Data>,
     pub n: i32,
 }
 impl Holder {
     pub unsafe fn set(this: LvalueRef<Self>, mut p: *mut Data) {
         let this = (this.as_ptr() as *mut Holder);
-        (*this).data = if (p).is_null() {
-            None
-        } else {
-            Some(Box::from_raw((p)))
-        };
+        UniquePtr::reset((&mut (*this).data).bind_lvalue(), (p));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
@@ -39,7 +35,7 @@ impl Holder {
         (&raw mut (*this).n).write((*_a0).n);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write(None);
+        (&raw mut (*this).data).write(UniquePtr::default());
         (&raw mut (*this).n).write(0_i32);
     }
 }
@@ -64,58 +60,25 @@ unsafe fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    {
-        let mut __tmp_0 = { (Box::leak(Box::new(Data { v: 3 })) as *mut Data) };
-        (*hp).data = if (__tmp_0).is_null() {
-            None
-        } else {
-            Some(Box::from_raw((__tmp_0)))
-        }
-    };
-    assert!(
-        (((*(h.data)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-        .v) == (3))
+    UniquePtr::reset(
+        (&mut (*hp).data).bind_lvalue(),
+        (Box::leak(Box::new(Data { v: 3 })) as *mut Data),
     );
+    assert!((((*(h.data).get()).v) == (3)));
     Holder::set(
         LvalueRef::bind(&raw mut h),
         (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
     );
-    assert!(
-        (((*((*hp).data)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-        .v) == (4))
+    assert!((((*((*hp).data).get()).v) == (4)));
+    (*((*hp).data).get()).v += (*hp).n;
+    assert!((((*(h.data).get()).v) == (5)));
+    UniquePtr::reset(
+        (&mut (*pick_holder_1(hp)).data).bind_lvalue(),
+        (make_data_2(6)),
     );
-    (*((*hp).data)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-    .v += (*hp).n;
-    assert!(
-        (((*(h.data)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-        .v) == (5))
-    );
-    match (
-        (&mut (*pick_holder_1(hp)).data as *mut Option<Box<Data>>),
-        { make_data_2(6) },
-    ) {
-        (__tmp_1, mut __tmp_2) => {
-            (*__tmp_1) = if (__tmp_2).is_null() {
-                None
-            } else {
-                Some(Box::from_raw((__tmp_2)))
-            }
-        }
-    };
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) == (12))
-            && (((*(h.data)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-            .v) == (6)))
+            && (((*(h.data).get()).v) == (6)))
     );
     return 0;
 }

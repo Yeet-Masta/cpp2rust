@@ -101,6 +101,16 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[byte_size(12)]
+pub struct Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub f: Moving__lambda_at_lambda_as_field_cpp_64_12__,
+    #[offset(8)]
+    pub moves: i32,
+}
+impl Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {}
 pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
     return lambda!(

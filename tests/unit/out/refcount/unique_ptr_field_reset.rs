@@ -23,23 +23,23 @@ pub struct Data {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
-    pub data: Option<Value<Data>>,
+    pub data: UniquePtr<Data>,
     #[offset(8)]
     pub n: i32,
 }
 impl Holder {
     pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
-        field!(this, data).write((p).to_owned_opt());
+        UniquePtr::reset((field_ptr!(this, data)).bind_lvalue(), ((p).clone()));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         field!(this, data)
-            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+            .write(field!(_a0, data).with_mut(|__v: &mut UniquePtr<Data>| __v.take()));
         field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(None);
+        field!(this, data).write(UniquePtr::default());
         field!(this, n).write(0_i32);
     }
 }
@@ -62,20 +62,25 @@ fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    field!(hp, data).write((Ptr::alloc(Data { v: 3 })).to_owned_opt());
-    assert!((({ ((*h.borrow()).data).as_pointer() }).with(|__s| __s.v) == 3));
+    UniquePtr::reset(
+        (field_ptr!(hp, data)).bind_lvalue(),
+        (Ptr::alloc(Data { v: 3 })),
+    );
+    assert!((({ ((*h.borrow()).data).get() }).with(|__s| __s.v) == 3));
     ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
-    assert!((({ ((*hp.upgrade().deref()).data).as_pointer() }).with(|__s| __s.v) == 4));
+    assert!((({ ((*hp.upgrade().deref()).data).get() }).with(|__s| __s.v) == 4));
     {
         let __rhs = hp.with(|__s| __s.n);
-        field!(({ ((*hp.upgrade().deref()).data).as_pointer() }), v)
-            .with_mut(|__v| *__v = *__v + __rhs)
+        field!(({ ((*hp.upgrade().deref()).data).get() }), v).with_mut(|__v| *__v = *__v + __rhs)
     };
-    assert!((({ ((*h.borrow()).data).as_pointer() }).with(|__s| __s.v) == 5));
-    field!(({ pick_holder_1((hp).clone(),) }), data).write(({ make_data_2(6) }).to_owned_opt());
+    assert!((({ ((*h.borrow()).data).get() }).with(|__s| __s.v) == 5));
+    UniquePtr::reset(
+        (field_ptr!(({ pick_holder_1((hp).clone(),) }), data)).bind_lvalue(),
+        ({ make_data_2(6) }),
+    );
     assert!(
         ((trace_0.with(|rc| *rc.borrow()) == 12)
-            && (({ ((*h.borrow()).data).as_pointer() }).with(|__s| __s.v) == 6))
+            && (({ ((*h.borrow()).data).get() }).with(|__s| __s.v) == 6))
     );
     return 0;
 }

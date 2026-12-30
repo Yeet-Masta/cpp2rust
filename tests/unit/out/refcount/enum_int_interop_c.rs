@@ -10,11 +10,11 @@ pub type Color = u32;
 pub const Color_RED: Color = 0;
 pub const Color_GREEN: Color = 1;
 pub const Color_BLUE: Color = 2;
-pub type Option = u32;
-pub const Option_OPT_NONE: Option = 0;
-pub const Option_OPT_A: Option = 10;
-pub const Option_OPT_B: Option = 20;
-pub const Option_OPT_C: Option = 30;
+pub type Option_ = u32;
+pub const Option__OPT_NONE: Option_ = 0;
+pub const Option__OPT_A: Option_ = 10;
+pub const Option__OPT_B: Option_ = 20;
+pub const Option__OPT_C: Option_ = 30;
 pub type Tag_enum = u32;
 pub const Tag_enum_TAG_ZERO: Tag_enum = 0;
 pub const Tag_enum_TAG_ONE: Tag_enum = 1;
@@ -28,13 +28,13 @@ pub struct Entry {
     #[offset(8)]
     pub color: Color,
     #[offset(12)]
-    pub opt: Option,
+    pub opt: Option_,
 }
 thread_local!(
     pub static global_color_0: Value<Color> = Rc::new(RefCell::new(Color_GREEN));
 );
 thread_local!(
-    pub static global_opt_1: Value<Option> = Rc::new(RefCell::new(Option_OPT_B));
+    pub static global_opt_1: Value<Option_> = Rc::new(RefCell::new(Option__OPT_B));
 );
 thread_local!(
     pub static global_tag_2: Value<Tag_enum> = Rc::new(RefCell::new(Tag_enum_TAG_TWO));
@@ -44,17 +44,17 @@ thread_local!(
         Entry {
             name: Ptr::<i8>::from_string_literal(b"first"),
             color: Color_RED,
-            opt: Option_OPT_NONE,
+            opt: Option__OPT_NONE,
         },
         Entry {
             name: Ptr::<i8>::from_string_literal(b"second"),
             color: Color_GREEN,
-            opt: Option_OPT_A,
+            opt: Option__OPT_A,
         },
         Entry {
             name: Ptr::<i8>::from_string_literal(b"third"),
             color: Color_BLUE,
-            opt: Option_OPT_C,
+            opt: Option__OPT_C,
         },
     ])));
 );
@@ -64,16 +64,16 @@ pub fn as_int_4(mut c: Color) -> i32 {
 pub fn classify_option_5(mut option: i32) -> i32 {
     'switch: {
         match { option } {
-            __v if __v == (Option_OPT_NONE as i32) => {
+            __v if __v == (Option__OPT_NONE as i32) => {
                 return -1_i32;
             }
-            __v if __v == (Option_OPT_A as i32) => {
+            __v if __v == (Option__OPT_A as i32) => {
                 return 1;
             }
-            __v if __v == (Option_OPT_B as i32) => {
+            __v if __v == (Option__OPT_B as i32) => {
                 return 2;
             }
-            __v if __v == (Option_OPT_C as i32) => {
+            __v if __v == (Option__OPT_C as i32) => {
                 return 3;
             }
             _ => {
@@ -125,18 +125,18 @@ fn main_0() -> i32 {
     assert!(((c as u32) == ((Color_GREEN as i32) as u32)));
     let mut cmp: Color = (((c as u32).wrapping_add(1_u32)) as Color);
     assert!(((cmp as u32) == ((Color_BLUE as i32) as u32)));
-    let mut o: Option = Option_OPT_A;
-    assert!(((o as u32) == ((Option_OPT_A as i32) as u32)));
+    let mut o: Option_ = Option__OPT_A;
+    assert!(((o as u32) == ((Option__OPT_A as i32) as u32)));
     assert!(((o as u32) == 10_u32));
     let mut oi: i32 = (o as i32);
     assert!((oi == 10));
-    o = ((20) as Option);
-    assert!(((o as u32) == ((Option_OPT_B as i32) as u32)));
+    o = ((20) as Option_);
+    assert!(((o as u32) == ((Option__OPT_B as i32) as u32)));
     let mut rc: i32 = ({ classify_option_5((o as i32)) });
     assert!((rc == 2));
     rc = ({ classify_option_5(20) });
     assert!((rc == 2));
-    rc = ({ classify_option_5((Option_OPT_C as i32)) });
+    rc = ({ classify_option_5((Option__OPT_C as i32)) });
     assert!((rc == 3));
     let mut t: Tag_enum = Tag_enum_TAG_ONE;
     assert!(((t as u32) == 1_u32));
@@ -162,7 +162,7 @@ fn main_0() -> i32 {
     let mut extra: i32 = (((Color_RED as i32) + (Color_GREEN as i32)) + (Color_BLUE as i32));
     assert!((extra == ((0 + 1) + 2)));
     assert!(((global_color_0.with(|rc| *rc.borrow()) as u32) == ((Color_GREEN as i32) as u32)));
-    assert!(((global_opt_1.with(|rc| *rc.borrow()) as u32) == ((Option_OPT_B as i32) as u32)));
+    assert!(((global_opt_1.with(|rc| *rc.borrow()) as u32) == ((Option__OPT_B as i32) as u32)));
     assert!(((global_tag_2.with(|rc| *rc.borrow()) as u32) == ((Tag_enum_TAG_TWO as i32) as u32)));
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].color } as u32)
@@ -170,7 +170,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].opt } as u32)
-            == ((Option_OPT_NONE as i32) as u32))
+            == ((Option__OPT_NONE as i32) as u32))
     );
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].color } as u32)
@@ -178,7 +178,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].opt } as u32)
-            == ((Option_OPT_A as i32) as u32))
+            == ((Option__OPT_A as i32) as u32))
     );
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].color } as u32)
@@ -186,7 +186,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } as u32)
-            == ((Option_OPT_C as i32) as u32))
+            == ((Option__OPT_C as i32) as u32))
     );
     let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"red"),
@@ -197,7 +197,7 @@ fn main_0() -> i32 {
     assert!(({ (((elem!((*names.borrow())[(idx) as usize], 0).read()) as i32) == ('g' as i32)) }));
     assert!(
         (({ (*entries_3.with(Value::clone).borrow())[(idx) as usize].opt } as u32)
-            == ((Option_OPT_A as i32) as u32))
+            == ((Option__OPT_A as i32) as u32))
     );
     assert!(
         ({
@@ -212,7 +212,7 @@ fn main_0() -> i32 {
     let mut pp: Ptr<Ptr<i8>> = (names.decay().offset((idx) as isize));
     assert!((((elem!((pp.read()), 0).read()) as i32) == ('g' as i32)));
     let mut pe: Ptr<Entry> = (entries_3.with(|v| v.decay()).offset((idx) as isize));
-    assert!(((pe.with(|__s| __s.opt) as u32) == ((Option_OPT_A as i32) as u32)));
+    assert!(((pe.with(|__s| __s.opt) as u32) == ((Option__OPT_A as i32) as u32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

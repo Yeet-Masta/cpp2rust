@@ -170,18 +170,18 @@ pub fn test_2() {
     );
 }
 pub fn test_3() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
+    let source: Value<(Value<UniquePtr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new((UniquePtr::new((Ptr::alloc(1)))))),
         Rc::new(RefCell::new((2))),
     )));
     let _dtor_source = DestroyGuard::new(&source);
     object!(
         pairs,
-        (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
+        (CxxVector<(Value<UniquePtr<i32>>, Value<i32>)>),
         |pairs| CxxVector::construct((pairs.clone()), ())
     );
     {
-        temporary!(__tmp_6: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<(Value<UniquePtr<i32>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert(
             (pairs.as_pointer()).bind_lvalue(),
             (temporary!(
@@ -203,12 +203,12 @@ pub fn test_3() {
             (*(*({ (*pairs.borrow()).element((0_usize)) }).upgrade().deref())
                 .0
                 .borrow())
-            .as_pointer()
+            .get()
         })
         .read())
             == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
+    assert!(({ (*(*source.borrow()).0.borrow()).is_null() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn test_4() {
@@ -721,22 +721,21 @@ pub fn test_9() {
     assert!((((first.read()) == 4) && (((v).front().read()) == ((v).element((0_usize)).read()))));
 }
 pub fn test_10() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
+    let source: Value<(Value<UniquePtr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new((UniquePtr::new((Ptr::alloc(1)))))),
         Rc::new(RefCell::new((2))),
     )));
     let _dtor_source = DestroyGuard::new(&source);
     object!(
         mut pairs,
-        (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
+        (CxxVector<(Value<UniquePtr<i32>>, Value<i32>)>),
         |pairs| CxxVector::construct((pairs), ())
     );
     CxxVector::push_back((&mut pairs), (source.as_pointer()).bind_rvalue());
     assert!(
-        ((({ (*(*(pairs).element((0_usize)).upgrade().deref()).0.borrow()).as_pointer() }).read())
-            == 1)
+        ((({ (*(*(pairs).element((0_usize)).upgrade().deref()).0.borrow()).get() }).read()) == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
+    assert!(({ (*(*source.borrow()).0.borrow()).is_null() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn main() {

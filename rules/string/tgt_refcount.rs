@@ -26,7 +26,8 @@ fn t7() -> i8 {
 }
 
 fn f1(a0: &Vec<i8>, a1: usize, a2: usize) -> Vec<i8> {
-    let mut __tmp1 = a0[a1..::std::cmp::min(a1 + a2, a0.len().saturating_sub(1))].to_vec();
+    let mut __tmp1 =
+        a0[a1..::std::cmp::min(a1.saturating_add(a2), a0.len().saturating_sub(1))].to_vec();
     __tmp1.push(0);
     __tmp1
 }
@@ -125,16 +126,8 @@ fn f2(a0: &Vec<i8>) -> usize {
     (a0.len() - 1)
 }
 
-fn f8(a0: Ptr<std::fs::File>, a1: Ptr<std::fs::File>) -> Vec<i8> {
-    use std::io::Read;
-    let mut __bytes: Vec<u8> = Vec::new();
-    a0.with(|__f| {
-        let mut __f: &std::fs::File = __f;
-        __f.read_to_end(&mut __bytes)
-    })
-    .expect("couldn't read the file");
-    __bytes.push(0);
-    CChar::from_byte_vec(__bytes)
+fn f8(a0: Ptr<Stream>, a1: Ptr<Stream>) -> Vec<i8> {
+    bytes_to_string(a0.with_mut(Stream::read_to_end))
 }
 
 fn f9(a0: usize, a1: i8) -> Vec<i8> {
@@ -273,4 +266,211 @@ fn f40(a0: f64) -> Vec<i8> {
         .map(|__b| __b as i8)
         .chain([0])
         .collect::<Vec<_>>()
+}
+
+fn f43(a0: Vec<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f44(a0: Vec<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f45(a0: Vec<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f46(a0: Vec<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(a1.chars());
+    __s
+}
+
+fn f47(a0: Ptr<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0.to_c_bytes();
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f48(a0: Ptr<i8>, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = a0.to_c_bytes();
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f49(a0: Vec<i8>, a1: i8) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(&[a1]);
+    __s
+}
+
+fn f50(a0: Vec<i8>, a1: i8) -> Vec<i8> {
+    let mut __s = a0;
+    __s.append_chars(&[a1]);
+    __s
+}
+
+fn f51(a0: i8, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = vec![a0];
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f52(a0: i8, a1: &Vec<i8>) -> Vec<i8> {
+    let mut __s = vec![a0];
+    __s.extend_from_slice(a1);
+    __s
+}
+
+fn f53<'a>(a0: &'a mut Vec<i8>, a1: &Vec<i8>) -> &'a mut Vec<i8> {
+    a0.append_chars(a1.chars());
+    a0
+}
+
+fn f54(a0: &mut Vec<i8>, a1: Ptr<i8>) -> &mut Vec<i8> {
+    // The characters may be in a0.
+    let __s = a1.to_c_bytes();
+    a0.append_chars(&__s);
+    a0
+}
+
+fn f55(a0: &mut Vec<i8>, a1: i8) -> &mut Vec<i8> {
+    a0.append_chars(&[a1]);
+    a0
+}
+
+fn f56<'a>(a0: &'a mut Vec<i8>, a1: &Vec<i8>) -> &'a mut Vec<i8> {
+    a0.append_chars(a1.chars());
+    a0
+}
+
+fn f57(a0: &mut Vec<i8>, a1: Ptr<i8>) -> &mut Vec<i8> {
+    // The characters may be in a0.
+    let __s = a1.to_c_bytes();
+    a0.append_chars(&__s);
+    a0
+}
+
+fn f58(a0: &mut Vec<i8>, a1: Ptr<i8>) -> &mut Vec<i8> {
+    // The characters may be in a0.
+    let mut __s = a1.to_c_bytes();
+    __s.push(0);
+    *a0 = __s;
+    a0
+}
+
+fn f59(a0: &mut Vec<i8>, a1: i8) -> &mut Vec<i8> {
+    *a0 = vec![a1, 0];
+    a0
+}
+
+fn f60(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0 == a1
+}
+
+fn f61(a0: &Vec<i8>, a1: &Vec<i8>) -> i32 {
+    a0.compare_chars(a1.chars()) as i32
+}
+
+fn f62(a0: &Vec<i8>, a1: Ptr<i8>) -> i32 {
+    a0.compare_chars(&a1.to_c_bytes()) as i32
+}
+
+fn f63(a0: &Vec<i8>, a1: i8, a2: usize) -> usize {
+    a0.find_chars(&[a1], a2)
+}
+
+fn f64(a0: &Vec<i8>, a1: &Vec<i8>, a2: usize) -> usize {
+    a0.find_chars(a1.chars(), a2)
+}
+
+fn f65(a0: &Vec<i8>, a1: i8, a2: usize) -> usize {
+    a0.rfind_chars(&[a1], a2)
+}
+
+fn f66(a0: &Vec<i8>, a1: &Vec<i8>, a2: usize) -> usize {
+    a0.rfind_chars(a1.chars(), a2)
+}
+
+fn f67(a0: &Vec<i8>, a1: Ptr<i8>, a2: usize) -> usize {
+    a0.rfind_chars(&a1.to_c_bytes(), a2)
+}
+
+fn f68(a0: &mut Vec<i8>) {
+    a0.pop();
+    a0.pop();
+    a0.push(0)
+}
+
+fn f69(a0: &mut Vec<i8>) -> &mut i8 {
+    let __n = a0.len() - 2;
+    &mut a0[__n]
+}
+
+fn f70(a0: &Vec<i8>) -> &i8 {
+    let __n = a0.len() - 2;
+    &a0[__n]
+}
+
+fn f71(a0: &mut Vec<i8>) -> &mut i8 {
+    &mut a0[0]
+}
+
+fn f72(a0: &Vec<i8>) -> &i8 {
+    &a0[0]
+}
+
+fn f73(a0: &mut Vec<i8>, a1: usize, a2: usize) -> &mut Vec<i8> {
+    a0.replace_chars(a1, a2, &[]);
+    a0
+}
+
+fn f74<'a>(a0: &'a mut Vec<i8>, a1: usize, a2: &Vec<i8>) -> &'a mut Vec<i8> {
+    a0.insert_chars(a1, a2.chars());
+    a0
+}
+
+fn f75(a0: &mut Vec<i8>, a1: usize, a2: Ptr<i8>) -> &mut Vec<i8> {
+    // The characters may be in a0.
+    let __s = a2.to_c_bytes();
+    a0.insert_chars(a1, &__s);
+    a0
+}
+
+fn f76(a0: &mut Vec<i8>, a1: usize) {
+    a0.reserve((a1 + 1).saturating_sub(a0.len()))
+}
+
+fn f77(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0 != a1
+}
+
+fn f78(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0.compare_chars(a1.chars()).is_lt()
+}
+
+fn f79(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0.compare_chars(a1.chars()).is_gt()
+}
+
+fn f80(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0.compare_chars(a1.chars()).is_le()
+}
+
+fn f81(a0: &Vec<i8>, a1: &Vec<i8>) -> bool {
+    a0.compare_chars(a1.chars()).is_ge()
+}
+
+fn f82(a0: &Vec<i8>, a1: &Vec<i8>) -> StrongOrdering {
+    StrongOrdering::from(a0.compare_chars(a1.chars()))
+}
+
+fn f83(a0: &Vec<i8>, a1: Ptr<i8>) -> StrongOrdering {
+    StrongOrdering::from(a0.compare_chars(&a1.to_c_bytes()))
 }

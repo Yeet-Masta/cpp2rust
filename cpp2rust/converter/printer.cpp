@@ -11,6 +11,7 @@
 #include <cctype>
 #include <format>
 #include <string_view>
+#include <unordered_set>
 #include <utility>
 
 #include "converter/converter_lib.h"
@@ -76,6 +77,24 @@ clang::QualType normalizeQualType(clang::ASTContext &ctx,
       ctx);
 }
 
+// Whether the generated code uses the name for a type or a trait of the
+// standard library or of libcc2rs.
+bool IsRuntimeTypeName(std::string_view name) {
+  static const std::unordered_set<std::string_view> names = {
+#include "runtime_types.inc"
+      // The names that the generated files import.
+      "AsFd", "BTreeMap", "FromRawFd", "IntoRawFd", "Rc", "Read", "RefCell",
+      "Seek", "Weak", "Write",
+      // The prelude.
+      "AsMut", "AsRef", "Box", "Clone", "Copy", "Default",
+      "DoubleEndedIterator", "Drop", "Eq", "ExactSizeIterator", "Extend", "Fn",
+      "FnMut", "FnOnce", "From", "FromIterator", "Into", "IntoIterator",
+      "Iterator", "Option", "Ord", "PartialEq", "PartialOrd", "Result", "Send",
+      "Sized", "String", "Sync", "ToOwned", "ToString", "TryFrom", "TryInto",
+      "Unpin", "Vec"};
+  return names.contains(name);
+}
+
 } // namespace
 
 std::string ToRustName(std::string name) {
@@ -93,7 +112,7 @@ std::string ToRustName(std::string name) {
 
   std::string_view stem(name);
   stem = stem.substr(0, stem.find_last_not_of('_') + 1);
-  if (stem == "Ptr" || stem == "Value" || stem == "Box") {
+  if (IsRuntimeTypeName(stem)) {
     name += '_';
   }
   EscapeRustKeyword(name);

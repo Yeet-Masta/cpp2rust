@@ -95,3 +95,31 @@ fn f8(a0: AnyPtr, a1: usize, a2: usize, a3: FnPtr<fn(AnyPtr, AnyPtr) -> i32>) {
         }
     }
 }
+
+fn f11(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_strtol(a0, Ptr::null(), 10) as i32
+}
+
+fn f12(a0: Ptr<i8>) -> i64 {
+    libcc2rs::c_strtol(a0, Ptr::null(), 10)
+}
+
+fn f13(a0: Ptr<i8>) -> i64 {
+    libcc2rs::c_strtol(a0, Ptr::null(), 10)
+}
+
+fn f14(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> i64 {
+    libcc2rs::c_strtol(a0, a1, a2)
+}
+
+fn f15(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> u64 {
+    libcc2rs::c_strtoul(a0, a1, a2)
+}
+
+fn f16(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> i64 {
+    libcc2rs::c_strtol(a0, a1, a2)
+}
+
+fn f17(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> u64 {
+    libcc2rs::c_strtoul(a0, a1, a2)
+}

@@ -284,6 +284,11 @@ ExprMatch findExpr(const clang::Expr *use) {
     return best;
   }
   consider(*key);
+  if (!best.rule_decl) {
+    if (auto inherited = RuleKeys::GetInheritedMemberKey(sema_->Context, use)) {
+      consider(*inherited);
+    }
+  }
   if (auto member = std::get_if<RuleKeys::Member>(&*key)) {
     consider(RuleKeys::Unqualified{member->name});
   }

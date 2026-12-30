@@ -59,25 +59,40 @@ template <class Self, class T> void check(Self &a) {
 
 // [random.access.iterators]
 namespace CppRandomAccessIterator {
-template <class Self, class T,
-          class Difference = decltype(static_cast<char *>(nullptr) -
-                                      static_cast<char *>(nullptr))>
-void check(Self &a, Difference n) {
+// The difference type is not a type parameter, as Rust has other names for the
+// type that it is an alias of.
+template <class Self, class T>
+void check(Self &a, typename std::iterator_traits<char *>::difference_type n) {
   return CppBidirectionalIterator::check<Self, T>(a),
          TotallyOrdered::check<Self>(a),
          (void)cpp2rust_requirements::AdditionAssignment::addition_assignment<
-             Self, Difference, Self &, const Difference &>(a, n),
+             Self, typename std::iterator_traits<char *>::difference_type,
+             Self &,
+             const typename std::iterator_traits<char *>::difference_type &>(a,
+                                                                             n),
          (void)cpp2rust_requirements::SubtractionAssignment::
-             subtraction_assignment<Self, Difference, Self &,
-                                    const Difference &>(a, n),
+             subtraction_assignment<
+                 Self, typename std::iterator_traits<char *>::difference_type,
+                 Self &,
+                 const typename std::iterator_traits<char *>::difference_type
+                     &>(a, n),
          (void)cpp2rust_requirements::Addition::addition<
-             Self, Difference, const Self &, const Difference &>(a, n),
+             Self, typename std::iterator_traits<char *>::difference_type,
+             const Self &,
+             const typename std::iterator_traits<char *>::difference_type &>(a,
+                                                                             n),
          (void)cpp2rust_requirements::Subtraction::subtraction<
-             Self, Difference, const Self &, const Difference &>(a, n),
+             Self, typename std::iterator_traits<char *>::difference_type,
+             const Self &,
+             const typename std::iterator_traits<char *>::difference_type &>(a,
+                                                                             n),
          (void)cpp2rust_requirements::Subtraction::subtraction<
              Self, Self, const Self &, const Self &>(a, a),
          (void)cpp2rust_requirements::Subscripting::subscripting<
-             Self, Difference, const Self &, const Difference &>(a, n);
+             Self, typename std::iterator_traits<char *>::difference_type,
+             const Self &,
+             const typename std::iterator_traits<char *>::difference_type &>(a,
+                                                                             n);
 }
 } // namespace CppRandomAccessIterator
 

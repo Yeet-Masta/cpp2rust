@@ -4,16 +4,38 @@
 #include "ast_consumer.h"
 
 #include <llvm/Support/ErrorHandling.h>
+#include <llvm/Support/PrettyStackTrace.h>
+#include <llvm/Support/raw_ostream.h>
 
 #include "converter/converter.h"
+#include "converter/converter_lib.h"
 #include "converter/rules/registry.h"
 
 namespace cpp2rust {
+namespace {
+// Tells which source code was being converted in case of a crash.
+class CrashContext : public llvm::PrettyStackTraceEntry {
+public:
+  explicit CrashContext(const Converter &converter) : converter_(converter) {}
+
+  void print(llvm::raw_ostream &os) const override {
+    os << "while translating the code at ";
+    converter_.PrintLocation(os);
+    os << '\n';
+  }
+
+private:
+  const Converter &converter_;
+};
+} // namespace
+
 void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   if (CI_.getDiagnostics().hasErrorOccurred()) {
     llvm::report_fatal_error(
         "the translation unit and its loaded rules do not compile");
   }
+  ResetBaseFields();
+  CollectHierarchies(ctx);
   RuleRegistry::Load(CI_.getSema(), model_);
   auto converter = CreateConverter(rs_code_, ctx, model_, rules_dir_);
   converter->SetSema(CI_.getSema());
@@ -21,6 +43,11 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   if (first_) {
     converter->EmitFilePreamble();
   }
+  CrashContext context(*converter);
   converter->TraverseDecl(ctx.getTranslationUnitDecl());
+}
+
+void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
+  CollectHierarchies(ctx);
 }
 } // namespace cpp2rust

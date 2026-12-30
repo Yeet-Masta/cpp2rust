@@ -13,23 +13,23 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
-pub struct Movable {
+pub struct Movable_ {
     pub x: i32,
     pub y: i32,
 }
-impl Movable {
+impl Movable_ {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Movable>>) {
-        let other = (other.as_ptr() as *const Movable);
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Movable_>>) {
+        let other = (other.as_ptr() as *const Movable_);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable>) {
-        let other = (other.as_ptr() as *mut Movable);
+    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable_>) {
+        let other = (other.as_ptr() as *mut Movable_);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*other).x = 0;
@@ -79,8 +79,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(m, Movable::constructor_1(3, 4));
-    object!(__decomp_2, Movable::constructor_3(RvalueRef::bind(&mut m)));
+    object!(m, Movable_::constructor_1(3, 4));
+    object!(__decomp_2, Movable_::constructor_3(RvalueRef::bind(&mut m)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));

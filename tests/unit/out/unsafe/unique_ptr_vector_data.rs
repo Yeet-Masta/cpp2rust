@@ -7,12 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn first_0(u: LvalueRef<Const<Option<Box<CxxVector<u8>>>>>) -> *mut u8 {
-    let u = (u.as_ptr() as *const Option<Box<CxxVector<u8>>>);
-    return (*(*u).as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const CxxVector<u8> as *mut CxxVector<u8>
-    }))
-    .data();
+pub unsafe fn first_0(u: LvalueRef<Const<UniquePtr<CxxVector<u8>>>>) -> *mut u8 {
+    let u = (u.as_ptr() as *const UniquePtr<CxxVector<u8>>);
+    return (*(*u).get()).data();
 }
 pub fn main() {
     unsafe {
@@ -21,18 +18,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
+    let mut v: UniquePtr<CxxVector<u8>> = UniquePtr::new(
         ({
             let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
             Constructor::construct((__p), ((3_usize),));
             __p
         }),
-    ));
+    );
     let _dtor_v = DestroyGuard::new(&raw mut v);
-    let mut p: *mut u8 = (*(v).as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const CxxVector<u8> as *mut CxxVector<u8>
-    }))
-    .data();
+    let mut p: *mut u8 = (*(v).get()).data();
     (*p.offset((2) as isize)) = 1_u8;
     (*first_0(LvalueRef::bind(&v)).offset((0) as isize)) = 5_u8;
     assert!((((*p.offset((0) as isize)) as i32) == (5)));

@@ -22,7 +22,7 @@ pub struct Inner {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Outer {
-    pub inner: Option<Box<Inner>>,
+    pub inner: UniquePtr<Inner>,
 }
 impl Outer {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
@@ -30,7 +30,7 @@ impl Outer {
         (&raw mut (*this).inner).write(((*_a0).inner).take());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).inner).write(None);
+        (&raw mut (*this).inner).write(UniquePtr::default());
     }
 }
 pub fn main() {
@@ -40,53 +40,23 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Option<Box<Outer>> = {
+    let mut o: UniquePtr<Outer> = {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
-        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
-            temporary!(
-                __tmp_0 = Outer {
-                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
-                }
-            ),
-        ),)))
+        UniquePtr::<Outer>::make((<RvalueRef<Outer>>::bind(temporary!(
+            __tmp_0 = Outer {
+                inner: UniquePtr::<Inner>::make(Inner { x: 10, y: 20 }),
+            }
+        )),))
     };
     let _dtor_o = DestroyGuard::new(&raw mut o);
-    (*((*(o)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
-    .x += 5;
-    let mut sum: i32 = (((*((*(o)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
-    .x) + ((*((*(o)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
-    .y));
-    let mut a: Option<Box<i32>> = Some(new_object::<i32, _, _>(100));
+    (*((*(o).get()).inner).get()).x += 5;
+    let mut sum: i32 = (((*((*(o).get()).inner).get()).x) + ((*((*(o).get()).inner).get()).y));
+    let mut a: UniquePtr<i32> = UniquePtr::<i32>::make(100);
     let _dtor_a = DestroyGuard::new(&raw mut a);
-    let mut b: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
+    let mut b: UniquePtr<i32> = UniquePtr::<i32>::make(0);
     let _dtor_b = DestroyGuard::new(&raw mut b);
-    (*(b)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
-    assert!(
-        (((sum)
-            + (*(b)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)))
-            == (135))
-    );
+    (*(b).get()) = (*(a).get());
+    assert!((((sum) + (*(b).get())) == (135)));
     return 0;
 }
 pub struct OrphanRuleMarker;

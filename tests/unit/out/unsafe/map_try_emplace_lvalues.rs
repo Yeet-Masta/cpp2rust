@@ -96,22 +96,15 @@ pub unsafe fn make_nested_6() -> Nested {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Owner {
-    pub ptr: Option<Box<Temporary>>,
+    pub ptr: UniquePtr<Temporary>,
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(Some(new_object::<Temporary, _, _>(())));
+        (&raw mut (*this).ptr).write(UniquePtr::<Temporary>::make(()));
     }
     pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *mut Owner);
-        return LvalueRef::bind(
-            &(*((*this).ptr)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| {
-                    v as *const Temporary as *mut Temporary
-                }))
-            .n,
-        );
+        return LvalueRef::bind(&(*((*this).ptr).get()).n);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Owner>) {
         let _a0 = (_a0.as_ptr() as *mut Owner);
@@ -211,14 +204,9 @@ pub static mut global_conditional_15: std::cell::LazyCell<(
 pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            temporary!(__tmp_0: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+            temporary!(__tmp_0: UniquePtr<Temporary> = ZeroInitialization::zero_init());
             {
-                let __args = (*(*temporary!(__tmp_0 = Some(new_object::<Temporary, _, _>(()))))
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |v| {
-                        v as *const Temporary as *mut Temporary
-                    }))
-                .n;
+                let __args = (*(*temporary!(__tmp_0 = UniquePtr::<Temporary>::make(()))).get()).n;
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)),
                     || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args),
@@ -1112,101 +1100,73 @@ unsafe fn main_0() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
                 let mut index: i32 = 0;
                 let mut arrow: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_36: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_36: UniquePtr<Temporary> = ZeroInitialization::zero_init());
                     {
                         let __args =
-                            (*(*temporary!(__tmp_36 = Some(new_object::<Temporary, _, _>(()))))
-                                .as_deref()
-                                .map_or(::std::ptr::null_mut(), |v| {
-                                    v as *const Temporary as *mut Temporary
-                                }))
-                            .n;
+                            (*(*temporary!(__tmp_36 = UniquePtr::<Temporary>::make(()))).get()).n;
                         (values).try_emplace((keys[(0) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_37: Option<Box<Nested>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_37: UniquePtr<Nested> = ZeroInitialization::zero_init());
                     {
-                        let __args =
-                            (*(*temporary!(__tmp_37 = Some(new_object::<Nested, _, _>(()))))
-                                .as_deref()
-                                .map_or(::std::ptr::null_mut(), |v| {
-                                    v as *const Nested as *mut Nested
-                                }))
-                            .inner
-                            .n;
+                        let __args = (*(*temporary!(__tmp_37 = UniquePtr::<Nested>::make(())))
+                            .get())
+                        .inner
+                        .n;
                         (values).try_emplace((keys[(1) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_38: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_38: UniquePtr<Temporary> = ZeroInitialization::zero_init());
                     {
-                        let __args =
-                            (*(*temporary!(__tmp_38 = Some(new_object::<Temporary, _, _>(()))))
-                                .as_deref()
-                                .map_or(::std::ptr::null_mut(), |v| {
-                                    v as *const Temporary as *mut Temporary
-                                }))
-                            .data[(index.postfix_inc()) as usize];
+                        let __args = (*(*temporary!(__tmp_38 = UniquePtr::<Temporary>::make(())))
+                            .get())
+                        .data[(index.postfix_inc()) as usize];
                         (values).try_emplace((keys[(2) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut get: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_39: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_39: UniquePtr<Temporary> = ZeroInitialization::zero_init());
                     {
                         let __args =
-                            (*(*(temporary!(__tmp_39 = Some(new_object::<Temporary, _, _>(())))))
-                                .as_deref_mut()
-                                .map_or(::std::ptr::null_mut(), |v| v as *mut Temporary))
-                            .n;
+                            (*(*temporary!(__tmp_39 = UniquePtr::<Temporary>::make(()))).get()).n;
                         (values).try_emplace((keys[(3) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut deref: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_40: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_40: UniquePtr<Temporary> = ZeroInitialization::zero_init());
                     {
                         let __args =
-                            (*(*temporary!(__tmp_40 = Some(new_object::<Temporary, _, _>(()))))
-                                .as_deref()
-                                .map_or(::std::ptr::null_mut(), |v| {
-                                    v as *const Temporary as *mut Temporary
-                                }))
-                            .n;
+                            (*(*temporary!(__tmp_40 = UniquePtr::<Temporary>::make(()))).get()).n;
                         (values).try_emplace((keys[(4) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut indirect: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_42: Option<Box<Temporary>> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_41: Option<Box<Option<Box<Temporary>>>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_42: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_41: UniquePtr<UniquePtr<Temporary>> = ZeroInitialization::zero_init());
                     {
                         let __args = (*(*(*temporary!(
-                            __tmp_41 =
-                                Some(new_object::<Option<Box<Temporary>>, _, _>((<RvalueRef<
-                                    Option<Box<Temporary>>,
-                                >>::bind(
-                                    temporary!(
-                                    __tmp_42 = Some(new_object::<Temporary, _, _>(()))
-                                )
-                                ),)))
+                            __tmp_41 = UniquePtr::<UniquePtr<Temporary>>::make((<RvalueRef<
+                                UniquePtr<Temporary>,
+                            >>::bind(
+                                temporary!(
+                                __tmp_42 = UniquePtr::<Temporary>::make(())
+                            )
+                            ),))
                         ))
-                        .as_deref()
-                        .map_or(::std::ptr::null_mut(), |v| {
-                            v as *const Option<Box<Temporary>> as *mut Option<Box<Temporary>>
-                        }))
-                        .as_deref()
-                        .map_or(::std::ptr::null_mut(), |v| {
-                            v as *const Temporary as *mut Temporary
-                        }))
+                        .get())
+                        .get())
                         .n;
                         (values).try_emplace((keys[(5) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
@@ -1269,28 +1229,22 @@ unsafe fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_43: Option<Box<Temporary>> = ZeroInitialization::zero_init());
-                                temporary!(__tmp_44: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+                                temporary!(__tmp_43: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                                temporary!(__tmp_44: UniquePtr<Temporary> = ZeroInitialization::zero_init());
                                 {
                                     {
                                         let __args = (<LvalueRef<i32>>::bind(if (choose != 0) {
                                             (&mut (*(*temporary!(
-                                                __tmp_43 = Some(new_object::<Temporary, _, _>(()))
+                                                __tmp_43 = UniquePtr::<Temporary>::make(())
                                             ))
-                                            .as_deref()
-                                            .map_or(::std::ptr::null_mut(), |v| {
-                                                v as *const Temporary as *mut Temporary
-                                            }))
+                                            .get())
                                             .n
                                                 as *mut i32)
                                         } else {
                                             (&mut (*(*temporary!(
-                                                __tmp_44 = Some(new_object::<Temporary, _, _>(()))
+                                                __tmp_44 = UniquePtr::<Temporary>::make(())
                                             ))
-                                            .as_deref()
-                                            .map_or(::std::ptr::null_mut(), |v| {
-                                                v as *const Temporary as *mut Temporary
-                                            }))
+                                            .get())
                                             .data
                                                 [(index.postfix_inc()) as usize]
                                                 as *mut i32)
@@ -1362,25 +1316,25 @@ unsafe fn main_0() -> i32 {
             hit.prefix_inc();
         }
     }
-    let mut move_only: Map<i32, (i32, (Option<Box<Noncopy>>, i32))> = Map::new();
+    let mut move_only: Map<i32, (i32, (UniquePtr<Noncopy>, i32))> = Map::new();
     let _dtor_move_only = DestroyGuard::new(&raw mut move_only);
     let mut move_new: (
-        BidirectionalIterator<(i32, (Option<Box<Noncopy>>, i32))>,
+        BidirectionalIterator<(i32, (UniquePtr<Noncopy>, i32))>,
         bool,
     ) = {
-        temporary!(__tmp_46: Option<Box<Noncopy>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: UniquePtr<Noncopy> = ZeroInitialization::zero_init());
         temporary!(__tmp_47: i32 = ZeroInitialization::zero_init());
         {
             let __args = (
-                <RvalueRef<Option<Box<Noncopy>>>>::bind(temporary!(
-                    __tmp_46 = Some(new_object::<Noncopy, _, _>(()))
+                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
+                    __tmp_46 = UniquePtr::<Noncopy>::make(())
                 )),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_47 = 7)),
             );
             (move_only).try_emplace((key), || {
                 map_emplace_constructed::<
-                    (Option<Box<Noncopy>>, i32),
-                    CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
+                    (UniquePtr<Noncopy>, i32),
+                    CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
                     _,
                     _,
                 >(__args)
@@ -1388,22 +1342,22 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut move_hit: (
-        BidirectionalIterator<(i32, (Option<Box<Noncopy>>, i32))>,
+        BidirectionalIterator<(i32, (UniquePtr<Noncopy>, i32))>,
         bool,
     ) = {
-        temporary!(__tmp_48: Option<Box<Noncopy>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: UniquePtr<Noncopy> = ZeroInitialization::zero_init());
         temporary!(__tmp_49: i32 = ZeroInitialization::zero_init());
         {
             let __args = (
-                <RvalueRef<Option<Box<Noncopy>>>>::bind(temporary!(
-                    __tmp_48 = Some(new_object::<Noncopy, _, _>(()))
+                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
+                    __tmp_48 = UniquePtr::<Noncopy>::make(())
                 )),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_49 = 9)),
             );
             (move_only).try_emplace((key), || {
                 map_emplace_constructed::<
-                    (Option<Box<Noncopy>>, i32),
-                    CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
+                    (UniquePtr<Noncopy>, i32),
+                    CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
                     _,
                     _,
                 >(__args)
@@ -1415,9 +1369,7 @@ unsafe fn main_0() -> i32 {
         ((((*(((*Indirection::indirection((&mut (move_new).0).bind_lvalue_const()).as_ptr())
             .1)
             .0)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Noncopy
-                as *mut Noncopy))
+            .get())
         .n) == (5))
             && ((((*Indirection::indirection((&mut (move_hit).0).bind_lvalue_const()).as_ptr())
                 .1)
@@ -1592,17 +1544,17 @@ impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
         });
     }
 }
-impl ConstructibleFrom<(RvalueRef<Option<Box<Temporary>>>,), OrphanRuleMarker>
-    for Option<Box<Temporary>>
+impl ConstructibleFrom<(RvalueRef<UniquePtr<Temporary>>,), OrphanRuleMarker>
+    for UniquePtr<Temporary>
 {
     unsafe fn construct_from(
-        p: *mut Option<Box<Temporary>>,
-        __args: (RvalueRef<Option<Box<Temporary>>>,),
+        p: *mut UniquePtr<Temporary>,
+        __args: (RvalueRef<UniquePtr<Temporary>>,),
     ) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Option<Box<Temporary>>);
+        let args = (args.as_ptr() as *mut UniquePtr<Temporary>);
         &({
-            let __p: *mut Option<Box<Temporary>> = (p as *mut ::libc::c_void).cast();
+            let __p: *mut UniquePtr<Temporary> = (p as *mut ::libc::c_void).cast();
             (__p).write((*args).take());
             __p
         });
@@ -1629,22 +1581,22 @@ impl
 }
 impl
     Cpp17EmplaceConstructible<
-        CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
-        (RvalueRef<Option<Box<Noncopy>>>, RvalueRef<i32>),
+        CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
+        (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
         OrphanRuleMarker,
-    > for (Option<Box<Noncopy>>, i32)
+    > for (UniquePtr<Noncopy>, i32)
 {
     unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>>,
-        p: *mut (Option<Box<Noncopy>>, i32),
-        __args: (RvalueRef<Option<Box<Noncopy>>>, RvalueRef<i32>),
+        a: LvalueRef<CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>>,
+        p: *mut (UniquePtr<Noncopy>, i32),
+        __args: (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
     ) {
         let (args_2, args_3) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>);
-        let args_2 = (args_2.as_ptr() as *mut Option<Box<Noncopy>>);
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>);
+        let args_2 = (args_2.as_ptr() as *mut UniquePtr<Noncopy>);
         let args_3 = (args_3.as_ptr() as *mut i32);
         &({
-            let __p: *mut (Option<Box<Noncopy>>, i32) = (p as *mut ::libc::c_void).cast();
+            let __p: *mut (UniquePtr<Noncopy>, i32) = (p as *mut ::libc::c_void).cast();
             (__p).write((((*args_2).take()), (*args_3)));
             __p
         });

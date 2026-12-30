@@ -22,7 +22,8 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
         }
     }
     {
-        arr.write({ (*all.borrow_mut()).take() });
+        let __p = (*all.borrow_mut()).take();
+        reset_array(((arr).clone()).bind_lvalue(), __p);
     };
 }
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {

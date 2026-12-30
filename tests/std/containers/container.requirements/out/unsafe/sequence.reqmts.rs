@@ -147,16 +147,14 @@ pub unsafe fn test_2() {
     );
 }
 pub unsafe fn test_3() {
-    let mut source: (Option<Box<i32>>, i32) = (
-        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
-        (2),
-    );
+    let mut source: (UniquePtr<i32>, i32) =
+        ((UniquePtr::new((Box::leak(Box::new(1)) as *mut i32))), (2));
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
+    object!(pairs, (CxxVector<(UniquePtr<i32>, i32)>), |pairs| {
         Constructor::construct((pairs), ())
     });
     {
-        temporary!(__tmp_6: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<(UniquePtr<i32>, i32)> = ZeroInitialization::zero_init());
         CxxVector::insert(
             (&mut pairs).bind_lvalue(),
             (temporary!(
@@ -170,13 +168,8 @@ pub unsafe fn test_3() {
             (&mut source).bind_rvalue(),
         )
     };
-    assert!(
-        ((*((*(pairs).element((0_usize))).0)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (1))
-    );
-    assert!((((source).0).is_none()));
+    assert!(((*((*(pairs).element((0_usize))).0).get()) == (1)));
+    assert!((((source).0).is_null()));
     assert!((((source).1) == (2)));
 }
 pub unsafe fn test_4() {
@@ -627,22 +620,15 @@ pub unsafe fn test_9() {
     assert!((((*first) == (4)) && ((*(v).front()) == (*(v).element((0_usize))))));
 }
 pub unsafe fn test_10() {
-    let mut source: (Option<Box<i32>>, i32) = (
-        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
-        (2),
-    );
+    let mut source: (UniquePtr<i32>, i32) =
+        ((UniquePtr::new((Box::leak(Box::new(1)) as *mut i32))), (2));
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
+    object!(pairs, (CxxVector<(UniquePtr<i32>, i32)>), |pairs| {
         Constructor::construct((pairs), ())
     });
     CxxVector::push_back((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
-    assert!(
-        ((*((*(pairs).element((0_usize))).0)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (1))
-    );
-    assert!((((source).0).is_none()));
+    assert!(((*((*(pairs).element((0_usize))).0).get()) == (1)));
+    assert!((((source).0).is_null()));
     assert!((((source).1) == (2)));
 }
 pub fn main() {

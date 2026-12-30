@@ -8,6 +8,5 @@ libcc2rs-macros = { path = "../libcc2rs-macros", version = "0.1.0" }
 libc = "0.2"
 nix = { version = "0.30", features = ["socket", "net", "fs", "poll", "time", "user", "dir", "term", "event", "hostname"] }
 jiff = "0.2"
-sprintf = "0.4"
 brotli = "8"
 brotli-decompressor = "5"

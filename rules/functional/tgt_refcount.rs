@@ -18,3 +18,11 @@ fn f2<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
 fn f3<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
+
+fn t3() -> StringHash {
+    StringHash
+}
+
+fn f4(a0: &StringHash, a1: &Vec<i8>) -> usize {
+    StringHash::hash(a1)
+}

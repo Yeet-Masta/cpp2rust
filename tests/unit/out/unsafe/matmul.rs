@@ -33,7 +33,8 @@ pub unsafe fn matalloc_0(
                         ) as *mut Option<Box<[i32]>>),
                     ) {
                         (__tmp_0, __tmp_1) => {
-                            (*__tmp_0) = (*__tmp_1).take();
+                            let __p = (*__tmp_1).take();
+                            reset_array((__tmp_0).bind_lvalue(), __p);
                         }
                     }
                 };

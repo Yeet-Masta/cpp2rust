@@ -285,9 +285,6 @@ public:
 
   bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) override;
 
-  std::string ConvertStream(clang::Expr *expr) override;
-  std::string GetCStrBytes(std::string_view ptr) const override;
-
   bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr) override;
 
   bool VisitImplicitValueInitExpr(clang::ImplicitValueInitExpr *expr) override;
@@ -427,6 +424,33 @@ private:
   const char *SelfName() const;
 
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
+
+  std::string ConvertUpcast(std::string ptr, clang::QualType type,
+                            llvm::ArrayRef<clang::FieldDecl *> path) override;
+  std::string ConvertDowncast(std::string ptr, clang::QualType type,
+                              llvm::ArrayRef<clang::FieldDecl *> path,
+                              bool never_null) override;
+
+  std::vector<std::string>
+  GetFunctionPointerParamTypes(const clang::FunctionProtoType *proto) override;
+  void EmitVPtrField(const clang::CXXRecordDecl *decl) override;
+  std::string ConvertVPtrWrite(const BasePath &path,
+                               const std::string &value) override;
+  std::string ReadVPtr(const std::string &ptr) override;
+  std::string CopyPointer(const std::string &ptr) override;
+  std::string ConvertDeletedObject(const clang::CXXRecordDecl *decl) override;
+  std::string ConvertCastResult(const std::string &ptr) override;
+  const char *GetCastResultType() const override;
+  std::string ConvertToVoidPointer(const std::string &ptr) override;
+  std::string ConvertDynamicCastResult(const std::string &result,
+                                       clang::QualType type) override;
+  std::string GetGenericPointer(const std::string &type) const override;
+  const char *GetNullPointer() const override;
+  std::string ConvertGenericCastResult(const std::string &result,
+                                       const std::string &type) const override;
+  std::string ConvertToVPtrBase(const std::string &ptr,
+                                const clang::CXXRecordDecl *decl,
+                                const BasePath &path) override;
 
   std::string DestructorGuard(std::string_view name) override;
 

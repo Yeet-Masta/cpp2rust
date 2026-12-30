@@ -131,6 +131,21 @@ ResolvedDecl getResolvedDecl(clang::ASTContext &ctx, const clang::Expr *expr,
   return std::monostate();
 }
 
+// The rules pass an object of a library class, not its internal base.
+clang::Expr *ignoreLibraryBase(clang::Expr *expr) {
+  while (auto cast = llvm::dyn_cast<clang::ImplicitCastExpr>(expr)) {
+    auto object = cast->getSubExpr();
+    auto record = object->getType()->getAsCXXRecordDecl();
+    if ((cast->getCastKind() != clang::CK_DerivedToBase &&
+         cast->getCastKind() != clang::CK_UncheckedDerivedToBase) ||
+        !record || IsUserDefinedDecl(record)) {
+      break;
+    }
+    expr = object;
+  }
+  return expr;
+}
+
 // Receivers are references in the rules, dereference the pointer to get a
 // reference.
 clang::Expr *getObject(clang::ASTContext &ctx, clang::Expr *object) {
@@ -192,7 +207,7 @@ std::vector<clang::Expr *> getOperands(clang::ASTContext &ctx,
     operands.pop_back();
   }
   for (auto &operand : operands) {
-    operand = IgnoreTransparentUnion(operand);
+    operand = ignoreLibraryBase(IgnoreTransparentUnion(operand));
   }
   return operands;
 }
@@ -432,6 +447,33 @@ clang::TemplateArgumentListInfo getResultArgs(clang::Sema &sema,
   return explicit_args;
 }
 
+// The function that an operand names, like std::endl in os << std::endl.
+const clang::FunctionDecl *getNamedFunction(const clang::Expr *operand) {
+  auto ref = llvm::dyn_cast<clang::DeclRefExpr>(operand->IgnoreParenImpCasts());
+  auto function =
+      ref ? llvm::dyn_cast<clang::FunctionDecl>(ref->getDecl()) : nullptr;
+  return function ? function->getCanonicalDecl() : nullptr;
+}
+
+// The indexes of the operands that a rule names instead of taking them as
+// parameters, or nothing if the use has others.
+std::optional<std::vector<unsigned>>
+matchNamedFunctions(clang::ASTContext &ctx, const clang::Expr *use,
+                    const clang::FunctionDecl *rule) {
+  std::vector<unsigned> named;
+  auto rule_operands = getOperands(ctx, RuleDecls::GetReturned(rule));
+  auto operands = getOperands(ctx, use, rule_operands.size());
+  for (unsigned i = 0; i < rule_operands.size(); ++i) {
+    if (auto function = getNamedFunction(rule_operands[i])) {
+      if (i >= operands.size() || getNamedFunction(operands[i]) != function) {
+        return std::nullopt;
+      }
+      named.push_back(i);
+    }
+  }
+  return named;
+}
+
 void checkCallable(clang::Sema &sema, const clang::Expr *use,
                    clang::FunctionDecl *rule) {
   auto ref = llvm::dyn_cast<clang::DeclRefExpr>(RuleDecls::SkipImplicit(use));
@@ -441,6 +483,13 @@ void checkCallable(clang::Sema &sema, const clang::Expr *use,
   RuleDecls::Trial trial(sema);
   auto loc = use->getBeginLoc();
   auto operands = getOperands(sema.Context, use, rule->getNumParams());
+  if (!rule->isTemplated()) {
+    if (auto named = matchNamedFunctions(sema.Context, use, rule)) {
+      for (auto i : llvm::reverse(*named)) {
+        operands.erase(operands.begin() + i);
+      }
+    }
+  }
   clang::OverloadCandidateSet set(loc, clang::OverloadCandidateSet::CSK_Normal);
   auto found = clang::DeclAccessPair::make(rule, clang::AS_public);
   if (auto tmpl = rule->getDescribedFunctionTemplate()) {
@@ -476,7 +525,8 @@ MatchResult matchFunction(clang::Sema &sema, const clang::Expr *use,
   auto &ctx = sema.Context;
   auto returned = RuleDecls::GetReturned(rule);
   if (getResolvedDecl(ctx, returned, /*must_resolve=*/true) != usage_decl ||
-      !hasSameArgTypes(ctx, use, returned)) {
+      !hasSameArgTypes(ctx, use, returned) ||
+      !matchNamedFunctions(ctx, use, rule)) {
     return std::nullopt;
   }
   checkCallable(sema, use, rule);
@@ -567,6 +617,13 @@ const clang::NamedDecl *MoreSpecialized(clang::Sema &sema,
   if (!better) {
     better = sema.getMoreSpecializedTemplate(a_tmpl, b_tmpl, use->getBeginLoc(),
                                              clang::TPOC_Conversion, 0);
+  }
+  if (!better) {
+    // A constructor that takes its own type, e.g., the copy constructor, is
+    // more specialized than one that takes any other, although neither the
+    // parameters nor the results alone tell it.
+    better = sema.getMoreSpecializedTemplate(a_tmpl, b_tmpl, use->getBeginLoc(),
+                                             clang::TPOC_Other, 0);
   }
   if (better == a_tmpl) {
     return a;

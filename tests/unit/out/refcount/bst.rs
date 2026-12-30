@@ -53,46 +53,41 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let tree: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 0,
-        }))));
+    let tree: Value<UniquePtr<node_t>> = Rc::new(RefCell::new(UniquePtr::<node_t>::make(node_t {
+        left: Ptr::<node_t>::null(),
+        right: Ptr::<node_t>::null(),
+        value: 0,
+    })));
     let _dtor_tree = DestroyGuard::new(&tree);
-    let n1: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 1,
-        }))));
+    let n1: Value<UniquePtr<node_t>> = Rc::new(RefCell::new(UniquePtr::<node_t>::make(node_t {
+        left: Ptr::<node_t>::null(),
+        right: Ptr::<node_t>::null(),
+        value: 1,
+    })));
     let _dtor_n1 = DestroyGuard::new(&n1);
-    let n2: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 2,
-        }))));
+    let n2: Value<UniquePtr<node_t>> = Rc::new(RefCell::new(UniquePtr::<node_t>::make(node_t {
+        left: Ptr::<node_t>::null(),
+        right: Ptr::<node_t>::null(),
+        value: 2,
+    })));
     let _dtor_n2 = DestroyGuard::new(&n2);
-    let n3: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 3,
-        }))));
+    let n3: Value<UniquePtr<node_t>> = Rc::new(RefCell::new(UniquePtr::<node_t>::make(node_t {
+        left: Ptr::<node_t>::null(),
+        right: Ptr::<node_t>::null(),
+        value: 3,
+    })));
     let _dtor_n3 = DestroyGuard::new(&n3);
-    let n4: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 4,
-        }))));
+    let n4: Value<UniquePtr<node_t>> = Rc::new(RefCell::new(UniquePtr::<node_t>::make(node_t {
+        left: Ptr::<node_t>::null(),
+        right: Ptr::<node_t>::null(),
+        value: 4,
+    })));
     let _dtor_n4 = DestroyGuard::new(&n4);
-    let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n2.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n3.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n4.borrow()).as_pointer() })) });
+    let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).get() });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).get() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n2.borrow()).get() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n3.borrow()).get() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n4.borrow()).get() })) });
     assert!(
         ((((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
             && (({ find_0((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1))

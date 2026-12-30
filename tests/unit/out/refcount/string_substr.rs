@@ -62,7 +62,7 @@ fn main_0() -> i32 {
             (__tmp_0, mut __tmp_1) => {
                 let mut __tmp1 = (*__tmp_0.upgrade().deref())[(__tmp_1)
                     ..::std::cmp::min(
-                        (__tmp_1) + (2_usize),
+                        (__tmp_1).saturating_add((2_usize)),
                         (*__tmp_0.upgrade().deref()).len().saturating_sub(1),
                     )]
                     .to_vec();
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
                             {
                                 let mut __tmp1 = (*__tmp_3.upgrade().deref())[(1_usize)
                                     ..::std::cmp::min(
-                                        (1_usize) + (2_usize),
+                                        (1_usize).saturating_add((2_usize)),
                                         (*__tmp_3.upgrade().deref()).len().saturating_sub(1),
                                     )]
                                     .to_vec();
@@ -119,7 +119,7 @@ fn main_0() -> i32 {
                     };
                     let mut __tmp1 = (*s.borrow())[(__tmp_6)
                         ..::std::cmp::min(
-                            (__tmp_6) + (2_usize),
+                            (__tmp_6).saturating_add((2_usize)),
                             (*s.borrow()).len().saturating_sub(1),
                         )]
                         .to_vec();
@@ -144,7 +144,7 @@ fn main_0() -> i32 {
                     };
                     let mut __tmp1 = (*s.borrow())[(0_usize)
                         ..::std::cmp::min(
-                            (0_usize) + (__tmp_8),
+                            (0_usize).saturating_add((__tmp_8)),
                             (*s.borrow()).len().saturating_sub(1),
                         )]
                         .to_vec();
@@ -167,7 +167,7 @@ fn main_0() -> i32 {
                 __tmp_9 = Rc::new(RefCell::new({
                     let mut __tmp1 = (*p.upgrade().deref())[(1_usize)
                         ..::std::cmp::min(
-                            (1_usize) + (2_usize),
+                            (1_usize).saturating_add((2_usize)),
                             (*p.upgrade().deref()).len().saturating_sub(1),
                         )]
                         .to_vec();
@@ -201,7 +201,7 @@ fn main_0() -> i32 {
                                     {
                                         let mut __tmp1 = (*__tmp_13.upgrade().deref())[(1_usize)
                                             ..::std::cmp::min(
-                                                (1_usize) + (3_usize),
+                                                (1_usize).saturating_add((3_usize)),
                                                 (*__tmp_13.upgrade().deref())
                                                     .len()
                                                     .saturating_sub(1),
@@ -219,7 +219,7 @@ fn main_0() -> i32 {
                             {
                                 let mut __tmp1 = (*__tmp_11.upgrade().deref())[(1_usize)
                                     ..::std::cmp::min(
-                                        (1_usize) + (1_usize),
+                                        (1_usize).saturating_add((1_usize)),
                                         (*__tmp_11.upgrade().deref()).len().saturating_sub(1),
                                     )]
                                     .to_vec();
@@ -242,7 +242,7 @@ fn main_0() -> i32 {
                     let mut __tmp_16 = { ((*s.borrow()).len() - 1) };
                     let mut __tmp1 = (*s.borrow())[(__tmp_16)
                         ..::std::cmp::min(
-                            (__tmp_16) + (0_usize),
+                            (__tmp_16).saturating_add((0_usize)),
                             (*s.borrow()).len().saturating_sub(1),
                         )]
                         .to_vec();
@@ -271,7 +271,7 @@ fn main_0() -> i32 {
                     let mut __tmp1 = (*{ (*text.borrow()).value.clone() }.upgrade().deref())
                         [(1_usize)
                             ..::std::cmp::min(
-                                (1_usize) + (2_usize),
+                                (1_usize).saturating_add((2_usize)),
                                 (*{ (*text.borrow()).value.clone() }.upgrade().deref())
                                     .len()
                                     .saturating_sub(1),
@@ -328,7 +328,7 @@ fn main_0() -> i32 {
                             {
                                 let mut __tmp1 = (*__tmp_20.upgrade().deref())[(1_usize)
                                     ..::std::cmp::min(
-                                        (1_usize) + (2_usize),
+                                        (1_usize).saturating_add((2_usize)),
                                         (*__tmp_20.upgrade().deref()).len().saturating_sub(1),
                                     )]
                                     .to_vec();

@@ -19,12 +19,56 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut i1: i32 = 0;
     let mut i2: i32 = 1;
-    write!(libcc2rs::cout(), "{:}\n", (true as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (false as u8),);
-    write!(libcc2rs::cout(), "{:}\n", ((i1 != i2) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", ((i1 == i2) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (({ foo_0() }) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (({ bar_1() }) as u8),);
+    {
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((true)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((false)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((i1 != i2)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((i1 == i2)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        {
+            let mut __tmp_0 = { ({ foo_0() }) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        {
+            let mut __tmp_1 = { ({ bar_1() }) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -15,22 +15,30 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut cond: bool = true;
-    let mut os1: *mut std::fs::File = if cond {
-        (&raw mut (*libcc2rs::cout_unsafe()) as *mut std::fs::File)
+    let mut os1: *mut Stream = if cond {
+        (&raw mut (*libcc2rs::cout_unsafe()) as *mut Stream)
     } else {
-        (&raw mut (*libcc2rs::cerr_unsafe()) as *mut std::fs::File)
+        (&raw mut (*libcc2rs::cerr_unsafe()) as *mut Stream)
     };
-    write!((*os1), "hello\n",);
-    let os2: *mut std::fs::File = if cond {
-        (&raw mut (*libcc2rs::cout_unsafe()) as *mut std::fs::File)
+    {
+        (*os1).put_str(
+            ::std::ffi::CStr::from_ptr((c"hello\n".as_ptr()) as *const libc::c_char).to_bytes(),
+        );
+    };
+    let os2: *mut Stream = if cond {
+        (&raw mut (*libcc2rs::cout_unsafe()) as *mut Stream)
     } else {
-        (&raw mut (*libcc2rs::cerr_unsafe()) as *mut std::fs::File)
+        (&raw mut (*libcc2rs::cerr_unsafe()) as *mut Stream)
     };
-    write!((*os2), "hello\n",);
-    let is: *mut std::fs::File = &mut (*libcc2rs::cin_unsafe());
-    assert!(((libcc2rs::istream_get((&mut (*is)))) == (-1_i32)));
-    let mut is_ptr: *mut std::fs::File = (&raw mut (*libcc2rs::cin_unsafe()) as *mut std::fs::File);
-    assert!(((libcc2rs::istream_get((&mut (*is_ptr)))) == (-1_i32)));
+    {
+        (*os2).put_str(
+            ::std::ffi::CStr::from_ptr((c"hello\n".as_ptr()) as *const libc::c_char).to_bytes(),
+        );
+    };
+    let is: *mut Stream = &mut (*libcc2rs::cin_unsafe());
+    assert!((((*is).get()) == (-1_i32)));
+    let mut is_ptr: *mut Stream = (&raw mut (*libcc2rs::cin_unsafe()) as *mut Stream);
+    assert!((((*is_ptr).get()) == (-1_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

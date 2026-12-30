@@ -6,12 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
+pub fn change_0(p: LvalueRef<UniquePtr<i32>>) {
     let p = p.as_pointer();
-    let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
+    let q: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(7)));
     let _dtor_q = DestroyGuard::new(&q);
     {
-        p.write({ (*q.borrow_mut()).take() });
+        let __p = (*q.borrow_mut()).release();
+        UniquePtr::reset(((p).clone()).bind_lvalue(), __p);
     };
 }
 pub fn main() {
@@ -19,10 +20,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(5))));
+    let a: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(5)));
     let _dtor_a = DestroyGuard::new(&a);
     ({ change_0(LvalueRef::bind(a.as_pointer())) });
-    assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
+    assert!(((({ (*a.borrow()).get() }).read()) == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

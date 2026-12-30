@@ -1,0 +1,89 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [unord.set], [unord.multiset].
+#ifndef CPP2RUST_LIBRARY_UNORDERED_SET
+#define CPP2RUST_LIBRARY_UNORDERED_SET
+
+#include <bits/cpp2rust_hash_table.h>
+
+// Not a system header, even if one includes it.
+# 13 "unordered_set"
+namespace std {
+template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>,
+          class Alloc = allocator<Key>>
+class unordered_set
+    : public __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
+                                   Equal, true> {
+  typedef __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
+                                Equal, true>
+      Base;
+
+public:
+  unordered_set() : Base() {}
+  using Base::Base;
+  using Base::operator=;
+};
+
+template <class K, class H, class E, class A>
+bool operator==(const unordered_set<K, H, E, A> &a,
+                const unordered_set<K, H, E, A> &b) {
+  return std::__cpp2rust_unordered_unique_equal(a, b);
+}
+#if __cplusplus < 202002L
+template <class K, class H, class E, class A>
+bool operator!=(const unordered_set<K, H, E, A> &a,
+                const unordered_set<K, H, E, A> &b) {
+  return !(a == b);
+}
+#endif
+template <class K, class H, class E, class A>
+void swap(unordered_set<K, H, E, A> &a, unordered_set<K, H, E, A> &b) noexcept {
+  a.swap(b);
+}
+template <class K, class H, class E, class A, class Pred>
+size_t erase_if(unordered_set<K, H, E, A> &container, Pred pred) {
+  return std::__cpp2rust_erase_nodes_if(container, pred);
+}
+
+template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>,
+          class Alloc = allocator<Key>>
+class unordered_multiset
+    : public __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
+                                   Equal, false> {
+  typedef __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
+                                Equal, false>
+      Base;
+
+public:
+  unordered_multiset() : Base() {}
+  using Base::Base;
+  using Base::operator=;
+};
+
+template <class K, class H, class E, class A>
+bool operator==(const unordered_multiset<K, H, E, A> &a,
+                const unordered_multiset<K, H, E, A> &b) {
+  return std::__cpp2rust_unordered_equal(a, b);
+}
+#if __cplusplus < 202002L
+template <class K, class H, class E, class A>
+bool operator!=(const unordered_multiset<K, H, E, A> &a,
+                const unordered_multiset<K, H, E, A> &b) {
+  return !(a == b);
+}
+#endif
+template <class K, class H, class E, class A>
+void swap(unordered_multiset<K, H, E, A> &a,
+          unordered_multiset<K, H, E, A> &b) noexcept {
+  a.swap(b);
+}
+template <class K, class H, class E, class A, class Pred>
+size_t erase_if(unordered_multiset<K, H, E, A> &container, Pred pred) {
+  return std::__cpp2rust_erase_nodes_if(container, pred);
+}
+
+} // namespace std
+
+#endif

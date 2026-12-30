@@ -193,3 +193,15 @@ fn f28(a0: Ptr<CFile>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
 fn f29(a0: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
     libcc2rs::fprintf(libcc2rs::c_stdout(), a0, &va)
 }
+
+fn f30(a0: Ptr<i8>) -> i32 {
+    match a0.with_c_os_str(|__path| {
+        ::std::fs::remove_file(__path).or_else(|_| ::std::fs::remove_dir(__path))
+    }) {
+        Ok(()) => 0,
+        Err(__e) => {
+            libcc2rs::cpp2rust_errno().write(__e.raw_os_error().unwrap_or(::libc::EIO));
+            -1
+        }
+    }
+}

@@ -34,4 +34,9 @@ private:
   const std::string &rules_dir_;
   const std::vector<RuleRegistry::RequirementImpl> &requirements_;
 };
+
+class HierarchyConsumer : public clang::ASTConsumer {
+public:
+  void HandleTranslationUnit(clang::ASTContext &ctx) override;
+};
 } // namespace cpp2rust

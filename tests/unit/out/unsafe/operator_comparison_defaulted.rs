@@ -12,14 +12,14 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Eq {
+pub struct Eq_ {
     pub a: i32,
     pub b: i32,
 }
-impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
-        let this = (this.as_ptr() as *const Eq);
-        let _a0 = (_a0.as_ptr() as *const Eq);
+impl Eq_ {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq_>>) -> bool {
+        let this = (this.as_ptr() as *const Eq_);
+        let _a0 = (_a0.as_ptr() as *const Eq_);
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
@@ -305,11 +305,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut e1: Eq = Eq { a: 1, b: 2 };
-    let mut e2: Eq = Eq { a: 1, b: 2 };
-    let mut e3: Eq = Eq { a: 1, b: 3 };
-    assert!((Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e2),)));
-    assert!((!(Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e3),))));
+    let mut e1: Eq_ = Eq_ { a: 1, b: 2 };
+    let mut e2: Eq_ = Eq_ { a: 1, b: 2 };
+    let mut e3: Eq_ = Eq_ { a: 1, b: 3 };
+    assert!((Eq_::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e2),)));
+    assert!((!(Eq_::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e3),))));
     let mut c1: Cmp = Cmp { a: 1, b: 2 };
     let mut c2: Cmp = Cmp { a: 1, b: 3 };
     let mut c3: Cmp = Cmp { a: 2, b: 0 };

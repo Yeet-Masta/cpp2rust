@@ -13,6 +13,8 @@
 #include <clang/Sema/TemplateDeduction.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/ADT/STLExtras.h>
+#include <llvm/ADT/StringExtras.h>
+#include <llvm/ADT/StringSet.h>
 #include <llvm/Support/Error.h>
 #include <llvm/Support/ErrorHandling.h>
 #include <llvm/Support/JSON.h>
@@ -72,6 +74,10 @@ public:
         function && function->isDeleted()) {
       return true;
     }
+    if (!ForEachHiddenSpecialization(
+            decl, [&](clang::Decl *spec) { return TraverseDecl(spec); })) {
+      return false;
+    }
     return RecursiveASTVisitor::TraverseDecl(decl);
   }
 
@@ -122,11 +128,7 @@ public:
 
   bool VisitMemberExpr(clang::MemberExpr *expr) {
     AddReferencedDecl(expr->getMemberDecl());
-    auto object = expr->getBase()->getType();
-    if (expr->isArrow()) {
-      object = object->getPointeeType();
-    }
-    AddMemberKey(object, MemberName(expr->getMemberDecl()->getDeclName()));
+    AddObjectMemberKey(expr->getBase(), expr->getMemberDecl());
     return true;
   }
 
@@ -134,8 +136,7 @@ public:
     if (auto method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(
             expr->getDirectCallee());
         method && expr->getNumArgs() > 0) {
-      AddMemberKey(expr->getArg(0)->getType(),
-                   MemberName(method->getDeclName()));
+      AddObjectMemberKey(expr->getArg(0), method);
     }
     return true;
   }
@@ -165,6 +166,18 @@ private:
   void AddKey(const std::string &key) {
     if (!key.empty()) {
       keys_.insert(key);
+    }
+  }
+
+  // The class of the object may inherit the member from an internal one.
+  void AddObjectMemberKey(const clang::Expr *object,
+                          const clang::ValueDecl *member) {
+    for (auto *expr : {object, object->IgnoreParenImpCasts()}) {
+      auto type = expr->getType();
+      if (type->isPointerType()) {
+        type = type->getPointeeType();
+      }
+      AddMemberKey(type, MemberName(member->getDeclName()));
     }
   }
 
@@ -514,6 +527,18 @@ public:
         }
         if (enclosing) {
           auto types = RuleRegistry::GetRequirementTypes(callee);
+          // The names that the requirement gives to them, as in std::ptrdiff_t.
+          if (auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(
+                  call->getCallee()->IgnoreParenImpCasts())) {
+            for (size_t i = 0;
+                 i < types.size() && i < ref->getNumTemplateArgs(); ++i) {
+              const auto &arg = ref->getTemplateArgs()[i].getArgument();
+              if (arg.getKind() == clang::TemplateArgument::Type &&
+                  ctx_.hasSameType(arg.getAsType(), types[i])) {
+                types[i] = arg.getAsType();
+              }
+            }
+          }
           types.front() =
               types.front().getNonReferenceType().getUnqualifiedType();
           InstantiateTrait(enclosing->getName(), types);
@@ -623,6 +648,22 @@ private:
       auto *method = impl.methods.front();
       impl.params = method->getPrimaryTemplate()->getTemplateParameters();
       impl.types = RuleRegistry::GetRequirementTypes(method);
+      for (size_t i = 0; i < types.size() && i < impl.types.size(); ++i) {
+        if (ctx_.hasSameType(types[i], impl.types[i])) {
+          impl.types[i] = types[i];
+        }
+      }
+      // The parameters are written with the same names.
+      for (const auto *function : impl.methods) {
+        for (auto *param : function->parameters()) {
+          auto it = llvm::find_if(impl.types, [&](auto type) {
+            return ctx_.hasSameType(type, param->getType());
+          });
+          if (it != impl.types.end()) {
+            const_cast<clang::ParmVarDecl *>(param)->setType(*it);
+          }
+        }
+      }
     }
     return impl;
   }
@@ -1004,6 +1045,147 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path) {
   return std::move(*index);
 }
 
+namespace {
+constexpr const char *kLibraryNamespace = "cpp2rust_library";
+
+const std::string &LibraryText() {
+  static const std::string text = [] {
+    auto path =
+        std::filesystem::path(RULES_SRC_DIR) / "algorithm" / "library.h";
+    auto buf = llvm::MemoryBuffer::getFile(path.string());
+    if (!buf) {
+      llvm::report_fatal_error(llvm::Twine("cannot read ") + path.string());
+    }
+    return (*buf)->getBuffer().str();
+  }();
+  return text;
+}
+
+// The standard algorithms that the library defines.
+bool IsInLibrary(llvm::StringRef name) {
+  static const llvm::StringSet<> names = [] {
+    llvm::StringSet<> names;
+    llvm::StringRef text = LibraryText();
+    for (size_t open = text.find('('); open != llvm::StringRef::npos;
+         open = text.find('(', open + 1)) {
+      auto begin = text.take_front(open).find_last_not_of(
+          "abcdefghijklmnopqrstuvwxyz_0123456789");
+      names.insert(text.slice(begin + 1, open));
+    }
+    return names;
+  }();
+  return names.contains(name);
+}
+
+// Redirects the calls to standard algorithms to the definitions of the library.
+class LibraryRedirector : public clang::RecursiveASTVisitor<LibraryRedirector> {
+public:
+  explicit LibraryRedirector(clang::Sema &sema)
+      : sema_(sema), ctx_(sema.Context) {
+    clang::LookupResult result(sema, &ctx_.Idents.get(kLibraryNamespace),
+                               clang::SourceLocation(),
+                               clang::Sema::LookupNamespaceName);
+    if (sema.LookupQualifiedName(result, ctx_.getTranslationUnitDecl())) {
+      library_ = result.getAsSingle<clang::NamespaceDecl>();
+    }
+  }
+
+  bool shouldVisitTemplateInstantiations() const { return true; }
+
+  bool shouldVisitImplicitCode() const { return true; }
+
+  // Whether the program calls an algorithm and the library isn't loaded.
+  bool NeedsLibrary() const { return needs_library_; }
+
+  // Redirects the calls of the program, and those of the definitions that they
+  // instantiate.
+  void Run() {
+    do {
+      redirected_ = false;
+      TraverseDecl(ctx_.getTranslationUnitDecl());
+      sema_.PerformPendingInstantiations();
+    } while (redirected_);
+  }
+
+  bool TraverseDecl(clang::Decl *decl) {
+    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+        !decl->getParentFunctionOrMethod() &&
+        ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
+      return true;
+    }
+    if (!ForEachHiddenSpecialization(
+            decl, [&](clang::Decl *spec) { return TraverseDecl(spec); })) {
+      return false;
+    }
+    return RecursiveASTVisitor::TraverseDecl(decl);
+  }
+
+  bool VisitCallExpr(clang::CallExpr *call) {
+    auto *callee = call->getDirectCallee();
+    if (!callee || call->isTypeDependent() || call->isValueDependent() ||
+        !callee->isInStdNamespace() || !callee->getIdentifier() ||
+        !callee->getPrimaryTemplate() || !IsInLibrary(callee->getName()) ||
+        (callee->getName() == "make_pair" && !HasDecayingArgument(call))) {
+      return true;
+    }
+    if (!library_) {
+      needs_library_ = true;
+      return true;
+    }
+    if (auto *definition = GetDefinition(callee, call->getBeginLoc())) {
+      auto *ref = sema_.BuildDeclRefExpr(definition, definition->getType(),
+                                         clang::VK_LValue,
+                                         call->getCallee()->getBeginLoc());
+      call->setCallee(clang::ImplicitCastExpr::Create(
+          ctx_, ctx_.getPointerType(definition->getType()),
+          clang::CK_FunctionToPointerDecay, ref, /*BasePath=*/nullptr,
+          clang::VK_PRValue, clang::FPOptionsOverride()));
+      redirected_ = true;
+    }
+    return true;
+  }
+
+private:
+  // The rules of std::make_pair are for the arguments that don't decay.
+  static bool HasDecayingArgument(const clang::CallExpr *call) {
+    return llvm::any_of(call->arguments(), [](const clang::Expr *arg) {
+      return arg->getType()->isArrayType() || arg->getType()->isFunctionType();
+    });
+  }
+
+  // The function of the library with the template arguments and the type of a
+  // specialization of a standard algorithm.
+  clang::FunctionDecl *GetDefinition(const clang::FunctionDecl *callee,
+                                     clang::SourceLocation loc) {
+    auto *args = callee->getTemplateSpecializationArgs();
+    for (auto *found : library_->lookup(callee->getDeclName())) {
+      auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(found);
+      if (!tmpl || tmpl->getTemplateParameters()->size() != args->size() ||
+          tmpl->getTemplatedDecl()->getNumParams() != callee->getNumParams()) {
+        continue;
+      }
+      clang::Sema::SFINAETrap trap(sema_);
+      auto *definition = sema_.InstantiateFunctionDeclaration(tmpl, args, loc);
+      if (!definition || trap.hasErrorOccurred() ||
+          !ctx_.hasSameFunctionTypeIgnoringExceptionSpec(definition->getType(),
+                                                         callee->getType())) {
+        continue;
+      }
+      sema_.InstantiateFunctionDefinition(loc, definition, /*Recursive=*/true,
+                                          /*DefinitionRequired=*/true);
+      return definition;
+    }
+    return nullptr;
+  }
+
+  clang::Sema &sema_;
+  clang::ASTContext &ctx_;
+  clang::NamespaceDecl *library_ = nullptr;
+  bool needs_library_ = false;
+  bool redirected_ = false;
+};
+} // namespace
+
 void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  clang::PragmaIntroducer introducer,
                                  clang::Token &tok) {
@@ -1016,6 +1198,21 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
 
   auto &sema = CI_.getSema();
   sema.PerformPendingInstantiations();
+
+  if (ctx.getLangOpts().CPlusPlus) {
+    LibraryRedirector redirector(sema);
+    redirector.Run();
+    if (redirector.NeedsLibrary()) {
+      auto text = std::format("#include <algorithm>\n#include <iterator>\n"
+                              "namespace {} {{\n{}}}\n#pragma {}\n",
+                              kLibraryNamespace, LibraryText(), kPragmaName);
+      auto file = src_mgr.createFileID(
+          llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-library>"),
+          clang::SrcMgr::C_User);
+      PP.EnterSourceFile(file, nullptr, tok.getLocation());
+      return;
+    }
+  }
 
   std::unordered_set<std::string> keys;
   std::vector<RuleUse> uses;

@@ -25,16 +25,16 @@ pub struct Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
-    pub inner: Option<Value<Inner>>,
+    pub inner: UniquePtr<Inner>,
 }
 impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         field!(this, inner)
-            .write(field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()));
+            .write(field!(_a0, inner).with_mut(|__v: &mut UniquePtr<Inner>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, inner).write(None);
+        field!(this, inner).write(UniquePtr::default());
     }
 }
 pub fn main() {
@@ -42,35 +42,31 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Option<Value<Outer>>> = Rc::new(RefCell::new({
+    let o: Value<UniquePtr<Outer>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
-            temporary!(
-                __tmp_0 = Rc::new(RefCell::new(Outer {
-                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
-                }))
-            ),
-        ),)))
+        UniquePtr::<Outer>::make((<RvalueRef<Outer>>::bind(temporary!(
+            __tmp_0 = Rc::new(RefCell::new(Outer {
+                inner: UniquePtr::<Inner>::make(Inner { x: 10, y: 20 }),
+            }))
+        )),))
     }));
     let _dtor_o = DestroyGuard::new(&o);
     {
         field!(
-            ({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() }),
+            ({ ((*({ (*o.borrow()).get() }).upgrade().deref()).inner).get() }),
             x
         )
         .with_mut(|__v| *__v = *__v + 5)
     };
-    let mut sum: i32 =
-        (({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() })
-            .with(|__s| __s.x)
-            + ({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() })
-                .with(|__s| __s.y));
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(100))));
+    let mut sum: i32 = (({ ((*({ (*o.borrow()).get() }).upgrade().deref()).inner).get() })
+        .with(|__s| __s.x)
+        + ({ ((*({ (*o.borrow()).get() }).upgrade().deref()).inner).get() }).with(|__s| __s.y));
+    let a: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(100)));
     let _dtor_a = DestroyGuard::new(&a);
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
+    let b: Value<UniquePtr<i32>> = Rc::new(RefCell::new(UniquePtr::<i32>::make(0)));
     let _dtor_b = DestroyGuard::new(&b);
-    ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
-    assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
+    ({ (*b.borrow()).get() }).write((({ (*a.borrow()).get() }).read()));
+    assert!(((sum + (({ (*b.borrow()).get() }).read())) == 135));
     return 0;
 }
 pub struct OrphanRuleMarker;

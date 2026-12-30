@@ -27,43 +27,248 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_str = DestroyGuard::new(&str);
-    write!(libcc2rs::cerr(), "{:} a", i,);
-    libcc2rs::cerr().write_all(
-        &([
-            (&[((vec_).element((0_usize)).read()) as u8] as &[u8]),
-            (&[((vec_).element((1_usize)).read()) as u8] as &[u8]),
-            (&[('o' as i8) as u8] as &[u8]),
-            (&(*str.borrow())
-                .split_last()
-                .unwrap()
-                .1
-                .iter()
-                .map(|&c| c as u8)
-                .collect::<Vec<u8>>() as &[u8]),
-            (b"\n" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!(libcc2rs::cerr(), "0x{:x}", 27,);
-    libcc2rs::cerr().write_all(
-        &([
-            (b" a\xc3\xa7ordas?" as &[u8]),
-            (&[('\n' as i8) as u8] as &[u8]),
-            (b"Sim, 0x" as &[u8]),
-        ]
-        .concat()),
-    );
-    write!(libcc2rs::cerr(), "{:x}.\n", i,);
-    write!(libcc2rs::cerr(), "Hello, World!\n",);
-    libcc2rs::cerr().write_all(
-        &([
-            (&[((vec_).element((0_usize)).read()) as u8] as &[u8]),
-            (&[('\n' as i8) as u8] as &[u8]),
-            (&[((vec_).element((1_usize)).read()) as u8] as &[u8]),
-            (&[('\n' as i8) as u8] as &[u8]),
-        ]
-        .concat()),
-    );
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        match (
+                                                            match (
+                                                                {
+                                                                    {
+                                                                        libcc2rs::cerr().with_mut(
+                                                                            |__v: &mut Stream| {
+                                                                                __v.put((i))
+                                                                            },
+                                                                        );
+                                                                    };
+                                                                    {
+                                                                        let __bytes = (Ptr::<i8 >::from_string_literal(b" a" ) ).to_c_u8_bytes();
+                                                                        libcc2rs::cerr().with_mut(
+                                                                            |__v: &mut Stream| {
+                                                                                __v.put_str(
+                                                                                    &__bytes,
+                                                                                )
+                                                                            },
+                                                                        );
+                                                                        libcc2rs::cerr()
+                                                                    }
+                                                                },
+                                                                {
+                                                                    ((vec_)
+                                                                        .element((0_usize))
+                                                                        .read())
+                                                                },
+                                                            ) {
+                                                                (__tmp_1, mut __tmp_2) => {
+                                                                    __tmp_1.with_mut(
+                                                                        |__v: &mut Stream| {
+                                                                            __v.put((__tmp_2))
+                                                                        },
+                                                                    );
+                                                                    (__tmp_1).clone()
+                                                                }
+                                                            },
+                                                            { ((vec_).element((1_usize)).read()) },
+                                                        ) {
+                                                            (__tmp_0, mut __tmp_3) => {
+                                                                __tmp_0.with_mut(
+                                                                    |__v: &mut Stream| {
+                                                                        __v.put((__tmp_3))
+                                                                    },
+                                                                );
+                                                            }
+                                                        };
+                                                        {
+                                                            libcc2rs::cerr().with_mut(
+                                                                |__v: &mut Stream| {
+                                                                    __v.put(('o' as i8))
+                                                                },
+                                                            );
+                                                        }
+                                                    };
+                                                    {
+                                                        libcc2rs::cerr().with_mut(
+                                                            |__v: &mut Stream| {
+                                                                __v.put_str(&string_bytes(
+                                                                    (&(*str.borrow())),
+                                                                ))
+                                                            },
+                                                        );
+                                                    }
+                                                };
+                                                {
+                                                    libcc2rs::cerr()
+                                                        .with_mut(|__v: &mut Stream| __v.endl());
+                                                }
+                                            };
+                                            {
+                                                libcc2rs::cerr().with_mut(|__v: &mut Stream| {
+                                                    __v.with_flags(Stream::HEX, Stream::BASEFIELD)
+                                                });
+                                            }
+                                        };
+                                        {
+                                            let __bytes = (Ptr::<i8>::from_string_literal(b"0x"))
+                                                .to_c_u8_bytes();
+                                            libcc2rs::cerr()
+                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                        }
+                                    };
+                                    {
+                                        libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put((27)));
+                                    }
+                                };
+                                {
+                                    let __bytes =
+                                        (Ptr::<i8>::from_string_literal(b" a\xc3\xa7ordas?"))
+                                            .to_c_u8_bytes();
+                                    libcc2rs::cerr()
+                                        .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                }
+                            };
+                            {
+                                libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                            }
+                        };
+                        {
+                            let __bytes =
+                                (Ptr::<i8>::from_string_literal(b"Sim, 0x")).to_c_u8_bytes();
+                            libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        }
+                    };
+                    {
+                        libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put((i)));
+                    }
+                };
+                {
+                    libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('.' as i8)));
+                }
+            };
+            {
+                libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.endl());
+            }
+        };
+        {
+            libcc2rs::cerr()
+                .with_mut(|__v: &mut Stream| __v.with_flags(Stream::DEC, Stream::BASEFIELD));
+        }
+    };
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            {
+                                                {
+                                                    {
+                                                        {
+                                                            libcc2rs::cerr().with_mut(
+                                                                |__v: &mut Stream| {
+                                                                    __v.put(('H' as i8))
+                                                                },
+                                                            );
+                                                        };
+                                                        {
+                                                            libcc2rs::cerr().with_mut(
+                                                                |__v: &mut Stream| {
+                                                                    __v.put(('e' as i8))
+                                                                },
+                                                            );
+                                                        }
+                                                    };
+                                                    {
+                                                        libcc2rs::cerr().with_mut(
+                                                            |__v: &mut Stream| __v.put(('l' as i8)),
+                                                        );
+                                                    }
+                                                };
+                                                {
+                                                    libcc2rs::cerr().with_mut(
+                                                        |__v: &mut Stream| __v.put(('l' as i8)),
+                                                    );
+                                                }
+                                            };
+                                            {
+                                                libcc2rs::cerr().with_mut(|__v: &mut Stream| {
+                                                    __v.put(('o' as i8))
+                                                });
+                                            }
+                                        };
+                                        {
+                                            libcc2rs::cerr()
+                                                .with_mut(|__v: &mut Stream| __v.put((',' as i8)));
+                                        }
+                                    };
+                                    {
+                                        libcc2rs::cerr()
+                                            .with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                    }
+                                };
+                                {
+                                    libcc2rs::cerr()
+                                        .with_mut(|__v: &mut Stream| __v.put(('W' as i8)));
+                                }
+                            };
+                            {
+                                libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('o' as i8)));
+                            }
+                        };
+                        {
+                            libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('r' as i8)));
+                        }
+                    };
+                    {
+                        libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('l' as i8)));
+                    }
+                };
+                {
+                    libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('d' as i8)));
+                }
+            };
+            {
+                libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('!' as i8)));
+            }
+        };
+        {
+            libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        match (
+            {
+                {
+                    let mut __tmp_5 = { ((vec_).element((0_usize)).read()) };
+                    libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                };
+                {
+                    libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                    libcc2rs::cerr()
+                }
+            },
+            { ((vec_).element((1_usize)).read()) },
+        ) {
+            (__tmp_4, mut __tmp_6) => {
+                __tmp_4.with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+            }
+        };
+        {
+            libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

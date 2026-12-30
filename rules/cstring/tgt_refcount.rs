@@ -355,3 +355,41 @@ fn f26(a0: AnyPtr, a1: i32, a2: usize) -> AnyPtr {
         }
     }
 }
+
+fn f29(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    let mut __s = a1.to_c_u8_bytes();
+    __s.push(0);
+    a0.write_c_bytes(&__s);
+    a0
+}
+
+fn f30(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> Ptr<i8> {
+    // Only the first a2 characters are read, which need not be terminated.
+    let mut __s = a1
+        .to_c_string_iterator()
+        .take(a2)
+        .map(|__c| __c as u8)
+        .collect::<Vec<_>>();
+    __s.resize(a2, 0);
+    a0.write_c_bytes(&__s);
+    a0
+}
+
+fn f31(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    let mut __s = a1.to_c_u8_bytes();
+    __s.push(0);
+    a0.offset(a0.c_str_len()).write_c_bytes(&__s);
+    a0
+}
+
+fn f32(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> Ptr<i8> {
+    // Only the first a2 characters are read, which need not be terminated.
+    let mut __s = a1
+        .to_c_string_iterator()
+        .take(a2)
+        .map(|__c| __c as u8)
+        .collect::<Vec<_>>();
+    __s.push(0);
+    a0.offset(a0.c_str_len()).write_c_bytes(&__s);
+    a0
+}

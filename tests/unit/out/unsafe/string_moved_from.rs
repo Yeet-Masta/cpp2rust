@@ -15,7 +15,8 @@ pub unsafe fn print_moved_from_0(
     let from = (from.as_ptr() as *const Vec<libc::c_char>);
     let to = (to.as_ptr() as *const Vec<libc::c_char>);
     let mut sub: Vec<libc::c_char> = {
-        let __range = (0_usize)..::std::cmp::min((0_usize) + (0_usize), (*from).len() - 1);
+        let __range =
+            (0_usize)..::std::cmp::min((0_usize).saturating_add((0_usize)), (*from).len() - 1);
         let mut __tmp1 = (&(*from))[__range].to_vec();
         __tmp1.push(0);
         __tmp1

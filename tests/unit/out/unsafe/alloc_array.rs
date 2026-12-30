@@ -24,7 +24,8 @@ pub unsafe fn All_0(arr: LvalueRef<Option<Box<[i32]>>>, mut N: i32, mut element:
         }
     }
     {
-        (*arr) = (all).take();
+        let __p = (all).take();
+        reset_array((arr).bind_lvalue(), __p);
     };
 }
 pub unsafe fn Consume_1(arr: ParameterObject<Option<Box<[i32]>>>, mut N: i32) -> i32 {

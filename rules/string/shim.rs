@@ -1,30 +1,175 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// Modifies a std::string, which ends with its terminator.
-pub trait StringChars {
-    fn append_chars(&mut self, chars: &[i8]);
+use std::cmp::Ordering;
+
+use crate::{
+    CChar, Const, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, Ptr, RvalueRef,
+    RvalueRefUnsafe,
+};
+
+// The operations of std::string, which ends with its terminator. Characters
+// are passed without one.
+pub trait StringChars<T: CChar> {
+    // The characters of the string, without its terminator.
+    fn chars(&self) -> &[T];
+
+    fn append_chars(&mut self, chars: &[T]);
+
+    // Inserts characters at pos.
+    fn insert_chars(&mut self, pos: usize, chars: &[T]);
 
     // Replaces up to n characters, from pos.
-    fn replace_chars(&mut self, pos: usize, n: usize, chars: &[i8]);
+    fn replace_chars(&mut self, pos: usize, n: usize, chars: &[T]);
 
     // Moves the string, which is left empty.
     fn take_chars(&mut self) -> Self;
+
+    // The position of the first occurrence of chars that starts at pos or
+    // after it, or npos.
+    fn find_chars(&self, chars: &[T], pos: usize) -> usize;
+
+    // The position of the last occurrence of chars that starts at pos or
+    // before it, or npos.
+    fn rfind_chars(&self, chars: &[T], pos: usize) -> usize;
+
+    // Compares characters as unsigned, as std::char_traits<char> does.
+    fn compare_chars(&self, chars: &[T]) -> Ordering;
 }
 
-impl StringChars for Vec<i8> {
-    fn append_chars(&mut self, chars: &[i8]) {
-        self.pop();
-        self.extend_from_slice(chars);
-        self.push(0);
+impl<T: CChar> StringChars<T> for Vec<T> {
+    fn chars(&self) -> &[T] {
+        &self[..self.len().saturating_sub(1)]
     }
 
-    fn replace_chars(&mut self, pos: usize, n: usize, chars: &[i8]) {
-        let end = std::cmp::min(pos + n, self.len().saturating_sub(1));
+    fn append_chars(&mut self, chars: &[T]) {
+        self.pop();
+        self.extend_from_slice(chars);
+        self.push(T::default());
+    }
+
+    fn insert_chars(&mut self, pos: usize, chars: &[T]) {
+        self.replace_chars(pos, 0, chars);
+    }
+
+    fn replace_chars(&mut self, pos: usize, n: usize, chars: &[T]) {
+        let len = self.len().saturating_sub(1);
+        if pos > len {
+            panic!("out of bounds access")
+        }
+        let end = pos.saturating_add(n).min(len);
         self.splice(pos..end, chars.iter().copied());
     }
 
     fn take_chars(&mut self) -> Self {
-        std::mem::replace(self, vec![0])
+        std::mem::replace(self, vec![T::default()])
     }
+
+    fn find_chars(&self, chars: &[T], pos: usize) -> usize {
+        let len = StringChars::chars(self).len();
+        if chars.len() > len {
+            return usize::MAX;
+        }
+        (pos..=len - chars.len())
+            .find(|&i| self[i..].starts_with(chars))
+            .unwrap_or(usize::MAX)
+    }
+
+    fn rfind_chars(&self, chars: &[T], pos: usize) -> usize {
+        let len = StringChars::chars(self).len();
+        if chars.len() > len {
+            return usize::MAX;
+        }
+        (0..=pos.min(len - chars.len()))
+            .rfind(|&i| self[i..].starts_with(chars))
+            .unwrap_or(usize::MAX)
+    }
+
+    fn compare_chars(&self, chars: &[T]) -> Ordering {
+        let bytes = StringChars::chars(self).iter().map(|c| c.to_byte());
+        bytes.cmp(chars.iter().map(|c| c.to_byte()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn string(s: &str) -> Vec<i8> {
+        s.bytes().map(|b| b as i8).chain([0]).collect()
+    }
+
+    fn chars(s: &str) -> Vec<i8> {
+        s.bytes().map(|b| b as i8).collect()
+    }
+
+    #[test]
+    fn find_and_rfind() {
+        let s = string("abcabc");
+        assert_eq!(s.find_chars(&chars("bc"), 0), 1);
+        assert_eq!(s.find_chars(&chars("bc"), 2), 4);
+        assert_eq!(s.find_chars(&chars("bc"), 5), usize::MAX);
+        assert_eq!(s.find_chars(&chars("abcabcd"), 0), usize::MAX);
+        assert_eq!(s.find_chars(&[], 6), 6);
+        assert_eq!(s.find_chars(&[], 7), usize::MAX);
+        assert_eq!(s.find_chars(&[], usize::MAX), usize::MAX);
+        assert_eq!(s.rfind_chars(&chars("bc"), usize::MAX), 4);
+        assert_eq!(s.rfind_chars(&chars("bc"), 3), 1);
+        assert_eq!(s.rfind_chars(&chars("bc"), 0), usize::MAX);
+        assert_eq!(s.rfind_chars(&[], usize::MAX), 6);
+        assert_eq!(string("").find_chars(&chars("a"), 0), usize::MAX);
+        assert_eq!(string("").rfind_chars(&chars("a"), 0), usize::MAX);
+    }
+
+    #[test]
+    fn the_terminator_is_not_a_character() {
+        assert_eq!(string("ab").find_chars(&[0], 0), usize::MAX);
+        assert_eq!(string("ab").rfind_chars(&[0], usize::MAX), usize::MAX);
+    }
+
+    #[test]
+    fn replace_clamps_the_count() {
+        let mut s = string("abcdef");
+        s.replace_chars(2, usize::MAX, &chars("xyz"));
+        assert_eq!(s, string("abxyz"));
+        s.insert_chars(5, &chars("!"));
+        assert_eq!(s, string("abxyz!"));
+    }
+
+    #[test]
+    fn compares_as_unsigned() {
+        assert_eq!(vec![-1_i8, 0].compare_chars(&[1]), Ordering::Greater);
+        assert_eq!(string("ab").compare_chars(&chars("abc")), Ordering::Less);
+        assert_eq!(string("ab").compare_chars(&chars("ab")), Ordering::Equal);
+    }
+}
+
+// The construction of a string from a C string, as an element of a pair or of
+// another object that is constructed from its parts.
+macro_rules! construct_from_c_string {
+    ($(<$reference:ty>, <$reference_unsafe:ty>, $as_ptr:ident;)*) => {$(
+        impl Constructor<($reference,)> for Vec<i8> {
+            fn construct(this: Ptr<Self>, (src,): ($reference,)) {
+                let mut chars = src.as_pointer().read().to_c_bytes();
+                chars.push(0);
+                this.write(chars);
+            }
+        }
+
+        impl ConstructorUnsafe<($reference_unsafe,)> for Vec<libc::c_char> {
+            unsafe fn construct(this: *mut Self, (src,): ($reference_unsafe,)) {
+                unsafe {
+                    let src: *const libc::c_char = *src.$as_ptr();
+                    let len = std::ffi::CStr::from_ptr(src).count_bytes();
+                    std::ptr::write(this, std::slice::from_raw_parts(src, len + 1).to_vec());
+                }
+            }
+        }
+    )*};
+}
+construct_from_c_string! {
+    <RvalueRef<Ptr<i8>>>, <RvalueRefUnsafe<*const libc::c_char>>, as_ptr;
+    <RvalueRef<Const<Ptr<i8>>>>, <RvalueRefUnsafe<Const<*const libc::c_char>>>, as_const_ptr;
+    <LvalueRef<Ptr<i8>>>, <LvalueRefUnsafe<*const libc::c_char>>, as_ptr;
+    <LvalueRef<Const<Ptr<i8>>>>, <LvalueRefUnsafe<Const<*const libc::c_char>>>, as_const_ptr;
 }
