@@ -43,7 +43,7 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%g %g %g %ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((4_f64).sqrt()),
+        (((4_f64).sqrt()) as f64),
         ((libcc2rs::math::erff((f))) as f64),
         ((x).mul_add((x), (1_f64))),
         ((x).round_ties_even() as i64),
