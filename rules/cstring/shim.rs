@@ -9,7 +9,7 @@ fn c_string(s: &Ptr<i8>) -> CString {
     CString::new(s.to_c_u8_bytes()).unwrap()
 }
 
-thread_local! {
+crate::thread::runtime_static! {
     static STRTOK: RefCell<Ptr<i8>> = RefCell::new(Ptr::null());
 }
 

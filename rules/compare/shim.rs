@@ -122,7 +122,7 @@ pub static PARTIAL_ORDERING_EQUIVALENT: PartialOrdering = PartialOrdering(0);
 pub static PARTIAL_ORDERING_GREATER: PartialOrdering = PartialOrdering(1);
 pub static PARTIAL_ORDERING_UNORDERED: PartialOrdering = PartialOrdering(2);
 
-thread_local! {
+crate::thread::runtime_static! {
     static STRONG_ORDERING_LESS_VALUE: Value<StrongOrdering> = Rc::new(RefCell::new(StrongOrdering(-1)));
     static STRONG_ORDERING_EQUAL_VALUE: Value<StrongOrdering> = Rc::new(RefCell::new(StrongOrdering(0)));
     static STRONG_ORDERING_EQUIVALENT_VALUE: Value<StrongOrdering> = Rc::new(RefCell::new(StrongOrdering(0)));

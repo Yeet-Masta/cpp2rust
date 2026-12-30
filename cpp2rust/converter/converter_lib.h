@@ -191,6 +191,9 @@ const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr);
 
 bool IsUnsignedArithOp(const clang::BinaryOperator *expr);
 
+// The type of the value of an _Atomic type, or type itself.
+clang::QualType GetAtomicValueType(clang::QualType type);
+
 // Whether field is a bit-field with fewer bits than its type, whose translation
 // is a field of the type.
 bool IsTruncatedBitField(const clang::ASTContext &ctx,

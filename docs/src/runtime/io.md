@@ -9,10 +9,10 @@ A C `FILE` is more than a file handle: it carries sticky end-of-file and error
 flags that `feof` and `ferror` report long after the read that set them.
 `std::fs::File` keeps no such state, so the refcount model translates `FILE *`
 as a `Ptr<CFile>`, a [libc shim](./libc-shims.md) that holds the file descriptor
-together with these two flags. The standard streams are thread-local `CFile`
-values over descriptors 0, 1, and 2, returned by `c_stdin`, `c_stdout`, and
-`c_stderr`. `CFile` does no buffering at present: every read or write on it is a
-system call on the descriptor.
+together with these two flags. The standard streams are static `CFile` values
+over descriptors 0, 1, and 2, returned by `c_stdin`, `c_stdout`, and `c_stderr`.
+`CFile` does no buffering at present: every read or write on it is a system call
+on the descriptor.
 
 In the unsafe model streams stay raw: `c_stdin_unsafe`, `c_stdout_unsafe`, and
 `c_stderr_unsafe`, which `unsafe_model` exports as `c_stdin`, `c_stdout`, and
@@ -49,9 +49,9 @@ returned by the `cin`, `cout`, and `cerr` functions. `Ptr<T>` implements
 through `with_mut`, so `cout << x` becomes `write!(cout(), "{}", x)`, while
 characters and strings, which are bytes, are written with
 `cout().write_all(..)`. In the unsafe model `cin_unsafe`, `cout_unsafe`, and
-`cerr_unsafe` return raw pointers to thread-local `std::fs::File` values. C++
-streams do not map fully onto `std::fs::File`, so this translation may change in
-the future.
+`cerr_unsafe` return raw pointers to static `std::fs::File` values. C++ streams
+do not map fully onto `std::fs::File`, so this translation may change in the
+future.
 
 ## Formatting
 
@@ -94,7 +94,7 @@ descriptor when dropped, and a `BorrowedFd` grants temporary access to one. C
 has no such distinction: a descriptor is a plain `int`, mixed freely with
 integer arithmetic, so the translator cannot tell which `int` values are
 descriptors. The refcount model therefore leaves descriptors as integers in the
-translated program and keeps the ownership in one place, the thread-local
+translated program and keeps the ownership in one place, the static
 `FdRegistry`, a table from each integer to the open descriptor it names.
 
 The registry follows the descriptor's life. When a rule opens a file,

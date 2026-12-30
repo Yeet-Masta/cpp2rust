@@ -167,6 +167,8 @@ public:
 
   virtual bool VisitDecayedType(clang::DecayedType *type);
 
+  bool VisitAtomicType(clang::AtomicType *type);
+
   virtual bool VisitTypedefType(clang::TypedefType *type);
 
   virtual bool VisitUsingType(clang::UsingType *type);
@@ -216,10 +218,20 @@ public:
   virtual bool LazyStaticInit() const { return true; }
   virtual std::string ForceGlobalInit(const clang::VarDecl *decl);
 
+  // The type that constructs a static object when it is used first. decl is
+  // null for a temporary.
+  static std::string_view GetLazyStaticType(const clang::VarDecl *decl);
+
+  // A mutable reference to the object.
+  static std::string GetLazyStatic(std::string_view name,
+                                   const clang::VarDecl *decl);
+
   // Returns whether the declaration also destroys decl at the end of its scope.
   bool ConvertVarDecl(clang::VarDecl *decl);
 
-  virtual void EmitHoistedInArmAssignment(clang::VarDecl *decl);
+  void EmitHoistedInArmAssignment(clang::VarDecl *decl);
+  // Assigns the value of an initializer to a variable.
+  virtual void EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init);
 
   void ConvertVarDeclInitializer(clang::VarDecl *decl);
 
@@ -367,7 +379,10 @@ public:
 
   bool TemporaryNeedsDestructor(clang::QualType type) const;
 
-  virtual std::string StaticDestructorCall(std::string_view name);
+  // An expression that destroys the static object of the name, for a variable
+  // or, if decl is null, a temporary.
+  virtual std::string StaticDestructorCall(std::string_view name,
+                                           const clang::VarDecl *decl);
 
   void EmitScopedDestructor(const clang::VarDecl *decl);
 
@@ -1027,6 +1042,30 @@ public:
 
   virtual bool VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr);
 
+  virtual bool VisitAtomicExpr(clang::AtomicExpr *expr);
+
+  bool ConvertAtomicBuiltin(clang::CallExpr *expr);
+  std::string GetAtomicFunction(std::string_view name) const;
+  std::string ConvertAtomicPointer(clang::Expr *expr, bool is_object = false);
+  std::string ConvertAtomicOperand(clang::Expr *expr,
+                                   clang::QualType type = {});
+
+  // Convert the operators on the lvalues of _Atomic types.
+  void ConvertAtomicAssignment(clang::BinaryOperator *expr);
+  bool ConvertAtomicIncAndDec(clang::UnaryOperator *expr);
+
+  // The value of __v, the object, after op with __a, the operand. The offset of
+  // a pointer is in objects if it is scaled.
+  std::string GetAtomicUpdate(llvm::StringRef op, clang::QualType type,
+                              bool scaled);
+  void EmitAtomicUpdate(std::string_view ptr, clang::QualType type,
+                        std::string_view operand, std::string_view value,
+                        bool returns_new);
+  void EmitAtomicCompareExchange(std::string_view ptr,
+                                 std::string_view expected,
+                                 std::string_view desired,
+                                 clang::QualType type);
+
   virtual bool VisitPredefinedExpr(clang::PredefinedExpr *expr);
 
   virtual bool VisitClassTemplateDecl(clang::ClassTemplateDecl *decl);
@@ -1035,6 +1074,9 @@ public:
       clang::ClassTemplateSpecializationDecl *) {
     return true;
   }
+
+  // The enumerators are referred to by the enumeration.
+  bool TraverseUsingEnumDecl(clang::UsingEnumDecl *) { return true; }
 
   bool TraverseExplicitInstantiationDecl(clang::ExplicitInstantiationDecl *) {
     return true;
@@ -1105,8 +1147,6 @@ protected:
       PushDelim<token::kOpenCurlyBracket, token::kCloseCurlyBracket>;
   using PushParen = PushDelim<token::kOpenParen, token::kCloseParen>;
   using PushBracket = PushDelim<token::kOpenBracket, token::kCloseBracket>;
-  using PushLazyType = PushDelim<token::kLazyCellType, token::kGt>;
-  using PushLazyInit = PushDelim<token::kLazyCellNew, token::kCloseParen>;
 
   template <typename T>
   inline std::string

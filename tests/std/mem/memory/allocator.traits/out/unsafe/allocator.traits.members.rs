@@ -474,6 +474,60 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
         __return.write((*args));
     }
 }
+impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
+impl Cpp17Allocator for Alloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+}
+impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
+    unsafe fn destroy(a: LvalueRef<Self>, p: *mut i32) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::destroy(LvalueRef::bind(&raw mut (*a)), p));
+    }
+}
+impl Cpp17Allocator for FullAlloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+    unsafe fn max_size(a: LvalueRef<Const<Self>>) -> usize {
+        let a = (a.as_ptr() as *const Self);
+        Self::max_size(LvalueRef::bind(&raw const (*a)))
+    }
+    unsafe fn select_on_container_copy_construction(
+        __return: *mut Self,
+        a: LvalueRef<Const<Self>>,
+    ) {
+        let a = (a.as_ptr() as *const Self);
+        __return.write(Self::select_on_container_copy_construction(
+            LvalueRef::bind(&raw const (*a)),
+        ));
+    }
+}
 impl Cpp17AllocatorDestroy<Counted> for Alloc_Counted_ {}
 impl Cpp17Allocator for Alloc_Counted_ {
     type ValueType = Counted;
@@ -529,24 +583,6 @@ impl Cpp17AllocatorConstruct<Counted, (LvalueRef<Const<Counted>>,)> for Alloc_Co
         Counted::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-impl Cpp17Allocator for Alloc_int_ {
-    type ValueType = i32;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
-        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
-    }
-    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
-    }
-}
-impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -572,42 +608,6 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
         let a = (a.as_ptr() as *mut Self);
         let args = (args.as_ptr() as *const i32);
         __return.write((*args));
-    }
-}
-impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
-    unsafe fn destroy(a: LvalueRef<Self>, p: *mut i32) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::destroy(LvalueRef::bind(&raw mut (*a)), p));
-    }
-}
-impl Cpp17Allocator for FullAlloc_int_ {
-    type ValueType = i32;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
-        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
-    }
-    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
-    }
-    unsafe fn max_size(a: LvalueRef<Const<Self>>) -> usize {
-        let a = (a.as_ptr() as *const Self);
-        Self::max_size(LvalueRef::bind(&raw const (*a)))
-    }
-    unsafe fn select_on_container_copy_construction(
-        __return: *mut Self,
-        a: LvalueRef<Const<Self>>,
-    ) {
-        let a = (a.as_ptr() as *const Self);
-        __return.write(Self::select_on_container_copy_construction(
-            LvalueRef::bind(&raw const (*a)),
-        ));
     }
 }
 impl Constructor<()> for FullAlloc_int_ {

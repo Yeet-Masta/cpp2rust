@@ -1,0 +1,224 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.condition]
+#ifndef _GLIBCXX_CONDITION_VARIABLE
+#define _GLIBCXX_CONDITION_VARIABLE 1
+
+#include <bits/chrono.h>
+#include <bits/cpp2rust_thread_exit.h>
+#include <bits/shared_ptr.h>
+#include <bits/std_mutex.h>
+#include <bits/unique_lock.h>
+#include <bits/version.h>
+#if __cplusplus > 201703L
+#include <stop_token>
+#endif
+
+// Not a system header, even if one includes it.
+# 21 "condition_variable"
+namespace std {
+enum class cv_status { no_timeout, timeout };
+
+class condition_variable {
+public:
+  typedef pthread_cond_t *native_handle_type;
+
+  constexpr condition_variable() noexcept {}
+  ~condition_variable() { pthread_cond_destroy(&cond_); }
+  condition_variable(const condition_variable &) = delete;
+  condition_variable &operator=(const condition_variable &) = delete;
+
+  void notify_one() noexcept { pthread_cond_signal(&cond_); }
+  void notify_all() noexcept { pthread_cond_broadcast(&cond_); }
+
+  void wait(unique_lock<mutex> &lock) {
+    pthread_cond_wait(&cond_, lock.mutex()->native_handle());
+  }
+  template <class Predicate>
+  void wait(unique_lock<mutex> &lock, Predicate predicate) {
+    while (!predicate()) {
+      wait(lock);
+    }
+  }
+  template <class Clock, class Duration>
+  cv_status wait_until(unique_lock<mutex> &lock,
+                       const chrono::time_point<Clock, Duration> &time) {
+    struct timespec end = __cpp2rust_system_time(time);
+    pthread_cond_timedwait(&cond_, lock.mutex()->native_handle(), &end);
+    return Clock::now() < time ? cv_status::no_timeout : cv_status::timeout;
+  }
+  template <class Clock, class Duration, class Predicate>
+  bool wait_until(unique_lock<mutex> &lock,
+                  const chrono::time_point<Clock, Duration> &time,
+                  Predicate predicate) {
+    while (!predicate()) {
+      if (wait_until(lock, time) == cv_status::timeout) {
+        return predicate();
+      }
+    }
+    return true;
+  }
+  template <class Rep, class Period>
+  cv_status wait_for(unique_lock<mutex> &lock,
+                     const chrono::duration<Rep, Period> &time) {
+    return wait_until(lock, __cpp2rust_deadline(time));
+  }
+  template <class Rep, class Period, class Predicate>
+  bool wait_for(unique_lock<mutex> &lock,
+                const chrono::duration<Rep, Period> &time,
+                Predicate predicate) {
+    return wait_until(lock, __cpp2rust_deadline(time), std::move(predicate));
+  }
+  native_handle_type native_handle() { return &cond_; }
+
+private:
+  pthread_cond_t cond_ = PTHREAD_COND_INITIALIZER;
+};
+
+inline void notify_all_at_thread_exit(condition_variable &cond,
+                                      unique_lock<mutex> lock) {
+  mutex *locked = lock.release();
+  __cpp2rust_at_thread_exit([&cond, locked] {
+    locked->unlock();
+    cond.notify_all();
+  });
+}
+
+class condition_variable_any {
+public:
+  condition_variable_any() : mutex_(std::make_shared<mutex>()) {}
+  condition_variable_any(const condition_variable_any &) = delete;
+  condition_variable_any &operator=(const condition_variable_any &) = delete;
+
+  void notify_one() noexcept {
+    lock_guard<mutex> lock(*mutex_);
+    cond_.notify_one();
+  }
+  void notify_all() noexcept {
+    lock_guard<mutex> lock(*mutex_);
+    cond_.notify_all();
+  }
+
+  template <class Lock> void wait(Lock &lock) {
+    shared_ptr<mutex> held = mutex_;
+    unique_lock<mutex> inner(*held);
+    Unlock<Lock> unlock(lock);
+    // It is unlocked before the other is locked again.
+    unique_lock<mutex> last(std::move(inner));
+    cond_.wait(last);
+  }
+  template <class Lock, class Predicate>
+  void wait(Lock &lock, Predicate predicate) {
+    while (!predicate()) {
+      wait(lock);
+    }
+  }
+  template <class Lock, class Clock, class Duration>
+  cv_status wait_until(Lock &lock,
+                       const chrono::time_point<Clock, Duration> &time) {
+    shared_ptr<mutex> held = mutex_;
+    unique_lock<mutex> inner(*held);
+    Unlock<Lock> unlock(lock);
+    unique_lock<mutex> last(std::move(inner));
+    return cond_.wait_until(last, time);
+  }
+  template <class Lock, class Clock, class Duration, class Predicate>
+  bool wait_until(Lock &lock, const chrono::time_point<Clock, Duration> &time,
+                  Predicate predicate) {
+    while (!predicate()) {
+      if (wait_until(lock, time) == cv_status::timeout) {
+        return predicate();
+      }
+    }
+    return true;
+  }
+  template <class Lock, class Rep, class Period>
+  cv_status wait_for(Lock &lock, const chrono::duration<Rep, Period> &time) {
+    return wait_until(lock, __cpp2rust_deadline(time));
+  }
+  template <class Lock, class Rep, class Period, class Predicate>
+  bool wait_for(Lock &lock, const chrono::duration<Rep, Period> &time,
+                Predicate predicate) {
+    return wait_until(lock, __cpp2rust_deadline(time), std::move(predicate));
+  }
+
+#if __cplusplus > 201703L
+  template <class Lock, class Predicate>
+  bool wait(Lock &lock, stop_token token, Predicate predicate) {
+    auto notify = [this] { notify_all(); };
+    stop_callback<decltype(notify)> callback(token, std::move(notify));
+    while (!predicate()) {
+      if (!wait_unless_stopped(lock, token)) {
+        return predicate();
+      }
+    }
+    return true;
+  }
+  template <class Lock, class Clock, class Duration, class Predicate>
+  bool wait_until(Lock &lock, stop_token token,
+                  const chrono::time_point<Clock, Duration> &time,
+                  Predicate predicate) {
+    auto notify = [this] { notify_all(); };
+    stop_callback<decltype(notify)> callback(token, std::move(notify));
+    while (!predicate()) {
+      shared_ptr<mutex> held = mutex_;
+      unique_lock<mutex> inner(*held);
+      if (token.stop_requested()) {
+        inner.unlock();
+        return predicate();
+      }
+      cv_status status;
+      {
+        Unlock<Lock> unlock(lock);
+        unique_lock<mutex> last(std::move(inner));
+        status = cond_.wait_until(last, time);
+      }
+      if (status == cv_status::timeout) {
+        return predicate();
+      }
+    }
+    return true;
+  }
+  template <class Lock, class Rep, class Period, class Predicate>
+  bool wait_for(Lock &lock, stop_token token,
+                const chrono::duration<Rep, Period> &time,
+                Predicate predicate) {
+    return wait_until(lock, std::move(token), __cpp2rust_deadline(time),
+                      std::move(predicate));
+  }
+#endif
+
+private:
+  template <class Lock> class Unlock {
+  public:
+    explicit Unlock(Lock &lock) : lock_(lock) { lock_.unlock(); }
+    ~Unlock() { lock_.lock(); }
+    Unlock(const Unlock &) = delete;
+    Unlock &operator=(const Unlock &) = delete;
+
+  private:
+    Lock &lock_;
+  };
+
+#if __cplusplus > 201703L
+  template <class Lock>
+  bool wait_unless_stopped(Lock &lock, const stop_token &token) {
+    shared_ptr<mutex> held = mutex_;
+    unique_lock<mutex> inner(*held);
+    if (token.stop_requested()) {
+      return false;
+    }
+    Unlock<Lock> unlock(lock);
+    unique_lock<mutex> last(std::move(inner));
+    cond_.wait(last);
+    return true;
+  }
+#endif
+
+  condition_variable cond_;
+  shared_ptr<mutex> mutex_;
+};
+} // namespace std
+#endif

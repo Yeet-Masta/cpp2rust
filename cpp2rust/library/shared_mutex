@@ -1,0 +1,165 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.sharedmutex]
+#ifndef _GLIBCXX_SHARED_MUTEX
+#define _GLIBCXX_SHARED_MUTEX 1
+
+#include <bits/chrono.h>
+#include <bits/std_mutex.h>
+#include <bits/unique_lock.h>
+#include <bits/version.h>
+
+// Not a system header, even if one includes it.
+# 16 "shared_mutex"
+namespace std {
+class shared_mutex {
+public:
+  typedef pthread_rwlock_t *native_handle_type;
+
+  shared_mutex() {}
+  ~shared_mutex() { pthread_rwlock_destroy(&lock_); }
+  shared_mutex(const shared_mutex &) = delete;
+  shared_mutex &operator=(const shared_mutex &) = delete;
+
+  void lock() { __cpp2rust_check_thread(pthread_rwlock_wrlock(&lock_)); }
+  bool try_lock() { return pthread_rwlock_trywrlock(&lock_) == 0; }
+  void unlock() { pthread_rwlock_unlock(&lock_); }
+  void lock_shared() { __cpp2rust_check_thread(pthread_rwlock_rdlock(&lock_)); }
+  bool try_lock_shared() { return pthread_rwlock_tryrdlock(&lock_) == 0; }
+  void unlock_shared() { pthread_rwlock_unlock(&lock_); }
+  native_handle_type native_handle() { return &lock_; }
+
+private:
+  pthread_rwlock_t lock_ = PTHREAD_RWLOCK_INITIALIZER;
+};
+
+class shared_timed_mutex : public shared_mutex {
+public:
+  template <class Rep, class Period>
+  bool try_lock_for(const chrono::duration<Rep, Period> &time) {
+    return try_lock_until(__cpp2rust_deadline(time));
+  }
+  template <class Clock, class Duration>
+  bool try_lock_until(const chrono::time_point<Clock, Duration> &time) {
+    do {
+      struct timespec end = __cpp2rust_system_time(time);
+      if (pthread_rwlock_timedwrlock(native_handle(), &end) == 0) {
+        return true;
+      }
+    } while (Clock::now() < time);
+    return false;
+  }
+  template <class Rep, class Period>
+  bool try_lock_shared_for(const chrono::duration<Rep, Period> &time) {
+    return try_lock_shared_until(__cpp2rust_deadline(time));
+  }
+  template <class Clock, class Duration>
+  bool try_lock_shared_until(const chrono::time_point<Clock, Duration> &time) {
+    do {
+      struct timespec end = __cpp2rust_system_time(time);
+      if (pthread_rwlock_timedrdlock(native_handle(), &end) == 0) {
+        return true;
+      }
+    } while (Clock::now() < time);
+    return false;
+  }
+};
+
+template <class Mutex> class shared_lock {
+public:
+  typedef Mutex mutex_type;
+
+  shared_lock() noexcept : mutex_(nullptr), owns_(false) {}
+  explicit shared_lock(Mutex &mutex) : mutex_(&mutex), owns_(false) { lock(); }
+  shared_lock(Mutex &mutex, defer_lock_t) noexcept
+      : mutex_(&mutex), owns_(false) {}
+  shared_lock(Mutex &mutex, try_to_lock_t)
+      : mutex_(&mutex), owns_(mutex.try_lock_shared()) {}
+  shared_lock(Mutex &mutex, adopt_lock_t) noexcept
+      : mutex_(&mutex), owns_(true) {}
+  template <class Clock, class Duration>
+  shared_lock(Mutex &mutex, const chrono::time_point<Clock, Duration> &time)
+      : mutex_(&mutex), owns_(mutex.try_lock_shared_until(time)) {}
+  template <class Rep, class Period>
+  shared_lock(Mutex &mutex, const chrono::duration<Rep, Period> &time)
+      : mutex_(&mutex), owns_(mutex.try_lock_shared_for(time)) {}
+  shared_lock(shared_lock &&other) noexcept
+      : mutex_(other.mutex_), owns_(other.owns_) {
+    other.mutex_ = nullptr;
+    other.owns_ = false;
+  }
+  ~shared_lock() {
+    if (owns_) {
+      mutex_->unlock_shared();
+    }
+  }
+  shared_lock &operator=(shared_lock &&other) noexcept {
+    shared_lock(std::move(other)).swap(*this);
+    return *this;
+  }
+
+  void lock() {
+    check();
+    mutex_->lock_shared();
+    owns_ = true;
+  }
+  bool try_lock() {
+    check();
+    owns_ = mutex_->try_lock_shared();
+    return owns_;
+  }
+  template <class Rep, class Period>
+  bool try_lock_for(const chrono::duration<Rep, Period> &time) {
+    check();
+    owns_ = mutex_->try_lock_shared_for(time);
+    return owns_;
+  }
+  template <class Clock, class Duration>
+  bool try_lock_until(const chrono::time_point<Clock, Duration> &time) {
+    check();
+    owns_ = mutex_->try_lock_shared_until(time);
+    return owns_;
+  }
+  void unlock() {
+    if (!owns_) {
+      __cpp2rust_check_thread(EPERM);
+    }
+    mutex_->unlock_shared();
+    owns_ = false;
+  }
+
+  void swap(shared_lock &other) noexcept {
+    std::swap(mutex_, other.mutex_);
+    std::swap(owns_, other.owns_);
+  }
+  Mutex *release() noexcept {
+    Mutex *mutex = mutex_;
+    mutex_ = nullptr;
+    owns_ = false;
+    return mutex;
+  }
+  bool owns_lock() const noexcept { return owns_; }
+  explicit operator bool() const noexcept { return owns_; }
+  Mutex *mutex() const noexcept { return mutex_; }
+
+private:
+  void check() const {
+    if (mutex_ == nullptr) {
+      __cpp2rust_check_thread(EPERM);
+    }
+    if (owns_) {
+      __cpp2rust_check_thread(EDEADLK);
+    }
+  }
+
+  Mutex *mutex_;
+  bool owns_;
+};
+template <class Mutex>
+void swap(shared_lock<Mutex> &a, shared_lock<Mutex> &b) noexcept {
+  a.swap(b);
+}
+} // namespace std
+#endif

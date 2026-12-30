@@ -250,6 +250,9 @@ private:
     if (const auto *array = ctx_.getAsArrayType(type)) {
       return AddType(array->getElementType());
     }
+    if (const auto *atomic = type->getAs<clang::AtomicType>()) {
+      return AddType(atomic->getValueType());
+    }
     if (const auto *vector = type->getAs<clang::VectorType>()) {
       return AddType(vector->getElementType());
     }
@@ -1217,9 +1220,8 @@ public:
       if (auto *op = llvm::dyn_cast<clang::CXXOperatorCallExpr>(call);
           op && (op->getOperator() == clang::OO_LessLess ||
                  op->getOperator() == clang::OO_GreaterGreater)) {
-        for (auto *arg : call->arguments()) {
-          kept_.insert(arg->IgnoreParenImpCasts());
-        }
+        kept_.insert(
+            call->getArg(call->getNumArgs() - 1)->IgnoreParenImpCasts());
       }
     }
     for (auto &child : stmt->children()) {
@@ -1783,6 +1785,9 @@ private:
       }
       clang::Sema::SFINAETrap trap(sema_);
       auto *definition = sema_.InstantiateFunctionDeclaration(tmpl, args, loc);
+      if (definition && definition->getReturnType()->isUndeducedType()) {
+        sema_.DeduceReturnType(definition, loc);
+      }
       if (!definition || trap.hasErrorOccurred() ||
           !ctx_.hasSameFunctionTypeIgnoringExceptionSpec(definition->getType(),
                                                          callee->getType())) {

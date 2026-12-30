@@ -35,6 +35,7 @@
 #include "converter/printer.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
+#include "converter/threads.h"
 
 namespace cpp2rust {
 std::unordered_map<std::string, std::string> Converter::inner_structs_;
@@ -116,8 +117,27 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
 }
 
 std::string Converter::ForceGlobalInit(const clang::VarDecl *decl) {
-  return std::format("std::cell::LazyCell::force(&*&raw const {});",
-                     GetNamedDeclAsString(decl));
+  auto name = GetNamedDeclAsString(decl);
+  return UsesThreads()
+             ? GetLazyStatic(name, decl) + ";"
+             : std::format("std::cell::LazyCell::force(&*&raw const {});",
+                           name);
+}
+
+std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
+  if (IsThreadLocal(decl)) {
+    return "libcc2rs::LazyThreadLocal";
+  }
+  return UsesThreads() ? "libcc2rs::LazyStatic" : "std::cell::LazyCell";
+}
+
+std::string Converter::GetLazyStatic(std::string_view name,
+                                     const clang::VarDecl *decl) {
+  return UsesThreads()
+             ? std::format("{}::get(&raw mut {})", GetLazyStaticType(decl),
+                           name)
+             : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
+                           name);
 }
 
 void Converter::EmitGlobalInits(Model model, std::string &out) {
@@ -429,17 +449,18 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                               : TemporaryValue(init, bound_type);
     std::string static_mut = *keyword_mut_ ? "mut " : "";
     if (is_static && type.isDestructedType()) {
-      value = std::format("{{ let __static: {} = {}; "
-                          "libcc2rs::register_static_destructor(|| {}); "
-                          "__static }}",
-                          storage_type, value, StaticDestructorCall(name));
+      value =
+          std::format("{{ let __static: {} = {}; "
+                      "libcc2rs::register_static_destructor(|| {}); "
+                      "__static }}",
+                      storage_type, value, StaticDestructorCall(name, nullptr));
     }
     if (is_static && LazyStaticInit()) {
-      *declarations += std::format(
-          "static mut {} : {}{}> = {} unsafe {{ {} }});", name,
-          token::kLazyCellType, storage_type, token::kLazyCellNew, value);
-      temporary.ref = std::format(
-          "std::cell::LazyCell::force_mut(&mut *&raw mut {})", name);
+      *declarations +=
+          std::format("static mut {} : {}<{}> = {}::new(|| unsafe {{ {} }});",
+                      name, GetLazyStaticType(nullptr), storage_type,
+                      GetLazyStaticType(nullptr), value);
+      temporary.ref = GetLazyStatic(name, nullptr);
       borrows_ = outer_borrows;
       return temporary;
     }
@@ -1225,7 +1246,9 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
     StrCat(AccessSpecifierAsString(decl->getAccess()), keyword::kStatic,
            keyword_mut_);
     ENSURE(decl_ids_.insert(GetID(decl)).second);
-    global_inits_.push_back(ForceGlobalInit(decl));
+    if (!IsThreadLocal(decl)) {
+      global_inits_.push_back(ForceGlobalInit(decl));
+    }
   } else if (decl->isStaticLocal()) {
     if (!globals_.insert(name).second) {
       return false;
@@ -1244,9 +1267,13 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
     StrCat(GetParameterObjectType(decl->getType()));
     return true;
   }
-  {
-    PushLazyType lazy(*this, IsGlobalVar(decl) && LazyStaticInit());
-    Convert(qual_type);
+  bool is_lazy = IsGlobalVar(decl) && LazyStaticInit();
+  if (is_lazy) {
+    StrCat(GetLazyStaticType(decl), token::kLt);
+  }
+  Convert(qual_type);
+  if (is_lazy) {
+    StrCat(token::kGt);
   }
   return true;
 }
@@ -1275,9 +1302,9 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
     StrCat(ConvertVarDefaultInit(decl));
   }
   if (registers_destructor) {
-    StrCat(std::format(
-        "; libcc2rs::register_static_destructor(|| {}); __static }}",
-        StaticDestructorCall(GetNamedDeclAsString(decl))));
+    StrCat(std::format("; libcc2rs::register_{}_destructor(|| {}); __static }}",
+                       IsThreadLocal(decl) ? "thread" : "static",
+                       StaticDestructorCall(GetNamedDeclAsString(decl), decl)));
   }
   if (!declarations.empty()) {
     rs_code_->insert(start, "{ " + declarations);
@@ -1286,15 +1313,17 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
 }
 
 void Converter::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
-  if (!decl->hasInit()) {
-    return;
+  if (decl->hasInit()) {
+    EmitVarAssignment(decl, decl->getInit());
   }
+}
+
+void Converter::EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init) {
   StrCat(GetNamedDeclAsString(decl), token::kAssign);
   ScopedValue extending(extending_decl_, decl);
   ScopedValue constant(constant_evaluated_,
-                       HasConstantEvaluatedInit(ctx_, decl));
-  ConvertFullExpression(
-      [&] { ConvertVarInit(decl->getType(), decl->getInit()); });
+                       decl->hasInit() && HasConstantEvaluatedInit(ctx_, decl));
+  ConvertFullExpression([&] { ConvertVarInit(decl->getType(), init); });
   StrCat(token::kSemiColon);
 }
 
@@ -1355,10 +1384,17 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
   {
-    PushLazyInit lazy(*this, LazyStaticInit());
+    if (LazyStaticInit()) {
+      StrCat(GetLazyStaticType(decl), "::new(||");
+    }
     StrCat(keyword_unsafe_);
-    PushBrace push(*this);
-    ConvertVarDeclInitializer(decl);
+    {
+      PushBrace push(*this);
+      ConvertVarDeclInitializer(decl);
+    }
+    if (LazyStaticInit()) {
+      StrCat(token::kCloseParen);
+    }
   }
   StrCat(token::kSemiColon);
 }
@@ -1416,10 +1452,10 @@ bool Converter::TemporaryNeedsDestructor(clang::QualType type) const {
   return TypeNeedsDestruction(type);
 }
 
-std::string Converter::StaticDestructorCall(std::string_view name) {
-  return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue("
-                     "std::cell::LazyCell::force_mut(&mut *&raw mut {})))",
-                     name);
+std::string Converter::StaticDestructorCall(std::string_view name,
+                                            const clang::VarDecl *decl) {
+  return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}))",
+                     GetLazyStatic(name, decl));
 }
 
 void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
@@ -2386,6 +2422,9 @@ bool Converter::VisitCompoundStmt(clang::CompoundStmt *stmt) {
 
 bool Converter::VisitDeclStmt(clang::DeclStmt *stmt) {
   for (auto *decl : stmt->decls()) {
+    if (clang::isa<clang::UsingEnumDecl>(decl)) {
+      continue;
+    }
     auto *var = clang::dyn_cast<clang::VarDecl>(decl);
     if (clang::isa<clang::TagDecl>(decl) || (var && var->isStaticLocal())) {
       Buffer buf(*this);
@@ -3110,7 +3149,7 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
       ConvertInBlockStorage(expr)) {
     return false;
   }
-  if (ConvertSpecialCall(expr)) {
+  if (ConvertSpecialCall(expr) || ConvertAtomicBuiltin(expr)) {
     return false;
   }
   std::optional<TempMaterializationCtx> temps;
@@ -4292,6 +4331,11 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       EmitConstant(*value, type);
       break;
     }
+    if (sub_expr->getType()->isAtomicType()) {
+      EmitFresh(std::format("{}({})", GetAtomicFunction("load"),
+                            ConvertAtomicPointer(sub_expr, true)));
+      break;
+    }
     Convert(sub_expr);
     // The value may have been copied out already.
     if (!isFresh()) {
@@ -4602,6 +4646,19 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
     return false;
   }
 
+  if (expr->isAssignmentOp() && expr->getLHS()->getType()->isAtomicType()) {
+    ConvertAtomicAssignment(expr);
+    return false;
+  }
+
+  if (expr->isAssignmentOp() && expr->getLHS()->getType()->isArrayType()) {
+    // The object of a compound literal.
+    auto *ref = clang::cast<clang::DeclRefExpr>(expr->getLHS());
+    EmitVarAssignment(clang::cast<clang::VarDecl>(ref->getDecl()),
+                      expr->getRHS());
+    return false;
+  }
+
   if (expr->isAssignmentOp() && isAddrOf()) {
     ConvertAssignmentRef(expr);
     return false;
@@ -4889,7 +4946,7 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
 
     // A block evaluates to a value, so the object that the right operand
     // designates is reached through a new pointer to it.
-    if (isLValue() && !isRValue()) {
+    if (isLValue() && !isRValue() && expr->isGLValue()) {
       EmitPointee(
           std::format("({{ {}; {} }})", effect, MakeFresh(ConvertPointer(rhs))),
           rhs->getType(), /*fresh=*/true);
@@ -4901,7 +4958,7 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
     }
     PushBrace brace(*this);
     StrCat(effect, token::kSemiColon);
-    if (isRValue()) {
+    if (isRValue() || (isLValue() && !expr->isGLValue())) {
       StrCat(ConvertFreshRValue(rhs));
     } else if (isAddrOf()) {
       StrCat(MakeFresh(ToString(rhs)));
@@ -5102,7 +5159,7 @@ bool Converter::IsReferenceType(const clang::Expr *expr) const {
 }
 
 bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
-  if (ConvertBitFieldIncAndDec(expr)) {
+  if (ConvertBitFieldIncAndDec(expr) || ConvertAtomicIncAndDec(expr)) {
     return true;
   }
   const char *method = GetIncDecMethod(expr->getOpcode());
@@ -5334,6 +5391,14 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
   }
 
   if (auto enum_constant = clang::dyn_cast<clang::EnumConstantDecl>(decl)) {
+    auto *type = llvm::cast<clang::EnumDecl>(enum_constant->getDeclContext());
+    if (!type->getIdentifier() && !IsUserDefinedDecl(type)) {
+      // Such as PTHREAD_MUTEX_RECURSIVE.
+      return std::format(
+          "({}_{})", llvm::toString(enum_constant->getInitVal(), 10),
+          ToString(expr->getType()->isEnumeralType() ? type->getIntegerType()
+                                                     : expr->getType()));
+    }
     auto name = EnumeratorName(enum_constant);
     if (!expr->getType()->isEnumeralType()) {
       return std::format("({} as i32)", name);
@@ -5347,8 +5412,7 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
   }
   if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
       var && IsGlobalVar(var) && LazyStaticInit()) {
-    return std::format("(*std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
-                       GetNamedDeclAsString(decl));
+    return std::format("(*{})", GetLazyStatic(GetNamedDeclAsString(decl), var));
   }
 
   return GetNamedDeclAsString(decl);
@@ -5878,6 +5942,24 @@ void Converter::ConvertScalarInitList(clang::InitListExpr *expr) {
   }
 }
 
+namespace {
+// Whether all the scalars that the list initializes are zero.
+bool IsZeroInitList(const clang::InitListExpr *list, clang::ASTContext &ctx) {
+  return llvm::all_of(list->inits(), [&](const clang::Expr *init) {
+    init = init->IgnoreParenImpCasts();
+    if (auto *inner = clang::dyn_cast<clang::InitListExpr>(init)) {
+      return IsZeroInitList(inner, ctx);
+    }
+    if (clang::isa<clang::ImplicitValueInitExpr>(init)) {
+      return true;
+    }
+    clang::Expr::EvalResult value;
+    return !init->isValueDependent() && init->EvaluateAsRValue(value, ctx) &&
+           value.Val.isInt() && value.Val.getInt() == 0;
+  });
+}
+} // namespace
+
 void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
                                       bool is_empty) {
   auto qual_type = expr->getType();
@@ -5895,6 +5977,13 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
 
   const auto *record = qual_type->getAsRecordDecl();
   if (!IsUserDefinedDecl(record)) {
+    // The fields of an opaque type, such as pthread_mutex_t, have no rule.
+    if (!cxx || cxx->isCLike()) {
+      if (IsZeroInitList(expr, ctx_)) {
+        StrCat(GetDefaultAsString(qual_type));
+        return;
+      }
+    }
     ConvertLibraryRecordInitList(expr);
     return;
   }
@@ -7045,6 +7134,7 @@ std::string Converter::GetArrayDefaultAsString(clang::QualType qual_type) {
 }
 
 std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
+  qual_type = GetAtomicValueType(qual_type);
   if (auto lambda = AsLambdaClass(qual_type);
       lambda && lambda->captures().empty()) {
     Buffer buf(*this);
@@ -7225,6 +7315,7 @@ std::string Converter::GetUnsafeTypeAsString(clang::QualType qual_type) const {
 }
 
 void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
+  qual_type = GetAtomicValueType(qual_type);
   // The temporaries of the initializer of a reference end after the
   // reference is made to the object, which outlives them.
   if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr);

@@ -1,0 +1,432 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The threads of the refcount model. Its objects aren't thread-safe, so only
+// one thread of the program runs at a time: the others wait for their turn. A
+// thread gives its turn to the next when it waits for another, or for a system
+// call that blocks. Since C++ has no data races, a program can't tell.
+
+use std::any::Any;
+use std::cell::{Cell, RefCell, UnsafeCell};
+use std::collections::BTreeMap;
+use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Condvar, Mutex, MutexGuard, Once, PoisonError};
+use std::time::Instant;
+
+struct Turns {
+    // Each thread that waits for its turn takes the next number.
+    next: u64,
+    current: u64,
+    // Counts what a waiting thread may be waiting for.
+    events: u64,
+    next_id: u64,
+}
+
+static TURNS: Mutex<Turns> = Mutex::new(Turns {
+    // The main thread has the turn from the start.
+    next: 1,
+    current: 0,
+    events: 0,
+    next_id: 2,
+});
+static CHANGED: Condvar = Condvar::new();
+
+// Whether there has been more than one thread.
+static THREADED: AtomicBool = AtomicBool::new(false);
+
+const MAIN_THREAD: u64 = 1;
+
+thread_local! {
+    static THREAD_ID: Cell<u64> = const { Cell::new(MAIN_THREAD) };
+    static HAS_TURN: Cell<bool> = const { Cell::new(true) };
+}
+
+fn turns() -> MutexGuard<'static, Turns> {
+    TURNS.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+fn is_threaded() -> bool {
+    THREADED.load(Ordering::Relaxed)
+}
+
+fn wait_for_turn(mut turns: MutexGuard<'static, Turns>) {
+    let number = turns.next;
+    turns.next += 1;
+    while turns.current != number {
+        turns = CHANGED.wait(turns).unwrap_or_else(PoisonError::into_inner);
+    }
+    HAS_TURN.set(true);
+}
+
+fn end_turn(turns: &mut Turns) {
+    HAS_TURN.set(false);
+    turns.current += 1;
+    CHANGED.notify_all();
+}
+
+/// The number of the thread of the program that runs, which isn't 0.
+pub fn thread_id() -> u64 {
+    THREAD_ID.get()
+}
+
+/// Lets the threads that wait for their turn run.
+pub fn yield_turn() {
+    if !is_threaded() {
+        return;
+    }
+    let mut turns = turns();
+    if turns.next == turns.current + 1 {
+        // Others may be about to wait for a turn.
+        drop(turns);
+        std::thread::yield_now();
+        return;
+    }
+    end_turn(&mut turns);
+    wait_for_turn(turns);
+}
+
+/// Runs f, which may block but not use the objects of the program, while other
+/// threads run.
+pub fn without_turn<R>(f: impl FnOnce() -> R) -> R {
+    if !is_threaded() {
+        return f();
+    }
+    end_turn(&mut turns());
+    let result = f();
+    wait_for_turn(turns());
+    result
+}
+
+/// Tells the threads that wait in wait_until that what they wait for may have
+/// happened.
+pub fn notify_threads() {
+    if is_threaded() {
+        turns().events += 1;
+        CHANGED.notify_all();
+    }
+}
+
+/// Waits until the condition holds, and returns whether it does before the
+/// deadline, if there is one.
+pub fn wait_until(deadline: Option<Instant>, mut condition: impl FnMut() -> bool) -> bool {
+    loop {
+        if condition() {
+            return true;
+        }
+        let timeout = match deadline {
+            Some(deadline) => match deadline.checked_duration_since(Instant::now()) {
+                Some(timeout) if !timeout.is_zero() => Some(timeout),
+                _ => return false,
+            },
+            None => None,
+        };
+        let mut turns = turns();
+        let events = turns.events;
+        end_turn(&mut turns);
+        let unchanged = |turns: &mut Turns| turns.events == events;
+        let turns = match timeout {
+            Some(timeout) => {
+                CHANGED
+                    .wait_timeout_while(turns, timeout, unchanged)
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .0
+            }
+            None => CHANGED
+                .wait_while(turns, unchanged)
+                .unwrap_or_else(PoisonError::into_inner),
+        };
+        wait_for_turn(turns);
+    }
+}
+
+// What pthread_exit unwinds the thread with.
+struct ThreadExit;
+
+/// Ends the thread that runs, after its destructors.
+pub fn exit_thread() -> ! {
+    resume_unwind(Box::new(ThreadExit))
+}
+
+/// Runs f, the main function of a thread, and returns its result, unless it
+/// ends with exit_thread. A thread that panics ends the program.
+pub fn run_thread<R>(f: impl FnOnce() -> R) -> Option<R> {
+    match catch_unwind(AssertUnwindSafe(f)) {
+        Ok(result) => Some(result),
+        Err(payload) if (*payload).is::<ThreadExit>() => None,
+        Err(_) => std::process::exit(101),
+    }
+}
+
+struct AssertSend<T>(T);
+
+// SAFETY: the threads take turns, which orders their accesses.
+unsafe impl<T> Send for AssertSend<T> {}
+
+/// Starts a thread that runs f, and returns its number, or None if there can't
+/// be another.
+pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
+    let id = {
+        let mut turns = turns();
+        turns.next_id += 1;
+        turns.next_id - 1
+    };
+    THREADED.store(true, Ordering::Relaxed);
+    let f = AssertSend(f);
+    let spawned = std::thread::Builder::new().spawn(move || {
+        let f = f;
+        THREAD_ID.set(id);
+        HAS_TURN.set(false);
+        wait_for_turn(turns());
+        (f.0)();
+        run_thread_destructors();
+        destroy_thread_objects(id);
+        let mut turns = turns();
+        turns.events += 1;
+        end_turn(&mut turns);
+    });
+    spawned.ok().map(|_| id)
+}
+
+/// A static object that the threads of the program share, constructed when it
+/// is used first. See shared_static!.
+pub struct SharedStatic<T: 'static> {
+    init: fn() -> T,
+    value: UnsafeCell<Option<Box<T>>>,
+    // The thread that constructs it, or 0.
+    initializing: UnsafeCell<u64>,
+}
+
+// SAFETY: only the thread that has the turn uses the object.
+unsafe impl<T> Sync for SharedStatic<T> {}
+
+impl<T: 'static> SharedStatic<T> {
+    pub const fn new(init: fn() -> T) -> Self {
+        SharedStatic {
+            init,
+            value: UnsafeCell::new(None),
+            initializing: UnsafeCell::new(0),
+        }
+    }
+
+    pub fn with<R>(&'static self, f: impl FnOnce(&T) -> R) -> R {
+        assert!(HAS_TURN.get(), "a thread uses an object out of its turn");
+        if unsafe { (*self.value.get()).is_none() } {
+            self.initialize();
+        }
+        f(unsafe { (*self.value.get()).as_ref().unwrap_unchecked() })
+    }
+}
+
+impl<T: 'static> SharedStatic<T> {
+    #[cold]
+    fn initialize(&'static self) {
+        // Other threads run while the initializer waits for something.
+        let is_ready = || unsafe {
+            (*self.value.get()).is_some() || [0, thread_id()].contains(&*self.initializing.get())
+        };
+        if !is_ready() {
+            wait_until(None, is_ready);
+        }
+        if unsafe { (*self.value.get()).is_some() } {
+            return;
+        }
+        unsafe { *self.initializing.get() = thread_id() };
+        // If the initializer throws, the next use calls it again.
+        struct End(*mut u64);
+        impl Drop for End {
+            fn drop(&mut self) {
+                unsafe { *self.0 = 0 };
+                notify_threads();
+            }
+        }
+        let _end = End(self.initializing.get());
+        let value = Box::new((self.init)());
+        unsafe { *self.value.get() = Some(value) };
+    }
+}
+
+impl<T: 'static> SharedStatic<RefCell<T>> {
+    pub fn with_borrow<R>(&'static self, f: impl FnOnce(&T) -> R) -> R {
+        self.with(|value| f(&value.borrow()))
+    }
+
+    pub fn with_borrow_mut<R>(&'static self, f: impl FnOnce(&mut T) -> R) -> R {
+        self.with(|value| f(&mut value.borrow_mut()))
+    }
+
+    pub fn take(&'static self) -> T
+    where
+        T: Default,
+    {
+        self.with(RefCell::take)
+    }
+}
+
+type ThreadObjects = BTreeMap<(u64, usize), Box<dyn Any>>;
+
+static THREAD_OBJECTS: SharedStatic<UnsafeCell<ThreadObjects>> =
+    SharedStatic::new(UnsafeCell::default);
+
+fn with_thread_objects<R>(f: impl FnOnce(&mut ThreadObjects) -> R) -> R {
+    // SAFETY: f doesn't call this function.
+    THREAD_OBJECTS.with(|objects| f(unsafe { &mut *objects.get() }))
+}
+
+fn destroy_thread_objects(id: u64) {
+    loop {
+        // The destructor of an object may use another.
+        let object = with_thread_objects(|objects| {
+            let key = *objects.range((id, 0)..=(id, usize::MAX)).next_back()?.0;
+            objects.remove(&key)
+        });
+        if object.is_none() {
+            return;
+        }
+    }
+}
+
+/// A thread_local object of the program, which is destroyed while the thread
+/// has the turn. See thread_static!.
+pub struct ThreadStatic<T: 'static> {
+    init: fn() -> T,
+    // A static of a type without a size may have the address of another.
+    _address: u8,
+}
+
+impl<T: 'static> ThreadStatic<T> {
+    pub const fn new(init: fn() -> T) -> Self {
+        ThreadStatic { init, _address: 0 }
+    }
+
+    pub fn with<R>(&'static self, f: impl FnOnce(&T) -> R) -> R {
+        let key = (thread_id(), self as *const Self as usize);
+        let find = || {
+            with_thread_objects(|objects| {
+                objects.get(&key).map(|object| {
+                    let object: *const dyn Any = &**object;
+                    object.cast::<T>()
+                })
+            })
+        };
+        let object = find().unwrap_or_else(|| {
+            let value = Box::new((self.init)());
+            with_thread_objects(|objects| objects.insert(key, value));
+            find().unwrap()
+        });
+        // SAFETY: the object is in a box until the thread ends.
+        f(unsafe { &*object })
+    }
+}
+
+/// Like thread_local!, but the threads share the objects.
+#[macro_export]
+macro_rules! shared_static {
+    ($($(#[$attr:meta])* $vis:vis static $name:ident: $type:ty = $init:expr);* $(;)?) => {
+        $($(#[$attr])* $vis static $name: $crate::SharedStatic<$type> =
+            $crate::SharedStatic::new(|| $init);)*
+    };
+}
+
+/// Like thread_local!, for objects that are used by the destructors of others.
+#[macro_export]
+macro_rules! thread_static {
+    ($($(#[$attr:meta])* $vis:vis static $name:ident: $type:ty = $init:expr);* $(;)?) => {
+        $($(#[$attr])* $vis static $name: $crate::ThreadStatic<$type> =
+            $crate::ThreadStatic::new(|| $init);)*
+    };
+}
+
+thread_local! {
+    static THREAD_DESTRUCTORS: RefCell<Vec<fn()>> = const { RefCell::new(Vec::new()) };
+    static LAZY_THREAD_LOCALS: RefCell<BTreeMap<usize, Box<dyn Any>>> =
+        const { RefCell::new(BTreeMap::new()) };
+}
+
+/// Registers a function that destroys a thread_local object.
+pub fn register_thread_destructor(destructor: fn()) {
+    THREAD_DESTRUCTORS.with_borrow_mut(|destructors| destructors.push(destructor));
+}
+
+/// Destroys the thread_local objects of the thread, in reverse order.
+pub fn run_thread_destructors() {
+    while let Some(destructor) = THREAD_DESTRUCTORS.with_borrow_mut(Vec::pop) {
+        destructor();
+    }
+}
+
+/// A static object of the unsafe model that is constructed when it is used
+/// first, while the other threads that use it wait.
+pub struct LazyStatic<T> {
+    init: fn() -> T,
+    once: Once,
+    value: Option<T>,
+}
+
+impl<T> LazyStatic<T> {
+    pub const fn new(init: fn() -> T) -> Self {
+        LazyStatic {
+            init,
+            once: Once::new(),
+            value: None,
+        }
+    }
+
+    /// # Safety
+    ///
+    /// The pointer is to a static, and there are no data races.
+    #[allow(clippy::mut_from_ref)]
+    pub unsafe fn get<'a>(this: *mut Self) -> &'a mut T {
+        unsafe {
+            let once = &(*this).once;
+            once.call_once(|| {
+                let value = ((*this).init)();
+                (&raw mut (*this).value).write(Some(value));
+            });
+            let value = &mut (*this).value;
+            value.as_mut().unwrap_unchecked()
+        }
+    }
+}
+
+/// Like LazyStatic, for an object that each thread has its own of.
+pub struct LazyThreadLocal<T> {
+    init: fn() -> T,
+}
+
+impl<T: 'static> LazyThreadLocal<T> {
+    pub const fn new(init: fn() -> T) -> Self {
+        LazyThreadLocal { init }
+    }
+
+    /// # Safety
+    ///
+    /// The pointer is to a static, and the reference is not used after the
+    /// thread ends.
+    pub unsafe fn get<'a>(this: *mut Self) -> &'a mut T {
+        let find = || {
+            LAZY_THREAD_LOCALS.with_borrow_mut(|objects| {
+                let object: *mut dyn Any = &mut **objects.get_mut(&this.addr())?;
+                Some(object.cast::<T>())
+            })
+        };
+        let object = find().unwrap_or_else(|| {
+            let value = Box::new(unsafe { ((*this).init)() });
+            LAZY_THREAD_LOCALS.with_borrow_mut(|objects| objects.insert(this.addr(), value));
+            find().unwrap()
+        });
+        unsafe { &mut *object }
+    }
+}
+
+// The static objects of the runtime. The tests of the runtime run in threads
+// that don't take turns.
+#[cfg(not(test))]
+macro_rules! runtime_static {
+    ($($tokens:tt)*) => { $crate::shared_static! { $($tokens)* } };
+}
+#[cfg(test)]
+macro_rules! runtime_static {
+    ($($tokens:tt)*) => { thread_local! { $($tokens)* } };
+}
+pub(crate) use runtime_static;

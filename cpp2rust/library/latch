@@ -1,0 +1,54 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.latch]
+#ifndef _GLIBCXX_LATCH
+#define _GLIBCXX_LATCH 1
+
+#include <bits/version.h>
+#include <condition_variable>
+#include <cstddef>
+
+// Not a system header, even if one includes it.
+# 15 "latch"
+namespace std {
+#if __cplusplus > 201703L
+class latch {
+public:
+  static constexpr ptrdiff_t max() noexcept { return __PTRDIFF_MAX__; }
+
+  constexpr explicit latch(ptrdiff_t expected) : count_(expected) {}
+  latch(const latch &) = delete;
+  latch &operator=(const latch &) = delete;
+
+  void count_down(ptrdiff_t n = 1) {
+    lock_guard<mutex> lock(mutex_);
+    count_ -= n;
+    if (count_ == 0) {
+      cond_.notify_all();
+    }
+  }
+  bool try_wait() const noexcept {
+    lock_guard<mutex> lock(mutex_);
+    return count_ == 0;
+  }
+  void wait() const {
+    unique_lock<mutex> lock(mutex_);
+    while (count_ != 0) {
+      cond_.wait(lock);
+    }
+  }
+  void arrive_and_wait(ptrdiff_t n = 1) {
+    count_down(n);
+    wait();
+  }
+
+private:
+  mutable mutex mutex_;
+  mutable condition_variable cond_;
+  ptrdiff_t count_;
+};
+#endif
+} // namespace std
+#endif

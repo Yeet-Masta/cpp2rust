@@ -750,7 +750,7 @@ impl<T: FnSig> crate::NotEqualComparableUnsafe for FnPtr<T> {
 // offset of a pointer to a member function, and the type of the pointer.
 type SavedFunctions = HashMap<(usize, isize, TypeId), Box<dyn Any>>;
 
-thread_local! {
+crate::thread::runtime_static! {
     static SAVED: RefCell<SavedFunctions> = RefCell::default();
 }
 

@@ -28,6 +28,13 @@ bool IsInLibraryHeader(const clang::Decl *decl) {
 }
 
 namespace {
+// Whether the declaration isn't translated with a class. A friend defined in a
+// class isn't, nor is a member defined out of it.
+bool IsOutsideClass(const clang::Decl *decl) {
+  return decl->getDeclContext()->isFileContext() ||
+         decl->getLexicalDeclContext()->isFileContext();
+}
+
 class UseVisitor : public clang::RecursiveASTVisitor<UseVisitor> {
 public:
   explicit UseVisitor(llvm::DenseSet<const clang::Decl *> &used)
@@ -58,7 +65,7 @@ public:
       return true;
     }
     // The members of a class are translated with it.
-    if (decl->getDeclContext()->isFileContext() && IsInLibraryHeader(decl)) {
+    if (IsOutsideClass(decl) && IsInLibraryHeader(decl)) {
       return true;
     }
     return RecursiveASTVisitor::TraverseDecl(decl);
@@ -78,6 +85,13 @@ public:
     if (decl->hasDefinition()) {
       for (const auto &base : decl->getDefinition()->bases()) {
         AddType(base.getType());
+      }
+      for (auto *method : decl->getDefinition()->methods()) {
+        auto *definition = method->getDefinition();
+        if (definition && definition->isOutOfLine() &&
+            IsInLibraryHeader(definition)) {
+          pending_.push_back(definition);
+        }
       }
     }
     return true;
@@ -139,6 +153,10 @@ private:
   }
 
   void AddDecl(clang::Decl *decl) {
+    if (auto *constant = llvm::dyn_cast<clang::EnumConstantDecl>(decl)) {
+      AddTag(llvm::cast<clang::EnumDecl>(constant->getDeclContext()));
+      return;
+    }
     if (auto *record =
             llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext())) {
       // An inherited constructor or a static member function has no object.
@@ -164,15 +182,17 @@ private:
     }
   }
 
-  void AddRecord(clang::CXXRecordDecl *record) {
-    if (auto *definition = record->getDefinition()) {
-      record = definition;
+  void AddRecord(clang::CXXRecordDecl *record) { AddTag(record); }
+
+  void AddTag(clang::TagDecl *decl) {
+    if (auto *definition = decl->getDefinition()) {
+      decl = definition;
     }
     while (auto *outer =
-               llvm::dyn_cast<clang::CXXRecordDecl>(record->getDeclContext())) {
-      record = outer;
+               llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext())) {
+      decl = outer;
     }
-    Require(record);
+    Require(decl);
   }
 
   void AddType(clang::QualType type) {
@@ -207,6 +227,10 @@ private:
     }
     auto *record = type->getAsCXXRecordDecl();
     if (!record) {
+      // Such as an enum, or a struct of C.
+      if (auto *tag = type->getAsTagDecl()) {
+        AddTag(tag);
+      }
       return;
     }
     AddRecord(record);
@@ -253,12 +277,20 @@ private:
 LibraryUses::LibraryUses(clang::ASTContext &ctx) { UseVisitor(used_).Run(ctx); }
 
 bool LibraryUses::IsCandidate(const clang::Decl *decl) {
-  return llvm::isa<clang::FunctionDecl, clang::RecordDecl, clang::VarDecl>(
-             decl) &&
-         decl->getDeclContext()->isFileContext() && IsInLibraryHeader(decl);
+  return llvm::isa<clang::FunctionDecl, clang::TagDecl, clang::VarDecl>(decl) &&
+         IsInLibraryHeader(decl);
 }
 
 bool LibraryUses::IsUnused(const clang::Decl *decl) const {
-  return IsCandidate(decl) && !used_.contains(decl->getCanonicalDecl());
+  if (!IsCandidate(decl)) {
+    return false;
+  }
+  // A member is used with its class.
+  while (auto *record =
+             llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext())) {
+    decl = record;
+  }
+  return decl->getDeclContext()->isFileContext() &&
+         !used_.contains(decl->getCanonicalDecl());
 }
 } // namespace cpp2rust

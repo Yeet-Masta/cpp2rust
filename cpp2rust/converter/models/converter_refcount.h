@@ -136,7 +136,7 @@ public:
 
   bool ConvertVarDeclSkipInit(clang::VarDecl *decl) override;
 
-  void EmitHoistedInArmAssignment(clang::VarDecl *decl) override;
+  void EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init) override;
 
   void ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) override;
 
@@ -491,7 +491,8 @@ private:
 
   std::string DestructorGuard(std::string_view name) override;
 
-  std::string StaticDestructorCall(std::string_view name) override;
+  std::string StaticDestructorCall(std::string_view name,
+                                   const clang::VarDecl *decl) override;
 
   std::string TemporaryType(clang::QualType type) override;
 

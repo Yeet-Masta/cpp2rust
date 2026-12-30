@@ -99,7 +99,7 @@ struct Escaped {
     compact_at: usize,
 }
 
-thread_local! {
+crate::thread::runtime_static! {
     static ESCAPED: RefCell<Escaped> = RefCell::new(Escaped {
         entries: Vec::new(),
         by_key: HashMap::new(),

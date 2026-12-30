@@ -15,7 +15,7 @@ one name and returns the real libc `errno` location:
 pub unsafe fn cpp2rust_errno_unsafe() -> *mut i32;
 ```
 
-In the refcount model, `errno` is a thread-local refcounted `i32` that the
+In the refcount model, `errno` is a refcounted `i32` of each thread that the
 runtime maintains itself:
 
 ```rust

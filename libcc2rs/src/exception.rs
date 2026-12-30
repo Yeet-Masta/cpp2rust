@@ -114,7 +114,10 @@ thread_local! {
     // The exceptions whose handlers are being executed.
     static HANDLED: RefCell<Vec<Exception>> = const { RefCell::new(Vec::new()) };
     static UNCAUGHT: Cell<usize> = const { Cell::new(0) };
-    static TERMINATE: RefCell<Option<TerminateHandler>> = const { RefCell::new(None) };
+}
+
+crate::thread::runtime_static! {
+    static TERMINATE: RefCell<Option<TerminateHandler>> = RefCell::new(None);
 }
 
 // A pointer to a function in either model.

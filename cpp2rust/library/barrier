@@ -1,0 +1,77 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.barrier]
+#ifndef _GLIBCXX_BARRIER
+#define _GLIBCXX_BARRIER 1
+
+#include <bits/version.h>
+#include <condition_variable>
+#include <cstddef>
+
+// Not a system header, even if one includes it.
+# 15 "barrier"
+namespace std {
+#if __cplusplus > 201703L
+struct __cpp2rust_barrier_completion {
+  void operator()() noexcept {}
+};
+
+template <class Completion = __cpp2rust_barrier_completion> class barrier {
+public:
+  static constexpr ptrdiff_t max() noexcept { return __PTRDIFF_MAX__; }
+
+  constexpr explicit barrier(ptrdiff_t expected,
+                             Completion completion = Completion())
+      : completion_(std::move(completion)), expected_(expected),
+        left_(expected) {}
+  barrier(const barrier &) = delete;
+  barrier &operator=(const barrier &) = delete;
+
+  void arrive(ptrdiff_t n = 1) {
+    lock_guard<mutex> lock(mutex_);
+    arrive_locked(n);
+  }
+  void arrive_and_wait() {
+    unique_lock<mutex> lock(mutex_);
+    const size_t phase = phase_;
+    arrive_locked(1);
+    while (phase_ == phase) {
+      cond_.wait(lock);
+    }
+  }
+  void wait() const {
+    unique_lock<mutex> lock(mutex_);
+    const size_t phase = phase_;
+    while (phase_ == phase) {
+      cond_.wait(lock);
+    }
+  }
+  void arrive_and_drop() {
+    lock_guard<mutex> lock(mutex_);
+    --expected_;
+    arrive_locked(1);
+  }
+
+private:
+  void arrive_locked(ptrdiff_t n) {
+    left_ -= n;
+    if (left_ == 0) {
+      completion_();
+      left_ = expected_;
+      ++phase_;
+      cond_.notify_all();
+    }
+  }
+
+  mutable mutex mutex_;
+  mutable condition_variable cond_;
+  Completion completion_;
+  ptrdiff_t expected_;
+  ptrdiff_t left_;
+  size_t phase_ = 0;
+};
+#endif
+} // namespace std
+#endif

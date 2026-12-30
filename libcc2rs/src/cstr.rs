@@ -100,7 +100,7 @@ type LiteralCache<K, T> = RefCell<HashMap<&'static [K], Rc<RefCell<Box<[T]>>>>>;
 
 macro_rules! impl_string_literal {
     ($t:ty, $cache:ident) => {
-        thread_local! {
+        crate::thread::runtime_static! {
             static $cache: LiteralCache<$t, $t> =
                 RefCell::new(HashMap::new());
         }
@@ -133,7 +133,7 @@ impl_string_literal!(u16, STRING_LITERALS_U16);
 impl_string_literal!(u32, STRING_LITERALS_U32);
 impl_string_literal!(i32, STRING_LITERALS_I32);
 
-thread_local! {
+crate::thread::runtime_static! {
     static STRING_LITERALS_I8: LiteralCache<u8, i8> =
         RefCell::new(HashMap::new());
 }

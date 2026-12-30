@@ -222,7 +222,7 @@ pub fn c_tmpfile() -> Ptr<CFile> {
     }
 }
 
-thread_local! {
+crate::thread::runtime_static! {
     // The commands of popen, by the file descriptor of the stream.
     static COMMANDS: RefCell<HashMap<i32, Child>> = RefCell::new(HashMap::new());
 }

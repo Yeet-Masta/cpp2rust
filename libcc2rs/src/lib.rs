@@ -30,6 +30,20 @@ pub use hierarchy::{
 pub mod c_api;
 pub mod math;
 
+mod thread;
+pub use thread::{
+    LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, exit_thread, notify_threads,
+    register_thread_destructor, run_thread, run_thread_destructors, spawn_thread, thread_id,
+    wait_until, without_turn, yield_turn,
+};
+
+mod atomic;
+pub use atomic::{
+    atomic_compare_exchange, atomic_compare_exchange_unsafe, atomic_exchange,
+    atomic_exchange_unsafe, atomic_fence, atomic_load, atomic_load_unsafe, atomic_same_bytes,
+    atomic_store, atomic_store_unsafe, atomic_update, atomic_update_unsafe,
+};
+
 mod member_ptr;
 pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 

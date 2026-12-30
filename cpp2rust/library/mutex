@@ -1,0 +1,168 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.mutex]
+#ifndef _GLIBCXX_MUTEX
+#define _GLIBCXX_MUTEX 1
+
+#include <atomic>
+#include <bits/chrono.h>
+#include <bits/invoke.h>
+#include <bits/std_mutex.h>
+#include <bits/unique_lock.h>
+#include <bits/version.h>
+#include <tuple>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 20 "mutex"
+namespace std {
+class recursive_mutex {
+public:
+  typedef pthread_mutex_t *native_handle_type;
+
+  recursive_mutex() {
+    pthread_mutexattr_t attr;
+    pthread_mutexattr_init(&attr);
+    pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
+    pthread_mutex_init(&mutex_, &attr);
+    pthread_mutexattr_destroy(&attr);
+  }
+  ~recursive_mutex() { pthread_mutex_destroy(&mutex_); }
+  recursive_mutex(const recursive_mutex &) = delete;
+  recursive_mutex &operator=(const recursive_mutex &) = delete;
+
+  void lock() { __cpp2rust_check_thread(pthread_mutex_lock(&mutex_)); }
+  bool try_lock() noexcept { return pthread_mutex_trylock(&mutex_) == 0; }
+  void unlock() { pthread_mutex_unlock(&mutex_); }
+  native_handle_type native_handle() noexcept { return &mutex_; }
+
+private:
+  pthread_mutex_t mutex_;
+};
+
+template <class Mutex> class __cpp2rust_timed_mutex : public Mutex {
+public:
+  template <class Rep, class Period>
+  bool try_lock_for(const chrono::duration<Rep, Period> &time) {
+    return try_lock_until(__cpp2rust_deadline(time));
+  }
+  template <class Clock, class Duration>
+  bool try_lock_until(const chrono::time_point<Clock, Duration> &time) {
+    do {
+      struct timespec end = __cpp2rust_system_time(time);
+      if (pthread_mutex_timedlock(this->native_handle(), &end) == 0) {
+        return true;
+      }
+    } while (Clock::now() < time);
+    return false;
+  }
+};
+class timed_mutex : public __cpp2rust_timed_mutex<mutex> {};
+class recursive_timed_mutex : public __cpp2rust_timed_mutex<recursive_mutex> {};
+
+// Returns the index of the first that can't be locked, or -1.
+template <class Lock> int __cpp2rust_try_lock(Lock &lock) {
+  return lock.try_lock() ? -1 : 0;
+}
+template <class Lock, class... Locks>
+int __cpp2rust_try_lock(Lock &lock, Locks &...locks) {
+  if (!lock.try_lock()) {
+    return 0;
+  }
+  int failed;
+  try {
+    failed = __cpp2rust_try_lock(locks...);
+  } catch (...) {
+    lock.unlock();
+    throw;
+  }
+  if (failed == -1) {
+    return -1;
+  }
+  lock.unlock();
+  return failed + 1;
+}
+template <class L1, class L2, class... Ls>
+int try_lock(L1 &l1, L2 &l2, Ls &...ls) {
+  return __cpp2rust_try_lock(l1, l2, ls...);
+}
+
+template <class L1, class L2, class... Ls>
+void lock(L1 &l1, L2 &l2, Ls &...ls) {
+  while (true) {
+    unique_lock<L1> first(l1);
+    if (__cpp2rust_try_lock(l2, ls...) == -1) {
+      first.release();
+      return;
+    }
+    first.unlock();
+    sched_yield();
+  }
+}
+
+#if __cplusplus >= 201703L
+template <class... Mutexes> class scoped_lock {
+public:
+  explicit scoped_lock(Mutexes &...mutexes) : mutexes_(mutexes...) {
+    std::lock(mutexes...);
+  }
+  explicit scoped_lock(adopt_lock_t, Mutexes &...mutexes) noexcept
+      : mutexes_(mutexes...) {}
+  ~scoped_lock() {
+    std::apply([](Mutexes &...mutexes) { (mutexes.unlock(), ...); }, mutexes_);
+  }
+  scoped_lock(const scoped_lock &) = delete;
+  scoped_lock &operator=(const scoped_lock &) = delete;
+
+private:
+  tuple<Mutexes &...> mutexes_;
+};
+template <> class scoped_lock<> {
+public:
+  explicit scoped_lock() = default;
+  explicit scoped_lock(adopt_lock_t) noexcept {}
+  scoped_lock(const scoped_lock &) = delete;
+  scoped_lock &operator=(const scoped_lock &) = delete;
+};
+template <class Mutex> class scoped_lock<Mutex> {
+public:
+  typedef Mutex mutex_type;
+
+  explicit scoped_lock(Mutex &mutex) : mutex_(mutex) { mutex_.lock(); }
+  explicit scoped_lock(adopt_lock_t, Mutex &mutex) noexcept : mutex_(mutex) {}
+  ~scoped_lock() { mutex_.unlock(); }
+  scoped_lock(const scoped_lock &) = delete;
+  scoped_lock &operator=(const scoped_lock &) = delete;
+
+private:
+  Mutex &mutex_;
+};
+#endif
+
+struct once_flag {
+  constexpr once_flag() noexcept : done_(false) {}
+  once_flag(const once_flag &) = delete;
+  once_flag &operator=(const once_flag &) = delete;
+
+private:
+  template <class F, class... Args>
+  friend void call_once(once_flag &flag, F &&f, Args &&...args);
+
+  mutex mutex_;
+  atomic<bool> done_;
+};
+template <class F, class... Args>
+void call_once(once_flag &flag, F &&f, Args &&...args) {
+  if (flag.done_.load()) {
+    return;
+  }
+  lock_guard<mutex> lock(flag.mutex_);
+  if (!flag.done_.load()) {
+    std::__invoke(std::forward<F>(f), std::forward<Args>(args)...);
+    flag.done_.store(true);
+  }
+}
+} // namespace std
+#endif

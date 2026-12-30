@@ -175,7 +175,8 @@ fn f20(a0: Ptr<Timespec>, a1: Ptr<Timespec>) -> i32 {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         -1
     } else {
-        std::thread::sleep(std::time::Duration::new(__time.0 as u64, __time.1 as u32));
+        let __duration = std::time::Duration::new(__time.0 as u64, __time.1 as u32);
+        libcc2rs::without_turn(|| std::thread::sleep(__duration));
         0
     }
 }

@@ -3,6 +3,8 @@
 
 use std::sync::Mutex;
 
+use crate::run_thread_destructors;
+
 struct ExitHandler(Box<dyn FnOnce()>);
 
 // The handlers run in the thread that ends the program.
@@ -36,6 +38,7 @@ pub fn cpp2rust_quick_exit(code: i32) -> ! {
 }
 
 pub fn cpp2rust_exit(code: i32) -> ! {
+    run_thread_destructors();
     run_static_destructors();
     std::process::exit(code)
 }

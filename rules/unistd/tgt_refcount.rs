@@ -124,3 +124,7 @@ fn f11(a0: Ptr<i8>) -> i32 {
         }
     }
 }
+
+fn f13(a0: i32) -> i64 {
+    libcc2rs::c_sysconf(a0)
+}

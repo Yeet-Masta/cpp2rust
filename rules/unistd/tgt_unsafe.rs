@@ -48,3 +48,7 @@ unsafe fn f11(a0: *const libc::c_char) -> i32 {
 fn f12(a0: i32) {
     libcc2rs::cpp2rust_quick_exit(a0);
 }
+
+unsafe fn f13(a0: i32) -> i64 {
+    libc::sysconf(a0)
+}

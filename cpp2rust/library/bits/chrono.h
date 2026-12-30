@@ -137,29 +137,29 @@ public:
   operator-() const {
     return duration<typename common_type<Rep>::type, period>(-count_);
   }
-  constexpr duration &operator++() {
+  _GLIBCXX14_CONSTEXPR duration &operator++() {
     ++count_;
     return *this;
   }
-  constexpr duration operator++(int) { return duration(count_++); }
-  constexpr duration &operator--() {
+  _GLIBCXX14_CONSTEXPR duration operator++(int) { return duration(count_++); }
+  _GLIBCXX14_CONSTEXPR duration &operator--() {
     --count_;
     return *this;
   }
-  constexpr duration operator--(int) { return duration(count_--); }
-  constexpr duration &operator+=(const duration &other) {
+  _GLIBCXX14_CONSTEXPR duration operator--(int) { return duration(count_--); }
+  _GLIBCXX14_CONSTEXPR duration &operator+=(const duration &other) {
     count_ += other.count_;
     return *this;
   }
-  constexpr duration &operator-=(const duration &other) {
+  _GLIBCXX14_CONSTEXPR duration &operator-=(const duration &other) {
     count_ -= other.count_;
     return *this;
   }
-  constexpr duration &operator*=(const Rep &n) {
+  _GLIBCXX14_CONSTEXPR duration &operator*=(const Rep &n) {
     count_ *= n;
     return *this;
   }
-  constexpr duration &operator/=(const Rep &n) {
+  _GLIBCXX14_CONSTEXPR duration &operator/=(const Rep &n) {
     count_ /= n;
     return *this;
   }
@@ -345,19 +345,19 @@ public:
       : since_epoch_(other.time_since_epoch()) {}
 
   constexpr duration time_since_epoch() const { return since_epoch_; }
-  constexpr time_point &operator++() {
+  _GLIBCXX14_CONSTEXPR time_point &operator++() {
     ++since_epoch_;
     return *this;
   }
-  constexpr time_point &operator--() {
+  _GLIBCXX14_CONSTEXPR time_point &operator--() {
     --since_epoch_;
     return *this;
   }
-  constexpr time_point &operator+=(const duration &d) {
+  _GLIBCXX14_CONSTEXPR time_point &operator+=(const duration &d) {
     since_epoch_ += d;
     return *this;
   }
-  constexpr time_point &operator-=(const duration &d) {
+  _GLIBCXX14_CONSTEXPR time_point &operator-=(const duration &d) {
     since_epoch_ -= d;
     return *this;
   }

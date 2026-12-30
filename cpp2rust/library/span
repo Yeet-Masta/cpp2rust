@@ -1,0 +1,234 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [views.span].
+#ifndef _GLIBCXX_SPAN
+#define _GLIBCXX_SPAN 1
+
+#if __cplusplus >= 202002L
+#define __cpp_lib_span 202002L
+#include <array>
+#include <bits/range_access.h>
+#include <bits/ranges_base.h>
+#include <cstddef>
+#include <iterator>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 20 "span"
+namespace std {
+inline constexpr size_t dynamic_extent = static_cast<size_t>(-1);
+
+template <class T, size_t Extent = dynamic_extent> class span;
+
+template <class T> struct __cpp2rust_is_span : false_type {};
+template <class T, size_t N>
+struct __cpp2rust_is_span<span<T, N>> : true_type {};
+template <class T> struct __cpp2rust_is_array : false_type {};
+template <class T, size_t N>
+struct __cpp2rust_is_array<array<T, N>> : true_type {};
+
+template <class From, class To>
+concept __cpp2rust_span_element = is_convertible_v<From (*)[], To (*)[]>;
+
+template <class R, class T>
+concept __cpp2rust_span_range =
+    ranges::contiguous_range<R> && ranges::sized_range<R> &&
+    (ranges::borrowed_range<R> || is_const_v<T>) &&
+    !__cpp2rust_is_span<remove_cvref_t<R>>::value &&
+    !__cpp2rust_is_array<remove_cvref_t<R>>::value &&
+    !is_array_v<remove_cvref_t<R>> &&
+    __cpp2rust_span_element<remove_reference_t<ranges::range_reference_t<R>>,
+                            T>;
+
+template <class T, size_t Extent> class span {
+public:
+  typedef T element_type;
+  typedef remove_cv_t<T> value_type;
+  typedef size_t size_type;
+  typedef ptrdiff_t difference_type;
+  typedef T *pointer;
+  typedef const T *const_pointer;
+  typedef T &reference;
+  typedef const T &const_reference;
+  typedef T *iterator;
+  typedef std::reverse_iterator<iterator> reverse_iterator;
+#if __cplusplus > 202002L
+  typedef const T *const_iterator;
+  typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+#endif
+  static constexpr size_type extent = Extent;
+
+  constexpr span() noexcept
+    requires(Extent == dynamic_extent || Extent == 0)
+      : data_(nullptr), size_(0) {}
+
+  template <contiguous_iterator It>
+    requires __cpp2rust_span_element<remove_reference_t<iter_reference_t<It>>,
+                                     T>
+  constexpr explicit(Extent != dynamic_extent) span(It first, size_type count)
+      : data_(count == 0 ? nullptr : std::to_address(first)), size_(count) {
+    __check(count);
+  }
+
+  template <contiguous_iterator It, sized_sentinel_for<It> End>
+    requires(!is_convertible_v<End, size_type> &&
+             __cpp2rust_span_element<remove_reference_t<iter_reference_t<It>>,
+                                     T>)
+  constexpr explicit(Extent != dynamic_extent) span(It first, End last)
+      : data_(first == last ? nullptr : std::to_address(first)),
+        size_(last - first) {
+    __check(size_);
+  }
+
+  template <size_t N>
+    requires(Extent == dynamic_extent || N == Extent)
+  constexpr span(type_identity_t<element_type> (&array)[N]) noexcept
+      : data_(array), size_(N) {}
+
+  template <class U, size_t N>
+    requires((Extent == dynamic_extent || N == Extent) &&
+             __cpp2rust_span_element<U, T>)
+  constexpr span(array<U, N> &array) noexcept : data_(array.data()), size_(N) {}
+
+  template <class U, size_t N>
+    requires((Extent == dynamic_extent || N == Extent) &&
+             __cpp2rust_span_element<const U, T>)
+  constexpr span(const array<U, N> &array) noexcept
+      : data_(array.data()), size_(N) {}
+
+  template <class R>
+    requires __cpp2rust_span_range<R, T>
+  constexpr explicit(Extent != dynamic_extent) span(R &&range)
+      : data_(range.data()), size_(range.size()) {
+    __check(size_);
+  }
+
+  constexpr span(const span &) noexcept = default;
+
+  template <class U, size_t N>
+    requires((Extent == dynamic_extent || N == dynamic_extent || N == Extent) &&
+             __cpp2rust_span_element<U, T>)
+  constexpr explicit(Extent != dynamic_extent && N == dynamic_extent)
+      span(const span<U, N> &other) noexcept
+      : data_(other.data()), size_(other.size()) {
+    __check(size_);
+  }
+
+  constexpr span &operator=(const span &) noexcept = default;
+
+  constexpr size_type size() const noexcept { return size_; }
+  constexpr size_type size_bytes() const noexcept { return size_ * sizeof(T); }
+  [[nodiscard]] constexpr bool empty() const noexcept { return size_ == 0; }
+
+  constexpr reference front() const { return (*this)[0]; }
+  constexpr reference back() const { return (*this)[size_ - 1]; }
+  constexpr reference operator[](size_type i) const {
+    if (i >= size_) {
+      __builtin_abort();
+    }
+    return data_[i];
+  }
+  constexpr pointer data() const noexcept { return data_; }
+
+  constexpr iterator begin() const noexcept { return data_; }
+  constexpr iterator end() const noexcept { return data_ + size_; }
+  constexpr reverse_iterator rbegin() const noexcept {
+    return reverse_iterator(end());
+  }
+  constexpr reverse_iterator rend() const noexcept {
+    return reverse_iterator(begin());
+  }
+#if __cplusplus > 202002L
+  constexpr const_iterator cbegin() const noexcept { return begin(); }
+  constexpr const_iterator cend() const noexcept { return end(); }
+  constexpr const_reverse_iterator crbegin() const noexcept {
+    return const_reverse_iterator(end());
+  }
+  constexpr const_reverse_iterator crend() const noexcept {
+    return const_reverse_iterator(begin());
+  }
+#endif
+
+  template <size_t Count> constexpr span<T, Count> first() const {
+    return span<T, Count>(data_, __at_most(Count));
+  }
+  constexpr span<T> first(size_type count) const {
+    return span<T>(data_, __at_most(count));
+  }
+  template <size_t Count> constexpr span<T, Count> last() const {
+    return span<T, Count>(data_ + (size_ - __at_most(Count)), Count);
+  }
+  constexpr span<T> last(size_type count) const {
+    return span<T>(data_ + (size_ - __at_most(count)), count);
+  }
+  template <size_t Offset, size_t Count = dynamic_extent>
+  constexpr span<T, Count != dynamic_extent    ? Count
+                    : Extent != dynamic_extent ? Extent - Offset
+                                               : dynamic_extent>
+  subspan() const {
+    size_type rest = size_ - __at_most(Offset);
+    return span<T, Count != dynamic_extent    ? Count
+                   : Extent != dynamic_extent ? Extent - Offset
+                                              : dynamic_extent>(
+        data_ + Offset, Count == dynamic_extent ? rest : Count);
+  }
+  constexpr span<T> subspan(size_type offset,
+                            size_type count = dynamic_extent) const {
+    size_type rest = size_ - __at_most(offset);
+    if (count != dynamic_extent && count > rest) {
+      __builtin_abort();
+    }
+    return span<T>(data_ + offset, count == dynamic_extent ? rest : count);
+  }
+
+private:
+  static constexpr void __check(size_type count) {
+    if (Extent != dynamic_extent && count != Extent) {
+      __builtin_abort();
+    }
+  }
+  constexpr size_type __at_most(size_type count) const {
+    if (count > size_) {
+      __builtin_abort();
+    }
+    return count;
+  }
+
+  T *data_;
+  size_type size_;
+};
+
+template <class T, size_t N> span(T (&)[N]) -> span<T, N>;
+template <class T, size_t N> span(array<T, N> &) -> span<T, N>;
+template <class T, size_t N> span(const array<T, N> &) -> span<const T, N>;
+template <contiguous_iterator It, class End>
+span(It, End) -> span<remove_reference_t<iter_reference_t<It>>>;
+template <ranges::contiguous_range R>
+span(R &&) -> span<remove_reference_t<ranges::range_reference_t<R &>>>;
+
+namespace ranges {
+template <class T, size_t N>
+inline constexpr bool enable_borrowed_range<span<T, N>> = true;
+template <class T, size_t N>
+inline constexpr bool enable_view<span<T, N>> = true;
+} // namespace ranges
+
+template <class T, size_t N>
+span<const byte, N == dynamic_extent ? dynamic_extent : N * sizeof(T)>
+as_bytes(span<T, N> s) noexcept {
+  return span<const byte, N == dynamic_extent ? dynamic_extent : N * sizeof(T)>(
+      reinterpret_cast<const byte *>(s.data()), s.size_bytes());
+}
+
+template <class T, size_t N>
+  requires(!is_const_v<T>)
+span<byte, N == dynamic_extent ? dynamic_extent : N * sizeof(T)>
+as_writable_bytes(span<T, N> s) noexcept {
+  return span<byte, N == dynamic_extent ? dynamic_extent : N * sizeof(T)>(
+      reinterpret_cast<byte *>(s.data()), s.size_bytes());
+}
+} // namespace std
+#endif
+#endif

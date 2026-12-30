@@ -146,3 +146,7 @@ int f65(long double x, long double y) { return __builtin_islessequal(x, y); }
 int f66(long double x, long double y) { return __builtin_islessgreater(x, y); }
 
 int f67(long double x, long double y) { return __builtin_isunordered(x, y); }
+
+int f68(const void *a, const void *b, __SIZE_TYPE__ n) {
+  return __builtin_memcmp(a, b, n);
+}

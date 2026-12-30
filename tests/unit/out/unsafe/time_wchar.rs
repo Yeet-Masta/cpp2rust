@@ -46,10 +46,7 @@ unsafe fn main_0() -> i32 {
         (a.tm_mon),
         (a.tm_mday),
     );
-    let mut b: ::libc::tm = ({
-        let mut __record: ::libc::tm = std::mem::zeroed();
-        __record
-    });
+    let mut b: ::libc::tm = std::mem::zeroed();
     let mut end: *mut libc::c_char = libc::strptime(
         ((c"2024-02-29 rest".as_ptr().cast_mut()).cast_const()),
         ((c"%Y-%m-%d".as_ptr().cast_mut()).cast_const()),

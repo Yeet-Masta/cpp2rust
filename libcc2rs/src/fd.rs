@@ -8,7 +8,7 @@ pub struct FdRegistry {
     fds: Vec<Option<OwnedFd>>,
 }
 
-thread_local! {
+crate::thread::runtime_static! {
     static FD_REGISTRY: RefCell<FdRegistry> = RefCell::new(FdRegistry {
         fds: vec![
             std::io::stdin().as_fd().try_clone_to_owned().ok(),

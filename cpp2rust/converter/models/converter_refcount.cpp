@@ -18,6 +18,7 @@
 #include "converter/lex.h"
 #include "converter/mapper.h"
 #include "converter/rules/registry.h"
+#include "converter/threads.h"
 
 namespace cpp2rust {
 ConverterRefCount::ConverterRefCount(
@@ -262,7 +263,8 @@ bool ConverterRefCount::Convert(clang::QualType qual_type) {
   }
 
   if (!Mapper::Contains(ctx_, qual_type))
-    qual_type = qual_type.getUnqualifiedType().getDesugaredType(ctx_);
+    qual_type = GetAtomicValueType(
+        qual_type.getUnqualifiedType().getDesugaredType(ctx_));
 
   if (qual_type->isReferenceType() || qual_type->isIncompleteArrayType()) {
     return Converter::Convert(qual_type);
@@ -986,11 +988,8 @@ bool ConverterRefCount::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
   return Converter::ConvertVarDeclSkipInit(decl);
 }
 
-void ConverterRefCount::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
-  if (!decl->hasInit()) {
-    return;
-  }
-
+void ConverterRefCount::EmitVarAssignment(clang::VarDecl *decl,
+                                          clang::Expr *init) {
   const auto type = decl->getType();
   if (type->isReferenceType() || IsUnboxedVar(decl)) {
     StrCat(GetNamedDeclAsString(decl));
@@ -1002,9 +1001,8 @@ void ConverterRefCount::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
   StrCat(token::kAssign);
   ScopedValue extending(extending_decl_, decl);
   ScopedValue constant(constant_evaluated_,
-                       HasConstantEvaluatedInit(ctx_, decl));
-  ConvertFullExpression(
-      [&] { StrCat(ConvertVarInitValue(type, decl->getInit())); });
+                       decl->hasInit() && HasConstantEvaluatedInit(ctx_, decl));
+  ConvertFullExpression([&] { StrCat(ConvertVarInitValue(type, init)); });
   StrCat(token::kSemiColon);
 }
 
@@ -1018,7 +1016,9 @@ void ConverterRefCount::ConvertGlobalVarDecl(clang::VarDecl *decl) {
       return;
     }
   }
-  StrCat("thread_local!");
+  StrCat(IsThreadLocal(decl) ? "libcc2rs::thread_static!"
+         : UsesThreads()     ? "libcc2rs::shared_static!"
+                             : "thread_local!");
   {
     PushParen paren(*this);
     StrCat(str);
@@ -1038,7 +1038,8 @@ std::string ConverterRefCount::DestructorGuard(std::string_view name) {
   return std::format("DestroyGuard::new(&{})", name);
 }
 
-std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
+std::string ConverterRefCount::StaticDestructorCall(std::string_view name,
+                                                    const clang::VarDecl *) {
   return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}."
                      "with(Value::clone)."
                      "as_pointer()))",
@@ -1046,7 +1047,7 @@ std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
-  if (ConvertBitFieldIncAndDec(expr)) {
+  if (ConvertBitFieldIncAndDec(expr) || ConvertAtomicIncAndDec(expr)) {
     return true;
   }
   auto *sub_expr = expr->getSubExpr();
@@ -2483,6 +2484,7 @@ ConverterRefCount::GetArrayDefaultAsString(clang::QualType qual_type) {
 }
 
 std::string ConverterRefCount::GetDefaultAsString(clang::QualType qual_type) {
+  qual_type = GetAtomicValueType(qual_type);
   if (auto lambda = AsLambdaClass(qual_type);
       lambda && lambda->captures().empty()) {
     return BoxValue(Converter::GetDefaultAsString(qual_type));

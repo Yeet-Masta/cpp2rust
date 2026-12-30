@@ -168,7 +168,7 @@ crate::constructor::impl_trivial_copy_move!(::libc::tm, ::libc::timeval, ::libc:
 
 crate::constructor::impl_default_by_zeroed!(::libc::tm, ::libc::timeval, ::libc::timespec,);
 
-thread_local! {
+crate::thread::runtime_static! {
     // The object that gmtime and localtime return.
     static BROKEN_DOWN_TIME: crate::Value<Tm> = Rc::new(RefCell::new(Tm::default()));
 }

@@ -59,6 +59,8 @@ The OS and libc surface:
 - [`format`](./io.md#formatting): `printf`-style format string evaluation.
 - [`fd`](./io.md#file-descriptors): a registry tying integer file descriptors to
   their owning objects.
+- [`thread` and `atomic`](./threads.md): threads, the static objects that they
+  share, and atomic operations.
 - [libc shims](./libc-shims.md): safe wrappers over libc APIs, one `shim.rs` per
   rule directory (files, directories, sockets, name resolution, polling,
   terminal control, time, and so on), compiled into the crate at build time.

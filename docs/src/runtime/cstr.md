@@ -2,8 +2,8 @@
 
 C and C++ strings are byte strings: programs manipulate individual bytes and the
 contents need not be valid UTF-8, so strings are translated as `u8` buffers
-rather than Rust `String` values. A string literal becomes a per-thread interned
-buffer with a trailing zero byte, handed out as a `Ptr<u8>` by
+rather than Rust `String` values. A string literal becomes an interned buffer
+with a trailing zero byte, handed out as a `Ptr<u8>` by
 `Ptr::from_string_literal`. `Ptr<u8>` also carries the memory functions C
 strings rely on: `memcpy` (with `memmove` semantics for overlapping buffers
 instead of undefined behavior), `memset`, and `memcmp`. A C string crosses into

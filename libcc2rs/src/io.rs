@@ -4,6 +4,7 @@
 use crate::{AnyPtr, AsPointer, CFile, Ptr, StandardStream, Stream, VaArg, Value};
 use std::cell::{RefCell, UnsafeCell};
 use std::rc::Rc;
+use std::sync::LazyLock;
 
 fn get(stream: Ptr<CFile>) -> Option<u8> {
     u8::try_from(stream.with_mut(CFile::getc)).ok()
@@ -65,18 +66,31 @@ fn shared(stream: StandardStream) -> Value<Stream> {
     Rc::new(RefCell::new(Stream::standard(stream)))
 }
 
-thread_local! {
+crate::thread::runtime_static! {
     static CIN: Value<Stream> = shared(STDIN);
     static COUT: Value<Stream> = shared(STDOUT);
     static CERR: Value<Stream> = shared(STDERR);
     static CLOG: Value<Stream> = shared(STDERR);
-    static CIN_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDIN_UNSAFE));
-    static COUT_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDOUT_UNSAFE));
-    static CERR_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDERR_UNSAFE));
-    static CLOG_UNSAFE: UnsafeCell<Stream> = UnsafeCell::new(Stream::standard(STDERR_UNSAFE));
 }
 
-thread_local! {
+// A stream of the unsafe model, which the threads share.
+struct UnsafeStream(LazyLock<UnsafeCell<Stream>>);
+
+// SAFETY: they access the stream by a raw pointer.
+unsafe impl Sync for UnsafeStream {}
+
+macro_rules! unsafe_stream {
+    ($stream:expr) => {
+        UnsafeStream(LazyLock::new(|| UnsafeCell::new(Stream::standard($stream))))
+    };
+}
+
+static CIN_UNSAFE: UnsafeStream = unsafe_stream!(STDIN_UNSAFE);
+static COUT_UNSAFE: UnsafeStream = unsafe_stream!(STDOUT_UNSAFE);
+static CERR_UNSAFE: UnsafeStream = unsafe_stream!(STDERR_UNSAFE);
+static CLOG_UNSAFE: UnsafeStream = unsafe_stream!(STDERR_UNSAFE);
+
+crate::thread::runtime_static! {
     static C_STDIN: Value<CFile> = Rc::new(RefCell::new(CFile::new(0)));
     static C_STDOUT: Value<CFile> = Rc::new(RefCell::new(CFile::new(1)));
     static C_STDERR: Value<CFile> = Rc::new(RefCell::new(CFile::new(2)));
@@ -128,10 +142,9 @@ macro_rules! standard_streams {
 
         /// # Safety
         ///
-        /// The caller must ensure that the returned pointer is not used after
-        /// the thread finishes.
+        /// The threads don't use the stream at the same time.
         pub unsafe fn $unsafe_name() -> *mut Stream {
-            $unsafe.with(UnsafeCell::get)
+            $unsafe.0.get()
         }
     )*};
 }

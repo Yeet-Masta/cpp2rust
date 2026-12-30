@@ -7,12 +7,14 @@
 #include <llvm/Support/PrettyStackTrace.h>
 #include <llvm/Support/raw_ostream.h>
 
+#include "converter/compound_literals.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/exceptions.h"
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
 #include "converter/rules/registry.h"
+#include "converter/threads.h"
 
 namespace cpp2rust {
 namespace {
@@ -38,8 +40,10 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
         "the translation unit and its loaded rules do not compile");
   }
   RewriteMemberPointerCalls(ctx);
+  NameCompoundLiterals(ctx);
   PrepareExceptions(ctx);
   CollectJumps(ctx);
+  CollectThreads(ctx);
   ResetBaseFields();
   CollectHierarchies(ctx);
   RuleRegistry::Load(CI_.getSema(), model_);
@@ -56,5 +60,6 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
 void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   CollectHierarchies(ctx);
   CollectCatches(ctx);
+  CollectThreads(ctx);
 }
 } // namespace cpp2rust

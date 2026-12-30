@@ -36,3 +36,12 @@ std::reverse_iterator<const T *> rend(std::initializer_list<T> list) {
 template <class C> auto crend(const C &c) -> decltype(std::rend(c)) {
   return std::rend(c);
 }
+
+#if __cplusplus >= 202002L
+// [pointer.conversion].
+template <class T> constexpr T *to_address(T *p) noexcept { return p; }
+
+template <class Ptr> constexpr auto to_address(const Ptr &p) noexcept {
+  return cpp2rust_library::to_address(p.operator->());
+}
+#endif

@@ -265,6 +265,14 @@ ExprMatch findExpr(const clang::Expr *use) {
       if (best.rule_decl) {
         auto better = AstMatcher::MoreSpecialized(*sema_, use, it->second.decl,
                                                   best.rule_decl->decl);
+        if (!better && llvm::isa<clang::IntegerLiteral>(use->IgnoreParens())) {
+          // Macros such as EAGAIN and EWOULDBLOCK have the same definition.
+          better = best.rule_decl->decl;
+          if (sema_->getSourceManager().isBeforeInTranslationUnit(
+                  it->second.decl->getLocation(), better->getLocation())) {
+            better = it->second.decl;
+          }
+        }
         if (!better) {
           use->dump(llvm::errs(), sema_->Context);
           it->second.decl->dump(llvm::errs());

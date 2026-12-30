@@ -1,0 +1,653 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [futures]
+#ifndef _GLIBCXX_FUTURE
+#define _GLIBCXX_FUTURE 1
+
+#include <atomic>
+#include <bits/chrono.h>
+#include <bits/cpp2rust_thread_exit.h>
+#include <bits/exception_ptr.h>
+#include <bits/invoke.h>
+#include <bits/shared_ptr.h>
+#include <bits/unique_ptr.h>
+#include <condition_variable>
+#include <system_error>
+#include <thread>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 23 "future"
+namespace std {
+enum class future_errc {
+  future_already_retrieved = 1,
+  promise_already_satisfied,
+  no_state,
+  broken_promise
+};
+template <> struct is_error_code_enum<future_errc> : true_type {};
+
+class __cpp2rust_future_category final : public error_category {
+public:
+  const char *name() const noexcept override { return "future"; }
+  string message(int code) const override {
+    switch (static_cast<future_errc>(code)) {
+    case future_errc::broken_promise:
+      return "Broken promise";
+    case future_errc::future_already_retrieved:
+      return "Future already retrieved";
+    case future_errc::promise_already_satisfied:
+      return "Promise already satisfied";
+    case future_errc::no_state:
+      return "No associated state";
+    }
+    return "Unknown error";
+  }
+};
+inline const error_category &future_category() noexcept {
+  static const __cpp2rust_future_category category;
+  return category;
+}
+inline error_code make_error_code(future_errc e) noexcept {
+  return error_code(static_cast<int>(e), future_category());
+}
+inline error_condition make_error_condition(future_errc e) noexcept {
+  return error_condition(static_cast<int>(e), future_category());
+}
+
+class future_error : public logic_error {
+public:
+  explicit future_error(future_errc e)
+      : logic_error("std::future_error: " + make_error_code(e).message()),
+        code_(make_error_code(e)) {}
+  const error_code &code() const noexcept { return code_; }
+
+private:
+  error_code code_;
+};
+
+enum class future_status { ready, timeout, deferred };
+enum class launch { async = 1, deferred = 2 };
+constexpr launch operator&(launch a, launch b) {
+  return static_cast<launch>(static_cast<int>(a) & static_cast<int>(b));
+}
+constexpr launch operator|(launch a, launch b) {
+  return static_cast<launch>(static_cast<int>(a) | static_cast<int>(b));
+}
+constexpr launch operator^(launch a, launch b) {
+  return static_cast<launch>(static_cast<int>(a) ^ static_cast<int>(b));
+}
+constexpr launch operator~(launch a) {
+  return static_cast<launch>(~static_cast<int>(a));
+}
+inline launch &operator&=(launch &a, launch b) { return a = a & b; }
+inline launch &operator|=(launch &a, launch b) { return a = a | b; }
+inline launch &operator^=(launch &a, launch b) { return a = a ^ b; }
+
+template <class R> class future;
+template <class R> class shared_future;
+template <class R> class promise;
+template <class F> class packaged_task;
+
+class __cpp2rust_future_base {
+public:
+  __cpp2rust_future_base() = default;
+  virtual ~__cpp2rust_future_base() = default;
+  __cpp2rust_future_base(const __cpp2rust_future_base &) = delete;
+  __cpp2rust_future_base &operator=(const __cpp2rust_future_base &) = delete;
+
+  virtual bool is_deferred() const { return false; }
+  // Computes the result of a deferred function, or waits for the thread.
+  virtual void complete() {}
+
+  void wait() {
+    complete();
+    unique_lock<mutex> lock(mutex_);
+    while (!ready_) {
+      cond_.wait(lock);
+    }
+  }
+  template <class Clock, class Duration>
+  future_status wait_until(const chrono::time_point<Clock, Duration> &time) {
+    if (is_deferred()) {
+      return future_status::deferred;
+    }
+    unique_lock<mutex> lock(mutex_);
+    while (!ready_) {
+      if (cond_.wait_until(lock, time) == cv_status::timeout && !ready_) {
+        return future_status::timeout;
+      }
+    }
+    return future_status::ready;
+  }
+
+  // Whether the result is still to be set, which then can't be set again.
+  void claim() {
+    lock_guard<mutex> lock(mutex_);
+    if (claimed_) {
+      throw future_error(future_errc::promise_already_satisfied);
+    }
+    claimed_ = true;
+  }
+  void unclaim() {
+    lock_guard<mutex> lock(mutex_);
+    claimed_ = false;
+  }
+  void finish() {
+    lock_guard<mutex> lock(mutex_);
+    ready_ = true;
+    cond_.notify_all();
+  }
+  void set_exception(exception_ptr exception) {
+    claim();
+    exception_ = std::move(exception);
+  }
+  void abandon() {
+    {
+      lock_guard<mutex> lock(mutex_);
+      if (claimed_) {
+        return;
+      }
+      claimed_ = true;
+    }
+    exception_ =
+        std::make_exception_ptr(future_error(future_errc::broken_promise));
+    finish();
+  }
+  void retrieve() {
+    lock_guard<mutex> lock(mutex_);
+    if (retrieved_) {
+      throw future_error(future_errc::future_already_retrieved);
+    }
+    retrieved_ = true;
+  }
+  void rethrow() const {
+    if (exception_ != nullptr) {
+      rethrow_exception(exception_);
+    }
+  }
+
+private:
+  mutex mutex_;
+  condition_variable cond_;
+  exception_ptr exception_;
+  bool claimed_ = false;
+  bool ready_ = false;
+  bool retrieved_ = false;
+};
+
+template <class R>
+class __cpp2rust_future_state : public __cpp2rust_future_base {
+public:
+  template <class U> void set(U &&value) {
+    claim();
+    try {
+      value_.reset(new R(std::forward<U>(value)));
+    } catch (...) {
+      unclaim();
+      throw;
+    }
+  }
+  template <class F> void set_result(F &&f) { set(f()); }
+  R &get() {
+    wait();
+    rethrow();
+    return *value_;
+  }
+
+private:
+  unique_ptr<R> value_;
+};
+template <class R>
+class __cpp2rust_future_state<R &> : public __cpp2rust_future_base {
+public:
+  void set(R &value) {
+    claim();
+    value_ = std::addressof(value);
+  }
+  template <class F> void set_result(F &&f) { set(f()); }
+  R &get() {
+    wait();
+    rethrow();
+    return *value_;
+  }
+
+private:
+  R *value_ = nullptr;
+};
+template <>
+class __cpp2rust_future_state<void> : public __cpp2rust_future_base {
+public:
+  void set() { claim(); }
+  template <class F> void set_result(F &&f) {
+    f();
+    set();
+  }
+  void get() {
+    wait();
+    rethrow();
+  }
+};
+
+// Sets the result of the call.
+template <class R, class F>
+void __cpp2rust_set_result(__cpp2rust_future_state<R> &state, F &&f) {
+  try {
+    state.set_result(f);
+  } catch (...) {
+    state.set_exception(std::current_exception());
+  }
+}
+
+template <class R> class __cpp2rust_future {
+public:
+  bool valid() const noexcept { return state_ != nullptr; }
+  void wait() const { state().wait(); }
+  template <class Rep, class Period>
+  future_status wait_for(const chrono::duration<Rep, Period> &time) const {
+    return state().wait_until(__cpp2rust_deadline(time));
+  }
+  template <class Clock, class Duration>
+  future_status
+  wait_until(const chrono::time_point<Clock, Duration> &time) const {
+    return state().wait_until(time);
+  }
+
+protected:
+  __cpp2rust_future() noexcept = default;
+  explicit __cpp2rust_future(shared_ptr<__cpp2rust_future_state<R>> state)
+      : state_(std::move(state)) {}
+
+  __cpp2rust_future_state<R> &state() const {
+    if (state_ == nullptr) {
+      throw future_error(future_errc::no_state);
+    }
+    return *state_;
+  }
+
+  shared_ptr<__cpp2rust_future_state<R>> state_;
+};
+
+template <class R> class future : public __cpp2rust_future<R> {
+public:
+  future() noexcept = default;
+  explicit future(shared_ptr<__cpp2rust_future_state<R>> state)
+      : __cpp2rust_future<R>(std::move(state)) {}
+  future(future &&) noexcept = default;
+  future(const future &) = delete;
+  future &operator=(const future &) = delete;
+  future &operator=(future &&other) noexcept {
+    this->state_ = std::move(other.state_);
+    return *this;
+  }
+
+  R get() {
+    this->state();
+    shared_ptr<__cpp2rust_future_state<R>> state = std::move(this->state_);
+    return std::forward<R>(state->get());
+  }
+  shared_future<R> share() noexcept {
+    return shared_future<R>(std::move(*this));
+  }
+
+private:
+  friend class shared_future<R>;
+};
+template <> class future<void> : public __cpp2rust_future<void> {
+public:
+  future() noexcept = default;
+  explicit future(shared_ptr<__cpp2rust_future_state<void>> state)
+      : __cpp2rust_future<void>(std::move(state)) {}
+  future(future &&) noexcept = default;
+  future(const future &) = delete;
+  future &operator=(const future &) = delete;
+  future &operator=(future &&other) noexcept {
+    this->state_ = std::move(other.state_);
+    return *this;
+  }
+
+  void get() {
+    this->state();
+    shared_ptr<__cpp2rust_future_state<void>> state = std::move(this->state_);
+    state->get();
+  }
+  shared_future<void> share() noexcept;
+
+private:
+  friend class shared_future<void>;
+};
+
+template <class R> class shared_future : public __cpp2rust_future<R> {
+public:
+  shared_future() noexcept = default;
+  shared_future(future<R> &&other) noexcept
+      : __cpp2rust_future<R>(std::move(other.state_)) {}
+
+  const R &get() const { return this->state().get(); }
+};
+template <class R> class shared_future<R &> : public __cpp2rust_future<R &> {
+public:
+  shared_future() noexcept = default;
+  shared_future(future<R &> &&other) noexcept
+      : __cpp2rust_future<R &>(std::move(other.state_)) {}
+
+  R &get() const { return this->state().get(); }
+};
+template <> class shared_future<void> : public __cpp2rust_future<void> {
+public:
+  shared_future() noexcept = default;
+  shared_future(future<void> &&other) noexcept
+      : __cpp2rust_future<void>(std::move(other.state_)) {}
+
+  void get() const { this->state().get(); }
+};
+inline shared_future<void> future<void>::share() noexcept {
+  return shared_future<void>(std::move(*this));
+}
+
+template <class R> class __cpp2rust_promise {
+public:
+  __cpp2rust_promise()
+      : state_(std::make_shared<__cpp2rust_future_state<R>>()) {}
+  __cpp2rust_promise(__cpp2rust_promise &&) noexcept = default;
+  ~__cpp2rust_promise() {
+    if (state_ != nullptr) {
+      state_->abandon();
+    }
+  }
+
+  future<R> get_future() {
+    state().retrieve();
+    return future<R>(state_);
+  }
+  void set_exception(exception_ptr exception) {
+    state().set_exception(std::move(exception));
+    state_->finish();
+  }
+  void set_exception_at_thread_exit(exception_ptr exception) {
+    state().set_exception(std::move(exception));
+    finish_at_thread_exit();
+  }
+
+protected:
+  __cpp2rust_future_state<R> &state() {
+    if (state_ == nullptr) {
+      throw future_error(future_errc::no_state);
+    }
+    return *state_;
+  }
+  void finish_at_thread_exit() {
+    shared_ptr<__cpp2rust_future_state<R>> state = state_;
+    __cpp2rust_at_thread_exit([state] { state->finish(); });
+  }
+
+  shared_ptr<__cpp2rust_future_state<R>> state_;
+};
+
+template <class R> class promise : public __cpp2rust_promise<R> {
+public:
+  promise() = default;
+  promise(promise &&) noexcept = default;
+  promise(const promise &) = delete;
+  promise &operator=(const promise &) = delete;
+  promise &operator=(promise &&other) noexcept {
+    promise(std::move(other)).swap(*this);
+    return *this;
+  }
+  void swap(promise &other) noexcept { this->state_.swap(other.state_); }
+
+  void set_value(const R &value) {
+    this->state().set(value);
+    this->state_->finish();
+  }
+  void set_value(R &&value) {
+    this->state().set(std::move(value));
+    this->state_->finish();
+  }
+  void set_value_at_thread_exit(const R &value) {
+    this->state().set(value);
+    this->finish_at_thread_exit();
+  }
+  void set_value_at_thread_exit(R &&value) {
+    this->state().set(std::move(value));
+    this->finish_at_thread_exit();
+  }
+};
+template <class R> class promise<R &> : public __cpp2rust_promise<R &> {
+public:
+  promise() = default;
+  promise(promise &&) noexcept = default;
+  promise(const promise &) = delete;
+  promise &operator=(const promise &) = delete;
+  promise &operator=(promise &&other) noexcept {
+    promise(std::move(other)).swap(*this);
+    return *this;
+  }
+  void swap(promise &other) noexcept { this->state_.swap(other.state_); }
+
+  void set_value(R &value) {
+    this->state().set(value);
+    this->state_->finish();
+  }
+  void set_value_at_thread_exit(R &value) {
+    this->state().set(value);
+    this->finish_at_thread_exit();
+  }
+};
+template <> class promise<void> : public __cpp2rust_promise<void> {
+public:
+  promise() = default;
+  promise(promise &&) noexcept = default;
+  promise(const promise &) = delete;
+  promise &operator=(const promise &) = delete;
+  promise &operator=(promise &&other) noexcept {
+    promise(std::move(other)).swap(*this);
+    return *this;
+  }
+  void swap(promise &other) noexcept { this->state_.swap(other.state_); }
+
+  void set_value() {
+    this->state().set();
+    this->state_->finish();
+  }
+  void set_value_at_thread_exit() {
+    this->state().set();
+    this->finish_at_thread_exit();
+  }
+};
+template <class R> void swap(promise<R> &a, promise<R> &b) noexcept {
+  a.swap(b);
+}
+
+template <class R, class... Args> class __cpp2rust_task {
+public:
+  virtual ~__cpp2rust_task() = default;
+  virtual void run(__cpp2rust_future_state<R> &state, Args... args) = 0;
+};
+template <class F, class R, class... Args>
+class __cpp2rust_task_function final : public __cpp2rust_task<R, Args...> {
+public:
+  template <class G>
+  explicit __cpp2rust_task_function(G &&f) : f_(std::forward<G>(f)) {}
+  void run(__cpp2rust_future_state<R> &state, Args... args) override {
+    __cpp2rust_set_result(state, [&]() -> R {
+      return std::__invoke_r<R>(f_, std::forward<Args>(args)...);
+    });
+  }
+
+private:
+  F f_;
+};
+
+template <class R, class... Args> class packaged_task<R(Args...)> {
+public:
+  packaged_task() noexcept = default;
+  template <class F,
+            class = typename enable_if<!is_same<
+                typename remove_cv<typename remove_reference<F>::type>::type,
+                packaged_task>::value>::type>
+  explicit packaged_task(F &&f)
+      : state_(std::make_shared<__cpp2rust_future_state<R>>()),
+        task_(new __cpp2rust_task_function<typename decay<F>::type, R, Args...>(
+            std::forward<F>(f))) {}
+  packaged_task(const packaged_task &) = delete;
+  packaged_task(packaged_task &&) noexcept = default;
+  ~packaged_task() {
+    if (state_ != nullptr) {
+      state_->abandon();
+    }
+  }
+  packaged_task &operator=(const packaged_task &) = delete;
+  packaged_task &operator=(packaged_task &&other) noexcept {
+    packaged_task(std::move(other)).swap(*this);
+    return *this;
+  }
+
+  void swap(packaged_task &other) noexcept {
+    state_.swap(other.state_);
+    task_.swap(other.task_);
+  }
+  bool valid() const noexcept { return state_ != nullptr; }
+  future<R> get_future() {
+    check();
+    state_->retrieve();
+    return future<R>(state_);
+  }
+  void operator()(Args... args) {
+    check();
+    task_->run(*state_, std::forward<Args>(args)...);
+    state_->finish();
+  }
+  void make_ready_at_thread_exit(Args... args) {
+    check();
+    task_->run(*state_, std::forward<Args>(args)...);
+    shared_ptr<__cpp2rust_future_state<R>> state = state_;
+    __cpp2rust_at_thread_exit([state] { state->finish(); });
+  }
+  void reset() {
+    check();
+    state_->abandon();
+    state_ = std::make_shared<__cpp2rust_future_state<R>>();
+  }
+
+private:
+  void check() const {
+    if (state_ == nullptr) {
+      throw future_error(future_errc::no_state);
+    }
+  }
+
+  shared_ptr<__cpp2rust_future_state<R>> state_;
+  unique_ptr<__cpp2rust_task<R, Args...>> task_;
+};
+template <class R, class... Args>
+void swap(packaged_task<R(Args...)> &a, packaged_task<R(Args...)> &b) noexcept {
+  a.swap(b);
+}
+#if __cplusplus >= 201703L
+template <class R, class... Args>
+packaged_task(R (*)(Args...)) -> packaged_task<R(Args...)>;
+template <class F> struct __cpp2rust_call_signature;
+template <class C, class R, class... Args>
+struct __cpp2rust_call_signature<R (C::*)(Args...)> {
+  typedef R type(Args...);
+};
+template <class C, class R, class... Args>
+struct __cpp2rust_call_signature<R (C::*)(Args...) const> {
+  typedef R type(Args...);
+};
+template <class C, class R, class... Args>
+struct __cpp2rust_call_signature<R (C::*)(Args...) noexcept> {
+  typedef R type(Args...);
+};
+template <class C, class R, class... Args>
+struct __cpp2rust_call_signature<R (C::*)(Args...) const noexcept> {
+  typedef R type(Args...);
+};
+template <class F>
+packaged_task(F) -> packaged_task<
+    typename __cpp2rust_call_signature<decltype(&F::operator())>::type>;
+#endif
+
+template <class R, class F>
+class __cpp2rust_deferred_state final : public __cpp2rust_future_state<R> {
+public:
+  explicit __cpp2rust_deferred_state(F &&f) : f_(std::move(f)) {}
+  bool is_deferred() const override { return !called_.load(); }
+  void complete() override {
+    if (!called_.exchange(true)) {
+      __cpp2rust_set_result<R>(*this, f_);
+      this->finish();
+    }
+  }
+
+private:
+  F f_;
+  atomic<bool> called_{false};
+};
+
+template <class R, class F>
+class __cpp2rust_async_state final : public __cpp2rust_future_state<R> {
+public:
+  explicit __cpp2rust_async_state(F &&f) : f_(std::move(f)) {
+    thread_ = thread(&__cpp2rust_async_state::run, this);
+  }
+  ~__cpp2rust_async_state() override { thread_.join(); }
+
+private:
+  void run() {
+    __cpp2rust_set_result<R>(*this, f_);
+    this->finish();
+  }
+
+  F f_;
+  thread thread_;
+};
+
+template <class R, class F, class... Args> class __cpp2rust_async_call {
+public:
+  template <class G, class... Values>
+  explicit __cpp2rust_async_call(true_type, G &&f, Values &&...values)
+      : f_(std::forward<G>(f)), args_(std::forward<Values>(values)...) {}
+  R operator()() { return call(__cpp2rust_make_indices<sizeof...(Args)>()); }
+
+private:
+  template <size_t... I> R call(__cpp2rust_indices<I...>) {
+    return std::__invoke(std::move(f_), std::move(std::get<I>(args_))...);
+  }
+
+  F f_;
+  tuple<Args...> args_;
+};
+
+template <class F, class... Args>
+future<typename __invoke_result<typename decay<F>::type,
+                                typename decay<Args>::type...>::type>
+async(launch policy, F &&f, Args &&...args) {
+  typedef typename __invoke_result<typename decay<F>::type,
+                                   typename decay<Args>::type...>::type R;
+  typedef __cpp2rust_async_call<R, typename decay<F>::type,
+                                typename decay<Args>::type...>
+      Call;
+  Call call(true_type(), std::forward<F>(f), std::forward<Args>(args)...);
+  shared_ptr<__cpp2rust_future_state<R>> state;
+  if ((policy & launch::async) == launch::async) {
+    state.reset(new __cpp2rust_async_state<R, Call>(std::move(call)));
+  } else {
+    state.reset(new __cpp2rust_deferred_state<R, Call>(std::move(call)));
+  }
+  return future<R>(std::move(state));
+}
+template <class F, class... Args,
+          class = typename enable_if<
+              !is_same<typename decay<F>::type, launch>::value>::type>
+future<typename __invoke_result<typename decay<F>::type,
+                                typename decay<Args>::type...>::type>
+async(F &&f, Args &&...args) {
+  return std::async(launch::async | launch::deferred, std::forward<F>(f),
+                    std::forward<Args>(args)...);
+}
+} // namespace std
+#endif

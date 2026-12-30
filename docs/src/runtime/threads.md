@@ -1,0 +1,59 @@
+# Threads and Atomics
+
+## Threads in the refcount model
+
+`Rc` and `RefCell` aren't thread-safe, so two threads must never use them at the
+same time. The refcount model runs each thread of the program in a thread of the
+operating system, but only the one that has the _turn_ runs. It is handed over
+when the running thread
+
+- waits for something, such as a mutex, a condition variable, or the end of
+  another thread,
+- sleeps or calls `sched_yield`,
+- loads an atomic object, so that a loop that waits for a value ends.
+
+The translated program is therefore free of data races, and is as correct as the
+original, but not faster than with one thread. A loop that waits for another
+thread without doing any of the above, which is undefined behavior in C++, never
+ends.
+
+| Function                     | What it does                                         |
+| ---------------------------- | ---------------------------------------------------- |
+| `spawn_thread(f)`            | Starts a thread and returns its number.              |
+| `yield_turn()`               | Lets the other threads run.                          |
+| `without_turn(f)`            | Runs `f`, which blocks but uses no shared objects.   |
+| `wait_until(deadline, cond)` | Waits until `cond` holds, or for the deadline.       |
+| `notify_threads()`           | Makes the waiting threads check their condition.     |
+| `exit_thread()`              | Ends the thread, as `pthread_exit` does.             |
+| `register_thread_destructor` | Registers the destructor of a `thread_local` object. |
+
+The synchronization objects of `rules/pthread` are plain values in this model: a
+mutex is locked by waiting until it is unlocked and then writing its owner.
+
+## Threads in the unsafe model
+
+The unsafe model calls the functions of `pthread.h` in libc, and the threads run
+in parallel.
+
+`pthread_exit` unwinds the stack in both models, so a program that uses it can't
+be built with `panic = "abort"`.
+
+## The C++ and C11 interfaces
+
+`std::thread`, `std::mutex`, `std::condition_variable`, `std::future`, and the
+others are [classes written in C++](../rules/library.md#classes-cpp2rustlibrary)
+over the functions of `pthread.h`, as are the functions of C11's `threads.h`.
+
+## Atomics
+
+`_Atomic` objects and those of `std::atomic` have the type of their value. The
+operations on them are the `atomic_*` functions of `libcc2rs`:
+
+- in the refcount model they are plain reads and writes, since only one thread
+  runs;
+- in the unsafe model, whose functions end in `_unsafe`, they use the types of
+  `std::sync::atomic` for aligned objects of 1, 2, 4, or 8 bytes, and a lock for
+  others.
+
+All of them are sequentially consistent, whatever the memory order that the
+program asks for.

@@ -28,3 +28,7 @@ fn f14(a0: AnyPtr, a1: AnyPtr, a2: usize) -> AnyPtr {
     a0.memcpy(&a1, a2);
     a0
 }
+
+fn f68(a0: AnyPtr, a1: AnyPtr, a2: usize) -> i32 {
+    a0.memcmp(&a1, a2)
+}

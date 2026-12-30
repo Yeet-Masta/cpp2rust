@@ -42,12 +42,7 @@ fn main_0() -> i32 {
         { (*a.borrow()).tm_mon },
         { (*a.borrow()).tm_mday }
     );
-    let b: Value<libcc2rs::Tm> = Rc::new(RefCell::new(
-        ({
-            let mut __record: libcc2rs::Tm = Default::default();
-            __record
-        }),
-    ));
+    let b: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
     let mut end: Ptr<i8> = libcc2rs::c_strptime(
         (Ptr::<i8>::from_string_literal(b"2024-02-29 rest")),
         (Ptr::<i8>::from_string_literal(b"%Y-%m-%d")),

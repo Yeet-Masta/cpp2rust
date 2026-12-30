@@ -302,3 +302,7 @@ fn f66(a0: f64, a1: f64) -> i32 {
 fn f67(a0: f64, a1: f64) -> i32 {
     (a0.is_nan() || a1.is_nan()) as i32
 }
+
+unsafe fn f68(a0: *const ::libc::c_void, a1: *const ::libc::c_void, a2: usize) -> i32 {
+    libc::memcmp(a0, a1, a2)
+}

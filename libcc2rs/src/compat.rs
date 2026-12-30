@@ -82,7 +82,7 @@ pub unsafe fn cpp2rust_errno_unsafe() -> *mut i32 {
     unsafe { platform_errno_location() }
 }
 
-thread_local! {
+crate::thread_static! {
     static ERRNO: Value<i32> = Rc::new(RefCell::new(0));
 }
 

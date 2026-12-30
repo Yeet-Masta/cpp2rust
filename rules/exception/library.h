@@ -43,7 +43,8 @@ template <class = void> const std::type_info &type_info_of(const char *name) {
 }
 
 template <class T, class U> T dynamic_cast_or_throw(U &object) {
-  if (auto *p = dynamic_cast<std::remove_reference_t<T> *>(&object)) {
+  if (auto *p =
+          dynamic_cast<typename std::remove_reference<T>::type *>(&object)) {
     return static_cast<T>(*p);
   }
   std::__throw_bad_cast();

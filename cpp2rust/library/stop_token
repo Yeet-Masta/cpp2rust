@@ -1,0 +1,222 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [thread.stoptoken]
+#ifndef _GLIBCXX_STOP_TOKEN
+#define _GLIBCXX_STOP_TOKEN 1
+
+#include <bits/shared_ptr.h>
+#include <bits/std_mutex.h>
+#include <bits/std_thread.h>
+#include <bits/version.h>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 17 "stop_token"
+namespace std {
+#if __cplusplus > 201703L
+struct nostopstate_t {
+  explicit nostopstate_t() = default;
+};
+inline constexpr nostopstate_t nostopstate{};
+
+struct __cpp2rust_stop_callback {
+  virtual void run() noexcept = 0;
+
+  __cpp2rust_stop_callback *next = nullptr;
+  __cpp2rust_stop_callback *previous = nullptr;
+  bool registered = false;
+
+protected:
+  ~__cpp2rust_stop_callback() = default;
+};
+
+struct __cpp2rust_stop_state {
+  bool request() noexcept {
+    mutex_.lock();
+    if (requested) {
+      mutex_.unlock();
+      return false;
+    }
+    requested = true;
+    requester = this_thread::get_id();
+    while (first != nullptr) {
+      __cpp2rust_stop_callback *callback = first;
+      remove(callback);
+      running = callback;
+      mutex_.unlock();
+      callback->run();
+      mutex_.lock();
+      running = nullptr;
+    }
+    mutex_.unlock();
+    return true;
+  }
+  // Whether the callback is to run now.
+  bool add(__cpp2rust_stop_callback *callback) noexcept {
+    lock_guard<mutex> lock(mutex_);
+    if (requested) {
+      return true;
+    }
+    if (sources == 0) {
+      return false;
+    }
+    callback->next = first;
+    if (first != nullptr) {
+      first->previous = callback;
+    }
+    first = callback;
+    callback->registered = true;
+    return false;
+  }
+  void erase(__cpp2rust_stop_callback *callback) noexcept {
+    mutex_.lock();
+    if (callback->registered) {
+      remove(callback);
+    }
+    // Wait until it ends, unless it destroys itself.
+    while (running == callback && !(requester == this_thread::get_id())) {
+      mutex_.unlock();
+      this_thread::yield();
+      mutex_.lock();
+    }
+    mutex_.unlock();
+  }
+  void remove(__cpp2rust_stop_callback *callback) noexcept {
+    if (callback->previous != nullptr) {
+      callback->previous->next = callback->next;
+    } else {
+      first = callback->next;
+    }
+    if (callback->next != nullptr) {
+      callback->next->previous = callback->previous;
+    }
+    callback->next = nullptr;
+    callback->previous = nullptr;
+    callback->registered = false;
+  }
+  bool is_requested() noexcept {
+    lock_guard<mutex> lock(mutex_);
+    return requested;
+  }
+  bool is_possible() noexcept {
+    lock_guard<mutex> lock(mutex_);
+    return requested || sources > 0;
+  }
+  void add_source(int n) noexcept {
+    lock_guard<mutex> lock(mutex_);
+    sources += n;
+  }
+
+  mutex mutex_;
+  bool requested = false;
+  int sources = 0;
+  thread::id requester;
+  __cpp2rust_stop_callback *first = nullptr;
+  __cpp2rust_stop_callback *running = nullptr;
+};
+
+template <class Callback> class stop_callback;
+
+class stop_token {
+public:
+  stop_token() noexcept = default;
+
+  void swap(stop_token &other) noexcept { state_.swap(other.state_); }
+  bool stop_requested() const noexcept {
+    return state_ != nullptr && state_->is_requested();
+  }
+  bool stop_possible() const noexcept {
+    return state_ != nullptr && state_->is_possible();
+  }
+  bool operator==(const stop_token &other) const noexcept {
+    return state_ == other.state_;
+  }
+
+private:
+  friend class stop_source;
+  template <class Callback> friend class stop_callback;
+
+  explicit stop_token(const shared_ptr<__cpp2rust_stop_state> &state) noexcept
+      : state_(state) {}
+
+  shared_ptr<__cpp2rust_stop_state> state_;
+};
+inline void swap(stop_token &a, stop_token &b) noexcept { a.swap(b); }
+
+class stop_source {
+public:
+  stop_source() : state_(std::make_shared<__cpp2rust_stop_state>()) {
+    state_->add_source(1);
+  }
+  explicit stop_source(nostopstate_t) noexcept {}
+  stop_source(const stop_source &other) noexcept : state_(other.state_) {
+    if (state_ != nullptr) {
+      state_->add_source(1);
+    }
+  }
+  stop_source(stop_source &&other) noexcept = default;
+  ~stop_source() {
+    if (state_ != nullptr) {
+      state_->add_source(-1);
+    }
+  }
+  stop_source &operator=(const stop_source &other) noexcept {
+    stop_source(other).swap(*this);
+    return *this;
+  }
+  stop_source &operator=(stop_source &&other) noexcept {
+    stop_source(std::move(other)).swap(*this);
+    return *this;
+  }
+
+  void swap(stop_source &other) noexcept { state_.swap(other.state_); }
+  stop_token get_token() const noexcept { return stop_token(state_); }
+  bool stop_possible() const noexcept { return state_ != nullptr; }
+  bool stop_requested() const noexcept {
+    return state_ != nullptr && state_->is_requested();
+  }
+  bool request_stop() noexcept {
+    return state_ != nullptr && state_->request();
+  }
+  bool operator==(const stop_source &other) const noexcept {
+    return state_ == other.state_;
+  }
+
+private:
+  shared_ptr<__cpp2rust_stop_state> state_;
+};
+inline void swap(stop_source &a, stop_source &b) noexcept { a.swap(b); }
+
+template <class Callback>
+class stop_callback : private __cpp2rust_stop_callback {
+public:
+  typedef Callback callback_type;
+
+  template <class C>
+  explicit stop_callback(const stop_token &token, C &&callback)
+      : callback_(std::forward<C>(callback)), state_(token.state_) {
+    if (state_ != nullptr && state_->add(this)) {
+      run();
+    }
+  }
+  ~stop_callback() {
+    if (state_ != nullptr) {
+      state_->erase(this);
+    }
+  }
+  stop_callback(const stop_callback &) = delete;
+  stop_callback &operator=(const stop_callback &) = delete;
+
+private:
+  void run() noexcept override { std::forward<Callback>(callback_)(); }
+
+  Callback callback_;
+  shared_ptr<__cpp2rust_stop_state> state_;
+};
+template <class Callback>
+stop_callback(stop_token, Callback) -> stop_callback<Callback>;
+#endif
+} // namespace std
+#endif
