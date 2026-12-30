@@ -2356,7 +2356,7 @@ pub fn pair_piecewise_35(
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect()
+            .collect::<Vec<_>>()
         });
         ((__return.clone()).with(|__p| __p.1.as_pointer())).write(
             (({ get_21(LvalueRef::bind((second).clone())) })

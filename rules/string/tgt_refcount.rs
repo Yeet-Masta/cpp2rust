@@ -131,7 +131,7 @@ fn f9(a0: usize, a1: i8) -> Vec<i8> {
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 fn f13(a0: &mut Vec<i8>, a1: usize) {

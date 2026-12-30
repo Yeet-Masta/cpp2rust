@@ -141,24 +141,12 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                    __v.put_str(&string_bytes(
-                        (&(*temporary!(
-                            __tmp_10 = Rc::new(RefCell::new(bytes_to_string(
-                                (*s.borrow()).contents().to_vec()
-                            )))
-                        )
-                        .upgrade()
-                        .deref())),
-                    ))
-                });
-            };
-            {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
-            }
+            let mut __tmp_10 = { bytes_to_string((*s.borrow()).contents().to_vec()) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_10))));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
         }
     };
     let i: Value<Stream> = Rc::new(RefCell::new({
@@ -191,18 +179,19 @@ fn main_0() -> i32 {
     match (
         match (
             match (
-                match (({
-                    operator_shl_0(
-                        LvalueRef::bind(libcc2rs::cout()),
-                        LvalueRef::bind(p.as_pointer()),
-                    )
-                })
-                .as_pointer(),)
-                {
-                    (__tmp_15,) => {
-                        __tmp_15.with_mut(|__v: &mut Stream| {
-                            __v.put_str(&string_bytes((&(*r.borrow()))))
-                        });
+                match (
+                    ({
+                        operator_shl_0(
+                            LvalueRef::bind(libcc2rs::cout()),
+                            LvalueRef::bind(p.as_pointer()),
+                        )
+                    })
+                    .as_pointer(),
+                    { (*r.borrow()).clone() },
+                ) {
+                    (__tmp_15, mut __tmp_16) => {
+                        __tmp_15
+                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_16))));
                         (__tmp_15).clone()
                     }
                 },
@@ -242,9 +231,9 @@ fn main_0() -> i32 {
     let line: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_line = DestroyGuard::new(&line);
     let l: Value<Stream> = Rc::new(RefCell::new({
-        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (temporary!(
-            __tmp_16 = Rc::new(RefCell::new({
+            __tmp_17 = Rc::new(RefCell::new({
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"a\nb")).to_c_bytes();
                 __bytes.push(0);
                 __bytes
@@ -288,8 +277,8 @@ fn main_0() -> i32 {
                 },
                 { SetPrecision((2)) },
             ) {
-                (__tmp_17, mut __tmp_18) => {
-                    __tmp_17.with_mut(|__v: &mut Stream| __v.put((__tmp_18)));
+                (__tmp_18, mut __tmp_19) => {
+                    __tmp_18.with_mut(|__v: &mut Stream| __v.put((__tmp_19)));
                 }
             };
             {

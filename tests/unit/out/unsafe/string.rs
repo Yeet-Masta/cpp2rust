@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_s2 = DestroyGuard::new(&raw mut s2);
     let mut p2: *const libc::c_char = ((s2).as_mut_ptr()).cast_const();
     {
@@ -228,7 +228,7 @@ unsafe fn main_0() -> i32 {
             .iter()
             .copied()
             .chain(std::iter::once(0))
-            .collect();
+            .collect::<Vec<_>>();
     let _dtor_string = DestroyGuard::new(&raw mut string);
     assert!((((string).len() - 1) == (3_usize)));
     assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));

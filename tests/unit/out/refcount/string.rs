@@ -76,7 +76,7 @@ fn main_0() -> i32 {
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect(),
+            .collect::<Vec<_>>(),
     ));
     let _dtor_s2 = DestroyGuard::new(&s2);
     let mut p2: Ptr<i8> = (s2.decay());

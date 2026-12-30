@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn out_0(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    libcc2rs::unsafe_va::vfprintf(c_stdout(), (fmt), (ap));
+    libcc2rs::unsafe_va::vprintf((fmt), (ap));
 }
 pub unsafe fn bounded_1(
     mut buf: *mut libc::c_char,
@@ -70,7 +70,7 @@ pub unsafe fn unbounded_5(
 ) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut len: i32 = libcc2rs::unsafe_va::vsnprintf((buf), usize::MAX, (f), (ap));
+    let mut len: i32 = libcc2rs::unsafe_va::vsprintf((buf), (f), (ap));
     return len;
 }
 pub unsafe fn to_fd_6(mut fd: i32, mut f: *const libc::c_char, __args: Box<[VaArg]>) {
@@ -116,7 +116,7 @@ pub unsafe fn prefixed_9(mut n: i32, __args: Box<[VaArg]>) {
         (c"%d: ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (sum),
     );
-    libcc2rs::unsafe_va::vfprintf(c_stdout(), (f), (ap));
+    libcc2rs::unsafe_va::vprintf((f), (ap));
 }
 pub fn main() {
     unsafe {

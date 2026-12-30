@@ -38,6 +38,46 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
         let this = this.const_cast();
         return this.with(|__s| __s.count_);
     }
+    pub fn operator_add_assign(
+        this: LvalueRef<Self>,
+        other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_duration_long__std_ratio_86400__1__> {
+        let this = this.as_pointer();
+        let other = other.const_cast();
+        {
+            let __rhs = other.with(|__s| __s.count_);
+            field!(this, count_).with_mut(|__v| *__v = *__v + __rhs)
+        };
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn zero() -> std_chrono_duration_long__std_ratio_86400__1__ {
+        return {
+            temporary!(__tmp_0: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<std_chrono_duration_long__std_ratio_86400__1__> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                    __v.as_pointer(),
+                    LvalueRef::bind(temporary!(
+                        __tmp_0 =
+                            Rc::new(RefCell::new(({ std_chrono_duration_values_long_::zero() })))
+                    )),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_chrono_duration_values_long_ {}
+impl std_chrono_duration_values_long_ {
+    pub fn zero() -> i64 {
+        return 0_i64;
+    }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
@@ -65,47 +105,91 @@ impl std_chrono_day {
         return ((this.with(|__s| __s.value_) as i32) >= 1)
             && ((this.with(|__s| __s.value_) as i32) <= 31);
     }
-    pub fn operator_inc(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+    pub fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
         let this = this.as_pointer();
         return LvalueRef::bind({
-            temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_0: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_0,
+                    __tmp_1,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                        __tmp_0.as_pointer(),
-                        LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(1))))
+                        __tmp_1.as_pointer(),
+                        LvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(1))))
                     )
                 );
                 std_chrono_day::operator_add_assign(
                     LvalueRef::bind((this).clone()),
-                    LvalueRef::bind(__tmp_0.as_pointer()),
+                    LvalueRef::bind(__tmp_1.as_pointer()),
                 )
             })
             .as_pointer()
         });
     }
-    pub fn operator_dec(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+    pub fn operator_dec_6(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
         let this = this.as_pointer();
         return LvalueRef::bind({
-            temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_2: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_2,
+                    __tmp_3,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                        __tmp_2.as_pointer(),
-                        LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(1))))
+                        __tmp_3.as_pointer(),
+                        LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(1))))
                     )
                 );
                 std_chrono_day::operator_sub_assign(
                     LvalueRef::bind((this).clone()),
-                    LvalueRef::bind(__tmp_2.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
                 )
             })
             .as_pointer()
         });
+    }
+    pub fn operator_post_inc_7(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let this = this.as_pointer();
+        let mut old: std_chrono_day = (*this.upgrade().deref());
+        {
+            temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_5,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        __tmp_5.as_pointer(),
+                        LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(1))))
+                    )
+                );
+                std_chrono_day::operator_add_assign(
+                    LvalueRef::bind((this).clone()),
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                )
+            })
+        };
+        return old;
+    }
+    pub fn operator_post_dec_8(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let this = this.as_pointer();
+        let mut old: std_chrono_day = (*this.upgrade().deref());
+        {
+            temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_7,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        __tmp_7.as_pointer(),
+                        LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(1))))
+                    )
+                );
+                std_chrono_day::operator_sub_assign(
+                    LvalueRef::bind((this).clone()),
+                    LvalueRef::bind(__tmp_7.as_pointer()),
+                )
+            })
+        };
+        return old;
     }
     pub fn operator_add_assign(
         this: LvalueRef<Self>,

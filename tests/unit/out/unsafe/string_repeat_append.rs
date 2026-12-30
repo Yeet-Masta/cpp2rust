@@ -195,7 +195,7 @@ unsafe fn main_0() -> i32 {
                                                 .iter()
                                                 .cloned()
                                                 .chain(std::iter::once(0))
-                                                .collect();
+                                                .collect::<Vec<_>>();
                                         let _dtor_s = DestroyGuard::new(&raw mut s);
                                         {
                                             let mut i: usize = 0_usize;

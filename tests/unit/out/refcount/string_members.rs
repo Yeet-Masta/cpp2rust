@@ -757,26 +757,16 @@ pub fn basic_string_insert_6(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        temporary!(__tmp_42: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            self_.with_mut(|__v: &mut Vec<i8>| {
-                __v.insert_chars(
-                    (pos),
-                    (*temporary!(
-                        __tmp_42 = Rc::new(RefCell::new({
-                            let mut __v = Vec::with_capacity((n) + 1);
-                            (chars).with_slice((n), |__s| __v.extend_from_slice(__s));
-                            __v.push(0);
-                            __v
-                        }))
-                    )
-                    .upgrade()
-                    .deref())
-                    .chars(),
-                )
-            });
-            (self_).clone()
-        }
+        let mut __tmp_42 = {
+            {
+                let mut __v = Vec::with_capacity((n) + 1);
+                (chars).with_slice((n), |__s| __v.extend_from_slice(__s));
+                __v.push(0);
+                __v
+            }
+        };
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_42).chars()));
+        (self_).clone()
     });
 }
 pub fn basic_string_insert_7(
@@ -787,27 +777,15 @@ pub fn basic_string_insert_7(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        temporary!(__tmp_43: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            self_.with_mut(|__v: &mut Vec<i8>| {
-                __v.insert_chars(
-                    (pos),
-                    (*temporary!(
-                        __tmp_43 = Rc::new(RefCell::new(
-                            vec![(c); (n) as usize]
-                                .iter()
-                                .cloned()
-                                .chain(std::iter::once(0))
-                                .collect()
-                        ))
-                    )
-                    .upgrade()
-                    .deref())
-                    .chars(),
-                )
-            });
-            (self_).clone()
-        }
+        let mut __tmp_43 = {
+            vec![(c); (n) as usize]
+                .iter()
+                .cloned()
+                .chain(std::iter::once(0))
+                .collect::<Vec<_>>()
+        };
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_43).chars()));
+        (self_).clone()
     });
 }
 pub fn basic_string_erase_9(
@@ -943,7 +921,7 @@ pub fn basic_string_replace_10(
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect(),
+            .collect::<Vec<_>>(),
     ));
     let _dtor_chars = DestroyGuard::new(&chars);
     return LvalueRef::bind({

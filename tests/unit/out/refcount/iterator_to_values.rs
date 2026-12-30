@@ -377,7 +377,7 @@ impl Ch {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         );
         return;
     }
@@ -697,27 +697,24 @@ pub fn basic_string_append_7(
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
         temporary!(__tmp_12: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_11: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            self_.with_mut(|__v: &mut Vec<i8>| {
-                __v.append_chars(
-                    (*temporary!(
-                        __tmp_11,
-                        ({
-                            temporary!(__tmp_12 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                            basic_string_construct_6(
-                                __tmp_11.as_pointer(),
-                                first,
-                                last,
-                                LvalueRef::bind(__tmp_12.as_pointer()),
-                            )
-                        })
-                    )
-                    .upgrade()
-                    .deref())
-                    .chars(),
-                )
-            });
+            let mut __tmp_11 = {
+                {
+                    let __v: Value<Vec<i8>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    ({
+                        temporary!(__tmp_12 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                        basic_string_construct_6(
+                            __v.as_pointer(),
+                            first,
+                            last,
+                            LvalueRef::bind(__tmp_12.as_pointer()),
+                        )
+                    });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
+            };
+            self_.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_11).chars()));
             (self_).clone()
         }
     });
@@ -779,28 +776,24 @@ pub fn basic_string_insert_8(
     };
     {
         temporary!(__tmp_18: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            self_.with_mut(|__v: &mut Vec<i8>| {
-                __v.insert_chars(
-                    (pos),
-                    (*temporary!(
-                        __tmp_17,
-                        ({
-                            temporary!(__tmp_18 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                            basic_string_construct_6(
-                                __tmp_17.as_pointer(),
-                                first,
-                                last,
-                                LvalueRef::bind(__tmp_18.as_pointer()),
-                            )
-                        })
-                    )
-                    .upgrade()
-                    .deref())
-                    .chars(),
-                )
-            });
+            let mut __tmp_17 = {
+                {
+                    let __v: Value<Vec<i8>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    ({
+                        temporary!(__tmp_18 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                        basic_string_construct_6(
+                            __v.as_pointer(),
+                            first,
+                            last,
+                            LvalueRef::bind(__tmp_18.as_pointer()),
+                        )
+                    });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
+            };
+            self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_17).chars()));
         }
     };
     {

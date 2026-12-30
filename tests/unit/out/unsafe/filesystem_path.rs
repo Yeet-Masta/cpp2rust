@@ -2221,7 +2221,7 @@ impl std_filesystem_path {
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect();
+            .collect::<Vec<_>>();
         let _dtor_result = DestroyGuard::new(&raw mut result);
         {
             let mut i: usize = 0_usize;
@@ -4776,7 +4776,7 @@ pub unsafe fn basic_string_construct_20(
         .iter()
         .copied()
         .chain(std::iter::once(0))
-        .collect(),
+        .collect::<Vec<_>>(),
     );
     return;
 }

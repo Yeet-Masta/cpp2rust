@@ -2338,6 +2338,16 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
+  // The rule constructs an element.
+  if (expr->getType()->isArrayType() && RuleRegistry::GetExprRule(ctx_, expr)) {
+    PushConversionKind push(*this,
+                            getConversionKind() == ConversionKind::Unboxed
+                                ? ConversionKind::Unboxed
+                                : ConversionKind::Pointee);
+    EmitFresh(GetDefaultAsString(expr->getType()));
+    return false;
+  }
+
   // An array is boxed unless it initializes an unboxed variable.
   bool boxed_array = expr->getType()->isArrayType() &&
                      getConversionKind() != ConversionKind::Unboxed;
@@ -2946,8 +2956,12 @@ bool ConverterRefCount::ConvertCXXOperatorCallExpr(
 
 void ConverterRefCount::EmitRecordElemRead(std::string_view place,
                                            clang::QualType type) {
+  auto *record = type->getAsRecordDecl();
   if (record_ptr_) {
     StrCat(DerefPtrExpr(place, type));
+  } else if (record && !IsUserDefinedDecl(record) && !TypeIsCopyable(type)) {
+    // An object of a type with a rule, such as a string, is cloned.
+    EmitPointee(std::string(place), type, /*fresh=*/false);
   } else {
     StrCat(place, ".read()");
     MarkFresh();
@@ -3027,7 +3041,12 @@ std::string ConverterRefCount::ConvertStringLiteralPtr(clang::Expr *expr) {
 }
 
 std::string ConverterRefCount::ConvertSubscriptIndex(clang::Expr *idx) {
+  auto outer_borrows = std::exchange(borrows_, false);
   auto str = ConvertRValue(idx);
+  // The borrows of the index end before the element is accessed.
+  if (std::exchange(borrows_, outer_borrows)) {
+    str = std::format("{{ {} }}", str);
+  }
   if (idx->getType()->isEnumeralType()) {
     return std::format("({}) as isize", str);
   }
@@ -3116,9 +3135,10 @@ void ConverterRefCount::ConvertPointerElem(clang::Expr *base,
     auto ptr = ConvertRecordPtr(member);
     StrCat(std::format("array_elem!({}, {}, {})", ptr,
                        GetNamedDeclAsString(member->getMemberDecl()),
-                       ConvertRValue(idx)));
+                       ConvertSubscriptIndex(idx)));
   } else {
-    StrCat(std::format("elem!({}, {})", ToString(base), ConvertRValue(idx)));
+    StrCat(std::format("elem!({}, {})", ToString(base),
+                       ConvertSubscriptIndex(idx)));
   }
   MarkFresh();
 }
@@ -3635,6 +3655,23 @@ void ConverterRefCount::BindPlacesBeforeBorrows(
   }
 }
 
+// An object is borrowed with the whole Value that it is in.
+bool ConverterRefCount::MayModifyReadObject(const clang::Expr *modified,
+                                            const clang::Expr *read) {
+  if (Converter::MayModifyReadObject(modified, read)) {
+    return true;
+  }
+  // A variable of the library, such as std::cout, is in a Value of its own.
+  if (auto *var = GetReferencedVar(modified);
+      var && !IsUserDefinedDecl(var) && var->hasGlobalStorage()) {
+    return false;
+  }
+  return !IsUnboxedPlace(modified) && !IsUnboxedPlace(read) &&
+         MayAccessSameValue(ctx_, read, modified, [this](const auto *var) {
+           return MayBePointedTo(var);
+         });
+}
+
 // The arguments that the rule reads, evaluated while it borrows another one
 // mutably through a RefCell, are evaluated first, as a borrow of the same value
 // would panic. An object is copied first only if the rule moves the copy,
@@ -3671,7 +3708,8 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
                (uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
                 (!BorrowsNothing(arg, borrowed) ||
                  (rule.returnsPointer(ctx_, expr) && CreatesTemporary(arg))) &&
-                (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
+                (arg->isPRValue() || CreatesTemporary(arg) ||
+                 rule.takesAddress(ctx_, expr, i, arg) ||
                  (arg->isLValue() && uses[i].only_moved)));
     if (!first[i] && arg->HasSideEffects(ctx_)) {
       return first;

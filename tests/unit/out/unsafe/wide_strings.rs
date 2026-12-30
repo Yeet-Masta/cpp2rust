@@ -1477,7 +1477,7 @@ impl std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__);
         return {
             temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            StringHash::hash((&(*temporary!(__tmp_3 = std::slice::from_raw_parts((( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_113 ( LvalueRef::bind(&raw const ( * chars ) ) , ) as *const libc::c_char ) ), (( ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: size ( LvalueRef::bind(&raw const ( * chars ) ) , ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<i32>() as u64 ) ) as usize ) )).to_vec().iter().copied().chain(std::iter::once(0)).collect() ) ) ))
+            StringHash::hash((&(*temporary!(__tmp_3 = std::slice::from_raw_parts((( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_113 ( LvalueRef::bind(&raw const ( * chars ) ) , ) as *const libc::c_char ) ), (( ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: size ( LvalueRef::bind(&raw const ( * chars ) ) , ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<i32>() as u64 ) ) as usize ) )).to_vec().iter().copied().chain(std::iter::once(0)).collect::<Vec<_>>() ) ) ))
         };
     }
 }

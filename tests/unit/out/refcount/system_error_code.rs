@@ -2460,7 +2460,6 @@ fn main_0() -> i32 {
     };
     std_error_code::operator_assign_5_enum_my(LvalueRef::bind(e.as_pointer()), my_bad);
     {
-        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_27: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_29: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2488,22 +2487,24 @@ fn main_0() -> i32 {
                                             (__tmp_24).clone()
                                         }
                                     },
-                                ) {
-                                    (__tmp_23,) => {
-                                        __tmp_23.with_mut(|__v: &mut Stream| {
-                                            __v.put_str(&string_bytes(
-                                                (&(*temporary!(
-                                                    __tmp_25,
-                                                    ({
-                                                        std_error_code::message(
-                                                            LvalueRef::bind(e.as_pointer()),
-                                                            __tmp_25.as_pointer(),
-                                                        )
-                                                    })
+                                    {
+                                        {
+                                            let __v: Value<Vec<i8>> = Rc::new(RefCell::new(
+                                                ZeroInitialization::zero_init(),
+                                            ));
+                                            ({
+                                                std_error_code::message(
+                                                    LvalueRef::bind(e.as_pointer()),
+                                                    __v.as_pointer(),
                                                 )
-                                                .upgrade()
-                                                .deref())),
-                                            ))
+                                            });
+                                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                        }
+                                    },
+                                ) {
+                                    (__tmp_23, mut __tmp_25) => {
+                                        __tmp_23.with_mut(|__v: &mut Stream| {
+                                            __v.put_str(&string_bytes((&__tmp_25)))
                                         });
                                         (__tmp_23).clone()
                                     }

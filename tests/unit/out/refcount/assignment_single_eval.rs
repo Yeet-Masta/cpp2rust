@@ -1523,22 +1523,15 @@ pub fn test_pointer_elements_17() {
     });
     printf!(b"pointer elements %d %d\n", (*index.borrow()), result);
     let mut self_: Ptr<i32> = (index.as_pointer());
+    elem!(self_, { ((*index.borrow()) - 1) }).write(0);
     {
-        let __place = elem!(self_, ((*index.borrow()) - 1));
-        __place.write(0)
-    };
-    {
-        let __place = elem!(self_, (*index.borrow()));
-        __place.with_mut(|__v| *__v = *__v + 2)
+        elem!(self_, { (*index.borrow()) }).with_mut(|__v| *__v = *__v + 2)
     };
     let holder: Value<Holder_18> = Rc::new(RefCell::new(Holder_18 {
         p: (index.as_pointer()),
     }));
     let mut h: Ptr<Holder_18> = (holder.as_pointer());
-    {
-        let __place = elem!(h.with(|__s| __s.p.clone()), ((*index.borrow()) - 2));
-        __place.write(3)
-    };
+    elem!(h.with(|__s| __s.p.clone()), { ((*index.borrow()) - 2) }).write(3);
     printf!(b"pointer offsets %d\n", (*index.borrow()));
     {
         let __place = &ptrs[((*index.borrow()) - 3) as usize];
@@ -1550,14 +1543,9 @@ pub fn test_pointer_elements_17() {
         let __place = &ptrs[((*index.borrow()) - 4) as usize];
         __place.with_mut(|__v| __v.postfix_inc())
     };
-    {
-        let __place = elem!(self_, ((*index.borrow()) - 5));
-        __place.with_mut(|__v| __v.postfix_dec())
-    };
-    let mut value: i32 = {
-        let __place = elem!(self_, ((*index.borrow()) - 4));
-        __place.with_mut(|__v| __v.prefix_inc().clone())
-    };
+    elem!(self_, { ((*index.borrow()) - 5) }).with_mut(|__v| __v.postfix_dec());
+    let mut value: i32 =
+        elem!(self_, { ((*index.borrow()) - 4) }).with_mut(|__v| __v.prefix_inc().clone());
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
 #[derive(TypeTraits)]
@@ -2165,7 +2153,8 @@ pub fn test_boxed_array_47() {
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
+            a.decay()
+                .offset({ (*a.borrow())[(i.postfix_inc()) as usize] })
         }) {
             (__tmp_108, __tmp_109) => __tmp_109.with_mut(|__tmp_109| {
                 (*__tmp_109) = (*__tmp_109).wrapping_add(__tmp_108);
@@ -2184,7 +2173,8 @@ pub fn test_boxed_array_47() {
     i = 0;
     result = ({
         match ({ 1_u32 }, {
-            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
+            a.decay()
+                .offset({ (*a.borrow())[(i.postfix_inc()) as usize] })
         }) {
             (__tmp_110, __tmp_111) => __tmp_111.with_mut(|__tmp_111| {
                 (*__tmp_111) = __tmp_110;
@@ -2229,7 +2219,8 @@ pub fn test_boxed_array_49() {
     let mut i: i32 = 0;
     let mut result: i16 = ({
         match ({ 1 }, {
-            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
+            a.decay()
+                .offset({ (*a.borrow())[(i.postfix_inc()) as usize] })
         }) {
             (__tmp_114, __tmp_115) => __tmp_115.with_mut(|__tmp_115| {
                 (*__tmp_115) = (((*__tmp_115) as i32) + __tmp_114) as i16;
@@ -2248,7 +2239,8 @@ pub fn test_boxed_array_49() {
     i = 0;
     result = ({
         match ({ 1_i16 }, {
-            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
+            a.decay()
+                .offset({ (*a.borrow())[(i.postfix_inc()) as usize] })
         }) {
             (__tmp_116, __tmp_117) => __tmp_117.with_mut(|__tmp_117| {
                 (*__tmp_117) = __tmp_116;

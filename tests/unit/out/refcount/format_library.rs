@@ -15470,7 +15470,7 @@ pub fn basic_string_insert_200(
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
-                        .collect()
+                        .collect::<Vec<_>>()
                 ))
             );
             throwing_basic_string_insert_82(
@@ -15516,7 +15516,7 @@ pub fn basic_string_insert_83(
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
-                        .collect()
+                        .collect::<Vec<_>>()
                 ))
             );
             throwing_basic_string_insert_82(
@@ -15717,9 +15717,8 @@ pub fn throwing_basic_string_insert_82(
         )
     });
     return LvalueRef::bind({
-        self_.with_mut(|__v: &mut Vec<i8>| {
-            __v.insert_chars((pos), (*other.upgrade().deref()).chars())
-        });
+        let mut __tmp_234 = { (*other.upgrade().deref()).clone() };
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_234).chars()));
         (self_).clone()
     });
 }

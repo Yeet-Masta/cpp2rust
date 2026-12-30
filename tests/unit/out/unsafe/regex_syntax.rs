@@ -2798,7 +2798,7 @@ impl std_regex_traits_char_ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             );
             return;
         }
@@ -2823,7 +2823,7 @@ impl std_regex_traits_char_ {
                                 .iter()
                                 .cloned()
                                 .chain(std::iter::once(0))
-                                .collect(),
+                                .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -2856,7 +2856,7 @@ impl std_regex_traits_char_ {
                             .iter()
                             .cloned()
                             .chain(std::iter::once(0))
-                            .collect(),
+                            .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -2889,7 +2889,7 @@ impl std_regex_traits_char_ {
                             .iter()
                             .cloned()
                             .chain(std::iter::once(0))
-                            .collect(),
+                            .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -3457,19 +3457,19 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect();
+                .collect::<Vec<_>>();
             let _dtor_from = DestroyGuard::new(&raw mut from);
             let mut to: Vec<libc::c_char> = vec![(last); (1_usize) as usize]
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect();
+                .collect::<Vec<_>>();
             let _dtor_to = DestroyGuard::new(&raw mut to);
             let mut text: Vec<libc::c_char> = vec![(c); (1_usize) as usize]
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect();
+                .collect::<Vec<_>>();
             let _dtor_text = DestroyGuard::new(&raw mut text);
             object!(key, (Vec<libc::c_char>), |key| {
                 temporary!(__tmp_25: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
@@ -3548,7 +3548,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect();
+                .collect::<Vec<_>>();
             let _dtor_text = DestroyGuard::new(&raw mut text);
             object!(key, (Vec<libc::c_char>), |key| {
                 temporary!(__tmp_33: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
@@ -11645,7 +11645,7 @@ unsafe fn main_0() -> i32 {
                 .iter()
                 .copied()
                 .chain(std::iter::once(0))
-                .collect()
+                .collect::<Vec<_>>()
             );
             show_110(
                 c"\\0".as_ptr(),

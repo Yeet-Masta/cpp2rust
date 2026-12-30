@@ -70,7 +70,7 @@ unsafe fn f7(a0: *const libc::c_char, a1: usize) -> Vec<libc::c_char> {
         .iter()
         .copied()
         .chain(std::iter::once(0))
-        .collect()
+        .collect::<Vec<_>>()
 }
 // TODO: this does not care for a1
 fn f9(a0: usize, a1: libc::c_char) -> Vec<libc::c_char> {
@@ -78,7 +78,7 @@ fn f9(a0: usize, a1: libc::c_char) -> Vec<libc::c_char> {
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect()
+        .collect::<Vec<_>>()
 }
 unsafe fn f10(a0: *const libc::c_char) -> Vec<libc::c_char> {
     std::slice::from_raw_parts(a0, (0..).take_while(|&i| *a0.add(i) != 0).count() + 1).to_vec()

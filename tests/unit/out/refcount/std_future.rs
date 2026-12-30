@@ -15317,48 +15317,58 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_127: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_126: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_128: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            match ({
-                match (
-                    {
-                        {
-                            let mut __tmp_124 =
-                                { ({ std_future_int_::get(LvalueRef::bind(f.as_pointer())) }) };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_124)));
-                        };
-                        {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                            libcc2rs::cout()
-                        }
-                    },
-                    {
-                        (({
-                            temporary!(
-                                __tmp_126,
-                                std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(
-                                    __tmp_126.as_pointer(),
-                                    LvalueRef::bind(temporary!(
-                                        __tmp_127 = Rc::new(RefCell::new(0))
-                                    ))
-                                )
-                            );
-                            std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: wait_for_3_long_struct_std_ratio_1_ ( LvalueRef::bind(field_ptr!(g .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_126.as_pointer() ) , )
-                        }) == std_future_status_deferred)
-                    },
-                ) {
-                    (__tmp_123, mut __tmp_125) => {
-                        __tmp_123.with_mut(|__v: &mut Stream| __v.put((__tmp_125)));
-                    }
-                };
+            match (
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                    libcc2rs::cout()
-                }
-            },)
-            {
-                (__tmp_122,) => {
-                    __tmp_122.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*temporary!(__tmp_128, ( { std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: get ( LvalueRef::bind(g .as_pointer() ) , __tmp_128.as_pointer() , ) } ) ) .upgrade().deref()) ))));
+                    match (
+                        {
+                            {
+                                let mut __tmp_124 =
+                                    { ({ std_future_int_::get(LvalueRef::bind(f.as_pointer())) }) };
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_124)));
+                            };
+                            {
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                libcc2rs::cout()
+                            }
+                        },
+                        {
+                            (({
+                                temporary!(
+                                    __tmp_126,
+                                    std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(
+                                        __tmp_126.as_pointer(),
+                                        LvalueRef::bind(temporary!(
+                                            __tmp_127 = Rc::new(RefCell::new(0))
+                                        ))
+                                    )
+                                );
+                                std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: wait_for_3_long_struct_std_ratio_1_ ( LvalueRef::bind(field_ptr!(g .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_126.as_pointer() ) , )
+                            }) == std_future_status_deferred)
+                        },
+                    ) {
+                        (__tmp_123, mut __tmp_125) => {
+                            __tmp_123.with_mut(|__v: &mut Stream| __v.put((__tmp_125)));
+                        }
+                    };
+                    {
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        libcc2rs::cout()
+                    }
+                },
+                {
+                    {
+                        let __v: Value<Vec<i8>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        ({
+                            std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: get ( LvalueRef::bind(g .as_pointer() ) , __v.as_pointer() , )
+                        });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }
+                },
+            ) {
+                (__tmp_122, mut __tmp_128) => {
+                    __tmp_122.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_128))));
                 }
             };
             {

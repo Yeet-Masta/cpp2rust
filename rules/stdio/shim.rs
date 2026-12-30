@@ -616,6 +616,28 @@ pub mod unsafe_va {
 
     /// # Safety
     /// The same as for the C function.
+    pub unsafe fn vprintf(fmt: *const libc::c_char, va: *const VaArg) -> i32 {
+        unsafe { vfprintf(crate::c_stdout_unsafe(), fmt, va) }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vsprintf(
+        buffer: *mut libc::c_char,
+        fmt: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe { vsnprintf(buffer, usize::MAX, fmt, va) }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vscanf(format: *const libc::c_char, va: *const VaArg) -> i32 {
+        unsafe { vfscanf(crate::c_stdin_unsafe(), format, va) }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
     pub unsafe fn vdprintf(fd: i32, fmt: *const libc::c_char, va: *const VaArg) -> i32 {
         unsafe {
             let text = format(fmt, va);

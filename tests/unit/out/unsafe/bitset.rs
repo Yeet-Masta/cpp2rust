@@ -452,7 +452,7 @@ impl std_bitset_10_ {
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect();
+            .collect::<Vec<_>>();
         let _dtor_str = DestroyGuard::new(&raw mut str);
         {
             let mut i: usize = 0_usize;
@@ -848,7 +848,7 @@ impl std_bitset_70_ {
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect();
+            .collect::<Vec<_>>();
         let _dtor_str = DestroyGuard::new(&raw mut str);
         {
             let mut i: usize = 0_usize;

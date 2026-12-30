@@ -280,21 +280,9 @@ pub fn operator_shl_6(
         }
     };
     return LvalueRef::bind({
-        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            os.with_mut(|__v: &mut Stream| {
-                __v.put_str(&string_bytes(
-                    (&(*temporary!(
-                        __tmp_7 = Rc::new(RefCell::new(bytes_to_string(
-                            (*str.borrow()).contents().to_vec()
-                        )))
-                    )
-                    .upgrade()
-                    .deref())),
-                ))
-            });
-            (os).clone()
-        }
+        let mut __tmp_7 = { bytes_to_string((*str.borrow()).contents().to_vec()) };
+        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_7))));
+        (os).clone()
     });
 }
 pub fn abs_7(value: LvalueRef<Const<std_complex_double_>>) -> f64 {

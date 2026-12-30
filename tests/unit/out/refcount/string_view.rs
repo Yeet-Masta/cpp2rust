@@ -901,38 +901,30 @@ pub fn operator_shl_14(
     let chars: Value<std_basic_string_view_char__std_char_traits_char__> =
         Rc::new(RefCell::new(chars));
     return LvalueRef::bind({
-        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            out.with_mut(|__v: &mut Stream| {
-                __v.put_str(&string_bytes(
-                    (&(*temporary!(
-                        __tmp_5 = Rc::new(RefCell::new({
-                            let mut __tmp_6 = {
-                                ({
-                                    std_basic_string_view_char__std_char_traits_char__::data(
-                                        LvalueRef::bind(chars.as_pointer()),
-                                    )
-                                })
-                            };
-                            let mut __tmp_7 = {
-                                ({
-                                    std_basic_string_view_char__std_char_traits_char__::size(
-                                        LvalueRef::bind(chars.as_pointer()),
-                                    )
-                                })
-                            };
-                            let mut __v = Vec::with_capacity((__tmp_7) + 1);
-                            (__tmp_6).with_slice((__tmp_7), |__s| __v.extend_from_slice(__s));
-                            __v.push(0);
-                            __v
-                        }))
-                    )
-                    .upgrade()
-                    .deref())),
-                ))
-            });
-            (out).clone()
-        }
+        let mut __tmp_5 = {
+            {
+                let mut __tmp_6 = {
+                    ({
+                        std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
+                            chars.as_pointer(),
+                        ))
+                    })
+                };
+                let mut __tmp_7 = {
+                    ({
+                        std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
+                            chars.as_pointer(),
+                        ))
+                    })
+                };
+                let mut __v = Vec::with_capacity((__tmp_7) + 1);
+                (__tmp_6).with_slice((__tmp_7), |__s| __v.extend_from_slice(__s));
+                __v.push(0);
+                __v
+            }
+        };
+        out.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_5))));
+        (out).clone()
     });
 }
 pub fn operator_literal_sv_15(
@@ -2761,27 +2753,23 @@ pub fn basic_string_insert_35(
     let view = view.const_cast();
     return LvalueRef::bind({
         temporary!(__tmp_41: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_40: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            self_.with_mut(|__v: &mut Vec<i8>| {
-                __v.insert_chars(
-                    (pos),
-                    (*temporary!(
-                        __tmp_40,
-                        ({
-                            temporary!(__tmp_41 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                            basic_string_construct_33(
-                                __tmp_40.as_pointer(),
-                                LvalueRef::bind((view).clone()),
-                                LvalueRef::bind(__tmp_41.as_pointer()),
-                            )
-                        })
-                    )
-                    .upgrade()
-                    .deref())
-                    .chars(),
-                )
-            });
+            let mut __tmp_40 = {
+                {
+                    let __v: Value<Vec<i8>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    ({
+                        temporary!(__tmp_41 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                        basic_string_construct_33(
+                            __v.as_pointer(),
+                            LvalueRef::bind((view).clone()),
+                            LvalueRef::bind(__tmp_41.as_pointer()),
+                        )
+                    });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
+            };
+            self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_40).chars()));
             (self_).clone()
         }
     });

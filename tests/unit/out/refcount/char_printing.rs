@@ -282,49 +282,30 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                    __v.put_str(&string_bytes(
-                        (&(*temporary!(
-                            __tmp_7,
-                            ({
-                                make_1(
-                                    __tmp_7.as_pointer(),
-                                    Ptr::<i8>::from_string_literal(b"once"),
-                                )
-                            })
-                        )
-                        .upgrade()
-                        .deref())),
-                    ))
-                });
+            let mut __tmp_7 = {
+                {
+                    let __v: Value<Vec<i8>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    ({ make_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"once")) });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
             };
-            {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
-            }
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_7))));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
     {
-        temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                __v.put_str(&string_bytes(
-                    (&(*temporary!(
-                        __tmp_8,
-                        ({
-                            make_1(
-                                __tmp_8.as_pointer(),
-                                Ptr::<i8>::from_string_literal(b"alone"),
-                            )
-                        })
-                    )
-                    .upgrade()
-                    .deref())),
-                ))
-            });
-        }
+        let mut __tmp_8 = {
+            {
+                let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({ make_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"alone")) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_8))));
     };
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());

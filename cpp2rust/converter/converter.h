@@ -701,6 +701,10 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
+    // The variadic arguments are passed as a list to the function of the
+    // runtime with the name and a v, as one has the type long double, which
+    // Rust doesn't have.
+    bool passes_long_double = false;
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
@@ -1420,6 +1424,16 @@ protected:
                                        const TranslationRule::ExprRule &,
                                        llvm::ArrayRef<clang::Expr *>,
                                        std::vector<bool> &) {}
+
+  bool CopiesReadObject(const clang::Expr *expr,
+                        const TranslationRule::ExprRule &rule, unsigned n);
+
+  static bool ModifiesArg(const TranslationRule::ExprRule &rule, unsigned n);
+
+  // Whether an object that a rule modifies may be, or be borrowed with, one
+  // that it reads.
+  virtual bool MayModifyReadObject(const clang::Expr *modified,
+                                   const clang::Expr *read);
 
   // The arguments of a rule to evaluate before its body, besides those bound
   // by argsToBind, e.g., so that they are not evaluated while the body

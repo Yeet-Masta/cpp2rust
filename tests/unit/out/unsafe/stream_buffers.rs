@@ -712,7 +712,7 @@ unsafe fn main_0() -> i32 {
                             .iter()
                             .copied()
                             .chain(std::iter::once(0))
-                            .collect()
+                            .collect::<Vec<_>>()
                         ))),
                     ));
                     &raw mut (*__tmp_18)

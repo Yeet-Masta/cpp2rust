@@ -67,3 +67,8 @@ The functions that take a `va_list`, such as `vprintf`, `vsnprintf` and
 `vsscanf`, are implemented in Rust in both models, by `format_va` and the
 scanner of the [rules for `<stdio.h>`](../rules/library.md): the C library can't
 read a list of `VaArg`.
+
+Rust has no `long double`, which is translated to `f64`, so the unsafe model
+can't pass one to a function of the C library. A call of `printf`, `scanf` or
+one of their variants with such an argument, or a pointer to one, is one of the
+function of the runtime that takes a list, e.g., `libcc2rs::unsafe_va::vprintf`.

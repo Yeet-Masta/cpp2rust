@@ -542,86 +542,63 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (*o.borrow_mut()).set_contents(string_bytes(
-            (&(*temporary!(
-                __tmp_25 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            )
-            .upgrade()
-            .deref())),
-        ))
+        let mut __tmp_25 = {
+            {
+                let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            }
+        };
+        (*o.borrow_mut()).set_contents(string_bytes((&__tmp_25)))
     };
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"z")).to_c_u8_bytes();
         (*o.borrow_mut()).put_str(&__bytes);
     };
     {
-        temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_30: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_32: Value<P > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
-                match ({
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                        __v.put_str(&string_bytes(
-                            (&(*temporary!(
-                                __tmp_28 = Rc::new(RefCell::new(bytes_to_string(
-                                    (*o.borrow()).contents().to_vec()
-                                )))
-                            )
-                            .upgrade()
-                            .deref())),
-                        ))
-                    });
-                    libcc2rs::cout()
-                },)
-                {
-                    (__tmp_27,) => {
-                        __tmp_27.with_mut(|__v: &mut Stream| {
-                            __v.put_str(&string_bytes(
-                                (&(*temporary!(
-                                    __tmp_29,
-                                    ({
-                                        temporary!(__tmp_30 = Rc::new(RefCell::new(12)));
-                                        str_3(
-                                            __tmp_29.as_pointer(),
-                                            LvalueRef::bind(__tmp_30.as_pointer()),
-                                        )
-                                    })
-                                )
-                                .upgrade()
-                                .deref())),
-                            ))
-                        });
+                match (
+                    {
+                        let mut __tmp_28 = { bytes_to_string((*o.borrow()).contents().to_vec()) };
+                        libcc2rs::cout()
+                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_28))));
+                        libcc2rs::cout()
+                    },
+                    {
+                        {
+                            let __v: Value<Vec<i8>> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            ({
+                                temporary!(__tmp_30 = Rc::new(RefCell::new(12)));
+                                str_3(__v.as_pointer(), LvalueRef::bind(__tmp_30.as_pointer()))
+                            });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }
+                    },
+                ) {
+                    (__tmp_27, mut __tmp_29) => {
+                        __tmp_27
+                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_29))));
                         (__tmp_27).clone()
                     }
                 },
+                {
+                    {
+                        let __v: Value<Vec<i8>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        ({
+                            temporary!(__tmp_32 = Rc::new(RefCell::new(P { x: 9, y: 8_f64 })));
+                            str_4(__v.as_pointer(), LvalueRef::bind(__tmp_32.as_pointer()))
+                        });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }
+                },
             ) {
-                (__tmp_26,) => {
-                    __tmp_26.with_mut(|__v: &mut Stream| {
-                        __v.put_str(&string_bytes(
-                            (&(*temporary!(
-                                __tmp_31,
-                                ({
-                                    temporary!(
-                                        __tmp_32 = Rc::new(RefCell::new(P { x: 9, y: 8_f64 }))
-                                    );
-                                    str_4(
-                                        __tmp_31.as_pointer(),
-                                        LvalueRef::bind(__tmp_32.as_pointer()),
-                                    )
-                                })
-                            )
-                            .upgrade()
-                            .deref())),
-                        ))
-                    });
+                (__tmp_26, mut __tmp_31) => {
+                    __tmp_26.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_31))));
                 }
             };
             {
@@ -960,49 +937,42 @@ fn main_0() -> i32 {
     };
     let os: Ptr<Stream> = libcc2rs::cout();
     {
-        temporary!(__tmp_55: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            match (
-                {
-                    match ({
+        match (
+            {
+                match (
+                    {
                         let __bytes = (Ptr::<i8>::from_string_literal(b"ref ")).to_c_u8_bytes();
                         os.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                         (os).clone()
-                    },)
+                    },
                     {
-                        (__tmp_54,) => {
-                            __tmp_54.with_mut(|__v: &mut Stream| {
-                                __v.put_str(&string_bytes(
-                                    (&(*temporary!(
-                                        __tmp_55 = Rc::new(RefCell::new({
-                                            let mut __bytes =
-                                                (Ptr::<i8>::from_string_literal(b"s")).to_c_bytes();
-                                            __bytes.push(0);
-                                            __bytes
-                                        }))
-                                    )
-                                    .upgrade()
-                                    .deref())),
-                                ))
-                            });
+                        {
+                            let mut __bytes = (Ptr::<i8>::from_string_literal(b"s")).to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
                         }
-                    };
-                    {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        os.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
-                        (os).clone()
+                    },
+                ) {
+                    (__tmp_54, mut __tmp_55) => {
+                        __tmp_54
+                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_55))));
                     }
-                },
-                { (w.decay()) },
-            ) {
-                (__tmp_53, mut __tmp_56) => {
-                    let __bytes = (__tmp_56).to_c_u8_bytes();
-                    __tmp_53.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                };
+                {
+                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
+                    os.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    (os).clone()
                 }
-            };
-            {
-                os.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            },
+            { (w.decay()) },
+        ) {
+            (__tmp_53, mut __tmp_56) => {
+                let __bytes = (__tmp_56).to_c_u8_bytes();
+                __tmp_53.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             }
+        };
+        {
+            os.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
     if !(*libcc2rs::cout().upgrade().deref()).is_failed() {

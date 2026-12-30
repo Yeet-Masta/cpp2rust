@@ -38,6 +38,44 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
         let this = (this.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__);
         return (*this).count_;
     }
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_duration_long__std_ratio_86400__1__> {
+        let this = (this.as_ptr() as *mut std_chrono_duration_long__std_ratio_86400__1__);
+        let other = (other.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__);
+        (*this).count_ += (*other).count_;
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn zero() -> std_chrono_duration_long__std_ratio_86400__1__ {
+        return {
+            temporary!(__tmp_0: i64 = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
+                    ZeroInitialization::zero_init();
+                std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                    &raw mut __v,
+                    LvalueRef::bind(temporary!(
+                        __tmp_0 = std_chrono_duration_values_long_::zero()
+                    )),
+                );
+                __v
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_duration_values_long_ {
+    __empty: u8,
+}
+impl std_chrono_duration_values_long_ {
+    pub unsafe fn zero() -> i64 {
+        return 0_i64;
+    }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
@@ -63,47 +101,91 @@ impl std_chrono_day {
         let this = (this.as_ptr() as *const std_chrono_day);
         return (((*this).value_ as i32) >= (1)) && (((*this).value_ as i32) <= (31));
     }
-    pub unsafe fn operator_inc(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+    pub unsafe fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
         let this = (this.as_ptr() as *mut std_chrono_day);
         return LvalueRef::bind({
-            temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_0: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_1: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
             &mut (*(({
                 temporary!(
-                    __tmp_0,
+                    __tmp_1,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                        &raw mut __tmp_0,
-                        LvalueRef::bind(temporary!(__tmp_1 = 1))
+                        &raw mut __tmp_1,
+                        LvalueRef::bind(temporary!(__tmp_2 = 1))
                     )
                 );
                 std_chrono_day::operator_add_assign(
                     LvalueRef::bind(&raw mut (*this)),
-                    LvalueRef::bind(&mut __tmp_0),
+                    LvalueRef::bind(&mut __tmp_1),
                 )
             })
             .as_ptr() as *mut std_chrono_day))
         });
     }
-    pub unsafe fn operator_dec(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+    pub unsafe fn operator_dec_6(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
         let this = (this.as_ptr() as *mut std_chrono_day);
         return LvalueRef::bind({
-            temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_2: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
             &mut (*(({
                 temporary!(
-                    __tmp_2,
+                    __tmp_3,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                        &raw mut __tmp_2,
-                        LvalueRef::bind(temporary!(__tmp_3 = 1))
+                        &raw mut __tmp_3,
+                        LvalueRef::bind(temporary!(__tmp_4 = 1))
                     )
                 );
                 std_chrono_day::operator_sub_assign(
                     LvalueRef::bind(&raw mut (*this)),
-                    LvalueRef::bind(&mut __tmp_2),
+                    LvalueRef::bind(&mut __tmp_3),
                 )
             })
             .as_ptr() as *mut std_chrono_day))
         });
+    }
+    pub unsafe fn operator_post_inc_7(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let this = (this.as_ptr() as *mut std_chrono_day);
+        let mut old: std_chrono_day = (*this);
+        {
+            temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_5,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_5,
+                        LvalueRef::bind(temporary!(__tmp_6 = 1))
+                    )
+                );
+                std_chrono_day::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_5),
+                )
+            })
+        };
+        return old;
+    }
+    pub unsafe fn operator_post_dec_8(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let this = (this.as_ptr() as *mut std_chrono_day);
+        let mut old: std_chrono_day = (*this);
+        {
+            temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_7: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_7,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_7,
+                        LvalueRef::bind(temporary!(__tmp_8 = 1))
+                    )
+                );
+                std_chrono_day::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_7),
+                )
+            })
+        };
+        return old;
     }
     pub unsafe fn operator_add_assign(
         this: LvalueRef<Self>,

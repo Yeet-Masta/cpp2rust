@@ -931,7 +931,7 @@ unsafe fn main_0() -> i32 {
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_s1 = DestroyGuard::new(&raw mut s1);
     let mut s2: Vec<libc::c_char> = (s1).clone();
     let _dtor_s2 = DestroyGuard::new(&raw mut s2);

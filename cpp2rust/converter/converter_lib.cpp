@@ -3772,6 +3772,86 @@ const clang::InitListExpr *GetSelfReadingList(const clang::Expr *init,
              : nullptr;
 }
 
+namespace {
+// The variable, or nullptr for this, that an lvalue is reached through, and the
+// fields that lead from it to the lvalue, where nullptr is an element or what a
+// pointer points to.
+struct ObjectPath {
+  const clang::ValueDecl *root = nullptr;
+  std::vector<const clang::ValueDecl *> steps;
+};
+
+std::optional<ObjectPath> GetObjectPath(const clang::ASTContext &ctx,
+                                        const clang::Expr *expr) {
+  expr = expr->IgnoreParenImpCasts();
+  if (clang::isa<clang::CXXThisExpr>(expr)) {
+    return ObjectPath{};
+  }
+  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
+    return ObjectPath{.root = ref->getDecl()};
+  }
+  const clang::Expr *base = nullptr;
+  const clang::ValueDecl *step = nullptr;
+  if (auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
+    base = member->getBase();
+    step = clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl());
+    if (!step) {
+      return std::nullopt;
+    }
+  } else if (auto *elem = clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+    base = elem->getBase();
+  } else if (auto *op = clang::dyn_cast<clang::UnaryOperator>(expr);
+             op && op->getOpcode() == clang::UO_Deref) {
+    base = op->getSubExpr();
+  } else if (auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+             call && (call->getOperator() == clang::OO_Subscript ||
+                      call->getOperator() == clang::OO_Star ||
+                      call->getOperator() == clang::OO_Arrow)) {
+    base = call->getArg(0);
+  } else if (auto *at = clang::dyn_cast<clang::CXXMemberCallExpr>(expr);
+             at && at->isLValue() && !IsUserDefinedDecl(at->getMethodDecl())) {
+    // An element of a container, e.g., at(i) or back().
+    base = at->getImplicitObjectArgument();
+  } else {
+    return std::nullopt;
+  }
+  // The other operands are indices.
+  if (llvm::any_of(expr->children(), [&](const clang::Stmt *child) {
+        auto *index = clang::dyn_cast_or_null<clang::Expr>(child);
+        return index &&
+               index->IgnoreParenImpCasts() != base->IgnoreParenImpCasts() &&
+               !clang::isa<clang::MemberExpr>(index) &&
+               index->HasSideEffects(ctx);
+      })) {
+    return std::nullopt;
+  }
+  auto path = GetObjectPath(ctx, base);
+  if (path) {
+    path->steps.push_back(step);
+  }
+  return path;
+}
+} // namespace
+
+bool IsPlaceInObject(const clang::ASTContext &ctx, const clang::Expr *expr) {
+  return GetObjectPath(ctx, expr).has_value();
+}
+
+bool MayOverlapInObject(const clang::ASTContext &ctx, const clang::Expr *a,
+                        const clang::Expr *b) {
+  auto x = GetObjectPath(ctx, a);
+  auto y = GetObjectPath(ctx, b);
+  if (!x || !y || x->root != y->root) {
+    return false;
+  }
+  for (auto [p, q] : llvm::zip(x->steps, y->steps)) {
+    if (p && q && p != q) {
+      return false;
+    }
+  }
+  return true;
+}
+
 bool ReferToCommonVar(const clang::Stmt *a, const clang::Stmt *b) {
   auto a_vars = GetAllVars(a);
   return std::ranges::any_of(GetAllVars(b), [&](const clang::ValueDecl *var) {

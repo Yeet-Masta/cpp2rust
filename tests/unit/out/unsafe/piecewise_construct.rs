@@ -2237,7 +2237,7 @@ pub unsafe fn pair_piecewise_35(
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect()
+            .collect::<Vec<_>>()
         });
         (&raw mut (*__return).1).write((*((get_21(LvalueRef::bind(second))).as_ptr() as *mut i32)));
     };

@@ -8574,7 +8574,7 @@ pub unsafe fn operator_shl_133(
                     .iter()
                     .copied()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
                 ))),
             ));
             &mut (*out)

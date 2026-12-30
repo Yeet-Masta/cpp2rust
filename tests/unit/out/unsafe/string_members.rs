@@ -548,7 +548,7 @@ pub unsafe fn basic_string_construct_1(
         .iter()
         .copied()
         .chain(std::iter::once(0))
-        .collect(),
+        .collect::<Vec<_>>(),
     );
     return;
 }
@@ -590,7 +590,7 @@ pub unsafe fn basic_string_construct_2(
         .iter()
         .copied()
         .chain(std::iter::once(0))
-        .collect()
+        .collect::<Vec<_>>()
     });
     return;
 }
@@ -607,7 +607,7 @@ pub unsafe fn basic_string_construct_3(
             .iter()
             .copied()
             .chain(std::iter::once(0))
-            .collect(),
+            .collect::<Vec<_>>(),
     );
     return;
 }
@@ -714,7 +714,7 @@ pub unsafe fn basic_string_assign_12(
                         .iter()
                         .copied()
                         .chain(std::iter::once(0))
-                        .collect()
+                        .collect::<Vec<_>>()
                 )))),
                 vec![0],
             );
@@ -758,7 +758,7 @@ pub unsafe fn basic_string_insert_6(
                         .iter()
                         .copied()
                         .chain(std::iter::once(0))
-                        .collect()
+                        .collect::<Vec<_>>()
                 ))
                 .chars(),
             );
@@ -783,7 +783,7 @@ pub unsafe fn basic_string_insert_7(
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
-                        .collect()
+                        .collect::<Vec<_>>()
                 ))
                 .chars(),
             );
@@ -906,7 +906,7 @@ pub unsafe fn basic_string_replace_11(
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_chars = DestroyGuard::new(&raw mut chars);
     return LvalueRef::bind({
         let mut __tmp_38 = { ((chars).as_mut_ptr()).cast_const() };
@@ -1031,7 +1031,7 @@ pub unsafe fn basic_string_find_19(
                     .iter()
                     .copied()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
             ))
             .chars(),
             (pos),

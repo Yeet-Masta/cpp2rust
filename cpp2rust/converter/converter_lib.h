@@ -635,6 +635,15 @@ const clang::InitListExpr *GetSelfReadingList(const clang::Expr *init,
 // Whether a and b refer to a common variable or field.
 bool ReferToCommonVar(const clang::Stmt *a, const clang::Stmt *b);
 
+// Whether two lvalues, reached through the same variable or this, may be the
+// same object or one a part of the other, i.e., aren't in different fields.
+bool MayOverlapInObject(const clang::ASTContext &ctx, const clang::Expr *a,
+                        const clang::Expr *b);
+
+// Whether an lvalue is a variable, *this, or a field or an element in one, that
+// is reached without side effects.
+bool IsPlaceInObject(const clang::ASTContext &ctx, const clang::Expr *expr);
+
 // Whether stmt refers to a pointer or reference variable or field, through
 // which it may access any object.
 bool RefersToPointer(const clang::Stmt *stmt);

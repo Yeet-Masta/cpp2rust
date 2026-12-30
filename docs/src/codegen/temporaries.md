@@ -21,3 +21,10 @@ names the results of some of them, `__chain0`, `__chain1`, and so on; see
 `SplitCallChain` in `cpp2rust/converter/call_chains.cpp`. The chain stays as it
 is if it has temporaries whose destruction the program can observe, such as the
 object in `Logger() << a << b`.
+
+## Arguments that a rule reads while it modifies another
+
+The body of a rule may read an argument while it borrows another one mutably. If
+the argument may be the object that is modified, a part of it, or, in the
+refcount model, in the same `Value`, as in `s += s` or `a.text += a.name`, it is
+evaluated, or copied, into a variable first; see `ArgsToEvaluateFirst`.

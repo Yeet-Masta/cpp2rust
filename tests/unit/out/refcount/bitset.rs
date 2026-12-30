@@ -493,7 +493,7 @@ impl std_bitset_10_ {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         ));
         let _dtor_str = DestroyGuard::new(&str);
         {
@@ -556,48 +556,30 @@ impl std_bitset_10_ {
             }));
             let _dtor_message = DestroyGuard::new(&message);
             {
-                temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    (*message.borrow_mut()).append_chars(
-                        (*temporary!(
-                            __tmp_0 = Rc::new(RefCell::new(
-                                (pos as u64)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
-                            ))
-                        )
-                        .upgrade()
-                        .deref())
-                        .chars(),
-                    );
-                }
+                let mut __tmp_0 = {
+                    (pos as u64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                };
+                (*message.borrow_mut()).append_chars((__tmp_0).chars());
             };
             {
                 let __s = (Ptr::<i8>::from_string_literal(b") >= _Nb (which is ")).to_c_bytes();
                 (*message.borrow_mut()).append_chars(&__s);
             };
             {
-                temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    (*message.borrow_mut()).append_chars(
-                        (*temporary!(
-                            __tmp_1 = Rc::new(RefCell::new(
-                                (10_u64)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
-                            ))
-                        )
-                        .upgrade()
-                        .deref())
-                        .chars(),
-                    );
-                }
+                let mut __tmp_1 = {
+                    (10_u64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                };
+                (*message.borrow_mut()).append_chars((__tmp_1).chars());
             };
             {
                 let __s = (Ptr::<i8>::from_string_literal(b")")).to_c_bytes();
@@ -927,7 +909,7 @@ impl std_bitset_70_ {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         ));
         let _dtor_str = DestroyGuard::new(&str);
         {
@@ -990,48 +972,30 @@ impl std_bitset_70_ {
             }));
             let _dtor_message = DestroyGuard::new(&message);
             {
-                temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    (*message.borrow_mut()).append_chars(
-                        (*temporary!(
-                            __tmp_3 = Rc::new(RefCell::new(
-                                (pos as u64)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
-                            ))
-                        )
-                        .upgrade()
-                        .deref())
-                        .chars(),
-                    );
-                }
+                let mut __tmp_3 = {
+                    (pos as u64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                };
+                (*message.borrow_mut()).append_chars((__tmp_3).chars());
             };
             {
                 let __s = (Ptr::<i8>::from_string_literal(b") >= _Nb (which is ")).to_c_bytes();
                 (*message.borrow_mut()).append_chars(&__s);
             };
             {
-                temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    (*message.borrow_mut()).append_chars(
-                        (*temporary!(
-                            __tmp_4 = Rc::new(RefCell::new(
-                                (70_u64)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
-                            ))
-                        )
-                        .upgrade()
-                        .deref())
-                        .chars(),
-                    );
-                }
+                let mut __tmp_4 = {
+                    (70_u64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                };
+                (*message.borrow_mut()).append_chars((__tmp_4).chars());
             };
             {
                 let __s = (Ptr::<i8>::from_string_literal(b")")).to_c_bytes();
@@ -1155,27 +1119,22 @@ pub fn operator_shl_5(
     let os = os.as_pointer();
     let set = set.const_cast();
     return LvalueRef::bind({
-        temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            os.with_mut(|__v: &mut Stream| {
-                __v.put_str(&string_bytes(
-                    (&(*temporary!(
-                        __tmp_6,
-                        ({
-                            std_bitset_10_::to_string(
-                                LvalueRef::bind((set).clone()),
-                                __tmp_6.as_pointer(),
-                                ('0' as i8),
-                                ('1' as i8),
-                            )
-                        })
+        let mut __tmp_6 = {
+            {
+                let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    std_bitset_10_::to_string(
+                        LvalueRef::bind((set).clone()),
+                        __v.as_pointer(),
+                        ('0' as i8),
+                        ('1' as i8),
                     )
-                    .upgrade()
-                    .deref())),
-                ))
-            });
-            (os).clone()
-        }
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_6))));
+        (os).clone()
     });
 }
 pub fn main() {

@@ -5954,7 +5954,7 @@ pub fn __allocator_construct_41(
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         );
         __p
     };

@@ -2993,7 +2993,7 @@ impl std_regex_traits_char_ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             );
             return;
         }
@@ -3013,7 +3013,7 @@ impl std_regex_traits_char_ {
                                 .iter()
                                 .cloned()
                                 .chain(std::iter::once(0))
-                                .collect(),
+                                .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -3037,7 +3037,7 @@ impl std_regex_traits_char_ {
                                 .iter()
                                 .cloned()
                                 .chain(std::iter::once(0))
-                                .collect(),
+                                .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -3061,7 +3061,7 @@ impl std_regex_traits_char_ {
                                 .iter()
                                 .cloned()
                                 .chain(std::iter::once(0))
-                                .collect(),
+                                .collect::<Vec<_>>(),
                         );
                         return;
                     }
@@ -3682,7 +3682,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             ));
             let _dtor_from = DestroyGuard::new(&from);
             let to: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -3690,7 +3690,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             ));
             let _dtor_to = DestroyGuard::new(&to);
             let text: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -3698,7 +3698,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             ));
             let _dtor_text = DestroyGuard::new(&text);
             object!(key, (Vec<i8>), |key| {
@@ -3788,7 +3788,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect(),
+                    .collect::<Vec<_>>(),
             ));
             let _dtor_text = DestroyGuard::new(&text);
             object!(key, (Vec<i8>), |key| {

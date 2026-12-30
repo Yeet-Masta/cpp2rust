@@ -190,7 +190,7 @@ fn main_0() -> i32 {
                                                 .iter()
                                                 .cloned()
                                                 .chain(std::iter::once(0))
-                                                .collect(),
+                                                .collect::<Vec<_>>(),
                                         ));
                                         let _dtor_s = DestroyGuard::new(&s);
                                         {
@@ -246,11 +246,9 @@ fn main_0() -> i32 {
                                             }
                                         }
                                         assert!(
-                                            ({
-                                                (((elem!(data, ((*s.borrow()).len() - 1)).read())
-                                                    as i32)
-                                                    == 0)
-                                            })
+                                            (((elem!(data, { ((*s.borrow()).len() - 1) }).read())
+                                                as i32)
+                                                == 0)
                                         );
                                         cases.prefix_inc();
                                     }

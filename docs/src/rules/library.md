@@ -89,6 +89,11 @@ writes that string. The compiler has already checked the format strings, so they
 are only checked when they are used. A locale is accepted, but has no effect,
 and the width of a character outside ASCII is an estimate, as in the standard.
 
+`<chrono>` has the clocks, the calendar and, in `<bits/chrono_io.h>`, the
+formats: the parts of a date or a time are collected first, whatever its type,
+and then written as the specification says. The names are those of the C locale.
+Time zones, and reading a date from a stream, are missing.
+
 `<regex>` compiles an expression to an automaton, which it runs with a stack of
 its own, and `<filesystem>` calls the functions of POSIX, for which there are
 [rules](./writing-rules.md). The messages of their exceptions are those of

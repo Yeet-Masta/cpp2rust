@@ -171,7 +171,7 @@ impl std_hash_std_basic_string_view_char__std_char_traits_char___ {
                     .iter()
                     .copied()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
                 ))),
             )
         };
@@ -844,7 +844,7 @@ pub unsafe fn operator_shl_14(
                     .iter()
                     .copied()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
                 ))),
             ));
             &mut (*out)
@@ -2457,7 +2457,7 @@ pub unsafe fn basic_string_construct_33(
         .iter()
         .copied()
         .chain(std::iter::once(0))
-        .collect(),
+        .collect::<Vec<_>>(),
     );
     return;
 }

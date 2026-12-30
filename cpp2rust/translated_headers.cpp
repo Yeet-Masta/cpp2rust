@@ -44,6 +44,7 @@ constexpr Part kParts[] = {
     {"bits/stl_construct.h",
      "  template<typename _Tp, typename... _Args>\n    constexpr auto",
      "#endif // C++20"},
+    {"compare", "  struct compare_three_way\n", "  /// @cond undocumented"},
     {"concepts",
      "  namespace ranges\n  {\n    /// @cond undocumented\n    namespace "
      "__swap",

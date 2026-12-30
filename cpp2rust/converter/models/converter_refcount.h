@@ -410,6 +410,9 @@ public:
       llvm::ArrayRef<clang::TemplateArgument> bindings,
       llvm::ArrayRef<clang::Expr *> args, TempMaterializationCtx *ctx) override;
 
+  bool MayModifyReadObject(const clang::Expr *modified,
+                           const clang::Expr *read) override;
+
   std::vector<bool> ArgsToEvaluateFirst(clang::Expr *expr,
                                         const TranslationRule::ExprRule &rule,
                                         llvm::ArrayRef<clang::Expr *> args,

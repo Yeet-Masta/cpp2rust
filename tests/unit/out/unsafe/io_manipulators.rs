@@ -842,7 +842,7 @@ pub unsafe fn operator_shl_7(
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_text = DestroyGuard::new(&raw mut text);
     let mut size: usize = libc::strftime(
         (&mut text[(0_usize)] as *mut libc::c_char),
@@ -1314,7 +1314,7 @@ pub unsafe fn __cpp2rust_put_quoted_16(
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_quoted = DestroyGuard::new(&raw mut quoted);
     {
         let mut __begin0: RandomAccessIterator<libc::c_char> =
@@ -1363,7 +1363,7 @@ pub unsafe fn __cpp2rust_put_quoted_17(
         .iter()
         .cloned()
         .chain(std::iter::once(0))
-        .collect();
+        .collect::<Vec<_>>();
     let _dtor_quoted = DestroyGuard::new(&raw mut quoted);
     {
         let mut __begin0: *const libc::c_char =

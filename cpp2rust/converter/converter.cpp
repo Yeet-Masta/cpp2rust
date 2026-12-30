@@ -3604,6 +3604,18 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
     }
   }
 
+  static constexpr llvm::StringLiteral kListFunctions[] = {
+      "asprintf", "dprintf",  "fprintf", "fscanf", "printf",
+      "scanf",    "snprintf", "sprintf", "sscanf"};
+  info.passes_long_double =
+      info.is_libc_passthrough && info.is_variadic && function &&
+      llvm::is_contained(kListFunctions, function->getName()) &&
+      llvm::any_of(info.variadic_args, [](const clang::Expr *arg) {
+        auto type = arg->getType();
+        return (type->isPointerType() ? type->getPointeeType() : type)
+            ->isSpecificBuiltinType(clang::BuiltinType::LongDouble);
+      });
+
   // The left operand of a shift or a subscript is evaluated first.
   if (auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
       op && arg_begin == 0 && info.args.size() == 2 &&
@@ -3768,12 +3780,18 @@ void Converter::EmitArgList(const CallInfo &info) {
   }
 
   if (info.is_variadic) {
+    bool as_list = !info.is_libc_passthrough || info.passes_long_double;
     if (!info.is_libc_passthrough) {
       StrCat("Box::new");
     }
-    PushParen box(*this, !info.is_libc_passthrough);
-    PushBracket push(*this, !info.is_libc_passthrough);
-    EmitVariadicArgs(info.variadic_args, !info.is_libc_passthrough);
+    {
+      PushParen box(*this, !info.is_libc_passthrough);
+      PushBracket push(*this, as_list);
+      EmitVariadicArgs(info.variadic_args, as_list);
+    }
+    if (info.passes_long_double) {
+      StrCat(".as_ptr()");
+    }
   }
 }
 
@@ -3825,9 +3843,13 @@ void Converter::EmitCall(CallInfo &&info) {
     static constexpr llvm::StringLiteral kDeclaredHere[] = {
         "asprintf", "dprintf", "fwprintf", "swprintf", "wprintf"};
     auto name = direct_callee->getName();
-    StrCat(llvm::is_contained(kDeclaredHere, name) ? "libcc2rs::c_api::"
-                                                   : "libc::",
-           name);
+    if (info.passes_long_double) {
+      StrCat(std::format("libcc2rs::unsafe_va::v{}", name.str()));
+    } else {
+      StrCat(llvm::is_contained(kDeclaredHere, name) ? "libcc2rs::c_api::"
+                                                     : "libc::",
+             name);
+    }
   } else {
     PushExprKind push(*this, ExprKind::Callee);
     Convert(GetCallee(info.expr));
@@ -6854,6 +6876,12 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
+  // The rule constructs an element.
+  if (expr->getType()->isArrayType() && RuleRegistry::GetExprRule(ctx_, expr)) {
+    EmitFresh(GetDefaultAsString(expr->getType()));
+    return false;
+  }
+
   auto *ctor = expr->getConstructor();
   bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial() &&
                       !RuleRegistry::ReturnsInSlot(ctx_, expr);
@@ -7305,7 +7333,8 @@ std::string Converter::GetArrayDefaultAsString(clang::QualType qual_type) {
     auto size_as_string = GetNumAsString(array_type->getSize());
     auto element_type = array_type->getElementType();
     auto element_type_as_string = GetDefaultAsString(element_type);
-    if (element_type->getAsRecordDecl() && !RecordDerivesCopy(element_type)) {
+    auto base_type = ctx_.getBaseElementType(element_type);
+    if (base_type->getAsRecordDecl() && !RecordDerivesCopy(base_type)) {
       return std::format("std::array::from_fn::<_, {}, _>(|_| {})",
                          size_as_string.c_str(), element_type_as_string);
     }
@@ -9475,6 +9504,38 @@ bool Converter::UsedOnce(const TranslationRule::ExprRule &rule, unsigned n) {
   return uses == 1;
 }
 
+// Whether a rule only reads an object, so that it may be a copy.
+bool Converter::CopiesReadObject(const clang::Expr *expr,
+                                 const TranslationRule::ExprRule &rule,
+                                 unsigned n) {
+  auto *arg = rule.refExprBase();
+  if ((arg && arg->n == n) || RuleRegistry::ParamIsPointer(ctx_, expr, n) ||
+      (!arg && expr->isGLValue())) {
+    return false;
+  }
+  bool only_read = true;
+  TranslationRule::AnyFragment(rule.body, [&](const auto &frag) {
+    auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
+    only_read &=
+        !ph || ph->n != n || ph->access == TranslationRule::Access::kBorrow;
+    return !only_read;
+  });
+  return only_read;
+}
+
+bool Converter::ModifiesArg(const TranslationRule::ExprRule &rule, unsigned n) {
+  return TranslationRule::AnyFragment(rule.body, [&](const auto &frag) {
+    auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
+    return ph && ph->n == n &&
+           ph->access == TranslationRule::Access::kBorrowMut;
+  });
+}
+
+bool Converter::MayModifyReadObject(const clang::Expr *modified,
+                                    const clang::Expr *read) {
+  return MayOverlapInObject(ctx_, modified, read);
+}
+
 std::vector<bool> Converter::ArgsToEvaluateFirst(
     clang::Expr *expr, const TranslationRule::ExprRule &rule,
     llvm::ArrayRef<clang::Expr *> args, const std::vector<bool> &bind) {
@@ -9485,6 +9546,24 @@ std::vector<bool> Converter::ArgsToEvaluateFirst(
   std::vector<bool> first(args.size());
   auto num_args = std::min(args.size(), rule.params.size());
   auto assigned = rule.assignedParam();
+  // An object that is only read is copied if it may be the one modified.
+  for (size_t i = 0; i < num_args; ++i) {
+    if (i == assigned || !ModifiesArg(rule, i)) {
+      continue;
+    }
+    auto *modified = args[i];
+    if (modified->getType()->isPointerType()) {
+      modified = MakeDeref(ctx_, modified);
+    }
+    for (size_t j = 0; j < num_args; ++j) {
+      first[j] = first[j] || (j != i && args[j]->getType()->isRecordType() &&
+                              args[j]->isLValue() &&
+                              (IsPlaceInObject(ctx_, args[j]) ||
+                               !MayHaveSideEffects(ctx_, args[j])) &&
+                              CopiesReadObject(expr, rule, j) &&
+                              MayModifyReadObject(modified, args[j]));
+    }
+  }
   for (size_t i = 0; i < num_args; ++i) {
     // The assigned value is computed before the object is borrowed.
     if (i == assigned) {

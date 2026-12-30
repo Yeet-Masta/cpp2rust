@@ -362,12 +362,11 @@ pub unsafe fn __charconv_print_7(
         format,
         ('\0' as libc::c_char),
     ];
-    return libc::snprintf(
+    return libcc2rs::unsafe_va::vsnprintf(
         s as *mut libc::c_char,
         n as usize,
         spec.as_ptr() as *const libc::c_char,
-        (precision),
-        (value),
+        [(precision).into(), (value).into()].as_ptr(),
     );
 }
 #[repr(C)]
@@ -868,11 +867,11 @@ pub unsafe fn __charconv_put_hex_18(
         precision = 40;
     }
     if ((precision) < (0)) {
-        libc::snprintf(
+        libcc2rs::unsafe_va::vsnprintf(
             text.as_mut_ptr() as *mut libc::c_char,
             ::std::mem::size_of::<[libc::c_char; 64]>() as usize,
             format as *const libc::c_char,
-            (value as f64),
+            [(value as f64).into()].as_ptr(),
         );
     } else {
         ({
@@ -6436,7 +6435,7 @@ pub unsafe fn basic_string_insert_78(
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
             );
             throwing_basic_string_insert_56(
                 LvalueRef::bind(self_),
@@ -6480,7 +6479,7 @@ pub unsafe fn basic_string_insert_57(
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
-                    .collect()
+                    .collect::<Vec<_>>()
             );
             throwing_basic_string_insert_56(
                 LvalueRef::bind(self_),

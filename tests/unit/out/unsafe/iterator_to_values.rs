@@ -346,7 +346,7 @@ impl Ch {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         );
         return;
     }

@@ -1036,7 +1036,7 @@ fn main_0() -> i32 {
             .iter()
             .cloned()
             .chain(std::iter::once(0))
-            .collect(),
+            .collect::<Vec<_>>(),
     ));
     let _dtor_s1 = DestroyGuard::new(&s1);
     let s2: Value<Vec<i8>> = Rc::new(RefCell::new((*s1.borrow()).clone()));

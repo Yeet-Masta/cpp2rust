@@ -195,7 +195,7 @@ impl std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocato
         let chars = (chars.as_ptr() as *const std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ );
         return {
             temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            StringHash::hash((&(*temporary!(__tmp_0 = std::slice::from_raw_parts((( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: data_113 ( LvalueRef::bind(&raw const ( * chars ) ) , ) as *const libc::c_char ) ), (( ( ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: size ( LvalueRef::bind(&raw const ( * chars ) ) , ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize ) )).to_vec().iter().copied().chain(std::iter::once(0)).collect() ) ) ))
+            StringHash::hash((&(*temporary!(__tmp_0 = std::slice::from_raw_parts((( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: data_113 ( LvalueRef::bind(&raw const ( * chars ) ) , ) as *const libc::c_char ) ), (( ( ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: size ( LvalueRef::bind(&raw const ( * chars ) ) , ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize ) )).to_vec().iter().copied().chain(std::iter::once(0)).collect::<Vec<_>>() ) ) ))
         };
     }
 }

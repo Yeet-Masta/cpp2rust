@@ -7017,7 +7017,7 @@ pub fn show_55(s: LvalueRef<Const<Vec<i8>>>) {
     }
     printf!(
         b" [%u]\n",
-        ((elem!((s.decay()), ((*s.upgrade().deref()).len() - 1)).read()) as u32)
+        ((elem!((s.decay()), { ((*s.upgrade().deref()).len() - 1) }).read()) as u32)
     );
 }
 pub fn show_56(

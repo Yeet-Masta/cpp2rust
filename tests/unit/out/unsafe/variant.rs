@@ -499,7 +499,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
-                .collect(),
+                .collect::<Vec<_>>(),
         )) as *mut Vec<libc::c_char>);
         (*this).index_ = (1_u64 as usize);
         return LvalueRef::bind(

@@ -187,8 +187,8 @@ impl Builder {
         let this = this.as_pointer();
         let name = name.const_cast();
         {
-            field!(this, names_)
-                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((*name.upgrade().deref()).chars()));
+            let mut __tmp_6 = { (*name.upgrade().deref()).clone() };
+            field!(this, names_).with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_6).chars()));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -229,8 +229,8 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_6 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+            let mut __tmp_7 = { (value.read()) };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -241,16 +241,16 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_7 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+            let mut __tmp_8 = { (value.read()) };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
         };
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_shl_2_chararr4arr(this: LvalueRef<Self>, value: Ptr<i8>) -> LvalueRef<Logger> {
         let this = this.as_pointer();
         {
-            let mut __tmp_8 = { (value).clone() };
-            let __bytes = (__tmp_8).to_c_u8_bytes();
+            let mut __tmp_9 = { (value).clone() };
+            let __bytes = (__tmp_9).to_c_u8_bytes();
             field!(this, text_).with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
         };
         return LvalueRef::bind((this).clone());
@@ -262,8 +262,8 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_9 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+            let mut __tmp_10 = { (value.read()) };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -272,32 +272,21 @@ impl Destructible for Logger {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_11: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                match ({
+            match (
+                {
                     let __bytes = (Ptr::<i8>::from_string_literal(b"[")).to_c_u8_bytes();
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                     libcc2rs::cout()
-                },)
-                {
-                    (__tmp_10,) => {
-                        __tmp_10.with_mut(|__v: &mut Stream| {
-                            __v.put_str(&string_bytes(
-                                (&(*temporary!(
-                                    __tmp_11 = Rc::new(RefCell::new(bytes_to_string(
-                                        ((*this.upgrade().deref()).text_).contents().to_vec()
-                                    )))
-                                )
-                                .upgrade()
-                                .deref())),
-                            ))
-                        });
-                    }
-                };
-                {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"]\n")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                },
+                { bytes_to_string(((*this.upgrade().deref()).text_).contents().to_vec()) },
+            ) {
+                (__tmp_11, mut __tmp_12) => {
+                    __tmp_11.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_12))));
                 }
+            };
+            {
+                let __bytes = (Ptr::<i8>::from_string_literal(b"]\n")).to_c_u8_bytes();
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, text_)));
@@ -322,8 +311,8 @@ impl Destructible for Noisy {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
                 };
                 {
-                    let mut __tmp_12 = { this.with(|__s| __s.id) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_12)));
+                    let mut __tmp_13 = { this.with(|__s| __s.id) };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
                 }
             };
             {
@@ -337,8 +326,8 @@ pub fn operator_shl_2(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) ->
     let noisy = noisy.const_cast();
     return LvalueRef::bind({
         {
-            let mut __tmp_13 = { noisy.with(|__s| __s.id) };
-            out.with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
+            let mut __tmp_14 = { noisy.with(|__s| __s.id) };
+            out.with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
         };
         {
             out.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
@@ -374,72 +363,72 @@ fn main_0() -> i32 {
     })
     .as_pointer(),)
     {
-        (__tmp_14,) => {
-            __tmp_14.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        (__tmp_15,) => {
+            __tmp_15.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
     let i: Value<i32> = Rc::new(RefCell::new(0));
     {
         let __chain0: Ptr<Stream> = {
-            temporary!(__tmp_17: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_18: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_19: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 let _out: Ptr<Stream> = match (({
                     let _out: Ptr<Stream> = match (({
                         temporary!(
-                            __tmp_17 = Rc::new(RefCell::new(Point {
+                            __tmp_18 = Rc::new(RefCell::new(Point {
                                 x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
                         operator_shl_0(
                             LvalueRef::bind(libcc2rs::cout()),
-                            LvalueRef::bind(__tmp_17.as_pointer()),
+                            LvalueRef::bind(__tmp_18.as_pointer()),
                         )
                     })
                     .as_pointer(),)
                     {
-                        (__tmp_16,) => {
-                            __tmp_16.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                            (__tmp_16).clone()
+                        (__tmp_17,) => {
+                            __tmp_17.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            (__tmp_17).clone()
                         }
                     };
                     temporary!(
-                        __tmp_18 = Rc::new(RefCell::new(Point {
+                        __tmp_19 = Rc::new(RefCell::new(Point {
                             x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
                     operator_shl_0(
                         LvalueRef::bind(_out),
-                        LvalueRef::bind(__tmp_18.as_pointer()),
+                        LvalueRef::bind(__tmp_19.as_pointer()),
                     )
                 })
                 .as_pointer(),)
                 {
-                    (__tmp_15,) => {
-                        __tmp_15.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                        (__tmp_15).clone()
+                    (__tmp_16,) => {
+                        __tmp_16.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        (__tmp_16).clone()
                     }
                 };
                 temporary!(
-                    __tmp_19 = Rc::new(RefCell::new(Point {
+                    __tmp_20 = Rc::new(RefCell::new(Point {
                         x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
                 operator_shl_0(
                     LvalueRef::bind(_out),
-                    LvalueRef::bind(__tmp_19.as_pointer()),
+                    LvalueRef::bind(__tmp_20.as_pointer()),
                 )
             })
             .as_pointer()
         };
         {
-            temporary!(__tmp_23: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_24: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_25: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_26: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (({
                 let _out: Ptr<Stream> = match (({
                     let _out: Ptr<Stream> = match (({
@@ -448,56 +437,56 @@ fn main_0() -> i32 {
                             (__chain0).clone()
                         };
                         temporary!(
-                            __tmp_23 = Rc::new(RefCell::new(Point {
+                            __tmp_24 = Rc::new(RefCell::new(Point {
                                 x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
                         operator_shl_0(
                             LvalueRef::bind(_out),
-                            LvalueRef::bind(__tmp_23.as_pointer()),
+                            LvalueRef::bind(__tmp_24.as_pointer()),
                         )
                     })
                     .as_pointer(),)
                     {
-                        (__tmp_22,) => {
-                            __tmp_22.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                            (__tmp_22).clone()
+                        (__tmp_23,) => {
+                            __tmp_23.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            (__tmp_23).clone()
                         }
                     };
                     temporary!(
-                        __tmp_24 = Rc::new(RefCell::new(Point {
+                        __tmp_25 = Rc::new(RefCell::new(Point {
                             x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
                     operator_shl_0(
                         LvalueRef::bind(_out),
-                        LvalueRef::bind(__tmp_24.as_pointer()),
+                        LvalueRef::bind(__tmp_25.as_pointer()),
                     )
                 })
                 .as_pointer(),)
                 {
-                    (__tmp_21,) => {
-                        __tmp_21.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                        (__tmp_21).clone()
+                    (__tmp_22,) => {
+                        __tmp_22.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        (__tmp_22).clone()
                     }
                 };
                 temporary!(
-                    __tmp_25 = Rc::new(RefCell::new(Point {
+                    __tmp_26 = Rc::new(RefCell::new(Point {
                         x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
                 operator_shl_0(
                     LvalueRef::bind(_out),
-                    LvalueRef::bind(__tmp_25.as_pointer()),
+                    LvalueRef::bind(__tmp_26.as_pointer()),
                 )
             })
             .as_pointer(),)
             {
-                (__tmp_20,) => {
-                    __tmp_20.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                (__tmp_21,) => {
+                    __tmp_21.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
                 }
             }
         };
@@ -505,7 +494,7 @@ fn main_0() -> i32 {
     object!(builder, Builder::constructor_1());
     {
         let __chain0: Ptr<Builder> = {
-            temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_27: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 Builder::add(
                     LvalueRef::bind(
@@ -514,7 +503,7 @@ fn main_0() -> i32 {
                                 ({ Builder::add(LvalueRef::bind(builder.as_pointer()), 1) })
                                     .as_pointer();
                             temporary!(
-                                __tmp_26 = Rc::new(RefCell::new({
+                                __tmp_27 = Rc::new(RefCell::new({
                                     let mut __bytes =
                                         (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
                                     __bytes.push(0);
@@ -523,7 +512,7 @@ fn main_0() -> i32 {
                             );
                             Builder::name(
                                 LvalueRef::bind(__object),
-                                LvalueRef::bind(__tmp_26.as_pointer()),
+                                LvalueRef::bind(__tmp_27.as_pointer()),
                             )
                         })
                         .as_pointer(),
@@ -534,15 +523,15 @@ fn main_0() -> i32 {
             .as_pointer()
         };
         let __chain1: Ptr<Builder> = {
-            temporary!(__tmp_27: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 let __object = ({
                     Builder::add(
                         LvalueRef::bind(
                             ({
                                 temporary!(
-                                    __tmp_27 = Rc::new(RefCell::new({
+                                    __tmp_28 = Rc::new(RefCell::new({
                                         let mut __bytes =
                                             (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                                         __bytes.push(0);
@@ -551,7 +540,7 @@ fn main_0() -> i32 {
                                 );
                                 Builder::name(
                                     LvalueRef::bind((__chain0).clone()),
-                                    LvalueRef::bind(__tmp_27.as_pointer()),
+                                    LvalueRef::bind(__tmp_28.as_pointer()),
                                 )
                             })
                             .as_pointer(),
@@ -561,27 +550,8 @@ fn main_0() -> i32 {
                 })
                 .as_pointer();
                 temporary!(
-                    __tmp_28 = Rc::new(RefCell::new({
-                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    }))
-                );
-                Builder::name(
-                    LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_28.as_pointer()),
-                )
-            })
-            .as_pointer()
-        };
-        {
-            temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                let __object =
-                    ({ Builder::add(LvalueRef::bind((__chain1).clone()), 1) }).as_pointer();
-                temporary!(
                     __tmp_29 = Rc::new(RefCell::new({
-                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"d")).to_c_bytes();
+                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
@@ -591,17 +561,36 @@ fn main_0() -> i32 {
                     LvalueRef::bind(__tmp_29.as_pointer()),
                 )
             })
+            .as_pointer()
+        };
+        {
+            temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                let __object =
+                    ({ Builder::add(LvalueRef::bind((__chain1).clone()), 1) }).as_pointer();
+                temporary!(
+                    __tmp_30 = Rc::new(RefCell::new({
+                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"d")).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                );
+                Builder::name(
+                    LvalueRef::bind(__object),
+                    LvalueRef::bind(__tmp_30.as_pointer()),
+                )
+            })
         };
     }
     {
         match ({
-            let mut __tmp_31 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_31)));
+            let mut __tmp_32 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_32)));
             libcc2rs::cout()
         },)
         {
-            (__tmp_30,) => {
-                __tmp_30.with_mut(|__v: &mut Stream| {
+            (__tmp_31,) => {
+                __tmp_31.with_mut(|__v: &mut Stream| {
                     __v.put_str(&string_bytes(
                         (&(*({ Builder::names(LvalueRef::bind(builder.as_pointer())) })
                             .const_cast()
@@ -674,19 +663,19 @@ fn main_0() -> i32 {
     }
     {
         {
-            let mut __tmp_32 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_32)));
+            let mut __tmp_33 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_33)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
     {
-        temporary!(__tmp_33: Value<Logger > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_34: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_35: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_34: Value<Logger > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_35: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_36: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_37: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_37: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_38: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             let __object = ({
                 let __object = ({
@@ -694,20 +683,20 @@ fn main_0() -> i32 {
                         LvalueRef::bind(
                             ({
                                 let __object = ({
-                                    temporary!(__tmp_34 = Rc::new(RefCell::new(1)));
+                                    temporary!(__tmp_35 = Rc::new(RefCell::new(1)));
                                     Logger::operator_shl_2_int(
                                         LvalueRef::bind(temporary!(
-                                            __tmp_33,
-                                            Logger::constructor_1(__tmp_33.as_pointer())
+                                            __tmp_34,
+                                            Logger::constructor_1(__tmp_34.as_pointer())
                                         )),
-                                        LvalueRef::bind(__tmp_34.as_pointer()),
+                                        LvalueRef::bind(__tmp_35.as_pointer()),
                                     )
                                 })
                                 .as_pointer();
-                                temporary!(__tmp_35 = Rc::new(RefCell::new((' ' as i8))));
+                                temporary!(__tmp_36 = Rc::new(RefCell::new((' ' as i8))));
                                 Logger::operator_shl_2_char(
                                     LvalueRef::bind(__object),
-                                    LvalueRef::bind(__tmp_35.as_pointer()),
+                                    LvalueRef::bind(__tmp_36.as_pointer()),
                                 )
                             })
                             .as_pointer(),
@@ -716,42 +705,42 @@ fn main_0() -> i32 {
                     )
                 })
                 .as_pointer();
-                temporary!(__tmp_36 = Rc::new(RefCell::new((' ' as i8))));
+                temporary!(__tmp_37 = Rc::new(RefCell::new((' ' as i8))));
                 Logger::operator_shl_2_char(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_36.as_pointer()),
+                    LvalueRef::bind(__tmp_37.as_pointer()),
                 )
             })
             .as_pointer();
-            temporary!(__tmp_37 = Rc::new(RefCell::new(3.5_f64)));
+            temporary!(__tmp_38 = Rc::new(RefCell::new(3.5_f64)));
             Logger::operator_shl_2_double(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(__tmp_37.as_pointer()),
+                LvalueRef::bind(__tmp_38.as_pointer()),
             )
         })
     };
     {
-        temporary!(__tmp_39: Value<Noisy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_40: Value<Noisy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_41: Value<Noisy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (({
             let _out: Ptr<Stream> = ({
-                temporary!(__tmp_39 = Rc::new(RefCell::new(Noisy { id: 1 })));
+                temporary!(__tmp_40 = Rc::new(RefCell::new(Noisy { id: 1 })));
                 operator_shl_2(
                     LvalueRef::bind(libcc2rs::cout()),
-                    LvalueRef::bind(__tmp_39.as_pointer()),
+                    LvalueRef::bind(__tmp_40.as_pointer()),
                 )
             })
             .as_pointer();
-            temporary!(__tmp_40 = Rc::new(RefCell::new(Noisy { id: 2 })));
+            temporary!(__tmp_41 = Rc::new(RefCell::new(Noisy { id: 2 })));
             operator_shl_2(
                 LvalueRef::bind(_out),
-                LvalueRef::bind(__tmp_40.as_pointer()),
+                LvalueRef::bind(__tmp_41.as_pointer()),
             )
         })
         .as_pointer(),)
         {
-            (__tmp_38,) => {
-                __tmp_38.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            (__tmp_39,) => {
+                __tmp_39.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
             }
         }
     };
