@@ -1615,8 +1615,8 @@ private:
           return lambda && lambda->isGenericLambda();
         })) {
       suffix = "_generic";
-    } else if (llvm::any_of(args, [](auto *arg) {
-                 return IsIteratorToValues(arg->getType());
+    } else if (llvm::any_of(args, [&](auto *arg) {
+                 return IsIteratorToValues(arg->getType(), record);
                })) {
       suffix = "_values";
     }
@@ -1644,17 +1644,37 @@ private:
   }
 
   // Whether type is a class whose operator* returns an object, not a reference
-  // to one, as that of an iterator to values that are computed.
-  static bool IsIteratorToValues(clang::QualType type) {
+  // to one, as that of an iterator to values that are computed, or a reference
+  // to an object that converts itself to an element of the container.
+  static bool IsIteratorToValues(clang::QualType type,
+                                 const clang::CXXRecordDecl *container) {
     auto *record = type.getNonReferenceType()->getAsCXXRecordDecl();
     if (!record || !record->hasDefinition()) {
       return false;
     }
-    return llvm::any_of(record->methods(), [](const auto *method) {
+    return llvm::any_of(record->methods(), [&](const auto *method) {
       return method->getOverloadedOperator() == clang::OO_Star &&
              method->getNumParams() == 0 &&
-             !method->getReturnType()->isReferenceType();
+             (!method->getReturnType()->isReferenceType() ||
+              ConvertsToElement(method->getReturnType(), container));
     });
+  }
+
+  static bool ConvertsToElement(clang::QualType type,
+                                const clang::CXXRecordDecl *container) {
+    auto *object = type.getNonReferenceType()->getAsCXXRecordDecl();
+    auto *specialization =
+        llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+            container);
+    if (!object || !object->hasDefinition() || !specialization ||
+        specialization->getTemplateArgs().size() == 0) {
+      return false;
+    }
+    const auto &element = specialization->getTemplateArgs()[0];
+    return element.getKind() == clang::TemplateArgument::Type &&
+           !element.getAsType()->isDependentType() &&
+           element.getAsType()->getAsCXXRecordDecl() != object &&
+           !object->getVisibleConversionFunctions().empty();
   }
 
   // The call of a function of the library in place of the call of callee, if it

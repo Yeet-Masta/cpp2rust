@@ -128,3 +128,59 @@ fn f11(a0: Ptr<i8>) -> i32 {
 fn f13(a0: i32) -> i64 {
     libcc2rs::c_sysconf(a0)
 }
+
+fn f14(a0: Ptr<i8>, a1: Ptr<i8>) -> i32 {
+    libcc2rs::c_link(a0, a1)
+}
+
+fn f15(a0: Ptr<i8>, a1: Ptr<i8>) -> i32 {
+    libcc2rs::c_symlink(a0, a1)
+}
+
+fn f16(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> isize {
+    libcc2rs::c_readlink(a0, a1, a2)
+}
+
+fn f17(a0: Ptr<i8>, a1: i64) -> i32 {
+    libcc2rs::c_truncate(a0, a1)
+}
+
+fn f18(a0: Ptr<i8>, a1: usize) -> Ptr<i8> {
+    libcc2rs::c_getcwd(a0, a1)
+}
+
+fn f19(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_chdir(a0)
+}
+
+fn f20(a0: Ptr<i8>, a1: i32) -> i32 {
+    libcc2rs::c_access(a0, a1)
+}
+
+fn f21() -> i32 {
+    ::std::process::id() as i32
+}
+
+fn f22() -> i32 {
+    ::std::os::unix::process::parent_id() as i32
+}
+
+fn f23() -> u32 {
+    nix::unistd::getuid().as_raw()
+}
+
+fn f24() -> u32 {
+    nix::unistd::getgid().as_raw()
+}
+
+fn f25() -> u32 {
+    nix::unistd::getegid().as_raw()
+}
+
+fn f26(a0: i32) -> i32 {
+    libcc2rs::c_dup(a0)
+}
+
+fn f27(a0: i32) -> i32 {
+    libcc2rs::c_fsync(a0)
+}

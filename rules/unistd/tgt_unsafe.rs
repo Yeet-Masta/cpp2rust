@@ -52,3 +52,73 @@ fn f12(a0: i32) {
 unsafe fn f13(a0: i32) -> i64 {
     libc::sysconf(a0)
 }
+
+unsafe fn f14(a0: *const libc::c_char, a1: *const libc::c_char) -> i32 {
+    libc::link(a0, a1)
+}
+
+unsafe fn f15(a0: *const libc::c_char, a1: *const libc::c_char) -> i32 {
+    libc::symlink(a0, a1)
+}
+
+unsafe fn f16(a0: *const libc::c_char, a1: *mut libc::c_char, a2: usize) -> isize {
+    libc::readlink(a0, a1, a2)
+}
+
+unsafe fn f17(a0: *const libc::c_char, a1: i64) -> i32 {
+    libc::truncate(a0, a1)
+}
+
+unsafe fn f18(a0: *mut libc::c_char, a1: usize) -> *mut libc::c_char {
+    libc::getcwd(a0, a1)
+}
+
+unsafe fn f19(a0: *const libc::c_char) -> i32 {
+    libc::chdir(a0)
+}
+
+unsafe fn f20(a0: *const libc::c_char, a1: i32) -> i32 {
+    libc::access(a0, a1)
+}
+
+unsafe fn f21() -> i32 {
+    libc::getpid()
+}
+
+unsafe fn f22() -> i32 {
+    libc::getppid()
+}
+
+unsafe fn f23() -> u32 {
+    libc::getuid()
+}
+
+unsafe fn f24() -> u32 {
+    libc::getgid()
+}
+
+unsafe fn f25() -> u32 {
+    libc::getegid()
+}
+
+unsafe fn f26(a0: i32) -> i32 {
+    libc::dup(a0)
+}
+
+unsafe fn f27(a0: i32) -> i32 {
+    libc::fsync(a0)
+}
+
+fn f28(a0: u32) -> u32 {
+    {
+        ::std::thread::sleep(::std::time::Duration::from_secs(a0 as u64));
+        0
+    }
+}
+
+fn f29(a0: u32) -> i32 {
+    {
+        ::std::thread::sleep(::std::time::Duration::from_micros(a0 as u64));
+        0
+    }
+}

@@ -406,8 +406,10 @@ std::string Converter::ConvertElementPtr(clang::Expr *arg) {
 Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                                                 clang::QualType bound_type) {
   bool extended = IsExtendedTemporary(init->IgnoreImpCasts());
-  auto *declarations =
-      extended ? materialized_temp_bindings_ : full_expression_temporaries_;
+  auto *declarations = extended ? materialized_temp_bindings_
+                       : full_expression_temporaries_
+                           ? full_expression_temporaries_
+                           : initializer_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
   auto type = bound_type.getNonReferenceType();
   bool outer_borrows = std::exchange(borrows_, false);
@@ -2237,12 +2239,17 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
       ConstructInPlace(init, GetFieldPlacementReceiver(field_name));
     } else {
       std::string value;
+      std::string declarations;
       {
+        ScopedValue scope(initializer_temporaries_, &declarations);
         Buffer buf(*this);
         ConvertFieldInit(field, init);
         value = std::move(buf).str();
       }
-      StrCat(ConvertConstructorFieldWrite(field_name, value));
+      auto write = ConvertConstructorFieldWrite(field_name, value);
+      StrCat(declarations.empty()
+                 ? write
+                 : std::format("{{ {}{} }}", declarations, write));
     }
     if (llvm::is_contained(FieldsToDestroy(record_decl), field)) {
       EmitUnwindGuard(DestroyMember(field));
@@ -3049,7 +3056,17 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
     Convert(expr->getSubExpr());
     return false;
   }
-  ConvertFullExpression([&] { Convert(expr->getSubExpr()); });
+  ConvertFullExpression([&] {
+    auto start = rs_code_->size();
+    Convert(expr->getSubExpr());
+    // The object that is copied may be of a temporary, which ends with the
+    // block.
+    if (isRValue() && !isFresh() && !full_expression_temporaries_->empty() &&
+        expr->getType()->isRecordType() && !TypeIsCopyable(expr->getType())) {
+      rs_code_->insert(start, "(");
+      EmitFresh(").clone()");
+    }
+  });
   return false;
 }
 
@@ -3360,6 +3377,14 @@ bool Converter::ExprMapsValueToPointer(const clang::CallExpr *expr) const {
          RuleRegistry::MapsToPointer(ctx_, expr->getType());
 }
 
+// Whether the object that the reference refers to would be moved
+// out of it by the block of the temporaries.
+bool Converter::IsCopiedInBlock(const clang::CallExpr *expr,
+                                const TempMaterializationCtx *temps) {
+  return temps && !temps->temporary_bindings.empty() &&
+         expr->getType()->isRecordType() && !TypeIsCopyable(expr->getType());
+}
+
 void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
                                const TempMaterializationCtx *temps) {
   bool deref = (GetReturnTypeOfFunction(expr)->isReferenceType() ||
@@ -3385,6 +3410,9 @@ void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
             "&raw {} {}", expr->getType().isConstQualified() ? "const" : "mut",
             str))));
   } else {
+    if (deref && IsCopiedInBlock(expr, temps)) {
+      str = std::format("({}).clone()", str);
+    }
     StrCat(temps ? temps->Wrap(std::move(str)) : str);
   }
   if (deref) {
@@ -3935,6 +3963,9 @@ std::string Converter::getIntegerLiteral(clang::IntegerLiteral *expr,
   }
 
   auto ty = type ? *type : expr->getType();
+  if (auto *enum_type = ty->getAs<clang::EnumType>()) {
+    ty = enum_type->getDecl()->getIntegerType();
+  }
   auto type_as_string = GetUnsafeTypeAsString(ty);
 
   if (ty->isFloatingType() || incl_type) {
@@ -4627,6 +4658,16 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   switch (expr->getStmtClass()) {
   case clang::Stmt::CXXFunctionalCastExprClass:
+    if (sub_expr->getType()->isEnumeralType() && type->isIntegerType()) {
+      PushParen paren(*this);
+      Convert(sub_expr);
+      if (type->isBooleanType()) {
+        StrCat(token::kDiff, token::kZero);
+      } else {
+        ConvertCast(type, sub_expr->getType());
+      }
+      return false;
+    }
     Convert(sub_expr, type);
     return false;
   case clang::Stmt::CXXConstCastExprClass:
@@ -5395,8 +5436,18 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
     Convert(MakeConditionalAddrOf(ctx_, expr));
     return true;
   }
-  // `(c ? a : b) = v` -> `*(c ? &a : &b) = v`
-  if (isLValue()) {
+  // `(c ? a : b) = v` -> `*(c ? &a : &b) = v`, and an object that is copied is
+  // not moved out of a branch. A constant that isn't odr-used is a value.
+  auto is_constant = [](const clang::Expr *branch) {
+    auto *ref =
+        clang::dyn_cast<clang::DeclRefExpr>(branch->IgnoreParenImpCasts());
+    return ref && ref->isNonOdrUse() != clang::NOUR_None;
+  };
+  if (isLValue() ||
+      (isRValue() && !isVoid() && expr->getType()->isRecordType() &&
+       !expr->getType().isTriviallyCopyableType(ctx_) &&
+       !is_constant(expr->getTrueExpr()) &&
+       !is_constant(expr->getFalseExpr()))) {
     Convert(MakeDeref(ctx_, MakeConditionalAddrOf(ctx_, expr)));
     return true;
   }
@@ -9002,6 +9053,11 @@ Converter::ConvertMoveConstruction(clang::Expr *arg) {
     return std::nullopt;
   }
   auto *ctor = const_cast<clang::CXXConstructorDecl *>(picked);
+  if (arg->isLValue() && ctor->isMoveConstructor()) {
+    arg = clang::ImplicitCastExpr::Create(ctx_, arg->getType(), clang::CK_NoOp,
+                                          arg, nullptr, clang::VK_XValue,
+                                          clang::FPOptionsOverride());
+  }
   auto *init = MakeConstructExpr(ctx_, arg->getType(), ctor, arg);
   // Otherwise the construction is a bitwise move.
   if (!IsConvertibleCopyOrMoveConstructor(ctor) &&

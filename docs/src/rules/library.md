@@ -49,7 +49,8 @@ rule. It throws the exceptions that C++ does, where the others panic.
 Two more suffixes select a function by its arguments. One whose name ends in
 `_generic` is preferred if an argument is a generic lambda, and one that ends in
 `_values` if an argument is an iterator of a class whose `operator*` returns an
-object rather than a reference, such as `vector_construct_values`.
+object rather than a reference, or a reference to an object with a conversion
+function to the elements of the container, such as `vector_construct_values`.
 
 A pair is a Rust tuple. If its members are objects of classes that may not be
 moved, `pair_construct` of `rules/pair/library.h` replaces the rules of its
@@ -87,6 +88,11 @@ writes into a `std::string` that it then copies to the output, and `<print>`
 writes that string. The compiler has already checked the format strings, so they
 are only checked when they are used. A locale is accepted, but has no effect,
 and the width of a character outside ASCII is an estimate, as in the standard.
+
+`<regex>` compiles an expression to an automaton, which it runs with a stack of
+its own, and `<filesystem>` calls the functions of POSIX, for which there are
+[rules](./writing-rules.md). The messages of their exceptions are those of
+libstdc++.
 
 ## Headers of libstdc++
 

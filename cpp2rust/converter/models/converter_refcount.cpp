@@ -1314,7 +1314,14 @@ void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
     // The dereference is in the block of the temporaries, so they are still
     // alive, as is the read of a field of the result.
     auto deref = DerefPtrExpr(str, ref->getPointeeType());
-    StrCat(DeferTemporaries(expr, temps) ? deref : wrap(std::move(deref)));
+    if (DeferTemporaries(expr, temps)) {
+      StrCat(deref);
+    } else {
+      if (IsCopiedInBlock(expr, temps)) {
+        deref = std::format("({}).clone()", deref);
+      }
+      StrCat(wrap(std::move(deref)));
+    }
     SetDerefFreshness(ref->getPointeeType());
     return;
   }

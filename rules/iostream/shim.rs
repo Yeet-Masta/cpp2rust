@@ -1052,6 +1052,12 @@ impl crate::ZeroInitialization for Stream {
     }
 }
 
+impl crate::ZeroInitializationUnsafe for Stream {
+    unsafe fn zero_init() -> Self {
+        Stream::closed()
+    }
+}
+
 #[cfg(test)]
 mod stream_tests {
     use super::*;

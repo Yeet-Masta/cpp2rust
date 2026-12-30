@@ -1,46 +1,34 @@
 # Enums
 
-An enum becomes a Rust `enum` with one variant per enumerator and explicit
-discriminants, followed by the impls that give it C semantics. Given
+A variable of an enum can hold any value of its underlying type, such as a
+combination of flags, whether or not an enumerator has it. A Rust `enum` can't,
+so an enum becomes an alias of its underlying type, with a constant for each
+enumerator. Given
 
 ```cpp
 enum Color { RED, GREEN, BLUE };
+enum class Mode : unsigned char { Read = 1, Write = 2 };
 ```
 
 both models produce
 
 ```rust
-#[derive(Clone, Copy, PartialEq, Debug, Default)]
-enum Color {
-    #[default]
-    RED = 0,
-    GREEN = 1,
-    BLUE = 2,
-}
-impl From<i32> for Color {
-    fn from(n: i32) -> Color {
-        match n {
-            0 => Color::RED,
-            1 => Color::GREEN,
-            2 => Color::BLUE,
-            _ => panic!("invalid Color value: {}", n),
-        }
-    }
-}
-libcc2rs::impl_enum_inc_dec!(Color);
+pub type Color = u32;
+pub const Color_RED: Color = 0;
+pub const Color_GREEN: Color = 1;
+pub const Color_BLUE: Color = 2;
+pub type Mode = u8;
+pub const Mode_Read: Mode = 1;
+pub const Mode_Write: Mode = 2;
 ```
 
-and the refcount model adds an `impl ByteRepr for Color` that converts through
-the `i32` value.
+The underlying type is the one that clang picks for the target if the enum
+doesn't have a fixed one. A cast between an enum and a number is a cast with
+`as`, a zero-initialized enum is 0, and the traits of the runtime, such as
+`ByteRepr`, are those of the integer. Since two enums can be the same Rust type,
+functions that are overloaded on them are told apart by their names, as all
+[overloaded functions](./naming.md) are.
 
-The first enumerator is the `#[default]`, which is what a zero-initialized or
-default-constructed enum variable holds. `From<i32>` is the integer-to-enum
-cast; a value that matches no enumerator panics, where C would silently keep the
-integer. [`impl_enum_inc_dec!`](../../runtime/inc-dec.md) implements the four
-`++`/`--` forms by stepping through the enumerators. Enum-to-integer casts need
-no impl and become `as i32`.
-
-`enum class` is translated the same way; enumerators are always spelled
-`Color::RED` on the Rust side, scoped or not. In C, an anonymous enum named only
-through a typedef (`typedef enum { ... } Tag;`) is emitted as `Tag_enum`, and an
-anonymous enum with no name at all as `anon_N` (see [Naming](./naming.md)).
+An enumerator is always spelled with the name of its enum, scoped or not. An
+enum that is only named by a typedef (`typedef enum { ... } Tag;`), or not at
+all, is named as other anonymous types are (see [Naming](./naming.md)).

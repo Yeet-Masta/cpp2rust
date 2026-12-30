@@ -1,0 +1,2415 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [filesystems], with the functions of POSIX. The messages of the exceptions
+// are those of libstdc++.
+#ifndef _GLIBCXX_FILESYSTEM
+#define _GLIBCXX_FILESYSTEM 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_filesystem
+#include <bits/version.h>
+
+#if __cplusplus >= 201703L
+#include <cerrno>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <dirent.h>
+#include <fcntl.h>
+#include <functional>
+#include <istream>
+#include <iterator>
+#include <memory>
+#include <ostream>
+#include <string>
+#include <string_view>
+#include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <system_error>
+#include <unistd.h>
+#include <utility>
+#include <vector>
+
+// Not a system header, even if one includes it.
+# 38 "filesystem"
+namespace std {
+namespace filesystem {
+class path {
+public:
+  using value_type = char;
+  using string_type = std::string;
+  static constexpr value_type preferred_separator = '/';
+
+  enum format : unsigned char { native_format, generic_format, auto_format };
+
+  class iterator;
+  using const_iterator = iterator;
+
+  path() noexcept {}
+  path(const path &other) = default;
+  path(path &&other) noexcept : pathname_(std::move(other.pathname_)) {
+    other.pathname_.clear();
+  }
+  path(string_type &&s, format = auto_format) : pathname_(std::move(s)) {}
+  path(const string_type &s, format = auto_format) : pathname_(s) {}
+  path(string_view s, format = auto_format) : pathname_(s) {}
+  path(const char *s, format = auto_format) : pathname_(s) {}
+  path(const wchar_t *s, format = auto_format)
+      : pathname_(__cpp2rust_encode(std::wstring(s))) {}
+  path(const std::wstring &s, format = auto_format)
+      : pathname_(__cpp2rust_encode(s)) {}
+#ifdef __cpp_char8_t
+  path(const char8_t *s, format = auto_format) {
+    for (; *s != 0; ++s) {
+      pathname_.push_back(static_cast<char>(*s));
+    }
+  }
+  path(const std::u8string &s, format = auto_format)
+      : pathname_(s.begin(), s.end()) {}
+#endif
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  path(It first, It last, format = auto_format) : pathname_(first, last) {}
+
+  path &operator=(const path &other) = default;
+  path &operator=(path &&other) noexcept {
+    if (this != &other) {
+      pathname_ = std::move(other.pathname_);
+      other.pathname_.clear();
+    }
+    return *this;
+  }
+  path &operator=(string_type &&s) {
+    pathname_ = std::move(s);
+    return *this;
+  }
+  path &operator=(const string_type &s) {
+    pathname_ = s;
+    return *this;
+  }
+  path &operator=(const char *s) {
+    pathname_ = s;
+    return *this;
+  }
+  path &assign(string_type &&s) { return *this = std::move(s); }
+  path &assign(const string_type &s) { return *this = s; }
+  path &assign(const char *s) { return *this = s; }
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  path &assign(It first, It last) {
+    pathname_.assign(first, last);
+    return *this;
+  }
+
+  path &operator/=(const path &p) {
+    if (p.is_absolute() || empty()) {
+      return *this = p;
+    }
+    if (has_filename()) {
+      pathname_.push_back('/');
+    }
+    pathname_ += p.pathname_;
+    return *this;
+  }
+  path &append(const path &p) { return *this /= p; }
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  path &append(It first, It last) {
+    return *this /= path(first, last);
+  }
+
+  path &operator+=(const path &p) {
+    pathname_ += p.pathname_;
+    return *this;
+  }
+  path &operator+=(const string_type &s) {
+    pathname_ += s;
+    return *this;
+  }
+  path &operator+=(string_view s) {
+    pathname_ += s;
+    return *this;
+  }
+  path &operator+=(const char *s) {
+    pathname_ += s;
+    return *this;
+  }
+  path &operator+=(char c) {
+    pathname_.push_back(c);
+    return *this;
+  }
+  path &concat(const path &p) { return *this += p; }
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  path &concat(It first, It last) {
+    pathname_.append(first, last);
+    return *this;
+  }
+
+  void clear() noexcept { pathname_.clear(); }
+  path &make_preferred() { return *this; }
+  path &remove_filename() {
+    pathname_.erase(filename_position());
+    return *this;
+  }
+  path &replace_filename(const path &replacement) {
+    remove_filename();
+    return *this /= replacement;
+  }
+  path &replace_extension(const path &replacement = path()) {
+    const size_t position = extension_position();
+    if (position != string_type::npos) {
+      pathname_.erase(position);
+    }
+    if (!replacement.empty() && replacement.pathname_[0] != '.') {
+      pathname_.push_back('.');
+    }
+    pathname_ += replacement.pathname_;
+    return *this;
+  }
+  void swap(path &other) noexcept { pathname_.swap(other.pathname_); }
+
+  const string_type &native() const noexcept { return pathname_; }
+  const value_type *c_str() const noexcept { return pathname_.c_str(); }
+  operator string_type() const { return pathname_; }
+
+  std::string string() const { return pathname_; }
+  std::string generic_string() const { return pathname_; }
+  std::wstring wstring() const { return __cpp2rust_decode(pathname_); }
+  std::wstring generic_wstring() const { return wstring(); }
+#ifdef __cpp_char8_t
+  std::u8string u8string() const {
+    return std::u8string(pathname_.begin(), pathname_.end());
+  }
+  std::u8string generic_u8string() const { return u8string(); }
+#else
+  std::string u8string() const { return pathname_; }
+  std::string generic_u8string() const { return pathname_; }
+#endif
+
+  int compare(const path &p) const noexcept;
+  int compare(const string_type &s) const { return compare(path(s)); }
+  int compare(string_view s) const { return compare(path(s)); }
+  int compare(const value_type *s) const { return compare(path(s)); }
+
+  path root_name() const { return path(); }
+  path root_directory() const {
+    return has_root_directory() ? path("/") : path();
+  }
+  path root_path() const { return root_directory(); }
+  path relative_path() const {
+    return path(pathname_.substr(relative_position()));
+  }
+  path parent_path() const {
+    if (!has_relative_path()) {
+      return *this;
+    }
+    size_t end = filename_position();
+    while (end > 0 && pathname_[end - 1] == '/') {
+      --end;
+    }
+    return end == 0 && has_root_directory() ? path("/")
+                                            : path(pathname_.substr(0, end));
+  }
+  path filename() const { return path(pathname_.substr(filename_position())); }
+  path stem() const {
+    const size_t start = filename_position();
+    const size_t end = extension_position();
+    return path(end == string_type::npos
+                    ? pathname_.substr(start)
+                    : pathname_.substr(start, end - start));
+  }
+  path extension() const {
+    const size_t start = extension_position();
+    return start == string_type::npos ? path() : path(pathname_.substr(start));
+  }
+
+  [[nodiscard]] bool empty() const noexcept { return pathname_.empty(); }
+  bool has_root_name() const noexcept { return false; }
+  bool has_root_directory() const noexcept {
+    return !pathname_.empty() && pathname_[0] == '/';
+  }
+  bool has_root_path() const noexcept { return has_root_directory(); }
+  bool has_relative_path() const noexcept {
+    return relative_position() != pathname_.size();
+  }
+  bool has_parent_path() const noexcept { return !parent_path().empty(); }
+  bool has_filename() const noexcept {
+    return filename_position() != pathname_.size();
+  }
+  bool has_stem() const noexcept { return has_filename(); }
+  bool has_extension() const noexcept {
+    return extension_position() != string_type::npos;
+  }
+  bool is_absolute() const noexcept { return has_root_directory(); }
+  bool is_relative() const noexcept { return !has_root_directory(); }
+
+  path lexically_normal() const;
+  path lexically_relative(const path &base) const;
+  path lexically_proximate(const path &base) const {
+    path result = lexically_relative(base);
+    return result.empty() ? *this : result;
+  }
+
+  iterator begin() const noexcept;
+  iterator end() const noexcept;
+
+  friend path operator/(const path &a, const path &b) {
+    path result(a);
+    result /= b;
+    return result;
+  }
+  friend bool operator==(const path &a, const path &b) noexcept {
+    return a.compare(b) == 0;
+  }
+#if __cpp_lib_three_way_comparison
+  friend strong_ordering operator<=>(const path &a, const path &b) noexcept {
+    return a.compare(b) <=> 0;
+  }
+#else
+  friend bool operator!=(const path &a, const path &b) noexcept {
+    return a.compare(b) != 0;
+  }
+  friend bool operator<(const path &a, const path &b) noexcept {
+    return a.compare(b) < 0;
+  }
+  friend bool operator<=(const path &a, const path &b) noexcept {
+    return a.compare(b) <= 0;
+  }
+  friend bool operator>(const path &a, const path &b) noexcept {
+    return a.compare(b) > 0;
+  }
+  friend bool operator>=(const path &a, const path &b) noexcept {
+    return a.compare(b) >= 0;
+  }
+#endif
+
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const path &p) {
+    return os << p.__cpp2rust_quoted();
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, path &p) {
+    std::string text;
+    char c = '\0';
+    if (!(is >> c)) {
+      return is;
+    }
+    if (c == '"') {
+      while (is.get(c) && c != '"') {
+        if (c == '\\' && !is.get(c)) {
+          break;
+        }
+        text.push_back(c);
+      }
+    } else {
+      is.unget();
+      is >> text;
+    }
+    p = path(text);
+    return is;
+  }
+
+  std::string __cpp2rust_quoted() const {
+    std::string result(1, '"');
+    for (size_t i = 0; i < pathname_.size(); ++i) {
+      if (pathname_[i] == '"' || pathname_[i] == '\\') {
+        result.push_back('\\');
+      }
+      result.push_back(pathname_[i]);
+    }
+    result.push_back('"');
+    return result;
+  }
+
+private:
+  string_type pathname_;
+
+  // Where the filename starts.
+  size_t filename_position() const noexcept {
+    const size_t separator = pathname_.rfind('/');
+    return separator == string_type::npos ? 0 : separator + 1;
+  }
+  // Where the extension starts, if there is one.
+  size_t extension_position() const noexcept {
+    const size_t start = filename_position();
+    const size_t dot = pathname_.rfind('.');
+    if (dot == string_type::npos || dot <= start ||
+        (dot == start + 1 && pathname_[start] == '.' &&
+         dot + 1 == pathname_.size())) {
+      return string_type::npos;
+    }
+    return dot;
+  }
+  size_t relative_position() const noexcept {
+    size_t position = 0;
+    while (position < pathname_.size() && pathname_[position] == '/') {
+      ++position;
+    }
+    return position;
+  }
+
+  static std::string __cpp2rust_encode(const std::wstring &s) {
+    std::string result;
+    for (size_t i = 0; i < s.size(); ++i) {
+      const unsigned c = static_cast<unsigned>(s[i]);
+      if (c < 0x80) {
+        result.push_back(static_cast<char>(c));
+        continue;
+      }
+      if (c < 0x800) {
+        result.push_back(static_cast<char>(0xC0 | (c >> 6)));
+      } else {
+        if (c < 0x10000) {
+          result.push_back(static_cast<char>(0xE0 | (c >> 12)));
+        } else {
+          result.push_back(static_cast<char>(0xF0 | (c >> 18)));
+          result.push_back(static_cast<char>(0x80 | ((c >> 12) & 0x3F)));
+        }
+        result.push_back(static_cast<char>(0x80 | ((c >> 6) & 0x3F)));
+      }
+      result.push_back(static_cast<char>(0x80 | (c & 0x3F)));
+    }
+    return result;
+  }
+  static std::wstring __cpp2rust_decode(const std::string &s) {
+    std::wstring result;
+    size_t i = 0;
+    while (i < s.size()) {
+      const unsigned first = static_cast<unsigned char>(s[i]);
+      const size_t length = first < 0x80   ? 1
+                            : first < 0xE0 ? 2
+                            : first < 0xF0 ? 3
+                                           : 4;
+      unsigned c = length == 1 ? first : first & (0xFFu >> (length + 1));
+      for (size_t j = 1; j < length && i + j < s.size(); ++j) {
+        c = (c << 6) | (static_cast<unsigned char>(s[i + j]) & 0x3Fu);
+      }
+      result.push_back(static_cast<wchar_t>(c));
+      i += length;
+    }
+    return result;
+  }
+};
+
+// The elements are the root directory, the filenames, and an empty path if
+// there is a separator at the end.
+class path::iterator {
+public:
+  using difference_type = ptrdiff_t;
+  using value_type = path;
+  using reference = const path &;
+  using pointer = const path *;
+  using iterator_category = bidirectional_iterator_tag;
+
+  iterator() noexcept : path_(nullptr), position_(0) {}
+  iterator(const path *p, size_t position) : path_(p), position_(position) {
+    load();
+  }
+
+  reference operator*() const noexcept { return element_; }
+  pointer operator->() const noexcept { return &element_; }
+
+  iterator &operator++() {
+    const string_type &s = path_->native();
+    const size_t size = s.size();
+    if (position_ < size && s[position_] != '/') {
+      position_ = s.find('/', position_);
+      if (position_ == string_type::npos) {
+        position_ = size + 1;
+      } else {
+        skip_separators(s);
+      }
+    } else if (position_ < size) {
+      skip_separators(s);
+      if (position_ == size) {
+        position_ = size + 1;
+      }
+    } else {
+      position_ = size + 1;
+    }
+    load();
+    return *this;
+  }
+  iterator operator++(int) {
+    iterator old = *this;
+    ++*this;
+    return old;
+  }
+
+  iterator &operator--() {
+    const string_type &s = path_->native();
+    size_t end = position_;
+    if (end > s.size()) {
+      end = s.size();
+      if (s[end - 1] == '/' && path_->has_relative_path()) {
+        position_ = end;
+        load();
+        return *this;
+      }
+    }
+    while (end > 0 && s[end - 1] == '/') {
+      --end;
+    }
+    while (end > 0 && s[end - 1] != '/') {
+      --end;
+    }
+    position_ = end;
+    load();
+    return *this;
+  }
+  iterator operator--(int) {
+    iterator old = *this;
+    --*this;
+    return old;
+  }
+
+  friend bool operator==(const iterator &a, const iterator &b) noexcept {
+    return a.path_ == b.path_ && a.position_ == b.position_;
+  }
+  friend bool operator!=(const iterator &a, const iterator &b) noexcept {
+    return !(a == b);
+  }
+
+private:
+  const path *path_;
+  // That of the element. The end is after an empty element.
+  size_t position_;
+  path element_;
+
+  void skip_separators(const string_type &s) {
+    while (position_ < s.size() && s[position_] == '/') {
+      ++position_;
+    }
+  }
+
+  void load() {
+    const string_type &s = path_->native();
+    if (position_ >= s.size()) {
+      element_.clear();
+    } else if (s[position_] == '/') {
+      element_ = "/";
+    } else {
+      size_t end = s.find('/', position_);
+      if (end == string_type::npos) {
+        end = s.size();
+      }
+      element_ = s.substr(position_, end - position_);
+    }
+  }
+};
+
+inline path::iterator path::begin() const noexcept {
+  return iterator(this, empty() ? 1 : 0);
+}
+inline path::iterator path::end() const noexcept {
+  return iterator(this, pathname_.size() + 1);
+}
+
+inline int path::compare(const path &p) const noexcept {
+  if (has_root_directory() != p.has_root_directory()) {
+    return has_root_directory() ? 1 : -1;
+  }
+  iterator a = begin();
+  iterator b = p.begin();
+  const iterator a_end = end();
+  const iterator b_end = p.end();
+  while (a != a_end && b != b_end) {
+    const int order = a->native().compare(b->native());
+    if (order != 0) {
+      return order;
+    }
+    ++a;
+    ++b;
+  }
+  return a != a_end ? 1 : b != b_end ? -1 : 0;
+}
+
+inline path path::lexically_normal() const {
+  if (empty()) {
+    return path();
+  }
+  const bool absolute = has_root_directory();
+  vector<string_type> names;
+  bool is_directory = false;
+  for (iterator it = begin(); it != end(); ++it) {
+    const string_type &name = it->native();
+    if (name == "/") {
+      continue;
+    }
+    if (name.empty() || name == ".") {
+      is_directory = true;
+    } else if (name != "..") {
+      names.push_back(name);
+      is_directory = false;
+    } else if (!names.empty() && names.back() != "..") {
+      names.pop_back();
+      is_directory = true;
+    } else if (!absolute) {
+      names.push_back(name);
+      is_directory = false;
+    }
+  }
+  string_type result(absolute ? "/" : "");
+  for (size_t i = 0; i < names.size(); ++i) {
+    if (i > 0) {
+      result.push_back('/');
+    }
+    result += names[i];
+  }
+  if (is_directory && !names.empty() && names.back() != "..") {
+    result.push_back('/');
+  }
+  return result.empty() ? path(".") : path(result);
+}
+
+inline path path::lexically_relative(const path &base) const {
+  if (is_absolute() != base.is_absolute()) {
+    return path();
+  }
+  iterator a = begin();
+  iterator b = base.begin();
+  const iterator a_end = end();
+  const iterator b_end = base.end();
+  while (a != a_end && b != b_end && *a == *b) {
+    ++a;
+    ++b;
+  }
+  if (a == a_end && b == b_end) {
+    return path(".");
+  }
+  int depth = 0;
+  for (; b != b_end; ++b) {
+    if (b->native() == "..") {
+      --depth;
+    } else if (!b->empty() && b->native() != ".") {
+      ++depth;
+    }
+  }
+  if (depth == 0 && (a == a_end || a->empty())) {
+    return path(".");
+  }
+  path result;
+  if (depth >= 0) {
+    for (; depth > 0; --depth) {
+      result /= path("..");
+    }
+    for (; a != a_end; ++a) {
+      result /= *a;
+    }
+  }
+  return result;
+}
+
+inline void swap(path &a, path &b) noexcept { a.swap(b); }
+
+inline size_t hash_value(const path &p) noexcept {
+  size_t seed = 0;
+  for (path::iterator it = p.begin(); it != p.end(); ++it) {
+    seed ^=
+        hash<string>()(it->native()) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+  }
+  return seed;
+}
+
+template <class Source> path u8path(const Source &source) {
+  return path(source);
+}
+template <class It> path u8path(It first, It last) { return path(first, last); }
+
+class filesystem_error : public system_error {
+public:
+  filesystem_error(const string &what, error_code ec)
+      : system_error(ec, what),
+        message_(string("filesystem error: ") + system_error::what()) {}
+  filesystem_error(const string &what, const path &p1, error_code ec)
+      : system_error(ec, what), path1_(p1),
+        message_(string("filesystem error: ") + system_error::what() + " [" +
+                 p1.native() + "]") {}
+  filesystem_error(const string &what, const path &p1, const path &p2,
+                   error_code ec)
+      : system_error(ec, what), path1_(p1), path2_(p2),
+        message_(string("filesystem error: ") + system_error::what() + " [" +
+                 p1.native() + "] [" + p2.native() + "]") {}
+
+  const path &path1() const noexcept { return path1_; }
+  const path &path2() const noexcept { return path2_; }
+  const char *what() const noexcept override { return message_.c_str(); }
+
+private:
+  path path1_;
+  path path2_;
+  string message_;
+};
+
+enum class file_type : signed char {
+  none = 0,
+  not_found = -1,
+  regular = 1,
+  directory = 2,
+  symlink = 3,
+  block = 4,
+  character = 5,
+  fifo = 6,
+  socket = 7,
+  unknown = 8
+};
+
+enum class perms : unsigned {
+  none = 0,
+  owner_read = 0400,
+  owner_write = 0200,
+  owner_exec = 0100,
+  owner_all = 0700,
+  group_read = 040,
+  group_write = 020,
+  group_exec = 010,
+  group_all = 070,
+  others_read = 04,
+  others_write = 02,
+  others_exec = 01,
+  others_all = 07,
+  all = 0777,
+  set_uid = 04000,
+  set_gid = 02000,
+  sticky_bit = 01000,
+  mask = 07777,
+  unknown = 0xFFFF
+};
+constexpr perms operator&(perms a, perms b) noexcept {
+  return static_cast<perms>(static_cast<unsigned>(a) &
+                            static_cast<unsigned>(b));
+}
+constexpr perms operator|(perms a, perms b) noexcept {
+  return static_cast<perms>(static_cast<unsigned>(a) |
+                            static_cast<unsigned>(b));
+}
+constexpr perms operator^(perms a, perms b) noexcept {
+  return static_cast<perms>(static_cast<unsigned>(a) ^
+                            static_cast<unsigned>(b));
+}
+constexpr perms operator~(perms a) noexcept {
+  return static_cast<perms>(~static_cast<unsigned>(a));
+}
+inline perms &operator&=(perms &a, perms b) noexcept { return a = a & b; }
+inline perms &operator|=(perms &a, perms b) noexcept { return a = a | b; }
+inline perms &operator^=(perms &a, perms b) noexcept { return a = a ^ b; }
+
+enum class perm_options : unsigned {
+  replace = 1,
+  add = 2,
+  remove = 4,
+  nofollow = 8
+};
+constexpr perm_options operator&(perm_options a, perm_options b) noexcept {
+  return static_cast<perm_options>(static_cast<unsigned>(a) &
+                                   static_cast<unsigned>(b));
+}
+constexpr perm_options operator|(perm_options a, perm_options b) noexcept {
+  return static_cast<perm_options>(static_cast<unsigned>(a) |
+                                   static_cast<unsigned>(b));
+}
+constexpr perm_options operator^(perm_options a, perm_options b) noexcept {
+  return static_cast<perm_options>(static_cast<unsigned>(a) ^
+                                   static_cast<unsigned>(b));
+}
+constexpr perm_options operator~(perm_options a) noexcept {
+  return static_cast<perm_options>(~static_cast<unsigned>(a));
+}
+inline perm_options &operator&=(perm_options &a, perm_options b) noexcept {
+  return a = a & b;
+}
+inline perm_options &operator|=(perm_options &a, perm_options b) noexcept {
+  return a = a | b;
+}
+inline perm_options &operator^=(perm_options &a, perm_options b) noexcept {
+  return a = a ^ b;
+}
+
+enum class copy_options : unsigned short {
+  none = 0,
+  skip_existing = 1,
+  overwrite_existing = 2,
+  update_existing = 4,
+  recursive = 8,
+  copy_symlinks = 16,
+  skip_symlinks = 32,
+  directories_only = 64,
+  create_symlinks = 128,
+  create_hard_links = 256
+};
+constexpr copy_options operator&(copy_options a, copy_options b) noexcept {
+  return static_cast<copy_options>(static_cast<unsigned short>(a) &
+                                   static_cast<unsigned short>(b));
+}
+constexpr copy_options operator|(copy_options a, copy_options b) noexcept {
+  return static_cast<copy_options>(static_cast<unsigned short>(a) |
+                                   static_cast<unsigned short>(b));
+}
+constexpr copy_options operator^(copy_options a, copy_options b) noexcept {
+  return static_cast<copy_options>(static_cast<unsigned short>(a) ^
+                                   static_cast<unsigned short>(b));
+}
+constexpr copy_options operator~(copy_options a) noexcept {
+  return static_cast<copy_options>(~static_cast<unsigned short>(a));
+}
+inline copy_options &operator&=(copy_options &a, copy_options b) noexcept {
+  return a = a & b;
+}
+inline copy_options &operator|=(copy_options &a, copy_options b) noexcept {
+  return a = a | b;
+}
+inline copy_options &operator^=(copy_options &a, copy_options b) noexcept {
+  return a = a ^ b;
+}
+
+enum class directory_options : unsigned char {
+  none = 0,
+  follow_directory_symlink = 1,
+  skip_permission_denied = 2
+};
+constexpr directory_options operator&(directory_options a,
+                                      directory_options b) noexcept {
+  return static_cast<directory_options>(static_cast<unsigned char>(a) &
+                                        static_cast<unsigned char>(b));
+}
+constexpr directory_options operator|(directory_options a,
+                                      directory_options b) noexcept {
+  return static_cast<directory_options>(static_cast<unsigned char>(a) |
+                                        static_cast<unsigned char>(b));
+}
+constexpr directory_options operator^(directory_options a,
+                                      directory_options b) noexcept {
+  return static_cast<directory_options>(static_cast<unsigned char>(a) ^
+                                        static_cast<unsigned char>(b));
+}
+constexpr directory_options operator~(directory_options a) noexcept {
+  return static_cast<directory_options>(~static_cast<unsigned char>(a));
+}
+inline directory_options &operator&=(directory_options &a,
+                                     directory_options b) noexcept {
+  return a = a & b;
+}
+inline directory_options &operator|=(directory_options &a,
+                                     directory_options b) noexcept {
+  return a = a | b;
+}
+inline directory_options &operator^=(directory_options &a,
+                                     directory_options b) noexcept {
+  return a = a ^ b;
+}
+
+struct space_info {
+  uintmax_t capacity;
+  uintmax_t free;
+  uintmax_t available;
+#if __cpp_impl_three_way_comparison >= 201907L
+  friend bool operator==(const space_info &, const space_info &) = default;
+#endif
+};
+
+using file_time_type = chrono::time_point<__file_clock>;
+
+class file_status {
+public:
+  file_status() noexcept : type_(file_type::none), perms_(perms::unknown) {}
+  explicit file_status(file_type type, perms p = perms::unknown) noexcept
+      : type_(type), perms_(p) {}
+
+  file_type type() const noexcept { return type_; }
+  perms permissions() const noexcept { return perms_; }
+  void type(file_type type) noexcept { type_ = type; }
+  void permissions(perms p) noexcept { perms_ = p; }
+
+#if __cpp_impl_three_way_comparison >= 201907L
+  friend bool operator==(const file_status &a, const file_status &b) noexcept {
+    return a.type_ == b.type_ && a.perms_ == b.perms_;
+  }
+#endif
+
+private:
+  file_type type_;
+  perms perms_;
+};
+
+inline bool status_known(file_status s) noexcept {
+  return s.type() != file_type::none;
+}
+inline bool exists(file_status s) noexcept {
+  return status_known(s) && s.type() != file_type::not_found;
+}
+inline bool is_block_file(file_status s) noexcept {
+  return s.type() == file_type::block;
+}
+inline bool is_character_file(file_status s) noexcept {
+  return s.type() == file_type::character;
+}
+inline bool is_directory(file_status s) noexcept {
+  return s.type() == file_type::directory;
+}
+inline bool is_fifo(file_status s) noexcept {
+  return s.type() == file_type::fifo;
+}
+inline bool is_regular_file(file_status s) noexcept {
+  return s.type() == file_type::regular;
+}
+inline bool is_socket(file_status s) noexcept {
+  return s.type() == file_type::socket;
+}
+inline bool is_symlink(file_status s) noexcept {
+  return s.type() == file_type::symlink;
+}
+inline bool is_other(file_status s) noexcept {
+  return exists(s) && !is_regular_file(s) && !is_directory(s) && !is_symlink(s);
+}
+
+inline void __cpp2rust_set_errno(error_code &ec) {
+  ec.assign(errno, generic_category());
+}
+inline void __cpp2rust_set(error_code &ec, errc e) {
+  ec.assign(static_cast<int>(e), generic_category());
+}
+inline bool __cpp2rust_is_not_found(const error_code &ec) {
+  return ec.value() == ENOENT || ec.value() == ENOTDIR;
+}
+
+inline file_type __cpp2rust_type(const struct ::stat &st) {
+  const mode_t mode = st.st_mode;
+  return S_ISREG(mode)    ? file_type::regular
+         : S_ISDIR(mode)  ? file_type::directory
+         : S_ISCHR(mode)  ? file_type::character
+         : S_ISBLK(mode)  ? file_type::block
+         : S_ISFIFO(mode) ? file_type::fifo
+         : S_ISLNK(mode)  ? file_type::symlink
+         : S_ISSOCK(mode) ? file_type::socket
+                          : file_type::unknown;
+}
+
+inline file_status __cpp2rust_status(const path &p, bool follow,
+                                     error_code &ec) {
+  struct ::stat st;
+  if ((follow ? ::stat(p.c_str(), &st) : ::lstat(p.c_str(), &st)) != 0) {
+    __cpp2rust_set_errno(ec);
+    return file_status(__cpp2rust_is_not_found(ec) ? file_type::not_found
+                       : ec.value() == EOVERFLOW   ? file_type::unknown
+                                                   : file_type::none);
+  }
+  ec.clear();
+  return file_status(__cpp2rust_type(st),
+                     static_cast<perms>(st.st_mode) & perms::mask);
+}
+
+inline file_status status(const path &p, error_code &ec) noexcept {
+  return __cpp2rust_status(p, true, ec);
+}
+inline file_status status(const path &p) {
+  error_code ec;
+  const file_status result = status(p, ec);
+  if (result.type() == file_type::none) {
+    throw filesystem_error("status", p, ec);
+  }
+  return result;
+}
+inline file_status symlink_status(const path &p, error_code &ec) noexcept {
+  return __cpp2rust_status(p, false, ec);
+}
+inline file_status symlink_status(const path &p) {
+  error_code ec;
+  const file_status result = symlink_status(p, ec);
+  if (result.type() == file_type::none) {
+    throw filesystem_error("symlink_status", p, ec);
+  }
+  return result;
+}
+
+inline bool exists(const path &p) { return exists(status(p)); }
+inline bool exists(const path &p, error_code &ec) noexcept {
+  const file_status s = status(p, ec);
+  if (status_known(s)) {
+    ec.clear();
+    return s.type() != file_type::not_found;
+  }
+  return false;
+}
+inline bool is_block_file(const path &p) { return is_block_file(status(p)); }
+inline bool is_block_file(const path &p, error_code &ec) noexcept {
+  return is_block_file(status(p, ec));
+}
+inline bool is_character_file(const path &p) {
+  return is_character_file(status(p));
+}
+inline bool is_character_file(const path &p, error_code &ec) noexcept {
+  return is_character_file(status(p, ec));
+}
+inline bool is_directory(const path &p) { return is_directory(status(p)); }
+inline bool is_directory(const path &p, error_code &ec) noexcept {
+  return is_directory(status(p, ec));
+}
+inline bool is_fifo(const path &p) { return is_fifo(status(p)); }
+inline bool is_fifo(const path &p, error_code &ec) noexcept {
+  return is_fifo(status(p, ec));
+}
+inline bool is_other(const path &p) { return is_other(status(p)); }
+inline bool is_other(const path &p, error_code &ec) noexcept {
+  return is_other(status(p, ec));
+}
+inline bool is_regular_file(const path &p) {
+  return is_regular_file(status(p));
+}
+inline bool is_regular_file(const path &p, error_code &ec) noexcept {
+  return is_regular_file(status(p, ec));
+}
+inline bool is_socket(const path &p) { return is_socket(status(p)); }
+inline bool is_socket(const path &p, error_code &ec) noexcept {
+  return is_socket(status(p, ec));
+}
+inline bool is_symlink(const path &p) { return is_symlink(symlink_status(p)); }
+inline bool is_symlink(const path &p, error_code &ec) noexcept {
+  return is_symlink(symlink_status(p, ec));
+}
+
+inline uintmax_t file_size(const path &p, error_code &ec) noexcept {
+  struct ::stat st;
+  if (::stat(p.c_str(), &st) != 0) {
+    __cpp2rust_set_errno(ec);
+    return static_cast<uintmax_t>(-1);
+  }
+  const file_type type = __cpp2rust_type(st);
+  if (type != file_type::regular) {
+    __cpp2rust_set(ec, type == file_type::directory ? errc::is_a_directory
+                                                    : errc::not_supported);
+    return static_cast<uintmax_t>(-1);
+  }
+  ec.clear();
+  return static_cast<uintmax_t>(st.st_size);
+}
+inline uintmax_t file_size(const path &p) {
+  error_code ec;
+  const uintmax_t result = file_size(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot get file size", p, ec);
+  }
+  return result;
+}
+
+inline uintmax_t hard_link_count(const path &p, error_code &ec) noexcept {
+  struct ::stat st;
+  if (::stat(p.c_str(), &st) != 0) {
+    __cpp2rust_set_errno(ec);
+    return static_cast<uintmax_t>(-1);
+  }
+  ec.clear();
+  return static_cast<uintmax_t>(st.st_nlink);
+}
+inline uintmax_t hard_link_count(const path &p) {
+  error_code ec;
+  const uintmax_t result = hard_link_count(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot get link count", p, ec);
+  }
+  return result;
+}
+
+inline file_time_type last_write_time(const path &p, error_code &ec) noexcept {
+  struct ::stat st;
+  if (::stat(p.c_str(), &st) != 0) {
+    __cpp2rust_set_errno(ec);
+    return file_time_type::min();
+  }
+  ec.clear();
+  const chrono::nanoseconds since_epoch =
+      chrono::seconds(st.st_mtim.tv_sec) +
+      chrono::nanoseconds(st.st_mtim.tv_nsec);
+  return file_time_type(since_epoch - chrono::seconds(6437664000));
+}
+inline file_time_type last_write_time(const path &p) {
+  error_code ec;
+  const file_time_type result = last_write_time(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot get file time", p, ec);
+  }
+  return result;
+}
+inline void last_write_time(const path &p, file_time_type time,
+                            error_code &ec) noexcept {
+  const long long ns =
+      (time.time_since_epoch() + chrono::seconds(6437664000)).count();
+  long long seconds = ns / 1000000000;
+  long long rest = ns % 1000000000;
+  if (rest < 0) {
+    --seconds;
+    rest += 1000000000;
+  }
+  struct ::timespec times[2];
+  times[0].tv_sec = 0;
+  times[0].tv_nsec = UTIME_OMIT;
+  times[1].tv_sec = static_cast<time_t>(seconds);
+  times[1].tv_nsec = static_cast<long>(rest);
+  if (::utimensat(AT_FDCWD, p.c_str(), times, 0) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void last_write_time(const path &p, file_time_type time) {
+  error_code ec;
+  last_write_time(p, time, ec);
+  if (ec) {
+    throw filesystem_error("cannot set file time", p, ec);
+  }
+}
+
+inline path current_path(error_code &ec) {
+  char *buffer = ::getcwd(nullptr, 0);
+  if (buffer == nullptr) {
+    __cpp2rust_set_errno(ec);
+    return path();
+  }
+  ec.clear();
+  path result(buffer);
+  ::free(buffer);
+  return result;
+}
+inline path current_path() {
+  error_code ec;
+  path result = current_path(ec);
+  if (ec) {
+    throw filesystem_error("cannot get current path", ec);
+  }
+  return result;
+}
+inline void current_path(const path &p, error_code &ec) noexcept {
+  if (::chdir(p.c_str()) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void current_path(const path &p) {
+  error_code ec;
+  current_path(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot set current path", ec);
+  }
+}
+
+inline path absolute(const path &p, error_code &ec) {
+  if (p.empty()) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return path();
+  }
+  ec.clear();
+  if (p.is_absolute()) {
+    return p;
+  }
+  path result = current_path(ec);
+  result /= p;
+  return result;
+}
+inline path absolute(const path &p) {
+  error_code ec;
+  path result = absolute(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot make absolute path", p, ec);
+  }
+  return result;
+}
+
+inline path canonical(const path &p, error_code &ec) {
+  char *buffer = ::realpath(p.c_str(), nullptr);
+  if (buffer == nullptr) {
+    __cpp2rust_set_errno(ec);
+    return path();
+  }
+  ec.clear();
+  path result(buffer);
+  ::free(buffer);
+  return result;
+}
+inline path canonical(const path &p) {
+  error_code ec;
+  path result = canonical(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot make canonical path", p, ec);
+  }
+  return result;
+}
+
+inline path weakly_canonical(const path &p, error_code &ec) {
+  file_status st = status(p, ec);
+  if (exists(st)) {
+    return canonical(p, ec);
+  }
+  if (status_known(st)) {
+    ec.clear();
+  } else {
+    return path();
+  }
+  path result;
+  path::iterator it = p.begin();
+  const path::iterator end = p.end();
+  while (it != end) {
+    path longer = result / *it;
+    st = status(longer, ec);
+    if (!exists(st)) {
+      if (status_known(st)) {
+        ec.clear();
+      }
+      break;
+    }
+    result = longer;
+    ++it;
+  }
+  if (!ec && !result.empty()) {
+    result = canonical(result, ec);
+  }
+  if (ec) {
+    return path();
+  }
+  while (it != end) {
+    result /= *it;
+    ++it;
+  }
+  return result.lexically_normal();
+}
+inline path weakly_canonical(const path &p) {
+  error_code ec;
+  path result = weakly_canonical(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot make canonical path", p, ec);
+  }
+  return result;
+}
+
+inline path relative(const path &p, const path &base, error_code &ec) {
+  path result = weakly_canonical(p, ec);
+  path from;
+  if (!ec) {
+    from = weakly_canonical(base, ec);
+  }
+  return ec ? path() : result.lexically_relative(from);
+}
+inline path relative(const path &p, error_code &ec) {
+  const path base = current_path(ec);
+  return ec ? path() : relative(p, base, ec);
+}
+inline path relative(const path &p, const path &base = current_path()) {
+  return weakly_canonical(p).lexically_relative(weakly_canonical(base));
+}
+inline path proximate(const path &p, const path &base, error_code &ec) {
+  path result = weakly_canonical(p, ec);
+  path from;
+  if (!ec) {
+    from = weakly_canonical(base, ec);
+  }
+  return ec ? path() : result.lexically_proximate(from);
+}
+inline path proximate(const path &p, error_code &ec) {
+  const path base = current_path(ec);
+  return ec ? path() : proximate(p, base, ec);
+}
+inline path proximate(const path &p, const path &base = current_path()) {
+  return weakly_canonical(p).lexically_proximate(weakly_canonical(base));
+}
+
+inline bool equivalent(const path &p1, const path &p2,
+                       error_code &ec) noexcept {
+  struct ::stat st1;
+  struct ::stat st2;
+  const bool found1 = ::stat(p1.c_str(), &st1) == 0;
+  if (!found1) {
+    __cpp2rust_set_errno(ec);
+    if (!__cpp2rust_is_not_found(ec)) {
+      return false;
+    }
+  }
+  const bool found2 = ::stat(p2.c_str(), &st2) == 0;
+  if (!found2) {
+    __cpp2rust_set_errno(ec);
+    if (!__cpp2rust_is_not_found(ec)) {
+      return false;
+    }
+  }
+  if (!found1 || !found2) {
+    __cpp2rust_set(ec, errc::no_such_file_or_directory);
+    return false;
+  }
+  if (is_other(file_status(__cpp2rust_type(st1))) &&
+      is_other(file_status(__cpp2rust_type(st2)))) {
+    __cpp2rust_set(ec, errc::not_supported);
+    return false;
+  }
+  ec.clear();
+  return st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino;
+}
+inline bool equivalent(const path &p1, const path &p2) {
+  error_code ec;
+  const bool result = equivalent(p1, p2, ec);
+  if (ec) {
+    throw filesystem_error("cannot check file equivalence", p1, p2, ec);
+  }
+  return result;
+}
+
+inline path read_symlink(const path &p, error_code &ec) {
+  char buffer[4096];
+  const ssize_t size = ::readlink(p.c_str(), buffer, sizeof(buffer));
+  if (size < 0) {
+    __cpp2rust_set_errno(ec);
+    return path();
+  }
+  ec.clear();
+  return path(string(buffer, static_cast<size_t>(size)));
+}
+inline path read_symlink(const path &p) {
+  error_code ec;
+  path result = read_symlink(p, ec);
+  if (ec) {
+    throw filesystem_error("read_symlink", p, ec);
+  }
+  return result;
+}
+
+inline void create_symlink(const path &to, const path &new_symlink,
+                           error_code &ec) noexcept {
+  if (::symlink(to.c_str(), new_symlink.c_str()) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void create_symlink(const path &to, const path &new_symlink) {
+  error_code ec;
+  create_symlink(to, new_symlink, ec);
+  if (ec) {
+    throw filesystem_error("cannot create symlink", to, new_symlink, ec);
+  }
+}
+inline void create_directory_symlink(const path &to, const path &new_symlink,
+                                     error_code &ec) noexcept {
+  create_symlink(to, new_symlink, ec);
+}
+inline void create_directory_symlink(const path &to, const path &new_symlink) {
+  error_code ec;
+  create_symlink(to, new_symlink, ec);
+  if (ec) {
+    throw filesystem_error("cannot create directory symlink", to, new_symlink,
+                           ec);
+  }
+}
+inline void create_hard_link(const path &to, const path &new_hard_link,
+                             error_code &ec) noexcept {
+  if (::link(to.c_str(), new_hard_link.c_str()) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void create_hard_link(const path &to, const path &new_hard_link) {
+  error_code ec;
+  create_hard_link(to, new_hard_link, ec);
+  if (ec) {
+    throw filesystem_error("cannot create hard link", to, new_hard_link, ec);
+  }
+}
+inline void copy_symlink(const path &existing, const path &new_symlink,
+                         error_code &ec) noexcept {
+  const path target = read_symlink(existing, ec);
+  if (!ec) {
+    create_symlink(target, new_symlink, ec);
+  }
+}
+inline void copy_symlink(const path &existing, const path &new_symlink) {
+  error_code ec;
+  copy_symlink(existing, new_symlink, ec);
+  if (ec) {
+    throw filesystem_error("cannot copy symlink", existing, new_symlink, ec);
+  }
+}
+
+inline bool __cpp2rust_create_directory(const path &p, mode_t mode,
+                                        error_code &ec) {
+  if (::mkdir(p.c_str(), mode) == 0) {
+    ec.clear();
+    return true;
+  }
+  error_code failure;
+  __cpp2rust_set_errno(failure);
+  if (failure.value() != EEXIST || !is_directory(p, ec)) {
+    ec = failure;
+  }
+  return false;
+}
+inline bool create_directory(const path &p, error_code &ec) noexcept {
+  return __cpp2rust_create_directory(p, 0777, ec);
+}
+inline bool create_directory(const path &p) {
+  error_code ec;
+  const bool result = create_directory(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot create directory", p, ec);
+  }
+  return result;
+}
+inline bool create_directory(const path &p, const path &attributes,
+                             error_code &ec) noexcept {
+  struct ::stat st;
+  if (::stat(attributes.c_str(), &st) != 0) {
+    __cpp2rust_set_errno(ec);
+    return false;
+  }
+  if (!S_ISDIR(st.st_mode)) {
+    __cpp2rust_set(ec, errc::not_a_directory);
+    return false;
+  }
+  return __cpp2rust_create_directory(p, st.st_mode, ec);
+}
+inline bool create_directory(const path &p, const path &attributes) {
+  error_code ec;
+  const bool result = create_directory(p, attributes, ec);
+  if (ec) {
+    throw filesystem_error("cannot create directory", p, ec);
+  }
+  return result;
+}
+
+inline bool create_directories(const path &p, error_code &ec) {
+  if (p.empty()) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return false;
+  }
+  file_status st = status(p, ec);
+  if (is_directory(st)) {
+    return false;
+  }
+  if (!status_known(st)) {
+    return false;
+  }
+  if (exists(st)) {
+    if (!ec) {
+      __cpp2rust_set(ec, errc::not_a_directory);
+    }
+    return false;
+  }
+  vector<path> missing;
+  path parent = p;
+  if (parent.has_relative_path() && !parent.has_filename()) {
+    parent = parent.parent_path();
+  }
+  do {
+    const string name = parent.filename().native();
+    if (name != "." && name != "..") {
+      missing.push_back(parent);
+    }
+    parent = parent.parent_path();
+    if (parent.empty()) {
+      break;
+    }
+    st = status(parent, ec);
+    if (exists(st)) {
+      if (ec) {
+        return false;
+      }
+      if (!is_directory(st)) {
+        __cpp2rust_set(ec, errc::not_a_directory);
+        return false;
+      }
+    }
+    if (!status_known(st)) {
+      return false;
+    }
+  } while (!exists(st));
+  bool created = false;
+  while (!missing.empty()) {
+    created = create_directory(missing.back(), ec);
+    if (ec) {
+      return false;
+    }
+    missing.pop_back();
+  }
+  return created;
+}
+inline bool create_directories(const path &p) {
+  error_code ec;
+  const bool result = create_directories(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot create directories", p, ec);
+  }
+  return result;
+}
+
+inline bool remove(const path &p, error_code &ec) noexcept {
+  if (::remove(p.c_str()) == 0) {
+    ec.clear();
+    return true;
+  }
+  __cpp2rust_set_errno(ec);
+  if (ec.value() == ENOENT) {
+    ec.clear();
+  }
+  return false;
+}
+inline bool remove(const path &p) {
+  error_code ec;
+  const bool result = remove(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot remove", p, ec);
+  }
+  return result;
+}
+
+inline void rename(const path &from, const path &to, error_code &ec) noexcept {
+  if (::rename(from.c_str(), to.c_str()) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void rename(const path &from, const path &to) {
+  error_code ec;
+  rename(from, to, ec);
+  if (ec) {
+    throw filesystem_error("cannot rename", from, to, ec);
+  }
+}
+
+inline void resize_file(const path &p, uintmax_t size,
+                        error_code &ec) noexcept {
+  if (size > static_cast<uintmax_t>(INT64_MAX)) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+  } else if (::truncate(p.c_str(), static_cast<off_t>(size)) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void resize_file(const path &p, uintmax_t size) {
+  error_code ec;
+  resize_file(p, size, ec);
+  if (ec) {
+    throw filesystem_error("cannot resize file", p, ec);
+  }
+}
+
+inline void permissions(const path &p, perms prms, perm_options options,
+                        error_code &ec) noexcept {
+  const bool replace = (options & perm_options::replace) != perm_options{};
+  const bool add = (options & perm_options::add) != perm_options{};
+  const bool remove = (options & perm_options::remove) != perm_options{};
+  const bool nofollow = (options & perm_options::nofollow) != perm_options{};
+  if (static_cast<int>(replace) + static_cast<int>(add) +
+          static_cast<int>(remove) !=
+      1) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return;
+  }
+  prms &= perms::mask;
+  if (add || remove || nofollow) {
+    const file_status st = nofollow ? symlink_status(p, ec) : status(p, ec);
+    if (ec) {
+      return;
+    }
+    if (nofollow && is_symlink(st)) {
+      __cpp2rust_set(ec, errc::operation_not_supported);
+      return;
+    }
+    if (add) {
+      prms |= st.permissions();
+    } else if (remove) {
+      prms = st.permissions() & ~prms;
+    }
+  }
+  if (::chmod(p.c_str(), static_cast<mode_t>(prms)) != 0) {
+    __cpp2rust_set_errno(ec);
+  } else {
+    ec.clear();
+  }
+}
+inline void permissions(const path &p, perms prms, error_code &ec) noexcept {
+  permissions(p, prms, perm_options::replace, ec);
+}
+inline void permissions(const path &p, perms prms,
+                        perm_options options = perm_options::replace) {
+  error_code ec;
+  permissions(p, prms, options, ec);
+  if (ec) {
+    throw filesystem_error("cannot set permissions", p, ec);
+  }
+}
+
+inline space_info space(const path &p, error_code &ec) noexcept {
+  space_info info;
+  info.capacity = static_cast<uintmax_t>(-1);
+  info.free = static_cast<uintmax_t>(-1);
+  info.available = static_cast<uintmax_t>(-1);
+  struct ::statvfs st;
+  if (::statvfs(p.c_str(), &st) != 0) {
+    __cpp2rust_set_errno(ec);
+    return info;
+  }
+  ec.clear();
+  const uintmax_t size = st.f_frsize != 0 ? st.f_frsize : st.f_bsize;
+  info.capacity = st.f_blocks * size;
+  info.free = st.f_bfree * size;
+  info.available = st.f_bavail * size;
+  return info;
+}
+inline space_info space(const path &p) {
+  error_code ec;
+  const space_info result = space(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot get free space", p, ec);
+  }
+  return result;
+}
+
+inline path __cpp2rust_temp_directory_path(error_code &ec) {
+  const char *directory = ::getenv("TMPDIR");
+  if (directory == nullptr) {
+    directory = ::getenv("TMP");
+  }
+  if (directory == nullptr) {
+    directory = ::getenv("TEMP");
+  }
+  if (directory == nullptr) {
+    directory = ::getenv("TEMPDIR");
+  }
+  const path result(directory != nullptr ? directory : "/tmp");
+  const file_status st = status(result, ec);
+  if (!ec && !is_directory(st)) {
+    __cpp2rust_set(ec, errc::not_a_directory);
+  }
+  return result;
+}
+inline path temp_directory_path(error_code &ec) {
+  path result = __cpp2rust_temp_directory_path(ec);
+  if (ec) {
+    result.clear();
+  }
+  return result;
+}
+inline path temp_directory_path() {
+  error_code ec;
+  path result = __cpp2rust_temp_directory_path(ec);
+  if (ec) {
+    throw filesystem_error("temp_directory_path", result, ec);
+  }
+  return result;
+}
+
+class directory_entry {
+public:
+  directory_entry() noexcept : type_(file_type::none) {}
+  directory_entry(const directory_entry &other) = default;
+  directory_entry(directory_entry &&other) noexcept = default;
+  explicit directory_entry(const filesystem::path &p)
+      : path_(p), type_(file_type::none) {
+    refresh();
+  }
+  directory_entry(const filesystem::path &p, error_code &ec)
+      : path_(p), type_(file_type::none) {
+    refresh(ec);
+    if (ec) {
+      path_.clear();
+    }
+  }
+  // An entry of a directory, whose type is known.
+  directory_entry(const filesystem::path &p, file_type type)
+      : path_(p), type_(type) {}
+
+  directory_entry &operator=(const directory_entry &other) = default;
+  directory_entry &operator=(directory_entry &&other) noexcept = default;
+
+  void assign(const filesystem::path &p) {
+    path_ = p;
+    refresh();
+  }
+  void assign(const filesystem::path &p, error_code &ec) {
+    path_ = p;
+    refresh(ec);
+  }
+  void replace_filename(const filesystem::path &p) {
+    path_.replace_filename(p);
+    refresh();
+  }
+  void replace_filename(const filesystem::path &p, error_code &ec) {
+    path_.replace_filename(p);
+    refresh(ec);
+  }
+  void refresh() { type_ = filesystem::symlink_status(path_).type(); }
+  void refresh(error_code &ec) noexcept {
+    type_ = filesystem::symlink_status(path_, ec).type();
+  }
+
+  const filesystem::path &path() const noexcept { return path_; }
+  operator const filesystem::path &() const noexcept { return path_; }
+
+  bool exists() const { return filesystem::exists(known_status()); }
+  bool exists(error_code &ec) const noexcept {
+    return filesystem::exists(known_status(ec));
+  }
+  bool is_block_file() const { return type() == file_type::block; }
+  bool is_block_file(error_code &ec) const noexcept {
+    return type(ec) == file_type::block;
+  }
+  bool is_character_file() const { return type() == file_type::character; }
+  bool is_character_file(error_code &ec) const noexcept {
+    return type(ec) == file_type::character;
+  }
+  bool is_directory() const { return type() == file_type::directory; }
+  bool is_directory(error_code &ec) const noexcept {
+    return type(ec) == file_type::directory;
+  }
+  bool is_fifo() const { return type() == file_type::fifo; }
+  bool is_fifo(error_code &ec) const noexcept {
+    return type(ec) == file_type::fifo;
+  }
+  bool is_other() const { return filesystem::is_other(known_status()); }
+  bool is_other(error_code &ec) const noexcept {
+    return filesystem::is_other(known_status(ec));
+  }
+  bool is_regular_file() const { return type() == file_type::regular; }
+  bool is_regular_file(error_code &ec) const noexcept {
+    return type(ec) == file_type::regular;
+  }
+  bool is_socket() const { return type() == file_type::socket; }
+  bool is_socket(error_code &ec) const noexcept {
+    return type(ec) == file_type::socket;
+  }
+  bool is_symlink() const {
+    return (type_ != file_type::none ? type_ : symlink_status().type()) ==
+           file_type::symlink;
+  }
+  bool is_symlink(error_code &ec) const noexcept {
+    ec.clear();
+    return (type_ != file_type::none ? type_ : symlink_status(ec).type()) ==
+           file_type::symlink;
+  }
+
+  uintmax_t file_size() const { return filesystem::file_size(path_); }
+  uintmax_t file_size(error_code &ec) const noexcept {
+    return filesystem::file_size(path_, ec);
+  }
+  uintmax_t hard_link_count() const {
+    return filesystem::hard_link_count(path_);
+  }
+  uintmax_t hard_link_count(error_code &ec) const noexcept {
+    return filesystem::hard_link_count(path_, ec);
+  }
+  file_time_type last_write_time() const {
+    return filesystem::last_write_time(path_);
+  }
+  file_time_type last_write_time(error_code &ec) const noexcept {
+    return filesystem::last_write_time(path_, ec);
+  }
+  file_status status() const { return filesystem::status(path_); }
+  file_status status(error_code &ec) const noexcept {
+    return filesystem::status(path_, ec);
+  }
+  file_status symlink_status() const {
+    return filesystem::symlink_status(path_);
+  }
+  file_status symlink_status(error_code &ec) const noexcept {
+    return filesystem::symlink_status(path_, ec);
+  }
+
+  bool operator==(const directory_entry &other) const noexcept {
+    return path_ == other.path_;
+  }
+#if __cpp_lib_three_way_comparison
+  strong_ordering operator<=>(const directory_entry &other) const noexcept {
+    return path_ <=> other.path_;
+  }
+#else
+  bool operator!=(const directory_entry &other) const noexcept {
+    return path_ != other.path_;
+  }
+  bool operator<(const directory_entry &other) const noexcept {
+    return path_ < other.path_;
+  }
+  bool operator<=(const directory_entry &other) const noexcept {
+    return path_ <= other.path_;
+  }
+  bool operator>(const directory_entry &other) const noexcept {
+    return path_ > other.path_;
+  }
+  bool operator>=(const directory_entry &other) const noexcept {
+    return path_ >= other.path_;
+  }
+#endif
+
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const directory_entry &entry) {
+    return os << entry.path_;
+  }
+
+private:
+  filesystem::path path_;
+  // That of the entry itself, if it is known.
+  file_type type_;
+
+  bool has_type() const noexcept {
+    return type_ != file_type::none && type_ != file_type::symlink;
+  }
+  file_type type() const { return has_type() ? type_ : status().type(); }
+  file_type type(error_code &ec) const noexcept {
+    if (has_type()) {
+      ec.clear();
+      return type_;
+    }
+    return status(ec).type();
+  }
+  file_status known_status() const { return file_status(type()); }
+  file_status known_status(error_code &ec) const noexcept {
+    return file_status(type(ec));
+  }
+};
+
+// An open directory, which the copies of its iterator share.
+class __cpp2rust_directory {
+public:
+  directory_entry entry;
+
+  __cpp2rust_directory(const path &p, bool skip_permission_denied,
+                       error_code &ec)
+      : path_(p), directory_(::opendir(p.c_str())) {
+    if (directory_ != nullptr) {
+      ec.clear();
+      return;
+    }
+    __cpp2rust_set_errno(ec);
+    if (skip_permission_denied && ec.value() == EACCES) {
+      ec.clear();
+    }
+  }
+  __cpp2rust_directory(const __cpp2rust_directory &) = delete;
+  __cpp2rust_directory &operator=(const __cpp2rust_directory &) = delete;
+  ~__cpp2rust_directory() {
+    if (directory_ != nullptr) {
+      ::closedir(directory_);
+    }
+  }
+
+  bool is_open() const { return directory_ != nullptr; }
+
+  // Whether there is another entry.
+  bool advance(error_code &ec) {
+    ec.clear();
+    while (true) {
+      errno = 0;
+      const struct ::dirent *next = ::readdir(directory_);
+      if (next == nullptr) {
+        if (errno != 0) {
+          __cpp2rust_set_errno(ec);
+        }
+        return false;
+      }
+      const string name(next->d_name);
+      if (name != "." && name != "..") {
+        entry = directory_entry(path_ / path(name), type(next->d_type));
+        return true;
+      }
+    }
+  }
+
+private:
+  path path_;
+  DIR *directory_;
+
+  static file_type type(unsigned char t) {
+    switch (t) {
+    case DT_REG:
+      return file_type::regular;
+    case DT_DIR:
+      return file_type::directory;
+    case DT_LNK:
+      return file_type::symlink;
+    case DT_BLK:
+      return file_type::block;
+    case DT_CHR:
+      return file_type::character;
+    case DT_FIFO:
+      return file_type::fifo;
+    case DT_SOCK:
+      return file_type::socket;
+    default:
+      return file_type::none;
+    }
+  }
+};
+
+// The value of an iterator before it was incremented.
+class __cpp2rust_directory_entry_proxy {
+public:
+  explicit __cpp2rust_directory_entry_proxy(const directory_entry &entry)
+      : entry_(entry) {}
+  const directory_entry &operator*() const noexcept { return entry_; }
+
+private:
+  directory_entry entry_;
+};
+
+class directory_iterator {
+public:
+  using value_type = directory_entry;
+  using difference_type = ptrdiff_t;
+  using pointer = const directory_entry *;
+  using reference = const directory_entry &;
+  using iterator_category = input_iterator_tag;
+
+  directory_iterator() noexcept {}
+  explicit directory_iterator(const path &p) {
+    open(p, directory_options::none);
+  }
+  directory_iterator(const path &p, directory_options options) {
+    open(p, options);
+  }
+  directory_iterator(const path &p, error_code &ec) {
+    open(p, directory_options::none, ec);
+  }
+  directory_iterator(const path &p, directory_options options, error_code &ec) {
+    open(p, options, ec);
+  }
+
+  const directory_entry &operator*() const { return directory_->entry; }
+  const directory_entry *operator->() const { return &directory_->entry; }
+
+  directory_iterator &operator++() {
+    error_code ec;
+    if (!directory_) {
+      __cpp2rust_set(ec, errc::invalid_argument);
+      throw filesystem_error("cannot advance non-dereferenceable directory "
+                             "iterator",
+                             ec);
+    }
+    increment(ec);
+    if (ec) {
+      throw filesystem_error("directory iterator cannot advance", ec);
+    }
+    return *this;
+  }
+  directory_iterator &increment(error_code &ec) {
+    if (!directory_) {
+      __cpp2rust_set(ec, errc::invalid_argument);
+    } else if (!directory_->advance(ec)) {
+      directory_.reset();
+    }
+    return *this;
+  }
+  __cpp2rust_directory_entry_proxy operator++(int) {
+    __cpp2rust_directory_entry_proxy old(**this);
+    ++*this;
+    return old;
+  }
+
+  friend bool operator==(const directory_iterator &a,
+                         const directory_iterator &b) noexcept {
+    return a.directory_ == b.directory_;
+  }
+  friend bool operator!=(const directory_iterator &a,
+                         const directory_iterator &b) noexcept {
+    return a.directory_ != b.directory_;
+  }
+
+private:
+  shared_ptr<__cpp2rust_directory> directory_;
+
+  void open(const path &p, directory_options options, error_code &ec) {
+    shared_ptr<__cpp2rust_directory> directory =
+        make_shared<__cpp2rust_directory>(
+            p,
+            (options & directory_options::skip_permission_denied) !=
+                directory_options::none,
+            ec);
+    if (directory->is_open() && directory->advance(ec)) {
+      directory_ = directory;
+    }
+  }
+  void open(const path &p, directory_options options) {
+    error_code ec;
+    open(p, options, ec);
+    if (ec) {
+      throw filesystem_error("directory iterator cannot open directory", p, ec);
+    }
+  }
+};
+
+inline directory_iterator begin(directory_iterator it) noexcept { return it; }
+inline directory_iterator end(directory_iterator) noexcept {
+  return directory_iterator();
+}
+
+// The directories that are being read, which the copies of an iterator share.
+struct __cpp2rust_directory_stack {
+  vector<shared_ptr<__cpp2rust_directory>> directories;
+  directory_options options = directory_options::none;
+  bool pending = true;
+};
+
+class recursive_directory_iterator {
+public:
+  using value_type = directory_entry;
+  using difference_type = ptrdiff_t;
+  using pointer = const directory_entry *;
+  using reference = const directory_entry &;
+  using iterator_category = input_iterator_tag;
+
+  recursive_directory_iterator() noexcept {}
+  explicit recursive_directory_iterator(const path &p) {
+    open(p, directory_options::none);
+  }
+  recursive_directory_iterator(const path &p, directory_options options) {
+    open(p, options);
+  }
+  recursive_directory_iterator(const path &p, directory_options options,
+                               error_code &ec) {
+    open(p, options, ec);
+  }
+  recursive_directory_iterator(const path &p, error_code &ec) {
+    open(p, directory_options::none, ec);
+  }
+
+  directory_options options() const noexcept { return stack_->options; }
+  int depth() const noexcept {
+    return static_cast<int>(stack_->directories.size()) - 1;
+  }
+  bool recursion_pending() const noexcept { return stack_->pending; }
+  void disable_recursion_pending() noexcept { stack_->pending = false; }
+
+  const directory_entry &operator*() const {
+    return stack_->directories.back()->entry;
+  }
+  const directory_entry *operator->() const {
+    return &stack_->directories.back()->entry;
+  }
+
+  recursive_directory_iterator &operator++() {
+    error_code ec;
+    increment(ec);
+    if (ec) {
+      throw filesystem_error("cannot increment recursive directory iterator",
+                             ec);
+    }
+    return *this;
+  }
+  recursive_directory_iterator &increment(error_code &ec) {
+    if (!stack_) {
+      __cpp2rust_set(ec, errc::invalid_argument);
+      return *this;
+    }
+    ec.clear();
+    const bool pending = stack_->pending;
+    stack_->pending = true;
+    if (pending && should_recurse(ec)) {
+      shared_ptr<__cpp2rust_directory> directory =
+          make_shared<__cpp2rust_directory>((**this).path(),
+                                            skips_permission_denied(), ec);
+      if (ec) {
+        stack_.reset();
+        return *this;
+      }
+      if (directory->is_open()) {
+        stack_->directories.push_back(directory);
+      }
+    }
+    if (ec) {
+      stack_.reset();
+      return *this;
+    }
+    advance(ec);
+    return *this;
+  }
+  __cpp2rust_directory_entry_proxy operator++(int) {
+    __cpp2rust_directory_entry_proxy old(**this);
+    ++*this;
+    return old;
+  }
+
+  void pop(error_code &ec) {
+    if (!stack_) {
+      __cpp2rust_set(ec, errc::invalid_argument);
+      return;
+    }
+    stack_->directories.pop_back();
+    if (stack_->directories.empty()) {
+      ec.clear();
+      stack_.reset();
+    } else {
+      advance(ec);
+    }
+  }
+  void pop() {
+    const bool dereferenceable = static_cast<bool>(stack_);
+    error_code ec;
+    pop(ec);
+    if (ec) {
+      throw filesystem_error(
+          dereferenceable
+              ? "recursive directory iterator cannot pop"
+              : "non-dereferenceable recursive directory iterator cannot pop",
+          ec);
+    }
+  }
+
+  friend bool operator==(const recursive_directory_iterator &a,
+                         const recursive_directory_iterator &b) noexcept {
+    return a.stack_ == b.stack_;
+  }
+  friend bool operator!=(const recursive_directory_iterator &a,
+                         const recursive_directory_iterator &b) noexcept {
+    return a.stack_ != b.stack_;
+  }
+
+private:
+  shared_ptr<__cpp2rust_directory_stack> stack_;
+
+  bool skips_permission_denied() const {
+    return (stack_->options & directory_options::skip_permission_denied) !=
+           directory_options::none;
+  }
+
+  bool should_recurse(error_code &ec) const {
+    const directory_entry &entry = **this;
+    if (!entry.is_symlink(ec)) {
+      return !ec && entry.is_directory(ec);
+    }
+    if ((stack_->options & directory_options::follow_directory_symlink) ==
+        directory_options::none) {
+      return false;
+    }
+    const bool result = entry.is_directory(ec);
+    if (__cpp2rust_is_not_found(ec)) {
+      ec.clear();
+    }
+    return result;
+  }
+
+  // Goes to the next entry of the last directory, or of those before it.
+  void advance(error_code &ec) {
+    while (!stack_->directories.back()->advance(ec)) {
+      if (ec) {
+        stack_.reset();
+        return;
+      }
+      stack_->directories.pop_back();
+      if (stack_->directories.empty()) {
+        stack_.reset();
+        return;
+      }
+    }
+  }
+
+  void open(const path &p, directory_options options, error_code &ec) {
+    shared_ptr<__cpp2rust_directory> directory =
+        make_shared<__cpp2rust_directory>(
+            p,
+            (options & directory_options::skip_permission_denied) !=
+                directory_options::none,
+            ec);
+    if (directory->is_open() && directory->advance(ec)) {
+      stack_ = make_shared<__cpp2rust_directory_stack>();
+      stack_->directories.push_back(directory);
+      stack_->options = options;
+    }
+  }
+  void open(const path &p, directory_options options) {
+    error_code ec;
+    open(p, options, ec);
+    if (ec) {
+      throw filesystem_error("recursive directory iterator cannot open "
+                             "directory",
+                             p, ec);
+    }
+  }
+};
+
+inline recursive_directory_iterator
+begin(recursive_directory_iterator it) noexcept {
+  return it;
+}
+inline recursive_directory_iterator end(recursive_directory_iterator) noexcept {
+  return recursive_directory_iterator();
+}
+
+inline bool is_empty(const path &p, error_code &ec) {
+  const file_status st = status(p, ec);
+  if (ec) {
+    return false;
+  }
+  const bool result = is_directory(st)
+                          ? directory_iterator(p, ec) == directory_iterator()
+                          : file_size(p, ec) == 0;
+  return !ec && result;
+}
+inline bool is_empty(const path &p) {
+  error_code ec;
+  const bool result = is_empty(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot check if file is empty", p, ec);
+  }
+  return result;
+}
+
+inline uintmax_t remove_all(const path &p, error_code &ec) {
+  const file_status st = symlink_status(p, ec);
+  if (!exists(st)) {
+    if (status_known(st)) {
+      ec.clear();
+      return 0;
+    }
+    return static_cast<uintmax_t>(-1);
+  }
+  uintmax_t count = 0;
+  if (is_directory(st)) {
+    vector<path> entries;
+    directory_iterator it(p, ec);
+    while (!ec && it != directory_iterator()) {
+      entries.push_back(it->path());
+      it.increment(ec);
+    }
+    if (ec) {
+      return static_cast<uintmax_t>(-1);
+    }
+    for (size_t i = 0; i < entries.size(); ++i) {
+      count += remove_all(entries[i], ec);
+      if (ec) {
+        return static_cast<uintmax_t>(-1);
+      }
+    }
+  }
+  if (remove(p, ec)) {
+    ++count;
+  }
+  return ec ? static_cast<uintmax_t>(-1) : count;
+}
+inline uintmax_t remove_all(const path &p) {
+  error_code ec;
+  const uintmax_t result = remove_all(p, ec);
+  if (ec) {
+    throw filesystem_error("cannot remove all", p, ec);
+  }
+  return result;
+}
+
+// Copies the contents, with the permissions of the file.
+inline bool __cpp2rust_copy_contents(const path &from, const path &to,
+                                     mode_t mode, bool overwrite,
+                                     error_code &ec) {
+  const int in = ::open(from.c_str(), O_RDONLY | O_CLOEXEC);
+  if (in == -1) {
+    __cpp2rust_set_errno(ec);
+    return false;
+  }
+  const int out = ::open(
+      to.c_str(),
+      O_WRONLY | O_CREAT | O_CLOEXEC | (overwrite ? O_TRUNC : O_EXCL), S_IWUSR);
+  if (out == -1) {
+    __cpp2rust_set_errno(ec);
+    ::close(in);
+    return false;
+  }
+  ec.clear();
+  if (::fchmod(out, mode) != 0) {
+    __cpp2rust_set_errno(ec);
+  }
+  char buffer[4096];
+  while (!ec) {
+    const ssize_t size = ::read(in, buffer, sizeof(buffer));
+    if (size == 0) {
+      break;
+    }
+    if (size < 0) {
+      __cpp2rust_set_errno(ec);
+      break;
+    }
+    ssize_t written = 0;
+    while (written < size) {
+      const ssize_t n =
+          ::write(out, buffer + written, static_cast<size_t>(size - written));
+      if (n < 0) {
+        __cpp2rust_set_errno(ec);
+        break;
+      }
+      written += n;
+    }
+  }
+  ::close(in);
+  if (::close(out) != 0 && !ec) {
+    __cpp2rust_set_errno(ec);
+  }
+  return !ec;
+}
+
+inline bool __cpp2rust_has(copy_options options, copy_options option) {
+  return (options & option) != copy_options::none;
+}
+
+inline bool copy_file(const path &from, const path &to, copy_options options,
+                      error_code &ec) {
+  const bool skip = __cpp2rust_has(options, copy_options::skip_existing);
+  const bool overwrite =
+      __cpp2rust_has(options, copy_options::overwrite_existing);
+  const bool update = __cpp2rust_has(options, copy_options::update_existing);
+  if (static_cast<int>(skip) + static_cast<int>(overwrite) +
+          static_cast<int>(update) >
+      1) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return false;
+  }
+  struct ::stat to_stat;
+  const bool to_exists = ::stat(to.c_str(), &to_stat) == 0;
+  if (!to_exists) {
+    __cpp2rust_set_errno(ec);
+    if (!__cpp2rust_is_not_found(ec)) {
+      return false;
+    }
+    ec.clear();
+  } else if (skip) {
+    ec.clear();
+    return false;
+  }
+  struct ::stat from_stat;
+  if (::stat(from.c_str(), &from_stat) != 0) {
+    __cpp2rust_set_errno(ec);
+    return false;
+  }
+  if (!S_ISREG(from_stat.st_mode)) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return false;
+  }
+  if (to_exists) {
+    if (!S_ISREG(to_stat.st_mode)) {
+      __cpp2rust_set(ec, errc::invalid_argument);
+      return false;
+    }
+    if ((to_stat.st_dev == from_stat.st_dev &&
+         to_stat.st_ino == from_stat.st_ino) ||
+        (!overwrite && !update)) {
+      __cpp2rust_set(ec, errc::file_exists);
+      return false;
+    }
+    if (update && (from_stat.st_mtim.tv_sec < to_stat.st_mtim.tv_sec ||
+                   (from_stat.st_mtim.tv_sec == to_stat.st_mtim.tv_sec &&
+                    from_stat.st_mtim.tv_nsec <= to_stat.st_mtim.tv_nsec))) {
+      ec.clear();
+      return false;
+    }
+  }
+  return __cpp2rust_copy_contents(from, to, from_stat.st_mode,
+                                  overwrite || update, ec);
+}
+inline bool copy_file(const path &from, const path &to, error_code &ec) {
+  return copy_file(from, to, copy_options::none, ec);
+}
+inline bool copy_file(const path &from, const path &to,
+                      copy_options options = copy_options::none) {
+  error_code ec;
+  const bool result = copy_file(from, to, options, ec);
+  if (ec) {
+    throw filesystem_error("cannot copy file", from, to, ec);
+  }
+  return result;
+}
+
+// `nested` is whether `from` is an entry of a directory that is copied.
+inline void __cpp2rust_copy(const path &from, const path &to,
+                            copy_options options, bool nested, error_code &ec) {
+  const bool skip_symlinks =
+      __cpp2rust_has(options, copy_options::skip_symlinks);
+  const bool create_symlinks =
+      __cpp2rust_has(options, copy_options::create_symlinks);
+  const bool copy_symlinks =
+      __cpp2rust_has(options, copy_options::copy_symlinks);
+  const bool use_lstat = create_symlinks || skip_symlinks;
+
+  const file_status f =
+      use_lstat || copy_symlinks ? symlink_status(from, ec) : status(from, ec);
+  if (ec) {
+    return;
+  }
+  const file_status t = use_lstat ? symlink_status(to, ec) : status(to, ec);
+  if (!status_known(t)) {
+    return;
+  }
+  ec.clear();
+  if (exists(t) && equivalent(from, to, ec) && !ec) {
+    __cpp2rust_set(ec, errc::file_exists);
+    return;
+  }
+  ec.clear();
+  if (is_other(f) || is_other(t)) {
+    __cpp2rust_set(ec, errc::invalid_argument);
+    return;
+  }
+  if (is_directory(f) && is_regular_file(t)) {
+    __cpp2rust_set(ec, errc::is_a_directory);
+    return;
+  }
+  if (is_symlink(f)) {
+    if (skip_symlinks) {
+      return;
+    }
+    if (!exists(t) && copy_symlinks) {
+      copy_symlink(from, to, ec);
+    } else {
+      __cpp2rust_set(ec, errc::invalid_argument);
+    }
+  } else if (is_regular_file(f)) {
+    if (__cpp2rust_has(options, copy_options::directories_only)) {
+      return;
+    }
+    if (create_symlinks) {
+      create_symlink(from, to, ec);
+    } else if (__cpp2rust_has(options, copy_options::create_hard_links)) {
+      create_hard_link(from, to, ec);
+    } else if (is_directory(t)) {
+      copy_file(from, to / from.filename(), options, ec);
+    } else {
+      copy_file(from, to, options, ec);
+    }
+  } else if (is_directory(f) && create_symlinks) {
+    __cpp2rust_set(ec, errc::is_a_directory);
+  } else if (is_directory(f) &&
+             (__cpp2rust_has(options, copy_options::recursive) ||
+              (options == copy_options::none && !nested))) {
+    if (!exists(t) && !create_directory(to, from, ec)) {
+      return;
+    }
+    directory_iterator it(from, ec);
+    while (!ec && it != directory_iterator()) {
+      __cpp2rust_copy(it->path(), to / it->path().filename(), options, true,
+                      ec);
+      if (!ec) {
+        it.increment(ec);
+      }
+    }
+  }
+}
+inline void copy(const path &from, const path &to, copy_options options,
+                 error_code &ec) {
+  __cpp2rust_copy(from, to, options, false, ec);
+}
+inline void copy(const path &from, const path &to, error_code &ec) {
+  copy(from, to, copy_options::none, ec);
+}
+inline void copy(const path &from, const path &to,
+                 copy_options options = copy_options::none) {
+  error_code ec;
+  copy(from, to, options, ec);
+  if (ec) {
+    throw filesystem_error("cannot copy", from, to, ec);
+  }
+}
+} // namespace filesystem
+
+template <> struct hash<filesystem::path> {
+  size_t operator()(const filesystem::path &p) const noexcept {
+    return filesystem::hash_value(p);
+  }
+};
+} // namespace std
+#endif // __cplusplus >= 201703L
+
+#endif // _GLIBCXX_FILESYSTEM

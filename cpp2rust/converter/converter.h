@@ -1537,6 +1537,8 @@ protected:
   // the read of a field of its result.
   bool DeferTemporaries(const clang::Expr *call,
                         const TempMaterializationCtx *temps);
+  bool IsCopiedInBlock(const clang::CallExpr *expr,
+                       const TempMaterializationCtx *temps);
 
   // The indices of the array init loops being converted, which copy arrays
   // element by element, e.g., in implicit copy constructors, and the number
@@ -1567,6 +1569,9 @@ protected:
 
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
+  // The same for the initializer of a member that no full-expression surrounds,
+  // whose arguments may need a temporary only in Rust.
+  std::string *initializer_temporaries_ = nullptr;
   // Whether the placeholders of the rule being converted put the temporaries
   // of their arguments in place.
   bool rule_temporaries_in_place_ = false;

@@ -164,32 +164,6 @@ unsafe fn main_0() -> i32 {
     let mut n: u32 = 17_u32;
     object!(d, std_chrono_day::constructor_2(n));
     assert!(((std_chrono_day::to_u32(LvalueRef::bind(&raw const d),)) == (17_u32)));
-    let mut name: *const libc::c_char = c"dir/file.txt".as_ptr();
-    let mut p: Vec<libc::c_char> = {
-        let mut __v = ::std::ffi::CStr::from_ptr((name))
-            .to_bytes()
-            .iter()
-            .map(|&__b| __b as libc::c_char)
-            .collect::<Vec<libc::c_char>>();
-        __v.push(0);
-        __v
-    };
-    let _dtor_p = DestroyGuard::new(&raw mut p);
-    let mut s: Vec<libc::c_char> = (p);
-    let _dtor_s = DestroyGuard::new(&raw mut s);
-    assert!((((s).len() - 1) == (12_usize)));
-    assert!(
-        ((s) == {
-            std::slice::from_raw_parts(
-                (c"dir/file.txt".as_ptr()),
-                (0..)
-                    .take_while(|&i| *(c"dir/file.txt".as_ptr()).add(i) != 0)
-                    .count()
-                    + 1,
-            )
-            .to_vec()
-        })
-    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

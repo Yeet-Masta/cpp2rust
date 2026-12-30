@@ -1,0 +1,3104 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [re]: a regular expression is compiled to an automaton, on which a search
+// with backtracking finds the matches that libstdc++ does. The only locale is
+// the classic one.
+#ifndef _GLIBCXX_REGEX
+#define _GLIBCXX_REGEX 1
+
+#if __cplusplus >= 201103L
+#include <algorithm>
+#include <cctype>
+#include <cstddef>
+#include <cstring>
+#include <cwctype>
+#include <initializer_list>
+#include <iterator>
+#include <locale>
+#include <memory>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+// Not a system header, even if one includes it.
+# 29 "regex"
+namespace std {
+namespace regex_constants {
+enum syntax_option_type : unsigned int {
+  __cpp2rust_icase = 1,
+  __cpp2rust_nosubs = 2,
+  __cpp2rust_optimize = 4,
+  __cpp2rust_collate = 8,
+  __cpp2rust_ECMAScript = 16,
+  __cpp2rust_basic = 32,
+  __cpp2rust_extended = 64,
+  __cpp2rust_awk = 128,
+  __cpp2rust_grep = 256,
+  __cpp2rust_egrep = 512,
+  __cpp2rust_polynomial = 1024,
+  __cpp2rust_multiline = 2048
+};
+constexpr syntax_option_type icase = __cpp2rust_icase;
+constexpr syntax_option_type nosubs = __cpp2rust_nosubs;
+constexpr syntax_option_type optimize = __cpp2rust_optimize;
+constexpr syntax_option_type collate = __cpp2rust_collate;
+constexpr syntax_option_type ECMAScript = __cpp2rust_ECMAScript;
+constexpr syntax_option_type basic = __cpp2rust_basic;
+constexpr syntax_option_type extended = __cpp2rust_extended;
+constexpr syntax_option_type awk = __cpp2rust_awk;
+constexpr syntax_option_type grep = __cpp2rust_grep;
+constexpr syntax_option_type egrep = __cpp2rust_egrep;
+constexpr syntax_option_type multiline = __cpp2rust_multiline;
+constexpr syntax_option_type __multiline = __cpp2rust_multiline;
+constexpr syntax_option_type __polynomial = __cpp2rust_polynomial;
+
+constexpr syntax_option_type operator&(syntax_option_type a,
+                                       syntax_option_type b) noexcept {
+  return static_cast<syntax_option_type>(static_cast<unsigned int>(a) &
+                                         static_cast<unsigned int>(b));
+}
+constexpr syntax_option_type operator|(syntax_option_type a,
+                                       syntax_option_type b) noexcept {
+  return static_cast<syntax_option_type>(static_cast<unsigned int>(a) |
+                                         static_cast<unsigned int>(b));
+}
+constexpr syntax_option_type operator^(syntax_option_type a,
+                                       syntax_option_type b) noexcept {
+  return static_cast<syntax_option_type>(static_cast<unsigned int>(a) ^
+                                         static_cast<unsigned int>(b));
+}
+constexpr syntax_option_type operator~(syntax_option_type a) noexcept {
+  return static_cast<syntax_option_type>(~static_cast<unsigned int>(a));
+}
+inline syntax_option_type &operator&=(syntax_option_type &a,
+                                      syntax_option_type b) noexcept {
+  return a = a & b;
+}
+inline syntax_option_type &operator|=(syntax_option_type &a,
+                                      syntax_option_type b) noexcept {
+  return a = a | b;
+}
+inline syntax_option_type &operator^=(syntax_option_type &a,
+                                      syntax_option_type b) noexcept {
+  return a = a ^ b;
+}
+
+enum match_flag_type : unsigned int {
+  __cpp2rust_default = 0,
+  __cpp2rust_not_bol = 1,
+  __cpp2rust_not_eol = 2,
+  __cpp2rust_not_bow = 4,
+  __cpp2rust_not_eow = 8,
+  __cpp2rust_any = 16,
+  __cpp2rust_not_null = 32,
+  __cpp2rust_continuous = 64,
+  __cpp2rust_prev_avail = 128,
+  __cpp2rust_sed = 256,
+  __cpp2rust_no_copy = 512,
+  __cpp2rust_first_only = 1024
+};
+constexpr match_flag_type match_default = __cpp2rust_default;
+constexpr match_flag_type match_not_bol = __cpp2rust_not_bol;
+constexpr match_flag_type match_not_eol = __cpp2rust_not_eol;
+constexpr match_flag_type match_not_bow = __cpp2rust_not_bow;
+constexpr match_flag_type match_not_eow = __cpp2rust_not_eow;
+constexpr match_flag_type match_any = __cpp2rust_any;
+constexpr match_flag_type match_not_null = __cpp2rust_not_null;
+constexpr match_flag_type match_continuous = __cpp2rust_continuous;
+constexpr match_flag_type match_prev_avail = __cpp2rust_prev_avail;
+constexpr match_flag_type format_default = __cpp2rust_default;
+constexpr match_flag_type format_sed = __cpp2rust_sed;
+constexpr match_flag_type format_no_copy = __cpp2rust_no_copy;
+constexpr match_flag_type format_first_only = __cpp2rust_first_only;
+
+constexpr match_flag_type operator&(match_flag_type a,
+                                    match_flag_type b) noexcept {
+  return static_cast<match_flag_type>(static_cast<unsigned int>(a) &
+                                      static_cast<unsigned int>(b));
+}
+constexpr match_flag_type operator|(match_flag_type a,
+                                    match_flag_type b) noexcept {
+  return static_cast<match_flag_type>(static_cast<unsigned int>(a) |
+                                      static_cast<unsigned int>(b));
+}
+constexpr match_flag_type operator^(match_flag_type a,
+                                    match_flag_type b) noexcept {
+  return static_cast<match_flag_type>(static_cast<unsigned int>(a) ^
+                                      static_cast<unsigned int>(b));
+}
+constexpr match_flag_type operator~(match_flag_type a) noexcept {
+  return static_cast<match_flag_type>(~static_cast<unsigned int>(a));
+}
+inline match_flag_type &operator&=(match_flag_type &a,
+                                   match_flag_type b) noexcept {
+  return a = a & b;
+}
+inline match_flag_type &operator|=(match_flag_type &a,
+                                   match_flag_type b) noexcept {
+  return a = a | b;
+}
+inline match_flag_type &operator^=(match_flag_type &a,
+                                   match_flag_type b) noexcept {
+  return a = a ^ b;
+}
+
+enum error_type {
+  __cpp2rust_error_collate,
+  __cpp2rust_error_ctype,
+  __cpp2rust_error_escape,
+  __cpp2rust_error_backref,
+  __cpp2rust_error_brack,
+  __cpp2rust_error_paren,
+  __cpp2rust_error_brace,
+  __cpp2rust_error_badbrace,
+  __cpp2rust_error_range,
+  __cpp2rust_error_space,
+  __cpp2rust_error_badrepeat,
+  __cpp2rust_error_complexity,
+  __cpp2rust_error_stack,
+  __cpp2rust_error_null,
+  __cpp2rust_error_grammar
+};
+constexpr error_type error_collate = __cpp2rust_error_collate;
+constexpr error_type error_ctype = __cpp2rust_error_ctype;
+constexpr error_type error_escape = __cpp2rust_error_escape;
+constexpr error_type error_backref = __cpp2rust_error_backref;
+constexpr error_type error_brack = __cpp2rust_error_brack;
+constexpr error_type error_paren = __cpp2rust_error_paren;
+constexpr error_type error_brace = __cpp2rust_error_brace;
+constexpr error_type error_badbrace = __cpp2rust_error_badbrace;
+constexpr error_type error_range = __cpp2rust_error_range;
+constexpr error_type error_space = __cpp2rust_error_space;
+constexpr error_type error_badrepeat = __cpp2rust_error_badrepeat;
+constexpr error_type error_complexity = __cpp2rust_error_complexity;
+constexpr error_type error_stack = __cpp2rust_error_stack;
+} // namespace regex_constants
+
+inline const char *
+__cpp2rust_regex_message(regex_constants::error_type code) noexcept {
+  switch (code) {
+  case regex_constants::error_collate:
+    return "Invalid collating element in regular expression";
+  case regex_constants::error_ctype:
+    return "Invalid character class in regular expression";
+  case regex_constants::error_escape:
+    return "Invalid escape in regular expression";
+  case regex_constants::error_backref:
+    return "Invalid back reference in regular expression";
+  case regex_constants::error_brack:
+    return "Mismatched '[' and ']' in regular expression";
+  case regex_constants::error_paren:
+    return "Mismatched '(' and ')' in regular expression";
+  case regex_constants::error_brace:
+    return "Mismatched '{' and '}' in regular expression";
+  case regex_constants::error_badbrace:
+    return "Invalid range in '{}' in regular expression";
+  case regex_constants::error_range:
+    return "Invalid character range in regular expression";
+  case regex_constants::error_space:
+    return "Insufficient memory to compile regular expression";
+  case regex_constants::error_badrepeat:
+    return "Invalid '?', '*', or '+' in regular expression";
+  case regex_constants::error_complexity:
+    return "Complexity of regex match exceeded implementation limits";
+  case regex_constants::error_stack:
+    return "Insufficient memory to determine regex match";
+  case regex_constants::__cpp2rust_error_null:
+    return "Unexpected null character in regular expression";
+  case regex_constants::__cpp2rust_error_grammar:
+    return "Conflicting regex grammar options";
+  default:
+    return "regex error";
+  }
+}
+
+class regex_error : public runtime_error {
+public:
+  explicit regex_error(regex_constants::error_type code)
+      : runtime_error(__cpp2rust_regex_message(code)), code_(code) {}
+  regex_error(regex_constants::error_type code, const char *what)
+      : runtime_error(what), code_(code) {}
+
+  regex_constants::error_type code() const noexcept { return code_; }
+
+private:
+  regex_constants::error_type code_;
+};
+
+// The classes of characters, which a mask represents.
+struct __cpp2rust_regex_ctype {
+  static constexpr unsigned upper = 1;
+  static constexpr unsigned lower = 2;
+  static constexpr unsigned alpha = 4;
+  static constexpr unsigned digit = 8;
+  static constexpr unsigned xdigit = 16;
+  static constexpr unsigned space = 32;
+  static constexpr unsigned print = 64;
+  static constexpr unsigned graph = 128;
+  static constexpr unsigned cntrl = 256;
+  static constexpr unsigned punct = 512;
+  static constexpr unsigned alnum = 1024;
+  static constexpr unsigned blank = 2048;
+  static constexpr unsigned underscore = 4096;
+
+  static bool is(char c, unsigned mask) {
+    const int u = static_cast<unsigned char>(c);
+    return ((mask & upper) != 0 && isupper(u) != 0) ||
+           ((mask & lower) != 0 && islower(u) != 0) ||
+           ((mask & alpha) != 0 && isalpha(u) != 0) ||
+           ((mask & digit) != 0 && isdigit(u) != 0) ||
+           ((mask & xdigit) != 0 && isxdigit(u) != 0) ||
+           ((mask & space) != 0 && isspace(u) != 0) ||
+           ((mask & print) != 0 && isprint(u) != 0) ||
+           ((mask & graph) != 0 && isgraph(u) != 0) ||
+           ((mask & cntrl) != 0 && iscntrl(u) != 0) ||
+           ((mask & punct) != 0 && ispunct(u) != 0) ||
+           ((mask & alnum) != 0 && isalnum(u) != 0) ||
+           ((mask & blank) != 0 && isblank(u) != 0) ||
+           ((mask & underscore) != 0 && c == '_');
+  }
+  // No character of the classic locale is outside ASCII.
+  static bool is(wchar_t c, unsigned mask) {
+    return c >= 0 && c < 128 && is(static_cast<char>(c), mask);
+  }
+
+  static char to_lower(char c) {
+    return static_cast<char>(tolower(static_cast<unsigned char>(c)));
+  }
+  static char to_upper(char c) {
+    return static_cast<char>(toupper(static_cast<unsigned char>(c)));
+  }
+  static wchar_t to_lower(wchar_t c) {
+    return c >= 0 && c < 128 ? to_lower(static_cast<char>(c)) : c;
+  }
+  static wchar_t to_upper(wchar_t c) {
+    return c >= 0 && c < 128 ? to_upper(static_cast<char>(c)) : c;
+  }
+
+  static char narrow(char c, char) { return c; }
+  static char narrow(wchar_t c, char fallback) {
+    return c >= 0 && c < 128 ? static_cast<char>(c) : fallback;
+  }
+};
+
+template <class CharT> class regex_traits {
+public:
+  using char_type = CharT;
+  using string_type = basic_string<CharT>;
+  using locale_type = locale;
+  using char_class_type = unsigned;
+
+  regex_traits() {}
+
+  static size_t length(const CharT *s) {
+    return string_type::traits_type::length(s);
+  }
+
+  CharT translate(CharT c) const { return c; }
+  CharT translate_nocase(CharT c) const {
+    return __cpp2rust_regex_ctype::to_lower(c);
+  }
+
+  template <class It> string_type transform(It first, It last) const {
+    return string_type(first, last);
+  }
+  template <class It> string_type transform_primary(It first, It last) const {
+    string_type key;
+    for (; first != last; ++first) {
+      key.push_back(__cpp2rust_regex_ctype::to_lower(*first));
+    }
+    return key;
+  }
+
+  template <class It> string_type lookup_collatename(It first, It last) const {
+    static const char *const names[] = {"NUL",
+                                        "SOH",
+                                        "STX",
+                                        "ETX",
+                                        "EOT",
+                                        "ENQ",
+                                        "ACK",
+                                        "alert",
+                                        "backspace",
+                                        "tab",
+                                        "newline",
+                                        "vertical-tab",
+                                        "form-feed",
+                                        "carriage-return",
+                                        "SO",
+                                        "SI",
+                                        "DLE",
+                                        "DC1",
+                                        "DC2",
+                                        "DC3",
+                                        "DC4",
+                                        "NAK",
+                                        "SYN",
+                                        "ETB",
+                                        "CAN",
+                                        "EM",
+                                        "SUB",
+                                        "ESC",
+                                        "IS4",
+                                        "IS3",
+                                        "IS2",
+                                        "IS1",
+                                        "space",
+                                        "exclamation-mark",
+                                        "quotation-mark",
+                                        "number-sign",
+                                        "dollar-sign",
+                                        "percent-sign",
+                                        "ampersand",
+                                        "apostrophe",
+                                        "left-parenthesis",
+                                        "right-parenthesis",
+                                        "asterisk",
+                                        "plus-sign",
+                                        "comma",
+                                        "hyphen",
+                                        "period",
+                                        "slash",
+                                        "zero",
+                                        "one",
+                                        "two",
+                                        "three",
+                                        "four",
+                                        "five",
+                                        "six",
+                                        "seven",
+                                        "eight",
+                                        "nine",
+                                        "colon",
+                                        "semicolon",
+                                        "less-than-sign",
+                                        "equals-sign",
+                                        "greater-than-sign",
+                                        "question-mark",
+                                        "commercial-at"};
+    static const char *const more_names[] = {
+        "left-square-bracket", "backslash",  "right-square-bracket",
+        "circumflex",          "underscore", "grave-accent"};
+    static const char *const last_names[] = {
+        "left-curly-bracket", "vertical-line", "right-curly-bracket", "tilde",
+        "DEL"};
+    string name;
+    for (; first != last; ++first) {
+      name.push_back(__cpp2rust_regex_ctype::narrow(*first, '\0'));
+    }
+    if (name.size() == 1 &&
+        __cpp2rust_regex_ctype::is(name[0], __cpp2rust_regex_ctype::alpha)) {
+      return string_type(1, static_cast<CharT>(name[0]));
+    }
+    for (int i = 0; i < 65; ++i) {
+      if (name == names[i]) {
+        return string_type(1, static_cast<CharT>(i));
+      }
+    }
+    for (int i = 0; i < 6; ++i) {
+      if (name == more_names[i]) {
+        return string_type(1, static_cast<CharT>('[' + i));
+      }
+    }
+    for (int i = 0; i < 5; ++i) {
+      if (name == last_names[i]) {
+        return string_type(1, static_cast<CharT>('{' + i));
+      }
+    }
+    return string_type();
+  }
+
+  template <class It>
+  char_class_type lookup_classname(It first, It last,
+                                   bool nocase = false) const {
+    static const char *const names[] = {
+        "d",     "w",     "s",     "alnum", "alpha", "blank", "cntrl", "digit",
+        "graph", "lower", "print", "punct", "space", "upper", "xdigit"};
+    static const char_class_type masks[] = {
+        __cpp2rust_regex_ctype::digit,
+        __cpp2rust_regex_ctype::alnum | __cpp2rust_regex_ctype::underscore,
+        __cpp2rust_regex_ctype::space,
+        __cpp2rust_regex_ctype::alnum,
+        __cpp2rust_regex_ctype::alpha,
+        __cpp2rust_regex_ctype::blank,
+        __cpp2rust_regex_ctype::cntrl,
+        __cpp2rust_regex_ctype::digit,
+        __cpp2rust_regex_ctype::graph,
+        __cpp2rust_regex_ctype::lower,
+        __cpp2rust_regex_ctype::print,
+        __cpp2rust_regex_ctype::punct,
+        __cpp2rust_regex_ctype::space,
+        __cpp2rust_regex_ctype::upper,
+        __cpp2rust_regex_ctype::xdigit};
+    string name;
+    for (; first != last; ++first) {
+      name.push_back(__cpp2rust_regex_ctype::to_lower(
+          __cpp2rust_regex_ctype::narrow(*first, '\0')));
+    }
+    for (int i = 0; i < 15; ++i) {
+      if (name == names[i]) {
+        const char_class_type mask = masks[i];
+        if (nocase && (mask == __cpp2rust_regex_ctype::lower ||
+                       mask == __cpp2rust_regex_ctype::upper)) {
+          return __cpp2rust_regex_ctype::alpha;
+        }
+        return mask;
+      }
+    }
+    return 0;
+  }
+
+  bool isctype(CharT c, char_class_type mask) const {
+    return __cpp2rust_regex_ctype::is(c, mask);
+  }
+
+  int value(CharT c, int radix) const {
+    int digit = -1;
+    if (c >= '0' && c <= '9') {
+      digit = c - '0';
+    } else if (c >= 'a' && c <= 'f') {
+      digit = c - 'a' + 10;
+    } else if (c >= 'A' && c <= 'F') {
+      digit = c - 'A' + 10;
+    }
+    return digit < radix ? digit : -1;
+  }
+};
+
+enum class __cpp2rust_regex_opcode {
+  dummy,
+  alternative,
+  repeat,
+  backref,
+  line_begin,
+  line_end,
+  word_boundary,
+  lookahead,
+  subexpr_begin,
+  subexpr_end,
+  match,
+  accept
+};
+
+// A state of the automaton. The index is that of a subexpression or a matcher.
+struct __cpp2rust_regex_state {
+  __cpp2rust_regex_opcode opcode;
+  long next;
+  long alt;
+  size_t index;
+  bool negated;
+
+  bool has_alt() const {
+    return opcode == __cpp2rust_regex_opcode::alternative ||
+           opcode == __cpp2rust_regex_opcode::repeat ||
+           opcode == __cpp2rust_regex_opcode::lookahead;
+  }
+};
+
+enum class __cpp2rust_regex_matcher_kind {
+  character,
+  any_ecma,
+  any_posix,
+  bracket
+};
+
+// Matches a character.
+template <class Traits> struct __cpp2rust_regex_matcher {
+  using char_type = typename Traits::char_type;
+  using string_type = typename Traits::string_type;
+  using class_type = typename Traits::char_class_type;
+
+  __cpp2rust_regex_matcher_kind kind;
+  regex_constants::syntax_option_type flags;
+  char_type character;
+  // Of an expression in brackets.
+  bool negated;
+  vector<char_type> characters;
+  vector<char_type> range_firsts;
+  vector<char_type> range_lasts;
+  vector<string_type> equivalences;
+  class_type classes;
+  vector<class_type> negated_classes;
+  // Whether each character matches, if they are few.
+  vector<bool> cache;
+
+  __cpp2rust_regex_matcher(__cpp2rust_regex_matcher_kind kind,
+                           regex_constants::syntax_option_type flags)
+      : kind(kind), flags(flags), character(), negated(false), classes() {}
+
+  char_type translate(char_type c, const Traits &traits) const {
+    if ((flags & regex_constants::icase) != 0) {
+      return traits.translate_nocase(c);
+    }
+    if ((flags & regex_constants::collate) != 0) {
+      return traits.translate(c);
+    }
+    return c;
+  }
+
+  void add_collating_element(const string_type &name, const Traits &traits,
+                             string_type &symbol) {
+    symbol = traits.lookup_collatename(name.data(), name.data() + name.size());
+    if (symbol.empty()) {
+      throw regex_error(regex_constants::error_collate,
+                        "Invalid collate element.");
+    }
+    characters.push_back(translate(symbol[0], traits));
+  }
+
+  void add_equivalence_class(const string_type &name, const Traits &traits) {
+    const string_type symbol =
+        traits.lookup_collatename(name.data(), name.data() + name.size());
+    if (symbol.empty()) {
+      throw regex_error(regex_constants::error_collate,
+                        "Invalid equivalence class.");
+    }
+    equivalences.push_back(
+        traits.transform_primary(symbol.data(), symbol.data() + symbol.size()));
+  }
+
+  void add_class(const string_type &name, const Traits &traits, bool negate) {
+    const class_type mask =
+        traits.lookup_classname(name.data(), name.data() + name.size(),
+                                (flags & regex_constants::icase) != 0);
+    if (mask == 0) {
+      throw regex_error(regex_constants::error_collate,
+                        "Invalid character class.");
+    }
+    if (negate) {
+      negated_classes.push_back(mask);
+    } else {
+      classes |= mask;
+    }
+  }
+
+  void add_range(char_type first, char_type last) {
+    if (first > last) {
+      throw regex_error(regex_constants::error_range,
+                        "Invalid range in bracket expression.");
+    }
+    range_firsts.push_back(first);
+    range_lasts.push_back(last);
+  }
+
+  bool in_range(size_t i, char_type c, const Traits &traits) const {
+    const char_type first = range_firsts[i];
+    const char_type last = range_lasts[i];
+    if ((flags & regex_constants::icase) != 0) {
+      const char_type lower = __cpp2rust_regex_ctype::to_lower(c);
+      const char_type upper = __cpp2rust_regex_ctype::to_upper(c);
+      return (first <= lower && lower <= last) ||
+             (first <= upper && upper <= last);
+    }
+    if ((flags & regex_constants::collate) != 0) {
+      const string_type from(1, first);
+      const string_type to(1, last);
+      const string_type text(1, c);
+      const string_type key = traits.transform(text.begin(), text.end());
+      return traits.transform(from.begin(), from.end()) <= key &&
+             key <= traits.transform(to.begin(), to.end());
+    }
+    return first <= c && c <= last;
+  }
+
+  bool in_bracket(char_type c, const Traits &traits) const {
+    const char_type translated = translate(c, traits);
+    for (size_t i = 0; i < characters.size(); ++i) {
+      if (characters[i] == translated) {
+        return true;
+      }
+    }
+    for (size_t i = 0; i < range_firsts.size(); ++i) {
+      if (in_range(i, c, traits)) {
+        return true;
+      }
+    }
+    if (traits.isctype(c, classes)) {
+      return true;
+    }
+    if (!equivalences.empty()) {
+      const string_type text(1, c);
+      const string_type key =
+          traits.transform_primary(text.begin(), text.end());
+      for (size_t i = 0; i < equivalences.size(); ++i) {
+        if (equivalences[i] == key) {
+          return true;
+        }
+      }
+    }
+    for (size_t i = 0; i < negated_classes.size(); ++i) {
+      if (!traits.isctype(c, negated_classes[i])) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void fill_cache(const Traits &traits) {
+    if (sizeof(char_type) == 1) {
+      for (int i = 0; i < 256; ++i) {
+        cache.push_back(in_bracket(static_cast<char_type>(i), traits) !=
+                        negated);
+      }
+    }
+  }
+
+  static bool ends_line(char c) { return c == '\n' || c == '\r'; }
+  static bool ends_line(wchar_t c) {
+    return c == L'\n' || c == L'\r' || c == 0x2028 || c == 0x2029;
+  }
+
+  bool matches(char_type c, const Traits &traits) const {
+    if (kind == __cpp2rust_regex_matcher_kind::character) {
+      return translate(c, traits) == character;
+    }
+    if (kind == __cpp2rust_regex_matcher_kind::any_ecma) {
+      return !ends_line(c);
+    }
+    if (kind == __cpp2rust_regex_matcher_kind::any_posix) {
+      return c != char_type();
+    }
+    if (!cache.empty()) {
+      return cache[static_cast<unsigned char>(c)];
+    }
+    return in_bracket(c, traits) != negated;
+  }
+};
+
+template <class Traits> struct __cpp2rust_regex_automaton {
+  regex_constants::syntax_option_type flags;
+  size_t subexpressions;
+  vector<__cpp2rust_regex_state> states;
+  vector<__cpp2rust_regex_matcher<Traits>> matchers;
+  Traits traits;
+
+  explicit __cpp2rust_regex_automaton(regex_constants::syntax_option_type flags)
+      : flags(flags), subexpressions(0) {}
+
+  long insert(__cpp2rust_regex_opcode opcode, long next = -1, long alt = -1,
+              size_t index = 0, bool negated = false) {
+    __cpp2rust_regex_state state;
+    state.opcode = opcode;
+    state.next = next;
+    state.alt = alt;
+    state.index = index;
+    state.negated = negated;
+    return insert_state(state);
+  }
+
+  long insert_state(const __cpp2rust_regex_state &state) {
+    states.push_back(state);
+    if (states.size() > 100000) {
+      throw regex_error(
+          regex_constants::error_space,
+          "Number of NFA states exceeds limit. Please use shorter regex "
+          "string, or use smaller brace expression, or make "
+          "_GLIBCXX_REGEX_STATE_LIMIT larger.");
+    }
+    return static_cast<long>(states.size()) - 1;
+  }
+
+  // The first state after `id` that does something.
+  long skip_dummies(long id) const {
+    while (id >= 0 && states[id].opcode == __cpp2rust_regex_opcode::dummy) {
+      id = states[id].next;
+    }
+    return id;
+  }
+
+  void eliminate_dummies() {
+    for (size_t i = 0; i < states.size(); ++i) {
+      states[i].next = skip_dummies(states[i].next);
+      if (states[i].has_alt()) {
+        states[i].alt = skip_dummies(states[i].alt);
+      }
+    }
+  }
+};
+
+enum class __cpp2rust_regex_token {
+  anychar,
+  ord_char,
+  oct_num,
+  hex_num,
+  backref,
+  subexpr_begin,
+  subexpr_no_group_begin,
+  subexpr_lookahead_begin,
+  subexpr_end,
+  bracket_begin,
+  bracket_neg_begin,
+  bracket_end,
+  interval_begin,
+  interval_end,
+  quoted_class,
+  char_class_name,
+  collsymbol,
+  equiv_class_name,
+  opt,
+  or_,
+  closure0,
+  closure1,
+  line_begin,
+  line_end,
+  word_bound,
+  comma,
+  dup_count,
+  eof,
+  bracket_dash
+};
+
+// Splits a regular expression into tokens.
+template <class CharT> class __cpp2rust_regex_scanner {
+public:
+  using string_type = basic_string<CharT>;
+
+  __cpp2rust_regex_token token;
+  string_type value;
+
+  __cpp2rust_regex_scanner(const string_type &text,
+                           regex_constants::syntax_option_type flags)
+      : token(__cpp2rust_regex_token::eof), text_(text), position_(0),
+        flags_(flags), special_(special_characters(flags)),
+        state_(state::normal), at_bracket_start_(false) {
+    advance();
+  }
+
+  void advance() {
+    if (at_end()) {
+      token = __cpp2rust_regex_token::eof;
+    } else if (state_ == state::normal) {
+      scan_normal();
+    } else if (state_ == state::in_bracket) {
+      scan_in_bracket();
+    } else {
+      scan_in_brace();
+    }
+  }
+
+private:
+  enum class state { normal, in_brace, in_bracket };
+
+  string_type text_;
+  size_t position_;
+  regex_constants::syntax_option_type flags_;
+  string special_;
+  state state_;
+  bool at_bracket_start_;
+
+  static const char *
+  special_characters(regex_constants::syntax_option_type flags) {
+    if ((flags & regex_constants::ECMAScript) != 0) {
+      return "^$\\.*+?()[]{}|";
+    }
+    if ((flags & regex_constants::basic) != 0) {
+      return ".[\\*^$";
+    }
+    if ((flags & regex_constants::grep) != 0) {
+      return ".[\\*^$\n";
+    }
+    if ((flags & regex_constants::egrep) != 0) {
+      return ".[\\()*+?{|^$\n";
+    }
+    return ".[\\()*+?{|^$";
+  }
+
+  bool is_ecma() const { return (flags_ & regex_constants::ECMAScript) != 0; }
+  bool is_basic() const {
+    return (flags_ & (regex_constants::basic | regex_constants::grep)) != 0;
+  }
+  bool is_awk() const { return (flags_ & regex_constants::awk) != 0; }
+
+  bool at_end() const { return position_ == text_.size(); }
+  bool next_is(char c) const {
+    return !at_end() && text_[position_] == static_cast<CharT>(c);
+  }
+  bool next_is_digit() const {
+    return !at_end() && __cpp2rust_regex_ctype::is(
+                            text_[position_], __cpp2rust_regex_ctype::digit);
+  }
+
+  void set(__cpp2rust_regex_token t, CharT c) {
+    token = t;
+    value.assign(1, c);
+  }
+
+  void scan_normal() {
+    CharT c = text_[position_++];
+    const char narrow = __cpp2rust_regex_ctype::narrow(c, ' ');
+    if (narrow != '\0' && special_.find(narrow) == string::npos) {
+      set(__cpp2rust_regex_token::ord_char, c);
+      return;
+    }
+    if (c == '\\') {
+      if (at_end()) {
+        throw regex_error(regex_constants::error_escape,
+                          "Invalid escape at end of regular expression");
+      }
+      if (!is_basic() || (!next_is('(') && !next_is(')') && !next_is('{'))) {
+        eat_escape();
+        return;
+      }
+      c = text_[position_++];
+    }
+    if (c == '(') {
+      scan_parenthesis();
+    } else if (c == ')') {
+      token = __cpp2rust_regex_token::subexpr_end;
+    } else if (c == '[') {
+      state_ = state::in_bracket;
+      at_bracket_start_ = true;
+      if (next_is('^')) {
+        token = __cpp2rust_regex_token::bracket_neg_begin;
+        ++position_;
+      } else {
+        token = __cpp2rust_regex_token::bracket_begin;
+      }
+    } else if (c == '{') {
+      state_ = state::in_brace;
+      token = __cpp2rust_regex_token::interval_begin;
+    } else if (c == CharT()) {
+      if (!is_ecma()) {
+        throw regex_error(regex_constants::__cpp2rust_error_null);
+      }
+      set(__cpp2rust_regex_token::ord_char, c);
+    } else if (c == '^') {
+      token = __cpp2rust_regex_token::line_begin;
+    } else if (c == '$') {
+      token = __cpp2rust_regex_token::line_end;
+    } else if (c == '.') {
+      token = __cpp2rust_regex_token::anychar;
+    } else if (c == '*') {
+      token = __cpp2rust_regex_token::closure0;
+    } else if (c == '+') {
+      token = __cpp2rust_regex_token::closure1;
+    } else if (c == '?') {
+      token = __cpp2rust_regex_token::opt;
+    } else if (c == '|' || c == '\n') {
+      token = __cpp2rust_regex_token::or_;
+    } else {
+      set(__cpp2rust_regex_token::ord_char, c);
+    }
+  }
+
+  void scan_parenthesis() {
+    if (is_ecma() && next_is('?')) {
+      ++position_;
+      if (at_end()) {
+        throw regex_error(regex_constants::error_paren);
+      }
+      const CharT c = text_[position_];
+      if (c == ':') {
+        token = __cpp2rust_regex_token::subexpr_no_group_begin;
+      } else if (c == '=') {
+        set(__cpp2rust_regex_token::subexpr_lookahead_begin,
+            static_cast<CharT>('p'));
+      } else if (c == '!') {
+        set(__cpp2rust_regex_token::subexpr_lookahead_begin,
+            static_cast<CharT>('n'));
+      } else {
+        throw regex_error(regex_constants::error_paren,
+                          "Invalid '(?...)' zero-width assertion "
+                          "in regular expression");
+      }
+      ++position_;
+    } else if ((flags_ & regex_constants::nosubs) != 0) {
+      token = __cpp2rust_regex_token::subexpr_no_group_begin;
+    } else {
+      token = __cpp2rust_regex_token::subexpr_begin;
+    }
+  }
+
+  void scan_in_bracket() {
+    const CharT c = text_[position_++];
+    if (c == '-') {
+      token = __cpp2rust_regex_token::bracket_dash;
+    } else if (c == '[') {
+      if (at_end()) {
+        throw regex_error(regex_constants::error_brack,
+                          "Incomplete '[[' character class in "
+                          "regular expression");
+      }
+      if (next_is('.')) {
+        token = __cpp2rust_regex_token::collsymbol;
+        eat_class();
+      } else if (next_is(':')) {
+        token = __cpp2rust_regex_token::char_class_name;
+        eat_class();
+      } else if (next_is('=')) {
+        token = __cpp2rust_regex_token::equiv_class_name;
+        eat_class();
+      } else {
+        set(__cpp2rust_regex_token::ord_char, c);
+      }
+    } else if (c == ']' && (is_ecma() || !at_bracket_start_)) {
+      token = __cpp2rust_regex_token::bracket_end;
+      state_ = state::normal;
+    } else if (c == '\\' && (is_ecma() || is_awk())) {
+      eat_escape();
+    } else {
+      set(__cpp2rust_regex_token::ord_char, c);
+    }
+    at_bracket_start_ = false;
+  }
+
+  void scan_in_brace() {
+    const CharT c = text_[position_++];
+    if (__cpp2rust_regex_ctype::is(c, __cpp2rust_regex_ctype::digit)) {
+      eat_digits(c);
+      token = __cpp2rust_regex_token::dup_count;
+    } else if (c == ',') {
+      token = __cpp2rust_regex_token::comma;
+    } else if (is_basic()) {
+      if (c != '\\' || !next_is('}')) {
+        throw regex_error(regex_constants::error_badbrace);
+      }
+      state_ = state::normal;
+      token = __cpp2rust_regex_token::interval_end;
+      ++position_;
+    } else if (c == '}') {
+      state_ = state::normal;
+      token = __cpp2rust_regex_token::interval_end;
+    } else {
+      throw regex_error(regex_constants::error_badbrace);
+    }
+  }
+
+  void eat_digits(CharT first) {
+    value.assign(1, first);
+    while (next_is_digit()) {
+      value.push_back(text_[position_++]);
+    }
+  }
+
+  void eat_escape() {
+    if (at_end()) {
+      throw regex_error(regex_constants::error_escape);
+    }
+    if (is_ecma()) {
+      eat_escape_ecma();
+    } else {
+      eat_escape_posix();
+    }
+  }
+
+  // Finds the character that is escaped as `c` in ECMAScript and awk.
+  static bool find_escape(char c, char &escaped) {
+    if (c == 'b') {
+      escaped = '\b';
+    } else if (c == 'f') {
+      escaped = '\f';
+    } else if (c == 'n') {
+      escaped = '\n';
+    } else if (c == 'r') {
+      escaped = '\r';
+    } else if (c == 't') {
+      escaped = '\t';
+    } else if (c == 'v') {
+      escaped = '\v';
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  void eat_escape_ecma() {
+    const CharT c = text_[position_++];
+    char escaped = '\0';
+    if (c == '0' ||
+        ((c != 'b' || state_ == state::in_bracket) &&
+         find_escape(__cpp2rust_regex_ctype::narrow(c, '\0'), escaped))) {
+      set(__cpp2rust_regex_token::ord_char, static_cast<CharT>(escaped));
+    } else if (c == 'b') {
+      set(__cpp2rust_regex_token::word_bound, static_cast<CharT>('p'));
+    } else if (c == 'B') {
+      set(__cpp2rust_regex_token::word_bound, static_cast<CharT>('n'));
+    } else if (c == 'd' || c == 'D' || c == 's' || c == 'S' || c == 'w' ||
+               c == 'W') {
+      set(__cpp2rust_regex_token::quoted_class, c);
+    } else if (c == 'c') {
+      if (at_end()) {
+        throw regex_error(regex_constants::error_escape,
+                          "invalid '\\cX' control character in "
+                          "regular expression");
+      }
+      set(__cpp2rust_regex_token::ord_char, text_[position_++]);
+    } else if (c == 'x' || c == 'u') {
+      eat_hexadecimal(c == 'x' ? 2 : 4);
+    } else if (__cpp2rust_regex_ctype::is(c, __cpp2rust_regex_ctype::digit)) {
+      eat_digits(c);
+      token = __cpp2rust_regex_token::backref;
+    } else {
+      set(__cpp2rust_regex_token::ord_char, c);
+    }
+  }
+
+  void eat_hexadecimal(int digits) {
+    value.clear();
+    for (int i = 0; i < digits; ++i) {
+      if (at_end() || !__cpp2rust_regex_ctype::is(
+                          text_[position_], __cpp2rust_regex_ctype::xdigit)) {
+        throw regex_error(regex_constants::error_escape,
+                          digits == 2
+                              ? "Invalid '\\xNN' control character in "
+                                "regular expression"
+                              : "Invalid '\\uNNNN' control character in "
+                                "regular expression");
+      }
+      value.push_back(text_[position_++]);
+    }
+    token = __cpp2rust_regex_token::hex_num;
+  }
+
+  void eat_escape_posix() {
+    const CharT c = text_[position_];
+    const char narrow = __cpp2rust_regex_ctype::narrow(c, '\0');
+    if (narrow != '\0' && special_.find(narrow) != string::npos) {
+      set(__cpp2rust_regex_token::ord_char, c);
+    } else if (is_awk()) {
+      eat_escape_awk();
+      return;
+    } else if (is_basic() && next_is_digit() && c != '0') {
+      set(__cpp2rust_regex_token::backref, c);
+    } else {
+#ifdef __STRICT_ANSI__
+      throw regex_error(regex_constants::error_escape);
+#else
+      set(__cpp2rust_regex_token::ord_char, c);
+#endif
+    }
+    ++position_;
+  }
+
+  void eat_escape_awk() {
+    const CharT c = text_[position_++];
+    char escaped = '\0';
+    if (c == '"' || c == '/' || c == '\\') {
+      set(__cpp2rust_regex_token::ord_char, c);
+    } else if (c == 'a') {
+      set(__cpp2rust_regex_token::ord_char, static_cast<CharT>('\a'));
+    } else if (find_escape(__cpp2rust_regex_ctype::narrow(c, '\0'), escaped)) {
+      set(__cpp2rust_regex_token::ord_char, static_cast<CharT>(escaped));
+    } else if (c >= '0' && c <= '7') {
+      value.assign(1, c);
+      for (int i = 0; i < 2 && !at_end() && text_[position_] >= '0' &&
+                      text_[position_] <= '7';
+           ++i) {
+        value.push_back(text_[position_++]);
+      }
+      token = __cpp2rust_regex_token::oct_num;
+    } else {
+      throw regex_error(regex_constants::error_escape);
+    }
+  }
+
+  // The name of a class, up to `c` and a bracket, after the character `c`.
+  void eat_class() {
+    const CharT c = text_[position_++];
+    value.clear();
+    while (!at_end() && text_[position_] != c) {
+      value.push_back(text_[position_++]);
+    }
+    if (text_.size() - position_ < 2 || text_[position_ + 1] != ']') {
+      throw regex_error(c == ':' ? regex_constants::error_ctype
+                                 : regex_constants::error_collate);
+    }
+    position_ += 2;
+  }
+};
+
+// Compiles a regular expression to an automaton.
+template <class Traits> class __cpp2rust_regex_compiler {
+public:
+  using char_type = typename Traits::char_type;
+  using string_type = typename Traits::string_type;
+  using automaton_type = __cpp2rust_regex_automaton<Traits>;
+
+  shared_ptr<automaton_type> automaton;
+
+  __cpp2rust_regex_compiler(const basic_string<char_type> &text,
+                            regex_constants::syntax_option_type flags)
+      : automaton(make_shared<automaton_type>(validate(flags))),
+        flags_(validate(flags)), scanner_(text, validate(flags)) {
+    sequence all(automaton->insert(__cpp2rust_regex_opcode::subexpr_begin, -1,
+                                   -1, begin_subexpression()));
+    disjunction();
+    if (!accept(__cpp2rust_regex_token::eof)) {
+      throw regex_error(regex_constants::error_paren);
+    }
+    append(all, pop());
+    append(all, automaton->insert(__cpp2rust_regex_opcode::subexpr_end, -1, -1,
+                                  end_subexpression()));
+    append(all, automaton->insert(__cpp2rust_regex_opcode::accept));
+    automaton->eliminate_dummies();
+  }
+
+private:
+  // The states from `start` to `end`.
+  struct sequence {
+    long start;
+    long end;
+
+    explicit sequence(long id) : start(id), end(id) {}
+    sequence(long start, long end) : start(start), end(end) {}
+  };
+
+  // What the last item of an expression in brackets was.
+  enum class last_item { none, character, char_class };
+
+  regex_constants::syntax_option_type flags_;
+  __cpp2rust_regex_scanner<char_type> scanner_;
+  string_type value_;
+  vector<sequence> stack_;
+  // The subexpressions that are open.
+  vector<size_t> open_;
+  // The copy of each state while a sequence is copied, or -1.
+  vector<long> copies_;
+
+  static regex_constants::syntax_option_type
+  validate(regex_constants::syntax_option_type flags) {
+    const regex_constants::syntax_option_type grammar =
+        flags & (regex_constants::ECMAScript | regex_constants::basic |
+                 regex_constants::extended | regex_constants::awk |
+                 regex_constants::grep | regex_constants::egrep);
+    if (grammar == 0) {
+      return flags | regex_constants::ECMAScript;
+    }
+    if ((static_cast<unsigned>(grammar) &
+         (static_cast<unsigned>(grammar) - 1)) != 0) {
+      throw regex_error(regex_constants::__cpp2rust_error_grammar,
+                        "conflicting grammar options");
+    }
+    return flags;
+  }
+
+  size_t begin_subexpression() {
+    const size_t index = automaton->subexpressions++;
+    open_.push_back(index);
+    return index;
+  }
+  size_t end_subexpression() {
+    const size_t index = open_.back();
+    open_.pop_back();
+    return index;
+  }
+
+  void push(sequence s) { stack_.push_back(s); }
+  sequence pop() {
+    const sequence top = stack_.back();
+    stack_.pop_back();
+    return top;
+  }
+
+  void append(sequence &to, long id) {
+    automaton->states[to.end].next = id;
+    to.end = id;
+  }
+  void append(sequence &to, const sequence &s) {
+    automaton->states[to.end].next = s.start;
+    to.end = s.end;
+  }
+
+  sequence clone(const sequence &s) {
+    copies_.resize(automaton->states.size(), -1);
+    vector<long> pending(1, s.start);
+    vector<long> originals;
+    while (!pending.empty()) {
+      const long id = pending.back();
+      pending.pop_back();
+      if (copies_[id] != -1) {
+        continue;
+      }
+      const __cpp2rust_regex_state state = automaton->states[id];
+      copies_[id] = automaton->insert_state(state);
+      originals.push_back(id);
+      if (state.has_alt() && state.alt != -1) {
+        pending.push_back(state.alt);
+      }
+      if (id != s.end && state.next != -1) {
+        pending.push_back(state.next);
+      }
+    }
+    for (size_t i = 0; i < originals.size(); ++i) {
+      const long id = copies_[originals[i]];
+      __cpp2rust_regex_state state = automaton->states[id];
+      if (state.next != -1) {
+        state.next = copies_[state.next];
+      }
+      if (state.has_alt() && state.alt != -1) {
+        state.alt = copies_[state.alt];
+      }
+      automaton->states[id] = state;
+    }
+    const sequence copy(copies_[s.start], copies_[s.end]);
+    for (size_t i = 0; i < originals.size(); ++i) {
+      copies_[originals[i]] = -1;
+    }
+    return copy;
+  }
+
+  bool accept(__cpp2rust_regex_token token) {
+    if (scanner_.token != token) {
+      return false;
+    }
+    value_.assign(scanner_.value.begin(), scanner_.value.end());
+    scanner_.advance();
+    return true;
+  }
+
+  int number(int radix) {
+    int n = 0;
+    for (size_t i = 0; i < value_.size(); ++i) {
+      if (__builtin_mul_overflow(n, radix, &n) ||
+          __builtin_add_overflow(n, automaton->traits.value(value_[i], radix),
+                                 &n)) {
+        throw regex_error(regex_constants::error_backref,
+                          "invalid back reference");
+      }
+    }
+    return n;
+  }
+
+  void disjunction() {
+    alternative();
+    while (accept(__cpp2rust_regex_token::or_)) {
+      sequence left = pop();
+      alternative();
+      sequence right = pop();
+      const long end = automaton->insert(__cpp2rust_regex_opcode::dummy);
+      append(left, end);
+      append(right, end);
+      // The left one is tried first.
+      push(sequence(automaton->insert(__cpp2rust_regex_opcode::alternative,
+                                      right.start, left.start),
+                    end));
+    }
+  }
+
+  void alternative() {
+    sequence all(automaton->insert(__cpp2rust_regex_opcode::dummy));
+    while (term()) {
+      append(all, pop());
+    }
+    append(all, automaton->insert(__cpp2rust_regex_opcode::dummy));
+    push(all);
+  }
+
+  bool term() {
+    if (assertion()) {
+      return true;
+    }
+    if (!atom()) {
+      return false;
+    }
+    while (quantifier()) {
+    }
+    return true;
+  }
+
+  bool assertion() {
+    if (accept(__cpp2rust_regex_token::line_begin)) {
+      push(sequence(automaton->insert(__cpp2rust_regex_opcode::line_begin)));
+    } else if (accept(__cpp2rust_regex_token::line_end)) {
+      push(sequence(automaton->insert(__cpp2rust_regex_opcode::line_end)));
+    } else if (accept(__cpp2rust_regex_token::word_bound)) {
+      push(sequence(automaton->insert(__cpp2rust_regex_opcode::word_boundary,
+                                      -1, -1, 0, value_[0] == 'n')));
+    } else if (accept(__cpp2rust_regex_token::subexpr_lookahead_begin)) {
+      const bool negated = value_[0] == 'n';
+      disjunction();
+      if (!accept(__cpp2rust_regex_token::subexpr_end)) {
+        throw regex_error(regex_constants::error_paren);
+      }
+      sequence inner = pop();
+      append(inner, automaton->insert(__cpp2rust_regex_opcode::accept));
+      push(sequence(automaton->insert(__cpp2rust_regex_opcode::lookahead, -1,
+                                      inner.start, 0, negated)));
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  bool lazy() {
+    return (flags_ & regex_constants::ECMAScript) != 0 &&
+           accept(__cpp2rust_regex_token::opt);
+  }
+
+  long repeat(long next, long alt, bool is_lazy) {
+    return automaton->insert(__cpp2rust_regex_opcode::repeat, next, alt, 0,
+                             is_lazy);
+  }
+
+  bool quantifier() {
+    if (accept(__cpp2rust_regex_token::closure0)) {
+      const bool is_lazy = lazy();
+      sequence body = pop();
+      const sequence loop(repeat(-1, body.start, is_lazy));
+      append(body, loop);
+      push(loop);
+    } else if (accept(__cpp2rust_regex_token::closure1)) {
+      const bool is_lazy = lazy();
+      sequence body = pop();
+      append(body, repeat(-1, body.start, is_lazy));
+      push(body);
+    } else if (accept(__cpp2rust_regex_token::opt)) {
+      const bool is_lazy = lazy();
+      sequence body = pop();
+      const long end = automaton->insert(__cpp2rust_regex_opcode::dummy);
+      sequence optional(repeat(-1, body.start, is_lazy));
+      append(body, end);
+      append(optional, end);
+      push(optional);
+    } else if (accept(__cpp2rust_regex_token::interval_begin)) {
+      interval();
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  void interval() {
+    if (!accept(__cpp2rust_regex_token::dup_count)) {
+      throw regex_error(regex_constants::error_badbrace);
+    }
+    const sequence body = pop();
+    sequence all(automaton->insert(__cpp2rust_regex_opcode::dummy));
+    const long least = number(10);
+    long optional = 0;
+    bool unbounded = false;
+    if (accept(__cpp2rust_regex_token::comma)) {
+      if (accept(__cpp2rust_regex_token::dup_count)) {
+        optional = number(10) - least;
+      } else {
+        unbounded = true;
+      }
+    }
+    if (!accept(__cpp2rust_regex_token::interval_end)) {
+      throw regex_error(regex_constants::error_brace);
+    }
+    const bool is_lazy = lazy();
+    for (long i = 0; i < least; ++i) {
+      append(all, clone(body));
+    }
+    if (unbounded) {
+      sequence copy = clone(body);
+      const sequence loop(repeat(-1, copy.start, is_lazy));
+      append(copy, loop);
+      append(all, loop);
+    } else {
+      if (optional < 0) {
+        throw regex_error(regex_constants::error_badbrace);
+      }
+      const long end = automaton->insert(__cpp2rust_regex_opcode::dummy);
+      for (long i = 0; i < optional; ++i) {
+        const sequence copy = clone(body);
+        append(all, sequence(repeat(end, copy.start, is_lazy), copy.end));
+      }
+      append(all, end);
+    }
+    push(all);
+  }
+
+  void push_matcher(const __cpp2rust_regex_matcher<Traits> &matcher) {
+    automaton->matchers.push_back(matcher);
+    push(sequence(automaton->insert(__cpp2rust_regex_opcode::match, -1, -1,
+                                    automaton->matchers.size() - 1)));
+  }
+
+  void group(sequence all, bool captures) {
+    disjunction();
+    if (!accept(__cpp2rust_regex_token::subexpr_end)) {
+      throw regex_error(regex_constants::error_paren);
+    }
+    append(all, pop());
+    if (captures) {
+      append(all, automaton->insert(__cpp2rust_regex_opcode::subexpr_end, -1,
+                                    -1, end_subexpression()));
+    }
+    push(all);
+  }
+
+  bool atom() {
+    if (accept(__cpp2rust_regex_token::anychar)) {
+      push_matcher(__cpp2rust_regex_matcher<Traits>(
+          (flags_ & regex_constants::ECMAScript) != 0
+              ? __cpp2rust_regex_matcher_kind::any_ecma
+              : __cpp2rust_regex_matcher_kind::any_posix,
+          flags_));
+    } else if (character()) {
+      __cpp2rust_regex_matcher<Traits> matcher(
+          __cpp2rust_regex_matcher_kind::character, flags_);
+      matcher.character = matcher.translate(value_[0], automaton->traits);
+      push_matcher(matcher);
+    } else if (accept(__cpp2rust_regex_token::backref)) {
+      back_reference(number(10));
+    } else if (accept(__cpp2rust_regex_token::quoted_class)) {
+      __cpp2rust_regex_matcher<Traits> matcher(
+          __cpp2rust_regex_matcher_kind::bracket, flags_);
+      matcher.negated = is_upper(value_[0]);
+      matcher.add_class(value_, automaton->traits, false);
+      matcher.fill_cache(automaton->traits);
+      push_matcher(matcher);
+    } else if (accept(__cpp2rust_regex_token::subexpr_no_group_begin)) {
+      group(sequence(automaton->insert(__cpp2rust_regex_opcode::dummy)), false);
+    } else if (accept(__cpp2rust_regex_token::subexpr_begin)) {
+      group(sequence(automaton->insert(__cpp2rust_regex_opcode::subexpr_begin,
+                                       -1, -1, begin_subexpression())),
+            true);
+    } else if (accept(__cpp2rust_regex_token::bracket_neg_begin)) {
+      bracket(true);
+    } else if (accept(__cpp2rust_regex_token::bracket_begin)) {
+      bracket(false);
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  void back_reference(size_t index) {
+    if ((flags_ & regex_constants::__polynomial) != 0) {
+      throw regex_error(regex_constants::error_complexity,
+                        "Unexpected back-reference in polynomial mode.");
+    }
+    if (index >= automaton->subexpressions) {
+      throw regex_error(
+          regex_constants::error_backref,
+          "Back-reference index exceeds current sub-expression count.");
+    }
+    for (size_t i = 0; i < open_.size(); ++i) {
+      if (index == open_[i]) {
+        throw regex_error(
+            regex_constants::error_backref,
+            "Back-reference referred to an opened sub-expression.");
+      }
+    }
+    push(sequence(
+        automaton->insert(__cpp2rust_regex_opcode::backref, -1, -1, index)));
+  }
+
+  static bool is_upper(char_type c) { return c >= 'A' && c <= 'Z'; }
+
+  bool character() {
+    if (accept(__cpp2rust_regex_token::oct_num)) {
+      const int c = number(8);
+      value_.assign(1, static_cast<char_type>(c));
+    } else if (accept(__cpp2rust_regex_token::hex_num)) {
+      const int c = number(16);
+      value_.assign(1, static_cast<char_type>(c));
+    } else {
+      return accept(__cpp2rust_regex_token::ord_char);
+    }
+    return true;
+  }
+
+  void bracket(bool negated) {
+    __cpp2rust_regex_matcher<Traits> matcher(
+        __cpp2rust_regex_matcher_kind::bracket, flags_);
+    matcher.negated = negated;
+    last_item last = last_item::none;
+    char_type last_character = char_type();
+    if (character()) {
+      last = last_item::character;
+      last_character = value_[0];
+    } else if (accept(__cpp2rust_regex_token::bracket_dash)) {
+      last = last_item::character;
+      last_character = '-';
+    }
+    while (bracket_item(matcher, last, last_character)) {
+    }
+    add_last(matcher, last, last_character);
+    matcher.fill_cache(automaton->traits);
+    push_matcher(matcher);
+  }
+
+  void add_last(__cpp2rust_regex_matcher<Traits> &matcher, last_item last,
+                char_type last_character) {
+    if (last == last_item::character) {
+      matcher.characters.push_back(
+          matcher.translate(last_character, automaton->traits));
+    }
+  }
+
+  bool bracket_item(__cpp2rust_regex_matcher<Traits> &matcher, last_item &last,
+                    char_type &last_character) {
+    if (accept(__cpp2rust_regex_token::bracket_end)) {
+      return false;
+    }
+    if (accept(__cpp2rust_regex_token::collsymbol)) {
+      string_type symbol;
+      matcher.add_collating_element(value_, automaton->traits, symbol);
+      add_last(matcher, last, last_character);
+      if (symbol.size() == 1) {
+        last = last_item::character;
+        last_character = symbol[0];
+      } else {
+        last = last_item::char_class;
+      }
+    } else if (accept(__cpp2rust_regex_token::equiv_class_name)) {
+      add_last(matcher, last, last_character);
+      last = last_item::char_class;
+      matcher.add_equivalence_class(value_, automaton->traits);
+    } else if (accept(__cpp2rust_regex_token::char_class_name)) {
+      add_last(matcher, last, last_character);
+      last = last_item::char_class;
+      matcher.add_class(value_, automaton->traits, false);
+    } else if (character()) {
+      add_last(matcher, last, last_character);
+      last = last_item::character;
+      last_character = value_[0];
+    } else if (accept(__cpp2rust_regex_token::bracket_dash)) {
+      return bracket_dash(matcher, last, last_character);
+    } else if (accept(__cpp2rust_regex_token::quoted_class)) {
+      add_last(matcher, last, last_character);
+      last = last_item::char_class;
+      matcher.add_class(value_, automaton->traits, is_upper(value_[0]));
+    } else {
+      throw regex_error(regex_constants::error_brack,
+                        "Unexpected character within '[...]' in "
+                        "regular expression");
+    }
+    return true;
+  }
+
+  // A dash is a character at either end, and also after a range in ECMAScript.
+  bool bracket_dash(__cpp2rust_regex_matcher<Traits> &matcher, last_item &last,
+                    char_type &last_character) {
+    if (accept(__cpp2rust_regex_token::bracket_end)) {
+      add_last(matcher, last, last_character);
+      last = last_item::character;
+      last_character = '-';
+      return false;
+    }
+    if (last == last_item::char_class) {
+      throw regex_error(regex_constants::error_range,
+                        "Invalid start of '[x-x]' range in "
+                        "regular expression");
+    }
+    if (last == last_item::character) {
+      if (character()) {
+        matcher.add_range(last_character, value_[0]);
+      } else if (accept(__cpp2rust_regex_token::bracket_dash)) {
+        matcher.add_range(last_character, '-');
+      } else {
+        throw regex_error(regex_constants::error_range,
+                          "Invalid end of '[x-x]' range in "
+                          "regular expression");
+      }
+      last = last_item::none;
+    } else if ((flags_ & regex_constants::ECMAScript) != 0) {
+      last = last_item::character;
+      last_character = '-';
+    } else {
+      throw regex_error(regex_constants::error_range,
+                        "Invalid location of '-' within '[...]' in "
+                        "POSIX regular expression");
+    }
+    return true;
+  }
+};
+
+template <class CharT, class Traits = regex_traits<CharT>> class basic_regex {
+public:
+  using value_type = CharT;
+  using traits_type = Traits;
+  using string_type = typename Traits::string_type;
+  using flag_type = regex_constants::syntax_option_type;
+  using locale_type = typename Traits::locale_type;
+
+  static constexpr flag_type icase = regex_constants::icase;
+  static constexpr flag_type nosubs = regex_constants::nosubs;
+  static constexpr flag_type optimize = regex_constants::optimize;
+  static constexpr flag_type collate = regex_constants::collate;
+  static constexpr flag_type ECMAScript = regex_constants::ECMAScript;
+  static constexpr flag_type basic = regex_constants::basic;
+  static constexpr flag_type extended = regex_constants::extended;
+  static constexpr flag_type awk = regex_constants::awk;
+  static constexpr flag_type grep = regex_constants::grep;
+  static constexpr flag_type egrep = regex_constants::egrep;
+  static constexpr flag_type multiline = regex_constants::multiline;
+
+  basic_regex() noexcept : flags_(regex_constants::ECMAScript) {}
+  explicit basic_regex(const CharT *s,
+                       flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(s), flags);
+  }
+  basic_regex(const CharT *s, size_t n,
+              flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(s, n), flags);
+  }
+  basic_regex(const basic_regex &other) = default;
+  basic_regex(basic_regex &&other) noexcept = default;
+  explicit basic_regex(const basic_string<CharT> &s,
+                       flag_type flags = regex_constants::ECMAScript) {
+    compile(s, flags);
+  }
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  basic_regex(It first, It last,
+              flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(first, last), flags);
+  }
+  basic_regex(initializer_list<CharT> list,
+              flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(list.begin(), list.end()), flags);
+  }
+
+  basic_regex &operator=(const basic_regex &other) = default;
+  basic_regex &operator=(basic_regex &&other) noexcept = default;
+  basic_regex &operator=(const CharT *s) { return assign(s); }
+  basic_regex &operator=(initializer_list<CharT> list) { return assign(list); }
+  basic_regex &operator=(const basic_string<CharT> &s) { return assign(s); }
+
+  basic_regex &assign(const basic_regex &other) noexcept {
+    return *this = other;
+  }
+  basic_regex &assign(basic_regex &&other) noexcept {
+    return *this = std::move(other);
+  }
+  basic_regex &assign(const CharT *s,
+                      flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(s), flags);
+    return *this;
+  }
+  basic_regex &assign(const CharT *s, size_t n,
+                      flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(s, n), flags);
+    return *this;
+  }
+  basic_regex &assign(const basic_string<CharT> &s,
+                      flag_type flags = regex_constants::ECMAScript) {
+    compile(s, flags);
+    return *this;
+  }
+  template <class It, class = typename iterator_traits<It>::iterator_category>
+  basic_regex &assign(It first, It last,
+                      flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(first, last), flags);
+    return *this;
+  }
+  basic_regex &assign(initializer_list<CharT> list,
+                      flag_type flags = regex_constants::ECMAScript) {
+    compile(basic_string<CharT>(list.begin(), list.end()), flags);
+    return *this;
+  }
+
+  unsigned mark_count() const noexcept {
+    return automaton_ != nullptr
+               ? static_cast<unsigned>(automaton_->subexpressions) - 1
+               : 0;
+  }
+  flag_type flags() const noexcept { return flags_; }
+
+  void swap(basic_regex &other) noexcept {
+    std::swap(flags_, other.flags_);
+    automaton_.swap(other.automaton_);
+  }
+
+  const shared_ptr<__cpp2rust_regex_automaton<Traits>> &
+  __cpp2rust_automaton() const {
+    return automaton_;
+  }
+
+private:
+  flag_type flags_;
+  // Not modified after it is compiled, and shared by the copies.
+  shared_ptr<__cpp2rust_regex_automaton<Traits>> automaton_;
+
+  void compile(const basic_string<CharT> &s, flag_type flags) {
+    __cpp2rust_regex_compiler<Traits> compiler(s, flags);
+    automaton_ = compiler.automaton;
+    flags_ = flags;
+  }
+};
+
+#if __cplusplus < 201703L
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type basic_regex<CharT, Traits>::icase;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::nosubs;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::optimize;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::collate;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::ECMAScript;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type basic_regex<CharT, Traits>::basic;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::extended;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type basic_regex<CharT, Traits>::awk;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type basic_regex<CharT, Traits>::grep;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type basic_regex<CharT, Traits>::egrep;
+template <class CharT, class Traits>
+constexpr regex_constants::syntax_option_type
+    basic_regex<CharT, Traits>::multiline;
+#endif
+
+#if __cpp_deduction_guides >= 201606L
+template <class It>
+basic_regex(It, It,
+            regex_constants::syntax_option_type = regex_constants::ECMAScript)
+    -> basic_regex<typename iterator_traits<It>::value_type>;
+#endif
+
+using regex = basic_regex<char>;
+using wregex = basic_regex<wchar_t>;
+
+template <class CharT, class Traits>
+void swap(basic_regex<CharT, Traits> &a,
+          basic_regex<CharT, Traits> &b) noexcept {
+  a.swap(b);
+}
+
+template <class It> class sub_match {
+public:
+  using value_type = typename iterator_traits<It>::value_type;
+  using difference_type = typename iterator_traits<It>::difference_type;
+  using iterator = It;
+  using string_type = basic_string<value_type>;
+  using first_type = It;
+  using second_type = It;
+
+  It first;
+  It second;
+  bool matched;
+
+  constexpr sub_match() : first(), second(), matched(false) {}
+
+  difference_type length() const {
+    return matched ? std::distance(first, second) : 0;
+  }
+  string_type str() const {
+    return matched ? string_type(first, second) : string_type();
+  }
+  operator string_type() const { return str(); }
+
+  int compare(const sub_match &other) const {
+    return str().compare(other.str());
+  }
+  int compare(const string_type &s) const { return str().compare(s); }
+  int compare(const value_type *s) const { return str().compare(s); }
+
+  void swap(sub_match &other) noexcept {
+    std::swap(first, other.first);
+    std::swap(second, other.second);
+    std::swap(matched, other.matched);
+  }
+};
+
+using csub_match = sub_match<const char *>;
+using wcsub_match = sub_match<const wchar_t *>;
+using ssub_match = sub_match<string::const_iterator>;
+using wssub_match = sub_match<wstring::const_iterator>;
+
+template <class It>
+bool operator==(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) == 0;
+}
+template <class It>
+bool operator!=(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) != 0;
+}
+template <class It>
+bool operator<(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) < 0;
+}
+template <class It>
+bool operator<=(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) <= 0;
+}
+template <class It>
+bool operator>(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) > 0;
+}
+template <class It>
+bool operator>=(const sub_match<It> &a, const sub_match<It> &b) {
+  return a.compare(b) >= 0;
+}
+
+template <class It>
+bool operator==(const sub_match<It> &a,
+                const typename sub_match<It>::string_type &b) {
+  return a.compare(b) == 0;
+}
+template <class It>
+bool operator!=(const sub_match<It> &a,
+                const typename sub_match<It>::string_type &b) {
+  return a.compare(b) != 0;
+}
+template <class It>
+bool operator<(const sub_match<It> &a,
+               const typename sub_match<It>::string_type &b) {
+  return a.compare(b) < 0;
+}
+template <class It>
+bool operator<=(const sub_match<It> &a,
+                const typename sub_match<It>::string_type &b) {
+  return a.compare(b) <= 0;
+}
+template <class It>
+bool operator>(const sub_match<It> &a,
+               const typename sub_match<It>::string_type &b) {
+  return a.compare(b) > 0;
+}
+template <class It>
+bool operator>=(const sub_match<It> &a,
+                const typename sub_match<It>::string_type &b) {
+  return a.compare(b) >= 0;
+}
+
+template <class It>
+bool operator==(const typename sub_match<It>::string_type &a,
+                const sub_match<It> &b) {
+  return b.compare(a) == 0;
+}
+template <class It>
+bool operator!=(const typename sub_match<It>::string_type &a,
+                const sub_match<It> &b) {
+  return b.compare(a) != 0;
+}
+template <class It>
+bool operator<(const typename sub_match<It>::string_type &a,
+               const sub_match<It> &b) {
+  return b.compare(a) > 0;
+}
+template <class It>
+bool operator<=(const typename sub_match<It>::string_type &a,
+                const sub_match<It> &b) {
+  return b.compare(a) >= 0;
+}
+template <class It>
+bool operator>(const typename sub_match<It>::string_type &a,
+               const sub_match<It> &b) {
+  return b.compare(a) < 0;
+}
+template <class It>
+bool operator>=(const typename sub_match<It>::string_type &a,
+                const sub_match<It> &b) {
+  return b.compare(a) <= 0;
+}
+
+template <class It>
+bool operator==(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) == 0;
+}
+template <class It>
+bool operator!=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) != 0;
+}
+template <class It>
+bool operator<(const sub_match<It> &a,
+               const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) < 0;
+}
+template <class It>
+bool operator<=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) <= 0;
+}
+template <class It>
+bool operator>(const sub_match<It> &a,
+               const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) > 0;
+}
+template <class It>
+bool operator>=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type *b) {
+  return a.compare(b) >= 0;
+}
+
+template <class It>
+bool operator==(const typename iterator_traits<It>::value_type *a,
+                const sub_match<It> &b) {
+  return b.compare(a) == 0;
+}
+template <class It>
+bool operator!=(const typename iterator_traits<It>::value_type *a,
+                const sub_match<It> &b) {
+  return b.compare(a) != 0;
+}
+template <class It>
+bool operator<(const typename iterator_traits<It>::value_type *a,
+               const sub_match<It> &b) {
+  return b.compare(a) > 0;
+}
+template <class It>
+bool operator<=(const typename iterator_traits<It>::value_type *a,
+                const sub_match<It> &b) {
+  return b.compare(a) >= 0;
+}
+template <class It>
+bool operator>(const typename iterator_traits<It>::value_type *a,
+               const sub_match<It> &b) {
+  return b.compare(a) < 0;
+}
+template <class It>
+bool operator>=(const typename iterator_traits<It>::value_type *a,
+                const sub_match<It> &b) {
+  return b.compare(a) <= 0;
+}
+
+template <class It>
+bool operator==(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) == 0;
+}
+template <class It>
+bool operator!=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) != 0;
+}
+template <class It>
+bool operator<(const sub_match<It> &a,
+               const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) < 0;
+}
+template <class It>
+bool operator<=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) <= 0;
+}
+template <class It>
+bool operator>(const sub_match<It> &a,
+               const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) > 0;
+}
+template <class It>
+bool operator>=(const sub_match<It> &a,
+                const typename iterator_traits<It>::value_type &b) {
+  return a.compare(typename sub_match<It>::string_type(1, b)) >= 0;
+}
+
+template <class It>
+bool operator==(const typename iterator_traits<It>::value_type &a,
+                const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) == 0;
+}
+template <class It>
+bool operator!=(const typename iterator_traits<It>::value_type &a,
+                const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) != 0;
+}
+template <class It>
+bool operator<(const typename iterator_traits<It>::value_type &a,
+               const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) > 0;
+}
+template <class It>
+bool operator<=(const typename iterator_traits<It>::value_type &a,
+                const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) >= 0;
+}
+template <class It>
+bool operator>(const typename iterator_traits<It>::value_type &a,
+               const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) < 0;
+}
+template <class It>
+bool operator>=(const typename iterator_traits<It>::value_type &a,
+                const sub_match<It> &b) {
+  return b.compare(typename sub_match<It>::string_type(1, a)) <= 0;
+}
+
+template <class It>
+ostream &operator<<(ostream &os, const sub_match<It> &match) {
+  return os << match.str();
+}
+
+template <class It, class CharT, class Traits> class regex_iterator;
+
+template <class It, class Alloc = allocator<sub_match<It>>>
+class match_results {
+public:
+  using value_type = sub_match<It>;
+  using const_reference = const value_type &;
+  using reference = value_type &;
+  using const_iterator = typename vector<value_type>::const_iterator;
+  using iterator = const_iterator;
+  using difference_type = typename iterator_traits<It>::difference_type;
+  using size_type = size_t;
+  using allocator_type = Alloc;
+  using char_type = typename iterator_traits<It>::value_type;
+  using string_type = basic_string<char_type>;
+
+  match_results() : ready_(false), begin_() {}
+  explicit match_results(const Alloc &) : ready_(false), begin_() {}
+
+  bool ready() const noexcept { return ready_; }
+  size_type size() const noexcept { return matches_.size(); }
+  size_type max_size() const noexcept { return matches_.max_size(); }
+  bool empty() const noexcept { return matches_.empty(); }
+
+  difference_type length(size_type i = 0) const { return (*this)[i].length(); }
+  difference_type position(size_type i = 0) const {
+    return std::distance(begin_, (*this)[i].first);
+  }
+  string_type str(size_type i = 0) const { return (*this)[i].str(); }
+  const_reference operator[](size_type i) const {
+    return i < matches_.size() ? matches_[i] : unmatched_;
+  }
+  const_reference prefix() const { return prefix_; }
+  const_reference suffix() const { return suffix_; }
+
+  const_iterator begin() const { return matches_.begin(); }
+  const_iterator cbegin() const { return matches_.begin(); }
+  const_iterator end() const { return matches_.end(); }
+  const_iterator cend() const { return matches_.end(); }
+
+  template <class Out>
+  Out format(Out out, const char_type *first, const char_type *last,
+             regex_constants::match_flag_type flags =
+                 regex_constants::format_default) const {
+    if ((flags & regex_constants::format_sed) != 0) {
+      return format_sed(out, first, last);
+    }
+    while (first != last) {
+      const char_type c = *first;
+      ++first;
+      if (c != '$') {
+        *out = c;
+        ++out;
+        continue;
+      }
+      if (first == last) {
+        *out = c;
+        ++out;
+        break;
+      }
+      const char_type selector = *first;
+      if (selector == '$') {
+        *out = c;
+        ++out;
+        ++first;
+      } else if (selector == '&') {
+        out = copy_match((*this)[0], out);
+        ++first;
+      } else if (selector == '`') {
+        out = copy_match(prefix_, out);
+        ++first;
+      } else if (selector == '\'') {
+        out = copy_match(suffix_, out);
+        ++first;
+      } else if (is_digit(selector)) {
+        size_type index = static_cast<size_type>(selector - '0');
+        ++first;
+        if (first != last && is_digit(*first)) {
+          index = index * 10 + static_cast<size_type>(*first - '0');
+          ++first;
+        }
+        out = copy_match((*this)[index], out);
+      } else {
+        *out = c;
+        ++out;
+      }
+    }
+    return out;
+  }
+  template <class Out>
+  Out format(Out out, const string_type &fmt,
+             regex_constants::match_flag_type flags =
+                 regex_constants::format_default) const {
+    return format(out, fmt.data(), fmt.data() + fmt.size(), flags);
+  }
+  string_type format(const string_type &fmt,
+                     regex_constants::match_flag_type flags =
+                         regex_constants::format_default) const {
+    string_type result;
+    format(std::back_inserter(result), fmt.data(), fmt.data() + fmt.size(),
+           flags);
+    return result;
+  }
+  string_type format(const char_type *fmt,
+                     regex_constants::match_flag_type flags =
+                         regex_constants::format_default) const {
+    string_type result;
+    format(std::back_inserter(result), fmt,
+           fmt + string_type::traits_type::length(fmt), flags);
+    return result;
+  }
+
+  allocator_type get_allocator() const { return allocator_type(); }
+
+  void swap(match_results &other) {
+    std::swap(ready_, other.ready_);
+    std::swap(begin_, other.begin_);
+    matches_.swap(other.matches_);
+    prefix_.swap(other.prefix_);
+    suffix_.swap(other.suffix_);
+    unmatched_.swap(other.unmatched_);
+  }
+
+private:
+  template <class I, class C, class T> friend class regex_iterator;
+  template <class I, class A, class C, class T>
+  friend bool
+  __cpp2rust_regex_run(I first, I last, match_results<I, A> &results,
+                       const basic_regex<C, T> &re,
+                       regex_constants::match_flag_type flags, bool whole);
+
+  bool ready_;
+  It begin_;
+  vector<value_type> matches_;
+  value_type prefix_;
+  value_type suffix_;
+  value_type unmatched_;
+
+  static bool is_digit(char_type c) { return c >= '0' && c <= '9'; }
+
+  template <class Out> static Out copy_match(const value_type &match, Out out) {
+    return match.matched ? std::copy(match.first, match.second, out) : out;
+  }
+
+  template <class Out>
+  Out format_sed(Out out, const char_type *first, const char_type *last) const {
+    bool escaping = false;
+    for (; first != last; ++first) {
+      const char_type c = *first;
+      if (escaping && is_digit(c)) {
+        out = copy_match((*this)[static_cast<size_type>(c - '0')], out);
+        escaping = false;
+      } else if (!escaping && c == '\\') {
+        escaping = true;
+      } else if (!escaping && c == '&') {
+        out = copy_match((*this)[0], out);
+      } else {
+        *out = c;
+        ++out;
+        escaping = false;
+      }
+    }
+    if (escaping) {
+      *out = static_cast<char_type>('\\');
+      ++out;
+    }
+    return out;
+  }
+
+  // The results of a search in the characters from `first` to `last`, which
+  // matched `count` subexpressions.
+  void reset(It first, It last, size_type count) {
+    ready_ = true;
+    begin_ = first;
+    unmatched_.first = last;
+    unmatched_.second = last;
+    unmatched_.matched = false;
+    matches_.assign(count, unmatched_);
+    prefix_ = unmatched_;
+    suffix_ = unmatched_;
+  }
+};
+
+using cmatch = match_results<const char *>;
+using wcmatch = match_results<const wchar_t *>;
+using smatch = match_results<string::const_iterator>;
+using wsmatch = match_results<wstring::const_iterator>;
+
+template <class It, class Alloc>
+bool operator==(const match_results<It, Alloc> &a,
+                const match_results<It, Alloc> &b) {
+  if (a.ready() != b.ready()) {
+    return false;
+  }
+  if (!a.ready()) {
+    return true;
+  }
+  if (a.size() != b.size()) {
+    return false;
+  }
+  for (size_t i = 0; i < a.size(); ++i) {
+    if (a[i] != b[i]) {
+      return false;
+    }
+  }
+  return a.empty() || (a.prefix() == b.prefix() && a.suffix() == b.suffix());
+}
+template <class It, class Alloc>
+bool operator!=(const match_results<It, Alloc> &a,
+                const match_results<It, Alloc> &b) {
+  return !(a == b);
+}
+
+template <class It, class Alloc>
+void swap(match_results<It, Alloc> &a, match_results<It, Alloc> &b) {
+  a.swap(b);
+}
+
+// Runs an automaton on a text.
+template <class It, class Traits> class __cpp2rust_regex_executor {
+public:
+  using char_type = typename Traits::char_type;
+
+  // The positions in the text of what a subexpression matched.
+  struct capture {
+    long first;
+    long second;
+    bool matched;
+
+    capture() : first(0), second(0), matched(false) {}
+  };
+
+  vector<capture> results;
+
+  __cpp2rust_regex_executor(It first, It last,
+                            const __cpp2rust_regex_automaton<Traits> &automaton,
+                            regex_constants::match_flag_type flags)
+      : results(automaton.subexpressions), automaton_(automaton), first_(first),
+        begin_(0), end_(std::distance(first, last)), current_(0),
+        captures_(automaton.subexpressions), flags_(flags), whole_(false),
+        found_(false), longest_(-1), repeat_position_(automaton.states.size()),
+        repeat_count_(automaton.states.size()) {
+    if ((flags & regex_constants::match_prev_avail) != 0) {
+      flags_ &=
+          ~(regex_constants::match_not_bol | regex_constants::match_not_bow);
+    }
+    load(last, typename iterator_traits<It>::iterator_category());
+  }
+
+  bool match() {
+    whole_ = true;
+    return run(0);
+  }
+
+  bool search() {
+    if (run(0)) {
+      return true;
+    }
+    if ((flags_ & regex_constants::match_continuous) != 0) {
+      return false;
+    }
+    flags_ |= regex_constants::match_prev_avail;
+    while (begin_ != end_) {
+      ++begin_;
+      if (run(0)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+private:
+  // What is left to do once the states after a choice were tried.
+  enum class frame_kind {
+    repeat,
+    lazy_repeat,
+    restore_repeat,
+    alternative,
+    merge,
+    subexpr_begin,
+    subexpr_end
+  };
+  struct frame {
+    frame_kind kind;
+    // The state, or the subexpression.
+    long id;
+    long current;
+    // The values to restore.
+    long position;
+    int count;
+    bool flag;
+  };
+
+  const __cpp2rust_regex_automaton<Traits> &automaton_;
+  It first_;
+  // The text, if the iterators don't have random access.
+  basic_string<char_type> text_;
+  long begin_;
+  long end_;
+  long current_;
+  vector<capture> captures_;
+  regex_constants::match_flag_type flags_;
+  bool whole_;
+  bool found_;
+  // The end of the longest match.
+  long longest_;
+  // The position at which each repetition was last tried, and how many times.
+  vector<long> repeat_position_;
+  vector<int> repeat_count_;
+  vector<frame> frames_;
+
+  void load(It, random_access_iterator_tag) {}
+  void load(It last, bidirectional_iterator_tag) { text_.assign(first_, last); }
+
+  char_type at(long position, random_access_iterator_tag) const {
+    return first_[position];
+  }
+  char_type at(long position, bidirectional_iterator_tag) const {
+    return text_[position];
+  }
+  char_type at(long position) const {
+    return at(position, typename iterator_traits<It>::iterator_category());
+  }
+  char_type previous() const {
+    if (current_ > 0) {
+      return at(current_ - 1);
+    }
+    It it = first_;
+    --it;
+    return *it;
+  }
+
+  bool run(long start) {
+    current_ = begin_;
+    found_ = false;
+    longest_ = -1;
+    captures_ = results;
+    visit(start);
+    return found_;
+  }
+
+  // Tries every path from a state, up to the first match in ECMAScript. The
+  // choices are on a stack of their own, as there may be one for each
+  // character of the text.
+  void visit(long id) {
+    const size_t base = frames_.size();
+    while (true) {
+      while (id >= 0) {
+        id = step(id);
+      }
+      if (frames_.size() == base) {
+        return;
+      }
+      const frame last = frames_.back();
+      frames_.pop_back();
+      current_ = last.current;
+      id = resume(last);
+    }
+  }
+
+  void push(frame_kind kind, long id, long position = 0, int count = 0,
+            bool flag = false) {
+    frame f;
+    f.kind = kind;
+    f.id = id;
+    f.current = current_;
+    f.position = position;
+    f.count = count;
+    f.flag = flag;
+    frames_.push_back(f);
+  }
+
+  // Returns the state to continue with, or -1 if there is none.
+  long step(long id) {
+    const __cpp2rust_regex_state state = automaton_.states[id];
+    switch (state.opcode) {
+    case __cpp2rust_regex_opcode::match:
+      if (current_ == end_ || !automaton_.matchers[state.index].matches(
+                                  at(current_), automaton_.traits)) {
+        return -1;
+      }
+      ++current_;
+      return state.next;
+    case __cpp2rust_regex_opcode::repeat:
+      if (state.negated) {
+        push(frame_kind::lazy_repeat, id);
+        return state.next;
+      }
+      return may_repeat(id, frame_kind::repeat) ? state.alt : state.next;
+    case __cpp2rust_regex_opcode::alternative:
+      push(frame_kind::alternative, id);
+      return state.alt;
+    case __cpp2rust_regex_opcode::subexpr_begin:
+      push(frame_kind::subexpr_begin, static_cast<long>(state.index),
+           captures_[state.index].first);
+      captures_[state.index].first = current_;
+      return state.next;
+    case __cpp2rust_regex_opcode::subexpr_end:
+      push(frame_kind::subexpr_end, static_cast<long>(state.index),
+           captures_[state.index].second, 0, captures_[state.index].matched);
+      captures_[state.index].second = current_;
+      captures_[state.index].matched = true;
+      return state.next;
+    case __cpp2rust_regex_opcode::line_begin:
+      return at_line_begin() ? state.next : -1;
+    case __cpp2rust_regex_opcode::line_end:
+      return at_line_end() ? state.next : -1;
+    case __cpp2rust_regex_opcode::word_boundary:
+      return at_word_boundary() != state.negated ? state.next : -1;
+    case __cpp2rust_regex_opcode::lookahead:
+      return look_ahead(state.alt) != state.negated ? state.next : -1;
+    case __cpp2rust_regex_opcode::backref:
+      return match_back_reference(captures_[state.index]) ? state.next : -1;
+    case __cpp2rust_regex_opcode::accept:
+      accept();
+      return -1;
+    default:
+      return state.next;
+    }
+  }
+
+  // Returns the state to try after those that `last` was pushed for.
+  long resume(const frame &last) {
+    switch (last.kind) {
+    case frame_kind::repeat:
+      repeat_position_[last.id] = last.position;
+      repeat_count_[last.id] = last.count;
+      return found_ ? -1 : automaton_.states[last.id].next;
+    case frame_kind::lazy_repeat:
+      return !found_ && may_repeat(last.id, frame_kind::restore_repeat)
+                 ? automaton_.states[last.id].alt
+                 : -1;
+    case frame_kind::restore_repeat:
+      repeat_position_[last.id] = last.position;
+      repeat_count_[last.id] = last.count;
+      return -1;
+    case frame_kind::alternative:
+      if ((automaton_.flags & regex_constants::ECMAScript) != 0) {
+        return found_ ? -1 : automaton_.states[last.id].next;
+      }
+      // The longest match is that of either.
+      push(frame_kind::merge, last.id, 0, 0, found_);
+      found_ = false;
+      return automaton_.states[last.id].next;
+    case frame_kind::merge:
+      found_ = found_ || last.flag;
+      return -1;
+    case frame_kind::subexpr_begin:
+      captures_[last.id].first = last.position;
+      return -1;
+    default:
+      captures_[last.id].second = last.position;
+      captures_[last.id].matched = last.flag;
+      return -1;
+    }
+  }
+
+  // Whether to try the body of a repetition, which is done no more than twice
+  // at a position, so that a body that matches nothing ends.
+  bool may_repeat(long id, frame_kind kind) {
+    const long position = repeat_position_[id];
+    const int count = repeat_count_[id];
+    const bool moved = count == 0 || position != current_;
+    if (!moved && count >= 2) {
+      return false;
+    }
+    push(kind, id, position, count);
+    repeat_position_[id] = current_;
+    repeat_count_[id] = moved ? 1 : count + 1;
+    return true;
+  }
+
+  bool match_back_reference(const capture &group) {
+    if (!group.matched) {
+      return false;
+    }
+    const long length = group.second - group.first;
+    if (length > end_ - current_) {
+      return false;
+    }
+    const bool icase = (automaton_.flags & regex_constants::icase) != 0;
+    for (long i = 0; i < length; ++i) {
+      const char_type a = at(group.first + i);
+      const char_type b = at(current_ + i);
+      if (icase ? automaton_.traits.translate_nocase(a) !=
+                      automaton_.traits.translate_nocase(b)
+                : a != b) {
+        return false;
+      }
+    }
+    current_ += length;
+    return true;
+  }
+
+  void accept() {
+    if ((whole_ && current_ != end_) ||
+        (current_ == begin_ &&
+         (flags_ & regex_constants::match_not_null) != 0)) {
+      return;
+    }
+    found_ = true;
+    if ((automaton_.flags & regex_constants::ECMAScript) != 0) {
+      results = captures_;
+    } else if (longest_ < current_) {
+      longest_ = current_;
+      results = captures_;
+    }
+  }
+
+  // Searches from the current position, as if the text started there.
+  bool look_ahead(long start) {
+    const vector<capture> results_before = results;
+    const vector<capture> captures_before = captures_;
+    const vector<long> repeat_position(repeat_position_.size());
+    const vector<int> repeat_count(repeat_count_.size());
+    const vector<long> repeat_position_before = repeat_position_;
+    const vector<int> repeat_count_before = repeat_count_;
+    const long begin = begin_;
+    const long current = current_;
+    const long longest = longest_;
+    const bool whole = whole_;
+    const bool found = found_;
+
+    begin_ = current_;
+    whole_ = false;
+    results = captures_;
+    repeat_position_ = repeat_position;
+    repeat_count_ = repeat_count;
+    const bool matches = run(start);
+    captures_ = captures_before;
+    if (matches) {
+      for (size_t i = 0; i < results.size(); ++i) {
+        if (results[i].matched) {
+          captures_[i] = results[i];
+        }
+      }
+    }
+
+    results = results_before;
+    repeat_position_ = repeat_position_before;
+    repeat_count_ = repeat_count_before;
+    begin_ = begin;
+    current_ = current;
+    longest_ = longest;
+    whole_ = whole;
+    found_ = found;
+    return matches;
+  }
+
+  bool is_multiline() const {
+    return (automaton_.flags & regex_constants::ECMAScript) != 0 &&
+           (automaton_.flags & regex_constants::__multiline) != 0;
+  }
+  static bool ends_line(char_type c) { return c == '\n' || c == '\r'; }
+
+  bool at_line_begin() const {
+    if (current_ == begin_) {
+      if ((flags_ & regex_constants::match_not_bol) != 0) {
+        return false;
+      }
+      if ((flags_ & regex_constants::match_prev_avail) == 0) {
+        return true;
+      }
+    }
+    return is_multiline() && ends_line(previous());
+  }
+  bool at_line_end() const {
+    if (current_ == end_) {
+      return (flags_ & regex_constants::match_not_eol) == 0;
+    }
+    return is_multiline() && ends_line(at(current_));
+  }
+
+  bool is_word(char_type c) const {
+    const char_type name[] = {static_cast<char_type>('w')};
+    return automaton_.traits.isctype(
+        c, automaton_.traits.lookup_classname(name, name + 1));
+  }
+  bool at_word_boundary() const {
+    if ((current_ == begin_ &&
+         (flags_ & regex_constants::match_not_bow) != 0) ||
+        (current_ == end_ && (flags_ & regex_constants::match_not_eow) != 0)) {
+      return false;
+    }
+    const bool left = (current_ != begin_ ||
+                       (flags_ & regex_constants::match_prev_avail) != 0) &&
+                      is_word(previous());
+    const bool right = current_ != end_ && is_word(at(current_));
+    return left != right;
+  }
+};
+
+template <class It, class Alloc, class CharT, class Traits>
+bool __cpp2rust_regex_run(It first, It last, match_results<It, Alloc> &results,
+                          const basic_regex<CharT, Traits> &re,
+                          regex_constants::match_flag_type flags, bool whole) {
+  if (re.__cpp2rust_automaton() == nullptr) {
+    return false;
+  }
+  const __cpp2rust_regex_automaton<Traits> &automaton =
+      *re.__cpp2rust_automaton();
+  __cpp2rust_regex_executor<It, Traits> executor(first, last, automaton, flags);
+  if (!(whole ? executor.match() : executor.search())) {
+    results.reset(first, last, 0);
+    return false;
+  }
+  results.reset(first, last, automaton.subexpressions);
+  for (size_t i = 0; i < automaton.subexpressions; ++i) {
+    if (executor.results[i].matched) {
+      sub_match<It> match;
+      match.first = std::next(first, executor.results[i].first);
+      match.second = std::next(first, executor.results[i].second);
+      match.matched = true;
+      results.matches_[i] = match;
+    }
+  }
+  if (whole) {
+    results.prefix_.first = first;
+    results.prefix_.second = first;
+  } else {
+    results.prefix_.first = first;
+    results.prefix_.second = results.matches_[0].first;
+    results.prefix_.matched = results.prefix_.first != results.prefix_.second;
+    results.suffix_.first = results.matches_[0].second;
+    results.suffix_.matched = results.suffix_.first != results.suffix_.second;
+  }
+  return true;
+}
+
+template <class It, class Alloc, class CharT, class Traits>
+bool regex_match(
+    It first, It last, match_results<It, Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(first, last, results, re, flags, true);
+}
+template <class It, class CharT, class Traits>
+bool regex_match(
+    It first, It last, const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<It> results;
+  return __cpp2rust_regex_run(first, last, results, re, flags, true);
+}
+template <class CharT, class Alloc, class Traits>
+bool regex_match(
+    const CharT *s, match_results<const CharT *, Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(s, s + Traits::length(s), results, re, flags,
+                              true);
+}
+template <class STraits, class SAlloc, class Alloc, class CharT, class Traits>
+bool regex_match(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator,
+                  Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(s.begin(), s.end(), results, re, flags, true);
+}
+template <class STraits, class SAlloc, class Alloc, class CharT, class Traits>
+bool regex_match(
+    const basic_string<CharT, STraits, SAlloc> &&,
+    match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator,
+                  Alloc> &,
+    const basic_regex<CharT, Traits> &,
+    regex_constants::match_flag_type = regex_constants::match_default) = delete;
+template <class CharT, class Traits>
+bool regex_match(
+    const CharT *s, const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<const CharT *> results;
+  return __cpp2rust_regex_run(s, s + Traits::length(s), results, re, flags,
+                              true);
+}
+template <class STraits, class SAlloc, class CharT, class Traits>
+bool regex_match(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator>
+      results;
+  return __cpp2rust_regex_run(s.begin(), s.end(), results, re, flags, true);
+}
+
+template <class It, class Alloc, class CharT, class Traits>
+bool regex_search(
+    It first, It last, match_results<It, Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(first, last, results, re, flags, false);
+}
+template <class It, class CharT, class Traits>
+bool regex_search(
+    It first, It last, const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<It> results;
+  return __cpp2rust_regex_run(first, last, results, re, flags, false);
+}
+template <class CharT, class Alloc, class Traits>
+bool regex_search(
+    const CharT *s, match_results<const CharT *, Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(s, s + Traits::length(s), results, re, flags,
+                              false);
+}
+template <class CharT, class Traits>
+bool regex_search(
+    const CharT *s, const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<const CharT *> results;
+  return __cpp2rust_regex_run(s, s + Traits::length(s), results, re, flags,
+                              false);
+}
+template <class STraits, class SAlloc, class CharT, class Traits>
+bool regex_search(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator>
+      results;
+  return __cpp2rust_regex_run(s.begin(), s.end(), results, re, flags, false);
+}
+template <class STraits, class SAlloc, class Alloc, class CharT, class Traits>
+bool regex_search(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator,
+                  Alloc> &results,
+    const basic_regex<CharT, Traits> &re,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_run(s.begin(), s.end(), results, re, flags, false);
+}
+template <class STraits, class SAlloc, class Alloc, class CharT, class Traits>
+bool regex_search(
+    const basic_string<CharT, STraits, SAlloc> &&,
+    match_results<typename basic_string<CharT, STraits, SAlloc>::const_iterator,
+                  Alloc> &,
+    const basic_regex<CharT, Traits> &,
+    regex_constants::match_flag_type = regex_constants::match_default) = delete;
+
+template <class It, class CharT = typename iterator_traits<It>::value_type,
+          class Traits = regex_traits<CharT>>
+class regex_iterator {
+public:
+  using regex_type = basic_regex<CharT, Traits>;
+  using value_type = match_results<It>;
+  using difference_type = ptrdiff_t;
+  using pointer = const value_type *;
+  using reference = const value_type &;
+  using iterator_category = forward_iterator_tag;
+#if __cplusplus > 201703L
+  using iterator_concept = input_iterator_tag;
+#endif
+
+  regex_iterator()
+      : begin_(), end_(), regex_(nullptr),
+        flags_(regex_constants::match_default) {}
+  regex_iterator(
+      It first, It last, const regex_type &re,
+      regex_constants::match_flag_type flags = regex_constants::match_default)
+      : begin_(first), end_(last), regex_(std::addressof(re)), flags_(flags) {
+    if (!regex_search(begin_, end_, match_, re, flags_)) {
+      regex_ = nullptr;
+    }
+  }
+  regex_iterator(It, It, const regex_type &&,
+                 regex_constants::match_flag_type =
+                     regex_constants::match_default) = delete;
+
+  bool operator==(const regex_iterator &other) const noexcept {
+    if (regex_ == nullptr && other.regex_ == nullptr) {
+      return true;
+    }
+    return regex_ == other.regex_ && begin_ == other.begin_ &&
+           end_ == other.end_ && flags_ == other.flags_ &&
+           match_[0] == other.match_[0];
+  }
+#if __cplusplus < 202002L
+  bool operator!=(const regex_iterator &other) const noexcept {
+    return !(*this == other);
+  }
+#endif
+
+  const value_type &operator*() const noexcept { return match_; }
+  const value_type *operator->() const noexcept { return &match_; }
+
+  regex_iterator &operator++() {
+    if (!match_[0].matched) {
+      return *this;
+    }
+    const It previous = match_[0].second;
+    It start = previous;
+    if (match_[0].first == match_[0].second) {
+      if (start == end_) {
+        regex_ = nullptr;
+        return *this;
+      }
+      // After an empty match, one that isn't empty may start here.
+      if (regex_search(start, end_, match_, *regex_,
+                       flags_ | regex_constants::match_not_null |
+                           regex_constants::match_continuous)) {
+        extend_prefix(previous);
+        return *this;
+      }
+      ++start;
+    }
+    flags_ |= regex_constants::match_prev_avail;
+    if (regex_search(start, end_, match_, *regex_, flags_)) {
+      extend_prefix(previous);
+    } else {
+      regex_ = nullptr;
+    }
+    return *this;
+  }
+  regex_iterator operator++(int) {
+    regex_iterator old = *this;
+    ++*this;
+    return old;
+  }
+
+private:
+  It begin_;
+  It end_;
+  const regex_type *regex_;
+  regex_constants::match_flag_type flags_;
+  match_results<It> match_;
+
+  // The prefix is what is between the matches.
+  void extend_prefix(It previous) {
+    match_.prefix_.first = previous;
+    match_.prefix_.matched = match_.prefix_.first != match_.prefix_.second;
+    match_.begin_ = begin_;
+  }
+};
+
+using cregex_iterator = regex_iterator<const char *>;
+using wcregex_iterator = regex_iterator<const wchar_t *>;
+using sregex_iterator = regex_iterator<string::const_iterator>;
+using wsregex_iterator = regex_iterator<wstring::const_iterator>;
+
+template <class It, class CharT = typename iterator_traits<It>::value_type,
+          class Traits = regex_traits<CharT>>
+class regex_token_iterator {
+public:
+  using regex_type = basic_regex<CharT, Traits>;
+  using value_type = sub_match<It>;
+  using difference_type = ptrdiff_t;
+  using pointer = const value_type *;
+  using reference = const value_type &;
+  using iterator_category = forward_iterator_tag;
+#if __cplusplus > 201703L
+  using iterator_concept = input_iterator_tag;
+#endif
+
+  regex_token_iterator() : index_(0), at_end_(true), at_suffix_(false) {}
+  regex_token_iterator(
+      It first, It last, const regex_type &re, int submatch = 0,
+      regex_constants::match_flag_type flags = regex_constants::match_default)
+      : position_(first, last, re, flags), submatches_(1, submatch), index_(0),
+        at_end_(true), at_suffix_(false) {
+    start(first, last);
+  }
+  regex_token_iterator(
+      It first, It last, const regex_type &re, const vector<int> &submatches,
+      regex_constants::match_flag_type flags = regex_constants::match_default)
+      : position_(first, last, re, flags), submatches_(submatches), index_(0),
+        at_end_(true), at_suffix_(false) {
+    start(first, last);
+  }
+  regex_token_iterator(
+      It first, It last, const regex_type &re, initializer_list<int> submatches,
+      regex_constants::match_flag_type flags = regex_constants::match_default)
+      : position_(first, last, re, flags),
+        submatches_(submatches.begin(), submatches.end()), index_(0),
+        at_end_(true), at_suffix_(false) {
+    start(first, last);
+  }
+  template <size_t N>
+  regex_token_iterator(
+      It first, It last, const regex_type &re, const int (&submatches)[N],
+      regex_constants::match_flag_type flags = regex_constants::match_default)
+      : position_(first, last, re, flags),
+        submatches_(submatches, submatches + N), index_(0), at_end_(true),
+        at_suffix_(false) {
+    start(first, last);
+  }
+  regex_token_iterator(It, It, const regex_type &&, int = 0,
+                       regex_constants::match_flag_type =
+                           regex_constants::match_default) = delete;
+  regex_token_iterator(It, It, const regex_type &&, const vector<int> &,
+                       regex_constants::match_flag_type =
+                           regex_constants::match_default) = delete;
+  regex_token_iterator(It, It, const regex_type &&, initializer_list<int>,
+                       regex_constants::match_flag_type =
+                           regex_constants::match_default) = delete;
+
+  bool operator==(const regex_token_iterator &other) const {
+    if (at_end_ || other.at_end_) {
+      return at_end_ == other.at_end_;
+    }
+    if (at_suffix_ || other.at_suffix_) {
+      return at_suffix_ == other.at_suffix_ && current_ == other.current_;
+    }
+    return position_ == other.position_ && index_ == other.index_ &&
+           submatches_ == other.submatches_;
+  }
+#if __cplusplus < 202002L
+  bool operator!=(const regex_token_iterator &other) const {
+    return !(*this == other);
+  }
+#endif
+
+  const value_type &operator*() const { return current_; }
+  const value_type *operator->() const { return &current_; }
+
+  regex_token_iterator &operator++() {
+    if (at_end_) {
+      return *this;
+    }
+    if (at_suffix_) {
+      at_suffix_ = false;
+      at_end_ = true;
+      return *this;
+    }
+    if (index_ + 1 < submatches_.size()) {
+      ++index_;
+      load();
+      return *this;
+    }
+    index_ = 0;
+    const sub_match<It> suffix = position_->suffix();
+    ++position_;
+    if (position_ != position_iterator()) {
+      load();
+    } else if (has_unmatched() && suffix.first != suffix.second) {
+      current_ = suffix;
+      current_.matched = true;
+      at_suffix_ = true;
+    } else {
+      at_end_ = true;
+    }
+    return *this;
+  }
+  regex_token_iterator operator++(int) {
+    regex_token_iterator old = *this;
+    ++*this;
+    return old;
+  }
+
+private:
+  using position_iterator = regex_iterator<It, CharT, Traits>;
+
+  position_iterator position_;
+  vector<int> submatches_;
+  size_t index_;
+  value_type current_;
+  bool at_end_;
+  // After the last match, whose suffix is the last token.
+  bool at_suffix_;
+
+  bool has_unmatched() const {
+    for (size_t i = 0; i < submatches_.size(); ++i) {
+      if (submatches_[i] == -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void start(It first, It last) {
+    if (position_ != position_iterator()) {
+      at_end_ = false;
+      load();
+    } else if (has_unmatched()) {
+      at_end_ = false;
+      at_suffix_ = true;
+      current_.matched = true;
+      current_.first = first;
+      current_.second = last;
+    }
+  }
+
+  void load() {
+    const int submatch = submatches_[index_];
+    if (submatch == -1) {
+      current_ = position_->prefix();
+    } else {
+      current_ = (*position_)[submatch];
+    }
+  }
+};
+
+using cregex_token_iterator = regex_token_iterator<const char *>;
+using wcregex_token_iterator = regex_token_iterator<const wchar_t *>;
+using sregex_token_iterator = regex_token_iterator<string::const_iterator>;
+using wsregex_token_iterator = regex_token_iterator<wstring::const_iterator>;
+
+template <class Out, class It, class Traits, class CharT>
+Out __cpp2rust_regex_replace(Out out, It first, It last,
+                             const basic_regex<CharT, Traits> &re,
+                             const CharT *fmt, size_t length,
+                             regex_constants::match_flag_type flags) {
+  const bool copies = (flags & regex_constants::format_no_copy) == 0;
+  regex_iterator<It, CharT, Traits> it(first, last, re, flags);
+  const regex_iterator<It, CharT, Traits> end;
+  It rest = first;
+  while (it != end) {
+    if (copies) {
+      out = std::copy(it->prefix().first, it->prefix().second, out);
+    }
+    out = it->format(out, fmt, fmt + length, flags);
+    rest = it->suffix().first;
+    if ((flags & regex_constants::format_first_only) != 0) {
+      break;
+    }
+    ++it;
+  }
+  return copies ? std::copy(rest, last, out) : out;
+}
+
+template <class Out, class It, class Traits, class CharT, class STraits,
+          class SAlloc>
+Out regex_replace(
+    Out out, It first, It last, const basic_regex<CharT, Traits> &re,
+    const basic_string<CharT, STraits, SAlloc> &fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_replace(out, first, last, re, fmt.data(), fmt.size(),
+                                  flags);
+}
+template <class Out, class It, class Traits, class CharT>
+Out regex_replace(
+    Out out, It first, It last, const basic_regex<CharT, Traits> &re,
+    const CharT *fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  return __cpp2rust_regex_replace(out, first, last, re, fmt,
+                                  Traits::length(fmt), flags);
+}
+template <class Traits, class CharT, class STraits, class SAlloc, class FTraits,
+          class FAlloc>
+basic_string<CharT, STraits, SAlloc> regex_replace(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    const basic_regex<CharT, Traits> &re,
+    const basic_string<CharT, FTraits, FAlloc> &fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  basic_string<CharT, STraits, SAlloc> result;
+  __cpp2rust_regex_replace(std::back_inserter(result), s.begin(), s.end(), re,
+                           fmt.data(), fmt.size(), flags);
+  return result;
+}
+template <class Traits, class CharT, class STraits, class SAlloc>
+basic_string<CharT, STraits, SAlloc> regex_replace(
+    const basic_string<CharT, STraits, SAlloc> &s,
+    const basic_regex<CharT, Traits> &re, const CharT *fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  basic_string<CharT, STraits, SAlloc> result;
+  __cpp2rust_regex_replace(std::back_inserter(result), s.begin(), s.end(), re,
+                           fmt, Traits::length(fmt), flags);
+  return result;
+}
+template <class Traits, class CharT, class STraits, class SAlloc>
+basic_string<CharT> regex_replace(
+    const CharT *s, const basic_regex<CharT, Traits> &re,
+    const basic_string<CharT, STraits, SAlloc> &fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  basic_string<CharT> result;
+  __cpp2rust_regex_replace(std::back_inserter(result), s, s + Traits::length(s),
+                           re, fmt.data(), fmt.size(), flags);
+  return result;
+}
+template <class Traits, class CharT>
+basic_string<CharT> regex_replace(
+    const CharT *s, const basic_regex<CharT, Traits> &re, const CharT *fmt,
+    regex_constants::match_flag_type flags = regex_constants::match_default) {
+  basic_string<CharT> result;
+  __cpp2rust_regex_replace(std::back_inserter(result), s, s + Traits::length(s),
+                           re, fmt, Traits::length(fmt), flags);
+  return result;
+}
+} // namespace std
+#endif // __cplusplus >= 201103L
+
+#endif // _GLIBCXX_REGEX
