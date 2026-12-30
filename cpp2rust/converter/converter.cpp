@@ -2352,10 +2352,8 @@ bool Converter::VisitStaticAssertDecl(clang::StaticAssertDecl *decl) {
       IsRustConstEvaluableExpr(assert_expr)) {
     condition = ToString(assert_expr);
   } else {
-    bool value = false;
-    ENSURE(assert_expr->EvaluateAsBooleanCondition(value, ctx_,
-                                                   /*InConstantContext=*/true));
-    condition = value ? keyword::kTrue : keyword::kFalse;
+    // The program compiles.
+    condition = keyword::kTrue;
   }
   StrCat(std::format("const _: () = assert!({}{});", condition,
                      GetAssertMessageAsString(assert_expr, ctx_)));

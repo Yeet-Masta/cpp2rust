@@ -48,6 +48,12 @@ refcount model (see `rules/array`), like a C array.
 
 ## `std::string` and streams
 
+The strings of other characters, such as `std::wstring` and `std::u16string`,
+and, since C++20, those with other traits, are partial specializations written
+in C++, in `cpp2rust/library/bits/cpp2rust_basic_string.h`; see
+[The Library in C++](../../rules/library.md). `std::string` is mapped as
+follows.
+
 `std::string` maps to a `Vec` of `char`, i.e., `Vec<libc::c_char>` in the unsafe
 model and `Vec<i8>` in the refcount model, that ends with the null character.
 The standard streams are a `Stream` of `libcc2rs`, which `rules/iostream` calls

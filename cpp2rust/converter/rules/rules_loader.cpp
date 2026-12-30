@@ -1839,6 +1839,52 @@ bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
   return true;
 }
 
+// Checks the concepts that are attributes of the translated classes. This
+// instantiates their comparisons, whose code needs rules, too.
+class ComparisonInstantiator
+    : public clang::RecursiveASTVisitor<ComparisonInstantiator> {
+public:
+  explicit ComparisonInstantiator(clang::Sema &sema)
+      : sema_(sema), uses_(sema.getASTContext()) {}
+
+  bool shouldVisitTemplateInstantiations() const { return true; }
+
+  void Run() {
+    TraverseDecl(sema_.getASTContext().getTranslationUnitDecl());
+    for (auto *record : records_) {
+      SatisfiesStdConcept(sema_, "three_way_comparable",
+                          {sema_.getASTContext().getCanonicalTagType(record)});
+    }
+    sema_.PerformPendingInstantiations();
+  }
+
+  bool TraverseDecl(clang::Decl *decl) {
+    // A class template that is declared in one may be specialized elsewhere.
+    if (decl && decl->getAsFunction() && IsInSystemHeader(decl)) {
+      return true;
+    }
+    return RecursiveASTVisitor::TraverseDecl(decl);
+  }
+
+  bool VisitCXXRecordDecl(clang::CXXRecordDecl *record) {
+    if (record->isThisDeclarationADefinition() && !IsInSystemHeader(record) &&
+        !record->isDependentContext() && !record->isInvalidDecl() &&
+        !record->isLambda() && !uses_.IsUnused(record)) {
+      records_.push_back(record);
+    }
+    return true;
+  }
+
+private:
+  bool IsInSystemHeader(const clang::Decl *decl) const {
+    return sema_.getSourceManager().isInSystemHeader(decl->getLocation());
+  }
+
+  clang::Sema &sema_;
+  LibraryUses uses_;
+  std::vector<clang::CXXRecordDecl *> records_;
+};
+
 void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  clang::PragmaIntroducer introducer,
                                  clang::Token &tok) {
@@ -1851,6 +1897,9 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
 
   auto &sema = CI_.getSema();
   sema.PerformPendingInstantiations();
+  if (ctx.getLangOpts().CPlusPlus20) {
+    ComparisonInstantiator(sema).Run();
+  }
 
   if (ctx.getLangOpts().CPlusPlus) {
     LibraryRedirector redirector(sema);

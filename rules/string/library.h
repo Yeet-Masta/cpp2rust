@@ -750,6 +750,84 @@ int stoi(const std::string &string, size_t *end = nullptr, int base = 10) {
   return static_cast<int>(value);
 }
 
+// The functions for std::wstring call those for std::string.
+template <class = void> std::string narrow_number(const std::wstring &string) {
+  std::string chars;
+  for (wchar_t c : string) {
+    chars.push_back(c > 0 && c < 128 ? static_cast<char>(c) : '?');
+  }
+  return chars;
+}
+template <class = void> std::wstring widen_number(const std::string &string) {
+  std::wstring chars;
+  for (char c : string) {
+    chars.push_back(static_cast<wchar_t>(c));
+  }
+  return chars;
+}
+template <class = void>
+double stod(const std::wstring &string, size_t *end = nullptr) {
+  return std::stod(cpp2rust_library::narrow_number(string), end);
+}
+template <class = void>
+float stof(const std::wstring &string, size_t *end = nullptr) {
+  return std::stof(cpp2rust_library::narrow_number(string), end);
+}
+template <class = void>
+long double stold(const std::wstring &string, size_t *end = nullptr) {
+  return std::stold(cpp2rust_library::narrow_number(string), end);
+}
+template <class = void>
+int stoi(const std::wstring &string, size_t *end = nullptr, int base = 10) {
+  return std::stoi(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void>
+long stol(const std::wstring &string, size_t *end = nullptr, int base = 10) {
+  return std::stol(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void>
+long long stoll(const std::wstring &string, size_t *end = nullptr,
+                int base = 10) {
+  return std::stoll(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void>
+unsigned long stoul(const std::wstring &string, size_t *end = nullptr,
+                    int base = 10) {
+  return std::stoul(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void>
+unsigned long long stoull(const std::wstring &string, size_t *end = nullptr,
+                          int base = 10) {
+  return std::stoull(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void> std::wstring to_wstring(int value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(unsigned value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(long value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(unsigned long value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(long long value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(unsigned long long value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(float value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(double value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+template <class = void> std::wstring to_wstring(long double value) {
+  return cpp2rust_library::widen_number(std::to_string(value));
+}
+
 // [string.cmp], with an array of characters.
 template <class C, class T, class A>
 bool basic_string_operator_Less(const std::basic_string<C, T, A> &a,
@@ -816,6 +894,23 @@ bool basic_string_operator_ExclaimEqual(const C *a,
 template <class = void> std::string literal_s(const char *chars, size_t n) {
   return std::string(chars, n);
 }
+template <class = void> std::wstring literal_s(const wchar_t *chars, size_t n) {
+  return std::wstring(chars, n);
+}
+template <class = void>
+std::u16string literal_s(const char16_t *chars, size_t n) {
+  return std::u16string(chars, n);
+}
+template <class = void>
+std::u32string literal_s(const char32_t *chars, size_t n) {
+  return std::u32string(chars, n);
+}
+#ifdef _GLIBCXX_USE_CHAR8_T
+template <class = void>
+std::u8string literal_s(const char8_t *chars, size_t n) {
+  return std::u8string(chars, n);
+}
+#endif
 
 #if __cplusplus >= 201703L
 // The members that take a std::basic_string_view.
