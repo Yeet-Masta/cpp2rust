@@ -5,10 +5,6 @@ fn t1() -> isize {
     0_isize
 }
 
-fn t2<T1>() -> T1 {
-    unimplemented!()
-}
-
 fn t3<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }

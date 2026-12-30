@@ -27,7 +27,10 @@
 #define front_inserter __system_front_inserter
 #define insert_iterator __system_insert_iterator
 #define inserter __system_inserter
+#define make_move_iterator __system_make_move_iterator
 #define make_reverse_iterator __system_make_reverse_iterator
+#define move_iterator __system_move_iterator
+#define move_sentinel __system_move_sentinel
 #define reverse_iterator __system_reverse_iterator
 #include_next <bits/stl_iterator.h>
 #undef back_insert_iterator
@@ -37,11 +40,14 @@
 #undef front_inserter
 #undef insert_iterator
 #undef inserter
+#undef make_move_iterator
 #undef make_reverse_iterator
+#undef move_iterator
+#undef move_sentinel
 #undef reverse_iterator
 
 // Not a system header, even if one includes it.
-# 45 "bits/stl_iterator.h"
+# 51 "bits/stl_iterator.h"
 namespace std {
 #if __cplusplus >= 202002L
 typedef ptrdiff_t __cpp2rust_insert_difference;
@@ -267,6 +273,231 @@ reverse_iterator<It> operator+(typename reverse_iterator<It>::difference_type n,
 template <class It>
 _GLIBCXX17_CONSTEXPR reverse_iterator<It> make_reverse_iterator(It it) {
   return reverse_iterator<It>(it);
+}
+
+#if __cplusplus >= 202002L
+// [move.sentinel]
+template <semiregular Sent> class move_sentinel {
+public:
+  constexpr move_sentinel() : last_() {}
+  constexpr explicit move_sentinel(Sent last) : last_(std::move(last)) {}
+  template <class S2>
+    requires convertible_to<const S2 &, Sent>
+  constexpr move_sentinel(const move_sentinel<S2> &other)
+      : last_(other.base()) {}
+
+  constexpr Sent base() const { return last_; }
+
+private:
+  Sent last_;
+};
+
+#endif
+
+// [move.iterators]
+template <class It>
+class move_iterator
+#if __cplusplus >= 202002L
+    : public __detail::__move_iter_cat<It>
+#endif
+{
+#if __cplusplus >= 202002L
+  static auto __concept() {
+    if constexpr (random_access_iterator<It>) {
+      return random_access_iterator_tag{};
+    } else if constexpr (bidirectional_iterator<It>) {
+      return bidirectional_iterator_tag{};
+    } else if constexpr (forward_iterator<It>) {
+      return forward_iterator_tag{};
+    } else {
+      return input_iterator_tag{};
+    }
+  }
+#else
+  typedef typename iterator_traits<It>::reference __base_reference;
+#endif
+
+public:
+  typedef It iterator_type;
+  typedef It pointer;
+#if __cplusplus >= 202002L
+  typedef decltype(__concept()) iterator_concept;
+  typedef iter_value_t<It> value_type;
+  typedef iter_difference_t<It> difference_type;
+  typedef iter_rvalue_reference_t<It> reference;
+#else
+  typedef typename iterator_traits<It>::iterator_category iterator_category;
+  typedef typename iterator_traits<It>::value_type value_type;
+  typedef typename iterator_traits<It>::difference_type difference_type;
+  typedef
+      typename conditional<is_reference<__base_reference>::value,
+                           typename remove_reference<__base_reference>::type &&,
+                           __base_reference>::type reference;
+#endif
+
+  constexpr move_iterator() : base_() {}
+  constexpr explicit move_iterator(It base) : base_(std::move(base)) {}
+  template <class U,
+            typename enable_if<!is_same<U, It>::value &&
+                                   is_convertible<const U &, It>::value,
+                               int>::type = 0>
+  constexpr move_iterator(const move_iterator<U> &other)
+      : base_(other.base()) {}
+  template <class U,
+            typename enable_if<!is_same<U, It>::value &&
+                                   is_assignable<It &, const U &>::value,
+                               int>::type = 0>
+  _GLIBCXX17_CONSTEXPR move_iterator &operator=(const move_iterator<U> &other) {
+    base_ = other.base();
+    return *this;
+  }
+
+#if __cplusplus >= 202002L
+  constexpr const It &base() const & noexcept { return base_; }
+  constexpr It base() && { return std::move(base_); }
+  constexpr reference operator*() const { return ranges::iter_move(base_); }
+  constexpr reference operator[](difference_type n) const {
+    return ranges::iter_move(base_ + n);
+  }
+#else
+  _GLIBCXX17_CONSTEXPR It base() const { return base_; }
+  _GLIBCXX17_CONSTEXPR reference operator*() const {
+    return static_cast<reference>(*base_);
+  }
+  _GLIBCXX17_CONSTEXPR reference operator[](difference_type n) const {
+    return static_cast<reference>(base_[n]);
+  }
+#endif
+  _GLIBCXX17_CONSTEXPR pointer operator->() const { return base_; }
+
+  _GLIBCXX17_CONSTEXPR move_iterator &operator++() {
+    ++base_;
+    return *this;
+  }
+#if __cplusplus >= 202002L
+  constexpr void operator++(int)
+    requires(!forward_iterator<It>)
+  {
+    ++base_;
+  }
+  constexpr move_iterator operator++(int)
+    requires forward_iterator<It>
+  {
+#else
+  _GLIBCXX17_CONSTEXPR move_iterator operator++(int) {
+#endif
+    move_iterator old = *this;
+    ++base_;
+    return old;
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator &operator--() {
+    --base_;
+    return *this;
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator operator--(int) {
+    move_iterator old = *this;
+    --base_;
+    return old;
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator operator+(difference_type n) const {
+    return move_iterator(base_ + n);
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator operator-(difference_type n) const {
+    return move_iterator(base_ - n);
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator &operator+=(difference_type n) {
+    base_ += n;
+    return *this;
+  }
+  _GLIBCXX17_CONSTEXPR move_iterator &operator-=(difference_type n) {
+    base_ -= n;
+    return *this;
+  }
+
+#if __cplusplus >= 202002L
+  template <sentinel_for<It> Sent>
+  friend constexpr bool operator==(const move_iterator &a,
+                                   const move_sentinel<Sent> &b) {
+    return a.base() == b.base();
+  }
+  template <sized_sentinel_for<It> Sent>
+  friend constexpr iter_difference_t<It> operator-(const move_sentinel<Sent> &a,
+                                                   const move_iterator &b) {
+    return a.base() - b.base();
+  }
+  template <sized_sentinel_for<It> Sent>
+  friend constexpr iter_difference_t<It>
+  operator-(const move_iterator &a, const move_sentinel<Sent> &b) {
+    return a.base() - b.base();
+  }
+  friend constexpr iter_rvalue_reference_t<It>
+  iter_move(const move_iterator &it) {
+    return ranges::iter_move(it.base_);
+  }
+  template <indirectly_swappable<It> U>
+  friend constexpr void iter_swap(const move_iterator &a,
+                                  const move_iterator<U> &b) {
+    ranges::iter_swap(a.base(), b.base());
+  }
+#endif
+
+private:
+  It base_;
+};
+
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator==(const move_iterator<It> &a,
+                                     const move_iterator<U> &b) {
+  return a.base() == b.base();
+}
+#if __cplusplus >= 202002L
+template <class It, three_way_comparable_with<It> U>
+constexpr compare_three_way_result_t<It, U>
+operator<=>(const move_iterator<It> &a, const move_iterator<U> &b) {
+  return a.base() <=> b.base();
+}
+#else
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator!=(const move_iterator<It> &a,
+                                     const move_iterator<U> &b) {
+  return !(a.base() == b.base());
+}
+#endif
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator<(const move_iterator<It> &a,
+                                    const move_iterator<U> &b) {
+  return a.base() < b.base();
+}
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator>(const move_iterator<It> &a,
+                                    const move_iterator<U> &b) {
+  return b.base() < a.base();
+}
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator<=(const move_iterator<It> &a,
+                                     const move_iterator<U> &b) {
+  return !(b.base() < a.base());
+}
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR bool operator>=(const move_iterator<It> &a,
+                                     const move_iterator<U> &b) {
+  return !(a.base() < b.base());
+}
+template <class It, class U>
+_GLIBCXX17_CONSTEXPR auto operator-(const move_iterator<It> &a,
+                                    const move_iterator<U> &b)
+    -> decltype(a.base() - b.base()) {
+  return a.base() - b.base();
+}
+template <class It>
+_GLIBCXX17_CONSTEXPR move_iterator<It>
+operator+(typename move_iterator<It>::difference_type n,
+          const move_iterator<It> &it) {
+  return it + n;
+}
+template <class It>
+_GLIBCXX17_CONSTEXPR move_iterator<It> make_move_iterator(It it) {
+  return move_iterator<It>(std::move(it));
 }
 
 #if __cplusplus >= 202002L

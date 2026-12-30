@@ -248,7 +248,10 @@ public:
   void ConvertInlineField(clang::MemberExpr *expr);
 
   // A pointer to the struct whose field `expr` accesses.
-  std::string ConvertRecordPtr(clang::MemberExpr *expr);
+  std::string ConvertRecordPtr(clang::MemberExpr *expr) override;
+  std::string WriteBitFieldOf(const std::string &receiver,
+                              const clang::FieldDecl *field,
+                              const std::string &value) override;
 
   // Copies the value of the field `expr` out of its struct, such that the
   // struct doesn't stay borrowed.

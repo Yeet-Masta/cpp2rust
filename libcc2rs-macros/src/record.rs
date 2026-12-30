@@ -17,6 +17,11 @@ pub fn offset(name: &Ident, field: &Field) -> Expr {
         .unwrap()
 }
 
+// Bit-fields have the position of their bits.
+pub fn is_bit_field(field: &Field) -> bool {
+    field.attrs.iter().any(|attr| attr.path().is_ident("bits"))
+}
+
 pub fn expand(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
@@ -28,6 +33,8 @@ pub fn expand(input: TokenStream) -> TokenStream {
         Fields::Named(fields) => fields
             .named
             .iter()
+            // There are no pointers to bit-fields.
+            .filter(|field| !is_bit_field(field))
             .map(|field| (field.ident.clone().unwrap(), offset(name, field)))
             .collect(),
         _ => Vec::new(),

@@ -586,364 +586,6 @@ unsafe fn main_0() -> i32 {
     test_iv1_0();
     return 0;
 }
-pub unsafe fn basic_string_construct_6(
-    __return: *mut Vec<libc::c_char>,
-    mut first: Cc,
-    mut last: Cc,
-    _a2: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
-) {
-    let _a2 = (_a2.as_ptr() as *const CxxAllocator<libc::c_char>);
-    let mut string: Vec<libc::c_char> = vec![0];
-    let _dtor_string = DestroyGuard::new(&raw mut string);
-    'loop_: while Cc::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            {
-                let mut __tmp_9 = { Cc::operator_deref(LvalueRef::bind(&raw const first)) };
-                (string).pop();
-                (string).push((__tmp_9));
-                (string).push(0)
-            };
-        }
-        Cc::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-    __return.write(std::mem::replace((&mut string), vec![0]));
-    return;
-}
-pub unsafe fn basic_string_append_7(
-    self_: LvalueRef<Vec<libc::c_char>>,
-    mut first: Cc,
-    mut last: Cc,
-) -> LvalueRef<Vec<libc::c_char>> {
-    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
-    return LvalueRef::bind({
-        temporary!(__tmp_11: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        {
-            (*self_).append_chars(
-                (*temporary!(
-                    __tmp_10,
-                    ({
-                        temporary!(__tmp_11 = CxxAllocator::zero_init());
-                        basic_string_construct_6(
-                            &raw mut __tmp_10,
-                            first,
-                            last,
-                            LvalueRef::bind(&mut __tmp_11),
-                        )
-                    })
-                ))
-                .chars(),
-            );
-            &raw mut (*self_)
-        }
-    });
-}
-pub unsafe fn basic_string_assign_9(
-    self_: LvalueRef<Vec<libc::c_char>>,
-    mut first: Cc,
-    mut last: Cc,
-) -> LvalueRef<Vec<libc::c_char>> {
-    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
-    return LvalueRef::bind({
-        temporary!(__tmp_13: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        {
-            (*self_) = std::mem::replace(
-                (&mut (*(temporary!(
-                    __tmp_12,
-                    ({
-                        temporary!(__tmp_13 = CxxAllocator::zero_init());
-                        basic_string_construct_6(
-                            &raw mut __tmp_12,
-                            first,
-                            last,
-                            LvalueRef::bind(&mut __tmp_13),
-                        )
-                    })
-                )))),
-                vec![0],
-            );
-            &raw mut (*self_)
-        }
-    });
-}
-pub unsafe fn basic_string_insert_8(
-    __return: *mut RandomAccessIterator<libc::c_char>,
-    self_: LvalueRef<Vec<libc::c_char>>,
-    position: ParameterObject<RandomAccessIterator<libc::c_char>>,
-    mut first: Cc,
-    mut last: Cc,
-) {
-    let position = (position.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
-    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
-    let mut pos: usize = {
-        temporary!(__tmp_15: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        ((match (
-            (temporary!(__tmp_15 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
-                as *const RandomAccessIterator<libc::c_char>),
-        ) {
-            (__tmp_14,) => {
-                let mut __r: isize = 0;
-                Subtraction::subtraction(
-                    &raw mut __r,
-                    (position).bind_lvalue_const(),
-                    (__tmp_14).bind_lvalue_const(),
-                );
-                __r
-            }
-        }) as usize)
-    };
-    {
-        temporary!(__tmp_17: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        {
-            (*self_).insert_chars(
-                (pos),
-                (*temporary!(
-                    __tmp_16,
-                    ({
-                        temporary!(__tmp_17 = CxxAllocator::zero_init());
-                        basic_string_construct_6(
-                            &raw mut __tmp_16,
-                            first,
-                            last,
-                            LvalueRef::bind(&mut __tmp_17),
-                        )
-                    })
-                ))
-                .chars(),
-            );
-        }
-    };
-    Addition::addition(
-        (__return),
-        (&mut (RandomAccessIterator::Vec((*self_).as_mut_ptr()))).bind_lvalue_const(),
-        (&(pos as isize)).bind_lvalue_const(),
-    );
-    return;
-}
-pub unsafe fn vector_construct_values_1(
-    __return: *mut CxxVector<i32>,
-    mut first: Sq,
-    mut last: Sq,
-    allocator: LvalueRef<Const<CxxAllocator<i32>>>,
-) {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<i32>);
-    object!(result, (CxxVector<i32>), |result| Constructor::construct(
-        (result),
-        ((allocator).bind_lvalue_const(),)
-    ));
-    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            &mut *CxxVector::emplace_back(
-                (&mut result).bind_lvalue(),
-                Sq::operator_deref(LvalueRef::bind(&raw const first)),
-            );
-        }
-        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-    Constructor::construct((__return), ((&mut result).bind_rvalue(),));
-    return;
-}
-pub unsafe fn vector_construct_values_4(
-    __return: *mut CxxVector<Vec<libc::c_char>>,
-    mut first: Ch,
-    mut last: Ch,
-    allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
-) {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>);
-    object!(result, (CxxVector<Vec<libc::c_char>>), |result| {
-        Constructor::construct((result), ((allocator).bind_lvalue_const(),))
-    });
-    'loop_: while Ch::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            {
-                temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                &mut *CxxVector::emplace_back(
-                    (&mut result).bind_lvalue(),
-                    (<RvalueRef<Vec<libc::c_char>>>::bind(temporary!(
-                        __tmp_18,
-                        Ch::operator_deref(LvalueRef::bind(&raw const first), &raw mut __tmp_18,)
-                    )),),
-                )
-            };
-        }
-        Ch::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-    Constructor::construct((__return), ((&mut result).bind_rvalue(),));
-    return;
-}
-pub unsafe fn vector_assign_values_3(
-    self_: LvalueRef<CxxVector<i32>>,
-    mut first: Sq,
-    mut last: Sq,
-) {
-    let self_ = (self_.as_ptr() as *mut CxxVector<i32>);
-    CxxVector::clear((self_).bind_lvalue());
-    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            &mut *CxxVector::emplace_back(
-                (self_).bind_lvalue(),
-                Sq::operator_deref(LvalueRef::bind(&raw const first)),
-            );
-        }
-        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-}
-pub unsafe fn vector_insert_values_2(
-    __return: *mut RandomAccessIterator<i32>,
-    self_: LvalueRef<CxxVector<i32>>,
-    position: ParameterObject<RandomAccessIterator<i32>>,
-    mut first: Sq,
-    mut last: Sq,
-) {
-    let position = (position.as_ptr() as *mut RandomAccessIterator<i32>);
-    let self_ = (self_.as_ptr() as *mut CxxVector<i32>);
-    let mut index: isize = {
-        temporary!(__tmp_20: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_20 = (*self_).begin()) as *const RandomAccessIterator<i32>),) {
-            (__tmp_19,) => {
-                let mut __r: isize = 0;
-                Subtraction::subtraction(
-                    &raw mut __r,
-                    (position).bind_lvalue_const(),
-                    (__tmp_19).bind_lvalue_const(),
-                );
-                __r
-            }
-        }
-    };
-    let mut size: isize = (((*self_).size()) as isize);
-    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            &mut *CxxVector::emplace_back(
-                (self_).bind_lvalue(),
-                Sq::operator_deref(LvalueRef::bind(&raw const first)),
-            );
-        }
-        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-    {
-        temporary!(__tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-            ({
-                temporary!(
-                    __tmp_21,
-                    Addition::addition(
-                        (&raw mut __tmp_21),
-                        (&mut ((*self_).begin())).bind_lvalue_const(),
-                        (&(index)).bind_lvalue_const()
-                    )
-                );
-                temporary!(
-                    __tmp_22,
-                    Addition::addition(
-                        (&raw mut __tmp_22),
-                        (&mut ((*self_).begin())).bind_lvalue_const(),
-                        (&(size)).bind_lvalue_const()
-                    )
-                );
-                temporary!(__tmp_23 = (*self_).end());
-                rotate_10(
-                    &raw mut __v,
-                    ParameterObject::bind(&mut __tmp_21),
-                    ParameterObject::bind(&mut __tmp_22),
-                    ParameterObject::bind(&mut __tmp_23),
-                )
-            });
-        }
-    };
-    Addition::addition(
-        (__return),
-        (&mut ((*self_).begin())).bind_lvalue_const(),
-        (&(index)).bind_lvalue_const(),
-    );
-    return;
-}
-pub unsafe fn vector_insert_values_5(
-    __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
-    self_: LvalueRef<CxxVector<Vec<libc::c_char>>>,
-    position: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
-    mut first: Ch,
-    mut last: Ch,
-) {
-    let position = (position.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>>);
-    let self_ = (self_.as_ptr() as *mut CxxVector<Vec<libc::c_char>>);
-    let mut index: isize = {
-        temporary!(__tmp_25: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_25 = (*self_).begin())
-            as *const RandomAccessIterator<Vec<libc::c_char>>),)
-        {
-            (__tmp_24,) => {
-                let mut __r: isize = 0;
-                Subtraction::subtraction(
-                    &raw mut __r,
-                    (position).bind_lvalue_const(),
-                    (__tmp_24).bind_lvalue_const(),
-                );
-                __r
-            }
-        }
-    };
-    let mut size: isize = (((*self_).size()) as isize);
-    'loop_: while Ch::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
-        'for_body: {
-            {
-                temporary!(__tmp_26: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                &mut *CxxVector::emplace_back(
-                    (self_).bind_lvalue(),
-                    (<RvalueRef<Vec<libc::c_char>>>::bind(temporary!(
-                        __tmp_26,
-                        Ch::operator_deref(LvalueRef::bind(&raw const first), &raw mut __tmp_26,)
-                    )),),
-                )
-            };
-        }
-        Ch::operator_inc_2(LvalueRef::bind(&raw mut first));
-    }
-    {
-        temporary!(__tmp_27: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-        temporary!(__tmp_28: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-        temporary!(__tmp_29: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init();
-            ({
-                temporary!(
-                    __tmp_27,
-                    Addition::addition(
-                        (&raw mut __tmp_27),
-                        (&mut ((*self_).begin())).bind_lvalue_const(),
-                        (&(index)).bind_lvalue_const()
-                    )
-                );
-                temporary!(
-                    __tmp_28,
-                    Addition::addition(
-                        (&raw mut __tmp_28),
-                        (&mut ((*self_).begin())).bind_lvalue_const(),
-                        (&(size)).bind_lvalue_const()
-                    )
-                );
-                temporary!(__tmp_29 = (*self_).end());
-                rotate_11(
-                    &raw mut __v,
-                    ParameterObject::bind(&mut __tmp_27),
-                    ParameterObject::bind(&mut __tmp_28),
-                    ParameterObject::bind(&mut __tmp_29),
-                )
-            });
-        }
-    };
-    Addition::addition(
-        (__return),
-        (&mut ((*self_).begin())).bind_lvalue_const(),
-        (&(index)).bind_lvalue_const(),
-    );
-    return;
-}
 pub unsafe fn rotate_10(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
@@ -1001,35 +643,32 @@ pub unsafe fn rotate_10(
         }
     }
     {
-        temporary!(__tmp_30: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_32: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             ({
                 temporary!(
-                    __tmp_30,
-                    Constructor::construct(
-                        (&raw mut __tmp_30),
-                        ((&mut write).bind_lvalue_const(),)
-                    )
+                    __tmp_9,
+                    Constructor::construct((&raw mut __tmp_9), ((&mut write).bind_lvalue_const(),))
                 );
                 temporary!(
-                    __tmp_31,
+                    __tmp_10,
                     Constructor::construct(
-                        (&raw mut __tmp_31),
+                        (&raw mut __tmp_10),
                         ((&mut next_read).bind_lvalue_const(),)
                     )
                 );
                 temporary!(
-                    __tmp_32,
-                    Constructor::construct((&raw mut __tmp_32), ((last).bind_lvalue_const(),))
+                    __tmp_11,
+                    Constructor::construct((&raw mut __tmp_11), ((last).bind_lvalue_const(),))
                 );
                 rotate_10(
                     &raw mut __v,
-                    ParameterObject::bind(&mut __tmp_30),
-                    ParameterObject::bind(&mut __tmp_31),
-                    ParameterObject::bind(&mut __tmp_32),
+                    ParameterObject::bind(&mut __tmp_9),
+                    ParameterObject::bind(&mut __tmp_10),
+                    ParameterObject::bind(&mut __tmp_11),
                 )
             });
         }
@@ -1096,6 +735,361 @@ pub unsafe fn rotate_11(
         }
     }
     {
+        temporary!(__tmp_12: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        {
+            let mut __v: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init();
+            ({
+                temporary!(
+                    __tmp_12,
+                    Constructor::construct(
+                        (&raw mut __tmp_12),
+                        ((&mut write).bind_lvalue_const(),)
+                    )
+                );
+                temporary!(
+                    __tmp_13,
+                    Constructor::construct(
+                        (&raw mut __tmp_13),
+                        ((&mut next_read).bind_lvalue_const(),)
+                    )
+                );
+                temporary!(
+                    __tmp_14,
+                    Constructor::construct((&raw mut __tmp_14), ((last).bind_lvalue_const(),))
+                );
+                rotate_11(
+                    &raw mut __v,
+                    ParameterObject::bind(&mut __tmp_12),
+                    ParameterObject::bind(&mut __tmp_13),
+                    ParameterObject::bind(&mut __tmp_14),
+                )
+            });
+        }
+    };
+    Constructor::construct((__return), ((&mut write).bind_rvalue(),));
+    return;
+}
+pub unsafe fn basic_string_construct_6(
+    __return: *mut Vec<libc::c_char>,
+    mut first: Cc,
+    mut last: Cc,
+    _a2: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
+) {
+    let _a2 = (_a2.as_ptr() as *const CxxAllocator<libc::c_char>);
+    let mut string: Vec<libc::c_char> = vec![0];
+    let _dtor_string = DestroyGuard::new(&raw mut string);
+    'loop_: while Cc::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            {
+                let mut __tmp_15 = { Cc::operator_deref(LvalueRef::bind(&raw const first)) };
+                (string).pop();
+                (string).push((__tmp_15));
+                (string).push(0)
+            };
+        }
+        Cc::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+    __return.write(std::mem::replace((&mut string), vec![0]));
+    return;
+}
+pub unsafe fn basic_string_append_7(
+    self_: LvalueRef<Vec<libc::c_char>>,
+    mut first: Cc,
+    mut last: Cc,
+) -> LvalueRef<Vec<libc::c_char>> {
+    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
+    return LvalueRef::bind({
+        temporary!(__tmp_17: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            (*self_).append_chars(
+                (*temporary!(
+                    __tmp_16,
+                    ({
+                        temporary!(__tmp_17 = CxxAllocator::zero_init());
+                        basic_string_construct_6(
+                            &raw mut __tmp_16,
+                            first,
+                            last,
+                            LvalueRef::bind(&mut __tmp_17),
+                        )
+                    })
+                ))
+                .chars(),
+            );
+            &raw mut (*self_)
+        }
+    });
+}
+pub unsafe fn basic_string_assign_9(
+    self_: LvalueRef<Vec<libc::c_char>>,
+    mut first: Cc,
+    mut last: Cc,
+) -> LvalueRef<Vec<libc::c_char>> {
+    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
+    return LvalueRef::bind({
+        temporary!(__tmp_19: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            (*self_) = std::mem::replace(
+                (&mut (*(temporary!(
+                    __tmp_18,
+                    ({
+                        temporary!(__tmp_19 = CxxAllocator::zero_init());
+                        basic_string_construct_6(
+                            &raw mut __tmp_18,
+                            first,
+                            last,
+                            LvalueRef::bind(&mut __tmp_19),
+                        )
+                    })
+                )))),
+                vec![0],
+            );
+            &raw mut (*self_)
+        }
+    });
+}
+pub unsafe fn basic_string_insert_8(
+    __return: *mut RandomAccessIterator<libc::c_char>,
+    self_: LvalueRef<Vec<libc::c_char>>,
+    position: ParameterObject<RandomAccessIterator<libc::c_char>>,
+    mut first: Cc,
+    mut last: Cc,
+) {
+    let position = (position.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let self_ = (self_.as_ptr() as *mut Vec<libc::c_char>);
+    let mut pos: usize = {
+        temporary!(__tmp_21: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        ((match (
+            (temporary!(__tmp_21 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
+                as *const RandomAccessIterator<libc::c_char>),
+        ) {
+            (__tmp_20,) => {
+                let mut __r: isize = 0;
+                Subtraction::subtraction(
+                    &raw mut __r,
+                    (position).bind_lvalue_const(),
+                    (__tmp_20).bind_lvalue_const(),
+                );
+                __r
+            }
+        }) as usize)
+    };
+    {
+        temporary!(__tmp_23: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            (*self_).insert_chars(
+                (pos),
+                (*temporary!(
+                    __tmp_22,
+                    ({
+                        temporary!(__tmp_23 = CxxAllocator::zero_init());
+                        basic_string_construct_6(
+                            &raw mut __tmp_22,
+                            first,
+                            last,
+                            LvalueRef::bind(&mut __tmp_23),
+                        )
+                    })
+                ))
+                .chars(),
+            );
+        }
+    };
+    Addition::addition(
+        (__return),
+        (&mut (RandomAccessIterator::Vec((*self_).as_mut_ptr()))).bind_lvalue_const(),
+        (&(pos as isize)).bind_lvalue_const(),
+    );
+    return;
+}
+pub unsafe fn vector_construct_values_1(
+    __return: *mut CxxVector<i32>,
+    mut first: Sq,
+    mut last: Sq,
+    allocator: LvalueRef<Const<CxxAllocator<i32>>>,
+) {
+    let allocator = (allocator.as_ptr() as *const CxxAllocator<i32>);
+    object!(result, (CxxVector<i32>), |result| Constructor::construct(
+        (result),
+        ((allocator).bind_lvalue_const(),)
+    ));
+    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            &mut *CxxVector::emplace_back(
+                (&mut result).bind_lvalue(),
+                Sq::operator_deref(LvalueRef::bind(&raw const first)),
+            );
+        }
+        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+    Constructor::construct((__return), ((&mut result).bind_rvalue(),));
+    return;
+}
+pub unsafe fn vector_construct_values_4(
+    __return: *mut CxxVector<Vec<libc::c_char>>,
+    mut first: Ch,
+    mut last: Ch,
+    allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+) {
+    let allocator = (allocator.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>);
+    object!(result, (CxxVector<Vec<libc::c_char>>), |result| {
+        Constructor::construct((result), ((allocator).bind_lvalue_const(),))
+    });
+    'loop_: while Ch::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            {
+                temporary!(__tmp_24: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                &mut *CxxVector::emplace_back(
+                    (&mut result).bind_lvalue(),
+                    (<RvalueRef<Vec<libc::c_char>>>::bind(temporary!(
+                        __tmp_24,
+                        Ch::operator_deref(LvalueRef::bind(&raw const first), &raw mut __tmp_24,)
+                    )),),
+                )
+            };
+        }
+        Ch::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+    Constructor::construct((__return), ((&mut result).bind_rvalue(),));
+    return;
+}
+pub unsafe fn vector_assign_values_3(
+    self_: LvalueRef<CxxVector<i32>>,
+    mut first: Sq,
+    mut last: Sq,
+) {
+    let self_ = (self_.as_ptr() as *mut CxxVector<i32>);
+    CxxVector::clear((self_).bind_lvalue());
+    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            &mut *CxxVector::emplace_back(
+                (self_).bind_lvalue(),
+                Sq::operator_deref(LvalueRef::bind(&raw const first)),
+            );
+        }
+        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+}
+pub unsafe fn vector_insert_values_2(
+    __return: *mut RandomAccessIterator<i32>,
+    self_: LvalueRef<CxxVector<i32>>,
+    position: ParameterObject<RandomAccessIterator<i32>>,
+    mut first: Sq,
+    mut last: Sq,
+) {
+    let position = (position.as_ptr() as *mut RandomAccessIterator<i32>);
+    let self_ = (self_.as_ptr() as *mut CxxVector<i32>);
+    let mut index: isize = {
+        temporary!(__tmp_26: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_26 = (*self_).begin()) as *const RandomAccessIterator<i32>),) {
+            (__tmp_25,) => {
+                let mut __r: isize = 0;
+                Subtraction::subtraction(
+                    &raw mut __r,
+                    (position).bind_lvalue_const(),
+                    (__tmp_25).bind_lvalue_const(),
+                );
+                __r
+            }
+        }
+    };
+    let mut size: isize = (((*self_).size()) as isize);
+    'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            &mut *CxxVector::emplace_back(
+                (self_).bind_lvalue(),
+                Sq::operator_deref(LvalueRef::bind(&raw const first)),
+            );
+        }
+        Sq::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+    {
+        temporary!(__tmp_27: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        {
+            let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            ({
+                temporary!(
+                    __tmp_27,
+                    Addition::addition(
+                        (&raw mut __tmp_27),
+                        (&mut ((*self_).begin())).bind_lvalue_const(),
+                        (&(index)).bind_lvalue_const()
+                    )
+                );
+                temporary!(
+                    __tmp_28,
+                    Addition::addition(
+                        (&raw mut __tmp_28),
+                        (&mut ((*self_).begin())).bind_lvalue_const(),
+                        (&(size)).bind_lvalue_const()
+                    )
+                );
+                temporary!(__tmp_29 = (*self_).end());
+                rotate_10(
+                    &raw mut __v,
+                    ParameterObject::bind(&mut __tmp_27),
+                    ParameterObject::bind(&mut __tmp_28),
+                    ParameterObject::bind(&mut __tmp_29),
+                )
+            });
+        }
+    };
+    Addition::addition(
+        (__return),
+        (&mut ((*self_).begin())).bind_lvalue_const(),
+        (&(index)).bind_lvalue_const(),
+    );
+    return;
+}
+pub unsafe fn vector_insert_values_5(
+    __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
+    self_: LvalueRef<CxxVector<Vec<libc::c_char>>>,
+    position: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
+    mut first: Ch,
+    mut last: Ch,
+) {
+    let position = (position.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>>);
+    let self_ = (self_.as_ptr() as *mut CxxVector<Vec<libc::c_char>>);
+    let mut index: isize = {
+        temporary!(__tmp_31: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_31 = (*self_).begin())
+            as *const RandomAccessIterator<Vec<libc::c_char>>),)
+        {
+            (__tmp_30,) => {
+                let mut __r: isize = 0;
+                Subtraction::subtraction(
+                    &raw mut __r,
+                    (position).bind_lvalue_const(),
+                    (__tmp_30).bind_lvalue_const(),
+                );
+                __r
+            }
+        }
+    };
+    let mut size: isize = (((*self_).size()) as isize);
+    'loop_: while Ch::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
+        'for_body: {
+            {
+                temporary!(__tmp_32: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                &mut *CxxVector::emplace_back(
+                    (self_).bind_lvalue(),
+                    (<RvalueRef<Vec<libc::c_char>>>::bind(temporary!(
+                        __tmp_32,
+                        Ch::operator_deref(LvalueRef::bind(&raw const first), &raw mut __tmp_32,)
+                    )),),
+                )
+            };
+        }
+        Ch::operator_inc_2(LvalueRef::bind(&raw mut first));
+    }
+    {
         temporary!(__tmp_33: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
         temporary!(__tmp_34: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
         temporary!(__tmp_35: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
@@ -1104,22 +1098,21 @@ pub unsafe fn rotate_11(
             ({
                 temporary!(
                     __tmp_33,
-                    Constructor::construct(
+                    Addition::addition(
                         (&raw mut __tmp_33),
-                        ((&mut write).bind_lvalue_const(),)
+                        (&mut ((*self_).begin())).bind_lvalue_const(),
+                        (&(index)).bind_lvalue_const()
                     )
                 );
                 temporary!(
                     __tmp_34,
-                    Constructor::construct(
+                    Addition::addition(
                         (&raw mut __tmp_34),
-                        ((&mut next_read).bind_lvalue_const(),)
+                        (&mut ((*self_).begin())).bind_lvalue_const(),
+                        (&(size)).bind_lvalue_const()
                     )
                 );
-                temporary!(
-                    __tmp_35,
-                    Constructor::construct((&raw mut __tmp_35), ((last).bind_lvalue_const(),))
-                );
+                temporary!(__tmp_35 = (*self_).end());
                 rotate_11(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_33),
@@ -1129,7 +1122,11 @@ pub unsafe fn rotate_11(
             });
         }
     };
-    Constructor::construct((__return), ((&mut write).bind_rvalue(),));
+    Addition::addition(
+        (__return),
+        (&mut ((*self_).begin())).bind_lvalue_const(),
+        (&(index)).bind_lvalue_const(),
+    );
     return;
 }
 impl Swappable for Sq {

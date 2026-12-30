@@ -1656,16 +1656,28 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
       StrCat("__empty: u8,");
     }
     bool vptr = cxx && HasVPtr(cxx);
+    auto storages = GetPackedBitStorages(decl);
+    auto emit_storage = [&](const clang::FieldDecl *before) {
+      for (const auto &storage : storages) {
+        if (storage.before == before) {
+          StrCat(std::format("{}: [u8; {}],", storage.name, storage.size));
+        }
+      }
+    };
     for (auto *field : GetAllFields(decl)) {
       if (vptr && !GetBaseOfField(field)) {
         EmitVPtrField(cxx);
         vptr = false;
       }
-      VisitFieldDecl(field);
+      emit_storage(field);
+      if (!IsPackedBitField(field)) {
+        VisitFieldDecl(field);
+      }
     }
     if (vptr) {
       EmitVPtrField(cxx);
     }
+    emit_storage(nullptr);
   }
 
   // C++ method decls and traits
@@ -1889,7 +1901,7 @@ bool Converter::HasEmptyField(const clang::RecordDecl *decl) const {
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
-  if (decl->hasAttr<clang::AlignedAttr>()) {
+  if (decl->hasAttr<clang::AlignedAttr>() || !GetBitStorages(decl).empty()) {
     StrCat(std::format("#[repr(C, align({}))]",
                        ctx_.getTypeAlign(ctx_.getCanonicalTagType(decl)) / 8));
     return;
@@ -2215,11 +2227,21 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
                              GetFieldPlacementReceiver(name),
                              GetVirtualBase(GetDelegatingReceiver(), field))));
   }
+  auto storages = GetPackedBitStorages(record_decl);
+  auto clear_storage = [&](const clang::FieldDecl *before) {
+    for (const auto &storage : storages) {
+      if (storage.before == before) {
+        StrCat(ConvertConstructorFieldWrite(
+            storage.name, std::format("[0; {}]", storage.size)));
+      }
+    }
+  };
   for (const auto *field : GetAllFields(record_decl)) {
     if (sets_vptrs && !GetBaseOfField(field)) {
       EmitVPtrWrites(record_decl);
       sets_vptrs = false;
     }
+    clear_storage(field);
     auto field_name = GetNamedDeclAsString(field);
     auto *init = GetFieldInitializer(definition, field);
     if (GetVirtualBasePointer(field)) {
@@ -2253,7 +2275,9 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
         ConvertFieldInit(field, init);
         value = std::move(buf).str();
       }
-      auto write = ConvertConstructorFieldWrite(field_name, value);
+      auto write = field->isBitField()
+                       ? WriteBitFieldOf("this", field, value)
+                       : ConvertConstructorFieldWrite(field_name, value);
       StrCat(declarations.empty()
                  ? write
                  : std::format("{{ {}{} }}", declarations, write));
@@ -2265,6 +2289,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   if (sets_vptrs) {
     EmitVPtrWrites(record_decl);
   }
+  clear_storage(nullptr);
 }
 
 // Constructs a base of an object of class record, or of a base of one, which
@@ -4906,6 +4931,12 @@ Converter::AssignmentOrder
 Converter::GetAssignmentOrder(clang::BinaryOperator *expr) {
   auto *lhs = expr->getLHS();
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
+  if (GetPackedBitField(lhs)) {
+    return AssignmentOrder::Once;
+  }
+  if (lhs->getSourceBitField() && !CanBorrowPlace(lhs)) {
+    return AssignmentOrder::Once;
+  }
   if (auto *field = GetTruncatedBitField(lhs);
       field && (compound || !FitsBitField(ctx_, field, expr->getRHS()))) {
     return AssignmentOrder::Once;
@@ -4961,13 +4992,12 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
                         : ConvertFreshRValue(rhs, lhs->getType());
   auto right = NewTempName();
   EmitUpdateOnce(lhs, value, right, [&](const std::string &object) {
-    auto body = std::format(
-        "{} = {};", object,
-        TruncateToBitField(
-            lhs, compound ? ConvertCompoundAssignValue(compound, object, right)
-                          : right));
+    auto read = ReadBitField(lhs, object);
+    auto body = WriteBitField(
+        lhs, object,
+        compound ? ConvertCompoundAssignValue(compound, read, right) : right);
     if (!isVoid() && TypeIsCopyable(lhs->getType())) {
-      body += object;
+      body += read;
     } else if (!isVoid()) {
       body += std::format("{}.clone()", object);
     }
@@ -4979,14 +5009,19 @@ void Converter::EmitUpdateOnce(
     clang::Expr *lhs, std::string_view value, std::string_view right,
     llvm::function_ref<std::string(const std::string &)> get_body) {
   bool borrow = CanBorrowPlace(lhs);
+  // There are no pointers to bit-fields, but to the objects that have them.
+  auto *member =
+      borrow || !lhs->getSourceBitField() ? nullptr : GetMemberExpr(lhs);
   std::string place;
   if (borrow) {
+    ScopedValue storage(converts_bit_storage_,
+                        GetPackedBitField(lhs) != nullptr);
     place = std::format("&mut ({})", ConvertLValue(lhs));
   } else {
     // A pointer stored in a place is borrowed, unless the borrows made to find
     // the place may be of the object. A pointer moved out of a block ends them.
     ScopedValue scope(borrows_, false);
-    auto ptr = ConvertPointer(lhs);
+    auto ptr = member ? ConvertRecordPtr(member) : ConvertPointer(lhs);
     if (isFresh() || (borrows_ && MayBorrowWrittenObject(lhs))) {
       place = std::format("{{ {} }}", MakeFresh(std::move(ptr)));
     } else {
@@ -4995,7 +5030,10 @@ void Converter::EmitUpdateOnce(
   }
 
   auto left = NewTempName();
-  auto body = get_body(std::format("(*{})", left));
+  auto body = get_body(
+      member ? std::format("(*{}).{}", left,
+                           GetNamedDeclAsString(member->getMemberDecl()))
+             : std::format("(*{})", left));
   if (borrow) {
     StrCat(std::format("match ({{ {} }}, {}) {{ ({}, {}) => {{ {} }} }}", value,
                        place, right, left, body));
@@ -5028,23 +5066,24 @@ std::string Converter::TruncateToBitField(const clang::FieldDecl *field,
 
 bool Converter::ConvertBitFieldIncAndDec(clang::UnaryOperator *expr) {
   auto *lhs = expr->getSubExpr();
-  if (!expr->isIncrementDecrementOp() || !GetTruncatedBitField(lhs)) {
+  if (!expr->isIncrementDecrementOp() ||
+      (!GetTruncatedBitField(lhs) && !GetPackedBitField(lhs))) {
     return false;
   }
   bool block = !*keyword_unsafe_;
   PushBrace brace(*this, block);
   EmitUpdateOnce(lhs, "", "_", [&](const std::string &object) {
-    auto update = std::format(
-        "{} = {};", object,
-        TruncateToBitField(lhs,
-                           std::format("{}.wrapping_{}(1)", object,
-                                       expr->isIncrementOp() ? "add" : "sub")));
+    auto read = ReadBitField(lhs, object);
+    auto update =
+        WriteBitField(lhs, object,
+                      std::format("{}.wrapping_{}(1)", read,
+                                  expr->isIncrementOp() ? "add" : "sub"));
     if (isVoid()) {
       return update;
     }
     return expr->isPrefix()
-               ? update + object
-               : std::format("let __old = {}; {} __old", object, update);
+               ? update + read
+               : std::format("let __old = {}; {} __old", read, update);
   });
   return true;
 }
@@ -5942,6 +5981,7 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
     return;
   }
 
+  bool in_storage = std::exchange(converts_bit_storage_, false);
   auto *member = expr->getMemberDecl();
   auto *base = expr->getBase();
   bool base_is_this = clang::isa<clang::CXXThisExpr>(base->IgnoreCasts()) &&
@@ -5966,8 +6006,61 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
     StrCat(GetMethodName(method));
   } else if (member->getDeclName().isIdentifier()) {
     StrCat(token::kDot);
+    auto *field = clang::dyn_cast<clang::FieldDecl>(member);
+    if (field && IsPackedBitField(field)) {
+      StrCat(GetBitStorage(field).name);
+      if (!in_storage) {
+        StrCat(token::kDot, "bits", GetBitsArgs(field), token::kCloseParen);
+      }
+      return;
+    }
     StrCat(GetNamedDeclAsString(member));
   }
+}
+
+bool Converter::IsPackedBitField(const clang::FieldDecl *field) const {
+  auto *record = field->getParent();
+  return field->isBitField() && EmitsReprCForRecords() && !record->isUnion() &&
+         IsUserDefinedDecl(record);
+}
+
+BitStorage Converter::GetBitStorage(const clang::FieldDecl *field) const {
+  auto offset = GetFieldByteOffset(field);
+  for (auto &storage : GetBitStorages(field->getParent())) {
+    if (storage.offset <= offset && offset < storage.offset + storage.size) {
+      return storage;
+    }
+  }
+  llvm_unreachable("bit-field without storage");
+}
+
+std::string Converter::GetBitsArgs(const clang::FieldDecl *field) {
+  auto offset = ctx_.getFieldOffset(field) - GetBitStorage(field).offset * 8;
+  return std::format("::<{}>({}, {}", GetUnsafeTypeAsString(field->getType()),
+                     offset, field->getBitWidthValue());
+}
+
+std::string Converter::WriteBitFieldOf(const std::string &receiver,
+                                       const clang::FieldDecl *field,
+                                       const std::string &value) {
+  return std::format("(*{}).{}.set_bits{}, {});", receiver,
+                     GetBitStorage(field).name, GetBitsArgs(field), value);
+}
+
+std::string Converter::ReadBitField(const clang::Expr *expr,
+                                    const std::string &object) {
+  auto *field = GetPackedBitField(expr);
+  return field ? std::format("{}.bits{})", object, GetBitsArgs(field)) : object;
+}
+
+std::string Converter::WriteBitField(const clang::Expr *expr,
+                                     const std::string &object,
+                                     const std::string &value) {
+  auto *field = GetPackedBitField(expr);
+  return field
+             ? std::format("{}.set_bits{}, {});", object, GetBitsArgs(field),
+                           value)
+             : std::format("{} = {};", object, TruncateToBitField(expr, value));
 }
 
 bool Converter::DeferTemporaries(const clang::Expr *call,
@@ -6182,14 +6275,54 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
   }
   StrCat(GetUnsafeTypeAsString(qual_type));
   PushBrace brace(*this);
+  unsigned i = 0;
+  ConvertFieldValues(record, [&](const clang::FieldDecl *) {
+    return i < expr->getNumInits() ? expr->getInit(i++) : nullptr;
+  });
+}
+
+void Converter::ConvertFieldValues(
+    const clang::RecordDecl *record,
+    llvm::function_ref<clang::Expr *(const clang::FieldDecl *)> get_init) {
   if (HasEmptyField(record)) {
     StrCat("__empty: 0,");
   }
-  unsigned i = 0;
+  auto storages = GetPackedBitStorages(record);
+  auto emit_storage = [&](const clang::FieldDecl *before) {
+    for (const auto &storage : storages) {
+      if (storage.before == before) {
+        StrCat(std::format("{}: [0u8; {}]", storage.name, storage.size));
+        return true;
+      }
+    }
+    return false;
+  };
+  bool in_storage = false;
   for (const auto *field : GetAllFields(record)) {
+    bool packed = IsPackedBitField(field);
+    if (in_storage && !packed) {
+      StrCat(token::kComma);
+      in_storage = false;
+    }
+    in_storage |= emit_storage(field);
+    if (packed) {
+      StrCat(token::kDot, "with_bits", GetBitsArgs(field), token::kComma);
+      ConvertFieldInit(field, get_init(field));
+      StrCat(token::kCloseParen);
+      continue;
+    }
+    if (in_storage) {
+      StrCat(token::kComma);
+      in_storage = false;
+    }
     StrCat(GetNamedDeclAsString(field), token::kColon);
-    ConvertFieldInit(field,
-                     i < expr->getNumInits() ? expr->getInit(i++) : nullptr);
+    ConvertFieldInit(field, get_init(field));
+    StrCat(token::kComma);
+  }
+  if (in_storage) {
+    StrCat(token::kComma);
+  }
+  if (emit_storage(nullptr)) {
     StrCat(token::kComma);
   }
 }
@@ -6699,11 +6832,35 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
     }));
   }
   unsigned index = 0;
+  auto storages = GetPackedBitStorages(record);
+  auto clear_storage = [&](const clang::FieldDecl *before) {
+    for (const auto &storage : storages) {
+      if (storage.before == before) {
+        StrCat(std::format("({}).write([0; {}]);",
+                           GetFieldReceiver(receiver, storage.name),
+                           storage.size));
+      }
+    }
+  };
   for (const auto *field : GetAllFields(record)) {
     assert(index < list->getNumInits());
+    clear_storage(field);
+    if (field->isBitField()) {
+      std::string value;
+      {
+        Buffer buf(*this);
+        PushExprKind push(*this, ExprKind::RValue);
+        ConvertFieldInit(field,
+                         const_cast<clang::Expr *>(list->getInit(index++)));
+        value = std::move(buf).str();
+      }
+      StrCat(WriteBitFieldOf(std::string(receiver), field, value));
+      continue;
+    }
     element(field->getType(), list->getInit(index++),
             GetFieldReceiver(receiver, GetNamedDeclAsString(field)));
   }
+  clear_storage(nullptr);
 }
 
 void Converter::ConvertArrayConstructIntoStorage(clang::CXXConstructExpr *expr,
@@ -8532,14 +8689,9 @@ void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
       clang::cast<clang::CXXConstructorDecl>(ctor->getDefinition());
   StrCat(GetRecordName(decl));
   PushBrace brace(*this);
-  if (HasEmptyField(decl)) {
-    StrCat("__empty: 0,");
-  }
-  for (const auto *field : GetAllFields(decl)) {
-    StrCat(GetNamedDeclAsString(field), token::kColon);
-    ConvertFieldInit(field, GetFieldInitializer(definition, field));
-    StrCat(token::kComma);
-  }
+  ConvertFieldValues(decl, [&](const clang::FieldDecl *field) {
+    return GetFieldInitializer(definition, field);
+  });
 }
 
 std::vector<const char *>
@@ -8565,7 +8717,7 @@ void Converter::ConvertFieldInit(const clang::FieldDecl *field,
                                  clang::Expr *init) {
   if (!init) {
     StrCat(GetDefaultAsString(field->getType()));
-  } else if (IsTruncatedBitField(ctx_, field) &&
+  } else if (IsTruncatedBitField(ctx_, field) && !IsPackedBitField(field) &&
              !FitsBitField(ctx_, field, init)) {
     std::string value;
     {

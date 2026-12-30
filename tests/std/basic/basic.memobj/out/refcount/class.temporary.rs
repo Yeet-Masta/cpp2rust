@@ -1833,6 +1833,7 @@ pub fn test_75() {
 #[byte_size(4)]
 pub struct p6_1_converted_initializer_Bits {
     #[offset(0)]
+    #[bits(0, 4)]
     pub field: i32,
 }
 pub fn test_76() {

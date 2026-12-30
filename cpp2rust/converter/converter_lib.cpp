@@ -977,8 +977,56 @@ std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl) {
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
     fields = GetBaseFields(cxx);
   }
-  fields.insert(fields.end(), decl->field_begin(), decl->field_end());
+  // Unnamed bit-fields are only padding.
+  llvm::copy_if(decl->fields(), std::back_inserter(fields),
+                [](auto *field) { return !field->isUnnamedBitField(); });
   return fields;
+}
+
+std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
+  std::vector<BitStorage> storages;
+  if (decl->isUnion()) {
+    return storages;
+  }
+  auto &ctx = decl->getASTContext();
+  const auto &layout = ctx.getASTRecordLayout(decl);
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  // The end of the previous field, in bits.
+  uint64_t end =
+      cxx && HasVPtr(cxx) ? ctx.getTypeSize(ctx.VoidPtrTy) : uint64_t{0};
+  if (cxx) {
+    for (auto *base : GetBaseFields(cxx)) {
+      end = std::max(end, GetFieldByteOffset(base) * 8 +
+                              ctx.getTypeSize(base->getType()));
+    }
+  }
+  BitStorage *open = nullptr;
+  for (auto *field : decl->fields()) {
+    uint64_t offset = layout.getFieldOffset(field->getFieldIndex());
+    if (!field->isBitField()) {
+      if (open) {
+        // Up to the field, as its alignment may be smaller than the padding.
+        open->size = offset / 8 - open->offset;
+        if (!open->before) {
+          open->before = field;
+        }
+        open = nullptr;
+      }
+      end = offset + ctx.getTypeSize(field->getType());
+      continue;
+    }
+    if (!open) {
+      open = &storages.emplace_back(
+          BitStorage{std::format("__bits{}", storages.size()),
+                     std::min(end, offset) / 8, 0, nullptr});
+    }
+    if (!open->before && !field->isUnnamedBitField()) {
+      open->before = field;
+    }
+    open->size =
+        llvm::divideCeil(offset + field->getBitWidthValue(), 8) - open->offset;
+  }
+  return storages;
 }
 
 // Whether objects of a type have the bases of a class with virtual bases more
@@ -1138,6 +1186,16 @@ const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {
     return shadow;
   }
   return member;
+}
+
+clang::MemberExpr *GetMemberExpr(clang::Expr *expr) {
+  expr = expr->IgnoreParens();
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr);
+  if (auto *binding =
+          ref ? clang::dyn_cast<clang::BindingDecl>(ref->getDecl()) : nullptr) {
+    return GetMemberExpr(binding->getBinding());
+  }
+  return clang::dyn_cast<clang::MemberExpr>(expr);
 }
 
 bool IsTruncatedBitField(const clang::ASTContext &ctx,

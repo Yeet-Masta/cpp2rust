@@ -13,16 +13,22 @@ use std::rc::{Rc, Weak};
 #[byte_size(16)]
 pub struct Bits {
     #[offset(0)]
+    #[bits(0, 3)]
     pub a: u32,
     #[offset(0)]
+    #[bits(3, 5)]
     pub b: i32,
     #[offset(1)]
+    #[bits(8, 1)]
     pub c: bool,
     #[offset(1)]
+    #[bits(9, 40)]
     pub d: u64,
     #[offset(6)]
+    #[bits(49, 4)]
     pub e: u8,
     #[offset(6)]
+    #[bits(53, 3)]
     pub f: i8,
     #[offset(8)]
     pub g: i32,
@@ -34,14 +40,20 @@ pub struct Bits {
 #[byte_size(4)]
 pub struct Init {
     #[offset(0)]
+    #[bits(0, 3)]
     pub a: u32,
     #[offset(0)]
+    #[bits(3, 4)]
     pub b: i32,
 }
 impl Init {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
-        field!(this, a).write(((x as u32) & 0x7));
-        field!(this, b).write((((9) << 28) >> 28));
+        match ({ ((x as u32) & 0x7) }, &(this)) {
+            (__value, __object) => __object.with_mut(|__s| __s.a = __value),
+        };
+        match ({ (((9) << 28) >> 28) }, &(this)) {
+            (__value, __object) => __object.with_mut(|__s| __s.b = __value),
+        };
     }
 }
 thread_local!(
@@ -60,14 +72,26 @@ fn main_0() -> i32 {
     let mut nine: i32 = 9;
     let b: Value<Bits> = Rc::new(RefCell::new(<Bits>::default()));
     {
-        match ({ (nine as u32) }, { field_ptr!(b.as_pointer(), a) }) {
+        match ({ (nine as u32) }, { b.as_pointer() }) {
             (__tmp_0, __tmp_1) => __tmp_1.with_mut(|__tmp_1| {
-                (*__tmp_1) = ((__tmp_0) & 0x7);
+                (*__tmp_1).a = ((__tmp_0) & 0x7);
             }),
         }
     };
-    (*b.borrow_mut()).b = -3_i32;
-    (*b.borrow_mut()).c = true;
+    {
+        match ({ -3_i32 }, { b.as_pointer() }) {
+            (__tmp_2, __tmp_3) => __tmp_3.with_mut(|__tmp_3| {
+                (*__tmp_3).b = (((__tmp_2) << 27) >> 27);
+            }),
+        }
+    };
+    {
+        match ({ true }, { b.as_pointer() }) {
+            (__tmp_4, __tmp_5) => __tmp_5.with_mut(|__tmp_5| {
+                (*__tmp_5).c = __tmp_4;
+            }),
+        }
+    };
     printf!(
         b"%d %d %d\n",
         ({ (*b.borrow()).a } as i32),
@@ -75,17 +99,17 @@ fn main_0() -> i32 {
         ({ (*b.borrow()).c } as i32)
     );
     let mut r: i32 = (({
-        match ({ 15_u32 }, { field_ptr!(b.as_pointer(), a) }) {
-            (__tmp_2, __tmp_3) => __tmp_3.with_mut(|__tmp_3| {
-                (*__tmp_3) = ((__tmp_2) & 0x7);
-                (*__tmp_3)
+        match ({ 15_u32 }, { b.as_pointer() }) {
+            (__tmp_6, __tmp_7) => __tmp_7.with_mut(|__tmp_7| {
+                (*__tmp_7).a = ((__tmp_6) & 0x7);
+                (*__tmp_7).a
             }),
         }
     }) as i32);
     {
-        match ({ 17 }, { field_ptr!(b.as_pointer(), b) }) {
-            (__tmp_4, __tmp_5) => __tmp_5.with_mut(|__tmp_5| {
-                (*__tmp_5) = (((__tmp_4) << 27) >> 27);
+        match ({ 17 }, { b.as_pointer() }) {
+            (__tmp_8, __tmp_9) => __tmp_9.with_mut(|__tmp_9| {
+                (*__tmp_9).b = (((__tmp_8) << 27) >> 27);
             }),
         }
     };
@@ -93,17 +117,17 @@ fn main_0() -> i32 {
         (*b.borrow()).b
     });
     {
-        match ({}, { field_ptr!(b.as_pointer(), a) }) {
-            (_, __tmp_6) => __tmp_6.with_mut(|__tmp_6| {
-                (*__tmp_6) = (((*__tmp_6).wrapping_add(1)) & 0x7);
+        match ({}, { b.as_pointer() }) {
+            (_, __tmp_10) => __tmp_10.with_mut(|__tmp_10| {
+                (*__tmp_10).a = (((*__tmp_10).a.wrapping_add(1)) & 0x7);
             }),
         }
     };
     printf!(b"%d ", ({ (*b.borrow()).a } as i32));
     {
-        match ({}, { field_ptr!(b.as_pointer(), a) }) {
-            (_, __tmp_7) => __tmp_7.with_mut(|__tmp_7| {
-                (*__tmp_7) = (((*__tmp_7).wrapping_sub(1)) & 0x7);
+        match ({}, { b.as_pointer() }) {
+            (_, __tmp_11) => __tmp_11.with_mut(|__tmp_11| {
+                (*__tmp_11).a = (((*__tmp_11).a.wrapping_sub(1)) & 0x7);
             }),
         }
     };
@@ -111,10 +135,10 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d ",
         {
-            match ({}, { field_ptr!(b.as_pointer(), a) }) {
-                (_, __tmp_8) => __tmp_8.with_mut(|__tmp_8| {
-                    let __old = (*__tmp_8);
-                    (*__tmp_8) = (((*__tmp_8).wrapping_add(1)) & 0x7);
+            match ({}, { b.as_pointer() }) {
+                (_, __tmp_12) => __tmp_12.with_mut(|__tmp_12| {
+                    let __old = (*__tmp_12).a;
+                    (*__tmp_12).a = (((*__tmp_12).a.wrapping_add(1)) & 0x7);
                     __old
                 }),
             }
@@ -124,61 +148,67 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         ({
-            match ({}, { field_ptr!(b.as_pointer(), a) }) {
-                (_, __tmp_9) => __tmp_9.with_mut(|__tmp_9| {
-                    (*__tmp_9) = (((*__tmp_9).wrapping_add(1)) & 0x7);
-                    (*__tmp_9)
+            match ({}, { b.as_pointer() }) {
+                (_, __tmp_13) => __tmp_13.with_mut(|__tmp_13| {
+                    (*__tmp_13).a = (((*__tmp_13).a.wrapping_add(1)) & 0x7);
+                    (*__tmp_13).a
                 }),
             }
         } as i32)
     );
     {
-        match ({ 13 }, { field_ptr!(b.as_pointer(), a) }) {
-            (__tmp_10, __tmp_11) => __tmp_11.with_mut(|__tmp_11| {
-                (*__tmp_11) = (((((*__tmp_11) as i32) + __tmp_10) as u32) & 0x7);
-            }),
-        }
-    };
-    {
-        match ({ 3 }, { field_ptr!(b.as_pointer(), b) }) {
-            (__tmp_12, __tmp_13) => __tmp_13.with_mut(|__tmp_13| {
-                (*__tmp_13) = ((((*__tmp_13) * __tmp_12) << 27) >> 27);
-            }),
-        }
-    };
-    {
-        match ({ !0_u64 }, { field_ptr!(b.as_pointer(), d) }) {
+        match ({ 13 }, { b.as_pointer() }) {
             (__tmp_14, __tmp_15) => __tmp_15.with_mut(|__tmp_15| {
-                (*__tmp_15) = ((__tmp_14) & 0xffffffffff);
+                (*__tmp_15).a = (((((*__tmp_15).a as i32) + __tmp_14) as u32) & 0x7);
             }),
         }
     };
     {
-        match ({ 2_u64 }, { field_ptr!(b.as_pointer(), d) }) {
+        match ({ 3 }, { b.as_pointer() }) {
             (__tmp_16, __tmp_17) => __tmp_17.with_mut(|__tmp_17| {
-                (*__tmp_17) = (((*__tmp_17).wrapping_add(__tmp_16)) & 0xffffffffff);
+                (*__tmp_17).b = ((((*__tmp_17).b * __tmp_16) << 27) >> 27);
             }),
         }
     };
     {
-        match ({ 255_u8 }, { field_ptr!(b.as_pointer(), e) }) {
+        match ({ !0_u64 }, { b.as_pointer() }) {
             (__tmp_18, __tmp_19) => __tmp_19.with_mut(|__tmp_19| {
-                (*__tmp_19) = ((__tmp_18) & 0xf);
+                (*__tmp_19).d = ((__tmp_18) & 0xffffffffff);
             }),
         }
     };
     {
-        match ({ 1 }, { field_ptr!(b.as_pointer(), e) }) {
+        match ({ 2_u64 }, { b.as_pointer() }) {
             (__tmp_20, __tmp_21) => __tmp_21.with_mut(|__tmp_21| {
-                (*__tmp_21) = (((((*__tmp_21) as i32) << __tmp_20) as u8) & 0xf);
+                (*__tmp_21).d = (((*__tmp_21).d.wrapping_add(__tmp_20)) & 0xffffffffff);
             }),
         }
     };
-    (*b.borrow_mut()).f = 3_i8;
     {
-        match ({}, { field_ptr!(b.as_pointer(), f) }) {
-            (_, __tmp_22) => __tmp_22.with_mut(|__tmp_22| {
-                (*__tmp_22) = ((((*__tmp_22).wrapping_add(1)) << 5) >> 5);
+        match ({ 255_u8 }, { b.as_pointer() }) {
+            (__tmp_22, __tmp_23) => __tmp_23.with_mut(|__tmp_23| {
+                (*__tmp_23).e = ((__tmp_22) & 0xf);
+            }),
+        }
+    };
+    {
+        match ({ 1 }, { b.as_pointer() }) {
+            (__tmp_24, __tmp_25) => __tmp_25.with_mut(|__tmp_25| {
+                (*__tmp_25).e = (((((*__tmp_25).e as i32) << __tmp_24) as u8) & 0xf);
+            }),
+        }
+    };
+    {
+        match ({ 3_i8 }, { b.as_pointer() }) {
+            (__tmp_26, __tmp_27) => __tmp_27.with_mut(|__tmp_27| {
+                (*__tmp_27).f = (((__tmp_26) << 5) >> 5);
+            }),
+        }
+    };
+    {
+        match ({}, { b.as_pointer() }) {
+            (_, __tmp_28) => __tmp_28.with_mut(|__tmp_28| {
+                (*__tmp_28).f = ((((*__tmp_28).f.wrapping_add(1)) << 5) >> 5);
             }),
         }
     };
@@ -195,35 +225,39 @@ fn main_0() -> i32 {
         match (
             {
                 ({
-                    field!(p, b).write(12);
-                    p.with(|__s| __s.b)
+                    match ({ 12 }, &(p)) {
+                        (__tmp_29, __tmp_30) => __tmp_30.with_mut(|__tmp_30| {
+                            (*__tmp_30).b = (((__tmp_29) << 27) >> 27);
+                            (*__tmp_30).b
+                        }),
+                    }
                 } as u32)
             },
-            { field_ptr!(p, a) },
+            &(p),
         ) {
-            (__tmp_23, __tmp_24) => __tmp_24.with_mut(|__tmp_24| {
-                (*__tmp_24) = ((__tmp_23) & 0x7);
+            (__tmp_31, __tmp_32) => __tmp_32.with_mut(|__tmp_32| {
+                (*__tmp_32).a = ((__tmp_31) & 0x7);
             }),
         }
     };
     {
-        match ({ 5 }, { field_ptr!(p, a) }) {
-            (__tmp_25, __tmp_26) => __tmp_26.with_mut(|__tmp_26| {
-                (*__tmp_26) = (((((*__tmp_26) as i32) ^ __tmp_25) as u32) & 0x7);
+        match ({ 5 }, &(p)) {
+            (__tmp_33, __tmp_34) => __tmp_34.with_mut(|__tmp_34| {
+                (*__tmp_34).a = (((((*__tmp_34).a as i32) ^ __tmp_33) as u32) & 0x7);
             }),
         }
     };
     {
-        match ({}, { field_ptr!(p, b) }) {
-            (_, __tmp_27) => __tmp_27.with_mut(|__tmp_27| {
-                (*__tmp_27) = ((((*__tmp_27).wrapping_sub(1)) << 27) >> 27);
+        match ({}, &(p)) {
+            (_, __tmp_35) => __tmp_35.with_mut(|__tmp_35| {
+                (*__tmp_35).b = ((((*__tmp_35).b.wrapping_sub(1)) << 27) >> 27);
             }),
         }
     };
     {
-        match ({}, { field_ptr!(p, b) }) {
-            (_, __tmp_28) => __tmp_28.with_mut(|__tmp_28| {
-                (*__tmp_28) = ((((*__tmp_28).wrapping_sub(1)) << 27) >> 27);
+        match ({}, &(p)) {
+            (_, __tmp_36) => __tmp_36.with_mut(|__tmp_36| {
+                (*__tmp_36).b = ((((*__tmp_36).b.wrapping_sub(1)) << 27) >> 27);
             }),
         }
     };
@@ -243,8 +277,8 @@ fn main_0() -> i32 {
     };
     {
         match ({ 6 }, &mut (i.a)) {
-            (__tmp_29, __tmp_30) => {
-                (*__tmp_30) = (((((*__tmp_30) as i32) - __tmp_29) as u32) & 0x7);
+            (__tmp_37, __tmp_38) => {
+                (*__tmp_38) = (((((*__tmp_38) as i32) - __tmp_37) as u32) & 0x7);
             }
         }
     };
@@ -266,37 +300,28 @@ fn main_0() -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(0));
     {
         match ({ 12_u32 }, {
-            field_ptr!(
-                ({ side_1(LvalueRef::bind(n.as_pointer()),) }).as_pointer(),
-                a
-            )
+            ({ side_1(LvalueRef::bind(n.as_pointer())) }).as_pointer()
         }) {
-            (__tmp_31, __tmp_32) => __tmp_32.with_mut(|__tmp_32| {
-                (*__tmp_32) = ((__tmp_31) & 0x7);
+            (__tmp_39, __tmp_40) => __tmp_40.with_mut(|__tmp_40| {
+                (*__tmp_40).a = ((__tmp_39) & 0x7);
             }),
         }
     };
     {
         match ({}, {
-            field_ptr!(
-                ({ side_1(LvalueRef::bind(n.as_pointer()),) }).as_pointer(),
-                a
-            )
+            ({ side_1(LvalueRef::bind(n.as_pointer())) }).as_pointer()
         }) {
-            (_, __tmp_33) => __tmp_33.with_mut(|__tmp_33| {
-                (*__tmp_33) = (((*__tmp_33).wrapping_add(1)) & 0x7);
+            (_, __tmp_41) => __tmp_41.with_mut(|__tmp_41| {
+                (*__tmp_41).a = (((*__tmp_41).a.wrapping_add(1)) & 0x7);
             }),
         }
     };
     {
         match ({ 8 }, {
-            field_ptr!(
-                ({ side_1(LvalueRef::bind(n.as_pointer()),) }).as_pointer(),
-                a
-            )
+            ({ side_1(LvalueRef::bind(n.as_pointer())) }).as_pointer()
         }) {
-            (__tmp_34, __tmp_35) => __tmp_35.with_mut(|__tmp_35| {
-                (*__tmp_35) = (((((*__tmp_35) as i32) | __tmp_34) as u32) & 0x7);
+            (__tmp_42, __tmp_43) => __tmp_43.with_mut(|__tmp_43| {
+                (*__tmp_43).a = (((((*__tmp_43).a as i32) | __tmp_42) as u32) & 0x7);
             }),
         }
     };
@@ -305,15 +330,21 @@ fn main_0() -> i32 {
         (*n.borrow()),
         ({ glob_0.with(|rc| *rc.borrow()).a } as i32)
     );
-    (*b.borrow_mut()).a = 6_u32;
+    {
+        match ({ 6_u32 }, { b.as_pointer() }) {
+            (__tmp_44, __tmp_45) => __tmp_45.with_mut(|__tmp_45| {
+                (*__tmp_45).a = ((__tmp_44) & 0x7);
+            }),
+        }
+    };
     'loop_: while ({ (*b.borrow()).a } != 0) {
         'for_body: {
             printf!(b"%d", ({ (*b.borrow()).a } as i32));
         }
         {
-            match ({}, { field_ptr!(b.as_pointer(), a) }) {
-                (_, __tmp_36) => __tmp_36.with_mut(|__tmp_36| {
-                    (*__tmp_36) = (((*__tmp_36).wrapping_add(1)) & 0x7);
+            match ({}, { b.as_pointer() }) {
+                (_, __tmp_46) => __tmp_46.with_mut(|__tmp_46| {
+                    (*__tmp_46).a = (((*__tmp_46).a.wrapping_add(1)) & 0x7);
                 }),
             }
         };

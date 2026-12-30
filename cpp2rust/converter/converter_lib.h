@@ -111,6 +111,20 @@ clang::FieldDecl *GetBaseField(const clang::CXXRecordDecl *decl,
 // the order of their construction.
 std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl);
 
+// The bytes of adjacent bit-fields, and of the padding between them.
+struct BitStorage {
+  std::string name;
+  // In bytes, in the record.
+  uint64_t offset;
+  uint64_t size;
+  // The first bit-field with a name, or the field that follows if none has one,
+  // or null.
+  const clang::FieldDecl *before;
+};
+
+// The storage of the bit-fields of a struct, in order.
+std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl);
+
 // The offset of a field, which may hold a base, in the C++ layout of its class.
 uint64_t GetFieldByteOffset(const clang::FieldDecl *field);
 
@@ -193,6 +207,9 @@ bool IsUnsignedArithOp(const clang::BinaryOperator *expr);
 
 // The type of the value of an _Atomic type, or type itself.
 clang::QualType GetAtomicValueType(clang::QualType type);
+
+// The member that expr is, or that it names if it is a structured binding.
+clang::MemberExpr *GetMemberExpr(clang::Expr *expr);
 
 // Whether field is a bit-field with fewer bits than its type, whose translation
 // is a field of the type.

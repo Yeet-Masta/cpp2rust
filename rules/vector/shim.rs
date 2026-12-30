@@ -3478,7 +3478,101 @@ impl<T: 'static> FnPtrArg for Vec<T> {
     }
 }
 
-crate::constructor::impl_move_by_take!(<T> Vec<T>);
+// Only strings are of type Vec, which has the null character, also once moved
+// from.
+fn take_string<T: Default>(string: &mut Vec<T>) -> Vec<T> {
+    std::mem::replace(string, vec![T::default()])
+}
+
+impl<T: Default + ByteRepr> Constructor<(RvalueRef<Self>,)> for Vec<T> {
+    fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+        let value = src.as_pointer().with_mut(take_string);
+        this.write(value);
+    }
+}
+
+impl<T: Default + ByteRepr> crate::MoveAssignable for Vec<T> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        let value = src.as_pointer().with_mut(take_string);
+        this.as_pointer().write(value);
+        this
+    }
+}
+
+impl<T: Default> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Vec<T> {
+    unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+        unsafe { std::ptr::write(this, take_string(&mut *src.as_ptr())) }
+    }
+}
+
+impl<T: Default> crate::MoveAssignableUnsafe for Vec<T> {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe {
+            let value = take_string(&mut *src.as_ptr());
+            *this.as_ptr() = value;
+        }
+        this
+    }
+}
+
+impl<T: ByteRepr> crate::Swappable for Vec<T> {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        this.as_pointer()
+            .swap_with(&other.as_pointer(), |p| p.with_mut(std::mem::take));
+    }
+}
+
+impl<T> crate::SwappableUnsafe for Vec<T> {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+    }
+}
+
+impl<T> AssignableFrom<RvalueRef<Self>> for Vec<T>
+where
+    Self: crate::MoveAssignable + ByteRepr,
+{
+    fn assign_from(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        crate::MoveAssignable::move_assign(this, src)
+    }
+}
+
+impl<T> AssignableFromUnsafe<RvalueRefUnsafe<Self>> for Vec<T>
+where
+    Self: crate::MoveAssignableUnsafe,
+{
+    unsafe fn assign_from(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe { crate::MoveAssignableUnsafe::move_assign(this, src) }
+    }
+}
+
+impl<T, M: crate::Cv<Object = Self>> AssignableFrom<LvalueRef<M>> for Vec<T>
+where
+    Self: CopyAssignable + ByteRepr,
+{
+    fn assign_from(this: LvalueRef<Self>, src: LvalueRef<M>) -> LvalueRef<Self> {
+        CopyAssignable::copy_assign(this, LvalueRef::bind(src.const_cast()))
+    }
+}
+
+impl<T, M: crate::CvUnsafe<Object = Self>> AssignableFromUnsafe<LvalueRefUnsafe<M>> for Vec<T>
+where
+    Self: CopyAssignableUnsafe,
+{
+    unsafe fn assign_from(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<M>,
+    ) -> LvalueRefUnsafe<Self> {
+        let src = LvalueRefUnsafe::bind(src.as_ptr().cast::<Self>().cast_const());
+        unsafe { CopyAssignableUnsafe::copy_assign(this, src) }
+    }
+}
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<T: ByteRepr> crate::Destructible for Vec<T> {
@@ -3499,7 +3593,7 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
     }
 }
 
-impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
+impl<T: CopyConstructible + ZeroInitialization + ByteRepr + Default> CopyAssignable for Vec<T> {
     fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         this.as_pointer().write(T::copied_elems(&src.as_pointer()));
         this
@@ -3522,7 +3616,7 @@ impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>
     }
 }
 
-impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
+impl<T: CopyConstructibleUnsafe + Default> CopyAssignableUnsafe for Vec<T> {
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,

@@ -6,6 +6,9 @@ extern crate self as libcc2rs;
 mod reinterpret;
 pub use reinterpret::ByteRepr;
 
+mod bit_field;
+pub use bit_field::{BitField, BitStorage};
+
 mod rc;
 pub use rc::*;
 

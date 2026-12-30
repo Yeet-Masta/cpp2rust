@@ -928,6 +928,10 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
     }
   }
   StrCat(std::format("#[offset({})]", offset));
+  if (decl->isBitField()) {
+    StrCat(std::format("#[bits({}, {})]", ctx_.getFieldOffset(decl),
+                       decl->getBitWidthValue()));
+  }
   // Only arithmetic types have the same size in Rust as in C.
   auto type = decl->getType().getCanonicalType();
   if (!type->isIntegerType() &&
@@ -2141,6 +2145,14 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
   }
   StrCat(str);
   SetValueFreshness(type);
+}
+
+std::string ConverterRefCount::WriteBitFieldOf(const std::string &receiver,
+                                               const clang::FieldDecl *field,
+                                               const std::string &value) {
+  return std::format("match ({{ {} }}, &({})) {{ (__value, __object) => "
+                     "__object.with_mut(|__s| __s.{} = __value) }};",
+                     value, receiver, GetNamedDeclAsString(field));
 }
 
 std::string ConverterRefCount::ConvertRecordPtr(clang::MemberExpr *expr) {

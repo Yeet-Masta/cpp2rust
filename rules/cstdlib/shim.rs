@@ -242,6 +242,10 @@ pub struct DivResult<T> {
 mod tests {
     use super::*;
 
+    // The tests that use errno, which is that of the program's main thread, run
+    // one at a time.
+    static ERRNO: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     fn parse(s: &str, base: u32) -> (Option<u64>, bool, usize) {
         let parsed = parse_integer(s.as_bytes(), base);
         (parsed.magnitude, parsed.negative, parsed.len)
@@ -270,6 +274,7 @@ mod tests {
 
     #[test]
     fn limits() {
+        let _errno = ERRNO.lock();
         let end = Ptr::<Ptr<i8>>::null;
         let long = |s: &'static [u8]| c_strtol(Ptr::<i8>::from_string_literal(s), end(), 10);
         let ulong = |s: &'static [u8]| c_strtoul(Ptr::<i8>::from_string_literal(s), end(), 10);
@@ -285,6 +290,7 @@ mod tests {
 
     #[test]
     fn floats() {
+        let _errno = ERRNO.lock();
         let parse = |text: &'static [u8]| {
             let s = Ptr::<u8>::from_string_literal(text).reinterpret_cast::<i8>();
             let end = std::rc::Rc::new(std::cell::RefCell::new(Ptr::null()));

@@ -335,8 +335,12 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
                 .iter()
                 .any(|attr| attr.path().is_ident("not_assigned"))
         })
-        .map(|(member, _)| member)
         .collect();
+    let bit_fields: Vec<_> = members
+        .iter()
+        .map(|(_, field)| crate::record::is_bit_field(field))
+        .collect();
+    let members: Vec<_> = members.into_iter().map(|(member, _)| member).collect();
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";
@@ -392,6 +396,21 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
             quote!(::libcc2rs::LvalueRef),
         )
     };
+    let assignments = members.iter().zip(bit_fields).map(|(member, bit_field)| {
+        if bit_field {
+            return quote! {{
+                let value = src.with(|src| src.#member);
+                this.as_pointer().with_mut(|this| this.#member = value);
+            }};
+        }
+        quote! {
+            #tr::#method(
+                ::libcc2rs::ReferenceBinding::bind_lvalue(
+                    ::libcc2rs::field_ptr!(this.as_pointer(), #member)),
+                #marker::bind(::libcc2rs::field_ptr!(src, #member)),
+            );
+        }
+    });
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
             fn #method(
@@ -399,10 +418,7 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
                 src: #src_ty,
             ) -> ::libcc2rs::LvalueRef<Self> {
                 let src = src.const_cast();
-                #(#tr::#method(
-                    ::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
-                    #marker::bind(::libcc2rs::field_ptr!(src, #members)),
-                );)*
+                #(#assignments)*
                 this
             }
         }

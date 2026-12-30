@@ -915,6 +915,47 @@ public:
                  std::string_view right,
                  llvm::function_ref<std::string(const std::string &)> get_body);
 
+  // The bit-fields of a struct with the layout of C++ are packed in arrays of
+  // bytes.
+  bool IsPackedBitField(const clang::FieldDecl *field) const;
+
+  std::vector<BitStorage>
+  GetPackedBitStorages(const clang::RecordDecl *decl) const {
+    return EmitsReprCForRecords() ? GetBitStorages(decl)
+                                  : std::vector<BitStorage>{};
+  }
+
+  // The bit-field that expr designates, if packed.
+  const clang::FieldDecl *GetPackedBitField(const clang::Expr *expr) const {
+    auto *field = expr->getSourceBitField();
+    return field && IsPackedBitField(field) ? field : nullptr;
+  }
+
+  BitStorage GetBitStorage(const clang::FieldDecl *field) const;
+
+  // The type and first arguments of a method of BitStorage for a bit-field.
+  std::string GetBitsArgs(const clang::FieldDecl *field);
+
+  // Reads, or writes, a bit-field of an object, or of storage if packed.
+  std::string ReadBitField(const clang::Expr *expr, const std::string &object);
+  std::string WriteBitField(const clang::Expr *expr, const std::string &object,
+                            const std::string &value);
+
+  // The values of the fields of record in a struct expression.
+  void ConvertFieldValues(
+      const clang::RecordDecl *record,
+      llvm::function_ref<clang::Expr *(const clang::FieldDecl *)> get_init);
+
+  // Initializes the bit-field of the object that the receiver points to.
+  virtual std::string WriteBitFieldOf(const std::string &receiver,
+                                      const clang::FieldDecl *field,
+                                      const std::string &value);
+
+  // The pointer to the object that a member is of.
+  virtual std::string ConvertRecordPtr(clang::MemberExpr *) {
+    llvm_unreachable("fields are borrowed in the unsafe model");
+  }
+
   const clang::FieldDecl *GetTruncatedBitField(const clang::Expr *expr) const {
     auto *field = expr->getSourceBitField();
     return field && IsTruncatedBitField(ctx_, field) ? field : nullptr;
@@ -928,6 +969,9 @@ public:
                                  std::string value) const;
 
   bool ConvertBitFieldIncAndDec(clang::UnaryOperator *expr);
+
+  // Whether the next packed bit-field is converted to its storage.
+  bool converts_bit_storage_ = false;
 
   virtual bool ConvertIncAndDec(clang::UnaryOperator *expr);
 

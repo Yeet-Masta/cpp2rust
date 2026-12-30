@@ -190,7 +190,7 @@ pub fn goto(_input: TokenStream) -> TokenStream {
 // differs from the byte_size() of their type (e.g., arrays and pointers).
 // Over-aligned structs also give their alignment in C, as #[byte_align(64)].
 
-#[proc_macro_derive(ByteRepr, attributes(offset, byte_size, byte_align))]
+#[proc_macro_derive(ByteRepr, attributes(offset, bits, byte_size, byte_align))]
 pub fn derive_byte_repr(input: TokenStream) -> TokenStream {
     byte_repr::expand(input)
 }
@@ -229,7 +229,7 @@ pub fn derive_record(input: TokenStream) -> TokenStream {
 // The derives of every translated C++ class: Record, ByteRepr,
 // ZeroInitialization and FnPtrArg, with their attributes.
 
-#[proc_macro_derive(CppRecord, attributes(offset, byte_size, byte_align, array_len))]
+#[proc_macro_derive(CppRecord, attributes(offset, bits, byte_size, byte_align, array_len))]
 pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
     let mut impls = record::expand(input.clone());
     impls.extend(byte_repr::expand(input.clone()));

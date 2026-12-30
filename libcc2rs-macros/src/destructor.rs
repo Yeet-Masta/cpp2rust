@@ -11,7 +11,13 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let mut destroyed = Vec::new();
     if let syn::Data::Struct(data) = &input.data {
-        destroyed.extend(data.fields.members());
+        destroyed.extend(
+            data.fields
+                .members()
+                .zip(&data.fields)
+                .filter(|(_, field)| !crate::record::is_bit_field(field))
+                .map(|(member, _)| member),
+        );
     }
     destroyed.reverse();
     let virtual_delete = input

@@ -3,7 +3,8 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::{Attribute, Data, DeriveInput, Expr, Fields, parse_macro_input};
+use syn::punctuated::Punctuated;
+use syn::{Attribute, Data, DeriveInput, Expr, Fields, Token, parse_macro_input};
 
 fn attr_arg(attrs: &[Attribute], name: &str) -> Option<Expr> {
     attrs
@@ -41,21 +42,43 @@ pub fn expand(input: TokenStream) -> TokenStream {
         }
     });
 
-    // The bytes of each field are at its offset, and span the byte size of
-    // its type, unless given by its byte_size attribute.
-    let ranges: Vec<_> = fields
-        .iter()
-        .map(|field| {
-            let ty = &field.ty;
-            let offset = crate::record::offset(name, field);
-            let size = byte_size(&field.attrs)
-                .map(|size| quote! { #size })
-                .unwrap_or_else(|| quote! { <#ty as ::libcc2rs::ByteRepr>::byte_size() });
-            quote! { (#offset)..(#offset) + #size }
-        })
-        .collect();
-    let idents: Vec<_> = fields.iter().map(|field| &field.ident).collect();
-    let types: Vec<_> = fields.iter().map(|field| &field.ty).collect();
+    let mut to_bytes = Vec::new();
+    let mut from_bytes = Vec::new();
+    let mut assign_bytes = Vec::new();
+    for field in &fields {
+        let ident = &field.ident;
+        let ty = &field.ty;
+        // The position in the struct, and the number, of the bits of a
+        // bit-field.
+        if let Some(attr) = field.attrs.iter().find(|attr| attr.path().is_ident("bits")) {
+            let args = attr
+                .parse_args_with(Punctuated::<Expr, Token![,]>::parse_terminated)
+                .unwrap();
+            let read = quote! { ::libcc2rs::BitStorage::bits::<#ty>(buf, #args) };
+            to_bytes.push(quote! {
+                ::libcc2rs::BitStorage::set_bits::<#ty>(buf, #args, self.#ident);
+            });
+            from_bytes.push(quote! { #ident: #read, });
+            assign_bytes.push(quote! { self.#ident = #read; });
+            continue;
+        }
+        // The bytes of any other field are at its offset, and span the byte
+        // size of its type, unless given by its byte_size attribute.
+        let offset = crate::record::offset(name, field);
+        let size = byte_size(&field.attrs)
+            .map(|size| quote! { #size })
+            .unwrap_or_else(|| quote! { <#ty as ::libcc2rs::ByteRepr>::byte_size() });
+        let range = quote! { (#offset)..(#offset) + #size };
+        to_bytes.push(quote! {
+            ::libcc2rs::ByteRepr::to_bytes(&self.#ident, &mut buf[#range]);
+        });
+        from_bytes.push(quote! {
+            #ident: <#ty as ::libcc2rs::ByteRepr>::from_bytes(&buf[#range]),
+        });
+        assign_bytes.push(quote! {
+            ::libcc2rs::ByteRepr::assign_bytes(&mut self.#ident, &buf[#range]);
+        });
+    }
 
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     quote! {
@@ -69,13 +92,13 @@ pub fn expand(input: TokenStream) -> TokenStream {
 
             #[allow(unused_variables)]
             fn to_bytes(&self, buf: &mut [u8]) {
-                #(::libcc2rs::ByteRepr::to_bytes(&self.#idents, &mut buf[#ranges]);)*
+                #(#to_bytes)*
             }
 
             #[allow(unused_variables)]
             fn from_bytes(buf: &[u8]) -> Self {
                 Self {
-                    #(#idents: <#types as ::libcc2rs::ByteRepr>::from_bytes(&buf[#ranges]),)*
+                    #(#from_bytes)*
                 }
             }
 
@@ -83,7 +106,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
             // of rows don't give.
             #[allow(unused_variables)]
             fn assign_bytes(&mut self, buf: &[u8]) {
-                #(::libcc2rs::ByteRepr::assign_bytes(&mut self.#idents, &buf[#ranges]);)*
+                #(#assign_bytes)*
             }
         }
     }

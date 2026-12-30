@@ -328,17 +328,18 @@ fn main_0() -> i32 {
                     }
                 };
                 {
-                    let mut __tmp_5 =
-                        { (*array_elem!(p.offset((1) as isize), t, 1).upgrade().deref()).clone() };
-                    libcc2rs::cout()
-                        .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_5))));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_str(&string_bytes(
+                            (&(*array_elem!(p.offset((1) as isize), t, 1).upgrade().deref())),
+                        ))
+                    });
                     libcc2rs::cout()
                 }
             },
             { (({ ((*e.borrow()).v[(1) as usize][(2) as usize]).element((1_usize)) }).read()) },
         ) {
-            (__tmp_2, mut __tmp_6) => {
-                __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+            (__tmp_2, mut __tmp_5) => {
+                __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
             }
         };
         {
