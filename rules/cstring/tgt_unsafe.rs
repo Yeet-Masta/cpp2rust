@@ -166,3 +166,113 @@ unsafe fn f31(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_ch
 unsafe fn f32(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> *mut libc::c_char {
     libc::strncat(a0, a1, a2)
 }
+
+unsafe fn f33(a0: *const libc::c_char, a1: *const libc::c_char) -> i32 {
+    libc::strcoll(a0, a1)
+}
+
+unsafe fn f34(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> usize {
+    libc::strxfrm(a0, a1, a2)
+}
+
+unsafe fn f35(a0: *const libc::c_char, a1: usize) -> usize {
+    libc::strnlen(a0, a1)
+}
+
+unsafe fn f36(a0: *const libc::c_char, a1: *const libc::c_char, a2: usize) -> i32 {
+    libc::strncasecmp(a0, a1, a2)
+}
+
+unsafe fn f37(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::strtok(a0, a1)
+}
+
+unsafe fn f38(
+    a0: *mut libc::c_char,
+    a1: *const libc::c_char,
+    a2: *mut *mut libc::c_char,
+) -> *mut libc::c_char {
+    libc::strtok_r(a0, a1, a2)
+}
+
+unsafe fn f39(a0: *mut *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libcc2rs::c_api::strsep(a0, a1)
+}
+
+unsafe fn f40(a0: i32) -> *mut libc::c_char {
+    libc::strerror(a0)
+}
+
+unsafe fn f41(a0: i32) -> *mut libc::c_char {
+    libc::strsignal(a0)
+}
+
+unsafe fn f42(a0: *const libc::c_char, a1: usize) -> *mut libc::c_char {
+    libc::strndup(a0, a1)
+}
+
+unsafe fn f43(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::stpcpy(a0, a1)
+}
+
+unsafe fn f44(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> *mut libc::c_char {
+    libcc2rs::c_api::stpncpy(a0, a1, a2)
+}
+
+unsafe fn f45(a0: *const ::libc::c_void, a1: *const ::libc::c_void, a2: usize) -> i32 {
+    libc::memcmp(a0, a1, a2)
+}
+
+unsafe fn f46(a0: *mut ::libc::c_void, a1: usize) {
+    libc::memset(a0, 0, a1);
+}
+
+unsafe fn f47(
+    a0: *mut ::libc::c_void,
+    a1: *const ::libc::c_void,
+    a2: usize,
+) -> *mut ::libc::c_void {
+    libc::memcpy(a0, a1, a2).add(a2)
+}
+
+unsafe fn f48(
+    a0: *mut ::libc::c_void,
+    a1: *const ::libc::c_void,
+    a2: i32,
+    a3: usize,
+) -> *mut ::libc::c_void {
+    libc::memccpy(a0, a1, a2, a3)
+}
+
+unsafe fn f49(
+    a0: *const ::libc::c_void,
+    a1: usize,
+    a2: *const ::libc::c_void,
+    a3: usize,
+) -> *mut ::libc::c_void {
+    libc::memmem(a0, a1, a2, a3)
+}
+
+unsafe fn f50(a0: *const libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::strcasestr(a0, a1)
+}
+
+unsafe fn f51(a0: *const libc::c_char, a1: i32) -> *mut libc::c_char {
+    libc::strchrnul(a0, a1)
+}
+
+unsafe fn f52(a0: *const libc::c_char, a1: *const libc::c_char) -> *const libc::c_char {
+    libc::strcasestr(a0, a1).cast_const()
+}
+
+unsafe fn f53(a0: *mut libc::c_char, a1: *const libc::c_char) -> *mut libc::c_char {
+    libc::strcasestr(a0.cast_const(), a1)
+}
+
+unsafe fn f54(a0: *const libc::c_char, a1: i32) -> *const libc::c_char {
+    libc::strchrnul(a0, a1).cast_const()
+}
+
+unsafe fn f55(a0: *mut libc::c_char, a1: i32) -> *mut libc::c_char {
+    libc::strchrnul(a0.cast_const(), a1)
+}

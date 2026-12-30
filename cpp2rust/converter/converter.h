@@ -895,6 +895,8 @@ public:
   virtual void ConvertScalarInitList(clang::InitListExpr *expr);
   // is_empty: whether the list, as written, has no initializers.
   virtual void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty);
+  void ConvertLibraryRecordInitList(clang::InitListExpr *expr);
+
   virtual void ConvertUnionInitList(clang::InitListExpr *expr,
                                     const clang::FieldDecl *field);
   virtual void ConvertArrayInitList(clang::InitListExpr *expr);

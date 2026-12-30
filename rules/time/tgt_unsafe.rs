@@ -76,3 +76,43 @@ fn f11() -> libc::clockid_t {
 unsafe fn f20(a0: *const ::libc::timespec, a1: *mut ::libc::timespec) -> i32 {
     libc::nanosleep(a0, a1)
 }
+
+fn f21() -> i64 {
+    libcc2rs::c_api::clock()
+}
+
+fn f22(a0: ::libc::time_t, a1: ::libc::time_t) -> f64 {
+    a0 as f64 - a1 as f64
+}
+
+unsafe fn f23(a0: *mut ::libc::tm) -> ::libc::time_t {
+    libc::mktime(a0)
+}
+
+unsafe fn f24(a0: *mut ::libc::tm) -> ::libc::time_t {
+    libc::timegm(a0)
+}
+
+unsafe fn f25(a0: *const ::libc::time_t) -> *mut ::libc::tm {
+    libc::gmtime(a0)
+}
+
+unsafe fn f26(a0: *const ::libc::time_t) -> *mut ::libc::tm {
+    libc::localtime(a0)
+}
+
+unsafe fn f27(a0: *const ::libc::tm) -> *mut libc::c_char {
+    libcc2rs::c_api::asctime(a0)
+}
+
+unsafe fn f28(a0: *const ::libc::time_t) -> *mut libc::c_char {
+    libcc2rs::c_api::ctime(a0)
+}
+
+unsafe fn f29(
+    a0: *const libc::c_char,
+    a1: *const libc::c_char,
+    a2: *mut ::libc::tm,
+) -> *mut libc::c_char {
+    libc::strptime(a0, a1, a2)
+}

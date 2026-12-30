@@ -73,3 +73,57 @@ char *f30(char *a0, const char *a1, size_t a2) { return strncpy(a0, a1, a2); }
 char *f31(char *a0, const char *a1) { return strcat(a0, a1); }
 
 char *f32(char *a0, const char *a1, size_t a2) { return strncat(a0, a1, a2); }
+
+int f33(const char *a0, const char *a1) { return (strcoll)(a0, a1); }
+
+size_t f34(char *a0, const char *a1, size_t a2) {
+  return (strxfrm)(a0, a1, a2);
+}
+
+size_t f35(const char *a0, size_t a1) { return (strnlen)(a0, a1); }
+
+int f36(const char *a0, const char *a1, size_t a2) {
+  return (strncasecmp)(a0, a1, a2);
+}
+
+char *f37(char *a0, const char *a1) { return (strtok)(a0, a1); }
+
+char *f38(char *a0, const char *a1, char **a2) {
+  return (strtok_r)(a0, a1, a2);
+}
+
+char *f39(char **a0, const char *a1) { return (strsep)(a0, a1); }
+
+char *f40(int a0) { return (strerror)(a0); }
+
+char *f41(int a0) { return (strsignal)(a0); }
+
+char *f42(const char *a0, size_t a1) { return (strndup)(a0, a1); }
+
+char *f43(char *a0, const char *a1) { return (stpcpy)(a0, a1); }
+
+char *f44(char *a0, const char *a1, size_t a2) { return (stpncpy)(a0, a1, a2); }
+
+int f45(const void *a0, const void *a1, size_t a2) {
+  return (bcmp)(a0, a1, a2);
+}
+
+void f46(void *a0, size_t a1) { return (bzero)(a0, a1); }
+
+void *f47(void *a0, const void *a1, size_t a2) { return (mempcpy)(a0, a1, a2); }
+
+void *f48(void *a0, const void *a1, int a2, size_t a3) {
+  return (memccpy)(a0, a1, a2, a3);
+}
+
+void *f49(const void *a0, size_t a1, const void *a2, size_t a3) {
+  return (memmem)(a0, a1, a2, a3);
+}
+
+#ifndef __cplusplus
+char *f50(const char *a0, const char *a1) { return (strcasestr)(a0, a1); }
+#endif
+
+#ifndef __cplusplus
+char *f51(const char *a0, int a1) { return (strchrnul)(a0, a1); }
+#endif

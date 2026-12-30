@@ -2,7 +2,9 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 #undef _GNU_SOURCE
+#ifndef _GNU_SOURCE
 #define _GNU_SOURCE
+#endif
 #include <stdio.h>
 
 typedef FILE *t1;
@@ -81,3 +83,51 @@ int (*f28)(FILE *, const char *, ...) = fprintf;
 int (*f29)(const char *, ...) = printf;
 
 int f30(const char *a0) { return remove(a0); }
+
+int f31(FILE *a0) { return fgetc(a0); }
+
+int f32(void) { return getchar(); }
+
+int f33(int a0, FILE *a1) { return ungetc(a0, a1); }
+
+int f34(int a0, FILE *a1) { return putc(a0, a1); }
+
+int f35(int a0) { return putchar(a0); }
+
+void f36(FILE *a0) { return rewind(a0); }
+
+void f37(FILE *a0) { return clearerr(a0); }
+
+int f38(FILE *a0, fpos_t *a1) { return fgetpos(a0, a1); }
+
+int f39(FILE *a0, const fpos_t *a1) { return fsetpos(a0, a1); }
+
+FILE *f40(void) { return tmpfile(); }
+
+void f41(FILE *a0, char *a1) { return setbuf(a0, a1); }
+
+void f42(const char *a0) { return perror(a0); }
+
+ssize_t f43(char **a0, size_t *a1, FILE *a2) { return getline(a0, a1, a2); }
+
+ssize_t f44(char **a0, size_t *a1, int a2, FILE *a3) {
+  return getdelim(a0, a1, a2, a3);
+}
+
+long f45(FILE *a0) { return ftello(a0); }
+
+FILE *f46(const char *a0, const char *a1) { return popen(a0, a1); }
+
+int f47(FILE *a0) { return pclose(a0); }
+
+int f48(const char *a0, FILE *a1) { return fputs_unlocked(a0, a1); }
+
+int (*f49)(int, const char *, ...) = dprintf;
+
+int (*f50)(const char *, ...) = scanf;
+
+int (*f51)(FILE *, const char *, ...) = fscanf;
+
+int (*f52)(const char *, const char *, ...) = sscanf;
+
+typedef fpos_t t3;

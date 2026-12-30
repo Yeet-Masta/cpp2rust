@@ -6,7 +6,10 @@ use crate::{
     CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
     TriviallyDefaultConstructible,
 };
+use std::cell::RefCell;
+use std::ffi::{CStr, CString};
 use std::mem::{offset_of, size_of};
+use std::rc::Rc;
 
 #[derive(
     Clone,
@@ -65,6 +68,42 @@ impl Tm {
             tm_gmtoff: dt.offset().seconds() as i64,
             tm_zone: Ptr::<i8>::from_string_literal(zone),
         }
+    }
+
+    fn from_libc(tm: &libc::tm) -> Self {
+        Tm {
+            tm_sec: tm.tm_sec,
+            tm_min: tm.tm_min,
+            tm_hour: tm.tm_hour,
+            tm_mday: tm.tm_mday,
+            tm_mon: tm.tm_mon,
+            tm_year: tm.tm_year,
+            tm_wday: tm.tm_wday,
+            tm_yday: tm.tm_yday,
+            tm_isdst: tm.tm_isdst,
+            tm_gmtoff: tm.tm_gmtoff,
+            tm_zone: if tm.tm_zone.is_null() {
+                Ptr::null()
+            } else {
+                Ptr::alloc_c_str(unsafe { CStr::from_ptr(tm.tm_zone) }.to_bytes())
+            },
+        }
+    }
+
+    // Without the name of the time zone, which no function reads.
+    fn to_libc(&self) -> libc::tm {
+        let mut tm: libc::tm = unsafe { std::mem::zeroed() };
+        tm.tm_sec = self.tm_sec;
+        tm.tm_min = self.tm_min;
+        tm.tm_hour = self.tm_hour;
+        tm.tm_mday = self.tm_mday;
+        tm.tm_mon = self.tm_mon;
+        tm.tm_year = self.tm_year;
+        tm.tm_wday = self.tm_wday;
+        tm.tm_yday = self.tm_yday;
+        tm.tm_isdst = self.tm_isdst;
+        tm.tm_gmtoff = self.tm_gmtoff;
+        tm
     }
 
     pub fn to_civil(&self) -> Result<jiff::civil::DateTime, jiff::Error> {
@@ -128,3 +167,77 @@ impl ByteRepr for ::libc::timezone {}
 crate::constructor::impl_trivial_copy_move!(::libc::tm, ::libc::timeval, ::libc::timespec,);
 
 crate::constructor::impl_default_by_zeroed!(::libc::tm, ::libc::timeval, ::libc::timespec,);
+
+thread_local! {
+    // The object that gmtime and localtime return.
+    static BROKEN_DOWN_TIME: crate::Value<Tm> = Rc::new(RefCell::new(Tm::default()));
+}
+
+fn broken_down_time(
+    time: Ptr<libc::time_t>,
+    convert: unsafe extern "C" fn(*const libc::time_t, *mut libc::tm) -> *mut libc::tm,
+) -> Ptr<Tm> {
+    let mut tm: libc::tm = unsafe { std::mem::zeroed() };
+    if unsafe { convert(&time.read(), &mut tm) }.is_null() {
+        crate::cpp2rust_errno().write(libc::EOVERFLOW);
+        return Ptr::null();
+    }
+    let result = BROKEN_DOWN_TIME.with(crate::AsPointer::as_pointer);
+    result.write(Tm::from_libc(&tm));
+    result
+}
+
+pub fn c_gmtime(time: Ptr<libc::time_t>) -> Ptr<Tm> {
+    broken_down_time(time, libc::gmtime_r)
+}
+
+pub fn c_localtime(time: Ptr<libc::time_t>) -> Ptr<Tm> {
+    unsafe extern "C" {
+        safe fn tzset();
+    }
+    tzset();
+    broken_down_time(time, libc::localtime_r)
+}
+
+fn make_time(
+    time: Ptr<Tm>,
+    convert: unsafe extern "C" fn(*mut libc::tm) -> libc::time_t,
+) -> libc::time_t {
+    let mut tm = time.with(Tm::to_libc);
+    let seconds = unsafe { convert(&mut tm) };
+    time.write(Tm::from_libc(&tm));
+    seconds
+}
+
+pub fn c_mktime(time: Ptr<Tm>) -> libc::time_t {
+    make_time(time, libc::mktime)
+}
+
+pub fn c_timegm(time: Ptr<Tm>) -> libc::time_t {
+    make_time(time, libc::timegm)
+}
+
+pub fn c_asctime(time: Ptr<Tm>) -> Ptr<i8> {
+    let mut buffer = [0 as libc::c_char; 64];
+    let text = unsafe { libc::asctime_r(&time.with(Tm::to_libc), buffer.as_mut_ptr()) };
+    if text.is_null() {
+        return Ptr::null();
+    }
+    Ptr::alloc_c_str(unsafe { CStr::from_ptr(text) }.to_bytes())
+}
+
+pub fn c_ctime(time: Ptr<libc::time_t>) -> Ptr<i8> {
+    c_asctime(c_localtime(time))
+}
+
+pub fn c_strptime(string: Ptr<i8>, format: Ptr<i8>, time: Ptr<Tm>) -> Ptr<i8> {
+    let text = CString::new(string.to_c_u8_bytes()).unwrap();
+    let format = CString::new(format.to_c_u8_bytes()).unwrap();
+    let mut tm = time.with(Tm::to_libc);
+    let end = unsafe { libc::strptime(text.as_ptr(), format.as_ptr(), &mut tm) };
+    if end.is_null() {
+        return Ptr::null();
+    }
+    time.write(Tm::from_libc(&tm));
+    string.offset(unsafe { end.offset_from(text.as_ptr()) })
+}

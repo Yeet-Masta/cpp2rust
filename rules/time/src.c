@@ -1,6 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include <sys/time.h>
 #include <time.h>
 
@@ -69,4 +72,24 @@ clockid_t f11(void) { return CLOCK_MONOTONIC_RAW; }
 
 int f20(const struct timespec *req, struct timespec *rem) {
   return nanosleep(req, rem);
+}
+
+clock_t f21(void) { return clock(); }
+
+double f22(time_t a0, time_t a1) { return difftime(a0, a1); }
+
+time_t f23(struct tm *a0) { return mktime(a0); }
+
+time_t f24(struct tm *a0) { return timegm(a0); }
+
+struct tm *f25(const time_t *a0) { return gmtime(a0); }
+
+struct tm *f26(const time_t *a0) { return localtime(a0); }
+
+char *f27(const struct tm *a0) { return asctime(a0); }
+
+char *f28(const time_t *a0) { return ctime(a0); }
+
+char *f29(const char *a0, const char *a1, struct tm *a2) {
+  return strptime(a0, a1, a2);
 }

@@ -3,17 +3,28 @@
 
 use std::sync::Mutex;
 
-static STATIC_DESTRUCTORS: Mutex<Vec<fn()>> = Mutex::new(Vec::new());
+struct ExitHandler(Box<dyn FnOnce()>);
+
+// The handlers run in the thread that ends the program.
+unsafe impl Send for ExitHandler {}
+
+static EXIT_HANDLERS: Mutex<Vec<ExitHandler>> = Mutex::new(Vec::new());
 
 pub fn register_static_destructor(destructor: fn()) {
-    STATIC_DESTRUCTORS.lock().unwrap().push(destructor);
+    register_exit_handler(Box::new(destructor));
+}
+
+// Like atexit. The handlers are called in reverse order, together with the
+// destructors of the static objects.
+pub fn register_exit_handler(handler: Box<dyn FnOnce()>) {
+    EXIT_HANDLERS.lock().unwrap().push(ExitHandler(handler));
 }
 
 pub fn run_static_destructors() {
     loop {
-        let destructor = STATIC_DESTRUCTORS.lock().unwrap().pop();
-        match destructor {
-            Some(destructor) => destructor(),
+        let handler = EXIT_HANDLERS.lock().unwrap().pop();
+        match handler {
+            Some(ExitHandler(handler)) => handler(),
             None => return,
         }
     }

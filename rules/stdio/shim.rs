@@ -1,12 +1,18 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::FdRegistry;
+use crate::{FdRegistry, Ptr, VaArg, VaArgGet, cpp2rust_errno};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::os::unix::process::ExitStatusExt;
+use std::process::{Child, Command, Stdio};
 
 pub struct CFile {
     pub fd: i32,
     pub eof: bool,
     pub err: bool,
+    // The characters of ungetc, the next one last.
+    unread: Vec<u8>,
 }
 
 impl CFile {
@@ -15,6 +21,7 @@ impl CFile {
             fd,
             eof: false,
             err: false,
+            unread: Vec::new(),
         }
     }
 
@@ -48,10 +55,16 @@ impl CFile {
     }
 
     pub fn read(&mut self, buf: &mut [u8]) -> usize {
-        if self.eof {
-            return 0;
-        }
         let mut n = 0;
+        while n < buf.len()
+            && let Some(c) = self.unread.pop()
+        {
+            buf[n] = c;
+            n += 1;
+        }
+        if self.eof {
+            return n;
+        }
         while n < buf.len() {
             match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, &mut buf[n..])) {
                 Ok(0) => {
@@ -97,6 +110,8 @@ impl CFile {
             2 => nix::unistd::Whence::SeekEnd,
             other => panic!("fseek: unsupported whence {}", other),
         };
+        let unread = std::mem::take(&mut self.unread).len() as i64;
+        let offset = if whence == 1 { offset - unread } else { offset };
         match FdRegistry::with_fd(self.fd, |b| nix::unistd::lseek(b, offset, w)) {
             Ok(off) => {
                 self.eof = false;
@@ -113,7 +128,7 @@ impl CFile {
         match FdRegistry::with_fd(self.fd, |b| {
             nix::unistd::lseek(b, 0, nix::unistd::Whence::SeekCur)
         }) {
-            Ok(off) => off,
+            Ok(off) => off - self.unread.len() as i64,
             Err(e) => {
                 crate::cpp2rust_errno().write(e as i32);
                 -1
@@ -129,9 +144,408 @@ impl CFile {
         }
     }
 
+    pub fn ungetc(&mut self, c: i32) -> i32 {
+        if c == -1 {
+            return -1;
+        }
+        self.unread.push(c as u8);
+        self.eof = false;
+        c as u8 as i32
+    }
+
+    pub fn rewind(&mut self) {
+        self.seek(0, libc::SEEK_SET);
+        self.err = false;
+    }
+
     pub fn close(&self) -> i32 {
         FdRegistry::close(self.fd)
     }
 }
 
 impl crate::ByteRepr for CFile {}
+
+// Like getdelim: reads a line to `*line`, which has `*capacity` bytes.
+pub fn c_getdelim(
+    line: Ptr<Ptr<i8>>,
+    capacity: Ptr<usize>,
+    delimiter: i32,
+    file: Ptr<CFile>,
+) -> isize {
+    let mut bytes = Vec::new();
+    file.with_mut(|file| {
+        while let Ok(c) = u8::try_from(file.getc()) {
+            bytes.push(c);
+            if c as i32 == delimiter {
+                break;
+            }
+        }
+    });
+    if bytes.is_empty() {
+        return -1;
+    }
+    let len = bytes.len();
+    bytes.push(0);
+    if line.read().is_null() || capacity.read() < bytes.len() {
+        let size = bytes.len().next_power_of_two().max(120);
+        crate::c_free(line.read().to_any());
+        line.write(Ptr::alloc_array(vec![0i8; size].into_boxed_slice()));
+        capacity.write(size);
+    }
+    line.read().write_c_bytes(&bytes);
+    len as isize
+}
+
+pub fn c_perror(prefix: Ptr<i8>) {
+    let message = nix::errno::Errno::from_raw(cpp2rust_errno().read()).desc();
+    let mut line = Vec::new();
+    if !prefix.is_null() && prefix.read() != 0 {
+        line.extend(prefix.to_c_u8_bytes());
+        line.extend(b": ");
+    }
+    line.extend(message.bytes());
+    line.push(b'\n');
+    crate::c_stderr().with_mut(|file| file.write(&line));
+}
+
+pub fn c_tmpfile() -> Ptr<CFile> {
+    let path = std::env::temp_dir().join("tmpfXXXXXX");
+    match nix::unistd::mkstemp(&path) {
+        Ok((fd, path)) => {
+            let _ = std::fs::remove_file(path);
+            Ptr::alloc(CFile::new(FdRegistry::register(fd)))
+        }
+        Err(error) => {
+            cpp2rust_errno().write(error as i32);
+            Ptr::null()
+        }
+    }
+}
+
+thread_local! {
+    // The commands of popen, by the file descriptor of the stream.
+    static COMMANDS: RefCell<HashMap<i32, Child>> = RefCell::new(HashMap::new());
+}
+
+pub fn c_popen(command: Ptr<i8>, mode: Ptr<i8>) -> Ptr<CFile> {
+    let reads = mode.read() as u8 == b'r';
+    let child = command.with_c_os_str(|command| {
+        let mut shell = Command::new("/bin/sh");
+        shell.arg("-c").arg(command);
+        if reads {
+            shell.stdout(Stdio::piped()).spawn()
+        } else {
+            shell.stdin(Stdio::piped()).spawn()
+        }
+    });
+    let mut child = match child {
+        Ok(child) => child,
+        Err(error) => {
+            cpp2rust_errno().write(error.raw_os_error().unwrap_or(libc::EIO));
+            return Ptr::null();
+        }
+    };
+    let fd = if reads {
+        child.stdout.take().unwrap().into()
+    } else {
+        child.stdin.take().unwrap().into()
+    };
+    let fd = FdRegistry::register(fd);
+    COMMANDS.with(|commands| commands.borrow_mut().insert(fd, child));
+    Ptr::alloc(CFile::new(fd))
+}
+
+pub fn c_pclose(file: Ptr<CFile>) -> i32 {
+    let fd = file.with(|file| file.fd);
+    let Some(mut child) = COMMANDS.with(|commands| commands.borrow_mut().remove(&fd)) else {
+        cpp2rust_errno().write(libc::ECHILD);
+        return -1;
+    };
+    file.with(CFile::close);
+    file.delete();
+    child.wait().map_or(-1, ExitStatusExt::into_raw)
+}
+
+pub fn c_dprintf(fd: i32, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+    let text = format.with_c_bytes(|format| crate::format_c(format, va));
+    CFile::new(fd).write(&text) as i32
+}
+
+// The input of a function like scanf.
+struct Input<'a> {
+    get: &'a mut dyn FnMut() -> Option<u8>,
+    next: Option<u8>,
+    // The number of characters used.
+    used: usize,
+}
+
+impl Input<'_> {
+    fn peek(&mut self) -> Option<u8> {
+        if self.next.is_none() {
+            self.next = (self.get)();
+        }
+        self.next
+    }
+
+    fn take_if(&mut self, accepts: impl FnOnce(u8) -> bool) -> Option<u8> {
+        let c = self.peek().filter(|&c| accepts(c))?;
+        self.next = None;
+        self.used += 1;
+        Some(c)
+    }
+
+    fn skip_spaces(&mut self) {
+        while self.take_if(is_space).is_some() {}
+    }
+}
+
+fn is_space(c: u8) -> bool {
+    matches!(c, b' ' | b'\t'..=b'\r')
+}
+
+// The text of an integer, without a prefix like 0x, and its base.
+fn scan_integer(input: &mut Input, mut base: u32, mut width: usize) -> Option<(Vec<u8>, u32)> {
+    let mut text = Vec::new();
+    let mut take = |text: &mut Vec<u8>, accepts: &dyn Fn(u8) -> bool| {
+        let c = if width == 0 {
+            None
+        } else {
+            input.take_if(accepts)
+        };
+        text.extend(c);
+        width -= c.is_some() as usize;
+        c.is_some()
+    };
+    take(&mut text, &|c| matches!(c, b'+' | b'-'));
+    let mut has_digits = take(&mut text, &|c| c == b'0');
+    if has_digits && matches!(base, 0 | 16) && take(&mut text, &|c| matches!(c, b'x' | b'X')) {
+        text.pop();
+        base = 16;
+        has_digits = false;
+    } else if base == 0 {
+        base = if has_digits { 8 } else { 10 };
+    }
+    while take(&mut text, &|c| (c as char).is_digit(base)) {
+        has_digits = true;
+    }
+    has_digits.then_some((text, base))
+}
+
+fn scan_float(input: &mut Input, mut width: usize) -> Option<f64> {
+    let mut text = Vec::new();
+    // Whether `text` with `c` can start a number.
+    fn is_prefix(text: &[u8]) -> bool {
+        let text = text.to_ascii_lowercase();
+        let digits = match text.first() {
+            Some(b'+' | b'-') => &text[1..],
+            _ => &text[..],
+        };
+        if b"infinity".starts_with(digits) || b"nan".starts_with(digits) {
+            return true;
+        }
+        let (digits, is_digit, exponent): (_, fn(&u8) -> bool, _) = match digits.strip_prefix(b"0x")
+        {
+            Some(digits) => (digits, u8::is_ascii_hexdigit, b'p'),
+            None => (digits, u8::is_ascii_digit, b'e'),
+        };
+        let mantissa = digits.iter().position(|&c| c == exponent);
+        let (mantissa, exponent) = match mantissa {
+            Some(at) => (&digits[..at], &digits[at + 1..]),
+            None => (digits, &[][..]),
+        };
+        let exponent = match exponent.first() {
+            Some(b'+' | b'-') => &exponent[1..],
+            _ => exponent,
+        };
+        mantissa.iter().filter(|&&c| c == b'.').count() <= 1
+            && mantissa.iter().all(|c| *c == b'.' || is_digit(c))
+            && exponent.iter().all(u8::is_ascii_digit)
+    }
+    while width > 0
+        && let Some(c) = input.peek()
+    {
+        text.push(c);
+        if !is_prefix(&text) {
+            text.pop();
+            break;
+        }
+        input.take_if(|_| true);
+        width -= 1;
+    }
+    let string = Ptr::<i8>::alloc_c_str(&text);
+    let end = crate::Value::new(RefCell::new(Ptr::<i8>::null()));
+    let value = crate::c_strtod(string.clone(), crate::AsPointer::as_pointer(&end));
+    let matched = !text.is_empty() && end.borrow().read() == 0;
+    string.delete();
+    matched.then_some(value)
+}
+
+// The characters of a set like [a-z], and the length of the set in the format.
+fn scan_set(format: &[u8]) -> ([bool; 256], usize) {
+    let negated = format.first() == Some(&b'^');
+    let mut at = negated as usize;
+    let mut set = [negated; 256];
+    let start = at;
+    while at < format.len() && (format[at] != b']' || at == start) {
+        let first = format[at];
+        let last = match format.get(at + 1..at + 3) {
+            Some(&[b'-', last]) if last != b']' => {
+                at += 2;
+                last
+            }
+            _ => first,
+        };
+        for c in first..=last {
+            set[c as usize] = !negated;
+        }
+        at += 1;
+    }
+    (set, at + 1)
+}
+
+fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
+    fn store<T: crate::ByteRepr + crate::TriviallyCopyable + 'static>(arg: &VaArg, value: T) {
+        Ptr::<T>::get(arg).write(value);
+    }
+    let mut va = va.iter();
+    let mut count = 0;
+    let mut converted = false;
+    let mut rest = format;
+    while let Some((&c, tail)) = rest.split_first() {
+        rest = tail;
+        if is_space(c) {
+            input.skip_spaces();
+            continue;
+        }
+        if c != b'%' || rest.first() == Some(&b'%') {
+            if c == b'%' {
+                rest = &rest[1..];
+                input.skip_spaces();
+            }
+            if input.take_if(|next| next == c).is_none() {
+                let at_end = input.peek().is_none() && !converted;
+                return if at_end { -1 } else { count };
+            }
+            continue;
+        }
+        let suppressed = rest.first() == Some(&b'*');
+        rest = &rest[suppressed as usize..];
+        let digits = rest.iter().take_while(|c| c.is_ascii_digit()).count();
+        let width = std::str::from_utf8(&rest[..digits])
+            .unwrap()
+            .parse::<usize>()
+            .ok();
+        rest = &rest[digits..];
+        let length = rest.iter().take_while(|c| b"hlLqjzt".contains(c)).count();
+        let (length, tail) = rest.split_at(length);
+        let (&conversion, tail) = tail.split_first().expect("scanf: incomplete conversion");
+        rest = tail;
+        if !matches!(conversion, b'c' | b'[' | b'n') {
+            input.skip_spaces();
+        }
+        if conversion != b'n' && input.peek().is_none() {
+            return if converted { count } else { -1 };
+        }
+        let mut arg = || va.next().expect("scanf: missing argument");
+        match conversion {
+            b'd' | b'i' | b'u' | b'o' | b'x' | b'X' | b'p' | b'n' => {
+                let value = if conversion == b'n' {
+                    input.used as u64
+                } else {
+                    let base = match conversion {
+                        b'd' | b'u' => 10,
+                        b'i' => 0,
+                        b'o' => 8,
+                        _ => 16,
+                    };
+                    let width = width.unwrap_or(usize::MAX);
+                    let Some((text, base)) = scan_integer(input, base, width) else {
+                        return count;
+                    };
+                    let digits = text.iter().filter_map(|&c| (c as char).to_digit(base));
+                    let value = digits.fold(0u64, |value, digit| {
+                        value.wrapping_mul(base as u64).wrapping_add(digit as u64)
+                    });
+                    if text.starts_with(b"-") {
+                        value.wrapping_neg()
+                    } else {
+                        value
+                    }
+                };
+                if !suppressed {
+                    match length {
+                        b"hh" => store(arg(), value as i8),
+                        b"h" => store(arg(), value as i16),
+                        b"" => store(arg(), value as i32),
+                        _ => store(arg(), value as i64),
+                    }
+                }
+            }
+            b'f' | b'F' | b'e' | b'E' | b'g' | b'G' | b'a' | b'A' => {
+                let Some(value) = scan_float(input, width.unwrap_or(usize::MAX)) else {
+                    return count;
+                };
+                if !suppressed {
+                    match length {
+                        b"" => store(arg(), value as f32),
+                        _ => store(arg(), value),
+                    }
+                }
+            }
+            b's' | b'c' | b'[' => {
+                let default_width = if conversion == b'c' { 1 } else { usize::MAX };
+                let width = width.unwrap_or(default_width);
+                let set = if conversion == b'[' {
+                    let (set, len) = scan_set(rest);
+                    rest = &rest[len..];
+                    set
+                } else {
+                    std::array::from_fn(|c| conversion == b'c' || !is_space(c as u8))
+                };
+                let mut text = Vec::new();
+                while text.len() < width
+                    && let Some(c) = input.take_if(|c| set[c as usize])
+                {
+                    text.push(c);
+                }
+                if text.is_empty() || (conversion == b'c' && text.len() < width) {
+                    return count;
+                }
+                if !suppressed {
+                    if conversion != b'c' {
+                        text.push(0);
+                    }
+                    Ptr::<i8>::get(arg()).write_c_bytes(&text);
+                }
+            }
+            other => panic!("scanf: unsupported conversion %{}", other as char),
+        }
+        converted = true;
+        count += (!suppressed && conversion != b'n') as i32;
+    }
+    count
+}
+
+pub fn c_fscanf(file: Ptr<CFile>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+    let mut get = || u8::try_from(file.with_mut(CFile::getc)).ok();
+    let mut input = Input {
+        get: &mut get,
+        next: None,
+        used: 0,
+    };
+    let result = scan(&mut input, &format.to_c_u8_bytes(), va);
+    if let Some(c) = input.next {
+        file.with_mut(|file| file.ungetc(c as i32));
+    }
+    result
+}
+
+pub fn c_sscanf(string: Ptr<i8>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+    let mut bytes = string.to_c_u8_bytes().into_iter();
+    let mut input = Input {
+        get: &mut || bytes.next(),
+        next: None,
+        used: 0,
+    };
+    scan(&mut input, &format.to_c_u8_bytes(), va)
+}

@@ -205,3 +205,111 @@ fn f30(a0: Ptr<i8>) -> i32 {
         }
     }
 }
+
+fn f31(a0: Ptr<CFile>) -> i32 {
+    a0.with_mut(|__f| __f.getc())
+}
+
+fn f32() -> i32 {
+    libcc2rs::c_stdin().with_mut(|__f| __f.getc())
+}
+
+fn f33(a0: i32, a1: Ptr<CFile>) -> i32 {
+    a1.with_mut(|__f| __f.ungetc(a0))
+}
+
+fn f34(a0: i32, a1: Ptr<CFile>) -> i32 {
+    match a1.with_mut(|__f| __f.write(&[a0 as u8])) {
+        1 => a0 as u8 as i32,
+        _ => -1,
+    }
+}
+
+fn f35(a0: i32) -> i32 {
+    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&[a0 as u8])) {
+        1 => a0 as u8 as i32,
+        _ => -1,
+    }
+}
+
+fn f36(a0: Ptr<CFile>) {
+    a0.with_mut(|__f| __f.rewind());
+}
+
+fn f37(a0: Ptr<CFile>) {
+    a0.with_mut(|__f| {
+        __f.eof = false;
+        __f.err = false;
+    });
+}
+
+fn f38(a0: Ptr<CFile>, a1: Ptr<i64>) -> i32 {
+    a1.write(a0.with(|__f| __f.tell()));
+    0
+}
+
+fn f39(a0: Ptr<CFile>, a1: Ptr<i64>) -> i32 {
+    match a0.with_mut(|__f| __f.seek(a1.read(), 0)) {
+        -1 => -1,
+        _ => 0,
+    }
+}
+
+fn f40() -> Ptr<CFile> {
+    libcc2rs::c_tmpfile()
+}
+
+fn f41(a0: Ptr<CFile>, a1: Ptr<i8>) {
+    ()
+}
+
+fn f42(a0: Ptr<i8>) {
+    libcc2rs::c_perror(a0)
+}
+
+fn f43(a0: Ptr<Ptr<i8>>, a1: Ptr<usize>, a2: Ptr<CFile>) -> isize {
+    libcc2rs::c_getdelim(a0, a1, 10, a2)
+}
+
+fn f44(a0: Ptr<Ptr<i8>>, a1: Ptr<usize>, a2: i32, a3: Ptr<CFile>) -> isize {
+    libcc2rs::c_getdelim(a0, a1, a2, a3)
+}
+
+fn f45(a0: Ptr<CFile>) -> i64 {
+    a0.with(|__f| __f.tell())
+}
+
+fn f46(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<CFile> {
+    libcc2rs::c_popen(a0, a1)
+}
+
+fn f47(a0: Ptr<CFile>) -> i32 {
+    libcc2rs::c_pclose(a0)
+}
+
+fn f48(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
+    match a0.with_c_bytes(|__bytes| a1.with_mut(|__f| __f.write(__bytes)) == __bytes.len()) {
+        true => 0,
+        false => -1,
+    }
+}
+
+fn f49(a0: i32, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    libcc2rs::c_dprintf(a0, a1, &va)
+}
+
+fn f50(a0: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    libcc2rs::c_fscanf(libcc2rs::c_stdin(), a0, &va)
+}
+
+fn f51(a0: Ptr<CFile>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    libcc2rs::c_fscanf(a0, a1, &va)
+}
+
+fn f52(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    libcc2rs::c_sscanf(a0, a1, &va)
+}
+
+fn t3() -> i64 {
+    0
+}

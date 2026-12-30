@@ -179,3 +179,31 @@ fn f20(a0: Ptr<Timespec>, a1: Ptr<Timespec>) -> i32 {
         0
     }
 }
+
+fn f23(a0: Ptr<Tm>) -> ::libc::time_t {
+    libcc2rs::c_mktime(a0)
+}
+
+fn f24(a0: Ptr<Tm>) -> ::libc::time_t {
+    libcc2rs::c_timegm(a0)
+}
+
+fn f25(a0: Ptr<::libc::time_t>) -> Ptr<Tm> {
+    libcc2rs::c_gmtime(a0)
+}
+
+fn f26(a0: Ptr<::libc::time_t>) -> Ptr<Tm> {
+    libcc2rs::c_localtime(a0)
+}
+
+fn f27(a0: Ptr<Tm>) -> Ptr<i8> {
+    libcc2rs::c_asctime(a0)
+}
+
+fn f28(a0: Ptr<::libc::time_t>) -> Ptr<i8> {
+    libcc2rs::c_ctime(a0)
+}
+
+fn f29(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<Tm>) -> Ptr<i8> {
+    libcc2rs::c_strptime(a0, a1, a2)
+}

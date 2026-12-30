@@ -1,7 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{Ptr, cpp2rust_errno};
+use crate::{AnyPtr, FdRegistry, FnPtr, Ptr, cpp2rust_errno, register_exit_handler};
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::process::ExitStatusExt;
 
 // The integer at the start of a C string.
 #[derive(Debug, PartialEq)]
@@ -212,6 +214,112 @@ pub fn c_strtod(s: Ptr<i8>, end: Ptr<Ptr<i8>>) -> f64 {
         cpp2rust_errno().write(libc::ERANGE);
     }
     value
+}
+
+macro_rules! random_numbers {
+    ($($name:ident $function:ident($($arg:ident: $type:ty)?) $(-> $result:ty)?;)*) => {$(
+        pub fn $name($($arg: $type)?) $(-> $result)? {
+            unsafe { libc::$function($($arg)?) }
+        }
+    )*};
+}
+
+random_numbers! {
+    c_rand rand() -> i32;
+    c_srand srand(seed: u32);
+    c_drand48 drand48() -> f64;
+    c_lrand48 lrand48() -> i64;
+    c_mrand48 mrand48() -> i64;
+    c_srand48 srand48(seed: i64);
+}
+
+pub fn c_rand_r(seed: Ptr<u32>) -> i32 {
+    let mut value = seed.read();
+    let result = unsafe { crate::c_api::rand_r(&mut value) };
+    seed.write(value);
+    result
+}
+
+pub fn c_posix_memalign(result: Ptr<AnyPtr>, size: usize) -> i32 {
+    result.write(crate::c_malloc(size));
+    0
+}
+
+pub fn c_atexit(handler: FnPtr<fn()>) -> i32 {
+    register_exit_handler(Box::new(move || handler.call()));
+    0
+}
+
+/// # Safety
+///
+/// The handler must be valid to call at the exit of the program.
+pub unsafe fn c_atexit_unsafe(handler: Option<unsafe fn()>) -> i32 {
+    if let Some(handler) = handler {
+        register_exit_handler(Box::new(move || unsafe { handler() }));
+    }
+    0
+}
+
+pub fn c_setenv(name: Ptr<i8>, value: Ptr<i8>, overwrite: i32) -> i32 {
+    let (name, value) = (name.to_c_u8_bytes(), value.to_c_u8_bytes());
+    if name.is_empty() || name.contains(&b'=') {
+        cpp2rust_errno().write(libc::EINVAL);
+        return -1;
+    }
+    let name = std::ffi::OsStr::from_bytes(&name);
+    if overwrite != 0 || std::env::var_os(name).is_none() {
+        // The programs of this model have a single thread.
+        unsafe { std::env::set_var(name, std::ffi::OsStr::from_bytes(&value)) };
+    }
+    0
+}
+
+pub fn c_unsetenv(name: Ptr<i8>) -> i32 {
+    let name = name.to_c_u8_bytes();
+    if name.is_empty() || name.contains(&b'=') {
+        cpp2rust_errno().write(libc::EINVAL);
+        return -1;
+    }
+    unsafe { std::env::remove_var(std::ffi::OsStr::from_bytes(&name)) };
+    0
+}
+
+pub fn c_system(command: Ptr<i8>) -> i32 {
+    if command.is_null() {
+        return 1;
+    }
+    let status = command.with_c_os_str(|command| {
+        let mut shell = std::process::Command::new("/bin/sh");
+        shell.arg("-c").arg(command).status()
+    });
+    match status {
+        Ok(status) => status.into_raw(),
+        Err(error) => {
+            cpp2rust_errno().write(error.raw_os_error().unwrap_or(libc::EIO));
+            -1
+        }
+    }
+}
+
+pub fn c_mkstemp(template: Ptr<i8>) -> i32 {
+    match nix::unistd::mkstemp(template.to_c_u8_bytes().as_slice()) {
+        Ok((fd, path)) => {
+            template.write_c_bytes(path.as_os_str().as_bytes());
+            FdRegistry::register(fd)
+        }
+        Err(error) => {
+            cpp2rust_errno().write(error as i32);
+            -1
+        }
+    }
+}
+
+// The result of div. It is generic instead of three equal structs.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[repr(C)]
+pub struct DivResult<T> {
+    pub quot: T,
+    pub rem: T,
 }
 
 #[cfg(test)]

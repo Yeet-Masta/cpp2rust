@@ -189,9 +189,15 @@ void Converter::PrintLocation(llvm::raw_ostream &os) const {
 }
 
 void Converter::WarnIfUnmapped(const clang::NamedDecl *decl) {
-  if (auto *field = clang::dyn_cast<clang::FieldDecl>(decl);
-      field && GetBaseOfField(field)) {
-    return;
+  if (auto *field = clang::dyn_cast<clang::FieldDecl>(decl)) {
+    // The translation of a C struct, like struct tm, has the same fields.
+    auto *record = field->getParent();
+    auto *name = record->getTypedefNameForAnonDecl();
+    if (GetBaseOfField(field) ||
+        Mapper::Contains(ctx_, name ? ctx_.getTypeDeclType(name)
+                                    : ctx_.getCanonicalTagType(record))) {
+      return;
+    }
   }
   if (IsUserDefinedDecl(decl) ||
       !unmapped_decls_.insert(decl->getCanonicalDecl()).second) {
@@ -3289,7 +3295,10 @@ void Converter::EmitCall(CallInfo &&info) {
   } else if (info.is_libc_passthrough) {
     auto *direct_callee = info.expr->getDirectCallee();
     assert(direct_callee);
-    StrCat("libc::", direct_callee->getName());
+    // The crate libc does not declare dprintf.
+    StrCat(direct_callee->getName() == "dprintf" ? "libcc2rs::c_api::"
+                                                 : "libc::",
+           direct_callee->getName());
   } else {
     PushExprKind push(*this, ExprKind::Callee);
     Convert(GetCallee(info.expr));
@@ -5412,7 +5421,10 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
   }
 
   const auto *record = qual_type->getAsRecordDecl();
-  assert(IsUserDefinedDecl(record) && "aggregate list without a rule");
+  if (!IsUserDefinedDecl(record)) {
+    ConvertLibraryRecordInitList(expr);
+    return;
+  }
   if (record->isUnion()) {
     auto *field = expr->getInitializedFieldInUnion();
     assert(field && expr->getNumInits() == 1);
@@ -5431,14 +5443,6 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
                      i < expr->getNumInits() ? expr->getInit(i++) : nullptr);
     StrCat(token::kComma);
   }
-}
-
-void Converter::ConvertUnionInitList(clang::InitListExpr *expr,
-                                     const clang::FieldDecl *field) {
-  StrCat(GetUnsafeTypeAsString(expr->getType()));
-  PushBrace brace(*this);
-  StrCat(GetNamedDeclAsString(field), token::kColon);
-  ConvertFieldInit(field, expr->getInit(0));
 }
 
 namespace {
@@ -5460,6 +5464,44 @@ bool IsZeroValue(const clang::Expr *expr, const clang::ASTContext &ctx) {
   return false;
 }
 } // namespace
+
+// The fields of a record of the library, like struct tm, need not be those of
+// its translation, so only the ones with a value are set.
+void Converter::ConvertLibraryRecordInitList(clang::InitListExpr *expr) {
+  auto type = expr->getType();
+  PushParen paren(*this);
+  PushBrace brace(*this);
+  StrCat(std::format("let mut __record: {} = {};", GetUnsafeTypeAsString(type),
+                     GetDefaultAsString(type)));
+  auto set_field = [&](const clang::FieldDecl *field, clang::Expr *init) {
+    if (clang::isa<clang::ImplicitValueInitExpr>(init) ||
+        IsZeroValue(init, ctx_)) {
+      return;
+    }
+    StrCat(std::format("__record.{} =", GetNamedDeclAsString(field)));
+    ConvertVarInit(field->getType(), init);
+    StrCat(token::kSemiColon);
+  };
+  if (type->isUnionType()) {
+    set_field(expr->getInitializedFieldInUnion(), expr->getInit(0));
+  } else {
+    unsigned i = 0;
+    for (const auto *field : GetAllFields(type->getAsRecordDecl())) {
+      if (i < expr->getNumInits()) {
+        set_field(field, expr->getInit(i++));
+      }
+    }
+  }
+  StrCat("__record");
+}
+
+void Converter::ConvertUnionInitList(clang::InitListExpr *expr,
+                                     const clang::FieldDecl *field) {
+  StrCat(GetUnsafeTypeAsString(expr->getType()));
+  PushBrace brace(*this);
+  StrCat(GetNamedDeclAsString(field), token::kColon);
+  ConvertFieldInit(field, expr->getInit(0));
+}
 
 bool Converter::IsBroadcastArrayInitList(clang::InitListExpr *expr) {
   auto *arr_ty = ctx_.getAsConstantArrayType(expr->getType());

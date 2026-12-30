@@ -134,3 +134,95 @@ unsafe extern "C" {
 unsafe fn f30(a0: *const libc::c_char) -> i32 {
     libc::remove(a0)
 }
+
+unsafe fn f31(a0: *mut ::libc::FILE) -> i32 {
+    libc::fgetc(a0)
+}
+
+unsafe fn f32() -> i32 {
+    libc::getchar()
+}
+
+unsafe fn f33(a0: i32, a1: *mut ::libc::FILE) -> i32 {
+    libc::ungetc(a0, a1)
+}
+
+unsafe fn f34(a0: i32, a1: *mut ::libc::FILE) -> i32 {
+    libc::fputc(a0, a1)
+}
+
+unsafe fn f35(a0: i32) -> i32 {
+    libc::putchar(a0)
+}
+
+unsafe fn f36(a0: *mut ::libc::FILE) {
+    libc::rewind(a0)
+}
+
+unsafe fn f37(a0: *mut ::libc::FILE) {
+    libc::clearerr(a0)
+}
+
+unsafe fn f38(a0: *mut ::libc::FILE, a1: *mut ::libc::fpos_t) -> i32 {
+    libc::fgetpos(a0, a1)
+}
+
+unsafe fn f39(a0: *mut ::libc::FILE, a1: *const ::libc::fpos_t) -> i32 {
+    libc::fsetpos(a0, a1)
+}
+
+unsafe fn f40() -> *mut ::libc::FILE {
+    libc::tmpfile()
+}
+
+unsafe fn f41(a0: *mut ::libc::FILE, a1: *mut libc::c_char) {
+    libc::setbuf(a0, a1)
+}
+
+unsafe fn f42(a0: *const libc::c_char) {
+    libc::perror(a0)
+}
+
+unsafe fn f43(a0: *mut *mut libc::c_char, a1: *mut usize, a2: *mut ::libc::FILE) -> isize {
+    libc::getline(a0, a1, a2)
+}
+
+unsafe fn f44(a0: *mut *mut libc::c_char, a1: *mut usize, a2: i32, a3: *mut ::libc::FILE) -> isize {
+    libcc2rs::c_api::getdelim(a0, a1, a2, a3)
+}
+
+unsafe fn f45(a0: *mut ::libc::FILE) -> i64 {
+    libc::ftell(a0)
+}
+
+unsafe fn f46(a0: *const libc::c_char, a1: *const libc::c_char) -> *mut ::libc::FILE {
+    libc::popen(a0, a1)
+}
+
+unsafe fn f47(a0: *mut ::libc::FILE) -> i32 {
+    libc::pclose(a0)
+}
+
+unsafe fn f48(a0: *const libc::c_char, a1: *mut ::libc::FILE) -> i32 {
+    libc::fputs(a0, a1)
+}
+
+unsafe extern "C" {
+    fn f49(a0: i32, a1: *const libc::c_char, ...) -> i32;
+}
+
+unsafe extern "C" {
+    fn f50(a0: *const libc::c_char, ...) -> i32;
+}
+
+unsafe extern "C" {
+    fn f51(a0: *mut ::libc::FILE, a1: *const libc::c_char, ...) -> i32;
+}
+
+unsafe extern "C" {
+    fn f52(a0: *const libc::c_char, a1: *const libc::c_char, ...) -> i32;
+}
+
+unsafe fn t3() -> ::libc::fpos_t {
+    std::mem::zeroed()
+}

@@ -393,3 +393,96 @@ fn f32(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> Ptr<i8> {
     a0.offset(a0.c_str_len()).write_c_bytes(&__s);
     a0
 }
+
+fn f33(a0: Ptr<i8>, a1: Ptr<i8>) -> i32 {
+    libcc2rs::c_strcoll(a0, a1)
+}
+
+fn f34(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> usize {
+    libcc2rs::c_strxfrm(a0, a1, a2)
+}
+
+fn f35(a0: Ptr<i8>, a1: usize) -> usize {
+    libcc2rs::c_strnlen(a0, a1)
+}
+
+fn f36(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> i32 {
+    libcc2rs::c_strncasecmp(a0, a1, a2)
+}
+
+fn f37(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_strtok(a0, a1)
+}
+
+fn f38(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<Ptr<i8>>) -> Ptr<i8> {
+    libcc2rs::c_strtok_r(a0, a1, a2)
+}
+
+fn f39(a0: Ptr<Ptr<i8>>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_strsep(a0, a1)
+}
+
+fn f40(a0: i32) -> Ptr<i8> {
+    libcc2rs::c_strerror(a0)
+}
+
+fn f41(a0: i32) -> Ptr<i8> {
+    libcc2rs::c_strsignal(a0)
+}
+
+fn f42(a0: Ptr<i8>, a1: usize) -> Ptr<i8> {
+    libcc2rs::c_strndup(a0, a1)
+}
+
+fn f43(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_stpcpy(a0, a1)
+}
+
+fn f44(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> Ptr<i8> {
+    libcc2rs::c_stpncpy(a0, a1, a2)
+}
+
+fn f45(a0: AnyPtr, a1: AnyPtr, a2: usize) -> i32 {
+    a0.memcmp(&a1, a2)
+}
+
+fn f46(a0: AnyPtr, a1: usize) {
+    a0.memset(0, a1);
+}
+
+fn f47(a0: AnyPtr, a1: AnyPtr, a2: usize) -> AnyPtr {
+    a0.memcpy(&a1, a2);
+    a0.reinterpret_cast::<u8>().offset(a2).to_any()
+}
+
+fn f48(a0: AnyPtr, a1: AnyPtr, a2: i32, a3: usize) -> AnyPtr {
+    libcc2rs::c_memccpy(a0, a1, a2, a3)
+}
+
+fn f49(a0: AnyPtr, a1: usize, a2: AnyPtr, a3: usize) -> AnyPtr {
+    libcc2rs::c_memmem(a0, a1, a2, a3)
+}
+
+fn f50(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_strcasestr(a0, a1)
+}
+
+fn f51(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strchrnul(a0, a1)
+}
+
+fn f52(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_strcasestr(a0, a1)
+}
+
+fn f53(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_strcasestr(a0, a1)
+}
+
+fn f54(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strchrnul(a0, a1)
+}
+
+fn f55(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strchrnul(a0, a1)
+}

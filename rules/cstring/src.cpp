@@ -28,3 +28,11 @@ const void *f25(const void *a0, int a1, size_t a2) {
 
 void *f26(void *a0, int a1, size_t a2) { return memrchr(a0, a1, a2); }
 #endif
+
+const char *f52(const char *a0, const char *a1) { return strcasestr(a0, a1); }
+
+char *f53(char *a0, const char *a1) { return strcasestr(a0, a1); }
+
+const char *f54(const char *a0, int a1) { return strchrnul(a0, a1); }
+
+char *f55(char *a0, int a1) { return strchrnul(a0, a1); }

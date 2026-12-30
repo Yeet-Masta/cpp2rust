@@ -22,7 +22,7 @@ fn f5(a0: usize, a1: usize) -> AnyPtr {
 fn f6(a0: Ptr<i8>) -> Ptr<i8> {
     use ::std::os::unix::ffi::OsStrExt;
     match a0.with_c_bytes(|__name| ::std::env::var_os(::std::ffi::OsStr::from_bytes(__name))) {
-        Some(__val) => Ptr::alloc_c_str(__val.as_bytes()),
+        Some(__val) => Ptr::<i8>::alloc_c_str(__val.as_bytes()),
         None => Ptr::null(),
     }
 }
@@ -130,4 +130,44 @@ fn f18(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f64 {
 
 fn f19(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f32 {
     libcc2rs::c_strtod(a0, a1) as f32
+}
+
+fn f24(a0: Ptr<i8>) -> f64 {
+    libcc2rs::c_strtod(a0, Ptr::null())
+}
+
+fn f25(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f64 {
+    libcc2rs::c_strtod(a0, a1)
+}
+
+fn f34(a0: Ptr<u32>) -> i32 {
+    libcc2rs::c_rand_r(a0)
+}
+
+fn f35(a0: usize, a1: usize) -> AnyPtr {
+    libcc2rs::c_malloc(a1)
+}
+
+fn f36(a0: Ptr<AnyPtr>, a1: usize, a2: usize) -> i32 {
+    libcc2rs::c_posix_memalign(a0, a2)
+}
+
+fn f37(a0: Ptr<i8>, a1: Ptr<i8>, a2: i32) -> i32 {
+    libcc2rs::c_setenv(a0, a1, a2)
+}
+
+fn f38(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_unsetenv(a0)
+}
+
+fn f39(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_system(a0)
+}
+
+fn f40(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_mkstemp(a0)
+}
+
+fn f41(a0: FnPtr<fn()>) -> i32 {
+    libcc2rs::c_atexit(a0)
 }

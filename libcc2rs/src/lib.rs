@@ -27,6 +27,7 @@ pub use hierarchy::{
     Downcast, DowncastUnsafe, Polymorphic, PolymorphicUnsafe, Upcast, UpcastUnsafe,
 };
 
+pub mod c_api;
 pub mod math;
 
 mod member_ptr;

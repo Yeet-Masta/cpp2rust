@@ -110,3 +110,120 @@ unsafe fn f19(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f32 {
 fn f20(a0: i32) {
     libcc2rs::cpp2rust_quick_exit(a0);
 }
+
+fn f21(a0: i32) -> i32 {
+    a0.wrapping_abs()
+}
+
+fn f22(a0: i64) -> i64 {
+    a0.wrapping_abs()
+}
+
+fn f23(a0: i64) -> i64 {
+    a0.wrapping_abs()
+}
+
+unsafe fn f24(a0: *const libc::c_char) -> f64 {
+    libc::atof(a0)
+}
+
+unsafe fn f25(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f64 {
+    libc::strtod(a0, a1)
+}
+
+fn f26() -> i32 {
+    libcc2rs::c_rand()
+}
+
+fn f27(a0: u32) {
+    libcc2rs::c_srand(a0)
+}
+
+fn f28() -> i64 {
+    libcc2rs::c_api::random()
+}
+
+fn f29(a0: u32) {
+    libcc2rs::c_api::srandom(a0)
+}
+
+fn f30() -> f64 {
+    libcc2rs::c_drand48()
+}
+
+fn f31() -> i64 {
+    libcc2rs::c_lrand48()
+}
+
+fn f32() -> i64 {
+    libcc2rs::c_mrand48()
+}
+
+fn f33(a0: i64) {
+    libcc2rs::c_srand48(a0)
+}
+
+unsafe fn f34(a0: *mut u32) -> i32 {
+    libcc2rs::c_api::rand_r(a0)
+}
+
+unsafe fn f35(a0: usize, a1: usize) -> *mut ::libc::c_void {
+    libc::aligned_alloc(a0, a1)
+}
+
+unsafe fn f36(a0: *mut *mut ::libc::c_void, a1: usize, a2: usize) -> i32 {
+    libc::posix_memalign(a0, a1, a2)
+}
+
+unsafe fn f37(a0: *const libc::c_char, a1: *const libc::c_char, a2: i32) -> i32 {
+    libc::setenv(a0, a1, a2)
+}
+
+unsafe fn f38(a0: *const libc::c_char) -> i32 {
+    libc::unsetenv(a0)
+}
+
+unsafe fn f39(a0: *const libc::c_char) -> i32 {
+    libc::system(a0)
+}
+
+unsafe fn f40(a0: *mut libc::c_char) -> i32 {
+    libc::mkstemp(a0)
+}
+
+unsafe fn f41(a0: Option<unsafe fn()>) -> i32 {
+    libcc2rs::c_atexit_unsafe(a0)
+}
+
+fn t1() -> libcc2rs::DivResult<i32> {
+    Default::default()
+}
+
+fn t2() -> libcc2rs::DivResult<i64> {
+    Default::default()
+}
+
+fn t3() -> libcc2rs::DivResult<i64> {
+    Default::default()
+}
+
+fn f42(a0: i32, a1: i32) -> libcc2rs::DivResult<i32> {
+    libcc2rs::DivResult {
+        quot: a0 / a1,
+        rem: a0 % a1,
+    }
+}
+
+fn f43(a0: i64, a1: i64) -> libcc2rs::DivResult<i64> {
+    libcc2rs::DivResult {
+        quot: a0 / a1,
+        rem: a0 % a1,
+    }
+}
+
+fn f44(a0: i64, a1: i64) -> libcc2rs::DivResult<i64> {
+    libcc2rs::DivResult {
+        quot: a0 / a1,
+        rem: a0 % a1,
+    }
+}

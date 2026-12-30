@@ -15,6 +15,8 @@ static inline std::vector<std::string> getPlatformClangBeginFlags() {
       // are not system ones, so that the classes are translated.
       "-I" LIBRARY_INCLUDE_DIR,
       "-D_FORTIFY_SOURCE=0",
+      // Declare isalpha and the like only as functions.
+      "-D__NO_CTYPE",
   };
 #ifdef MACOS_SDK_PATH
   flags.push_back("-isysroot" MACOS_SDK_PATH);
