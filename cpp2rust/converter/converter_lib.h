@@ -372,6 +372,23 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method);
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method);
 
+// The type of the object parameter of the functions that a pointer to a member
+// function points to, a reference.
+clang::QualType
+GetMemberFunctionObjectType(clang::ASTContext &ctx,
+                            const clang::MemberPointerType *type);
+
+// A pointer to a member function as one to a function that takes the object as
+// its first parameter.
+clang::QualType
+GetMemberFunctionAsPointer(clang::ASTContext &ctx,
+                           const clang::MemberPointerType *type);
+
+// Whether the callee of a call is a pointer to a member function.
+bool IsMemberFunctionCallee(const clang::Expr *callee);
+
+bool IsFunctionPointer(clang::QualType type);
+
 bool TakesReferenceReceiver(const clang::CXXMethodDecl *method);
 
 bool IsConvertibleFunctionDecl(const clang::FunctionDecl *decl);

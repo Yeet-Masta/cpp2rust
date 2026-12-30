@@ -592,7 +592,12 @@ bool Converter::VisitPointerType(clang::PointerType *type) {
 
 bool Converter::VisitMemberPointerType(clang::MemberPointerType *type) {
   if (type->isMemberFunctionPointer()) {
-    llvm::report_fatal_error("pointers to member functions are not supported");
+    auto pointer = GetMemberFunctionAsPointer(ctx_, type);
+    StrCat("MemberFunctionPointer<");
+    VisitPointerType(const_cast<clang::PointerType *>(
+        pointer->castAs<clang::PointerType>()));
+    StrCat('>');
+    return false;
   }
   StrCat("DataMemberPointer");
   return false;
@@ -1304,8 +1309,7 @@ bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
     return false;
   }
   for (auto *f : GetAllFields(decl)) {
-    if (f->getType()->isFunctionPointerType() &&
-        !TypeIsCopyable(f->getType())) {
+    if (IsFunctionPointer(f->getType()) && !TypeIsCopyable(f->getType())) {
       return false;
     }
 
@@ -2709,6 +2713,10 @@ void Converter::EmitFnPtrCall(clang::CallExpr *expr) {
     ConvertLambdaCall(expr, lambda);
     return;
   }
+  if (IsMemberFunctionCallee(callee)) {
+    StrCat(ConvertRValue(callee), ".call");
+    return;
+  }
   {
     PushParen paren(*this);
     Convert(callee);
@@ -2738,10 +2746,14 @@ void Converter::ConvertFunctionToFunctionPointer(
                               method->getParent()->getLambdaCallOperator());
     return;
   }
-  EmitFresh(std::format(
-      "Some({} as {} {})", GetFunctionRefName(fn_decl), keyword_unsafe_,
-      ConvertFunctionPointerType(
-          fn_decl->getType()->getAs<clang::FunctionProtoType>())));
+  EmitFunctionPointer(GetFunctionRefName(fn_decl),
+                      fn_decl->getType()->getAs<clang::FunctionProtoType>());
+}
+
+void Converter::EmitFunctionPointer(const std::string &name,
+                                    const clang::FunctionProtoType *proto) {
+  EmitFresh(std::format("Some({} as {} {})", name, keyword_unsafe_,
+                        ConvertFunctionPointerType(proto)));
 }
 
 Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
@@ -3687,9 +3699,19 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   case clang::CastKind::CK_BaseToDerivedMemberPointer:
   case clang::CastKind::CK_DerivedToBaseMemberPointer:
-    llvm::report_fatal_error(
-        "conversions of pointers to members between classes are not "
-        "supported");
+    ConvertMemberPtrCast(expr);
+    break;
+  case clang::CastKind::CK_ReinterpretMemberPointer:
+    Convert(sub_expr);
+    break;
+  case clang::CastKind::CK_UserDefinedConversion:
+    // The call of the conversion function has the type, also as an lvalue.
+    if (expr->isGLValue() ||
+        ctx_.hasSameUnqualifiedType(type, sub_expr->getType())) {
+      Convert(sub_expr);
+      break;
+    }
+    [[fallthrough]];
   default:
     // Before clang 24, a case value is a literal in a ConstantExpr.
     auto *value = sub_expr;
@@ -3781,13 +3803,16 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_ReinterpretMemberPointer:
+    if (expr->getType()->isMemberFunctionPointerType()) {
+      EmitFresh(ConvertMemberFunctionPtrCast(expr, {}, /*to_derived=*/true));
+      return false;
+    }
     Convert(sub_expr);
     return false;
   case clang::CastKind::CK_BaseToDerivedMemberPointer:
   case clang::CastKind::CK_DerivedToBaseMemberPointer:
-    llvm::report_fatal_error(
-        "conversions of pointers to members between classes are not "
-        "supported");
+    ConvertMemberPtrCast(expr);
+    return false;
   default:
     break;
   }
@@ -3805,6 +3830,8 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   case clang::Stmt::CXXStaticCastExprClass:
   case clang::Stmt::CStyleCastExprClass:
     if (expr->getType() == sub_expr->getType() ||
+        (type->isRecordType() &&
+         ctx_.hasSameUnqualifiedType(expr->getType(), sub_expr->getType())) ||
         (expr->getCastKind() == clang::CK_NoOp && type->isRecordType())) {
       return Convert(sub_expr);
     }
@@ -6018,7 +6045,7 @@ bool Converter::VisitImplicitValueInitExpr(clang::ImplicitValueInitExpr *expr) {
     auto elem_ty = arr_ty->getElementType();
     if (elem_ty->isIntegerType() && !elem_ty->isEnumeralType()) {
       StrCat(std::format("[0; {}]", arr_ty->getSize().getZExtValue()));
-    } else if (elem_ty->isMemberDataPointerType()) {
+    } else if (elem_ty->isMemberPointerType()) {
       StrCat(std::format("[{}; {}]", GetDefaultAsString(elem_ty),
                          arr_ty->getSize().getZExtValue()));
     } else if (elem_ty->isRecordType()) {
@@ -6231,6 +6258,10 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
 
   if (qual_type->isMemberDataPointerType()) {
     return "DataMemberPointer::null()";
+  }
+
+  if (qual_type->isMemberFunctionPointerType()) {
+    return "MemberFunctionPointer::null()";
   }
 
   if (qual_type->isPointerType()) {
@@ -7443,11 +7474,75 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
 }
 
 void Converter::ConvertMemberPtr(clang::UnaryOperator *expr) {
-  if (!expr->getType()->isMemberDataPointerType()) {
-    llvm::report_fatal_error("pointers to member functions are not supported");
-  }
   auto *ref = clang::cast<clang::DeclRefExpr>(expr->getSubExpr());
+  if (auto *type = expr->getType()->castAs<clang::MemberPointerType>();
+      type->isMemberFunctionPointer()) {
+    ConvertMemberFunctionPtr(clang::cast<clang::CXXMethodDecl>(ref->getDecl()),
+                             type);
+    return;
+  }
   EmitFresh(GetMemberPtrAsString(ref->getDecl()));
+}
+
+void Converter::ConvertMemberFunctionPtr(const clang::CXXMethodDecl *method,
+                                         const clang::MemberPointerType *type) {
+  if (!TakesReferenceReceiver(method) || !IsUserDefinedDecl(method)) {
+    ReportUnsupported(llvm::Twine("a pointer to the member function '") +
+                      method->getQualifiedNameAsString() +
+                      "', which is not one in Rust");
+  }
+  auto pointer = GetMemberFunctionAsPointer(ctx_, type);
+  StrCat("MemberFunctionPointer::new");
+  PushParen paren(*this);
+  EmitFunctionPointer(
+      std::format("{}::{}", GetUFCSName(method),
+                  GetCalledMethodName(method, nullptr)),
+      pointer->getPointeeType()->castAs<clang::FunctionProtoType>());
+}
+
+// The pointers to the members of a class as those of another one of the same
+// hierarchy.
+void Converter::ConvertMemberPtrCast(clang::CastExpr *expr) {
+  auto *from =
+      expr->getSubExpr()->getType()->castAs<clang::MemberPointerType>();
+  auto *to = expr->getType()->castAs<clang::MemberPointerType>();
+  bool to_derived = expr->getCastKind() == clang::CK_BaseToDerivedMemberPointer;
+  auto *base = (to_derived ? from : to)->getMostRecentCXXRecordDecl();
+  auto *derived = (to_derived ? to : from)->getMostRecentCXXRecordDecl();
+  auto path = GetPathToBase(derived->getDefinition(), base->getDefinition());
+  if (path.empty()) {
+    Convert(expr->getSubExpr());
+    return;
+  }
+  if (from->isMemberDataPointer()) {
+    EmitFresh(std::format("({}).convert({})", ToString(expr->getSubExpr()),
+                          GetOffsetInDerived(path, to_derived)));
+    return;
+  }
+  EmitFresh(ConvertMemberFunctionPtrCast(expr, path, to_derived));
+}
+
+std::string
+Converter::GetOffsetInDerived(llvm::ArrayRef<clang::FieldDecl *> path,
+                              bool to_derived) {
+  std::string offset;
+  for (auto *field : path) {
+    offset += (offset.empty() ? "" : " + ") + GetFieldOffsetAsString(field);
+  }
+  return std::format("{}(({}) as isize)", to_derived ? "" : "-", offset);
+}
+
+std::string
+Converter::ConvertMemberFunctionPtrCast(clang::CastExpr *expr,
+                                        llvm::ArrayRef<clang::FieldDecl *> path,
+                                        bool to_derived) {
+  auto *to = expr->getType()->castAs<clang::MemberPointerType>();
+  auto *function = GetMemberFunctionAsPointer(ctx_, to)
+                       ->getPointeeType()
+                       ->castAs<clang::FunctionProtoType>();
+  return std::format("({}).convert::<{} {}>({})", ToString(expr->getSubExpr()),
+                     keyword_unsafe_, ConvertFunctionPointerType(function),
+                     path.empty() ? "0" : GetOffsetInDerived(path, to_derived));
 }
 
 std::string Converter::GetMemberPtrAsString(const clang::ValueDecl *member) {
@@ -7501,7 +7596,13 @@ std::string Converter::ConvertMemberPtrObject(clang::BinaryOperator *expr) {
   Buffer buf(*this);
   {
     PushParen paren(*this);
-    ConvertAddrOf(object, ctx_.getPointerType(object->getType()));
+    auto type = ctx_.getPointerType(object->getType());
+    ConvertAddrOf(object, type);
+    if (auto *cast = clang::dyn_cast<clang::CastExpr>(object->IgnoreParens());
+        cast && IsDerivedToBase(cast)) {
+      // The address of a base is a reference to it.
+      StrCat(keyword::kAs, ToString(type));
+    }
   }
   return std::move(buf).str();
 }

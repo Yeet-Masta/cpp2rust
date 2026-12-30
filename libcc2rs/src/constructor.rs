@@ -10,7 +10,7 @@ use crate::capture::{
 use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
-use crate::member_ptr::DataMemberPointer;
+use crate::member_ptr::{DataMemberPointer, FunctionValue, MemberFunctionPointer};
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, ConstPtr, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
@@ -885,6 +885,22 @@ impl<T: FnSig> ConstructorUnsafe<()> for FnPtr<T> {
     }
 }
 
+impl<F: FunctionValue> TriviallyDefaultConstructible for MemberFunctionPointer<F> {}
+
+impl<F: FunctionValue> TriviallyDefaultConstructibleUnsafe for MemberFunctionPointer<F> {}
+
+impl<F: FunctionValue> Constructor<()> for MemberFunctionPointer<F> {
+    fn construct(this: Ptr<Self>, _: ()) {
+        this.write(MemberFunctionPointer::null());
+    }
+}
+
+impl<F: FunctionValue> ConstructorUnsafe<()> for MemberFunctionPointer<F> {
+    unsafe fn construct(this: *mut Self, _: ()) {
+        unsafe { std::ptr::write(this, MemberFunctionPointer::null()) }
+    }
+}
+
 impl TriviallyDefaultConstructible for DataMemberPointer {}
 
 impl TriviallyDefaultConstructibleUnsafe for DataMemberPointer {}
@@ -997,6 +1013,8 @@ impl_trivial_copy_move!(
     crate::VaArg,
     std::rc::Rc<dyn std::any::Any>,
 );
+
+impl_trivial_copy_move!(<F: FunctionValue> MemberFunctionPointer<F>);
 
 // TODO: remove Clone from LvalueRef and RvalueRef.
 impl<A: CopyAssignable + ByteRepr, B: CopyAssignable + ByteRepr> CopyAssignable

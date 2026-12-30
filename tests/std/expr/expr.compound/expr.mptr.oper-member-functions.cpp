@@ -1,5 +1,3 @@
-// no-compile: refcount, unsafe
-// translation-fail: refcount, unsafe
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 

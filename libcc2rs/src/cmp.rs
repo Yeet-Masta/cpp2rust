@@ -607,12 +607,14 @@ impl_cpp17_equality_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T: ByteRepr> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
+    <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
 
 impl_not_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T: ByteRepr> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
+    <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
 
 impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
@@ -735,12 +737,14 @@ impl_cpp17_equality_comparable_unsafe!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T> *mut T, <T> *const T, <T> Option<T>, <> crate::DataMemberPointer,
+    <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
 
 impl_not_equal_comparable_unsafe!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T> *mut T, <T> *const T, <T> Option<T>, <> crate::DataMemberPointer,
+    <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
 
 impl<T: Cpp17EqualityComparableUnsafe> Cpp17EqualityComparableUnsafe for Vec<T> {

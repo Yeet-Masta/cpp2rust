@@ -28,7 +28,7 @@ pub use hierarchy::{
 };
 
 mod member_ptr;
-pub use member_ptr::DataMemberPointer;
+pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 
 mod vtable;
 pub use vtable::{TypeInfo, VPtr, pure_virtual_call};

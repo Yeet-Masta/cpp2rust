@@ -437,6 +437,13 @@ macro_rules! reference_unsafe {
         pub struct $name<T>(*mut std::ffi::c_void, PhantomData<T>);
 
         impl<T> $name<T> {
+            /// # Safety
+            /// As that of pointer::byte_offset.
+            #[inline]
+            pub(crate) unsafe fn byte_offset(self, offset: isize) -> Self {
+                Self(unsafe { self.0.byte_offset(offset) }, PhantomData)
+            }
+
             #[inline]
             pub fn bind<P: BindsUnsafe<T>>(ptr: P) -> Self {
                 Self(ptr.into_const_ptr().cast_mut(), PhantomData)

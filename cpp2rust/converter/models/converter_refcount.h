@@ -157,6 +157,9 @@ public:
 
   std::string ConvertCalledLambda(clang::Expr *callee) override;
 
+  std::string ConvertCalledObject(const clang::Expr *callee,
+                                  llvm::function_ref<std::string()> convert);
+
   bool VisitLambdaExpr(clang::LambdaExpr *expr) override;
 
   void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) override;
@@ -170,9 +173,17 @@ public:
   void
   ConvertFunctionToFunctionPointer(const clang::FunctionDecl *fn_decl) override;
 
+  void EmitFunctionPointer(const std::string &name,
+                           const clang::FunctionProtoType *proto) override;
+
+  std::string
+  ConvertMemberFunctionPtrCast(clang::CastExpr *expr,
+                               llvm::ArrayRef<clang::FieldDecl *> path,
+                               bool to_derived) override;
+
   // FnPtr does not implement Copy
   bool TypeIsCopyable(clang::QualType ty) override {
-    return !ty->isFunctionPointerType() && !ty->isFunctionType() &&
+    return !IsFunctionPointer(ty) && !ty->isFunctionType() &&
            Converter::TypeIsCopyable(ty);
   }
 

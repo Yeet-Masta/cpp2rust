@@ -677,12 +677,14 @@ public:
   virtual void
   ConvertFunctionToFunctionPointer(const clang::FunctionDecl *fn_decl);
 
+  virtual void EmitFunctionPointer(const std::string &name,
+                                   const clang::FunctionProtoType *proto);
+
   std::string GetFunctionRefName(const clang::FunctionDecl *fn_decl);
 
   virtual bool TypeIsCopyable(clang::QualType ty) {
-    if (ty->isFunctionPointerType() || ty->isFunctionType() ||
-        ty->isBuiltinType() || ty->isEnumeralType() ||
-        ty->isMemberDataPointerType()) {
+    if (IsFunctionPointer(ty) || ty->isFunctionType() || ty->isBuiltinType() ||
+        ty->isEnumeralType() || ty->isMemberDataPointerType()) {
       return true;
     }
     if (ty->getAsRecordDecl()) {
@@ -1151,6 +1153,21 @@ protected:
   virtual void ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type);
 
   void ConvertMemberPtr(clang::UnaryOperator *expr);
+
+  void ConvertMemberFunctionPtr(const clang::CXXMethodDecl *method,
+                                const clang::MemberPointerType *type);
+
+  void ConvertMemberPtrCast(clang::CastExpr *expr);
+
+  // The offset of the base at path, which is negative to convert from the
+  // derived class.
+  std::string GetOffsetInDerived(llvm::ArrayRef<clang::FieldDecl *> path,
+                                 bool to_derived);
+
+  virtual std::string
+  ConvertMemberFunctionPtrCast(clang::CastExpr *expr,
+                               llvm::ArrayRef<clang::FieldDecl *> path,
+                               bool to_derived);
 
   std::string GetMemberPtrAsString(const clang::ValueDecl *member);
 

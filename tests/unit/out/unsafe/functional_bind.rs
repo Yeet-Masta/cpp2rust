@@ -224,8 +224,7 @@ impl std_function_int__int__ {
     ) {
         let f = (f.as_ptr()
             as *mut std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__);
-        (&raw mut (*this).callable_).write((base_ptr!({ let __p: *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  = Box::leak(Box::new(<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >::zero_init())); std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::constructor_2(__p, RvalueRef::bind(f )) ;
-__p } , __base) as *mut std___cpp2rust_callable_base_int__int_ ) );
+        (&raw mut (*this).callable_).write(std_function_int__int__::make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___ ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -246,6 +245,21 @@ impl std_function_int__int__ {
             LvalueRef::bind(&raw mut (*(*this).callable_)),
             args,
         );
+    }
+    unsafe fn make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___(
+        f: RvalueRef<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__>,
+    ) -> *mut std___cpp2rust_callable_base_int__int_ {
+        let f = (f.as_ptr()
+            as *mut std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__);
+        {}
+        return (base_ptr!(
+            {
+                let __p: *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  = Box::leak(Box::new(<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >::zero_init()));
+                std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::constructor_2(__p, RvalueRef::bind(f )) ;
+                __p
+            },
+            __base
+        ) as *mut std___cpp2rust_callable_base_int__int_);
     }
 }
 impl Destructible for std_function_int__int__ {
@@ -382,8 +396,8 @@ impl Polymorphic for std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__
 impl std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ) { let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_ ); let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ { pub unsafe fn constructor_1 ( this: *mut Self , f: LvalueRef<Const<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ >>, ) { let f = (f.as_ptr() as *const std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ ); std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) ); } pub unsafe fn constructor_2 ( this: *mut Self , f: RvalueRef<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ >, ) { let f = (f.as_ptr() as *mut std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ ); std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base) ;
-(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) ); } pub unsafe fn call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this = (this.as_ptr() as *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); return std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut ( * this ) . f_ ) , RvalueRef ::bind ( & mut args ) , ) ;
-} pub unsafe fn clone ( this: LvalueRef<Const<Self>> , ) -> *mut std___cpp2rust_callable_base_int__int_ { let this = (this.as_ptr() as *const std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); return (base_ptr!({ let __p: *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  = Box::leak(Box::new(<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >::zero_init())); std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::constructor_1(__p, LvalueRef::bind(& ( * this ) . f_ )) ;
+(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) ); } pub unsafe fn call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this = (this.as_ptr() as *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); { return std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut ( * this ) . f_ ) , RvalueRef ::bind ( & mut args ) , ) ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn clone ( this: LvalueRef<Const<Self>> , ) -> *mut std___cpp2rust_callable_base_int__int_ { let this = (this.as_ptr() as *const std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); return (base_ptr!({ let __p: *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  = Box::leak(Box::new(<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >::zero_init())); std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::constructor_1(__p, LvalueRef::bind(& ( * this ) . f_ )) ;
 __p } , __base) as *mut std___cpp2rust_callable_base_int__int_ ) ;
 } pub unsafe fn constructor_4 ( this: *mut Self , _a0: LvalueRef<Const<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); std___cpp2rust_callable_base_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); } pub unsafe fn constructor_5 ( this: *mut Self , _a0: RvalueRef<std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_callable_std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ ); std___cpp2rust_callable_base_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;

@@ -3059,6 +3059,40 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
          clang::isa<clang::CXXConstructorDecl>(method);
 }
 
+clang::QualType
+GetMemberFunctionObjectType(clang::ASTContext &ctx,
+                            const clang::MemberPointerType *type) {
+  auto *proto = type->getPointeeType()->castAs<clang::FunctionProtoType>();
+  auto object = ctx.getQualifiedType(
+      ctx.getCanonicalTagType(type->getMostRecentCXXRecordDecl()),
+      proto->getMethodQuals());
+  return proto->getRefQualifier() == clang::RQ_RValue
+             ? ctx.getRValueReferenceType(object)
+             : ctx.getLValueReferenceType(object);
+}
+
+clang::QualType
+GetMemberFunctionAsPointer(clang::ASTContext &ctx,
+                           const clang::MemberPointerType *type) {
+  auto *proto = type->getPointeeType()->castAs<clang::FunctionProtoType>();
+  llvm::SmallVector<clang::QualType> params = {
+      GetMemberFunctionObjectType(ctx, type)};
+  llvm::append_range(params, proto->param_types());
+  clang::FunctionProtoType::ExtProtoInfo info;
+  info.Variadic = proto->isVariadic();
+  return ctx.getPointerType(
+      ctx.getFunctionType(proto->getReturnType(), params, info));
+}
+
+bool IsMemberFunctionCallee(const clang::Expr *callee) {
+  auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(callee);
+  return cast && cast->getCastKind() == clang::CK_ReinterpretMemberPointer;
+}
+
+bool IsFunctionPointer(clang::QualType type) {
+  return type->isFunctionPointerType() || type->isMemberFunctionPointerType();
+}
+
 bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
   return method->isImplicitObjectMemberFunction() &&
          (!IsTraitMethod(method) ||

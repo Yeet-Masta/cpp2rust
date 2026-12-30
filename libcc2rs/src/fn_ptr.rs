@@ -4,7 +4,8 @@
 #![allow(private_bounds)]
 
 use std::any::{Any, TypeId};
-use std::cell::UnsafeCell;
+use std::cell::{RefCell, UnsafeCell};
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::conversion::{
@@ -13,6 +14,7 @@ use crate::conversion::{
 use crate::fn_ptr_arg::{ArgList, ArgRepr, FnPtrArg, FnPtrArgs, record_from_repr};
 use crate::initialization::ZeroInitialization;
 use crate::invocable::{Invocable, InvocableUnsafe};
+use crate::member_ptr::{MemberFunctionPointer, ObjectParameter};
 use crate::rc::Ptr;
 use crate::reference::{LvalueRef, LvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
@@ -267,7 +269,74 @@ macro_rules! impl_fn_ptr_call {
     () => {
         impl_fn_ptr_call!(@gen A B C D E F G H I J K L M N O P Q S T U V W X Y);
     };
+    (@object $this:ident $($a:ident)*) => {
+        impl<R: FnPtrArg, $this: FnPtrArg $(, $a: FnPtrArg)*> FnPtr<fn($this, $($a,)*) -> R> {
+            // The function for the objects of another class, which `object`
+            // converts. It compares equal to this one.
+            #[allow(non_snake_case, clippy::type_complexity)]
+            pub(crate) fn with_object<Object: FnPtrArg>(
+                &self,
+                object: fn(Object) -> $this,
+            ) -> FnPtr<fn(Object, $($a,)*) -> R> {
+                if self.is_null() {
+                    return FnPtr::null();
+                }
+                let mut converted = FnPtr::<fn(Object, $($a,)*) -> R>::from_lambda(
+                    (self.clone(), object),
+                    |(member, object), this $(, $a)*| member.call(object(this) $(, $a)*),
+                    |captures| captures.clone(),
+                    |captures| captures.clone(),
+                    |_| (),
+                );
+                converted.addr = self.addr;
+                converted
+            }
+        }
+
+        impl<R: FnPtrArg, $this: FnPtrArg $(, $a: FnPtrArg)*>
+            MemberFunctionPointer<FnPtr<fn($this, $($a,)*) -> R>>
+        {
+            #[inline]
+            #[allow(non_snake_case, clippy::too_many_arguments)]
+            pub fn call(&self, object: $this $(, $a: $a)*) -> R {
+                if self.is_null() {
+                    panic!("ub: null member function pointer call");
+                }
+                self.function.call(object $(, $a)*)
+            }
+
+            // The pointer to the same member in another class, whose objects
+            // have those of this one at `offset`, and which `object` converts.
+            pub fn with_object<Object: FnPtrArg>(
+                &self,
+                object: fn(Object) -> $this,
+                offset: isize,
+            ) -> MemberFunctionPointer<FnPtr<fn(Object, $($a,)*) -> R>> {
+                MemberFunctionPointer::at_offset(
+                    self.function.with_object(object),
+                    self.offset + offset,
+                )
+            }
+        }
+
+        impl<R, $this: ObjectParameter $(, $a)*>
+            MemberFunctionPointer<Option<unsafe fn($this, $($a,)*) -> R>>
+        {
+            /// # Safety
+            /// As that of the member function.
+            #[inline]
+            #[allow(non_snake_case, clippy::too_many_arguments)]
+            pub unsafe fn call(&self, object: $this $(, $a: $a)*) -> R {
+                let function = self
+                    .function
+                    .expect("ub: null member function pointer call");
+                unsafe { function(object.at_offset(self.offset) $(, $a)*) }
+            }
+        }
+    };
+    (@object) => {};
     (@gen $($a:ident)*) => {
+        impl_fn_ptr_call!(@object $($a)*);
         impl<R: FnPtrArg $(, $a: FnPtrArg)*> FnPtr<fn($($a,)*) -> R> {
             #[inline]
             #[allow(non_snake_case, clippy::too_many_arguments)]
@@ -677,7 +746,57 @@ impl<T: FnSig> crate::NotEqualComparableUnsafe for FnPtr<T> {
     }
 }
 
-impl<T: FnSig> ByteRepr for FnPtr<T> {}
+// The functions whose pointers were converted to bytes, by their address, the
+// offset of a pointer to a member function, and the type of the pointer.
+type SavedFunctions = HashMap<(usize, isize, TypeId), Box<dyn Any>>;
+
+thread_local! {
+    static SAVED: RefCell<SavedFunctions> = RefCell::default();
+}
+
+impl<T: FnSig> FnPtr<T> {
+    // The address of the function, which `from_address` gives the pointer of.
+    pub(crate) fn save(&self, offset: isize) -> usize {
+        if self.current.is_some() || self.original.is_some() {
+            SAVED.with_borrow_mut(|saved| {
+                saved
+                    .entry((self.addr, offset, TypeId::of::<T>()))
+                    .or_insert_with(|| Box::new(self.clone()));
+            });
+        }
+        self.addr
+    }
+
+    // An address of no function, like that of a pointer whose bytes are being
+    // written, gives a pointer that holds only the address and can't be called.
+    pub(crate) fn from_address(addr: usize, offset: isize) -> Self {
+        SAVED
+            .with_borrow(|saved| {
+                saved
+                    .get(&(addr, offset, TypeId::of::<T>()))
+                    .and_then(|function| function.downcast_ref::<Self>())
+                    .cloned()
+            })
+            .unwrap_or(FnPtr {
+                addr,
+                current: None,
+                original: None,
+            })
+    }
+}
+
+impl<T: FnSig> ByteRepr for FnPtr<T> {
+    #[inline]
+    fn byte_size() -> usize {
+        std::mem::size_of::<usize>()
+    }
+    fn to_bytes(&self, buf: &mut [u8]) {
+        self.save(0).to_bytes(buf);
+    }
+    fn from_bytes(buf: &[u8]) -> Self {
+        Self::from_address(usize::from_bytes(buf), 0)
+    }
+}
 
 impl<T: FnSig> crate::ZeroInitialization for FnPtr<T> {
     #[inline]
@@ -760,6 +879,23 @@ mod tests {
         assert!(FnPtr::<fn(i32) -> i32>::null().is_null());
         assert!(FnPtr::<fn(i32) -> i32>::null() == FnPtr::default());
         assert!(f != FnPtr::null());
+    }
+
+    #[test]
+    fn bytes_round_trip() {
+        let f = FnPtr::<fn(i32) -> i32>::new(add_one);
+        let mut bytes = [0u8; 8];
+        f.to_bytes(&mut bytes);
+        assert!(FnPtr::from_bytes(&bytes) == f);
+        assert_eq!(FnPtr::<fn(i32) -> i32>::from_bytes(&bytes).call(1), 2);
+        FnPtr::<fn(i32) -> i32>::null().to_bytes(&mut bytes);
+        assert!(FnPtr::<fn(i32) -> i32>::from_bytes(&bytes).is_null());
+        // Pointers of which only some bytes were written.
+        bytes[0] = 1;
+        let partial = FnPtr::<fn(i32) -> i32>::from_bytes(&bytes);
+        assert!(!partial.is_null() && partial != f);
+        partial.to_bytes(&mut bytes);
+        assert_eq!(bytes[0], 1);
     }
 
     #[test]

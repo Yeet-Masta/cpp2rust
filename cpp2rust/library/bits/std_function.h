@@ -30,7 +30,13 @@ class __cpp2rust_callable : public __cpp2rust_callable_base<R, Args...> {
 public:
   explicit __cpp2rust_callable(const F &f) : f_(f) {}
   explicit __cpp2rust_callable(F &&f) : f_(std::move(f)) {}
-  R call(Args... args) override { return f_(std::forward<Args>(args)...); }
+  R call(Args... args) override {
+    if constexpr (is_member_pointer<F>::value) {
+      return std::__invoke(f_, std::forward<Args>(args)...);
+    } else {
+      return f_(std::forward<Args>(args)...);
+    }
+  }
   __cpp2rust_callable_base<R, Args...> *clone() const override {
     return new __cpp2rust_callable(f_);
   }
@@ -43,10 +49,10 @@ template <class R, class, class F, class... Args>
 struct __cpp2rust_is_callable : false_type {};
 template <class R, class F, class... Args>
 struct __cpp2rust_is_callable<
-    R, __void_t<decltype(declval<F>()(declval<Args>()...))>, F, Args...>
+    R, __void_t<typename __invoke_result<F, Args...>::type>, F, Args...>
     : integral_constant<
           bool, is_void<R>::value ||
-                    is_convertible<decltype(declval<F>()(declval<Args>()...)),
+                    is_convertible<typename __invoke_result<F, Args...>::type,
                                    R>::value> {};
 
 template <class R, class... Args> class function<R(Args...)> {
@@ -71,9 +77,7 @@ public:
     other.callable_ = nullptr;
   }
   template <class F, enable_callable<F> = 0>
-  function(F &&f)
-      : callable_(new __cpp2rust_callable<typename decay<F>::type, R, Args...>(
-            std::forward<F>(f))) {}
+  function(F &&f) : callable_(make(std::forward<F>(f))) {}
   ~function() { delete callable_; }
 
   function &operator=(const function &other) {
@@ -100,9 +104,7 @@ public:
     return *this;
   }
   template <class F, enable_callable<F> = 0> function &operator=(F &&f) {
-    __cpp2rust_callable_base<R, Args...> *callable =
-        new __cpp2rust_callable<typename decay<F>::type, R, Args...>(
-            std::forward<F>(f));
+    __cpp2rust_callable_base<R, Args...> *callable = make(std::forward<F>(f));
     delete callable_;
     callable_ = callable;
     return *this;
@@ -122,6 +124,19 @@ public:
   }
 
 private:
+  // A null pointer makes an empty function.
+  template <class F> static __cpp2rust_callable_base<R, Args...> *make(F &&f) {
+    typedef typename decay<F>::type callable;
+    if constexpr (!is_function<typename remove_reference<F>::type>::value &&
+                  (is_pointer<callable>::value ||
+                   is_member_pointer<callable>::value)) {
+      if (f == nullptr) {
+        return nullptr;
+      }
+    }
+    return new __cpp2rust_callable<callable, R, Args...>(std::forward<F>(f));
+  }
+
   __cpp2rust_callable_base<R, Args...> *callable_;
 };
 

@@ -1436,18 +1436,24 @@ void ConverterRefCount::EmitFnPtrCall(clang::CallExpr *expr) {
     ConvertLambdaCall(expr, lambda);
     return;
   }
-  Convert(callee);
+  StrCat(ConvertCalledObject(callee, [&] { return ToString(callee); }));
   StrCat(".call");
 }
 
 std::string ConverterRefCount::ConvertCalledLambda(clang::Expr *callee) {
+  return ConvertCalledObject(
+      callee, [&] { return Converter::ConvertCalledLambda(callee); });
+}
+
+std::string ConverterRefCount::ConvertCalledObject(
+    const clang::Expr *callee, llvm::function_ref<std::string()> convert) {
   bool outer_borrows = std::exchange(borrows_, false);
-  auto str = Converter::ConvertCalledLambda(callee);
+  auto str = convert();
   auto *ref =
       clang::dyn_cast<clang::DeclRefExpr>(callee->IgnoreParenImpCasts());
   if (borrows_ && (!ref || ref->getDecl()->getType()->isReferenceType())) {
-    // The object that has the closure isn't borrowed for the call, which may
-    // write to it. A clone of the closure has the same captures.
+    // The object that has the function isn't borrowed for the call, which may
+    // write to it. A clone of a closure has the same captures.
     str = std::format("({{ ({}).clone() }})", str);
     borrows_ = false;
   }
@@ -1492,11 +1498,41 @@ void ConverterRefCount::ConvertFunctionToFunctionPointer(
     MarkFresh();
     return;
   }
-  EmitFresh(
-      std::format("FnPtr::<{}>::new({})",
-                  ConvertFunctionPointerType(
-                      fn_decl->getType()->getAs<clang::FunctionProtoType>()),
-                  GetFunctionRefName(fn_decl)));
+  Converter::ConvertFunctionToFunctionPointer(fn_decl);
+}
+
+void ConverterRefCount::EmitFunctionPointer(
+    const std::string &name, const clang::FunctionProtoType *proto) {
+  EmitFresh(std::format("FnPtr::<{}>::new({})",
+                        ConvertFunctionPointerType(proto), name));
+}
+
+std::string ConverterRefCount::ConvertMemberFunctionPtrCast(
+    clang::CastExpr *expr, llvm::ArrayRef<clang::FieldDecl *> path,
+    bool to_derived) {
+  auto *from =
+      expr->getSubExpr()->getType()->castAs<clang::MemberPointerType>();
+  auto *to = expr->getType()->castAs<clang::MemberPointerType>();
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  auto member = ConvertFreshRValue(expr->getSubExpr());
+  if (path.empty()) {
+    auto *function = GetMemberFunctionAsPointer(ctx_, to)
+                         ->getPointeeType()
+                         ->castAs<clang::FunctionProtoType>();
+    return std::format("({}).cast::<{}>()", member,
+                       ConvertFunctionPointerType(function));
+  }
+  // The object that the member takes from the one that the new pointer gets.
+  auto object = GetMemberFunctionObjectType(ctx_, from);
+  auto new_object = GetMemberFunctionObjectType(ctx_, to);
+  auto type = ctx_.getPointerType(object.getNonReferenceType());
+  auto ptr = GetReferredObjectPointer("__this", new_object);
+  ptr = to_derived ? ConvertUpcast(ptr, type, path)
+                   : ConvertDowncast(ptr, type, path, /*never_null=*/true);
+  return std::format("({}).with_object(|__this: {}| {}::bind({}), {})", member,
+                     GetReferenceMarkerAsString(new_object),
+                     GetReferenceMarker(object->isRValueReferenceType()), ptr,
+                     GetOffsetInDerived(path, to_derived));
 }
 
 void ConverterRefCount::ConvertEqualsNullPtr(clang::Expr *expr) {
@@ -2428,6 +2464,10 @@ std::string ConverterRefCount::GetDefaultAsString(clang::QualType qual_type) {
 
   if (qual_type->isMemberDataPointerType()) {
     return BoxValue("DataMemberPointer::null()");
+  }
+
+  if (qual_type->isMemberFunctionPointerType()) {
+    return BoxValue("MemberFunctionPointer::null()");
   }
 
   if (!qual_type->isPointerType()) {

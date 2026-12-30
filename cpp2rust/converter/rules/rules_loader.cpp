@@ -1566,8 +1566,12 @@ private:
     auto *args = callee->getTemplateSpecializationArgs();
     for (auto *found : library_->lookup(callee->getDeclName())) {
       auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(found);
-      if (!tmpl || tmpl->getTemplateParameters()->size() != args->size() ||
-          tmpl->getTemplatedDecl()->getNumParams() != callee->getNumParams()) {
+      if (!tmpl || tmpl->getTemplateParameters()->size() != args->size()) {
+        continue;
+      }
+      auto params = tmpl->getTemplatedDecl()->parameters();
+      bool has_pack = !params.empty() && params.back()->isParameterPack();
+      if (!has_pack && params.size() != callee->getNumParams()) {
         continue;
       }
       clang::Sema::SFINAETrap trap(sema_);

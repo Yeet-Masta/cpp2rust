@@ -9,6 +9,7 @@
 
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/member_calls.h"
 #include "converter/rules/registry.h"
 
 namespace cpp2rust {
@@ -34,6 +35,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
     llvm::report_fatal_error(
         "the translation unit and its loaded rules do not compile");
   }
+  RewriteMemberPointerCalls(ctx);
   ResetBaseFields();
   CollectHierarchies(ctx);
   RuleRegistry::Load(CI_.getSema(), model_);

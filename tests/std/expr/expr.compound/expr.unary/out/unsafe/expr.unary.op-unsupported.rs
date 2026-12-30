@@ -104,7 +104,8 @@ pub unsafe fn test_2() {
             own: 5,
         };
     assert!(
-        ((*(&mut derived.__base as *mut p3_1_member_named_through_derived_class_DeclaresValue)
+        ((*(&mut derived.__base as *mut p3_1_member_named_through_derived_class_DeclaresValue
+            as *mut p3_1_member_named_through_derived_class_DeclaresValue)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
             == (4))

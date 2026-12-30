@@ -97,6 +97,7 @@ macro_rules! scalar_types {
             [T: ?Sized] *mut T,
             [T: crate::ByteRepr] crate::Ptr<T>,
             [T: crate::fn_ptr::FnSig] crate::FnPtr<T>,
+            [F: crate::member_ptr::FunctionValue] crate::MemberFunctionPointer<F>,
         );
     };
 }
