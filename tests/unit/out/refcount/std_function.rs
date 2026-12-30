@@ -660,7 +660,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_ {
     }
     pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this = this.as_pointer();
-        return ({ (*this.upgrade().deref()).f_.call(args) });
+        return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call(args) });
     }
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let this = this.const_cast();
@@ -839,7 +839,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_ {
     }
     pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this = this.as_pointer();
-        return ({ (*this.upgrade().deref()).f_.call(args) });
+        return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call(args) });
     }
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let this = this.const_cast();
@@ -1389,7 +1389,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_28_42___int__int_ {
     }
     pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this = this.as_pointer();
-        return ({ (*this.upgrade().deref()).f_.call(args) });
+        return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call(args) });
     }
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let this = this.const_cast();
@@ -1459,7 +1459,7 @@ impl Polymorphic for std___cpp2rust_callable__lambda_at_std_function_cpp_35_10__
 impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ {  fn delete_virtual(__p: Ptr< std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ > ) { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } }
 impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { pub fn constructor_1 ( this: Ptr<Self> , f: LvalueRef<Const<FnPtr<fn(LvalueRef<Const<Vec<i8> >>,)> >>, ) { let f = f.const_cast(); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(field_ptr!(this, __base)) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); field!(this, f_).write((*f.upgrade().deref()) .copy_from() ); } pub fn constructor_2 ( this: Ptr<Self> , f: RvalueRef<FnPtr<fn(LvalueRef<Const<Vec<i8> >>,)> >, ) { let f = f.as_pointer(); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(field_ptr!(this, __base)) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); field!(this, f_).write((*f.upgrade().deref()) .move_from() ); } pub fn call ( this: LvalueRef<Self> , args: LvalueRef<Const<Vec<i8> >>, ) { let this = this.as_pointer(); let args = args.const_cast(); ( { (*this .upgrade().deref()) . f_ .call ( LvalueRef ::bind ( (args ).clone() ) , ) } ) ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); field!(this, f_).write((*f.upgrade().deref()) .move_from() ); } pub fn call ( this: LvalueRef<Self> , args: LvalueRef<Const<Vec<i8> >>, ) { let this = this.as_pointer(); let args = args.const_cast(); ( { ({ ((*this .upgrade().deref()) . f_ ).clone() }) .call ( LvalueRef ::bind ( (args ).clone() ) , ) } ) ;
 return ;
 ;
 } pub fn clone ( this: LvalueRef<Const<Self>> , ) -> Ptr< std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ > { let this = this.const_cast(); return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >::zero_init()); std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::constructor_1(__p.clone(), LvalueRef::bind(field_ptr!(this , f_) )) ;

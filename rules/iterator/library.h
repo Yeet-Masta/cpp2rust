@@ -1,0 +1,38 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// Functions of <iterator> that have no translation rule; see
+// rules/algorithm/library.h.
+#include <initializer_list>
+#include <iterator>
+
+template <class C> auto rbegin(C &c) -> decltype(c.rbegin()) {
+  return c.rbegin();
+}
+template <class C> auto rbegin(const C &c) -> decltype(c.rbegin()) {
+  return c.rbegin();
+}
+template <class T, size_t N> std::reverse_iterator<T *> rbegin(T (&array)[N]) {
+  return std::reverse_iterator<T *>(array + N);
+}
+template <class T>
+std::reverse_iterator<const T *> rbegin(std::initializer_list<T> list) {
+  return std::reverse_iterator<const T *>(list.end());
+}
+template <class C> auto crbegin(const C &c) -> decltype(std::rbegin(c)) {
+  return std::rbegin(c);
+}
+template <class C> auto rend(C &c) -> decltype(c.rend()) { return c.rend(); }
+template <class C> auto rend(const C &c) -> decltype(c.rend()) {
+  return c.rend();
+}
+template <class T, size_t N> std::reverse_iterator<T *> rend(T (&array)[N]) {
+  return std::reverse_iterator<T *>(array + 0);
+}
+template <class T>
+std::reverse_iterator<const T *> rend(std::initializer_list<T> list) {
+  return std::reverse_iterator<const T *>(list.begin());
+}
+template <class C> auto crend(const C &c) -> decltype(std::rend(c)) {
+  return std::rend(c);
+}

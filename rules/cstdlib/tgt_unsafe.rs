@@ -98,3 +98,11 @@ unsafe fn f16(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> i
 unsafe fn f17(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> u64 {
     libc::strtoull(a0, a1, a2)
 }
+
+unsafe fn f18(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f64 {
+    libc::strtod(a0, a1)
+}
+
+unsafe fn f19(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f32 {
+    libc::strtof(a0, a1)
+}

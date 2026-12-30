@@ -13,22 +13,20 @@
 # 14 "bits/invoke.h"
 namespace std {
 template <class R, class F, class T, class... Args>
-constexpr R __cpp2rust_invoke_member(__invoke_memfun_ref, F &&f, T &&object,
-                                     Args &&...args) {
+constexpr R __cpp2rust_invoke_memfun_ref(F &&f, T &&object, Args &&...args) {
   return (static_cast<typename __inv_unwrap<T>::type &&>(object).*
           f)(std::forward<Args>(args)...);
 }
 template <class R, class F, class T, class... Args>
-constexpr R __cpp2rust_invoke_member(__invoke_memfun_deref, F &&f, T &&object,
-                                     Args &&...args) {
+constexpr R __cpp2rust_invoke_memfun_deref(F &&f, T &&object, Args &&...args) {
   return ((*std::forward<T>(object)).*f)(std::forward<Args>(args)...);
 }
 template <class R, class F, class T>
-constexpr R __cpp2rust_invoke_member(__invoke_memobj_ref, F &&f, T &&object) {
+constexpr R __cpp2rust_invoke_memobj_ref(F &&f, T &&object) {
   return static_cast<typename __inv_unwrap<T>::type &&>(object).*f;
 }
 template <class R, class F, class T>
-constexpr R __cpp2rust_invoke_member(__invoke_memobj_deref, F &&f, T &&object) {
+constexpr R __cpp2rust_invoke_memobj_deref(F &&f, T &&object) {
   return (*std::forward<T>(object)).*f;
 }
 
@@ -40,9 +38,18 @@ __invoke(F &&f,
   typedef typename __invoke_result<F, Args...>::__invoke_type Kind;
   if constexpr (is_same<Kind, __invoke_other>::value) {
     return std::forward<F>(f)(std::forward<Args>(args)...);
+  } else if constexpr (is_same<Kind, __invoke_memfun_ref>::value) {
+    return std::__cpp2rust_invoke_memfun_ref<Result>(
+        std::forward<F>(f), std::forward<Args>(args)...);
+  } else if constexpr (is_same<Kind, __invoke_memfun_deref>::value) {
+    return std::__cpp2rust_invoke_memfun_deref<Result>(
+        std::forward<F>(f), std::forward<Args>(args)...);
+  } else if constexpr (is_same<Kind, __invoke_memobj_ref>::value) {
+    return std::__cpp2rust_invoke_memobj_ref<Result>(
+        std::forward<F>(f), std::forward<Args>(args)...);
   } else {
-    return std::__cpp2rust_invoke_member<Result>(Kind(), std::forward<F>(f),
-                                                 std::forward<Args>(args)...);
+    return std::__cpp2rust_invoke_memobj_deref<Result>(
+        std::forward<F>(f), std::forward<Args>(args)...);
   }
 }
 

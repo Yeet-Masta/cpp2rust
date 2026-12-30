@@ -27,7 +27,7 @@ pub fn hint_1(
         __v.prefix_inc();
     });
     ({ (*v.upgrade().deref()).element((2_usize)) }).write(7);
-    __return.write(Map::end(((m).clone())));
+    __return.write(Map::end((m)));
     return;
 }
 pub fn main() {

@@ -6,10 +6,15 @@
 #include <clang/AST/ASTContext.h>
 #include <clang/AST/DeclBase.h>
 #include <llvm/ADT/DenseSet.h>
+#include <llvm/ADT/StringRef.h>
 
 namespace cpp2rust {
-// Whether decl is in one of the headers of cpp2rust/library, the parts of the
-// standard library that are written in C++ and translated with the program.
+// The buffer with the definitions of the library.h files of the rules.
+inline constexpr llvm::StringLiteral kRuleLibraryBuffer = "<cpp2rust-library>";
+
+// Whether decl is in it, or in one of the headers of cpp2rust/library, the
+// parts of the standard library that are written in C++ and translated with the
+// program.
 bool IsInLibraryHeader(const clang::Decl *decl);
 
 // The declarations of those headers that a translation unit uses, directly or

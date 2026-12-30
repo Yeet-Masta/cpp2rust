@@ -353,8 +353,8 @@ public:
   typedef const Value *const_pointer;
   typedef __cpp2rust_tree_iterator<Value, is_same<Key, Value>::value> iterator;
   typedef __cpp2rust_tree_iterator<Value, true> const_iterator;
-  typedef __cpp2rust_reverse_iterator<iterator> reverse_iterator;
-  typedef __cpp2rust_reverse_iterator<const_iterator> const_reverse_iterator;
+  typedef std::reverse_iterator<iterator> reverse_iterator;
+  typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
   typedef __cpp2rust_node_handle<Node, Value> node_type;
   typedef __cpp2rust_insert_return<iterator, node_type> insert_return_type;
   typedef typename conditional<Unique, pair<iterator, bool>, iterator>::type

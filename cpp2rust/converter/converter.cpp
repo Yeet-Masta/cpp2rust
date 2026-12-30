@@ -160,6 +160,15 @@ bool Converter::TraverseStmt(clang::Stmt *stmt) {
 }
 
 bool Converter::TraverseDecl(clang::Decl *decl) {
+  if (llvm::isa_and_nonnull<clang::ClassTemplatePartialSpecializationDecl>(
+          decl)) {
+    return ForEachHiddenSpecialization(decl, [&](clang::Decl *spec) {
+      if (!IsUnusedLibraryDecl(spec)) {
+        VisitCXXRecordDecl(llvm::cast<clang::CXXRecordDecl>(spec));
+      }
+      return true;
+    });
+  }
   if (decl && IsUnusedLibraryDecl(decl)) {
     return true;
   }
@@ -1625,7 +1634,7 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
       !ImplementsRecordTrait(decl, kDestructible)) {
     StrCat("#[virtual_delete]");
   }
-  if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
+  if (auto methods = GetMemberwiseMethods(decl); !methods.empty()) {
     StrCat("#[memberwise(");
     for (auto *method : methods) {
       StrCat(method, ',');
@@ -2678,9 +2687,13 @@ void Converter::EmitLambdaFunctionPointer(const clang::CXXRecordDecl *lambda,
   MarkFresh();
 }
 
+std::string Converter::ConvertCalledLambda(clang::Expr *callee) {
+  return ConvertRValue(callee);
+}
+
 void Converter::ConvertLambdaCall(clang::CallExpr *expr,
                                   const clang::CXXRecordDecl *lambda) {
-  StrCat(ConvertRValue(GetCallee(expr)));
+  StrCat(ConvertCalledLambda(GetCallee(expr)));
   if (lambda->isGenericLambda()) {
     auto call_operator = expr->getDirectCallee();
     auto proto = call_operator->getType()->castAs<clang::FunctionProtoType>();
@@ -4636,8 +4649,10 @@ bool Converter::VisitParenExpr(clang::ParenExpr *expr) {
     Convert(expr->getSubExpr());
     return false;
   }
+  auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr->getSubExpr());
   if (auto *bin = clang::dyn_cast<clang::BinaryOperator>(expr->getSubExpr());
-      bin && (bin->isCommaOp() || (bin->isAssignmentOp() && isVoid()))) {
+      (bin && (bin->isCommaOp() || (bin->isAssignmentOp() && isVoid()))) ||
+      (call && call->isAssignmentOp() && isVoid())) {
     Convert(expr->getSubExpr());
     return false;
   }
@@ -7231,7 +7246,7 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
       attrs.emplace_back(kTriviallyDestructible.name);
     }
   }
-  if (!GetDerivedCopyOrMoves(decl).empty()) {
+  if (!GetMemberwiseMethods(decl).empty()) {
     attrs.emplace_back(kMemberwise.name);
   }
   if (trivially_copyable) {
@@ -7251,6 +7266,19 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
   if (!implements(kMoveAssignable) && (copies || writes_copy)) {
     derive(kMoveAssignable, {&kMoveAssignable});
   }
+}
+
+std::vector<const char *>
+Converter::GetMemberwiseMethods(const clang::RecordDecl *decl) {
+  auto methods = GetDerivedCopyOrMoves(decl);
+  if (RecordDerivesTriviallyCopyable(decl)) {
+    // Which has the assignments.
+    std::erase_if(methods, [](llvm::StringRef method) {
+      return method == kCopyAssignable.method ||
+             method == kMoveAssignable.method;
+    });
+  }
+  return methods;
 }
 
 bool Converter::RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl) {
@@ -8053,6 +8081,13 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (borrows_ && tgt_ir->returnsPointer(ctx_, expr) &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
+    // The object that holds a pointer that the rule returns as it is may be
+    // borrowed.
+    if (tgt_ir->body.size() == 1 &&
+        std::holds_alternative<TranslationRule::PlaceholderFragment>(
+            tgt_ir->body.front())) {
+      result = MakeFresh(std::move(result));
+    }
     result = std::format("({{ {} }})", result);
     borrows_ = false;
   }

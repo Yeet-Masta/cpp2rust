@@ -662,6 +662,8 @@ public:
 
   virtual void EmitFnPtrCall(clang::CallExpr *expr);
 
+  virtual std::string ConvertCalledLambda(clang::Expr *callee);
+
   void ConvertLambdaCall(clang::CallExpr *expr,
                          const clang::CXXRecordDecl *lambda);
 
@@ -1114,6 +1116,9 @@ protected:
   bool ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl);
 
   virtual bool RecordImplementsClone(const clang::RecordDecl *decl);
+
+  // The copy and move members that derive(Memberwise) writes.
+  std::vector<const char *> GetMemberwiseMethods(const clang::RecordDecl *decl);
 
   bool RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl);
 

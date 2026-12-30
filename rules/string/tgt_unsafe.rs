@@ -500,3 +500,19 @@ unsafe fn f83(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> StrongOrdering
         a0.compare_chars(&::std::slice::from_raw_parts(a1, libc::strlen(a1)).to_vec()),
     )
 }
+
+fn f84(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_ptr().cast_mut())
+}
+
+unsafe fn f85(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_ptr().add(a0.len() - 1).cast_mut())
+}
+
+fn f86(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_ptr().cast_mut())
+}
+
+unsafe fn f87(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_ptr().add(a0.len() - 1).cast_mut())
+}

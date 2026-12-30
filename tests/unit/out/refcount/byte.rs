@@ -58,14 +58,14 @@ fn main_0() -> i32 {
     assert!((shl5 == ((0) as u8)));
     let b5: Value<u8> = Rc::new(RefCell::new(1_u8));
     {
-        ({
-            (b5.with_mut(|__b0| {
+        {
+            b5.with_mut(|__b0| {
                 (*__b0) = (((*__b0) as u32) << (ushift3)) as u8;
-            }));
+            });
             b5.with_mut(|__b0| {
                 (*__b0) = (((*__b0) as u32) >> (ushift4)) as u8;
             })
-        });
+        };
         b5.with_mut(|__b0| {
             (*__b0) = (((*__b0) as u32) << (ushift2)) as u8;
         })

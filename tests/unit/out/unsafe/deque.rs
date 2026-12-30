@@ -12,10 +12,10 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     base_: std___cpp2rust_deque_iterator_int__false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     pub unsafe fn constructor_2(
         this: *mut Self,
         mut base: std___cpp2rust_deque_iterator_int__false_,
@@ -24,12 +24,12 @@ impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ 
     }
     pub unsafe fn base(this: LvalueRef<Const<Self>>) -> std___cpp2rust_deque_iterator_int__false_ {
         let this = (this.as_ptr()
-            as *const std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
+            as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
         return (*this).base_;
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = (this.as_ptr()
-            as *const std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
+            as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
         let mut position: std___cpp2rust_deque_iterator_int__false_ = (*this).base_;
         std___cpp2rust_deque_iterator_int__false_::operator_dec_9(LvalueRef::bind(
             &raw mut position,
@@ -41,18 +41,18 @@ impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ 
             .as_ptr() as *mut i32)),
         );
     }
-    pub unsafe fn operator_inc_7(
+    pub unsafe fn operator_inc_8(
         this: LvalueRef<Self>,
-    ) -> LvalueRef<std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> {
-        let this = (this.as_ptr()
-            as *mut std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
+    ) -> LvalueRef<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> {
+        let this =
+            (this.as_ptr() as *mut std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
         std___cpp2rust_deque_iterator_int__false_::operator_dec_9(LvalueRef::bind(
             &raw mut (*this).base_,
         ));
         return LvalueRef::bind(&mut (*this));
     }
 }
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
@@ -64,11 +64,11 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_ite
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     base_: std___cpp2rust_deque_iterator_int__true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *const i32;
@@ -80,24 +80,30 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_ite
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
-{
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {
     base_: std___cpp2rust_deque_iterator_std_basic_string_char___false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ { type DifferenceType = isize ; type ValueType = Vec<libc::c_char> ; type Pointer = *mut Vec<libc::c_char> ; type Reference = LvalueRef<Vec<libc::c_char> >; type IteratorCategory = RandomAccessIteratorTag ; }
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<libc::c_char>;
+    type Pointer = *mut Vec<libc::c_char>;
+    type Reference = LvalueRef<Vec<libc::c_char>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
-{
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {
     base_: std___cpp2rust_deque_iterator_std_basic_string_char___true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
 impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
 {
     type DifferenceType = isize;
     type ValueType = Vec<libc::c_char>;
@@ -106,19 +112,25 @@ impl IteratorTraits
     type IteratorCategory = RandomAccessIteratorTag;
 }
 pub unsafe fn operator_ne_0(
-    a: LvalueRef<Const<std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
-    b: LvalueRef<Const<std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
+    a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
+    b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
 ) -> bool {
-    let a = (a.as_ptr()
-        as *const std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
-    let b = (b.as_ptr()
-        as *const std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
+    let a = (a.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
+    let b = (b.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__);
     return {
         temporary!(__tmp_0: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_1: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_0 = std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ :: base ( LvalueRef::bind(&raw const ( * a ) ) , ) );
-            temporary!(__tmp_1 = std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ :: base ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            temporary!(
+                __tmp_0 = std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::base(
+                    LvalueRef::bind(&raw const (*a)),
+                )
+            );
+            temporary!(
+                __tmp_1 = std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::base(
+                    LvalueRef::bind(&raw const (*b)),
+                )
+            );
             operator_ne_1(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
         })
     };
@@ -560,6 +572,14 @@ pub unsafe fn operator_eq_4(
     let b = (b.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_);
     return (((*a).__position_) == ((*b).__position_));
 }
+pub unsafe fn operator_ne_1(
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_);
+    let b = (b.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_);
+    return (((*a).__position_) != ((*b).__position_));
+}
 pub unsafe fn operator_ne_8(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char___false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char___false_>>,
@@ -574,14 +594,6 @@ pub unsafe fn operator_ne_3(
 ) -> bool {
     let a = (a.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_);
     let b = (b.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_);
-    return (((*a).__position_) != ((*b).__position_));
-}
-pub unsafe fn operator_ne_1(
-    a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
-    b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
-) -> bool {
-    let a = (a.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_);
-    let b = (b.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_);
     return (((*a).__position_) != ((*b).__position_));
 }
 pub unsafe fn operator_lt_9(
@@ -707,21 +719,29 @@ impl std_deque_int__std_allocator_int__ {
     }
     pub unsafe fn rbegin_22(
         this: LvalueRef<Self>,
-    ) -> std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+    ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
         return {
-            let mut __v: std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__  = ZeroInitialization::zero_init();
-            std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::constructor_2(&raw mut __v, std_deque_int__std_allocator_int__ :: end_19 ( LvalueRef::bind(this ) , ) ) ;
+            let mut __v: std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
+                ZeroInitialization::zero_init();
+            std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::constructor_2(
+                &raw mut __v,
+                std_deque_int__std_allocator_int__::end_19(LvalueRef::bind(this)),
+            );
             __v
         };
     }
     pub unsafe fn rend_25(
         this: LvalueRef<Self>,
-    ) -> std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+    ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
         return {
-            let mut __v: std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__  = ZeroInitialization::zero_init();
-            std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::constructor_2(&raw mut __v, std_deque_int__std_allocator_int__ :: begin_16 ( LvalueRef::bind(this ) , ) ) ;
+            let mut __v: std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
+                ZeroInitialization::zero_init();
+            std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::constructor_2(
+                &raw mut __v,
+                std_deque_int__std_allocator_int__::begin_16(LvalueRef::bind(this)),
+            );
             __v
         };
     }
@@ -1742,12 +1762,12 @@ unsafe fn main_0() -> i32 {
         }),
     );
     {
-        let mut i: std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
+        let mut i: std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
             std_deque_int__std_allocator_int__::rbegin_22(LvalueRef::bind(&raw mut d));
         'loop_: while {
-            temporary!(__tmp_26: std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_26: std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ = ZeroInitialization::zero_init());
             ({
-                let _a: *const std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__  = & i ;
+                let _a: *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ = &i;
                 temporary!(
                     __tmp_26 =
                         std_deque_int__std_allocator_int__::rend_25(LvalueRef::bind(&raw mut d),)
@@ -1756,9 +1776,11 @@ unsafe fn main_0() -> i32 {
             })
         } {
             'for_body: {
-                libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *mut i32 ) ) ) , ) ;
+                libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *mut i32 ) ) ) , ) ;
             }
-            std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ :: operator_inc_7 ( LvalueRef::bind(&raw mut i ) , ) ;
+            std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::operator_inc_8(
+                LvalueRef::bind(&raw mut i),
+            );
         }
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);

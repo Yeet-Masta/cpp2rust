@@ -215,7 +215,7 @@ class TestContext:
         cmd.extend(self.extra_cxxflags)
         _, _, rc = lit.util.executeCommand(cmd)
         if rc != 0:
-            return (exp.fail_code, cc + " failed")
+            return (exp.fail_code, f"{cc} failed")
         return None
 
     def build_rust(self):

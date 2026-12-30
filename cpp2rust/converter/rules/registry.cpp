@@ -513,7 +513,9 @@ void Load(clang::Sema &sema, Model model) {
 
 Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
                                                  const clang::Expr *expr) {
-  if (ExprHasUserDefinedDecl(expr)) {
+  // The callee of a member call has no rule apart from the call.
+  if (ExprHasUserDefinedDecl(expr) ||
+      expr->hasPlaceholderType(clang::BuiltinType::BoundMember)) {
     return {};
   }
   auto match = findExpr(expr);

@@ -178,3 +178,31 @@ unsafe fn f73<
     let __args = a2;
     a0.try_emplace(a1, || map_emplace_constructed::<T2, T4, _, _>(__args))
 }
+
+fn f74<T1: LessThanComparable, T2>(
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
+) -> BidirectionalIterator<(T1, T2)> {
+    a0.lower_bound(a1)
+}
+
+fn f75<T1: LessThanComparable, T2>(
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
+) -> BidirectionalIterator<(T1, T2)> {
+    a0.lower_bound(a1)
+}
+
+fn f76<T1: LessThanComparable, T2>(
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
+) -> BidirectionalIterator<(T1, T2)> {
+    a0.upper_bound(a1)
+}
+
+fn f77<T1: LessThanComparable, T2>(
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
+) -> BidirectionalIterator<(T1, T2)> {
+    a0.upper_bound(a1)
+}

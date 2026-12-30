@@ -8,12 +8,14 @@
 #include <clang/Basic/LangOptions.h>
 #include <clang/Lex/Lexer.h>
 #include <clang/Lex/Preprocessor.h>
+#include <clang/Sema/EnterExpressionEvaluationContext.h>
 #include <clang/Sema/Lookup.h>
 #include <clang/Sema/Sema.h>
 #include <clang/Sema/TemplateDeduction.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/ADT/STLExtras.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/ADT/StringMap.h>
 #include <llvm/ADT/StringSet.h>
 #include <llvm/Support/Error.h>
 #include <llvm/Support/ErrorHandling.h>
@@ -23,6 +25,7 @@
 #include <cassert>
 #include <filesystem>
 #include <format>
+#include <optional>
 #include <ranges>
 #include <set>
 #include <string>
@@ -31,6 +34,7 @@
 #include <vector>
 
 #include "converter/converter_lib.h"
+#include "converter/library_uses.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "logging.h"
@@ -1048,36 +1052,68 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path) {
 namespace {
 constexpr const char *kLibraryNamespace = "cpp2rust_library";
 
-const std::string &LibraryText() {
-  static const std::string text = [] {
-    auto path =
-        std::filesystem::path(RULES_SRC_DIR) / "algorithm" / "library.h";
-    auto buf = llvm::MemoryBuffer::getFile(path.string());
-    if (!buf) {
-      llvm::report_fatal_error(llvm::Twine("cannot read ") + path.string());
+// The definitions in rules/<dir>/library.h.
+struct LibraryFile {
+  // The #include lines, which can't be in the namespace of the definitions.
+  std::string includes;
+  std::string definitions;
+};
+
+const std::vector<LibraryFile> &LibraryFiles() {
+  static const std::vector<LibraryFile> files = [] {
+    std::vector<std::filesystem::path> paths;
+    for (const auto &dir : std::filesystem::directory_iterator(RULES_SRC_DIR)) {
+      if (auto path = dir.path() / "library.h"; std::filesystem::exists(path)) {
+        paths.push_back(std::move(path));
+      }
     }
-    return (*buf)->getBuffer().str();
+    llvm::sort(paths);
+    std::vector<LibraryFile> files;
+    for (const auto &path : paths) {
+      auto buf = llvm::MemoryBuffer::getFile(path.string());
+      if (!buf) {
+        llvm::report_fatal_error(llvm::Twine("cannot read ") + path.string());
+      }
+      auto &file = files.emplace_back();
+      for (auto line : llvm::split((*buf)->getBuffer(), '\n')) {
+        auto &text =
+            line.starts_with("#include") ? file.includes : file.definitions;
+        text += line;
+        text += '\n';
+      }
+    }
+    return files;
   }();
-  return text;
+  return files;
 }
 
-// The standard algorithms that the library defines.
-bool IsInLibrary(llvm::StringRef name) {
-  static const llvm::StringSet<> names = [] {
-    llvm::StringSet<> names;
-    llvm::StringRef text = LibraryText();
-    for (size_t open = text.find('('); open != llvm::StringRef::npos;
-         open = text.find('(', open + 1)) {
-      auto begin = text.take_front(open).find_last_not_of(
-          "abcdefghijklmnopqrstuvwxyz_0123456789");
-      names.insert(text.slice(begin + 1, open));
+// The file of the library that defines the functions with a name.
+std::optional<size_t> FindInLibrary(llvm::StringRef name) {
+  static const llvm::StringMap<size_t> names = [] {
+    llvm::StringMap<size_t> names;
+    for (const auto &[i, file] : llvm::enumerate(LibraryFiles())) {
+      llvm::StringRef text = file.definitions;
+      for (size_t open = text.find('('); open != llvm::StringRef::npos;
+           open = text.find('(', open + 1)) {
+        auto begin = text.take_front(open).find_last_not_of(
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789");
+        // Others may only call it.
+        auto before = text.take_front(begin + 1);
+        if (!before.ends_with("::") && !before.ends_with(".") &&
+            !before.ends_with("->")) {
+          names.try_emplace(text.slice(begin + 1, open), i);
+        }
+      }
     }
     return names;
   }();
-  return names.contains(name);
+  auto it = names.find(name);
+  return it == names.end() ? std::nullopt : std::optional(it->second);
 }
 
-// Redirects the calls to standard algorithms to the definitions of the library.
+// Redirects the calls to the functions of the standard library to the
+// definitions of the library of cpp2rust. The one of a member of a class, or of
+// an operator, has the name of the class as a prefix, and takes the object.
 class LibraryRedirector : public clang::RecursiveASTVisitor<LibraryRedirector> {
 public:
   explicit LibraryRedirector(clang::Sema &sema)
@@ -1094,17 +1130,23 @@ public:
 
   bool shouldVisitImplicitCode() const { return true; }
 
-  // Whether the program calls an algorithm and the library isn't loaded.
-  bool NeedsLibrary() const { return needs_library_; }
+  // The files of the library that the program needs and aren't loaded.
+  const std::set<size_t> &NeededFiles() const { return needed_files_; }
 
   // Redirects the calls of the program, and those of the definitions that they
-  // instantiate.
-  void Run() {
+  // instantiate. The templates that no rule is written for are redirected by
+  // name, and other uses if none of the rules, which are loaded, matches them.
+  // Returns whether there were any.
+  bool Run(bool rules_loaded) {
+    rules_loaded_ = rules_loaded;
+    bool any = false;
     do {
+      any |= redirected_;
       redirected_ = false;
       TraverseDecl(ctx_.getTranslationUnitDecl());
       sema_.PerformPendingInstantiations();
     } while (redirected_);
+    return any;
   }
 
   bool TraverseDecl(clang::Decl *decl) {
@@ -1122,14 +1164,11 @@ public:
 
   bool VisitCallExpr(clang::CallExpr *call) {
     auto *callee = call->getDirectCallee();
-    if (!callee || call->isTypeDependent() || call->isValueDependent() ||
-        !callee->isInStdNamespace() || !callee->getIdentifier() ||
-        !callee->getPrimaryTemplate() || !IsInLibrary(callee->getName()) ||
-        (callee->getName() == "make_pair" && !HasDecayingArgument(call))) {
-      return true;
-    }
-    if (!library_) {
-      needs_library_ = true;
+    if (rules_loaded_ || !callee || call->isTypeDependent() ||
+        call->isValueDependent() || !callee->isInStdNamespace() ||
+        !callee->getIdentifier() || !callee->getPrimaryTemplate() ||
+        !IsLoaded(callee->getName()) ||
+        (callee->getName() == "make_pair" && !NeedsLibraryPair(call))) {
       return true;
     }
     if (auto *definition = GetDefinition(callee, call->getBeginLoc())) {
@@ -1145,11 +1184,378 @@ public:
     return true;
   }
 
+  bool VisitStmt(clang::Stmt *stmt) {
+    if (!rules_loaded_) {
+      return true;
+    }
+    for (auto &child : stmt->children()) {
+      auto *expr = llvm::dyn_cast_or_null<clang::Expr>(child);
+      if (auto *rewritten =
+              llvm::dyn_cast_or_null<clang::CXXRewrittenBinaryOperator>(expr)) {
+        child = RedirectRewritten(rewritten);
+        continue;
+      }
+      if (auto *call = expr ? Redirect(expr) : nullptr) {
+        auto *bind = llvm::dyn_cast<clang::CXXBindTemporaryExpr>(call);
+        child = bind && llvm::isa<clang::CXXBindTemporaryExpr>(stmt)
+                    ? bind->getSubExpr()
+                    : call;
+      }
+    }
+    return true;
+  }
+
+  bool VisitVarDecl(clang::VarDecl *var) {
+    if (!rules_loaded_) {
+      return true;
+    }
+    // Those of the other variables are children of statements.
+    if (var->hasGlobalStorage() && var->hasInit() &&
+        !var->getInit()->isValueDependent()) {
+      if (auto *call = Redirect(var->getInit())) {
+        var->setInit(call);
+      }
+    }
+    return true;
+  }
+
+  bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *ctor) {
+    if (!rules_loaded_) {
+      return true;
+    }
+    if (ctor->isDependentContext()) {
+      return true;
+    }
+    std::vector<clang::CXXCtorInitializer *> inits(ctor->init_begin(),
+                                                   ctor->init_end());
+    bool changed = false;
+    for (auto *&init : inits) {
+      if (!init->isMemberInitializer()) {
+        continue;
+      }
+      if (auto *call = Redirect(init->getInit())) {
+        init = new (ctx_) clang::CXXCtorInitializer(
+            ctx_, init->getMember(), init->getMemberLocation(),
+            init->getLParenLoc(), call, init->getRParenLoc());
+        changed = true;
+      }
+    }
+    if (changed) {
+      auto **array = new (ctx_) clang::CXXCtorInitializer *[inits.size()];
+      llvm::copy(inits, array);
+      ctor->setCtorInitializers(array);
+    }
+    return true;
+  }
+
 private:
-  // The rules of std::make_pair are for the arguments that don't decay.
-  static bool HasDecayingArgument(const clang::CallExpr *call) {
+  // Whether the library defines functions with a name, which are loaded. If
+  // they aren't, they are needed.
+  bool IsLoaded(llvm::StringRef name) {
+    auto file = FindInLibrary(name);
+    if (!file) {
+      return false;
+    }
+    if (library_ && !library_->lookup(&ctx_.Idents.get(name)).empty()) {
+      return true;
+    }
+    needed_files_.insert(*file);
+    return false;
+  }
+
+  // The name of the function of the library for a member of a class of std, or
+  // for another function that takes an object of the class. Without a class, it
+  // is for a function that isn't a template.
+  static std::string GetLibraryName(const clang::CXXRecordDecl *record,
+                                    const clang::FunctionDecl *callee) {
+    if (record && (!record->isInStdNamespace() || !record->getIdentifier())) {
+      record = nullptr;
+    }
+    std::string name;
+    if (llvm::isa<clang::CXXConstructorDecl>(callee)) {
+      name = "construct";
+    } else if (auto op = callee->getOverloadedOperator()) {
+      name = std::string("operator_") + GetOperatorName(op);
+    } else if (llvm::isa<clang::CXXConversionDecl>(callee)) {
+      name = "convert";
+    } else if (auto *suffix = callee->getLiteralIdentifier()) {
+      name = ("literal_" + suffix->getName()).str();
+    } else if (callee->getIdentifier()) {
+      // A class may have a member with the name of the function.
+      name = record && !llvm::isa<clang::CXXMethodDecl>(callee) ? "std_" : "";
+      name += callee->getName();
+    } else {
+      return {};
+    }
+    if (record) {
+      return (record->getName() + "_" + name).str();
+    }
+    return callee->getPrimaryTemplate() ||
+                   llvm::isa<clang::CXXMethodDecl>(callee)
+               ? std::string()
+               : name;
+  }
+
+  static const char *GetOperatorName(clang::OverloadedOperatorKind op) {
+    switch (op) {
+#define OVERLOADED_OPERATOR(Name, Spelling, Token, Unary, Binary, MemberOnly)  \
+  case clang::OO_##Name:                                                       \
+    return #Name;
+#include <clang/Basic/OperatorKinds.def>
+    default:
+      return "";
+    }
+  }
+
+  // The call that a member call, a construction, or a call of a function with
+  // no template arguments to match, is redirected to, if any.
+  // The operator of a rewritten expression has to be an operator call, so an
+  // expression whose operator is redirected becomes what it is rewritten to.
+  clang::Expr *RedirectRewritten(clang::CXXRewrittenBinaryOperator *expr) {
+    if (expr->isInstantiationDependent()) {
+      return expr;
+    }
+    const auto *inner = expr->getDecomposedForm().InnerBinOp->IgnoreImplicit();
+    if (HasRule(expr)) {
+      kept_.insert(inner);
+      return expr;
+    }
+    auto range = expr->getSourceRange();
+    llvm::SmallVector<clang::Stmt *> pending = {expr->getSemanticForm()};
+    while (!pending.empty()) {
+      for (auto &child : pending.pop_back_val()->children()) {
+        auto *operand = llvm::dyn_cast_or_null<clang::Expr>(child);
+        if (operand && operand->IgnoreImplicit() == inner) {
+          auto *call = Redirect(const_cast<clang::Expr *>(inner));
+          if (!call) {
+            return expr;
+          }
+          child = call;
+          return new (ctx_) clang::ParenExpr(range.getBegin(), range.getEnd(),
+                                             expr->getSemanticForm());
+        }
+        if (operand) {
+          pending.push_back(operand);
+        }
+      }
+    }
+    return expr;
+  }
+
+  // Of the construction, for a cast that asks for it.
+  bool HasRule(const clang::Expr *expr) {
+    while (true) {
+      if (RuleRegistry::Search(ctx_, expr).first) {
+        return true;
+      }
+      if (auto *cast = llvm::dyn_cast<clang::CastExpr>(expr)) {
+        expr = cast->getSubExpr();
+      } else if (auto *bind =
+                     llvm::dyn_cast<clang::CXXBindTemporaryExpr>(expr)) {
+        expr = bind->getSubExpr();
+      } else {
+        return false;
+      }
+    }
+  }
+
+  clang::Expr *Redirect(clang::Expr *expr) {
+    if (expr->isInstantiationDependent() || kept_.contains(expr)) {
+      return nullptr;
+    }
+    const clang::FunctionDecl *callee = nullptr;
+    const clang::CXXRecordDecl *record = nullptr;
+    llvm::SmallVector<clang::Expr *> args;
+    if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+      callee = call->getDirectCallee();
+      if (auto *member = llvm::dyn_cast<clang::CXXMemberCallExpr>(call);
+          member && callee) {
+        auto *object = member->getImplicitObjectArgument();
+        if (!object) {
+          return nullptr;
+        }
+        args.push_back(object);
+        record = member->getRecordDecl();
+      }
+      llvm::append_range(args, call->arguments());
+      if (auto *method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
+          method && method->isStatic()) {
+        record = method->getParent();
+      }
+      if (callee && !record) {
+        for (auto *arg : args) {
+          if (auto *type = arg->getType()->getAsCXXRecordDecl();
+              type && type->isInStdNamespace()) {
+            record = type;
+            break;
+          }
+        }
+      }
+    } else {
+      // A construction may be the operand of the cast that asks for it.
+      auto *inner = expr;
+      if (auto *cast = llvm::dyn_cast<clang::CastExpr>(inner);
+          cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
+        inner = cast->getSubExpr();
+      }
+      if (auto *bind = llvm::dyn_cast<clang::CXXBindTemporaryExpr>(inner);
+          bind && inner != expr) {
+        inner = bind->getSubExpr();
+      }
+      if (auto *construct = llvm::dyn_cast<clang::CXXConstructExpr>(inner);
+          construct &&
+          construct->getConstructionKind() ==
+              clang::CXXConstructionKind::Complete &&
+          construct->getType()->isRecordType()) {
+        callee = construct->getConstructor();
+        record = construct->getConstructor()->getParent();
+        llvm::append_range(args, construct->arguments());
+      }
+    }
+    // A member is in its class.
+    auto *method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
+    if (!callee ||
+        !(method ? method->getParent()->isInStdNamespace()
+                 : callee->isInStdNamespace()) ||
+        !ctx_.getSourceManager().isInSystemHeader(callee->getLocation())) {
+      return nullptr;
+    }
+    if (HasRule(expr)) {
+      return nullptr;
+    }
+    for (const auto &name :
+         {GetLibraryName(record, callee), GetLibraryName(nullptr, callee)}) {
+      if (!name.empty() && IsLoaded(name)) {
+        return BuildCall(name, expr, callee, args);
+      }
+    }
+    return nullptr;
+  }
+
+  // The call of a function of the library in place of the call of callee, if it
+  // has the same parameters, after the object.
+  clang::Expr *BuildCall(llvm::StringRef name, clang::Expr *expr,
+                         const clang::FunctionDecl *callee,
+                         llvm::ArrayRef<clang::Expr *> args) {
+    bool method_of_class = llvm::isa<clang::CXXMethodDecl>(callee);
+    auto loc = expr->getExprLoc();
+    clang::EnterExpressionEvaluationContext context(
+        sema_, clang::Sema::ExpressionEvaluationContext::PotentiallyEvaluated);
+    clang::Sema::SFINAETrap trap(sema_);
+    llvm::SmallVector<clang::Expr *> call_args;
+    for (auto *arg : args) {
+      if (llvm::isa<clang::CXXDefaultArgExpr>(arg)) {
+        break;
+      }
+      // A temporary is materialized for the parameter.
+      if (auto *temporary =
+              llvm::dyn_cast<clang::MaterializeTemporaryExpr>(arg)) {
+        arg = temporary->getSubExpr();
+      }
+      if (call_args.empty() && arg->getType()->isPointerType() &&
+          llvm::isa<clang::CXXMemberCallExpr>(expr)) {
+        auto object = sema_.CreateBuiltinUnaryOp(loc, clang::UO_Deref, arg);
+        if (object.isInvalid()) {
+          return nullptr;
+        }
+        arg = object.get();
+      }
+      // The semantic analysis of the call may change the type of a cast, which
+      // the expression still has if it isn't redirected.
+      if (auto *cast = llvm::dyn_cast<clang::ImplicitCastExpr>(arg)) {
+        arg = clang::ImplicitCastExpr::Create(
+            ctx_, cast->getType(), cast->getCastKind(), cast->getSubExpr(),
+            /*BasePath=*/nullptr, cast->getValueKind(), cast->getFPFeatures());
+      }
+      call_args.push_back(arg);
+    }
+    clang::UnresolvedSet<8> functions;
+    auto &ident = ctx_.Idents.get(name);
+    for (auto *found : library_->lookup(&ident)) {
+      functions.addDecl(found);
+    }
+    clang::DeclarationNameInfo name_info(&ident, loc);
+    clang::ExprResult ref;
+    if (auto *ctor = llvm::dyn_cast<clang::CXXConstructorDecl>(callee)) {
+      // The type of the object can't be inferred from the arguments.
+      auto *spec = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(
+          ctor->getParent());
+      if (!spec) {
+        return nullptr;
+      }
+      clang::TemplateArgumentListInfo template_args(loc, loc);
+      for (const auto &arg : spec->getTemplateArgs().asArray()) {
+        if (arg.getKind() == clang::TemplateArgument::Pack) {
+          return nullptr;
+        }
+        template_args.addArgument(sema_.getTrivialTemplateArgumentLoc(
+            arg,
+            arg.getKind() == clang::TemplateArgument::Integral
+                ? arg.getIntegralType()
+                : clang::QualType(),
+            loc));
+      }
+      clang::LookupResult result(sema_, name_info,
+                                 clang::Sema::LookupOrdinaryName);
+      for (auto *found : functions) {
+        result.addDecl(found);
+      }
+      result.resolveKind();
+      ref = sema_.BuildTemplateIdExpr(clang::CXXScopeSpec(), loc, result,
+                                      /*RequiresADL=*/false, &template_args);
+    } else {
+      ref = sema_.CreateUnresolvedLookupExpr(
+          /*NamingClass=*/nullptr, clang::NestedNameSpecifierLoc(), name_info,
+          functions, /*PerformADL=*/false);
+    }
+    if (ref.isInvalid()) {
+      return nullptr;
+    }
+    auto call =
+        sema_.BuildCallExpr(/*S=*/nullptr, ref.get(), loc, call_args, loc);
+    if (call.isInvalid() || trap.hasErrorOccurred() ||
+        !ctx_.hasSameUnqualifiedType(call.get()->getType(), expr->getType()) ||
+        call.get()->getValueKind() != expr->getValueKind()) {
+      return nullptr;
+    }
+    auto *definition = llvm::cast<clang::CallExpr>(call.get()->IgnoreImplicit())
+                           ->getDirectCallee();
+    auto params =
+        llvm::ArrayRef(definition->param_begin(), definition->getNumParams());
+    // That of a function that isn't a template has the same type for all
+    // template arguments.
+    if (auto *tmpl = definition->getPrimaryTemplate();
+        !callee->getPrimaryTemplate() && !method_of_class &&
+        (!tmpl || tmpl->getTemplatedDecl()->getType()->isDependentType())) {
+      return nullptr;
+    }
+    if (params.size() < callee->getNumParams() ||
+        !llvm::equal(
+            params.take_back(callee->getNumParams()), callee->parameters(),
+            [&](const auto *param, const auto *other) {
+              return ctx_.hasSameType(param->getType(), other->getType());
+            })) {
+      return nullptr;
+    }
+    redirected_ = true;
+    // The type may have been known by another name, for which the other
+    // operands are.
+    if (call.get()->getType() != expr->getType() && expr->isPRValue() &&
+        expr->getType()->isIntegerType()) {
+      return clang::ImplicitCastExpr::Create(
+          ctx_, expr->getType(), clang::CK_IntegralCast, call.get(),
+          /*BasePath=*/nullptr, clang::VK_PRValue, clang::FPOptionsOverride());
+    }
+    return call.get();
+  }
+
+  // The rules of std::make_pair are for the arguments that don't decay, and
+  // aren't constants.
+  static bool NeedsLibraryPair(const clang::CallExpr *call) {
     return llvm::any_of(call->arguments(), [](const clang::Expr *arg) {
-      return arg->getType()->isArrayType() || arg->getType()->isFunctionType();
+      return arg->getType()->isArrayType() ||
+             arg->getType()->isFunctionType() ||
+             (arg->isLValue() && arg->getType().isConstQualified());
     });
   }
 
@@ -1181,10 +1587,37 @@ private:
   clang::Sema &sema_;
   clang::ASTContext &ctx_;
   clang::NamespaceDecl *library_ = nullptr;
-  bool needs_library_ = false;
+  std::set<size_t> needed_files_;
   bool redirected_ = false;
+  bool rules_loaded_ = false;
+  // The operators of the rewritten expressions that have a rule.
+  llvm::DenseSet<const clang::Expr *> kept_;
 };
 } // namespace
+
+bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
+                                      clang::SourceLocation loc,
+                                      const std::set<size_t> &files) {
+  std::string includes, definitions;
+  for (auto i : files) {
+    // One may lack a function that is only for another version of C++.
+    if (!library_files_.insert(i).second) {
+      continue;
+    }
+    includes += LibraryFiles()[i].includes;
+    definitions += LibraryFiles()[i].definitions;
+  }
+  if (definitions.empty()) {
+    return false;
+  }
+  auto text = std::format("{}namespace {} {{\n{}}}\n#pragma {}\n", includes,
+                          kLibraryNamespace, definitions, kPragmaName);
+  auto file = PP.getSourceManager().createFileID(
+      llvm::MemoryBuffer::getMemBufferCopy(text, kRuleLibraryBuffer),
+      clang::SrcMgr::C_User);
+  PP.EnterSourceFile(file, nullptr, loc);
+  return true;
+}
 
 void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  clang::PragmaIntroducer introducer,
@@ -1201,15 +1634,8 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
 
   if (ctx.getLangOpts().CPlusPlus) {
     LibraryRedirector redirector(sema);
-    redirector.Run();
-    if (redirector.NeedsLibrary()) {
-      auto text = std::format("#include <algorithm>\n#include <iterator>\n"
-                              "namespace {} {{\n{}}}\n#pragma {}\n",
-                              kLibraryNamespace, LibraryText(), kPragmaName);
-      auto file = src_mgr.createFileID(
-          llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-library>"),
-          clang::SrcMgr::C_User);
-      PP.EnterSourceFile(file, nullptr, tok.getLocation());
+    redirector.Run(/*rules_loaded=*/false);
+    if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
       return;
     }
   }
@@ -1243,7 +1669,17 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   auto text = BuildRulesEpilogue(keys_, ctx.getLangOpts(), model_,
                                  loaded_rules_, loaded_requirements_);
   if (text.empty() && instantiations_.size() == instantiated) {
-    return;
+    if (!is_cxx) {
+      return;
+    }
+    LibraryRedirector redirector(sema);
+    bool redirected = redirector.Run(/*rules_loaded=*/true);
+    if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
+      return;
+    }
+    if (!redirected) {
+      return;
+    }
   }
   if (is_cxx) {
     text += std::format("\n#pragma {}\n", kPragmaName);

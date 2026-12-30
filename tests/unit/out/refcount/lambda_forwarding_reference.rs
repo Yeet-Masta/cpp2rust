@@ -8,22 +8,22 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn g_0(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
-    return ({ (*f.upgrade().deref()).call(2) });
+    return ({ ({ (*f.upgrade().deref()).clone() }).call(2) });
 }
 pub fn g_1(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
-    return ({ (*f.upgrade().deref()).call(2) });
+    return ({ ({ (*f.upgrade().deref()).clone() }).call(2) });
 }
 impl W {
     pub fn constructor_1_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = f.as_pointer();
-        field!(this, v).write(({ (*f.upgrade().deref()).call(3) }));
+        field!(this, v).write(({ ({ (*f.upgrade().deref()).clone() }).call(3) }));
     }
 }
 impl W {
     pub fn constructor_1_2(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = f.as_pointer();
-        field!(this, v).write(({ (*f.upgrade().deref()).call(3) }));
+        field!(this, v).write(({ ({ (*f.upgrade().deref()).clone() }).call(3) }));
     }
 }
 #[derive(TypeTraits)]
@@ -61,7 +61,7 @@ pub fn h_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
         );
         __p
     };
-    let mut r: i32 = ({ (*p.upgrade().deref()).f.call(5) });
+    let mut r: i32 = ({ ({ ((*p.upgrade().deref()).f).clone() }).call(5) });
     p.delete();
     return r;
 }

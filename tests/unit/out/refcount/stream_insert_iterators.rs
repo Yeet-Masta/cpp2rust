@@ -409,6 +409,120 @@ pub fn inserter_5(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: std___cpp2rust_list_iterator_int__false_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: std___cpp2rust_list_iterator_int__true_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<Const<i32>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: std___cpp2rust_tree_iterator_int__true_,
+}
+impl std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<Const<i32>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {
+    #[offset(0)]
+    #[byte_size(24)]
+    base_: std___cpp2rust_deque_iterator_std_basic_string_char___false_,
+}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<i8>;
+    type Pointer = Ptr<Vec<i8>>;
+    type Reference = LvalueRef<Vec<i8>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {
+    #[offset(0)]
+    #[byte_size(24)]
+    base_: std___cpp2rust_deque_iterator_std_basic_string_char___true_,
+}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<i8>;
+    type Pointer = Ptr<Vec<i8>>;
+    type Reference = LvalueRef<Const<Vec<i8>>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: std___cpp2rust_tree_iterator_std_basic_string_char___true_,
+}
+impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<i8>;
+    type Pointer = Ptr<Vec<i8>>;
+    type Reference = LvalueRef<Const<Vec<i8>>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_less_int_ {}
@@ -467,115 +581,6 @@ impl std___cpp2rust_key_of_set_std_basic_string_char__ {
         let value = value.const_cast();
         return LvalueRef::bind((value).clone());
     }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    #[offset(0)]
-    #[byte_size(8)]
-    base_: std___cpp2rust_list_iterator_int__false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    #[offset(0)]
-    #[byte_size(8)]
-    base_: std___cpp2rust_list_iterator_int__true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<Const<i32>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
-    #[offset(0)]
-    #[byte_size(8)]
-    base_: std___cpp2rust_tree_iterator_int__true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<Const<i32>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
-{
-    #[offset(0)]
-    #[byte_size(24)]
-    base_: std___cpp2rust_deque_iterator_std_basic_string_char___false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ { type DifferenceType = isize ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
-{
-    #[offset(0)]
-    #[byte_size(24)]
-    base_: std___cpp2rust_deque_iterator_std_basic_string_char___true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
-impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
-{
-    type DifferenceType = isize;
-    type ValueType = Vec<i8>;
-    type Pointer = Ptr<Vec<i8>>;
-    type Reference = LvalueRef<Const<Vec<i8>>>;
-    type IteratorCategory = RandomAccessIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__
-{
-    #[offset(0)]
-    #[byte_size(8)]
-    base_: std___cpp2rust_tree_iterator_std_basic_string_char___true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__ {}
-impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_tree_iterator_std_basic_string_char___true__
-{
-    type DifferenceType = isize;
-    type ValueType = Vec<i8>;
-    type Pointer = Ptr<Vec<i8>>;
-    type Reference = LvalueRef<Const<Vec<i8>>>;
-    type IteratorCategory = BidirectionalIteratorTag;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

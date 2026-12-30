@@ -11,6 +11,188 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    base_: std___cpp2rust_list_iterator_int__false_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        mut base: std___cpp2rust_list_iterator_int__false_,
+    ) {
+        (&raw mut (*this).base_).write(base);
+    }
+    pub unsafe fn base(this: LvalueRef<Const<Self>>) -> std___cpp2rust_list_iterator_int__false_ {
+        let this = (this.as_ptr()
+            as *const std_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
+        return (*this).base_;
+    }
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let this = (this.as_ptr()
+            as *const std_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
+        let mut position: std___cpp2rust_list_iterator_int__false_ = (*this).base_;
+        std___cpp2rust_list_iterator_int__false_::operator_dec_8(LvalueRef::bind(
+            &raw mut position,
+        ));
+        return LvalueRef::bind(
+            &mut (*((std___cpp2rust_list_iterator_int__false_::operator_deref(LvalueRef::bind(
+                &raw const position,
+            )))
+            .as_ptr() as *mut i32)),
+        );
+    }
+    pub unsafe fn operator_inc_8(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std_reverse_iterator_std___cpp2rust_list_iterator_int__false__> {
+        let this =
+            (this.as_ptr() as *mut std_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
+        std___cpp2rust_list_iterator_int__false_::operator_dec_8(LvalueRef::bind(
+            &raw mut (*this).base_,
+        ));
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+    base_: std___cpp2rust_list_iterator_int__true_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *const i32;
+    type Reference = LvalueRef<Const<i32>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {
+    base_: std___cpp2rust_list_iterator_T__false_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {
+    type DifferenceType = isize;
+    type ValueType = T;
+    type Pointer = *mut T;
+    type Reference = LvalueRef<T>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {
+    base_: std___cpp2rust_list_iterator_T__true_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {
+    type DifferenceType = isize;
+    type ValueType = T;
+    type Pointer = *const T;
+    type Reference = LvalueRef<Const<T>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ {
+    base_: std___cpp2rust_list_iterator_std_basic_string_char___false_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<libc::c_char>;
+    type Pointer = *mut Vec<libc::c_char>;
+    type Reference = LvalueRef<Vec<libc::c_char>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__ {
+    base_: std___cpp2rust_list_iterator_std_basic_string_char___true_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<libc::c_char>;
+    type Pointer = *const Vec<libc::c_char>;
+    type Reference = LvalueRef<Const<Vec<libc::c_char>>>;
+    type IteratorCategory = BidirectionalIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__
+{
+    base_: std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__ { }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__ { type DifferenceType = isize ; type ValueType = UniquePtr<i32> ; type Pointer = *mut UniquePtr<i32> ; type Reference = LvalueRef<UniquePtr<i32> >; type IteratorCategory = BidirectionalIteratorTag ; }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__
+{
+    base_: std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true_,
+}
+impl std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { type DifferenceType = isize ; type ValueType = UniquePtr<i32> ; type Pointer = *const UniquePtr<i32> ; type Reference = LvalueRef<Const<UniquePtr<i32> >>; type IteratorCategory = BidirectionalIteratorTag ; }
+pub unsafe fn operator_ne_0(
+    a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
+    b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
+) -> bool {
+    let a = (a.as_ptr() as *const std_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
+    let b = (b.as_ptr() as *const std_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
+    return {
+        temporary!(__tmp_0: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0 = std_reverse_iterator_std___cpp2rust_list_iterator_int__false__::base(
+                    LvalueRef::bind(&raw const (*a)),
+                )
+            );
+            temporary!(
+                __tmp_1 = std_reverse_iterator_std___cpp2rust_list_iterator_int__false__::base(
+                    LvalueRef::bind(&raw const (*b)),
+                )
+            );
+            operator_ne_1(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
+        })
+    };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_int_ {
     __empty: u8,
@@ -86,194 +268,6 @@ impl std_less_std_basic_string_char__ {
         let b = (b.as_ptr() as *const Vec<libc::c_char>);
         return (*a).compare_chars((*b).chars()).is_lt();
     }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    base_: std___cpp2rust_list_iterator_int__false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    pub unsafe fn constructor_2(
-        this: *mut Self,
-        mut base: std___cpp2rust_list_iterator_int__false_,
-    ) {
-        (&raw mut (*this).base_).write(base);
-    }
-    pub unsafe fn base(this: LvalueRef<Const<Self>>) -> std___cpp2rust_list_iterator_int__false_ {
-        let this = (this.as_ptr()
-            as *const std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
-        return (*this).base_;
-    }
-    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr()
-            as *const std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
-        let mut position: std___cpp2rust_list_iterator_int__false_ = (*this).base_;
-        std___cpp2rust_list_iterator_int__false_::operator_dec_8(LvalueRef::bind(
-            &raw mut position,
-        ));
-        return LvalueRef::bind(
-            &mut (*((std___cpp2rust_list_iterator_int__false_::operator_deref(LvalueRef::bind(
-                &raw const position,
-            )))
-            .as_ptr() as *mut i32)),
-        );
-    }
-    pub unsafe fn operator_inc_7(
-        this: LvalueRef<Self>,
-    ) -> LvalueRef<std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__> {
-        let this = (this.as_ptr()
-            as *mut std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
-        std___cpp2rust_list_iterator_int__false_::operator_dec_8(LvalueRef::bind(
-            &raw mut (*this).base_,
-        ));
-        return LvalueRef::bind(&mut (*this));
-    }
-}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = *mut i32;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    base_: std___cpp2rust_list_iterator_int__true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = *const i32;
-    type Reference = LvalueRef<Const<i32>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {
-    base_: std___cpp2rust_list_iterator_T__false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__false__ {
-    type DifferenceType = isize;
-    type ValueType = T;
-    type Pointer = *mut T;
-    type Reference = LvalueRef<T>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {
-    base_: std___cpp2rust_list_iterator_T__true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_T__true__ {
-    type DifferenceType = isize;
-    type ValueType = T;
-    type Pointer = *const T;
-    type Reference = LvalueRef<Const<T>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__
-{
-    base_: std___cpp2rust_list_iterator_std_basic_string_char___false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ {}
-impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__
-{
-    type DifferenceType = isize;
-    type ValueType = Vec<libc::c_char>;
-    type Pointer = *mut Vec<libc::c_char>;
-    type Reference = LvalueRef<Vec<libc::c_char>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__
-{
-    base_: std___cpp2rust_list_iterator_std_basic_string_char___true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__ {}
-impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char___true__
-{
-    type DifferenceType = isize;
-    type ValueType = Vec<libc::c_char>;
-    type Pointer = *const Vec<libc::c_char>;
-    type Reference = LvalueRef<Const<Vec<libc::c_char>>>;
-    type IteratorCategory = BidirectionalIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__
-{
-    base_: std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__ { }
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false__ { type DifferenceType = isize ; type ValueType = UniquePtr<i32> ; type Pointer = *mut UniquePtr<i32> ; type Reference = LvalueRef<UniquePtr<i32> >; type IteratorCategory = BidirectionalIteratorTag ; }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__
-{
-    base_: std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true_,
-}
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { }
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { type DifferenceType = isize ; type ValueType = UniquePtr<i32> ; type Pointer = *const UniquePtr<i32> ; type Reference = LvalueRef<Const<UniquePtr<i32> >>; type IteratorCategory = BidirectionalIteratorTag ; }
-pub unsafe fn operator_ne_0(
-    a: LvalueRef<Const<std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
-    b: LvalueRef<Const<std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
-) -> bool {
-    let a = (a.as_ptr()
-        as *const std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
-    let b = (b.as_ptr()
-        as *const std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__);
-    return {
-        temporary!(__tmp_0: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
-        ({
-            temporary!(
-                __tmp_0 =
-                    std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__::base(
-                        LvalueRef::bind(&raw const (*a)),
-                    )
-            );
-            temporary!(
-                __tmp_1 =
-                    std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__::base(
-                        LvalueRef::bind(&raw const (*b)),
-                    )
-            );
-            operator_ne_1(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
-        })
-    };
 }
 pub unsafe fn __cpp2rust_equal_2(
     a: LvalueRef<Const<std_list_int__std_allocator_int__>>,
@@ -896,6 +890,14 @@ pub unsafe fn operator_eq_7(
     let b = (b.as_ptr() as *const std___cpp2rust_list_iterator_int__false_);
     return (((*a).__link_) == ((*b).__link_));
 }
+pub unsafe fn operator_ne_1(
+    a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
+    b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const std___cpp2rust_list_iterator_int__false_);
+    let b = (b.as_ptr() as *const std___cpp2rust_list_iterator_int__false_);
+    return (((*a).__link_) != ((*b).__link_));
+}
 pub unsafe fn operator_ne_8(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___false_>>,
@@ -910,14 +912,6 @@ pub unsafe fn operator_ne_3(
 ) -> bool {
     let a = (a.as_ptr() as *const std___cpp2rust_list_iterator_int__true_);
     let b = (b.as_ptr() as *const std___cpp2rust_list_iterator_int__true_);
-    return (((*a).__link_) != ((*b).__link_));
-}
-pub unsafe fn operator_ne_1(
-    a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
-    b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
-) -> bool {
-    let a = (a.as_ptr() as *const std___cpp2rust_list_iterator_int__false_);
-    let b = (b.as_ptr() as *const std___cpp2rust_list_iterator_int__false_);
     return (((*a).__link_) != ((*b).__link_));
 }
 pub unsafe fn operator_ne_9(
@@ -1109,23 +1103,29 @@ impl std_list_int__std_allocator_int__ {
     }
     pub unsafe fn rbegin_22(
         this: LvalueRef<Self>,
-    ) -> std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    ) -> std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
         let this = (this.as_ptr() as *mut std_list_int__std_allocator_int__);
         return {
-            let mut __v: std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
+            let mut __v: std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
                 ZeroInitialization::zero_init();
-            std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__::constructor_2(&raw mut __v, std_list_int__std_allocator_int__ :: end_19 ( LvalueRef::bind(this ) , ) ) ;
+            std_reverse_iterator_std___cpp2rust_list_iterator_int__false__::constructor_2(
+                &raw mut __v,
+                std_list_int__std_allocator_int__::end_19(LvalueRef::bind(this)),
+            );
             __v
         };
     }
     pub unsafe fn rend_25(
         this: LvalueRef<Self>,
-    ) -> std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+    ) -> std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
         let this = (this.as_ptr() as *mut std_list_int__std_allocator_int__);
         return {
-            let mut __v: std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
+            let mut __v: std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
                 ZeroInitialization::zero_init();
-            std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__::constructor_2(&raw mut __v, std_list_int__std_allocator_int__ :: begin_16 ( LvalueRef::bind(this ) , ) ) ;
+            std_reverse_iterator_std___cpp2rust_list_iterator_int__false__::constructor_2(
+                &raw mut __v,
+                std_list_int__std_allocator_int__::begin_16(LvalueRef::bind(this)),
+            );
             __v
         };
     }
@@ -3273,12 +3273,12 @@ unsafe fn main_0() -> i32 {
             as *mut i32)),
     );
     {
-        let mut i: std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
+        let mut i: std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ =
             std_list_int__std_allocator_int__::rbegin_22(LvalueRef::bind(&raw mut m));
         'loop_: while {
-            temporary!(__tmp_59: std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_59: std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ = ZeroInitialization::zero_init());
             ({
-                let _a: *const std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__  = & i ;
+                let _a: *const std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ = &i;
                 temporary!(
                     __tmp_59 =
                         std_list_int__std_allocator_int__::rend_25(LvalueRef::bind(&raw mut m),)
@@ -3287,9 +3287,11 @@ unsafe fn main_0() -> i32 {
             })
         } {
             'for_body: {
-                libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *mut i32 ) ) ) , ) ;
+                libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *mut i32 ) ) ) , ) ;
             }
-            std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ :: operator_inc_7 ( LvalueRef::bind(&raw mut i ) , ) ;
+            std_reverse_iterator_std___cpp2rust_list_iterator_int__false__::operator_inc_8(
+                LvalueRef::bind(&raw mut i),
+            );
         }
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);

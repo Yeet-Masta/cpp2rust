@@ -99,8 +99,8 @@ public:
   typedef const T *const_pointer;
   typedef __cpp2rust_list_iterator<T, false> iterator;
   typedef __cpp2rust_list_iterator<T, true> const_iterator;
-  typedef __cpp2rust_reverse_iterator<iterator> reverse_iterator;
-  typedef __cpp2rust_reverse_iterator<const_iterator> const_reverse_iterator;
+  typedef std::reverse_iterator<iterator> reverse_iterator;
+  typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
 
   list() : end_(new Link()), size_(0) { __reset(); }
   explicit list(size_type count) : end_(new Link()), size_(0) {

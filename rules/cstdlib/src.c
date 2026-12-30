@@ -48,3 +48,7 @@ long long f16(const char *a0, char **a1, int a2) { return strtoll(a0, a1, a2); }
 unsigned long long f17(const char *a0, char **a1, int a2) {
   return strtoull(a0, a1, a2);
 }
+
+double f18(const char *a0, char **a1) { return strtod(a0, a1); }
+
+float f19(const char *a0, char **a1) { return strtof(a0, a1); }

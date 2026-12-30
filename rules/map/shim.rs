@@ -372,6 +372,37 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         }))
     }
 
+    pub fn lower_bound<S>(map: Ptr<Self>, key: S) -> BidirectionalIterator<Entry<K, V>>
+    where
+        K: ReferenceFrom<S>,
+    {
+        Self::bound(map, key, Bound::Included)
+    }
+
+    pub fn upper_bound<S>(map: Ptr<Self>, key: S) -> BidirectionalIterator<Entry<K, V>>
+    where
+        K: ReferenceFrom<S>,
+    {
+        Self::bound(map, key, Bound::Excluded)
+    }
+
+    // The first element from a key, or the end.
+    fn bound<S>(
+        map: Ptr<Self>,
+        key: S,
+        from: impl FnOnce(MapKey<K>) -> Bound<MapKey<K>>,
+    ) -> BidirectionalIterator<Entry<K, V>>
+    where
+        K: ReferenceFrom<S>,
+    {
+        let key = K::reference_from(key);
+        BidirectionalIterator::Map(map.with(|map: &Self| {
+            let range = (from(MapKey(key.as_pointer())), Bound::Unbounded);
+            let first = map.nodes.range(range).next();
+            first.map_or(&map.header, |(_, node)| node).clone()
+        }))
+    }
+
     pub fn erase(
         map: Ptr<Self>,
         it: ParameterObject<BidirectionalIterator<Entry<K, V>>>,
@@ -700,6 +731,24 @@ impl<K: LessThanComparableUnsafe, V> MapUnsafe<K, (K, V)> {
     pub fn find(&self, key: &K) -> BidirectionalIteratorUnsafe<(K, V)> {
         match self.nodes.get(&UnsafeMapKey(key)) {
             Some(node) => BidirectionalIteratorUnsafe::Map(
+                &**node as *const MapNodeUnsafe<(K, V)> as *mut MapNodeUnsafe<(K, V)>,
+            ),
+            None => self.end(),
+        }
+    }
+
+    pub fn lower_bound(&self, key: &K) -> BidirectionalIteratorUnsafe<(K, V)> {
+        self.bound(Bound::Included(UnsafeMapKey(key)))
+    }
+
+    pub fn upper_bound(&self, key: &K) -> BidirectionalIteratorUnsafe<(K, V)> {
+        self.bound(Bound::Excluded(UnsafeMapKey(key)))
+    }
+
+    // The first element from a key, or the end.
+    fn bound(&self, from: Bound<UnsafeMapKey<K>>) -> BidirectionalIteratorUnsafe<(K, V)> {
+        match self.nodes.range((from, Bound::Unbounded)).next() {
+            Some((_, node)) => BidirectionalIteratorUnsafe::Map(
                 &**node as *const MapNodeUnsafe<(K, V)> as *mut MapNodeUnsafe<(K, V)>,
             ),
             None => self.end(),

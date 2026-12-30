@@ -61,14 +61,14 @@ unsafe fn main_0() -> i32 {
     assert!(((shl5) == ((0) as u8)));
     let mut b5: u8 = 1_u8;
     {
-        ({
-            ({
+        {
+            {
                 (b5) = (((b5) as u32) << (ushift3)) as u8;
-            });
+            };
             {
                 (b5) = (((b5) as u32) >> (ushift4)) as u8;
             }
-        });
+        };
         {
             (b5) = (((b5) as u32) << (ushift2)) as u8;
         }

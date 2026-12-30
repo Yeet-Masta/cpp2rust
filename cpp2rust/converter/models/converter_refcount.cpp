@@ -1440,6 +1440,21 @@ void ConverterRefCount::EmitFnPtrCall(clang::CallExpr *expr) {
   StrCat(".call");
 }
 
+std::string ConverterRefCount::ConvertCalledLambda(clang::Expr *callee) {
+  bool outer_borrows = std::exchange(borrows_, false);
+  auto str = Converter::ConvertCalledLambda(callee);
+  auto *ref =
+      clang::dyn_cast<clang::DeclRefExpr>(callee->IgnoreParenImpCasts());
+  if (borrows_ && (!ref || ref->getDecl()->getType()->isReferenceType())) {
+    // The object that has the closure isn't borrowed for the call, which may
+    // write to it. A clone of the closure has the same captures.
+    str = std::format("({{ ({}).clone() }})", str);
+    borrows_ = false;
+  }
+  borrows_ |= outer_borrows;
+  return str;
+}
+
 bool ConverterRefCount::VisitLambdaExpr(clang::LambdaExpr *expr) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
   return Converter::VisitLambdaExpr(expr);
@@ -2727,8 +2742,19 @@ void ConverterRefCount::ConvertGenericBinaryOperator(
   }
 
   PushParen outer(*this);
-  Convert(lhs, GetOperandImplicitConversionTarget(ctx_, expr, lhs, rhs));
-  StrCat(opcode);
+  std::string lhs_as_string;
+  {
+    Buffer buf(*this);
+    Convert(lhs, GetOperandImplicitConversionTarget(ctx_, expr, lhs, rhs));
+    lhs_as_string = std::move(buf).str();
+  }
+  // A < after a cast would begin the arguments of its type.
+  if (auto cast = lhs_as_string.rfind(" as ");
+      opcode.starts_with('<') && cast != std::string::npos &&
+      lhs_as_string.find_first_of(")]}", cast) == std::string::npos) {
+    lhs_as_string = std::format("({})", lhs_as_string);
+  }
+  StrCat(lhs_as_string, opcode);
   Convert(rhs, GetOperandImplicitConversionTarget(ctx_, expr, rhs, lhs));
   MarkFresh();
 }

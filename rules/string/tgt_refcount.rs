@@ -474,3 +474,19 @@ fn f82(a0: &Vec<i8>, a1: &Vec<i8>) -> StrongOrdering {
 fn f83(a0: &Vec<i8>, a1: Ptr<i8>) -> StrongOrdering {
     StrongOrdering::from(a0.compare_chars(&a1.to_c_bytes()))
 }
+
+fn f84(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0)
+}
+
+fn f85(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0.to_last())
+}
+
+fn f86(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0)
+}
+
+fn f87(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0.to_last())
+}

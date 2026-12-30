@@ -11,29 +11,29 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false_ , }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { }
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { type DifferenceType = isize ; type ValueType = CxxVector<Vec<i8>> ; type Pointer = Ptr< CxxVector<Vec<i8>> > ; type Reference = LvalueRef<CxxVector<Vec<i8>> >; type IteratorCategory = RandomAccessIteratorTag ; }
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false_ , }
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____false__ { type DifferenceType = isize ; type ValueType = CxxVector<Vec<i8>> ; type Pointer = Ptr< CxxVector<Vec<i8>> > ; type Reference = LvalueRef<CxxVector<Vec<i8>> >; type IteratorCategory = RandomAccessIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true_ , }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { }
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { type DifferenceType = isize ; type ValueType = CxxVector<Vec<i8>> ; type Pointer = Ptr< CxxVector<Vec<i8>> > ; type Reference = LvalueRef<Const<CxxVector<Vec<i8>> >>; type IteratorCategory = RandomAccessIteratorTag ; }
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true_ , }
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true__ { type DifferenceType = isize ; type ValueType = CxxVector<Vec<i8>> ; type Pointer = Ptr< CxxVector<Vec<i8>> > ; type Reference = LvalueRef<Const<CxxVector<Vec<i8>> >>; type IteratorCategory = RandomAccessIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     #[offset(0)]
     #[byte_size(24)]
     base_: std___cpp2rust_deque_iterator_int__false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
@@ -45,13 +45,13 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_ite
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     #[offset(0)]
     #[byte_size(24)]
     base_: std___cpp2rust_deque_iterator_int__true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = Ptr<i32>;

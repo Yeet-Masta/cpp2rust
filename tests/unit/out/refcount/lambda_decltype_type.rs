@@ -28,8 +28,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         let mut i: i32 = this.with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
-                (*this.upgrade().deref())
-                    .cmp
+                ({ ((*this.upgrade().deref()).cmp).clone() })
                     .call(v, (array_elem!(this, items, (i - 1)).read()))
             })
         {
@@ -73,8 +72,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         let mut i: i32 = this.with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
-                (*this.upgrade().deref())
-                    .cmp
+                ({ ((*this.upgrade().deref()).cmp).clone() })
                     .call(v, (array_elem!(this, items, (i - 1)).read()))
             })
         {

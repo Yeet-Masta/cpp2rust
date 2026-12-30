@@ -123,3 +123,11 @@ fn f16(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> i64 {
 fn f17(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> u64 {
     libcc2rs::c_strtoul(a0, a1, a2)
 }
+
+fn f18(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f64 {
+    libcc2rs::c_strtod(a0, a1)
+}
+
+fn f19(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f32 {
+    libcc2rs::c_strtod(a0, a1) as f32
+}

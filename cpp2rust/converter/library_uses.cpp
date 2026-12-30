@@ -15,8 +15,16 @@ namespace cpp2rust {
 bool IsInLibraryHeader(const clang::Decl *decl) {
   const auto &src_mgr = decl->getASTContext().getSourceManager();
   auto loc = decl->getLocation();
-  return loc.isValid() && src_mgr.getFilename(src_mgr.getExpansionLoc(loc))
-                              .starts_with(LIBRARY_INCLUDE_DIR "/");
+  if (loc.isInvalid()) {
+    return false;
+  }
+  auto file = src_mgr.getFilename(src_mgr.getExpansionLoc(loc));
+  if (file.empty()) {
+    // The library.h files of the rules.
+    return src_mgr.getBufferName(src_mgr.getExpansionLoc(loc)) ==
+           kRuleLibraryBuffer;
+  }
+  return file.starts_with(LIBRARY_INCLUDE_DIR "/");
 }
 
 namespace {

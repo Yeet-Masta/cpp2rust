@@ -20,7 +20,7 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ (*this.upgrade().deref()).f.call() });
+        ({ ({ ((*this.upgrade().deref()).f).clone() }).call() });
     }
 }
 #[derive(TypeTraits)]
@@ -36,7 +36,7 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ (*this.upgrade().deref()).f.call() });
+        ({ ({ ((*this.upgrade().deref()).f).clone() }).call() });
     }
 }
 #[derive(TypeTraits)]
@@ -55,7 +55,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
-        return ({ (*this.upgrade().deref()).f.call(x) });
+        return ({ ({ ((*this.upgrade().deref()).f).clone() }).call(x) });
     }
 }
 #[derive(TypeTraits)]
@@ -74,7 +74,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
-        return ({ (*this.upgrade().deref()).f.call(x) });
+        return ({ ({ ((*this.upgrade().deref()).f).clone() }).call(x) });
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -248,7 +248,7 @@ fn main_0() -> i32 {
             m.as_pointer()
         ))
     );
-    assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
+    assert!((({ ({ ((*m2.borrow()).f).clone() }).call(3,) }) == 6));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
 }

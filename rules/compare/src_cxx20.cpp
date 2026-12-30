@@ -118,3 +118,47 @@ bool f36(std::partial_ordering a0) { return std::is_lteq(a0); }
 bool f37(std::partial_ordering a0) { return std::is_gt(a0); }
 
 bool f38(std::partial_ordering a0) { return std::is_gteq(a0); }
+
+template <typename T1> bool f39(T1 a0, std::strong_ordering a1) {
+  return 0 < a1;
+}
+
+template <typename T1> bool f40(T1 a0, std::strong_ordering a1) {
+  return 0 > a1;
+}
+
+template <typename T1> bool f41(T1 a0, std::strong_ordering a1) {
+  return 0 <= a1;
+}
+
+template <typename T1> bool f42(T1 a0, std::strong_ordering a1) {
+  return 0 >= a1;
+}
+
+template <typename T1> bool f43(T1 a0, std::weak_ordering a1) { return 0 < a1; }
+
+template <typename T1> bool f44(T1 a0, std::weak_ordering a1) { return 0 > a1; }
+
+template <typename T1> bool f45(T1 a0, std::weak_ordering a1) {
+  return 0 <= a1;
+}
+
+template <typename T1> bool f46(T1 a0, std::weak_ordering a1) {
+  return 0 >= a1;
+}
+
+template <typename T1> bool f47(T1 a0, std::partial_ordering a1) {
+  return 0 < a1;
+}
+
+template <typename T1> bool f48(T1 a0, std::partial_ordering a1) {
+  return 0 > a1;
+}
+
+template <typename T1> bool f49(T1 a0, std::partial_ordering a1) {
+  return 0 <= a1;
+}
+
+template <typename T1> bool f50(T1 a0, std::partial_ordering a1) {
+  return 0 >= a1;
+}

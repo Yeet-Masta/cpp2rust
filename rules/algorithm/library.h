@@ -8,9 +8,12 @@
 // each other with cpp2rust_library::, as an unqualified call would also find
 // the functions of std, and functions with translation rules with std::.
 //
-// This file is not compiled on its own, but in the namespace cpp2rust_library.
+// This file is not compiled on its own, but in the namespace cpp2rust_library,
+// after its #include lines.
+#include <algorithm>
+#include <iterator>
 
-// [pairs.spec], of an array or a function, that decays.
+// [pairs.spec], of an array or a function, that decays, or of a constant.
 template <class T1, class T2>
 std::pair<typename std::decay<T1>::type, typename std::decay<T2>::type>
 make_pair(T1 &&x, T2 &&y) {
@@ -18,7 +21,14 @@ make_pair(T1 &&x, T2 &&y) {
   typedef typename std::decay<T2>::type D2;
   if constexpr (std::is_same<
                     D1, typename std::remove_cv<typename std::remove_reference<
-                            T1>::type>::type>::value) {
+                            T1>::type>::type>::value &&
+                std::is_same<
+                    D2, typename std::remove_cv<typename std::remove_reference<
+                            T2>::type>::type>::value) {
+    return std::pair<D1, D2>(std::forward<T1>(x), std::forward<T2>(y));
+  } else if constexpr (std::is_same<D1, typename std::remove_cv<
+                                            typename std::remove_reference<
+                                                T1>::type>::type>::value) {
     D2 second = y;
     return std::pair<D1, D2>(std::forward<T1>(x), second);
   } else if constexpr (std::is_same<D2, typename std::remove_cv<

@@ -155,6 +155,8 @@ public:
 
   void EmitFnPtrCall(clang::CallExpr *expr) override;
 
+  std::string ConvertCalledLambda(clang::Expr *callee) override;
+
   bool VisitLambdaExpr(clang::LambdaExpr *expr) override;
 
   void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) override;

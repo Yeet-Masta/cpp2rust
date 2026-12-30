@@ -217,3 +217,31 @@ fn f73<
         Rc::new(RefCell::new(__inserted)),
     )
 }
+
+fn f74<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a1: T3,
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::lower_bound(a0, a1)
+}
+
+fn f75<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a1: T3,
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::lower_bound(a0, a1)
+}
+
+fn f76<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a1: T3,
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::upper_bound(a0, a1)
+}
+
+fn f77<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a1: T3,
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::upper_bound(a0, a1)
+}

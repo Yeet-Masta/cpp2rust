@@ -72,11 +72,11 @@ impl std_less_N_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     base_: std___cpp2rust_deque_iterator_int__false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
@@ -88,11 +88,11 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_ite
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     base_: std___cpp2rust_deque_iterator_int__true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *const i32;
@@ -104,24 +104,30 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_ite
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
-{
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {
     base_: std___cpp2rust_deque_iterator_std_basic_string_char___false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ { type DifferenceType = isize ; type ValueType = Vec<libc::c_char> ; type Pointer = *mut Vec<libc::c_char> ; type Reference = LvalueRef<Vec<libc::c_char> >; type IteratorCategory = RandomAccessIteratorTag ; }
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___false__
+{
+    type DifferenceType = isize;
+    type ValueType = Vec<libc::c_char>;
+    type Pointer = *mut Vec<libc::c_char>;
+    type Reference = LvalueRef<Vec<libc::c_char>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
-{
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {
     base_: std___cpp2rust_deque_iterator_std_basic_string_char___true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__ {}
 impl IteratorTraits
-    for std___cpp2rust_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char___true__
 {
     type DifferenceType = isize;
     type ValueType = Vec<libc::c_char>;
@@ -134,11 +140,11 @@ impl IteratorTraits
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
     base_: std___cpp2rust_list_iterator_int__false_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
@@ -150,11 +156,11 @@ impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iter
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
     base_: std___cpp2rust_list_iterator_int__true_,
 }
-impl std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
-impl IteratorTraits for std___cpp2rust_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
+impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *const i32;

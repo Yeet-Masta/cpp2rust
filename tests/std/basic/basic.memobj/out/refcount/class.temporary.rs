@@ -1506,31 +1506,34 @@ pub fn test_65() {
 }
 pub fn test_66() {
     ({ reset_3() });
-    let mut id : i32 = ({ temporary!(__tmp_73: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_73 = Rc::new(RefCell::new(lambda! ( { let tracked : Value<Tracked > = Rc::new(RefCell::new({ let __v: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Tracked::constructor_1(__v.as_pointer(), 1 ) ;
+    let mut id : i32 = ({ temporary!(__tmp_73: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { ({ ((*temporary!(__tmp_73 = Rc::new(RefCell::new(lambda! ( { let tracked : Value<Tracked > = Rc::new(RefCell::new({ let __v: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Tracked::constructor_1(__v.as_pointer(), 1 ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
 } , | | -> i32 { return { (*tracked.borrow()) . id  } ;
-} ) ))) .upgrade().deref()) .call ( ) } ) } ).clone() ;
+} ) ))) .upgrade().deref()) ).clone() }) .call ( ) } ) } ).clone() ;
     assert!(((id == 1) && (({ count_4() }) == 1)));
     let mut alive: bool = {
         temporary!(__tmp_74: Value<FnPtr<fn() -> bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            (*temporary!(
-                __tmp_74 = Rc::new(RefCell::new(lambda!(
-                    {
-                        let tracked: Value<Tracked> = Rc::new(RefCell::new({
-                            let __v: Value<Tracked> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Tracked::constructor_1(__v.as_pointer(), 2);
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                    },
-                    || -> bool {
-                        return (({ count_4() }) == 1);
-                    }
-                )))
-            )
-            .upgrade()
-            .deref())
+            ({
+                (*temporary!(
+                    __tmp_74 = Rc::new(RefCell::new(lambda!(
+                        {
+                            let tracked: Value<Tracked> = Rc::new(RefCell::new({
+                                let __v: Value<Tracked> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Tracked::constructor_1(__v.as_pointer(), 2);
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }));
+                        },
+                        || -> bool {
+                            return (({ count_4() }) == 1);
+                        }
+                    )))
+                )
+                .upgrade()
+                .deref())
+                .clone()
+            })
             .call()
         }) && (({ count_4() }) == 1)
     };

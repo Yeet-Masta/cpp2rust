@@ -370,20 +370,43 @@ static bool IsInstantiatedInSystemHeader(clang::ASTContext &ctx,
 bool IsLibraryOnlySpecialization(
     const clang::ClassTemplateSpecializationDecl *decl) {
   auto &ctx = decl->getASTContext();
-  return IsInstantiatedInSystemHeader(ctx, decl->getPointOfInstantiation()) &&
+  // LibraryUses finds which of ours are used.
+  return !IsInLibraryHeader(decl) &&
+         IsInstantiatedInSystemHeader(ctx, decl->getPointOfInstantiation()) &&
          HasLibraryInternalArgument(ctx, decl->getTemplateArgs().asArray());
 }
 
 bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl) {
   auto &ctx = decl->getASTContext();
   auto args = decl->getTemplateSpecializationArgs();
-  return args &&
+  return args && !IsInLibraryHeader(decl) &&
          IsInstantiatedInSystemHeader(ctx, decl->getPointOfInstantiation()) &&
          HasLibraryInternalArgument(ctx, args->asArray());
 }
 
 bool ForEachHiddenSpecialization(clang::Decl *decl,
                                  llvm::function_ref<bool(clang::Decl *)> fn) {
+  // A partial specialization of ours, of a class template of the library.
+  if (auto *partial =
+          llvm::dyn_cast_or_null<clang::ClassTemplatePartialSpecializationDecl>(
+              decl)) {
+    auto *tmpl = partial->getSpecializedTemplate()->getCanonicalDecl();
+    if (!decl->getASTContext().getSourceManager().isInSystemHeader(
+            tmpl->getLocation())) {
+      return true;
+    }
+    for (auto *spec : tmpl->specializations()) {
+      if (!spec->isExplicitSpecialization() &&
+          spec->getSpecializedTemplateOrPartial()
+                  .dyn_cast<
+                      clang::ClassTemplatePartialSpecializationDecl *>() ==
+              partial &&
+          !fn(spec)) {
+        return false;
+      }
+    }
+    return true;
+  }
   auto *tmpl = llvm::dyn_cast_or_null<clang::RedeclarableTemplateDecl>(decl);
   if (!tmpl || tmpl->isCanonicalDecl() ||
       !decl->getASTContext().getSourceManager().isInSystemHeader(

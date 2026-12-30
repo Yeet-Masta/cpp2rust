@@ -15,7 +15,7 @@ pub fn __invoke_0(
     let args_1 = args_1.as_pointer();
     let args_2 = args_2.as_pointer();
     {
-        return ({ (*f.upgrade().deref()).call((args_1.read()), (args_2.read())) });
+        return ({ ({ (*f.upgrade().deref()).clone() }).call((args_1.read()), (args_2.read())) });
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2743,109 +2743,136 @@ pub struct std___cpp2rust_indices_0_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1__2__3__4_ {}
-pub fn __cpp2rust_element_1(
+thread_local!(
+    pub static value_1: Value<usize> = Rc::new(RefCell::new(2));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_size_std_tuple_int__int__ {}
+thread_local!(
+    pub static value_2: Value<usize> = Rc::new(RefCell::new(1));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_size_std_tuple_long__ {}
+thread_local!(
+    pub static value_3: Value<usize> = Rc::new(RefCell::new(2));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_size_std_tuple_const_int_ref__const_int_ref__ {}
+pub fn __cpp2rust_element_4(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__double__std_basic_string_char__>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_2(
+pub fn __cpp2rust_element_5(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__double__std_basic_string_char__>,
 ) -> LvalueRef<f64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_3(
+pub fn __cpp2rust_element_6(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__std_basic_string_char__>,
 ) -> LvalueRef<Vec<i8>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ref!(elements, element).as_pointer());
 }
-pub fn __cpp2rust_element_4(
+pub fn __cpp2rust_element_7(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__const_std___cpp2rust_ignore_ref_>,
 ) -> LvalueRef<Const<std___cpp2rust_ignore>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_5(
+pub fn __cpp2rust_element_8(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__double_>,
 ) -> LvalueRef<f64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_6(
+pub fn __cpp2rust_element_9(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ >,
 ) -> LvalueRef<Vec<i8>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_7(
+pub fn __cpp2rust_element_10(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char___double_>,
 ) -> LvalueRef<Vec<i8>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ref!(elements, element).as_pointer());
 }
-pub fn __cpp2rust_element_8(
+pub fn __cpp2rust_element_11(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ >,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_9(
+pub fn __cpp2rust_element_12(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__std_basic_string_char___double_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_10(
+pub fn __cpp2rust_element_13(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_ref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_11(
+pub fn __cpp2rust_element_14(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_12(
+pub fn __cpp2rust_element_15(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_ref__int_ref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_13(
+pub fn __cpp2rust_element_16(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_14(
+pub fn __cpp2rust_element_17(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__long_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_15(
+pub fn __cpp2rust_element_18(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_ref__int_ref__long_refref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_16(
+pub fn __cpp2rust_element_19(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_ref__long_refref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_17(
+pub fn __cpp2rust_element_20(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__long_refref_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_18(
+pub fn __cpp2rust_element_21(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__int_ref__int_ref__long_refref__int_ref__int_ref_,
     >,
@@ -2853,43 +2880,43 @@ pub fn __cpp2rust_element_18(
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_19(
+pub fn __cpp2rust_element_22(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_ref__long_refref__int_ref__int_ref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_20(
+pub fn __cpp2rust_element_23(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__long_refref__int_ref__int_ref_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_21(
+pub fn __cpp2rust_element_24(
     elements: LvalueRef<std___cpp2rust_tuple_elements_3__int_ref__int_ref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_22(
+pub fn __cpp2rust_element_25(
     elements: LvalueRef<std___cpp2rust_tuple_elements_4__int_ref_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_23(
+pub fn __cpp2rust_element_26(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__long__int__int_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_24(
+pub fn __cpp2rust_element_27(
     elements: LvalueRef<std___cpp2rust_tuple_elements_4__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_25(
+pub fn __cpp2rust_element_28(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int____int_,
     >,
@@ -2897,25 +2924,25 @@ pub fn __cpp2rust_element_25(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_26(
+pub fn __cpp2rust_element_29(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__int_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_27(
+pub fn __cpp2rust_element_30(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__int__int_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_28(
+pub fn __cpp2rust_element_31(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__const_int_ref__const_int_ref_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.const_cast();
     return LvalueRef::bind((elements.with(|__s| __s.element.clone())).clone());
 }
-pub fn __cpp2rust_element_29(
+pub fn __cpp2rust_element_32(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__const_int_ref_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.const_cast();
@@ -3063,23 +3090,23 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
         let other = other.as_pointer();
         {
             let __rhs =
-                (({ __cpp2rust_element_9(LvalueRef::bind(field_ptr!(other, __elements))) })
+                (({ __cpp2rust_element_12(LvalueRef::bind(field_ptr!(other, __elements))) })
                     .as_pointer()
                     .read());
-            ({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(this, __elements))) })
+            ({ __cpp2rust_element_11(LvalueRef::bind(field_ptr!(this, __elements))) })
                 .as_pointer()
                 .write(__rhs);
             {
-                (match (
+                match (
                     ({
-                        __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_element_9(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __elements),
                             __base
                         )))
                     })
                     .as_pointer(),
                     ({
-                        __cpp2rust_element_7(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __elements),
                             __base
                         )))
@@ -3089,11 +3116,11 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
                     (__tmp_0, __tmp_1) => {
                         __tmp_0.write(__tmp_1.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
-                });
-                (std___cpp2rust_ignore::operator_assign_1_double(
+                };
+                std___cpp2rust_ignore::operator_assign_1_double(
                     LvalueRef::bind(
                         ({
-                            __cpp2rust_element_4(LvalueRef::bind(field_ptr!(
+                            __cpp2rust_element_7(LvalueRef::bind(field_ptr!(
                                 field_ptr!(field_ptr!(this, __elements), __base),
                                 __base
                             )))
@@ -3102,14 +3129,14 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
                     ),
                     LvalueRef::bind(
                         ({
-                            __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
+                            __cpp2rust_element_8(LvalueRef::bind(field_ptr!(
                                 field_ptr!(field_ptr!(other, __elements), __base),
                                 __base
                             )))
                         })
                         .as_pointer(),
                     ),
-                ))
+                )
             }
         };
     }
@@ -3161,14 +3188,14 @@ impl std_tuple_int_ref__int_ref_ {
         let other = other.as_pointer();
         {
             let __rhs =
-                (({ __cpp2rust_element_13(LvalueRef::bind(field_ptr!(other, __elements))) })
+                (({ __cpp2rust_element_16(LvalueRef::bind(field_ptr!(other, __elements))) })
                     .as_pointer()
                     .read());
-            ({ __cpp2rust_element_12(LvalueRef::bind(field_ptr!(this, __elements))) })
+            ({ __cpp2rust_element_15(LvalueRef::bind(field_ptr!(this, __elements))) })
                 .as_pointer()
                 .write(__rhs);
             let __rhs = (({
-                __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
+                __cpp2rust_element_14(LvalueRef::bind(field_ptr!(
                     field_ptr!(other, __elements),
                     __base
                 )))
@@ -3176,7 +3203,7 @@ impl std_tuple_int_ref__int_ref_ {
             .as_pointer()
             .read());
             ({
-                __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
+                __cpp2rust_element_13(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __elements),
                     __base
                 )))
@@ -3241,16 +3268,16 @@ impl std_tuple_int__int_ {
         let other = other.as_pointer();
         {
             swap(
-                (({ __cpp2rust_element_13(LvalueRef::bind(field_ptr!(this, __elements))) })
+                (({ __cpp2rust_element_16(LvalueRef::bind(field_ptr!(this, __elements))) })
                     .as_pointer())
                 .bind_lvalue(),
-                (({ __cpp2rust_element_13(LvalueRef::bind(field_ptr!(other, __elements))) })
+                (({ __cpp2rust_element_16(LvalueRef::bind(field_ptr!(other, __elements))) })
                     .as_pointer())
                 .bind_lvalue(),
             );
             swap(
                 (({
-                    __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_element_14(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __elements),
                         __base
                     )))
@@ -3258,7 +3285,7 @@ impl std_tuple_int__int_ {
                 .as_pointer())
                 .bind_lvalue(),
                 (({
-                    __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_element_14(LvalueRef::bind(field_ptr!(
                         field_ptr!(other, __elements),
                         __base
                     )))
@@ -3456,17 +3483,17 @@ pub struct std_tuple_const_int_ref__const_int_ref_ {
     #[byte_size(16)]
     pub __elements: std___cpp2rust_tuple_elements_0__const_int_ref__const_int_ref_,
 }
-pub fn get_30(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<i32> {
+pub fn get_33(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_1(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_31(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<f64> {
+pub fn get_34(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<f64> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_2(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -3474,11 +3501,11 @@ pub fn get_31(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> L
         .as_pointer(),
     );
 }
-pub fn get_32(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<Vec<i8>> {
+pub fn get_35(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> LvalueRef<Vec<i8>> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_3(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
                 field_ptr!(field_ptr!(t, __elements), __base),
                 __base
             )))
@@ -3486,17 +3513,17 @@ pub fn get_32(t: LvalueRef<std_tuple_int__double__std_basic_string_char__>) -> L
         .as_pointer(),
     );
 }
-pub fn get_33(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+pub fn get_36(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_13(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_16(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_34(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+pub fn get_37(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_14(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -3504,35 +3531,17 @@ pub fn get_34(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
         .as_pointer(),
     );
 }
-pub fn get_35(t: LvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_12(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_36(t: LvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}
-pub fn get_37(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i32> {
+pub fn get_38(t: LvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({ __cpp2rust_element_15(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_38(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i32> {
+pub fn get_39(t: LvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_16(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_13(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -3540,29 +3549,13 @@ pub fn get_38(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueR
         .as_pointer(),
     );
 }
-pub fn get_39(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i64> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_17(LvalueRef::bind(field_ptr!(
-                field_ptr!(field_ptr!(t, __elements), __base),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}
-pub fn get_40(
-    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
-) -> LvalueRef<i32> {
+pub fn get_40(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({ __cpp2rust_element_18(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_41(
-    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
-) -> LvalueRef<i32> {
+pub fn get_41(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
@@ -3574,9 +3567,7 @@ pub fn get_41(
         .as_pointer(),
     );
 }
-pub fn get_42(
-    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
-) -> LvalueRef<i64> {
+pub fn get_42(t: LvalueRef<std_tuple_int_ref__int_ref__long_refref_>) -> LvalueRef<i64> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
@@ -3593,13 +3584,7 @@ pub fn get_43(
 ) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({
-            __cpp2rust_element_21(LvalueRef::bind(field_ptr!(
-                field_ptr!(field_ptr!(field_ptr!(t, __elements), __base), __base),
-                __base
-            )))
-        })
-        .as_pointer(),
+        ({ __cpp2rust_element_21(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
 pub fn get_44(
@@ -3609,17 +3594,16 @@ pub fn get_44(
     return LvalueRef::bind(
         ({
             __cpp2rust_element_22(LvalueRef::bind(field_ptr!(
-                field_ptr!(
-                    field_ptr!(field_ptr!(field_ptr!(t, __elements), __base), __base),
-                    __base
-                ),
+                field_ptr!(t, __elements),
                 __base
             )))
         })
         .as_pointer(),
     );
 }
-pub fn get_45(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i64> {
+pub fn get_45(
+    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
+) -> LvalueRef<i64> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
@@ -3631,11 +3615,27 @@ pub fn get_45(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i6
         .as_pointer(),
     );
 }
-pub fn get_46(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i32> {
+pub fn get_46(
+    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
+) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
             __cpp2rust_element_24(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(field_ptr!(t, __elements), __base), __base),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_47(
+    t: LvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
+) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_25(LvalueRef::bind(field_ptr!(
                 field_ptr!(
                     field_ptr!(field_ptr!(field_ptr!(t, __elements), __base), __base),
                     __base
@@ -3646,43 +3646,48 @@ pub fn get_46(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i3
         .as_pointer(),
     );
 }
-pub fn get_47(
+pub fn get_48(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i64> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_26(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(t, __elements), __base),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_49(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_27(LvalueRef::bind(field_ptr!(
+                field_ptr!(
+                    field_ptr!(field_ptr!(field_ptr!(t, __elements), __base), __base),
+                    __base
+                ),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_50(
     t: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int____int_>,
 ) -> LvalueRef<UniquePtr<i32>> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_25(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_28(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_48(t: LvalueRef<Const<std_tuple_int__int_>>) -> LvalueRef<Const<i32>> {
+pub fn get_51(t: LvalueRef<Const<std_tuple_int__int_>>) -> LvalueRef<Const<i32>> {
     let t = t.const_cast();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_27(LvalueRef::bind(field_ptr!(t, __elements))) }).const_cast(),
+        ({ __cpp2rust_element_30(LvalueRef::bind(field_ptr!(t, __elements))) }).const_cast(),
     );
 }
-pub fn get_49(t: LvalueRef<Const<std_tuple_int__int_>>) -> LvalueRef<Const<i32>> {
-    let t = t.const_cast();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_26(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .const_cast(),
-    );
-}
-pub fn get_50(
-    t: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
-) -> LvalueRef<Const<i32>> {
-    let t = t.const_cast();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_28(LvalueRef::bind(field_ptr!(t, __elements))) }).const_cast(),
-    );
-}
-pub fn get_51(
-    t: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
-) -> LvalueRef<Const<i32>> {
+pub fn get_52(t: LvalueRef<Const<std_tuple_int__int_>>) -> LvalueRef<Const<i32>> {
     let t = t.const_cast();
     return LvalueRef::bind(
         ({
@@ -3694,17 +3699,39 @@ pub fn get_51(
         .const_cast(),
     );
 }
-pub fn get_52(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<i32> {
-    let t = t.as_pointer();
-    return RvalueRef::bind(
-        ({ __cpp2rust_element_1(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+pub fn get_53(
+    t: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+) -> LvalueRef<Const<i32>> {
+    let t = t.const_cast();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_31(LvalueRef::bind(field_ptr!(t, __elements))) }).const_cast(),
     );
 }
-pub fn get_53(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<f64> {
+pub fn get_54(
+    t: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+) -> LvalueRef<Const<i32>> {
+    let t = t.const_cast();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_32(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .const_cast(),
+    );
+}
+pub fn get_55(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<i32> {
+    let t = t.as_pointer();
+    return RvalueRef::bind(
+        ({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_56(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<f64> {
     let t = t.as_pointer();
     return RvalueRef::bind(
         ({
-            __cpp2rust_element_2(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -3712,11 +3739,11 @@ pub fn get_53(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> R
         .as_pointer(),
     );
 }
-pub fn get_54(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<Vec<i8>> {
+pub fn get_57(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> RvalueRef<Vec<i8>> {
     let t = t.as_pointer();
     return RvalueRef::bind(
         ({
-            __cpp2rust_element_3(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
                 field_ptr!(field_ptr!(t, __elements), __base),
                 __base
             )))
@@ -3724,19 +3751,19 @@ pub fn get_54(t: RvalueRef<std_tuple_int__double__std_basic_string_char__>) -> R
         .as_pointer(),
     );
 }
-pub fn get_55(t: RvalueRef<std_tuple_long_>) -> RvalueRef<i64> {
+pub fn get_58(t: RvalueRef<std_tuple_long_>) -> RvalueRef<i64> {
     let t = t.as_pointer();
     return RvalueRef::bind(
-        ({ __cpp2rust_element_14(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_17(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_56(
+pub fn get_59(
     t: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int____int_>,
 ) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_14(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -3761,10 +3788,10 @@ impl std___cpp2rust_ignore {
     }
 }
 thread_local!(
-    pub static ignore_57: Value<std___cpp2rust_ignore> =
+    pub static ignore_60: Value<std___cpp2rust_ignore> =
         Rc::new(RefCell::new(<std___cpp2rust_ignore>::default()));
 );
-pub fn make_tuple_58(
+pub fn make_tuple_61(
     __return: Ptr<std_tuple_int__double__std_basic_string_char__>,
     values_0: RvalueRef<i32>,
     values_1: RvalueRef<f64>,
@@ -3781,7 +3808,7 @@ pub fn make_tuple_58(
     );
     return;
 }
-pub fn make_tuple_59(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_tuple_int__int_ {
+pub fn make_tuple_62(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_tuple_int__int_ {
     let values_0 = values_0.as_pointer();
     let values_1 = values_1.as_pointer();
     return {
@@ -3795,7 +3822,7 @@ pub fn make_tuple_59(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn make_tuple_60(values: RvalueRef<i64>) -> std_tuple_long_ {
+pub fn make_tuple_63(values: RvalueRef<i64>) -> std_tuple_long_ {
     let values = values.as_pointer();
     return {
         let __v: Value<std_tuple_long_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3803,7 +3830,7 @@ pub fn make_tuple_60(values: RvalueRef<i64>) -> std_tuple_long_ {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn make_tuple_61(values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) -> std_tuple_int__int_ {
+pub fn make_tuple_64(values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) -> std_tuple_int__int_ {
     let values_0 = values_0.as_pointer();
     let values_1 = values_1.as_pointer();
     return {
@@ -3817,7 +3844,7 @@ pub fn make_tuple_61(values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) -> std_
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn forward_as_tuple_62(
+pub fn forward_as_tuple_65(
     values_0: LvalueRef<i32>,
     values_1: LvalueRef<i32>,
 ) -> std_tuple_int_ref__int_ref_ {
@@ -3834,7 +3861,7 @@ pub fn forward_as_tuple_62(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn forward_as_tuple_63(
+pub fn forward_as_tuple_66(
     values_0: LvalueRef<i32>,
     values_1: LvalueRef<i32>,
     values_2: RvalueRef<i64>,
@@ -3854,7 +3881,7 @@ pub fn forward_as_tuple_63(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn forward_as_tuple_64(
+pub fn forward_as_tuple_67(
     values_0: LvalueRef<i32>,
     values_1: LvalueRef<i32>,
     values_2: RvalueRef<i64>,
@@ -3880,7 +3907,7 @@ pub fn forward_as_tuple_64(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn tie_65(
+pub fn tie_68(
     values_0: LvalueRef<i32>,
     values_1: LvalueRef<Vec<i8>>,
     values_2: LvalueRef<Const<std___cpp2rust_ignore>>,
@@ -3896,7 +3923,7 @@ pub fn tie_65(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn tie_66(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_tuple_int_ref__int_ref_ {
+pub fn tie_69(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_tuple_int_ref__int_ref_ {
     let values_0 = values_0.as_pointer();
     let values_1 = values_1.as_pointer();
     return {
@@ -3910,7 +3937,7 @@ pub fn tie_66(values_0: LvalueRef<i32>, values_1: LvalueRef<i32>) -> std_tuple_i
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn tie_67(
+pub fn tie_70(
     values_0: LvalueRef<Const<i32>>,
     values_1: LvalueRef<Const<i32>>,
 ) -> std_tuple_const_int_ref__const_int_ref_ {
@@ -3927,7 +3954,7 @@ pub fn tie_67(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn __cpp2rust_cat_68(
+pub fn __cpp2rust_cat_71(
     done: RvalueRef<std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_>,
     mut _a1: std___cpp2rust_indices_0__1__2__3__4_,
 ) -> std_tuple_int__int__long__int__int_ {
@@ -3937,16 +3964,16 @@ pub fn __cpp2rust_cat_68(
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_tuple_int__int__long__int__int_::constructor_3_1(
             __v.as_pointer(),
-            LvalueRef::bind(({ get_40(LvalueRef::bind((done).clone())) }).as_pointer()),
-            LvalueRef::bind(({ get_41(LvalueRef::bind((done).clone())) }).as_pointer()),
-            RvalueRef::bind(({ get_42(LvalueRef::bind((done).clone())) }).as_pointer()),
             LvalueRef::bind(({ get_43(LvalueRef::bind((done).clone())) }).as_pointer()),
             LvalueRef::bind(({ get_44(LvalueRef::bind((done).clone())) }).as_pointer()),
+            RvalueRef::bind(({ get_45(LvalueRef::bind((done).clone())) }).as_pointer()),
+            LvalueRef::bind(({ get_46(LvalueRef::bind((done).clone())) }).as_pointer()),
+            LvalueRef::bind(({ get_47(LvalueRef::bind((done).clone())) }).as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn __cpp2rust_cat_69(
+pub fn __cpp2rust_cat_72(
     done: RvalueRef<std_tuple__>,
     mut is: std___cpp2rust_indices__,
     next: LvalueRef<std_tuple_int__int_>,
@@ -3958,7 +3985,7 @@ pub fn __cpp2rust_cat_69(
     let rest_3 = rest_3.as_pointer();
     let rest_4 = rest_4.as_pointer();
     return ({
-        __cpp2rust_cat_next_70(
+        __cpp2rust_cat_next_73(
             RvalueRef::bind((done).clone()),
             is,
             <std___cpp2rust_indices_0__1_>::default(),
@@ -3968,7 +3995,7 @@ pub fn __cpp2rust_cat_69(
         )
     });
 }
-pub fn __cpp2rust_cat_71(
+pub fn __cpp2rust_cat_74(
     done: RvalueRef<std_tuple_int_ref__int_ref_>,
     mut is: std___cpp2rust_indices_0__1_,
     next: RvalueRef<std_tuple_long_>,
@@ -3978,7 +4005,7 @@ pub fn __cpp2rust_cat_71(
     let next = next.as_pointer();
     let rest = rest.as_pointer();
     return ({
-        __cpp2rust_cat_next_72(
+        __cpp2rust_cat_next_75(
             RvalueRef::bind((done).clone()),
             is,
             <std___cpp2rust_indices_0_>::default(),
@@ -3987,7 +4014,7 @@ pub fn __cpp2rust_cat_71(
         )
     });
 }
-pub fn __cpp2rust_cat_73(
+pub fn __cpp2rust_cat_76(
     done: RvalueRef<std_tuple_int_ref__int_ref__long_refref_>,
     mut is: std___cpp2rust_indices_0__1__2_,
     next: LvalueRef<std_tuple_int__int_>,
@@ -3995,7 +4022,7 @@ pub fn __cpp2rust_cat_73(
     let done = done.as_pointer();
     let next = next.as_pointer();
     return ({
-        __cpp2rust_cat_next_74(
+        __cpp2rust_cat_next_77(
             RvalueRef::bind((done).clone()),
             is,
             <std___cpp2rust_indices_0__1_>::default(),
@@ -4003,7 +4030,7 @@ pub fn __cpp2rust_cat_73(
         )
     });
 }
-pub fn __cpp2rust_cat_next_70(
+pub fn __cpp2rust_cat_next_73(
     done: RvalueRef<std_tuple__>,
     mut _a1: std___cpp2rust_indices__,
     mut _a2: std___cpp2rust_indices_0__1_,
@@ -4021,18 +4048,18 @@ pub fn __cpp2rust_cat_next_70(
             temporary!(
                 __tmp_2 = Rc::new(RefCell::new(
                     ({
-                        forward_as_tuple_62(
+                        forward_as_tuple_65(
                             LvalueRef::bind(
-                                ({ get_33(LvalueRef::bind((next).clone())) }).as_pointer(),
+                                ({ get_36(LvalueRef::bind((next).clone())) }).as_pointer(),
                             ),
                             LvalueRef::bind(
-                                ({ get_34(LvalueRef::bind((next).clone())) }).as_pointer(),
+                                ({ get_37(LvalueRef::bind((next).clone())) }).as_pointer(),
                             ),
                         )
                     })
                 ))
             );
-            __cpp2rust_cat_71(
+            __cpp2rust_cat_74(
                 RvalueRef::bind(__tmp_2.as_pointer()),
                 <std___cpp2rust_indices_0__1_>::default(),
                 RvalueRef::bind((rest_4).clone()),
@@ -4041,7 +4068,7 @@ pub fn __cpp2rust_cat_next_70(
         })
     };
 }
-pub fn __cpp2rust_cat_next_72(
+pub fn __cpp2rust_cat_next_75(
     done: RvalueRef<std_tuple_int_ref__int_ref_>,
     mut _a1: std___cpp2rust_indices_0__1_,
     mut _a2: std___cpp2rust_indices_0_,
@@ -4057,21 +4084,21 @@ pub fn __cpp2rust_cat_next_72(
             temporary!(
                 __tmp_3 = Rc::new(RefCell::new(
                     ({
-                        forward_as_tuple_63(
+                        forward_as_tuple_66(
                             LvalueRef::bind(
-                                ({ get_35(LvalueRef::bind((done).clone())) }).as_pointer(),
+                                ({ get_38(LvalueRef::bind((done).clone())) }).as_pointer(),
                             ),
                             LvalueRef::bind(
-                                ({ get_36(LvalueRef::bind((done).clone())) }).as_pointer(),
+                                ({ get_39(LvalueRef::bind((done).clone())) }).as_pointer(),
                             ),
                             RvalueRef::bind(
-                                ({ get_55(RvalueRef::bind((next).clone())) }).as_pointer(),
+                                ({ get_58(RvalueRef::bind((next).clone())) }).as_pointer(),
                             ),
                         )
                     })
                 ))
             );
-            __cpp2rust_cat_73(
+            __cpp2rust_cat_76(
                 RvalueRef::bind(__tmp_3.as_pointer()),
                 <std___cpp2rust_indices_0__1__2_>::default(),
                 LvalueRef::bind((rest).clone()),
@@ -4079,7 +4106,7 @@ pub fn __cpp2rust_cat_next_72(
         })
     };
 }
-pub fn __cpp2rust_cat_next_74(
+pub fn __cpp2rust_cat_next_77(
     done: RvalueRef<std_tuple_int_ref__int_ref__long_refref_>,
     mut _a1: std___cpp2rust_indices_0__1__2_,
     mut _a2: std___cpp2rust_indices_0__1_,
@@ -4093,34 +4120,34 @@ pub fn __cpp2rust_cat_next_74(
             temporary!(
                 __tmp_4 = Rc::new(RefCell::new(
                     ({
-                        forward_as_tuple_64(
+                        forward_as_tuple_67(
                             LvalueRef::bind(
-                                ({ get_37(LvalueRef::bind((done).clone())) }).as_pointer(),
+                                ({ get_40(LvalueRef::bind((done).clone())) }).as_pointer(),
                             ),
                             LvalueRef::bind(
-                                ({ get_38(LvalueRef::bind((done).clone())) }).as_pointer(),
+                                ({ get_41(LvalueRef::bind((done).clone())) }).as_pointer(),
                             ),
                             RvalueRef::bind(
-                                ({ get_39(LvalueRef::bind((done).clone())) }).as_pointer(),
+                                ({ get_42(LvalueRef::bind((done).clone())) }).as_pointer(),
                             ),
                             LvalueRef::bind(
-                                ({ get_33(LvalueRef::bind((next).clone())) }).as_pointer(),
+                                ({ get_36(LvalueRef::bind((next).clone())) }).as_pointer(),
                             ),
                             LvalueRef::bind(
-                                ({ get_34(LvalueRef::bind((next).clone())) }).as_pointer(),
+                                ({ get_37(LvalueRef::bind((next).clone())) }).as_pointer(),
                             ),
                         )
                     })
                 ))
             );
-            __cpp2rust_cat_68(
+            __cpp2rust_cat_71(
                 RvalueRef::bind(__tmp_4.as_pointer()),
                 <std___cpp2rust_indices_0__1__2__3__4_>::default(),
             )
         })
     };
 }
-pub fn tuple_cat_75(
+pub fn tuple_cat_78(
     tuples_0: LvalueRef<std_tuple_int__int_>,
     tuples_1: RvalueRef<std_tuple_long_>,
     tuples_2: LvalueRef<std_tuple_int__int_>,
@@ -4132,7 +4159,7 @@ pub fn tuple_cat_75(
         temporary!(__tmp_5: Value<std_tuple__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_5 = Rc::new(RefCell::new(<std_tuple__>::default())));
-            __cpp2rust_cat_69(
+            __cpp2rust_cat_72(
                 RvalueRef::bind(__tmp_5.as_pointer()),
                 <std___cpp2rust_indices__>::default(),
                 LvalueRef::bind((tuples_0).clone()),
@@ -4142,7 +4169,7 @@ pub fn tuple_cat_75(
         })
     };
 }
-pub fn __cpp2rust_apply_76(
+pub fn __cpp2rust_apply_79(
     f: RvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     t: LvalueRef<std_tuple_int__int_>,
     mut _a2: std___cpp2rust_indices_0__1_,
@@ -4152,26 +4179,26 @@ pub fn __cpp2rust_apply_76(
     return ({
         __invoke_0(
             RvalueRef::bind((f).clone()),
-            LvalueRef::bind(({ get_33(LvalueRef::bind((t).clone())) }).as_pointer()),
-            LvalueRef::bind(({ get_34(LvalueRef::bind((t).clone())) }).as_pointer()),
+            LvalueRef::bind(({ get_36(LvalueRef::bind((t).clone())) }).as_pointer()),
+            LvalueRef::bind(({ get_37(LvalueRef::bind((t).clone())) }).as_pointer()),
         )
     });
 }
-pub fn apply_77(
+pub fn apply_80(
     f: RvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     t: LvalueRef<std_tuple_int__int_>,
 ) -> i32 {
     let f = f.as_pointer();
     let t = t.as_pointer();
     return ({
-        __cpp2rust_apply_76(
+        __cpp2rust_apply_79(
             RvalueRef::bind((f).clone()),
             LvalueRef::bind((t).clone()),
             <std___cpp2rust_indices_0__1_>::default(),
         )
     });
 }
-pub fn __cpp2rust_make_from_tuple_78(
+pub fn __cpp2rust_make_from_tuple_81(
     t: LvalueRef<std_tuple_int__int_>,
     mut _a1: std___cpp2rust_indices_0__1_,
 ) -> Pt {
@@ -4180,26 +4207,26 @@ pub fn __cpp2rust_make_from_tuple_78(
         let __v: Value<Pt> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Pt::constructor_1(
             __v.as_pointer(),
-            (({ get_33(LvalueRef::bind((t).clone())) })
+            (({ get_36(LvalueRef::bind((t).clone())) })
                 .as_pointer()
                 .read()),
-            (({ get_34(LvalueRef::bind((t).clone())) })
+            (({ get_37(LvalueRef::bind((t).clone())) })
                 .as_pointer()
                 .read()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn make_from_tuple_79(t: LvalueRef<std_tuple_int__int_>) -> Pt {
+pub fn make_from_tuple_82(t: LvalueRef<std_tuple_int__int_>) -> Pt {
     let t = t.as_pointer();
     return ({
-        __cpp2rust_make_from_tuple_78(
+        __cpp2rust_make_from_tuple_81(
             LvalueRef::bind((t).clone()),
             <std___cpp2rust_indices_0__1_>::default(),
         )
     });
 }
-pub fn __cpp2rust_tuple_equal_80(
+pub fn __cpp2rust_tuple_equal_83(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
@@ -4207,20 +4234,20 @@ pub fn __cpp2rust_tuple_equal_80(
     let b = b.const_cast();
     {
         return ({
-            (({ get_48(LvalueRef::bind((a).clone())) })
+            (({ get_51(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         } == {
-            (({ get_48(LvalueRef::bind((b).clone())) })
+            (({ get_51(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         }) && ({
-            __cpp2rust_tuple_equal_81(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+            __cpp2rust_tuple_equal_84(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
         });
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_tuple_equal_81(
+pub fn __cpp2rust_tuple_equal_84(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
@@ -4228,20 +4255,20 @@ pub fn __cpp2rust_tuple_equal_81(
     let b = b.const_cast();
     {
         return ({
-            (({ get_49(LvalueRef::bind((a).clone())) })
+            (({ get_52(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         } == {
-            (({ get_49(LvalueRef::bind((b).clone())) })
+            (({ get_52(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         }) && ({
-            __cpp2rust_tuple_equal_82(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+            __cpp2rust_tuple_equal_85(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
         });
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_tuple_equal_82(
+pub fn __cpp2rust_tuple_equal_85(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
@@ -4252,96 +4279,27 @@ pub fn __cpp2rust_tuple_equal_82(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_tuple_less_83(
-    a: LvalueRef<Const<std_tuple_int__int_>>,
-    b: LvalueRef<Const<std_tuple_int__int_>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    {
-        return ({
-            (({ get_48(LvalueRef::bind((a).clone())) })
-                .const_cast()
-                .read())
-        } < {
-            (({ get_48(LvalueRef::bind((b).clone())) })
-                .const_cast()
-                .read())
-        }) || ((!({
-            (({ get_48(LvalueRef::bind((b).clone())) })
-                .const_cast()
-                .read())
-        } < {
-            (({ get_48(LvalueRef::bind((a).clone())) })
-                .const_cast()
-                .read())
-        })) && ({
-            __cpp2rust_tuple_less_84(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
-        }));
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_tuple_less_84(
-    a: LvalueRef<Const<std_tuple_int__int_>>,
-    b: LvalueRef<Const<std_tuple_int__int_>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    {
-        return ({
-            (({ get_49(LvalueRef::bind((a).clone())) })
-                .const_cast()
-                .read())
-        } < {
-            (({ get_49(LvalueRef::bind((b).clone())) })
-                .const_cast()
-                .read())
-        }) || ((!({
-            (({ get_49(LvalueRef::bind((b).clone())) })
-                .const_cast()
-                .read())
-        } < {
-            (({ get_49(LvalueRef::bind((a).clone())) })
-                .const_cast()
-                .read())
-        })) && ({
-            __cpp2rust_tuple_less_85(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
-        }));
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_tuple_less_85(
-    a: LvalueRef<Const<std_tuple_int__int_>>,
-    b: LvalueRef<Const<std_tuple_int__int_>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    {
-        return false;
-    }
-    panic!("ub: non-void function does not return a value")
-}
 pub fn __cpp2rust_tuple_less_86(
-    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
-    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+    a: LvalueRef<Const<std_tuple_int__int_>>,
+    b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {
         return ({
-            (({ get_50(LvalueRef::bind((a).clone())) })
+            (({ get_51(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         } < {
-            (({ get_50(LvalueRef::bind((b).clone())) })
+            (({ get_51(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         }) || ((!({
-            (({ get_50(LvalueRef::bind((b).clone())) })
+            (({ get_51(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         } < {
-            (({ get_50(LvalueRef::bind((a).clone())) })
+            (({ get_51(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         })) && ({
@@ -4351,26 +4309,26 @@ pub fn __cpp2rust_tuple_less_86(
     panic!("ub: non-void function does not return a value")
 }
 pub fn __cpp2rust_tuple_less_87(
-    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
-    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+    a: LvalueRef<Const<std_tuple_int__int_>>,
+    b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {
         return ({
-            (({ get_51(LvalueRef::bind((a).clone())) })
+            (({ get_52(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         } < {
-            (({ get_51(LvalueRef::bind((b).clone())) })
+            (({ get_52(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         }) || ((!({
-            (({ get_51(LvalueRef::bind((b).clone())) })
+            (({ get_52(LvalueRef::bind((b).clone())) })
                 .const_cast()
                 .read())
         } < {
-            (({ get_51(LvalueRef::bind((a).clone())) })
+            (({ get_52(LvalueRef::bind((a).clone())) })
                 .const_cast()
                 .read())
         })) && ({
@@ -4380,6 +4338,75 @@ pub fn __cpp2rust_tuple_less_87(
     panic!("ub: non-void function does not return a value")
 }
 pub fn __cpp2rust_tuple_less_88(
+    a: LvalueRef<Const<std_tuple_int__int_>>,
+    b: LvalueRef<Const<std_tuple_int__int_>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return false;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_tuple_less_89(
+    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return ({
+            (({ get_53(LvalueRef::bind((a).clone())) })
+                .const_cast()
+                .read())
+        } < {
+            (({ get_53(LvalueRef::bind((b).clone())) })
+                .const_cast()
+                .read())
+        }) || ((!({
+            (({ get_53(LvalueRef::bind((b).clone())) })
+                .const_cast()
+                .read())
+        } < {
+            (({ get_53(LvalueRef::bind((a).clone())) })
+                .const_cast()
+                .read())
+        })) && ({
+            __cpp2rust_tuple_less_90(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_tuple_less_90(
+    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return ({
+            (({ get_54(LvalueRef::bind((a).clone())) })
+                .const_cast()
+                .read())
+        } < {
+            (({ get_54(LvalueRef::bind((b).clone())) })
+                .const_cast()
+                .read())
+        }) || ((!({
+            (({ get_54(LvalueRef::bind((b).clone())) })
+                .const_cast()
+                .read())
+        } < {
+            (({ get_54(LvalueRef::bind((a).clone())) })
+                .const_cast()
+                .read())
+        })) && ({
+            __cpp2rust_tuple_less_91(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_tuple_less_91(
     a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
     b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
 ) -> bool {
@@ -4390,37 +4417,27 @@ pub fn __cpp2rust_tuple_less_88(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn operator_eq_89(
+pub fn operator_eq_92(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        __cpp2rust_tuple_equal_80(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_tuple_equal_83(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_ne_90(
+pub fn operator_ne_93(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return !({ operator_eq_89(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+    return !({ operator_eq_92(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
 }
-pub fn operator_lt_91(
+pub fn operator_lt_94(
     a: LvalueRef<Const<std_tuple_int__int_>>,
     b: LvalueRef<Const<std_tuple_int__int_>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return ({
-        __cpp2rust_tuple_less_83(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
-    });
-}
-pub fn operator_lt_92(
-    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
-    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
@@ -4428,7 +4445,17 @@ pub fn operator_lt_92(
         __cpp2rust_tuple_less_86(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn swap_93(a: LvalueRef<std_tuple_int__int_>, b: LvalueRef<std_tuple_int__int_>) {
+pub fn operator_lt_95(
+    a: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+    b: LvalueRef<Const<std_tuple_const_int_ref__const_int_ref_>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({
+        __cpp2rust_tuple_less_89(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+    });
+}
+pub fn swap_96(a: LvalueRef<std_tuple_int__int_>, b: LvalueRef<std_tuple_int__int_>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     ({ std_tuple_int__int_::swap(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
@@ -4450,7 +4477,7 @@ impl Pt {
         field!(this, y).write(y);
     }
 }
-pub fn mk_94(__return: Ptr<std_tuple_int__std_basic_string_char___double_>) {
+pub fn mk_97(__return: Ptr<std_tuple_int__std_basic_string_char___double_>) {
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4482,7 +4509,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            make_tuple_58(
+            make_tuple_61(
                 t.clone(),
                 RvalueRef::bind(__tmp_8.as_pointer()),
                 RvalueRef::bind(__tmp_9.as_pointer()),
@@ -4492,25 +4519,25 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d %g %s\n",
-        (({ get_30(LvalueRef::bind(t.as_pointer()),) })
+        (({ get_33(LvalueRef::bind(t.as_pointer()),) })
             .as_pointer()
             .read()),
-        (({ get_31(LvalueRef::bind(t.as_pointer()),) })
+        (({ get_34(LvalueRef::bind(t.as_pointer()),) })
             .as_pointer()
             .read()),
-        (({ get_32(LvalueRef::bind(t.as_pointer()),) })
+        (({ get_35(LvalueRef::bind(t.as_pointer()),) })
             .as_pointer()
             .decay())
     );
-    ({ get_30(LvalueRef::bind(t.as_pointer())) })
+    ({ get_33(LvalueRef::bind(t.as_pointer())) })
         .as_pointer()
         .write(7);
-    let __decomp_95: Value<std_tuple_int__double__std_basic_string_char__> =
+    let __decomp_98: Value<std_tuple_int__double__std_basic_string_char__> =
         Rc::new(RefCell::new((*t.borrow()).clone()));
-    let _dtor___decomp_95 = DestroyGuard::new(&__decomp_95);
-    let a: Ptr<i32> = ({ get_52(RvalueRef::bind(__decomp_95.as_pointer())) }).as_pointer();
-    let b: Ptr<f64> = ({ get_53(RvalueRef::bind(__decomp_95.as_pointer())) }).as_pointer();
-    let c: Ptr<Vec<i8>> = ({ get_54(RvalueRef::bind(__decomp_95.as_pointer())) }).as_pointer();
+    let _dtor___decomp_98 = DestroyGuard::new(&__decomp_98);
+    let a: Ptr<i32> = ({ get_55(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
+    let b: Ptr<f64> = ({ get_56(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
+    let c: Ptr<Vec<i8>> = ({ get_57(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
     printf!(b"%d %g %s\n", (a.read()), (b.read()), (c.decay()));
     let i: Value<i32> = Rc::new(RefCell::new(0_i32));
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
@@ -4519,8 +4546,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_11: Value<std_tuple_int__std_basic_string_char___double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_11, ({ mk_94(__tmp_11.as_pointer(),) }));
-            std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ :: operator_assign_13_int_class_std_basic_string_char__double ( LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { tie_65 ( LvalueRef ::bind ( i .as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , LvalueRef ::bind ( ignore_57.with(|v| v.as_pointer()) ) , ) } ) )))) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
+            temporary!(__tmp_11, ({ mk_97(__tmp_11.as_pointer(),) }));
+            std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ :: operator_assign_13_int_class_std_basic_string_char__double ( LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { tie_68 ( LvalueRef ::bind ( i .as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , LvalueRef ::bind ( ignore_60.with(|v| v.as_pointer()) ) , ) } ) )))) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
         })
     };
     printf!(b"%d %s\n", (*i.borrow()), (s.decay()));
@@ -4533,7 +4560,7 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_13 = Rc::new(RefCell::new(
                     ({
-                        make_tuple_59(
+                        make_tuple_62(
                             LvalueRef::bind(q.as_pointer()),
                             LvalueRef::bind(p.as_pointer()),
                         )
@@ -4544,7 +4571,7 @@ fn main_0() -> i32 {
                 LvalueRef::bind(temporary!(
                     __tmp_14 = Rc::new(RefCell::new(
                         ({
-                            tie_66(
+                            tie_69(
                                 LvalueRef::bind(p.as_pointer()),
                                 LvalueRef::bind(q.as_pointer()),
                             )
@@ -4576,15 +4603,15 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d%d%d %zu\n",
-        ((operator_lt_91(
+        ((operator_lt_94(
             LvalueRef::bind(u.as_pointer()),
             LvalueRef::bind(v.as_pointer()),
         )) as i32),
-        ((operator_eq_89(
+        ((operator_eq_92(
             LvalueRef::bind(u.as_pointer()),
             LvalueRef::bind(v.as_pointer()),
         )) as i32),
-        ((operator_ne_90(
+        ((operator_ne_93(
             LvalueRef::bind(u.as_pointer()),
             LvalueRef::bind(v.as_pointer()),
         )) as i32),
@@ -4598,11 +4625,11 @@ fn main_0() -> i32 {
                 __tmp_19 = Rc::new(RefCell::new(
                     ({
                         temporary!(__tmp_20 = Rc::new(RefCell::new(9_i64)));
-                        make_tuple_60(RvalueRef::bind(__tmp_20.as_pointer()))
+                        make_tuple_63(RvalueRef::bind(__tmp_20.as_pointer()))
                     })
                 ))
             );
-            tuple_cat_75(
+            tuple_cat_78(
                 LvalueRef::bind(u.as_pointer()),
                 RvalueRef::bind(__tmp_19.as_pointer()),
                 LvalueRef::bind(v.as_pointer()),
@@ -4611,10 +4638,10 @@ fn main_0() -> i32 {
     }));
     printf!(
         b"%ld %d\n",
-        (({ get_45(LvalueRef::bind(w.as_pointer()),) })
+        (({ get_48(LvalueRef::bind(w.as_pointer()),) })
             .as_pointer()
             .read()),
-        (({ get_46(LvalueRef::bind(w.as_pointer()),) })
+        (({ get_49(LvalueRef::bind(w.as_pointer()),) })
             .as_pointer()
             .read())
     );
@@ -4632,14 +4659,14 @@ fn main_0() -> i32 {
                         }
                     )))
                 );
-                apply_77(
+                apply_80(
                     RvalueRef::bind(__tmp_21.as_pointer()),
                     LvalueRef::bind(v.as_pointer()),
                 )
             })
         )
     };
-    let mut pt: Pt = ({ make_from_tuple_79(LvalueRef::bind(v.as_pointer())) });
+    let mut pt: Pt = ({ make_from_tuple_82(LvalueRef::bind(v.as_pointer())) });
     printf!(b"%d\n", pt.y);
     object!(
         up,
@@ -4665,14 +4692,14 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         (({
-            (*({ get_47(LvalueRef::bind(uq.as_pointer())) })
+            (*({ get_50(LvalueRef::bind(uq.as_pointer())) })
                 .as_pointer()
                 .upgrade()
                 .deref())
             .get()
         })
         .read()),
-        (((*({ get_47(LvalueRef::bind(up.as_pointer()),) })
+        (((*({ get_50(LvalueRef::bind(up.as_pointer()),) })
             .as_pointer()
             .upgrade()
             .deref())
@@ -4680,7 +4707,7 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        (({ get_56(LvalueRef::bind(uq.as_pointer()),) })
+        (({ get_59(LvalueRef::bind(uq.as_pointer()),) })
             .as_pointer()
             .read())
     );
@@ -4713,7 +4740,7 @@ fn main_0() -> i32 {
                 ({
                     temporary!(__tmp_30 = Rc::new(RefCell::new(0)));
                     temporary!(__tmp_31 = Rc::new(RefCell::new(5)));
-                    make_tuple_61(
+                    make_tuple_64(
                         RvalueRef::bind(__tmp_30.as_pointer()),
                         RvalueRef::bind(__tmp_31.as_pointer()),
                     )
@@ -4734,22 +4761,22 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let __decomp_96: Ptr<(Value<std_tuple_int__int_>, Value<i32>)> =
+            let __decomp_99: Ptr<(Value<std_tuple_int__int_>, Value<i32>)> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
             let k: Ptr<std_tuple_int__int_> = ({
-                (*__decomp_96.upgrade().deref())
+                (*__decomp_99.upgrade().deref())
                     .get_value::<0>()
                     .as_pointer()
             });
             let x: Ptr<i32> = ({
-                (*__decomp_96.upgrade().deref())
+                (*__decomp_99.upgrade().deref())
                     .get_value::<1>()
                     .as_pointer()
             });
             printf!(
                 b"%d:%d ",
-                (({ get_48(LvalueRef::bind((k).clone()),) })
+                (({ get_51(LvalueRef::bind((k).clone()),) })
                     .const_cast()
                     .read()),
                 (x.read())
@@ -4757,14 +4784,14 @@ fn main_0() -> i32 {
         }
     }
     ({
-        swap_93(
+        swap_96(
             LvalueRef::bind(u.as_pointer()),
             LvalueRef::bind(v.as_pointer()),
         )
     });
     printf!(
         b"%d\n",
-        (({ get_34(LvalueRef::bind(u.as_pointer()),) })
+        (({ get_37(LvalueRef::bind(u.as_pointer()),) })
             .as_pointer()
             .read())
     );
@@ -4783,7 +4810,7 @@ fn main_0() -> i32 {
                             temporary!(
                                 __tmp_32 = Rc::new(RefCell::new(
                                     ({
-                                        tie_67(
+                                        tie_70(
                                             LvalueRef::bind(field_ptr!(a, x)),
                                             LvalueRef::bind(field_ptr!(a, y)),
                                         )
@@ -4793,14 +4820,14 @@ fn main_0() -> i32 {
                             temporary!(
                                 __tmp_33 = Rc::new(RefCell::new(
                                     ({
-                                        tie_67(
+                                        tie_70(
                                             LvalueRef::bind(field_ptr!(b, x)),
                                             LvalueRef::bind(field_ptr!(b, y)),
                                         )
                                     })
                                 ))
                             );
-                            operator_lt_92(
+                            operator_lt_95(
                                 LvalueRef::bind(__tmp_32.as_pointer()),
                                 LvalueRef::bind(__tmp_33.as_pointer()),
                             )
@@ -4835,7 +4862,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return.write(
-            ({ operator_lt_91(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+            ({ operator_lt_94(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
     }
 }
@@ -4973,5 +5000,8 @@ impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int____
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = ignore_57.with(|_| ());
+    let _ = value_1.with(|_| ());
+    let _ = value_2.with(|_| ());
+    let _ = value_3.with(|_| ());
+    let _ = ignore_60.with(|_| ());
 }

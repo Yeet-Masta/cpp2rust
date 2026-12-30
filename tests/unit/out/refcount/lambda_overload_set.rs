@@ -101,7 +101,7 @@ pub fn call_0(
     mut x: i32,
 ) -> i32 {
     let f = f.const_cast();
-    return ({ (*f.upgrade().deref()).__base.call(x) });
+    return ({ ({ ((*f.upgrade().deref()).__base).clone() }).call(x) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -238,9 +238,15 @@ return ;
             }
         ))
     );
-    printf!(b"%d\n", ({ (*ref_.upgrade().deref()).__base.call(21,) }));
+    printf!(
+        b"%d\n",
+        ({ ({ ((*ref_.upgrade().deref()).__base).clone() }).call(21,) })
+    );
     let as_base: Ptr<FnPtr<fn(i32) -> i32>> = field_ptr!(ref_, __base);
-    printf!(b"%d\n", ({ (*as_base.upgrade().deref()).call(3,) }));
+    printf!(
+        b"%d\n",
+        ({ ({ (*as_base.upgrade().deref()).clone() }).call(3,) })
+    );
     0
 }
 pub fn __cpp2rust_init_globals() {}

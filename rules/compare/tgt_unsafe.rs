@@ -176,3 +176,51 @@ fn f37(a0: libcc2rs::PartialOrdering) -> bool {
 fn f38(a0: libcc2rs::PartialOrdering) -> bool {
     libcc2rs::is_gteq(a0)
 }
+
+fn f39(a0: i32, a1: libcc2rs::StrongOrdering) -> bool {
+    libcc2rs::is_gt(a1)
+}
+
+fn f40(a0: i32, a1: libcc2rs::StrongOrdering) -> bool {
+    libcc2rs::is_lt(a1)
+}
+
+fn f41(a0: i32, a1: libcc2rs::StrongOrdering) -> bool {
+    libcc2rs::is_gteq(a1)
+}
+
+fn f42(a0: i32, a1: libcc2rs::StrongOrdering) -> bool {
+    libcc2rs::is_lteq(a1)
+}
+
+fn f43(a0: i32, a1: libcc2rs::WeakOrdering) -> bool {
+    libcc2rs::is_gt(a1)
+}
+
+fn f44(a0: i32, a1: libcc2rs::WeakOrdering) -> bool {
+    libcc2rs::is_lt(a1)
+}
+
+fn f45(a0: i32, a1: libcc2rs::WeakOrdering) -> bool {
+    libcc2rs::is_gteq(a1)
+}
+
+fn f46(a0: i32, a1: libcc2rs::WeakOrdering) -> bool {
+    libcc2rs::is_lteq(a1)
+}
+
+fn f47(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
+    libcc2rs::is_gt(a1)
+}
+
+fn f48(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
+    libcc2rs::is_lt(a1)
+}
+
+fn f49(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
+    libcc2rs::is_gteq(a1)
+}
+
+fn f50(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
+    libcc2rs::is_lteq(a1)
+}

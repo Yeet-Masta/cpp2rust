@@ -193,3 +193,11 @@ std::string &f75(std::string &s, std::size_t pos, const char *t) {
 }
 
 void f76(std::string &s, std::size_t n) { return s.reserve(n); }
+
+std::string::const_iterator f84(const std::string &s) { return s.begin(); }
+
+std::string::const_iterator f85(const std::string &s) { return s.end(); }
+
+std::string::const_iterator f86(const std::string &s) { return s.cbegin(); }
+
+std::string::const_iterator f87(const std::string &s) { return s.cend(); }

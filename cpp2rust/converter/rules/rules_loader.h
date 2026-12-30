@@ -58,8 +58,13 @@ public:
                     clang::Token &tok) override;
 
 private:
+  // Enters the library files that haven't been, if any.
+  bool EnterLibraryFiles(clang::Preprocessor &PP, clang::SourceLocation loc,
+                         const std::set<size_t> &files);
+
   clang::CompilerInstance &CI_;
   Model model_;
+  std::set<size_t> library_files_;
   std::unordered_set<std::string> keys_;
   std::unordered_set<std::string> loaded_rules_;
   std::unordered_set<std::string> loaded_requirements_;

@@ -50,11 +50,11 @@ fn main_0() -> i32 {
                 return 1;
             }
             return (({
-                (*self_.upgrade().deref())
+                ({ (*self_.upgrade().deref()).clone() })
                     .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
                     .call(LvalueRef::bind((self_).clone()), (n - 1))
             }) + ({
-                (*self_.upgrade().deref())
+                ({ (*self_.upgrade().deref()).clone() })
                     .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
                     .call(LvalueRef::bind((self_).clone()), (n - 2))
             }));
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
             }
             depth.with_mut(|__v| __v.postfix_inc());
             ({
-                (*self_.upgrade().deref())
+                ({ (*self_.upgrade().deref()).clone() })
                     .spec::<fn(LvalueRef<Const<FnPtr<Generic>>>, i32)>(0)
                     .call(LvalueRef::bind((self_).clone()), (n - 1))
             });

@@ -594,9 +594,9 @@ fn main_0() -> i32 {
     let _dtor_chained = DestroyGuard::new(&chained);
     {
         {
-            ({
+            {
                 (*chained.borrow_mut()) = ({ (*target.borrow()).clone() });
-            });
+            };
             {
                 let __s = (Ptr::<i8>::from_string_literal(b"bc"))
                     .with_slice((2_usize), |__s| __s.to_vec());
@@ -619,9 +619,9 @@ fn main_0() -> i32 {
         })
     );
     {
-        ({
+        {
             (*chained.borrow_mut()) = { (*once.borrow_mut()).take_chars() };
-        });
+        };
         {
             let __s =
                 (Ptr::<i8>::from_string_literal(b"!")).with_slice((1_usize), |__s| __s.to_vec());

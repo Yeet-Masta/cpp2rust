@@ -26,7 +26,7 @@ pub fn __invoke_1(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({ (*f.upgrade().deref()).__base.call((args.read())) });
+        ({ ({ ((*f.upgrade().deref()).__base).clone() }).call((args.read())) });
         return;
     }
 }
@@ -35,7 +35,7 @@ pub fn __invoke_2(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<i32>) {
     let args = args.as_pointer();
     {
         ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<i32>)>(0)
                 .call(LvalueRef::bind((args).clone()))
         });
@@ -49,7 +49,7 @@ pub fn __invoke_3(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({ (*f.upgrade().deref()).__base.call((args.read())) });
+        ({ ({ ((*f.upgrade().deref()).__base).clone() }).call((args.read())) });
         return;
     }
 }
@@ -63,7 +63,7 @@ pub fn __invoke_4(
     let args_2 = args_2.as_pointer();
     {
         return ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<Const<Circle>>, LvalueRef<Const<Circle>>) -> i32>(0)
                 .call(
                     LvalueRef::bind((args_1).clone()),
@@ -93,7 +93,7 @@ pub fn __invoke_6(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({ (*f.upgrade().deref()).__base_2.call((args.read())) });
+        ({ ({ ((*f.upgrade().deref()).__base_2).clone() }).call((args.read())) });
         return;
     }
 }
@@ -104,11 +104,7 @@ pub fn __invoke_7(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({
-            (*f.upgrade().deref())
-                .__base_1
-                .call(LvalueRef::bind((args).clone()))
-        });
+        ({ ({ ((*f.upgrade().deref()).__base_1).clone() }).call(LvalueRef::bind((args).clone())) });
         return;
     }
 }
@@ -117,7 +113,7 @@ pub fn __invoke_8(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<f64>) {
     let args = args.as_pointer();
     {
         ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<f64>)>(1)
                 .call(LvalueRef::bind((args).clone()))
         });
@@ -129,7 +125,7 @@ pub fn __invoke_9(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<Vec<i8>>) {
     let args = args.as_pointer();
     {
         ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<Vec<i8>>)>(2)
                 .call(LvalueRef::bind((args).clone()))
         });
@@ -143,7 +139,7 @@ pub fn __invoke_10(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({ (*f.upgrade().deref()).__base_2.call((args.read())) });
+        ({ ({ ((*f.upgrade().deref()).__base_2).clone() }).call((args.read())) });
         return;
     }
 }
@@ -154,11 +150,7 @@ pub fn __invoke_11(
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({
-            (*f.upgrade().deref())
-                .__base_1
-                .call(LvalueRef::bind((args).clone()))
-        });
+        ({ ({ ((*f.upgrade().deref()).__base_1).clone() }).call(LvalueRef::bind((args).clone())) });
         return;
     }
 }
@@ -172,7 +164,7 @@ pub fn __invoke_12(
     let args_2 = args_2.as_pointer();
     {
         return ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<Const<Sq>>, LvalueRef<Const<Sq>>) -> i32>(1)
                 .call(
                     LvalueRef::bind((args_1).clone()),
@@ -192,7 +184,7 @@ pub fn __invoke_13(
     let args_2 = args_2.as_pointer();
     {
         return ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<Const<Sq>>, LvalueRef<Const<Circle>>) -> i32>(2)
                 .call(
                     LvalueRef::bind((args_1).clone()),
@@ -212,7 +204,7 @@ pub fn __invoke_14(
     let args_2 = args_2.as_pointer();
     {
         return ({
-            (*f.upgrade().deref())
+            ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<Const<Circle>>, LvalueRef<Const<Sq>>) -> i32>(3)
                 .call(
                     LvalueRef::bind((args_1).clone()),

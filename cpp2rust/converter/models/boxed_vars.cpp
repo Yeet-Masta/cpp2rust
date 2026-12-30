@@ -150,6 +150,10 @@ public:
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
       return true;
     }
+    if (!ForEachHiddenSpecialization(
+            decl, [&](clang::Decl *spec) { return TraverseDecl(spec); })) {
+      return false;
+    }
     return RecursiveASTVisitor::TraverseDecl(decl);
   }
 

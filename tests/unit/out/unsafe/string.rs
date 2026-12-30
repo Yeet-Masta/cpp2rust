@@ -617,9 +617,9 @@ unsafe fn main_0() -> i32 {
     let _dtor_chained = DestroyGuard::new(&raw mut chained);
     {
         {
-            ({
+            {
                 chained = ((target).clone());
-            });
+            };
             {
                 (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {
                     let mut v = ::std::slice::from_raw_parts((c"bc".as_ptr()), (2_usize)).to_vec();
@@ -652,9 +652,9 @@ unsafe fn main_0() -> i32 {
         }))
     );
     {
-        ({
+        {
             chained = std::mem::replace((&mut once), vec![0]);
-        });
+        };
         {
             (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {
                 let mut v = ::std::slice::from_raw_parts((c"!".as_ptr()), (1_usize)).to_vec();
