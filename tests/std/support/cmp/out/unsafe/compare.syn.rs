@@ -13,28 +13,34 @@ pub unsafe fn test_0() {
     let mut greater: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_GREATER);
     let mut unordered: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_UNORDERED);
     assert!(
-        (((libcc2rs::is_eq((equivalent))) && (!(libcc2rs::is_eq((less)))))
+        ((libcc2rs::is_eq((equivalent)))
+            && (!(libcc2rs::is_eq((less))))
             && (!(libcc2rs::is_eq((unordered)))))
     );
     assert!(
-        (((libcc2rs::is_neq((less))) && (libcc2rs::is_neq((unordered))))
+        ((libcc2rs::is_neq((less)))
+            && (libcc2rs::is_neq((unordered)))
             && (!(libcc2rs::is_neq((equivalent)))))
     );
     assert!(
-        (((libcc2rs::is_lt((less))) && (!(libcc2rs::is_lt((equivalent)))))
+        ((libcc2rs::is_lt((less)))
+            && (!(libcc2rs::is_lt((equivalent))))
             && (!(libcc2rs::is_lt((unordered)))))
     );
     assert!(
-        (((libcc2rs::is_lteq((less))) && (libcc2rs::is_lteq((equivalent))))
+        ((libcc2rs::is_lteq((less)))
+            && (libcc2rs::is_lteq((equivalent)))
             && (!(libcc2rs::is_lteq((greater)))))
     );
     assert!((!(libcc2rs::is_lteq((unordered)))));
     assert!(
-        (((libcc2rs::is_gt((greater))) && (!(libcc2rs::is_gt((equivalent)))))
+        ((libcc2rs::is_gt((greater)))
+            && (!(libcc2rs::is_gt((equivalent))))
             && (!(libcc2rs::is_gt((unordered)))))
     );
     assert!(
-        (((libcc2rs::is_gteq((greater))) && (libcc2rs::is_gteq((equivalent))))
+        ((libcc2rs::is_gteq((greater)))
+            && (libcc2rs::is_gteq((equivalent)))
             && (!(libcc2rs::is_gteq((less)))))
     );
     assert!((!(libcc2rs::is_gteq((unordered)))));

@@ -111,13 +111,13 @@ pub fn test_1() {
         .bind_parameter_object(),)
     ));
     assert!(
-        (((LessThanComparable::is_less(
+        ((LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (!(LessThanComparable::is_less(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        )))) && (LessThanComparable::is_less(
+        ))) && (LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (c.as_pointer()).bind_lvalue_const()
         )))
@@ -132,25 +132,25 @@ pub fn test_1() {
         ))))
     );
     assert!(
-        (((LessEqualComparable::is_less_equal(
+        ((LessEqualComparable::is_less_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (LessEqualComparable::is_less_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))) && (!(LessEqualComparable::is_less_equal(
+        )) && (!(LessEqualComparable::is_less_equal(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         ))))
     );
     assert!(
-        (((GreaterEqualComparable::is_greater_equal(
+        ((GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (GreaterEqualComparable::is_greater_equal(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))) && (!(GreaterEqualComparable::is_greater_equal(
+        )) && (!(GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))))
@@ -182,16 +182,16 @@ pub fn test_2() {
         .bind_parameter_object(),)
     ));
     assert!(
-        ((((LessThanComparable::is_less(
+        ((LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (GreaterThanComparable::is_greater(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))) && (LessEqualComparable::is_less_equal(
+        )) && (LessEqualComparable::is_less_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))) && (!(GreaterEqualComparable::is_greater_equal(
+        )) && (!(GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))))

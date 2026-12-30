@@ -1,7 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{AnyPtr, FdRegistry, FnPtr, Ptr, cpp2rust_errno, register_exit_handler};
+use crate::{
+    AnyPtr, FdRegistry, FnPtr, Ptr, cpp2rust_errno, cpp2rust_errno_unsafe, register_exit_handler,
+};
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::ExitStatusExt;
 
@@ -100,120 +102,34 @@ pub fn c_strtoul(s: Ptr<i8>, end: Ptr<Ptr<i8>>, base: i32) -> u64 {
     }
 }
 
-// The number at the start of a string, without the whitespace before it, and
-// the length of its text, or 0 if there is none.
-fn parse_float(bytes: &[u8]) -> (f64, usize) {
-    let at = |i: usize| bytes.get(i).copied().unwrap_or(0);
-    let negative = at(0) == b'-';
-    let start = usize::from(matches!(at(0), b'+' | b'-'));
-    let signed = |value: f64| if negative { -value } else { value };
-    let has = |word: &str| {
-        let end = start + word.len();
-        bytes.len() >= end && bytes[start..end].eq_ignore_ascii_case(word.as_bytes())
-    };
-    for (word, value) in [
-        ("infinity", f64::INFINITY),
-        ("inf", f64::INFINITY),
-        ("nan", f64::NAN),
-    ] {
-        if has(word) {
-            return (signed(value), start + word.len());
-        }
-    }
-
-    let radix = if has("0x") && (at(start + 2).is_ascii_hexdigit() || at(start + 2) == b'.') {
-        16
-    } else {
-        10
-    };
-    let first = start + if radix == 16 { 2 } else { 0 };
-    let mut end = first;
-    let mut digits = 0;
-    let mut point = None;
-    loop {
-        let c = at(end);
-        if char::from(c).is_digit(radix) {
-            digits += 1;
-        } else if c == b'.' && point.is_none() {
-            point = Some(end);
-        } else {
-            break;
-        }
-        end += 1;
-    }
-    if digits == 0 {
-        return if radix == 16 {
-            (signed(0.0), start + 1)
-        } else {
-            (0.0, 0)
-        };
-    }
-    let mantissa_end = end;
-    let mut exponent = 0_i64;
-    if at(end).eq_ignore_ascii_case(if radix == 16 { &b'p' } else { &b'e' }) {
-        let sign = usize::from(matches!(at(end + 1), b'+' | b'-'));
-        let mut next = end + 1 + sign;
-        if at(next).is_ascii_digit() {
-            while at(next).is_ascii_digit() {
-                exponent = (exponent * 10 + i64::from(at(next) - b'0')).min(1_000_000);
-                next += 1;
+macro_rules! parse_numbers {
+    ($($name:ident $function:ident $type:ty;)*) => {$(
+        pub fn $name(s: Ptr<i8>, end: Ptr<Ptr<i8>>) -> $type {
+            let (value, len, error) = s.with_c_bytes(|bytes| {
+                let text = std::ffi::CString::new(bytes).expect("no zero is in a C string");
+                let mut end = std::ptr::null_mut();
+                // SAFETY: text ends with a zero, and end points into it.
+                unsafe {
+                    *cpp2rust_errno_unsafe() = 0;
+                    let value = libc::$function(text.as_ptr(), &raw mut end);
+                    let len = end.offset_from(text.as_ptr());
+                    (value, len, *cpp2rust_errno_unsafe())
+                }
+            });
+            if !end.is_null() {
+                end.write(s.offset(len));
             }
-            if at(end + 1) == b'-' {
-                exponent = -exponent;
+            if error != 0 {
+                cpp2rust_errno().write(error);
             }
-            end = next;
+            value
         }
-    }
-    if radix == 10 {
-        let text = std::str::from_utf8(&bytes[start..end]).expect("digits are ASCII");
-        return (signed(text.parse().expect("a number was parsed")), end);
-    }
-    // The bits after the most significant ones only affect the rounding.
-    let mut mantissa = 0_u64;
-    for i in first..mantissa_end {
-        let Some(digit) = char::from(at(i)).to_digit(16) else {
-            continue;
-        };
-        if mantissa >> 58 == 0 {
-            mantissa = mantissa << 4 | u64::from(digit);
-        } else {
-            mantissa |= u64::from(digit != 0);
-            exponent += 4;
-        }
-        if point.is_some_and(|point| i > point) {
-            exponent -= 4;
-        }
-    }
-    let mut value = mantissa as f64;
-    while exponent > 0 && value.is_finite() && value != 0.0 {
-        let step = exponent.min(1000);
-        value *= 2_f64.powi(step as i32);
-        exponent -= step;
-    }
-    while exponent < 0 && value != 0.0 {
-        let step = (-exponent).min(1000);
-        value *= 2_f64.powi(-step as i32);
-        exponent += step;
-    }
-    (signed(value), end)
+    )*};
 }
 
-pub fn c_strtod(s: Ptr<i8>, end: Ptr<Ptr<i8>>) -> f64 {
-    let bytes = s.to_c_u8_bytes();
-    let blank = bytes
-        .iter()
-        .take_while(|c| c.is_ascii_whitespace() || **c == 0x0b)
-        .count();
-    let (value, len) = parse_float(&bytes[blank..]);
-    let used = if len == 0 { 0 } else { blank + len };
-    if !end.is_null() {
-        end.write(s.offset(used as isize));
-    }
-    let text = &bytes[blank..blank + len];
-    if value.is_infinite() && text.iter().any(u8::is_ascii_digit) {
-        cpp2rust_errno().write(libc::ERANGE);
-    }
-    value
+parse_numbers! {
+    c_strtod strtod f64;
+    c_strtof strtof f32;
 }
 
 macro_rules! random_numbers {
@@ -369,16 +285,18 @@ mod tests {
 
     #[test]
     fn floats() {
-        assert_eq!(parse_float(b"1.5e3x"), (1500.0, 5));
-        assert_eq!(parse_float(b"-.5"), (-0.5, 3));
-        assert_eq!(parse_float(b"3e"), (3.0, 1));
-        assert_eq!(parse_float(b"3e+"), (3.0, 1));
-        assert_eq!(parse_float(b"."), (0.0, 0));
-        assert_eq!(parse_float(b"x"), (0.0, 0));
-        assert_eq!(parse_float(b"0x1.8p1"), (3.0, 7));
-        assert_eq!(parse_float(b"0xff"), (255.0, 4));
-        assert_eq!(parse_float(b"0xg"), (0.0, 1));
-        assert_eq!(parse_float(b"-INFinite"), (f64::NEG_INFINITY, 4));
-        assert_eq!(parse_float(b"1e999"), (f64::INFINITY, 5));
+        let parse = |text: &'static [u8]| {
+            let s = Ptr::<u8>::from_string_literal(text).reinterpret_cast::<i8>();
+            let end = std::rc::Rc::new(std::cell::RefCell::new(Ptr::null()));
+            let value = c_strtod(s.clone(), crate::AsPointer::as_pointer(&end));
+            (value, end.take() - s)
+        };
+        assert_eq!(parse(b" 1.5e3x\0"), (1500.0, 6));
+        assert_eq!(parse(b"3e+\0"), (3.0, 1));
+        assert_eq!(parse(b".\0"), (0.0, 0));
+        assert_eq!(parse(b"0x1.8p1\0"), (3.0, 7));
+        cpp2rust_errno().write(0);
+        assert_eq!(parse(b"1e-999\0"), (0.0, 6));
+        assert_eq!(cpp2rust_errno().read(), libc::ERANGE);
     }
 }

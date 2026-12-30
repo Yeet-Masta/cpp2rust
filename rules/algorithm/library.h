@@ -1212,6 +1212,14 @@ template <class It, class Compare> void sort(It first, It last, Compare comp) {
   std::stable_sort(first, last, comp);
 }
 
+// The rule calls a function with one type. A generic lambda has many.
+template <class It, class Compare>
+void stable_sort_generic(It first, It last, Compare comp) {
+  typedef typename std::iterator_traits<It>::value_type T;
+  std::stable_sort(first, last, [&comp](const T &a, const T &b) -> bool {
+    return comp(a, b);
+  });
+}
 template <class It> void stable_sort(It first, It last) {
   std::sort(first, last);
 }

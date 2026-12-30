@@ -112,7 +112,8 @@ fn main_0() -> i32 {
     assert!((({ consume_3(LvalueRef::bind(cookie.as_pointer()),) }) == 23));
     assert!(
         ({
-            (((*data.borrow())[(0) as usize] == 22) && ((*data.borrow())[(1) as usize] == 22))
+            ((*data.borrow())[(0) as usize] == 22)
+                && ((*data.borrow())[(1) as usize] == 22)
                 && ((*data.borrow())[(3) as usize] == 8)
         })
     );

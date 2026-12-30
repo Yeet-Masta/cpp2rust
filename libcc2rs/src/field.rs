@@ -182,6 +182,23 @@ pub trait FieldPtr<S: Record> {
         self.record_ptr().field_ptr(get, get_mut, offset)
     }
 
+    // A pointer to a field that has the address and the type of another one.
+    #[inline]
+    fn overlapped_field_ptr<T, G, M>(
+        &self,
+        get: G,
+        get_mut: M,
+        offset: fn(&S::Offsets) -> usize,
+    ) -> Ptr<T>
+    where
+        T: ByteRepr,
+        G: Fn(&S) -> &T + Copy + 'static,
+        M: Fn(&mut S) -> &mut T + Copy + 'static,
+    {
+        self.record_ptr()
+            .overlapped_field_ptr_at(get, get_mut, offset(&S::OFFSETS))
+    }
+
     // A pointer to the first element of the array field. If the struct is
     // reinterpreted memory, the pointer points into that memory, and can go
     // past the end of the array.
@@ -303,6 +320,45 @@ impl<S: Record> Ptr<S> {
         };
         Ptr {
             offset: start.wrapping_add(offset),
+            kind: PtrKind::Field(root, 0, FieldShape::Single),
+        }
+    }
+}
+
+impl<S: Record> Ptr<S> {
+    // The field is reached through the struct, as its offset and its type may
+    // be those of another one.
+    fn overlapped_field_ptr_at<T, G, M>(&self, get: G, get_mut: M, offset: usize) -> Ptr<T>
+    where
+        T: ByteRepr,
+        G: Fn(&S) -> &T + Copy + 'static,
+        M: Fn(&mut S) -> &mut T + Copy + 'static,
+    {
+        let base = match &self.kind {
+            PtrKind::Null => null_deref(),
+            PtrKind::Field(..) | PtrKind::Nested(_) => self.clone(),
+            PtrKind::StackSingle(w) | PtrKind::HeapSingle(w) => self.in_root(w.clone()),
+            PtrKind::StackArray(w) | PtrKind::HeapArray(w) => self.in_root(w.clone()),
+            PtrKind::StackVec(w) | PtrKind::HeapVec(w) => self.in_root(w.clone()),
+            PtrKind::Reinterpreted(_) | PtrKind::Address(_) => {
+                return self.field_ptr_at(get, get_mut, offset);
+            }
+        };
+        Ptr {
+            offset: 0,
+            kind: PtrKind::Nested(Rc::new(FieldOf::<S, [T], _, _>::new(
+                base,
+                move |s| std::slice::from_ref(get(s)),
+                move |s| std::slice::from_mut(get_mut(s)),
+                offset,
+            ))),
+        }
+    }
+
+    // The pointer, as one to an object at an offset of its allocation.
+    fn in_root(&self, root: Weak<dyn Root>) -> Self {
+        Ptr {
+            offset: self.offset.wrapping_mul(S::byte_size()),
             kind: PtrKind::Field(root, 0, FieldShape::Single),
         }
     }
@@ -719,6 +775,16 @@ macro_rules! field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
         ($base).field_ptr(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
+    }};
+}
+
+// A pointer to field `field`, which may have the address of another field with
+// the same type: a [[no_unique_address]] lambda without captures.
+#[macro_export]
+macro_rules! overlapped_field_ptr {
+    ($base:expr, $field:ident) => {{
+        use $crate::FieldPtr as _;
+        ($base).overlapped_field_ptr(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
     }};
 }
 

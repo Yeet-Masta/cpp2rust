@@ -732,19 +732,19 @@ fn main_0() -> i32 {
     {
         let p: Value<Box<[Ptr<Shape>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
             ({
-                let __p = Ptr::alloc(<Sq>::zero_init());
+                let __p = Ptr::alloc(<Sq as ZeroInitialization>::zero_init());
                 Sq::constructor_1(__p.clone(), 2_f64);
                 __p
             })
             .map_non_null(|__p| field_ptr!(__p, __base)),
             ({
-                let __p = Ptr::alloc(<Cube>::zero_init());
+                let __p = Ptr::alloc(<Cube as ZeroInitialization>::zero_init());
                 Cube::constructor_1(__p.clone(), 3_f64);
                 __p
             })
             .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
             ({
-                let __p = Ptr::alloc(<Both>::zero_init());
+                let __p = Ptr::alloc(<Both as ZeroInitialization>::zero_init());
                 Both::constructor_1(__p.clone());
                 __p
             })
@@ -889,14 +889,14 @@ fn main_0() -> i32 {
                         (&mut v),
                         ((if ((i % 2) != 0) {
                             ({
-                                let __p = Ptr::alloc(<Cube>::zero_init());
+                                let __p = Ptr::alloc(<Cube as ZeroInitialization>::zero_init());
                                 Cube::constructor_1(__p.clone(), (i as f64));
                                 __p
                             })
                             .map_non_null(|__p| field_ptr!(__p, __base))
                         } else {
                             {
-                                let __p = Ptr::alloc(<Sq>::zero_init());
+                                let __p = Ptr::alloc(<Sq as ZeroInitialization>::zero_init());
                                 Sq::constructor_1(__p.clone(), (i as f64));
                                 __p
                             }
@@ -960,7 +960,7 @@ fn main_0() -> i32 {
     printf!(b"\n");
     {
         let mut p: Ptr<Printer> = ({
-            let __p = Ptr::alloc(<Both>::zero_init());
+            let __p = Ptr::alloc(<Both as ZeroInitialization>::zero_init());
             Both::constructor_1(__p.clone());
             __p
         })

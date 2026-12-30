@@ -43,7 +43,9 @@ unsafe fn main_0() -> i32 {
         (__tmp_0)
     };
     assert!(
-        ((((((*p).x) == (1)) && (((*p).in_.a as i32) == (2))) && (((*p).in_.b as i32) == (3)))
+        ((((*p).x) == (1))
+            && (((*p).in_.a as i32) == (2))
+            && (((*p).in_.b as i32) == (3))
             && (((*p).z) == (4)))
     );
     let mut n: In = In { a: 5_i16, b: 6_i16 };
@@ -56,7 +58,9 @@ unsafe fn main_0() -> i32 {
         (__tmp_2)
     };
     assert!(
-        ((((((*p).x) == (1)) && (((*p).in_.a as i32) == (5))) && (((*p).in_.b as i32) == (6)))
+        ((((*p).x) == (1))
+            && (((*p).in_.a as i32) == (5))
+            && (((*p).in_.b as i32) == (6))
             && (((*p).z) == (4)))
     );
     let mut bz: *mut u8 = ((&mut (*p).z as *mut i32) as *mut u8);

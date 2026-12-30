@@ -134,8 +134,8 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0)))
         );
         b.data[(0) as usize] = 100;
@@ -154,12 +154,14 @@ unsafe fn main_0() -> i32 {
         );
         assign!(d = b);
         assert!(
-            ((((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
+            (((d.size) == (4))
+                && ((d.data[(0) as usize]) == (100))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)))
         );
         assign!(d = RvalueRef(c));
         assert!(
-            ((((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
+            (((d.data[(0) as usize]) == (0))
+                && ((c.size) == (0))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3)))
         );
         ({

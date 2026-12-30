@@ -155,8 +155,9 @@ unsafe fn main_0() -> i32 {
     let mut code: [u32; 4] = [0_u32; 4];
     lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
     assert!(
-        (((((code[(0) as usize]) == (2_u32)) && ((code[(1) as usize]) == (0_u32)))
-            && ((code[(2) as usize]) == (1_u32)))
+        (((code[(0) as usize]) == (2_u32))
+            && ((code[(1) as usize]) == (0_u32))
+            && ((code[(2) as usize]) == (1_u32))
             && ((code[(3) as usize]) == (0_u32)))
     );
     object!(v, (CxxVector<i32>), |v| Constructor::construct(

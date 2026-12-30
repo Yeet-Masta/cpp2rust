@@ -303,7 +303,7 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     let mut p: Ptr<Y> = {
-        let __p = Ptr::alloc(<Y>::zero_init());
+        let __p = Ptr::alloc(<Y as ZeroInitialization>::zero_init());
         Y::constructor_1(__p.clone());
         __p
     };

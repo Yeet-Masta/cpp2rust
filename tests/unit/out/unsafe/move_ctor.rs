@@ -205,7 +205,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        (((((*(nv).element((0_usize))).v) == (4)) && (((*(nv).element((0_usize))).moves) == (1)))
+        ((((*(nv).element((0_usize))).v) == (4))
+            && (((*(nv).element((0_usize))).moves) == (1))
             && (((*(nv).element((0_usize))).copies) == (0)))
     );
     return 0;

@@ -42,8 +42,8 @@ pub fn run_1(mut h: Ptr<S>) {
     );
     assert!(
         ({
-            ((((*h.upgrade().deref()).v).size() == 2_usize)
-                && ((({ ((*h.upgrade().deref()).v).element((0_usize)) }).read()) == 7))
+            (((*h.upgrade().deref()).v).size() == 2_usize)
+                && ((({ ((*h.upgrade().deref()).v).element((0_usize)) }).read()) == 7)
                 && ((({ ((*h.upgrade().deref()).v).element((1_usize)) }).read()) == 1)
         })
     );
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
     (*local.borrow_mut()).tag = 7;
     ({ run_1((local.as_pointer())) });
     let mut heap: Ptr<S> = {
-        let __p = Ptr::alloc(<S>::zero_init());
+        let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
         S::constructor_1(__p.clone());
         __p
     };

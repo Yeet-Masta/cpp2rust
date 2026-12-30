@@ -29,6 +29,9 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsi
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { type DifferenceType = isize ; type ValueType = (u64, u64) ; type Pointer = *const (u64, u64) ; type Reference = LvalueRef<Const<(u64, u64) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+pub unsafe fn end_0(arr_: *const [u64; 4]) -> *const u64 {
+    return (*arr_).as_ptr().offset((4_u64) as isize);
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -213,7 +216,7 @@ impl Downcast<std___cpp2rust_tree_node_std_pair_const_unsigned_long__unsigned_lo
         ) as *mut std___cpp2rust_tree_node_std_pair_const_unsigned_long__unsigned_long__)
     }
 }
-pub unsafe fn __cpp2rust_tree_next_0(
+pub unsafe fn __cpp2rust_tree_next_1(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if !(((*link).right).is_null()) {
@@ -234,7 +237,7 @@ pub unsafe fn __cpp2rust_tree_next_0(
         link
     };
 }
-pub unsafe fn __cpp2rust_tree_previous_1(
+pub unsafe fn __cpp2rust_tree_previous_2(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if ((*link).red) && ((((*link).parent).is_null()) || (((*(*link).parent).parent) == (link))) {
@@ -254,7 +257,7 @@ pub unsafe fn __cpp2rust_tree_previous_1(
     }
     return parent;
 }
-pub unsafe fn __cpp2rust_tree_replace_2(
+pub unsafe fn __cpp2rust_tree_replace_3(
     mut header: *mut std___cpp2rust_tree_link,
     mut from: *mut std___cpp2rust_tree_link,
     mut to: *mut std___cpp2rust_tree_link,
@@ -271,7 +274,7 @@ pub unsafe fn __cpp2rust_tree_replace_2(
         (*to).parent = parent;
     }
 }
-pub unsafe fn __cpp2rust_tree_rotate_left_3(
+pub unsafe fn __cpp2rust_tree_rotate_left_4(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -280,11 +283,11 @@ pub unsafe fn __cpp2rust_tree_rotate_left_3(
     if !(((*up).left).is_null()) {
         (*(*up).left).parent = link;
     }
-    __cpp2rust_tree_replace_2(header, link, up);
+    __cpp2rust_tree_replace_3(header, link, up);
     (*up).left = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_rotate_right_4(
+pub unsafe fn __cpp2rust_tree_rotate_right_5(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -293,11 +296,11 @@ pub unsafe fn __cpp2rust_tree_rotate_right_4(
     if !(((*up).right).is_null()) {
         (*(*up).right).parent = link;
     }
-    __cpp2rust_tree_replace_2(header, link, up);
+    __cpp2rust_tree_replace_3(header, link, up);
     (*up).right = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_insert_5(
+pub unsafe fn __cpp2rust_tree_insert_6(
     mut header: *mut std___cpp2rust_tree_link,
     mut parent: *mut std___cpp2rust_tree_link,
     mut left: bool,
@@ -340,22 +343,22 @@ pub unsafe fn __cpp2rust_tree_insert_5(
         }
         if parent_left {
             if ((link) == ((*parent).right)) {
-                __cpp2rust_tree_rotate_left_3(header, parent);
+                __cpp2rust_tree_rotate_left_4(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_right_4(header, grandparent);
+            __cpp2rust_tree_rotate_right_5(header, grandparent);
         } else {
             if ((link) == ((*parent).left)) {
-                __cpp2rust_tree_rotate_right_4(header, parent);
+                __cpp2rust_tree_rotate_right_5(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_left_3(header, grandparent);
+            __cpp2rust_tree_rotate_left_4(header, grandparent);
         }
     }
     (*(*header).parent).red = false;
@@ -402,7 +405,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_>
     {
         let this = (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ );
-        (*this).__link_ = __cpp2rust_tree_next_0((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_1((*this).__link_);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_7(
@@ -411,7 +414,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___
     ) -> std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ {
         let this = (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ );
         let mut old : std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ = ( * this ) ;
-        (*this).__link_ = __cpp2rust_tree_next_0((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_1((*this).__link_);
         return old;
     }
 }
@@ -451,7 +454,7 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<(u64, u64)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub unsafe fn operator_ne_6(
+pub unsafe fn operator_ne_7(
     a: LvalueRef<
         Const<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_>,
     >,
@@ -506,12 +509,12 @@ link = if left { ( * link ) . left } else { ( * link ) . right } ;
 ;
 ;
 if left { if ( ( parent ) == ( ( * ( * this ) . header_ ) . left ) ) { return parent ;
-} previous = __cpp2rust_tree_previous_1 ( parent , ) ;
+} previous = __cpp2rust_tree_previous_2 ( parent , ) ;
 } return if std_less_unsigned_long_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_::__key ( ( previous ) .cast_const() , ) ).as_ptr() as *const u64 ) ) , LvalueRef ::bind ( key ) , ) { parent } else { std::ptr::null_mut() } ;
 } unsafe fn __attach ( this: LvalueRef<Self> , mut parent : *mut std___cpp2rust_tree_link , mut node : *mut std___cpp2rust_tree_node_std_pair_const_unsigned_long__unsigned_long__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ ); let mut left : bool = ( ( ( parent ) == ( ( * this ) . header_ ) ) ) || ( std_less_unsigned_long_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_unsigned_long__unsigned_long_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const u64 ) ) , LvalueRef ::bind ( ((std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_::__key ( ( parent ) .cast_const() , ) ).as_ptr() as *const u64 ) ) , ) ) ;
 ;
 ;
-__cpp2rust_tree_insert_5 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
+__cpp2rust_tree_insert_6 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) ) ;
 __v } ;
@@ -833,7 +836,7 @@ impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_7(
+pub unsafe fn make_unique_8(
     __return: *mut std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__,
     mut size: usize,
 ) {
@@ -843,16 +846,16 @@ pub unsafe fn make_unique_7(
     );
     return;
 }
-pub unsafe fn add_sizes_8(mut a: usize, mut b: usize) -> usize {
+pub unsafe fn add_sizes_9(mut a: usize, mut b: usize) -> usize {
     return (a).wrapping_add(b);
 }
-pub unsafe fn take_ulong_9(mut x: u64) -> u64 {
+pub unsafe fn take_ulong_10(mut x: u64) -> u64 {
     return x;
 }
-pub unsafe fn sub_signed_10(mut a: isize, mut b: isize) -> isize {
+pub unsafe fn sub_signed_11(mut a: isize, mut b: isize) -> isize {
     return ((a) - (b));
 }
-pub unsafe fn size_t_in_rules_11() {
+pub unsafe fn size_t_in_rules_12() {
     let mut s: [usize; 2] = [1_usize, 2_usize];
     swap(
         ((&mut s[(0) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
@@ -944,7 +947,7 @@ pub unsafe fn size_t_in_rules_11() {
                     })
                 );
                 temporary!(__tmp_8 = std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: end_16 ( LvalueRef::bind(&raw mut m . __base ) , ) );
-                operator_ne_6(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_8))
+                operator_ne_7(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_8))
             })
         )
     };
@@ -967,11 +970,11 @@ pub unsafe fn size_t_in_rules_11() {
     ));
     AssignableFrom::assign_from((&mut p).bind_lvalue(), (&mut pi).bind_lvalue_const()).as_ptr();
     AssignableFrom::assign_from((&mut p).bind_lvalue(), (&mut (((7), (8)))).bind_rvalue()).as_ptr();
-    assert!((((((p).0) == (7_u64)) && (((p2).1) == (4_u64))) && (((p3).0) == (5_u64))));
+    assert!(((((p).0) == (7_u64)) && (((p2).1) == (4_u64)) && (((p3).0) == (5_u64))));
     object!(
         ua,
         (std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__),
-        |ua| make_unique_7(ua, 3_usize,)
+        |ua| make_unique_8(ua, 3_usize,)
     );
     ( * ((std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(&raw const ua ) , 1_usize , ) ).as_ptr() as *mut u64 ) ) = 4_u64 ;
     assert!((( ( ( * ((std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(&raw const ua ) , 1_usize , ) ).as_ptr() as *mut u64 ) ) ) == ( 4_u64 ) ) ));
@@ -1154,7 +1157,7 @@ pub unsafe fn size_t_in_rules_11() {
             ))
         )
     };
-    assert!((((((v3).size()) == (5_usize)) && ((big) >= (k))) && ((((pk).1) as usize) == (k))));
+    assert!(((((v3).size()) == (5_usize)) && ((big) >= (k)) && ((((pk).1) as usize) == (k))));
     object!(
         ci,
         (RandomAccessIterator<u64>),
@@ -1200,7 +1203,7 @@ unsafe fn main_0() -> i32 {
     );
     sz = (sz).wrapping_add(1_usize);
     assert!(((sz) == (21_usize)));
-    let mut fr: usize = add_sizes_8(
+    let mut fr: usize = add_sizes_9(
         ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
         (ul as usize),
     );
@@ -1209,7 +1212,7 @@ unsafe fn main_0() -> i32 {
             == (((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize) as usize)
                 .wrapping_add(10_usize)))
     );
-    let mut fr2: u64 = take_ulong_9((sz as u64));
+    let mut fr2: u64 = take_ulong_10((sz as u64));
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
         temporary!(__tmp_21: u64 = ZeroInitialization::zero_init());
@@ -1301,7 +1304,7 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(idx)]) == (2_usize)));
     let mut s1: isize = 5_isize;
     let mut s2: isize = 12_isize;
-    let mut sd: isize = sub_signed_10(s1, s2);
+    let mut sd: isize = sub_signed_11(s1, s2);
     assert!(((sd) == (-7_i32 as isize)));
     assert!(((sd) < (0_isize)));
     let mut l: i64 = 3_i64;
@@ -1401,7 +1404,7 @@ unsafe fn main_0() -> i32 {
     assert!((((pr).0) == (21_u64)));
     let sizes: [usize; 4] = [1_usize, 2_usize, 3_usize, 4_usize];
     let mut sizes_end: *const usize =
-        ((sizes).as_ptr().add((sizes).len()) as *const u64).cast::<usize>();
+        (end_0(&*(&raw const sizes).cast::<[u64; 4]>()) as *const u64).cast::<usize>();
     assert!(
         ((((sizes_end as usize)
             .wrapping_sub(sizes.as_ptr() as usize)
@@ -1417,7 +1420,7 @@ unsafe fn main_0() -> i32 {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 42;
     assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (42)));
     assert!(((u32::from_be((u32::to_be((7_u32))))) == (7_u32)));
-    size_t_in_rules_11();
+    size_t_in_rules_12();
     return 0;
 }
 impl Swappable

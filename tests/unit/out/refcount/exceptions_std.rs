@@ -351,7 +351,7 @@ impl std_function_void__int__ {
     ) -> Ptr<std___cpp2rust_callable_base_void__int_> {
         let f = f.as_pointer();
         {}
-        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ >::zero_init()); std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_::constructor_2(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_::constructor_2(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
 }
@@ -613,7 +613,7 @@ impl std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
     }
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_void__int_> {
         let this = this.const_cast();
-        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ >::zero_init()); std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_::constructor_1(__p.clone(), LvalueRef::bind(field_ptr!(this , f_) )) ;
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_::constructor_1(__p.clone(), LvalueRef::bind(field_ptr!(this , f_) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
     pub fn constructor_4(
@@ -1165,7 +1165,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -1189,7 +1189,7 @@ field!(this .with(|__s| __s . header_ .clone()) , left) .write( this .with(|__s|
 'loop_: while ! ( ( this .with(|__s| __s . header_ .clone()) .with(|__s| __s . right .clone()) .with(|__s| __s . right .clone()) ).is_null() ) { field!(this .with(|__s| __s . header_ .clone()) , right) .write( this .with(|__s| __s . header_ .clone()) .with(|__s| __s . right .clone()) .with(|__s| __s . right .clone()) ) ;
 } field!(this , size_) .write( other.with(|__s| __s . size_ ) ) ;
 } pub fn insert_37_const_struct_std_pair_const_int__int__ptr_0 ( this: LvalueRef<Self> , mut first : Ptr< (Value<i32>, Value<i32>) > , mut last : Ptr< (Value<i32>, Value<i32>) > , ) { let this = this.as_pointer(); 'loop_: while ({ (first ).clone() } != { (last ).clone() }) { { temporary!(__tmp_1: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: __insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: end_16 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind((first ).clone() )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind((first ).clone() )) ;
 __p } , ) } ) } ;
 first . prefix_inc () ;
 } } fn __lower_bound_71_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = this .with(|__s| __s . header_ .clone()) ;
@@ -1288,450 +1288,6 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         });
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_default_delete_G_ {}
-impl std_default_delete_G_ {
-    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<G>) {
-        let this = this.const_cast();
-        const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
-        {
-            let __p = p;
-            if !__p.is_null() {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-                __p.delete();
-            }
-        };
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___unique_ptr_data_G_ptr__std_default_delete_G___true_ {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub pointer_: Ptr<G>,
-}
-impl std___unique_ptr_data_G_ptr__std_default_delete_G___true_ {
-    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<G>) {
-        field!(this, pointer_).write((p).clone());
-    }
-    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<G>) {
-        let this = this.as_pointer();
-        let deleter: Value<std_default_delete_G_> =
-            Rc::new(RefCell::new(<std_default_delete_G_>::default()));
-        std_default_delete_G_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
-    }
-}
-impl std_unique_ptr_G__std_default_delete_G__ {
-    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<G>) {
-        std___unique_ptr_data_G_ptr__std_default_delete_G___true_::constructor_2(
-            field_ptr!(this, data_),
-            (p).clone(),
-        );
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_three_way_comparable]
-#[derive(CppRecord)]
-#[byte_size(8)]
-pub struct std_unique_ptr_G__std_default_delete_G__ {
-    #[offset(0)]
-    #[byte_size(8)]
-    data_: std___unique_ptr_data_G_ptr__std_default_delete_G___true_,
-}
-impl std_unique_ptr_G__std_default_delete_G__ {}
-impl Destructible for std_unique_ptr_G__std_default_delete_G__ {
-    fn destroy(this: LvalueRef<Self>) {
-        let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
-            ({
-                std___unique_ptr_data_G_ptr__std_default_delete_G___true_::__destroy(
-                    LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
-                )
-            });
-        }
-        field!(field!(this, data_), pointer_).write(Ptr::<G>::null());
-    }
-}
-pub fn make_unique_8(__return: Ptr<std_unique_ptr_G__std_default_delete_G__>, args: RvalueRef<G>) {
-    let args = args.as_pointer();
-    std_unique_ptr_G__std_default_delete_G__::constructor_3_1(__return.clone(), {
-        Ptr::alloc((*args.upgrade().deref()).clone())
-    });
-    return;
-}
-impl std_shared_ptr_G_ {
-    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<G>) {
-        field!(this, pointer_).write((p).clone());
-        field!(this, block_)
-            .write(({ std_shared_ptr_G_::__new_block_40_struct_G((p).clone(), FalseType) }));
-        ({
-            std_shared_ptr_G_::__share_this_44_struct_G(LvalueRef::bind(this.clone()), (p).clone())
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(CppRecord)]
-#[byte_size(16)]
-pub struct std_shared_ptr_G_ {
-    #[offset(0)]
-    #[byte_size(8)]
-    pointer_: Ptr<G>,
-    #[offset(8)]
-    #[byte_size(8)]
-    block_: Ptr<std___control_block>,
-}
-impl std_shared_ptr_G_ {
-    fn __new_block_40_struct_G(mut p: Ptr<G>, _a1: FalseType) -> Ptr<std___control_block> {
-        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
-        const _: () = assert!(true, "!is_void<U>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(U) > 0");;
-        match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p = Ptr::alloc(<std___pointer_block_G_>::zero_init());
-                    std___pointer_block_G_::constructor_1(__p.clone(), (p).clone());
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
-            ::libcc2rs::Flow::Next
-        }) {
-            Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
-            Err(__caught) => {
-                {
-                    let __p = p;
-                    if !__p.is_null() {
-                        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-                        __p.delete();
-                    }
-                };
-                ::libcc2rs::rethrow();
-            }
-            _ => unreachable!(),
-        };
-        panic!("ub: non-void function does not return a value")
-    }
-    fn __share_43_struct_G_struct_std_integral_constant__Bool__false_(
-        this: LvalueRef<Self>,
-        mut _a0: Ptr<G>,
-        _a1: FalseType,
-        mut _a2: i64,
-    ) {
-        let this = this.as_pointer();
-        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
-    }
-    fn __share_this_44_struct_G(this: LvalueRef<Self>, mut p: Ptr<G>) {
-        let this = this.as_pointer();
-        ({
-            std_shared_ptr_G_::__share_43_struct_G_struct_std_integral_constant__Bool__false_(
-                LvalueRef::bind(this.clone()),
-                (p).clone(),
-                FalseType,
-                0_i64,
-            )
-        });
-    }
-}
-impl Destructible for std_shared_ptr_G_ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
-    }
-}
-#[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
-#[memberwise(copy_assign)]
-#[byte_size(24)]
-pub struct std___control_block {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __vptr: VPtr<std___control_block_VTable>,
-    #[offset(8)]
-    pub uses: i64,
-    #[offset(16)]
-    pub weak_uses: i64,
-}
-pub struct std___control_block_VTable {
-    pub __type: TypeInfo,
-    pub __cast:
-        fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
-    pub __delete: fn(Ptr<std___control_block>),
-    pub dispose: fn(LvalueRef<std___control_block>),
-    pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
-}
-impl std___control_block {
-    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
-        __type: TypeInfo::of::<std___control_block>(c"St15__control_block"),
-        __cast: |__this, __type| {
-            let __p = __this;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
-            None
-        },
-        __delete: |_| pure_virtual_call(),
-        dispose: |__this| pure_virtual_call(),
-        deleter: |__this, __a0| {
-            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
-        },
-    };
-    pub fn dispose_virtual(this: LvalueRef<std___control_block>) {
-        let __f = this.as_pointer().with(|__s| __s.__vptr).get().dispose;
-        __f(this)
-    }
-    pub fn deleter_virtual(
-        this: LvalueRef<std___control_block>,
-        __a0: LvalueRef<Const<std_type_info>>,
-    ) -> AnyPtr {
-        let __f = this.as_pointer().with(|__s| __s.__vptr).get().deleter;
-        __f(this, __a0)
-    }
-}
-impl Polymorphic for std___control_block {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___control_block>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std___control_block {
-    fn delete_virtual(__p: Ptr<std___control_block>) {
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std___control_block {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
-        field!(this, uses).write(1_i64);
-        field!(this, weak_uses).write(1_i64);
-    }
-    pub fn deleter(this: LvalueRef<Self>, _a0: LvalueRef<Const<std_type_info>>) -> AnyPtr {
-        let this = this.as_pointer();
-        let _a0 = _a0.const_cast();
-        return AnyPtr::default();
-    }
-    pub fn acquire(mut block: Ptr<std___control_block>) {
-        if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) + 1_i64));
-        }
-    }
-    pub fn release(mut block: Ptr<std___control_block>) {
-        if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) - 1_i64));
-            if (block.with(|__s| __s.uses) == 0_i64) {
-                ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
-                ({ std___control_block::release_weak((block).clone()) });
-            }
-        }
-    }
-    pub fn acquire_weak(mut block: Ptr<std___control_block>) {
-        if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) + 1_i64));
-        }
-    }
-    pub fn release_weak(mut block: Ptr<std___control_block>) {
-        if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) - 1_i64));
-            if (block.with(|__s| __s.weak_uses) == 0_i64) {
-                {
-                    let __p = (block).clone();
-                    if !__p.is_null() {
-                        let __p = __p.clone();
-                        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-                        __f(__p);
-                    }
-                };
-            }
-        }
-    }
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___control_block>>) {
-        let _a0 = _a0.const_cast();
-        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
-        field!(this, uses).write(_a0.with(|__s| __s.uses));
-        field!(this, weak_uses).write(_a0.with(|__s| __s.weak_uses));
-    }
-}
-impl Destructible for std___control_block {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
-    }
-    fn delete_object(this: Ptr<Self>) {
-        Self::delete_virtual(this)
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(32)]
-pub struct std___pointer_block_G_ {
-    #[offset(0)]
-    #[byte_size(24)]
-    pub __base: std___control_block,
-    #[offset(24)]
-    #[byte_size(8)]
-    pointer_: Ptr<G>,
-}
-impl std___pointer_block_G_ {
-    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
-        __type: TypeInfo::of::<std___pointer_block_G_>(c"St15__pointer_blockI1GE"),
-        __cast: |__this, __type| {
-            let __p = (__this).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
-                std___pointer_block_G_,
-                __base
-            ));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___pointer_block_G_>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
-                std___pointer_block_G_,
-                __base
-            ));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        dispose: |__this| {
-            std___pointer_block_G_::dispose(LvalueRef::bind(
-                (__this.as_pointer()).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
-                    std___pointer_block_G_,
-                    __base
-                )),
-            ))
-        },
-        deleter: |__this, __a0| {
-            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
-        },
-    };
-    pub fn dispose_virtual(this: LvalueRef<std___pointer_block_G_>) {
-        std___control_block::dispose_virtual(LvalueRef::bind(
-            (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_G_ {
-    fn upcast(__p: Ptr<std___pointer_block_G_>) -> Ptr<std___control_block> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___pointer_block_G_> for std___control_block {
-    fn downcast(__p: Ptr<std___control_block>) -> Ptr<std___pointer_block_G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___pointer_block_G_>(offset_of_field!(
-                std___pointer_block_G_,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___pointer_block_G_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___pointer_block_G_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std___pointer_block_G_ {
-    fn delete_virtual(__p: Ptr<std___pointer_block_G_>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std___pointer_block_G_ {
-    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<G>) {
-        std___control_block::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
-        field!(this, pointer_).write((p).clone());
-    }
-    pub fn dispose(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        {
-            let __p = this.with(|__s| __s.pointer_.clone());
-            if !__p.is_null() {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-                __p.delete();
-            }
-        };
-    }
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___pointer_block_G_>>) {
-        let _a0 = _a0.const_cast();
-        std___control_block::constructor_3(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___pointer_block_G_>) {
-        let _a0 = _a0.as_pointer();
-        std___control_block::constructor_3(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
-        field!(this, pointer_).write({ (*_a0.upgrade().deref()).pointer_.clone() });
-    }
-}
-impl std_shared_ptr_G_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -2691,6 +2247,451 @@ impl std_overflow_error {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_G_ {}
+impl std_default_delete_G_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<G>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_G_ptr__std_default_delete_G___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<G>,
+}
+impl std___unique_ptr_data_G_ptr__std_default_delete_G___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<G>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<G>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_G_> =
+            Rc::new(RefCell::new(<std_default_delete_G_>::default()));
+        std_default_delete_G_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
+    }
+}
+impl std_unique_ptr_G__std_default_delete_G__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<G>) {
+        std___unique_ptr_data_G_ptr__std_default_delete_G___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_G__std_default_delete_G__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_G_ptr__std_default_delete_G___true_,
+}
+impl std_unique_ptr_G__std_default_delete_G__ {}
+impl Destructible for std_unique_ptr_G__std_default_delete_G__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_G_ptr__std_default_delete_G___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<G>::null());
+    }
+}
+pub fn make_unique_8(__return: Ptr<std_unique_ptr_G__std_default_delete_G__>, args: RvalueRef<G>) {
+    let args = args.as_pointer();
+    std_unique_ptr_G__std_default_delete_G__::constructor_3_1(__return.clone(), {
+        Ptr::alloc((*args.upgrade().deref()).clone())
+    });
+    return;
+}
+impl std_shared_ptr_G_ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<G>) {
+        field!(this, pointer_).write((p).clone());
+        field!(this, block_)
+            .write(({ std_shared_ptr_G_::__new_block_40_struct_G((p).clone(), FalseType) }));
+        ({
+            std_shared_ptr_G_::__share_this_44_struct_G(LvalueRef::bind(this.clone()), (p).clone())
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord)]
+#[byte_size(16)]
+pub struct std_shared_ptr_G_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pointer_: Ptr<G>,
+    #[offset(8)]
+    #[byte_size(8)]
+    block_: Ptr<std___control_block>,
+}
+impl std_shared_ptr_G_ {
+    fn __new_block_40_struct_G(mut p: Ptr<G>, _a1: FalseType) -> Ptr<std___control_block> {
+        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
+        const _: () = assert!(true, "!is_void<U>::value");;
+        const _: () = assert!((8usize > 0_usize), "sizeof(U) > 0");;
+        match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
+            return ::libcc2rs::Flow::Return(
+                ({
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_G_ as ZeroInitialization>::zero_init());
+                    std___pointer_block_G_::constructor_1(__p.clone(), (p).clone());
+                    __p
+                })
+                .map_non_null(|__p| field_ptr!(__p, __base)),
+            );
+            ::libcc2rs::Flow::Next
+        }) {
+            Ok(::libcc2rs::Flow::Next) => {}
+            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Err(__caught) => {
+                {
+                    let __p = p;
+                    if !__p.is_null() {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                        __p.delete();
+                    }
+                };
+                ::libcc2rs::rethrow();
+            }
+            _ => unreachable!(),
+        };
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __share_43_struct_G_struct_std_integral_constant__Bool__false_(
+        this: LvalueRef<Self>,
+        mut _a0: Ptr<G>,
+        _a1: FalseType,
+        mut _a2: i64,
+    ) {
+        let this = this.as_pointer();
+        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
+    }
+    fn __share_this_44_struct_G(this: LvalueRef<Self>, mut p: Ptr<G>) {
+        let this = this.as_pointer();
+        ({
+            std_shared_ptr_G_::__share_43_struct_G_struct_std_integral_constant__Bool__false_(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+                FalseType,
+                0_i64,
+            )
+        });
+    }
+}
+impl Destructible for std_shared_ptr_G_ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+    }
+}
+#[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(24)]
+pub struct std___control_block {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std___control_block_VTable>,
+    #[offset(8)]
+    pub uses: i64,
+    #[offset(16)]
+    pub weak_uses: i64,
+}
+pub struct std___control_block_VTable {
+    pub __type: TypeInfo,
+    pub __cast:
+        fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std___control_block>),
+    pub dispose: fn(LvalueRef<std___control_block>),
+    pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
+}
+impl std___control_block {
+    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
+        __type: TypeInfo::of::<std___control_block>(c"St15__control_block"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___control_block>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |_| pure_virtual_call(),
+        dispose: |__this| pure_virtual_call(),
+        deleter: |__this, __a0| {
+            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
+        },
+    };
+    pub fn dispose_virtual(this: LvalueRef<std___control_block>) {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().dispose;
+        __f(this)
+    }
+    pub fn deleter_virtual(
+        this: LvalueRef<std___control_block>,
+        __a0: LvalueRef<Const<std_type_info>>,
+    ) -> AnyPtr {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().deleter;
+        __f(this, __a0)
+    }
+}
+impl Polymorphic for std___control_block {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___control_block>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___control_block {
+    fn delete_virtual(__p: Ptr<std___control_block>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+        field!(this, uses).write(1_i64);
+        field!(this, weak_uses).write(1_i64);
+    }
+    pub fn deleter(this: LvalueRef<Self>, _a0: LvalueRef<Const<std_type_info>>) -> AnyPtr {
+        let this = this.as_pointer();
+        let _a0 = _a0.const_cast();
+        return AnyPtr::default();
+    }
+    pub fn acquire(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, uses).write((block.with(|__s| __s.uses) + 1_i64));
+        }
+    }
+    pub fn release(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, uses).write((block.with(|__s| __s.uses) - 1_i64));
+            if (block.with(|__s| __s.uses) == 0_i64) {
+                ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
+                ({ std___control_block::release_weak((block).clone()) });
+            }
+        }
+    }
+    pub fn acquire_weak(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) + 1_i64));
+        }
+    }
+    pub fn release_weak(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) - 1_i64));
+            if (block.with(|__s| __s.weak_uses) == 0_i64) {
+                {
+                    let __p = (block).clone();
+                    if !__p.is_null() {
+                        let __p = __p.clone();
+                        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                        __f(__p);
+                    }
+                };
+            }
+        }
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___control_block>>) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+        field!(this, uses).write(_a0.with(|__s| __s.uses));
+        field!(this, weak_uses).write(_a0.with(|__s| __s.weak_uses));
+    }
+}
+impl Destructible for std___control_block {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(32)]
+pub struct std___pointer_block_G_ {
+    #[offset(0)]
+    #[byte_size(24)]
+    pub __base: std___control_block,
+    #[offset(24)]
+    #[byte_size(8)]
+    pointer_: Ptr<G>,
+}
+impl std___pointer_block_G_ {
+    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
+        __type: TypeInfo::of::<std___pointer_block_G_>(c"St15__pointer_blockI1GE"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
+                std___pointer_block_G_,
+                __base
+            ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___pointer_block_G_>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___control_block>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
+                std___pointer_block_G_,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        dispose: |__this| {
+            std___pointer_block_G_::dispose(LvalueRef::bind(
+                (__this.as_pointer()).derived_ptr::<std___pointer_block_G_>(offset_of_field!(
+                    std___pointer_block_G_,
+                    __base
+                )),
+            ))
+        },
+        deleter: |__this, __a0| {
+            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
+        },
+    };
+    pub fn dispose_virtual(this: LvalueRef<std___pointer_block_G_>) {
+        std___control_block::dispose_virtual(LvalueRef::bind(
+            (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std___control_block> for std___pointer_block_G_ {
+    fn upcast(__p: Ptr<std___pointer_block_G_>) -> Ptr<std___control_block> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___pointer_block_G_> for std___control_block {
+    fn downcast(__p: Ptr<std___control_block>) -> Ptr<std___pointer_block_G_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___pointer_block_G_>(offset_of_field!(
+                std___pointer_block_G_,
+                __base
+            ))
+        })
+    }
+}
+impl Polymorphic for std___pointer_block_G_ {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___pointer_block_G_>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___pointer_block_G_ {
+    fn delete_virtual(__p: Ptr<std___pointer_block_G_>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_G_ {
+    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<G>) {
+        std___control_block::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn dispose(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            let __p = this.with(|__s| __s.pointer_.clone());
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___pointer_block_G_>>) {
+        let _a0 = _a0.const_cast();
+        std___control_block::constructor_3(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
+        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___pointer_block_G_>) {
+        let _a0 = _a0.as_pointer();
+        std___control_block::constructor_3(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_G_::__VTABLE_0));
+        field!(this, pointer_).write({ (*_a0.upgrade().deref()).pointer_.clone() });
+    }
+}
+impl std_shared_ptr_G_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(8)]
@@ -2729,7 +2730,7 @@ impl A {
         if t {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_logic_error>::zero_init());
+                    let __p = Ptr::alloc(<std_logic_error as ZeroInitialization>::zero_init());
                     std_logic_error::constructor_2(
                         __p.clone(),
                         Ptr::<i8>::from_string_literal(b"A"),
@@ -3088,7 +3089,7 @@ impl Throwing {
         let this = this.as_pointer();
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_out_of_range>::zero_init());
+                let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
                 std_out_of_range::constructor_2(
                     __p.clone(),
                     Ptr::<i8>::from_string_literal(b"assign"),
@@ -3139,7 +3140,7 @@ fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St13runtime_error"], || {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<MyError>::zero_init());
+                let __p = Ptr::alloc(<MyError as ZeroInitialization>::zero_init());
                 {
                     temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     MyError::constructor_1(
@@ -3220,7 +3221,7 @@ fn main_0() -> i32 {
         attempt_10(FnPtr::<fn()>::new(|| {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_invalid_argument>::zero_init());
+                    let __p = Ptr::alloc(<std_invalid_argument as ZeroInitialization>::zero_init());
                     std_invalid_argument::constructor_2(
                         __p.clone(),
                         Ptr::<i8>::from_string_literal(b"bad"),
@@ -3246,7 +3247,7 @@ fn main_0() -> i32 {
         attempt_11(FnPtr::<fn()>::new(|| {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_overflow_error>::zero_init());
+                    let __p = Ptr::alloc(<std_overflow_error as ZeroInitialization>::zero_init());
                     std_overflow_error::constructor_2(
                         __p.clone(),
                         Ptr::<i8>::from_string_literal(b"over"),
@@ -3289,7 +3290,7 @@ fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_range_error>::zero_init());
+                let __p = Ptr::alloc(<std_range_error as ZeroInitialization>::zero_init());
                 std_range_error::constructor_2(__p.clone(), Ptr::<i8>::from_string_literal(b"rng"));
                 __p
             },
@@ -3615,7 +3616,7 @@ pub fn make_exception_ptr_13(mut object: i32) -> ExceptionPtr {
 pub fn throwing___throw_bad_function_call_0() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_function_call>::zero_init());
+            let __p = Ptr::alloc(<std_bad_function_call as ZeroInitialization>::zero_init());
             std_bad_function_call::constructor_1(__p.clone());
             __p
         },

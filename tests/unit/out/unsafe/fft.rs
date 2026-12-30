@@ -412,7 +412,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     assert!(
-        (((((((((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
+        (((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
             LvalueRef::bind(&raw const reals),
             0_usize,
         ))
@@ -423,37 +423,37 @@ unsafe fn main_0() -> i32 {
                 0_usize,
             ))
             .as_ptr() as *mut i32))
-                == (0)))
+                == (0))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const reals),
                 1_usize,
             ))
             .as_ptr() as *mut i32))
-                == (-2_i32)))
+                == (-2_i32))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const imgs),
                 1_usize,
             ))
             .as_ptr() as *mut i32))
-                == (2)))
+                == (2))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const reals),
                 2_usize,
             ))
             .as_ptr() as *mut i32))
-                == (-2_i32)))
+                == (-2_i32))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const imgs),
                 2_usize,
             ))
             .as_ptr() as *mut i32))
-                == (0)))
+                == (0))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const reals),
                 3_usize,
             ))
             .as_ptr() as *mut i32))
-                == (-2_i32)))
+                == (-2_i32))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const imgs),
                 3_usize,

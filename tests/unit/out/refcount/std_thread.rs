@@ -1035,84 +1035,6 @@ impl std_less_int_ {
         return ({ (a.read()) } < { (b.read()) });
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_default_delete_std___cpp2rust_thread_main_ {}
-impl std_default_delete_std___cpp2rust_thread_main_ {
-    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<std___cpp2rust_thread_main>) {
-        let this = this.const_cast();
-        const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
-        {
-            let __p = (p).clone();
-            if !__p.is_null() {
-                let __p = __p.clone();
-                let __f = __p.with(|__s| __s.__vptr).get().__delete;
-                __f(__p);
-            }
-        };
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_
-{
-    #[offset(0)]
-    #[byte_size(8)]
-    pub pointer_: Ptr<std___cpp2rust_thread_main>,
-}
-impl std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ { pub  fn constructor_2(this: Ptr<Self>, mut p: Ptr< std___cpp2rust_thread_main > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_thread_main > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std___cpp2rust_thread_main_ > = Rc::new(RefCell::new(<std_default_delete_std___cpp2rust_thread_main_ >::default() )) ;
-;
-;
-std_default_delete_std___cpp2rust_thread_main_ :: operator_call ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;
-} }
-impl std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ {
-    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<std___cpp2rust_thread_main>) {
-        std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_three_way_comparable]
-#[derive(CppRecord)]
-#[byte_size(8)]
-pub struct std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ , }
-impl std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ {
-    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
-        let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
-    }
-    pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
-        let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
-    }
-    pub fn release(this: LvalueRef<Self>) -> Ptr<std___cpp2rust_thread_main> {
-        let this = this.as_pointer();
-        let mut p: Ptr<std___cpp2rust_thread_main> = this.with(|__s| __s.data_.pointer_.clone());
-        field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
-        return p;
-    }
-}
-impl Destructible
-    for std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__
-{
-    fn destroy(this: LvalueRef<Self>) {
-        let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
-            ({
-                std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
-            });
-        }
-        field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
-    }
-}
 impl std___cpp2rust_tuple_elements_0__std_mutex_ref__std_mutex_ref_ {
     pub fn constructor_2_1(
         this: Ptr<Self>,
@@ -1911,6 +1833,85 @@ pub fn apply_40(
     });
     return;
 }
+pub type std_errc = i32;
+pub const std_errc_address_family_not_supported: std_errc = 97;
+pub const std_errc_address_in_use: std_errc = 98;
+pub const std_errc_address_not_available: std_errc = 99;
+pub const std_errc_already_connected: std_errc = 106;
+pub const std_errc_argument_list_too_long: std_errc = 7;
+pub const std_errc_argument_out_of_domain: std_errc = 33;
+pub const std_errc_bad_address: std_errc = 14;
+pub const std_errc_bad_file_descriptor: std_errc = 9;
+pub const std_errc_bad_message: std_errc = 74;
+pub const std_errc_broken_pipe: std_errc = 32;
+pub const std_errc_connection_aborted: std_errc = 103;
+pub const std_errc_connection_already_in_progress: std_errc = 114;
+pub const std_errc_connection_refused: std_errc = 111;
+pub const std_errc_connection_reset: std_errc = 104;
+pub const std_errc_cross_device_link: std_errc = 18;
+pub const std_errc_destination_address_required: std_errc = 89;
+pub const std_errc_device_or_resource_busy: std_errc = 16;
+pub const std_errc_directory_not_empty: std_errc = 39;
+pub const std_errc_executable_format_error: std_errc = 8;
+pub const std_errc_file_exists: std_errc = 17;
+pub const std_errc_file_too_large: std_errc = 27;
+pub const std_errc_filename_too_long: std_errc = 36;
+pub const std_errc_function_not_supported: std_errc = 38;
+pub const std_errc_host_unreachable: std_errc = 113;
+pub const std_errc_identifier_removed: std_errc = 43;
+pub const std_errc_illegal_byte_sequence: std_errc = 84;
+pub const std_errc_inappropriate_io_control_operation: std_errc = 25;
+pub const std_errc_interrupted: std_errc = 4;
+pub const std_errc_invalid_argument: std_errc = 22;
+pub const std_errc_invalid_seek: std_errc = 29;
+pub const std_errc_io_error: std_errc = 5;
+pub const std_errc_is_a_directory: std_errc = 21;
+pub const std_errc_message_size: std_errc = 90;
+pub const std_errc_network_down: std_errc = 100;
+pub const std_errc_network_reset: std_errc = 102;
+pub const std_errc_network_unreachable: std_errc = 101;
+pub const std_errc_no_buffer_space: std_errc = 105;
+pub const std_errc_no_child_process: std_errc = 10;
+pub const std_errc_no_link: std_errc = 67;
+pub const std_errc_no_lock_available: std_errc = 37;
+pub const std_errc_no_message_available: std_errc = 61;
+pub const std_errc_no_message: std_errc = 42;
+pub const std_errc_no_protocol_option: std_errc = 92;
+pub const std_errc_no_space_on_device: std_errc = 28;
+pub const std_errc_no_stream_resources: std_errc = 63;
+pub const std_errc_no_such_device_or_address: std_errc = 6;
+pub const std_errc_no_such_device: std_errc = 19;
+pub const std_errc_no_such_file_or_directory: std_errc = 2;
+pub const std_errc_no_such_process: std_errc = 3;
+pub const std_errc_not_a_directory: std_errc = 20;
+pub const std_errc_not_a_socket: std_errc = 88;
+pub const std_errc_not_a_stream: std_errc = 60;
+pub const std_errc_not_connected: std_errc = 107;
+pub const std_errc_not_enough_memory: std_errc = 12;
+pub const std_errc_not_supported: std_errc = 95;
+pub const std_errc_operation_canceled: std_errc = 125;
+pub const std_errc_operation_in_progress: std_errc = 115;
+pub const std_errc_operation_not_permitted: std_errc = 1;
+pub const std_errc_operation_not_supported: std_errc = 95;
+pub const std_errc_operation_would_block: std_errc = 11;
+pub const std_errc_owner_dead: std_errc = 130;
+pub const std_errc_permission_denied: std_errc = 13;
+pub const std_errc_protocol_error: std_errc = 71;
+pub const std_errc_protocol_not_supported: std_errc = 93;
+pub const std_errc_read_only_file_system: std_errc = 30;
+pub const std_errc_resource_deadlock_would_occur: std_errc = 35;
+pub const std_errc_resource_unavailable_try_again: std_errc = 11;
+pub const std_errc_result_out_of_range: std_errc = 34;
+pub const std_errc_state_not_recoverable: std_errc = 131;
+pub const std_errc_stream_timeout: std_errc = 62;
+pub const std_errc_text_file_busy: std_errc = 26;
+pub const std_errc_timed_out: std_errc = 110;
+pub const std_errc_too_many_files_open_in_system: std_errc = 23;
+pub const std_errc_too_many_files_open: std_errc = 24;
+pub const std_errc_too_many_links: std_errc = 31;
+pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
+pub const std_errc_value_too_large: std_errc = 75;
+pub const std_errc_wrong_protocol_type: std_errc = 91;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -2082,85 +2083,6 @@ impl std_runtime_error {
         });
     }
 }
-pub type std_errc = i32;
-pub const std_errc_address_family_not_supported: std_errc = 97;
-pub const std_errc_address_in_use: std_errc = 98;
-pub const std_errc_address_not_available: std_errc = 99;
-pub const std_errc_already_connected: std_errc = 106;
-pub const std_errc_argument_list_too_long: std_errc = 7;
-pub const std_errc_argument_out_of_domain: std_errc = 33;
-pub const std_errc_bad_address: std_errc = 14;
-pub const std_errc_bad_file_descriptor: std_errc = 9;
-pub const std_errc_bad_message: std_errc = 74;
-pub const std_errc_broken_pipe: std_errc = 32;
-pub const std_errc_connection_aborted: std_errc = 103;
-pub const std_errc_connection_already_in_progress: std_errc = 114;
-pub const std_errc_connection_refused: std_errc = 111;
-pub const std_errc_connection_reset: std_errc = 104;
-pub const std_errc_cross_device_link: std_errc = 18;
-pub const std_errc_destination_address_required: std_errc = 89;
-pub const std_errc_device_or_resource_busy: std_errc = 16;
-pub const std_errc_directory_not_empty: std_errc = 39;
-pub const std_errc_executable_format_error: std_errc = 8;
-pub const std_errc_file_exists: std_errc = 17;
-pub const std_errc_file_too_large: std_errc = 27;
-pub const std_errc_filename_too_long: std_errc = 36;
-pub const std_errc_function_not_supported: std_errc = 38;
-pub const std_errc_host_unreachable: std_errc = 113;
-pub const std_errc_identifier_removed: std_errc = 43;
-pub const std_errc_illegal_byte_sequence: std_errc = 84;
-pub const std_errc_inappropriate_io_control_operation: std_errc = 25;
-pub const std_errc_interrupted: std_errc = 4;
-pub const std_errc_invalid_argument: std_errc = 22;
-pub const std_errc_invalid_seek: std_errc = 29;
-pub const std_errc_io_error: std_errc = 5;
-pub const std_errc_is_a_directory: std_errc = 21;
-pub const std_errc_message_size: std_errc = 90;
-pub const std_errc_network_down: std_errc = 100;
-pub const std_errc_network_reset: std_errc = 102;
-pub const std_errc_network_unreachable: std_errc = 101;
-pub const std_errc_no_buffer_space: std_errc = 105;
-pub const std_errc_no_child_process: std_errc = 10;
-pub const std_errc_no_link: std_errc = 67;
-pub const std_errc_no_lock_available: std_errc = 37;
-pub const std_errc_no_message_available: std_errc = 61;
-pub const std_errc_no_message: std_errc = 42;
-pub const std_errc_no_protocol_option: std_errc = 92;
-pub const std_errc_no_space_on_device: std_errc = 28;
-pub const std_errc_no_stream_resources: std_errc = 63;
-pub const std_errc_no_such_device_or_address: std_errc = 6;
-pub const std_errc_no_such_device: std_errc = 19;
-pub const std_errc_no_such_file_or_directory: std_errc = 2;
-pub const std_errc_no_such_process: std_errc = 3;
-pub const std_errc_not_a_directory: std_errc = 20;
-pub const std_errc_not_a_socket: std_errc = 88;
-pub const std_errc_not_a_stream: std_errc = 60;
-pub const std_errc_not_connected: std_errc = 107;
-pub const std_errc_not_enough_memory: std_errc = 12;
-pub const std_errc_not_supported: std_errc = 95;
-pub const std_errc_operation_canceled: std_errc = 125;
-pub const std_errc_operation_in_progress: std_errc = 115;
-pub const std_errc_operation_not_permitted: std_errc = 1;
-pub const std_errc_operation_not_supported: std_errc = 95;
-pub const std_errc_operation_would_block: std_errc = 11;
-pub const std_errc_owner_dead: std_errc = 130;
-pub const std_errc_permission_denied: std_errc = 13;
-pub const std_errc_protocol_error: std_errc = 71;
-pub const std_errc_protocol_not_supported: std_errc = 93;
-pub const std_errc_read_only_file_system: std_errc = 30;
-pub const std_errc_resource_deadlock_would_occur: std_errc = 35;
-pub const std_errc_resource_unavailable_try_again: std_errc = 11;
-pub const std_errc_result_out_of_range: std_errc = 34;
-pub const std_errc_state_not_recoverable: std_errc = 131;
-pub const std_errc_stream_timeout: std_errc = 62;
-pub const std_errc_text_file_busy: std_errc = 26;
-pub const std_errc_timed_out: std_errc = 110;
-pub const std_errc_too_many_files_open_in_system: std_errc = 23;
-pub const std_errc_too_many_files_open: std_errc = 24;
-pub const std_errc_too_many_links: std_errc = 31;
-pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
-pub const std_errc_value_too_large: std_errc = 75;
-pub const std_errc_wrong_protocol_type: std_errc = 91;
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
 #[derive(CppRecord, Destructible)]
@@ -3252,11 +3174,89 @@ libcc2rs::shared_static!(
         __static
     };
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_std___cpp2rust_thread_main_ {}
+impl std_default_delete_std___cpp2rust_thread_main_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<std___cpp2rust_thread_main>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = (p).clone();
+            if !__p.is_null() {
+                let __p = __p.clone();
+                let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_
+{
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<std___cpp2rust_thread_main>,
+}
+impl std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ { pub  fn constructor_2(this: Ptr<Self>, mut p: Ptr< std___cpp2rust_thread_main > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_thread_main > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std___cpp2rust_thread_main_ > = Rc::new(RefCell::new(<std_default_delete_std___cpp2rust_thread_main_ >::default() )) ;
+;
+;
+std_default_delete_std___cpp2rust_thread_main_ :: operator_call ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;
+} }
+impl std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<std___cpp2rust_thread_main>) {
+        std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ , }
+impl std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ {
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<std___cpp2rust_thread_main> {
+        let this = this.as_pointer();
+        let mut p: Ptr<std___cpp2rust_thread_main> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
+        return p;
+    }
+}
+impl Destructible
+    for std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__
+{
+    fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
+    }
+}
 pub fn __cpp2rust_check_thread_48(mut error: i32) {
     if (error != 0) {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_system_error>::zero_init());
+                let __p = Ptr::alloc(<std_system_error as ZeroInitialization>::zero_init());
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
@@ -4556,7 +4556,7 @@ impl std_thread {
     pub fn constructor_2_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_88_17__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_88_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_88_17__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_88_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_48 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_52) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -4570,7 +4570,7 @@ impl std_thread {
     pub fn constructor_2_2(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_103_21__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_103_21__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_103_21__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_103_21__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_48 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_52) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -4593,7 +4593,7 @@ impl std_thread {
         let args_2 = args_2.as_pointer();
         let args_3 = args_3.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__ >::zero_init()); std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() ), RvalueRef::bind((args_3 ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() ), RvalueRef::bind((args_3 ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_48 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_52) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -4607,7 +4607,7 @@ impl std_thread {
     pub fn constructor_2_4(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_118_17__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_118_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_118_17__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_118_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_48 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_52) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -4621,7 +4621,7 @@ impl std_thread {
     pub fn constructor_2_5(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_162_17__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_162_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_thread_cpp_162_17__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_thread_cpp_162_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_48 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_52) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -4899,7 +4899,7 @@ impl std_condition_variable {
                 std_condition_variable :: wait_until_9_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (lock ).clone() ) , LvalueRef ::bind ( (time ).clone() ) , )
             }) == std_cv_status_timeout)
             {
-                return ({ (*predicate.borrow()).call() }).clone();
+                return ({ (*predicate.borrow()).call() });
             }
         }
         return true;
@@ -5408,7 +5408,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -5560,7 +5560,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
             __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
             return;
         }
-        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , LvalueRef::bind((key ).clone() )) ;
+        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , LvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
         return;
     }

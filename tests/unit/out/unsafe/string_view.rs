@@ -1945,7 +1945,7 @@ pub unsafe fn views_27() {
     let mut view: std_basic_string_view_char__std_char_traits_char__ =
         basic_string_convert_28(LvalueRef::bind(&text));
     assert!(
-        ((((std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
+        (((std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
             &raw const view
         ),)) == (11_usize))
             && ({
@@ -1959,7 +1959,7 @@ pub unsafe fn views_27() {
                     );
                     __v
                 })
-            }))
+            })
             && (!(std_basic_string_view_char__std_char_traits_char__::empty(LvalueRef::bind(
                 &raw const view
             ),))))
@@ -2002,14 +2002,14 @@ pub unsafe fn views_27() {
         2_usize,
     );
     assert!(
-        ((({
+        (({
             let _a: std_basic_string_view_char__std_char_traits_char__ = view;
             operator_eq_2(_a, operator_literal_sv_15(c"ello wor".as_ptr(), 8_usize))
         }) && (((*((std_basic_string_view_char__std_char_traits_char__::back(LvalueRef::bind(
             &raw const view
         ),))
         .as_ptr() as *const libc::c_char)) as i32)
-            == (('r' as libc::c_char) as i32)))
+            == (('r' as libc::c_char) as i32))
             && (((*((std_basic_string_view_char__std_char_traits_char__::at(
                 LvalueRef::bind(&raw const view),
                 1_usize,
@@ -2153,22 +2153,22 @@ pub unsafe fn compare_31() {
         std_basic_string_view_char__std_char_traits_char__::constructor_4(c"abd".as_ptr())
     );
     assert!(
-        (((({
+        (({
             let _a: std_basic_string_view_char__std_char_traits_char__ = a;
             operator_lt_3(_a, b)
         }) && ({
             let _a: std_basic_string_view_char__std_char_traits_char__ = a;
             operator_ne_9(_a, b)
-        })) && ({
+        }) && ({
             let _a: std_basic_string_view_char__std_char_traits_char__ = b;
             operator_ge_13(_a, a)
-        })) && ((std_basic_string_view_char__std_char_traits_char__::compare_28(
+        }) && ((std_basic_string_view_char__std_char_traits_char__::compare_28(
             LvalueRef::bind(&raw const a),
             b,
         )) < (0)))
     );
     assert!(
-        ((((std_basic_string_view_char__std_char_traits_char__::compare_30(
+        (((std_basic_string_view_char__std_char_traits_char__::compare_30(
             LvalueRef::bind(&raw const a),
             0_usize,
             2_usize,
@@ -2187,7 +2187,7 @@ pub unsafe fn compare_31() {
                     __v
                 },
                 a,
-            )))
+            ))
             && ({
                 let _a: std_basic_string_view_char__std_char_traits_char__ = a;
                 operator_lt_11(_a, {

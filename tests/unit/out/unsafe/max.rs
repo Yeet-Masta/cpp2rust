@@ -218,30 +218,32 @@ pub unsafe fn max_arrays_10() {
                 == (5)))
     );
     assert!(
-        ((((((LessThanComparable::is_less(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
-        )) && (LessThanComparable::is_less(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
-        ))) && (!LessThanComparable::is_less(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
-        ))) && (!LessThanComparable::is_less(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
-        ))) && (NotEqualComparable::is_not_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
-        ))) && (!(Cpp17EqualityComparable::is_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
-        ))))
+        ((LessThanComparable::is_less((&mut b).bind_lvalue_const(), (&mut a).bind_lvalue_const()))
+            && (LessThanComparable::is_less(
+                (&mut b).bind_lvalue_const(),
+                (&mut a).bind_lvalue_const()
+            ))
+            && (!LessThanComparable::is_less(
+                (&mut a).bind_lvalue_const(),
+                (&mut b).bind_lvalue_const()
+            ))
+            && (!LessThanComparable::is_less(
+                (&mut a).bind_lvalue_const(),
+                (&mut b).bind_lvalue_const()
+            ))
+            && (NotEqualComparable::is_not_equal(
+                (&mut a).bind_lvalue_const(),
+                (&mut b).bind_lvalue_const()
+            ))
+            && (!(Cpp17EqualityComparable::is_equal(
+                (&mut a).bind_lvalue_const(),
+                (&mut b).bind_lvalue_const()
+            ))))
     );
     let mut e: (Reversed, i32) = ((Reversed { n: 1 }), (1));
     let mut f: (Reversed, i32) = ((Reversed { n: 2 }), (0));
     assert!(
-        (((((*{
+        ((((*{
             let __a: *const _ = (&mut e);
             let __b: *const _ = (&mut f);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
@@ -255,7 +257,7 @@ pub unsafe fn max_arrays_10() {
             && (LessThanComparable::is_less(
                 (&mut f).bind_lvalue_const(),
                 (&mut e).bind_lvalue_const()
-            )))
+            ))
             && (NotEqualComparable::is_not_equal(
                 (&mut e).bind_lvalue_const(),
                 (&mut f).bind_lvalue_const()

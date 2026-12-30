@@ -442,7 +442,7 @@ pub fn test_23() {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
             (0..__n)
-                .map(|_| <p7_2_default_initialized_array_S>::zero_init())
+                .map(|_| <p7_2_default_initialized_array_S as ZeroInitialization>::zero_init())
                 .collect::<Box<[p7_2_default_initialized_array_S]>>(),
         );
         for __i in 0..__n {

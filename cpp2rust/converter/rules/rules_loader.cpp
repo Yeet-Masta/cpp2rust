@@ -1306,9 +1306,16 @@ private:
   // The name of the function of the library for a member of a class of std, or
   // for another function that takes an object of the class. Without a class, it
   // is for a function that isn't a template.
+  // The iterators of libstdc++ aren't in std.
+  static bool IsInLibraryNamespace(const clang::Decl *decl) {
+    auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(
+        decl->getDeclContext()->getEnclosingNamespaceContext());
+    return decl->isInStdNamespace() || (ns && ns->getName() == "__gnu_cxx");
+  }
+
   static std::string GetLibraryName(const clang::CXXRecordDecl *record,
                                     const clang::FunctionDecl *callee) {
-    if (record && (!record->isInStdNamespace() || !record->getIdentifier())) {
+    if (record && (!IsInLibraryNamespace(record) || !record->getIdentifier())) {
       record = nullptr;
     }
     std::string name;
@@ -1559,7 +1566,7 @@ private:
       if (callee && !record) {
         for (auto *arg : args) {
           if (auto *type = arg->getType()->getAsCXXRecordDecl();
-              type && type->isInStdNamespace()) {
+              type && IsInLibraryNamespace(type)) {
             record = type;
             break;
           }
@@ -1589,8 +1596,8 @@ private:
     // A member is in its class.
     auto *method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
     if (!callee ||
-        !(method ? method->getParent()->isInStdNamespace()
-                 : callee->isInStdNamespace()) ||
+        !(method ? IsInLibraryNamespace(method->getParent())
+                 : IsInLibraryNamespace(callee)) ||
         !ctx_.getSourceManager().isInSystemHeader(callee->getLocation())) {
       return nullptr;
     }
@@ -1599,6 +1606,28 @@ private:
       if (auto throwing = GetThrowing(name)) {
         if (auto *call = BuildCall(*throwing, expr, callee, args)) {
           return call;
+        }
+      }
+    }
+    std::string suffix;
+    if (llvm::any_of(args, [](auto *arg) {
+          auto *lambda = arg->getType()->getAsCXXRecordDecl();
+          return lambda && lambda->isGenericLambda();
+        })) {
+      suffix = "_generic";
+    } else if (llvm::any_of(args, [](auto *arg) {
+                 return IsIteratorToValues(arg->getType());
+               })) {
+      suffix = "_values";
+    }
+    if (!suffix.empty()) {
+      for (auto name : {GetLibraryName(record, callee),
+                        callee->getDeclName().getAsString()}) {
+        name += suffix;
+        if (IsLoaded(name)) {
+          if (auto *call = BuildCall(name, expr, callee, args)) {
+            return call;
+          }
         }
       }
     }
@@ -1612,6 +1641,20 @@ private:
       }
     }
     return nullptr;
+  }
+
+  // Whether type is a class whose operator* returns an object, not a reference
+  // to one, as that of an iterator to values that are computed.
+  static bool IsIteratorToValues(clang::QualType type) {
+    auto *record = type.getNonReferenceType()->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      return false;
+    }
+    return llvm::any_of(record->methods(), [](const auto *method) {
+      return method->getOverloadedOperator() == clang::OO_Star &&
+             method->getNumParams() == 0 &&
+             !method->getReturnType()->isReferenceType();
+    });
   }
 
   // The call of a function of the library in place of the call of callee, if it
@@ -1885,6 +1928,117 @@ private:
   std::vector<clang::CXXRecordDecl *> records_;
 };
 
+namespace {
+// Makes the calls of builtins that stand for functions of the C library, like
+// __builtin_strlen, calls of these functions, which have the rules, and
+// replaces the generic selections by the expressions they select.
+class BuiltinRedirector : public clang::RecursiveASTVisitor<BuiltinRedirector> {
+public:
+  explicit BuiltinRedirector(clang::Sema &sema) : sema_(sema) {}
+
+  // The headers of the functions that aren't declared.
+  const std::set<std::string> &NeededHeaders() const { return headers_; }
+
+  bool TraverseDecl(clang::Decl *decl) {
+    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+        sema_.SourceMgr.isInSystemHeader(decl->getLocation())) {
+      return true;
+    }
+    return RecursiveASTVisitor::TraverseDecl(decl);
+  }
+
+  bool VisitStmt(clang::Stmt *stmt) {
+    for (auto &child : stmt->children()) {
+      if (auto *selected = GetSelected(child)) {
+        child = selected;
+      }
+    }
+    return true;
+  }
+
+  bool TraverseVarDecl(clang::VarDecl *decl) {
+    if (auto *selected = GetSelected(decl->getInit())) {
+      *decl->getInitAddress() = selected;
+    }
+    return RecursiveASTVisitor::TraverseVarDecl(decl);
+  }
+
+  bool shouldVisitTemplateInstantiations() const { return true; }
+
+  bool VisitCallExpr(clang::CallExpr *expr) {
+    auto *callee = expr->getDirectCallee();
+    if (!callee || !callee->getBuiltinID() || !callee->getIdentifier()) {
+      return true;
+    }
+    auto name = callee->getName();
+    if (!name.consume_front("__builtin_")) {
+      return true;
+    }
+    auto &ctx = sema_.Context;
+    auto &identifier = ctx.Idents.get(name);
+    auto id = identifier.getBuiltinID();
+    if (!id || !ctx.BuiltinInfo.isPredefinedLibFunction(id) ||
+        ctx.BuiltinInfo.isInStdNamespace(id) ||
+        ctx.BuiltinInfo.hasCustomTypechecking(id)) {
+      return true;
+    }
+    auto loc = expr->getCallee()->getExprLoc();
+    auto *function = GetFunction(identifier, id);
+    if (!function) {
+      if (auto *header = ctx.BuiltinInfo.getHeaderName(id)) {
+        headers_.insert(header);
+      }
+      return true;
+    }
+    auto *ref = clang::DeclRefExpr::Create(
+        ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), function,
+        /*RefersToEnclosingVariableOrCapture=*/false, loc, function->getType(),
+        clang::VK_LValue);
+    expr->setCallee(clang::ImplicitCastExpr::Create(
+        ctx, ctx.getPointerType(function->getType()),
+        clang::CK_FunctionToPointerDecay, ref, nullptr, clang::VK_PRValue,
+        clang::FPOptionsOverride()));
+    return true;
+  }
+
+private:
+  // The expression that stmt stands for, or null.
+  static clang::Expr *GetSelected(clang::Stmt *stmt) {
+    clang::Expr *selected = nullptr;
+    while (stmt) {
+      clang::Expr *next = nullptr;
+      if (auto *generic = llvm::dyn_cast<clang::GenericSelectionExpr>(stmt);
+          generic && !generic->isResultDependent()) {
+        next = generic->getResultExpr();
+      } else if (auto *choose = llvm::dyn_cast<clang::ChooseExpr>(stmt);
+                 choose && !choose->isConditionDependent()) {
+        next = choose->getChosenSubExpr();
+      }
+      if (!next) {
+        break;
+      }
+      stmt = selected = next;
+    }
+    return selected;
+  }
+
+  clang::FunctionDecl *GetFunction(clang::IdentifierInfo &identifier,
+                                   unsigned id) {
+    auto &ctx = sema_.Context;
+    for (auto *decl : ctx.getTranslationUnitDecl()->lookup(&identifier)) {
+      if (auto *function = llvm::dyn_cast<clang::FunctionDecl>(decl);
+          function && function->getBuiltinID() == id) {
+        return function;
+      }
+    }
+    return nullptr;
+  }
+
+  clang::Sema &sema_;
+  std::set<std::string> headers_;
+};
+} // namespace
+
 void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  clang::PragmaIntroducer introducer,
                                  clang::Token &tok) {
@@ -1897,6 +2051,22 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
 
   auto &sema = CI_.getSema();
   sema.PerformPendingInstantiations();
+  BuiltinRedirector builtins(sema);
+  builtins.TraverseDecl(ctx.getTranslationUnitDecl());
+  if (!builtins.NeededHeaders().empty() && !builtin_headers_included_) {
+    builtin_headers_included_ = true;
+    std::string includes = "\n";
+    for (const auto &header : builtins.NeededHeaders()) {
+      includes += std::format("#include <{}>\n", header);
+    }
+    includes += std::format("#pragma {}\n", kPragmaName);
+    PP.EnterSourceFile(
+        src_mgr.createFileID(llvm::MemoryBuffer::getMemBufferCopy(
+                                 includes, "<cpp2rust-builtins>"),
+                             clang::SrcMgr::C_System),
+        nullptr, tok.getLocation());
+    return;
+  }
   if (ctx.getLangOpts().CPlusPlus20) {
     ComparisonInstantiator(sema).Run();
   }

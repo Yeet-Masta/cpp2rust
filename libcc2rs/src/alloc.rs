@@ -14,6 +14,37 @@ pub fn c_free(a0: AnyPtr) {
     }
 }
 
+/// The memory that a function allocates with `alloca`, which is freed when it
+/// returns.
+#[derive(Default)]
+pub struct Frame {
+    memory: std::cell::RefCell<Vec<AnyPtr>>,
+    memory_unsafe: std::cell::RefCell<Vec<Box<[u128]>>>,
+}
+
+impl Frame {
+    pub fn alloca(&self, size: usize) -> AnyPtr {
+        let ptr = c_malloc(size);
+        self.memory.borrow_mut().push(ptr.clone());
+        ptr
+    }
+
+    pub fn alloca_unsafe(&self, size: usize) -> *mut libc::c_void {
+        let mut block = vec![0u128; size.div_ceil(16)].into_boxed_slice();
+        let ptr = block.as_mut_ptr().cast();
+        self.memory_unsafe.borrow_mut().push(block);
+        ptr
+    }
+}
+
+impl Drop for Frame {
+    fn drop(&mut self) {
+        for ptr in self.memory.take() {
+            c_free(ptr);
+        }
+    }
+}
+
 pub fn c_realloc(a0: AnyPtr, a1: usize) -> AnyPtr {
     if a0.is_null() {
         return c_malloc(a1);

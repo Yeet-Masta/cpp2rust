@@ -99,3 +99,16 @@ When a rule matches, the converter walks its body fragments and emits:
 Multi-statement bodies are wrapped in `{ }` so they remain a single expression.
 Rules for user-defined C++ types are injected through the same mechanism at
 translation time.
+
+## Compiler builtins
+
+A builtin that stands for a function of the C library, like `__builtin_strlen`,
+is replaced by that function before the rules are matched, and its header is
+included if it isn't yet. The other builtins with fixed types have rules in
+`rules/builtin`. Those whose operands can have any type, like
+`__builtin_add_overflow`, or that need the function around them, like
+`__builtin_alloca`, are translated by `Converter::ConvertCompilerBuiltin` to
+calls of the runtime.
+
+`_Generic` and `__builtin_choose_expr` are replaced by the expression that they
+select.

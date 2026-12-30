@@ -112,9 +112,10 @@ pub fn test_2() {
             .bind_parameter_object(),
     );
     assert!(
-        (((((((v).element((0_usize)).read()) == 5) && (((v).element((1_usize)).read()) == 4))
-            && (((v).element((2_usize)).read()) == 3))
-            && (((v).element((3_usize)).read()) == 2))
+        ((((v).element((0_usize)).read()) == 5)
+            && (((v).element((1_usize)).read()) == 4)
+            && (((v).element((2_usize)).read()) == 3)
+            && (((v).element((3_usize)).read()) == 2)
             && (((v).element((4_usize)).read()) == 1))
     );
 }
@@ -158,9 +159,10 @@ pub fn test_3() {
             .bind_parameter_object(),
     );
     assert!(
-        (((((((v).element((0_usize)).read()) == 3) && (((v).element((1_usize)).read()) == 6))
-            && (((v).element((2_usize)).read()) == 4))
-            && (((v).element((3_usize)).read()) == 7))
+        ((((v).element((0_usize)).read()) == 3)
+            && (((v).element((1_usize)).read()) == 6)
+            && (((v).element((2_usize)).read()) == 4)
+            && (((v).element((3_usize)).read()) == 7)
             && (((v).element((4_usize)).read()) == 5))
     );
 }

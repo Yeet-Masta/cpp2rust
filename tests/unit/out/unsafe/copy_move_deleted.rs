@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*c).tag).write(7);
     });
     object!(d, Container::constructor_3(RvalueRef::bind(&mut c)));
-    assert!(((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0))));
+    assert!((((d.inner.v) == (6)) && ((d.tag) == (7)) && ((c.inner.v) == (0))));
     object!(h, VecHolder::constructor_1());
     object!(h2, VecHolder::constructor_3(RvalueRef::bind(&mut h)));
     assert!((((h2.items).size()) == (0_usize)));

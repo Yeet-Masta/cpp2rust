@@ -189,7 +189,7 @@ impl std_optional_T_ {
         field!(this, value_).write(Ptr::<T>::null());
         if !((other.with(|__s| __s.value_.clone())).is_null()) {
             let __rhs = {
-                let __p = Ptr::alloc(<T>::zero_init());
+                let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
                 T::constructor_2(
                     __p.clone(),
                     LvalueRef::bind(other.with(|__s| __s.value_.clone())),
@@ -239,7 +239,7 @@ impl std_optional_T_ {
             assign!(*this.with(|__s| __s.value_.clone()) = value);
         } else {
             let __rhs = {
-                let __p = Ptr::alloc(<T>::zero_init());
+                let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
                 T::constructor_3(__p.clone(), RvalueRef::bind((value).clone()));
                 __p
             };
@@ -252,7 +252,7 @@ impl std_optional_T_ {
         let args = args.as_pointer();
         ({ std_optional_T_::reset(LvalueRef::bind(this.clone())) });
         let __rhs = {
-            let __p = Ptr::alloc(<T>::zero_init());
+            let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
             T::constructor_1(__p.clone(), (args.read()));
             __p
         };

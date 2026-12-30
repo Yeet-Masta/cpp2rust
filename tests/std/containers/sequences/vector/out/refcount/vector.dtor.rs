@@ -71,7 +71,7 @@ pub fn test_2() {
 pub fn test_3() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
-        let __p = Ptr::alloc(<CxxVector<Counted>>::zero_init());
+        let __p = Ptr::alloc(<CxxVector<Counted> as ZeroInitialization>::zero_init());
         CxxVector::construct((__p.clone()), ((4_usize),));
         __p
     };

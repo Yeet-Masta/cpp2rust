@@ -83,11 +83,11 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
+            (((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 9)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 9))
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 9)
                 && ((*v.borrow()).size() == 4_usize)
         })
     );

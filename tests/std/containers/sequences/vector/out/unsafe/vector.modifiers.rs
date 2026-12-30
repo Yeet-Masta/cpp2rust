@@ -69,13 +69,13 @@ pub unsafe fn test_0() {
         )
     };
     assert!(
-        (((((*(v).element((0_usize))).value) == (1))
-            && (((*(v).element((0_usize))).moves) == (2)))
+        ((((*(v).element((0_usize))).value) == (1))
+            && (((*(v).element((0_usize))).moves) == (2))
             && (((*(v).element((0_usize))).copies) == (0)))
     );
     assert!(
-        (((((*(v).element((1_usize))).value) == (2))
-            && (((*(v).element((1_usize))).moves) == (1)))
+        ((((*(v).element((1_usize))).value) == (2))
+            && (((*(v).element((1_usize))).moves) == (1))
             && (((*(v).element((1_usize))).copies) == (0)))
     );
 }
@@ -142,13 +142,13 @@ pub unsafe fn test_1() {
         )
     };
     assert!(
-        (((((*(v).element((0_usize))).value) == (1))
-            && (((*(v).element((0_usize))).moves) == (1)))
+        ((((*(v).element((0_usize))).value) == (1))
+            && (((*(v).element((0_usize))).moves) == (1))
             && (((*(v).element((0_usize))).copies) == (1)))
     );
     assert!(
-        (((((*(v).element((1_usize))).value) == (2))
-            && (((*(v).element((1_usize))).moves) == (1)))
+        ((((*(v).element((1_usize))).value) == (2))
+            && (((*(v).element((1_usize))).moves) == (1))
             && (((*(v).element((1_usize))).copies) == (0)))
     );
 }
@@ -363,8 +363,9 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) == (2)));
     assert!(
-        ((((((v).size()) == (3_usize)) && (((*(v).element((0_usize))).value) == (0)))
-            && (((*(v).element((1_usize))).value) == (3)))
+        ((((v).size()) == (3_usize))
+            && (((*(v).element((0_usize))).value) == (0))
+            && (((*(v).element((1_usize))).value) == (3))
             && (((*(v).element((2_usize))).value) == (4)))
     );
 }

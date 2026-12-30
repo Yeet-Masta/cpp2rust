@@ -22,6 +22,7 @@
 
 #define back_insert_iterator __system_back_insert_iterator
 #define back_inserter __system_back_inserter
+#define common_iterator __system_common_iterator
 #define front_insert_iterator __system_front_insert_iterator
 #define front_inserter __system_front_inserter
 #define insert_iterator __system_insert_iterator
@@ -31,6 +32,7 @@
 #include_next <bits/stl_iterator.h>
 #undef back_insert_iterator
 #undef back_inserter
+#undef common_iterator
 #undef front_insert_iterator
 #undef front_inserter
 #undef insert_iterator
@@ -39,7 +41,7 @@
 #undef reverse_iterator
 
 // Not a system header, even if one includes it.
-# 43 "bits/stl_iterator.h"
+# 45 "bits/stl_iterator.h"
 namespace std {
 #if __cplusplus >= 202002L
 typedef ptrdiff_t __cpp2rust_insert_difference;
@@ -266,6 +268,151 @@ template <class It>
 _GLIBCXX17_CONSTEXPR reverse_iterator<It> make_reverse_iterator(It it) {
   return reverse_iterator<It>(it);
 }
+
+#if __cplusplus >= 202002L
+// [iterators.common], with an iterator and a sentinel instead of a union.
+template <input_or_output_iterator It, sentinel_for<It> Sent>
+  requires(!same_as<It, Sent>) && copyable<It>
+class common_iterator {
+public:
+  class __arrow_proxy {
+  public:
+    constexpr __arrow_proxy(iter_reference_t<It> &&x) : keep_(std::move(x)) {}
+    constexpr const iter_value_t<It> *operator->() const {
+      return std::addressof(keep_);
+    }
+
+  private:
+    iter_value_t<It> keep_;
+  };
+
+  constexpr common_iterator()
+    requires default_initializable<It>
+  = default;
+  constexpr common_iterator(It it) : it_(std::move(it)) {}
+  constexpr common_iterator(Sent sent)
+      : sent_(std::move(sent)), at_end_(true) {}
+  template <class It2, class Sent2>
+    requires convertible_to<const It2 &, It> &&
+                 convertible_to<const Sent2 &, Sent>
+  constexpr common_iterator(const common_iterator<It2, Sent2> &x)
+      : it_(x.it_), sent_(x.sent_), at_end_(x.at_end_) {}
+
+  constexpr decltype(auto) operator*() { return *it_; }
+  constexpr decltype(auto) operator*() const
+    requires __detail::__dereferenceable<const It>
+  {
+    return *it_;
+  }
+  constexpr auto operator->() const
+    requires __detail::__common_iter_has_arrow<It>
+  {
+    if constexpr (is_pointer_v<It> || requires { it_.operator->(); }) {
+      return it_;
+    } else if constexpr (is_reference_v<iter_reference_t<It>>) {
+      auto &&value = *it_;
+      return std::addressof(value);
+    } else {
+      return __arrow_proxy(*it_);
+    }
+  }
+
+  constexpr common_iterator &operator++() {
+    ++it_;
+    return *this;
+  }
+  constexpr decltype(auto) operator++(int) {
+    if constexpr (forward_iterator<It>) {
+      common_iterator old = *this;
+      ++it_;
+      return old;
+    } else {
+      return it_++;
+    }
+  }
+
+  template <class It2, sentinel_for<It> Sent2>
+    requires sentinel_for<Sent, It2>
+  friend constexpr bool operator==(const common_iterator &x,
+                                   const common_iterator<It2, Sent2> &y) {
+    if (x.at_end_ != y.at_end_) {
+      return x.at_end_ ? y.it_ == x.sent_ : x.it_ == y.sent_;
+    }
+    if constexpr (equality_comparable_with<It, It2>) {
+      return x.at_end_ || x.it_ == y.it_;
+    } else {
+      return true;
+    }
+  }
+
+  template <sized_sentinel_for<It> It2, sized_sentinel_for<It> Sent2>
+    requires sized_sentinel_for<Sent, It2>
+  friend constexpr iter_difference_t<It2>
+  operator-(const common_iterator &x, const common_iterator<It2, Sent2> &y) {
+    if (x.at_end_) {
+      return y.at_end_ ? 0 : x.sent_ - y.it_;
+    }
+    return y.at_end_ ? x.it_ - y.sent_ : x.it_ - y.it_;
+  }
+
+  friend constexpr iter_rvalue_reference_t<It>
+  iter_move(const common_iterator &it)
+    requires input_iterator<It>
+  {
+    return ranges::iter_move(it.it_);
+  }
+  template <indirectly_swappable<It> It2, class Sent2>
+  friend constexpr void iter_swap(const common_iterator &x,
+                                  const common_iterator<It2, Sent2> &y) {
+    ranges::iter_swap(x.it_, y.it_);
+  }
+
+private:
+  template <input_or_output_iterator It2, sentinel_for<It2> Sent2>
+    requires(!same_as<It2, Sent2>) && copyable<It2>
+  friend class common_iterator;
+
+  It it_ = It();
+  Sent sent_ = Sent();
+  bool at_end_ = false;
+};
+
+template <class It, class Sent>
+struct incrementable_traits<common_iterator<It, Sent>> {
+  using difference_type = iter_difference_t<It>;
+};
+
+template <class It, class Sent> struct __cpp2rust_common_pointer {
+  using type = void;
+};
+template <class It, class Sent>
+  requires __detail::__common_iter_has_arrow<It>
+struct __cpp2rust_common_pointer<It, Sent> {
+  using type =
+      decltype(std::declval<const common_iterator<It, Sent> &>().operator->());
+};
+template <class It> struct __cpp2rust_common_category {
+  using type = input_iterator_tag;
+};
+template <class It>
+  requires derived_from<typename iterator_traits<It>::iterator_category,
+                        forward_iterator_tag>
+struct __cpp2rust_common_category<It> {
+  using type = forward_iterator_tag;
+};
+
+template <input_iterator It, class Sent>
+struct iterator_traits<common_iterator<It, Sent>> {
+  using iterator_concept =
+      conditional_t<forward_iterator<It>, forward_iterator_tag,
+                    input_iterator_tag>;
+  using iterator_category = typename __cpp2rust_common_category<It>::type;
+  using value_type = iter_value_t<It>;
+  using difference_type = iter_difference_t<It>;
+  using pointer = typename __cpp2rust_common_pointer<It, Sent>::type;
+  using reference = iter_reference_t<It>;
+};
+#endif
 } // namespace std
 
 #endif

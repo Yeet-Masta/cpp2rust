@@ -362,11 +362,24 @@ impl std_atomic_int_ {
                     LvalueRef::bind(&raw const (*this).__base.__base),
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_0)),
                 );
-            if ((libc::memcmp(
-                ((&mut value as *mut i32) as *const ::libc::c_void),
-                ((&mut old as *mut i32) as *const ::libc::c_void),
-                (::std::mem::size_of::<i32>()),
-            )) != (0))
+            if (({
+                let sa = core::slice::from_raw_parts(
+                    ((&mut value as *mut i32) as *const ::libc::c_void) as *const u8,
+                    (::std::mem::size_of::<i32>()),
+                );
+                let sb = core::slice::from_raw_parts(
+                    ((&mut old as *mut i32) as *const ::libc::c_void) as *const u8,
+                    (::std::mem::size_of::<i32>()),
+                );
+                let mut diff = 0_i32;
+                for (x, y) in sa.iter().zip(sb.iter()) {
+                    if x != y {
+                        diff = (*x as i32) - (*y as i32);
+                        break;
+                    }
+                }
+                diff
+            }) != (0))
             {
                 return;
             }

@@ -2257,7 +2257,7 @@ pub unsafe fn greater_21() {
     }
     {
         temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
-        assert!((( ( ( ( digits ) == ( 5431 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_26 = 1 ); std_map_int__int__std_greater_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_26 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 9 ) ) ) ) && ( ( ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_greater_int___true_ :: size ( LvalueRef::bind(&raw const m . __base ) , ) ) == ( 4_usize ) ) ) ))
+        assert!((( ( ( digits ) == ( 5431 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_26 = 1 ); std_map_int__int__std_greater_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_26 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 9 ) ) ) && ( ( ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_greater_int___true_ :: size ( LvalueRef::bind(&raw const m . __base ) , ) ) == ( 4_usize ) ) ) ))
     };
     {
         temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());

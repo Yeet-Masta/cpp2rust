@@ -118,7 +118,8 @@ pub unsafe fn test_1() {
         })
     );
     assert!(
-        (((!(libcc2rs::is_lt((unordered)))) && (!(libcc2rs::is_gt((unordered)))))
+        ((!(libcc2rs::is_lt((unordered))))
+            && (!(libcc2rs::is_gt((unordered))))
             && (!(libcc2rs::is_eq((unordered)))))
     );
     assert!(

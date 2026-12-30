@@ -24,7 +24,7 @@ pub struct Layout {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(66)]
-pub struct Frame {
+pub struct Frame_ {
     #[offset(0)]
     pub tag: u16,
     #[offset(2)]

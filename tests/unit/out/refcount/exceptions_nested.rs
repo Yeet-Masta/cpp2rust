@@ -597,7 +597,8 @@ pub fn __throw_nested_0(object: RvalueRef<std_logic_error>, _a1: TrueType) {
     let _a1: Value<TrueType> = Rc::new(RefCell::new(_a1));
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std___with_nested_std_logic_error_>::zero_init());
+            let __p =
+                Ptr::alloc(<std___with_nested_std_logic_error_ as ZeroInitialization>::zero_init());
             std___with_nested_std_logic_error_::constructor_2(
                 __p.clone(),
                 RvalueRef::bind((object).clone()),
@@ -624,7 +625,7 @@ pub fn __throw_nested_1(object: RvalueRef<Plain>, _a1: TrueType) {
     let _a1: Value<TrueType> = Rc::new(RefCell::new(_a1));
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std___with_nested_Plain_>::zero_init());
+            let __p = Ptr::alloc(<std___with_nested_Plain_ as ZeroInitialization>::zero_init());
             std___with_nested_Plain_::constructor_2(__p.clone(), RvalueRef::bind((object).clone()));
             __p
         },
@@ -1494,7 +1495,7 @@ pub fn make_unique_6(
     args: Ptr<i8>,
 ) {
     std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Resource>::zero_init());
+        let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Resource::constructor_1(
@@ -1550,7 +1551,7 @@ pub fn open_8(name: LvalueRef<Const<Vec<i8>>>) {
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_runtime_error>::zero_init());
+                let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
                 {
                     temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     std_runtime_error::constructor_1(
@@ -1704,7 +1705,7 @@ impl Holder {
         std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
             field_ptr!(this, b),
             {
-                let __p = Ptr::alloc(<Resource>::zero_init());
+                let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
                 {
                     temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     Resource::constructor_1(
@@ -1778,7 +1779,7 @@ pub fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
     if (b == 0) {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_domain_error>::zero_init());
+                let __p = Ptr::alloc(<std_domain_error as ZeroInitialization>::zero_init());
                 std_domain_error::constructor_2(
                     __p.clone(),
                     Ptr::<i8>::from_string_literal(b"division by zero"),
@@ -1803,7 +1804,7 @@ pub fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
     if (b == 0_f64) {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_domain_error>::zero_init());
+                let __p = Ptr::alloc(<std_domain_error as ZeroInitialization>::zero_init());
                 std_domain_error::constructor_2(
                     __p.clone(),
                     Ptr::<i8>::from_string_literal(b"division by zero"),
@@ -2230,10 +2231,7 @@ fn main_0() -> i32 {
                 {
                     ::libcc2rs::throw(
                         {
-                            let __p = Ptr::alloc(
-                                <std_unique_ptr_Resource__std_default_delete_Resource__>::zero_init(
-                                ),
-                            );
+                            let __p = Ptr::alloc(<std_unique_ptr_Resource__std_default_delete_Resource__  as ZeroInitialization>::zero_init());
                             std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
                                 __p.clone(),
                                 RvalueRef::bind(p.as_pointer()),
@@ -2430,7 +2428,7 @@ pub fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> Exce
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_runtime_error>::zero_init());
+                let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
                 std_runtime_error::constructor_4(__p.clone(), LvalueRef::bind((object).clone()));
                 __p
             },
@@ -2455,7 +2453,7 @@ pub fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> Exce
 pub fn throwing___throw_length_error_19(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_length_error>::zero_init());
+            let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
             std_length_error::constructor_2(__p.clone(), (what).clone());
             __p
         },

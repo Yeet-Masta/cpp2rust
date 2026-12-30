@@ -313,7 +313,7 @@ impl Circle {
 }
 pub fn make_square_1(mut side: i32) -> Ptr<Shape> {
     return ({
-        let __p = Ptr::alloc(<Square>::zero_init());
+        let __p = Ptr::alloc(<Square as ZeroInitialization>::zero_init());
         Square::constructor_1(__p.clone(), side);
         __p
     })
@@ -321,7 +321,7 @@ pub fn make_square_1(mut side: i32) -> Ptr<Shape> {
 }
 pub fn use_circle_2() -> i32 {
     let mut shape: Ptr<Shape> = ({
-        let __p = Ptr::alloc(<Circle>::zero_init());
+        let __p = Ptr::alloc(<Circle as ZeroInitialization>::zero_init());
         Circle::constructor_1(__p.clone());
         __p
     })

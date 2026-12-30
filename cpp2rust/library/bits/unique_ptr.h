@@ -14,10 +14,11 @@
 #include <type_traits>
 #if __cplusplus >= 202002L
 #include <compare>
+#include <ostream>
 #endif
 
 // Not a system header, even if one includes it.
-# 21 "bits/unique_ptr.h"
+# 22 "bits/unique_ptr.h"
 namespace std {
 template <class T> struct default_delete {
   constexpr default_delete() noexcept = default;

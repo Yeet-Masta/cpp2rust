@@ -65,7 +65,7 @@ impl S {
                 return ({ S::scaled(LvalueRef::bind({ (*this_.borrow()).clone() })) });
             }
         )));
-        return ({ (*get.borrow()).call() }).clone();
+        return ({ (*get.borrow()).call() });
     }
 }
 pub fn main() {

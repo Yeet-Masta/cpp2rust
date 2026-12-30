@@ -194,7 +194,8 @@ pub unsafe fn test_14() {
                 && ((count_4()) == (1))
         };
         assert!(
-            (((alive) && ((count_4()) == (2)))
+            ((alive)
+                && ((count_4()) == (2))
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                     == (7)))
         );
@@ -227,7 +228,8 @@ pub unsafe fn test_15() {
         ))
     };
     assert!(
-        ((((bumped) == (4)) && ((count_4()) == (3)))
+        (((bumped) == (4))
+            && ((count_4()) == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
                 == (4)))
     );
@@ -236,7 +238,8 @@ pub unsafe fn test_15() {
         (*temporary!(__tmp_7 = Plain { id: 5 })).id
     };
     assert!(
-        ((((plain) == (5)) && ((count_4()) == (4)))
+        (((plain) == (5))
+            && ((count_4()) == (4))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
                 == (5)))
     );
@@ -247,7 +250,8 @@ pub unsafe fn test_15() {
             .id
     };
     assert!(
-        ((((inner) == (6)) && ((count_4()) == (5)))
+        (((inner) == (6))
+            && ((count_4()) == (5))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(4) as usize])
                 == (6)))
     );
@@ -323,9 +327,9 @@ pub unsafe fn test_18() {
     };
     assert!((alive));
     assert!(
-        ((((count_4()) == (2))
+        (((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
-                == (2)))
+                == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (1)))
     );
@@ -335,8 +339,8 @@ pub unsafe fn test_19() {
     assert!(((::std::mem::size_of::<Tracked>()) == (::std::mem::size_of::<Tracked>())));
     object!(declared, (Tracked), |declared| make_7(declared, 4,));
     assert!(
-        ((((declared.id) == (4))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
+        (((declared.id) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
             && ((count_4()) == (0)))
     );
 }
@@ -400,7 +404,7 @@ pub unsafe fn test_22() {
         object!(first, Tracked::constructor_1(1));
         object!(second, (Tracked), |second| make_7(second, 2,));
         object!(converted, Tracked::constructor_1(4));
-        assert!(((((count_4()) == (0)) && ((first.id) == (1))) && ((second.id) == (2))));
+        assert!((((count_4()) == (0)) && ((first.id) == (1)) && ((second.id) == (2))));
         assert!(((converted.id) == (4)));
     }
     assert!(((count_4()) == (3)));
@@ -604,7 +608,8 @@ pub unsafe fn test_31(mut flag: bool) {
         }
     };
     assert!(
-        ((((seen) == (3)) && ((count_4()) == (1)))
+        (((seen) == (3))
+            && ((count_4()) == (1))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
                 == (3)))
     );
@@ -617,7 +622,8 @@ pub unsafe fn test_31(mut flag: bool) {
             }) == (4))
     };
     assert!(
-        (((skipped) && ((count_4()) == (1)))
+        ((skipped)
+            && ((count_4()) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
     );
 }
@@ -875,7 +881,8 @@ pub unsafe fn test_44() {
         ]
     };
     assert!(
-        ((((values[(0) as usize]) == (1)) && ((values[(1) as usize]) == (0)))
+        (((values[(0) as usize]) == (1))
+            && ((values[(1) as usize]) == (0))
             && ((count_4()) == (1)))
     );
 }
@@ -913,7 +920,7 @@ pub unsafe fn test_45() {
     reset_3();
     let mut defaults: p4_default_member_initializer_of_constructor_Defaults =
         <p4_default_member_initializer_of_constructor_Defaults>::default();
-    assert!(((((defaults.id) == (1)) && ((defaults.seen) == (1))) && ((count_4()) == (1))));
+    assert!((((defaults.id) == (1)) && ((defaults.seen) == (1)) && ((count_4()) == (1))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -954,7 +961,8 @@ pub unsafe fn test_46() {
         }
     };
     assert!(
-        ((((elements[(0) as usize].seen) == (0)) && ((elements[(1) as usize].seen) == (0)))
+        (((elements[(0) as usize].seen) == (0))
+            && ((elements[(1) as usize].seen) == (0))
             && ((count_4()) == (2)))
     );
 }
@@ -986,7 +994,7 @@ pub unsafe fn test_47() {
             )),
         )
     });
-    assert!(((((direct.id) == (1)) && ((direct.seen) == (0))) && ((count_4()) == (1))));
+    assert!((((direct.id) == (1)) && ((direct.seen) == (0)) && ((count_4()) == (1))));
     object!(copied, (p4_constructor_argument_Wrapper), |copied| {
         temporary!(__tmp_51: Tracked = ZeroInitialization::zero_init());
         p4_constructor_argument_Wrapper::constructor_1(
@@ -997,7 +1005,7 @@ pub unsafe fn test_47() {
             )),
         )
     });
-    assert!(((((copied.id) == (2)) && ((copied.seen) == (1))) && ((count_4()) == (2))));
+    assert!((((copied.id) == (2)) && ((copied.seen) == (1)) && ((count_4()) == (2))));
 }
 pub unsafe fn test_48() {
     reset_3();
@@ -1103,11 +1111,11 @@ pub unsafe fn test_51(mut flag: bool) {
     reset_3();
     let mut late: bool = {
         temporary!(__tmp_61: Tracked = ZeroInitialization::zero_init());
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (0))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (0))
             && (({
                 temporary!(__tmp_61, Tracked::constructor_1(&raw mut __tmp_61, 1));
                 id_of_11(LvalueRef::bind(&mut __tmp_61))
-            }) == (1)))
+            }) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     };
     assert!((late));
@@ -1123,8 +1131,8 @@ pub unsafe fn test_51(mut flag: bool) {
         }
     };
     assert!(
-        ((((seen) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
+        (((seen) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
             && ((count_4()) == (1)))
     );
 }
@@ -1143,7 +1151,8 @@ pub unsafe fn test_52(mut flag: bool) {
         .id
     };
     assert!(
-        ((((id) == (1)) && ((count_4()) == (1)))
+        (((id) == (1))
+            && ((count_4()) == (1))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
                 == (1)))
     );
@@ -1160,7 +1169,8 @@ pub unsafe fn test_52(mut flag: bool) {
         .id
     };
     assert!(
-        ((((plain) == (3)) && ((count_4()) == (2)))
+        (((plain) == (3))
+            && ((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (3)))
     );
@@ -1254,7 +1264,8 @@ pub unsafe fn test_57() {
     reset_3();
     assert!(((once_55()) && ((count_4()) == (1))));
     assert!(
-        (((once_55()) && ((count_4()) == (1)))
+        ((once_55())
+            && ((count_4()) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
     );
 }
@@ -1318,7 +1329,8 @@ pub unsafe fn test_61() {
             && ((count_4()) == (2))
     };
     assert!(
-        (((alive) && ((count_4()) == (3)))
+        ((alive)
+            && ((count_4()) == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
                 == (2)))
     );
@@ -1334,7 +1346,8 @@ pub unsafe fn test_62() {
         })
     };
     assert!(
-        ((((target.id) == (1)) && ((count_4()) == (1)))
+        (((target.id) == (1))
+            && ((count_4()) == (1))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
                 == (1)))
     );
@@ -1346,7 +1359,8 @@ pub unsafe fn test_62() {
         })
     };
     assert!(
-        ((((target.id) == (2)) && ((count_4()) == (2)))
+        (((target.id) == (2))
+            && ((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (2)))
     );
@@ -1463,7 +1477,8 @@ pub unsafe fn test_66() {
             && ((count_4()) == (1))
     };
     assert!(
-        (((alive) && ((count_4()) == (2)))
+        ((alive)
+            && ((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (2)))
     );
@@ -1499,7 +1514,8 @@ pub unsafe fn test_67() {
         }
     };
     assert!(
-        ((((elements[(0) as usize].seen) == (0)) && ((elements[(1) as usize].seen) == (1)))
+        (((elements[(0) as usize].seen) == (0))
+            && ((elements[(1) as usize].seen) == (1))
             && ((count_4()) == (2)))
     );
 }
@@ -1542,8 +1558,8 @@ pub unsafe fn test_68() {
     }
     .as_mut_ptr();
     assert!(
-        (((((*elements.offset((0) as isize)).seen) == (0))
-            && (((*elements.offset((1) as isize)).seen) == (1)))
+        ((((*elements.offset((0) as isize)).seen) == (0))
+            && (((*elements.offset((1) as isize)).seen) == (1))
             && ((count_4()) == (2)))
     );
     {
@@ -1616,9 +1632,9 @@ pub unsafe fn test_71() {
         assert!((((count_4()) == (0)) && (((list).size()) == (2_usize))));
     }
     assert!(
-        ((((count_4()) == (2))
+        (((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
-                == (2)))
+                == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (1)))
     );
@@ -1715,10 +1731,9 @@ pub unsafe fn test_76() {
             )
         };
         assert!(
-            ((((count_4()) == (1))
-                && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
-                    [(0) as usize])
-                    == (-1_i32)))
+            (((count_4()) == (1))
+                && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                    == (-1_i32))
                 && (((*converted).id) == (1)))
         );
         temporary!(__tmp_95: Tracked = ZeroInitialization::zero_init());
@@ -1738,16 +1753,14 @@ pub unsafe fn test_76() {
         temporary!(__tmp_99: i32 = ZeroInitialization::zero_init());
         let field: *const i32 = temporary!(__tmp_99 = bits.field);
         bits.field = 1;
-        assert!(
-            ((((count_4()) == (1)) && (((*constructed).id) == (2))) && (((*listed).id) == (3)))
-        );
-        assert!(((((*widened) == (4_f64)) && ((*copied) == (5_i64))) && ((*field) == (7))));
+        assert!((((count_4()) == (1)) && (((*constructed).id) == (2)) && (((*listed).id) == (3))));
+        assert!((((*widened) == (4_f64)) && ((*copied) == (5_i64)) && ((*field) == (7))));
     }
     assert!(((count_4()) == (4)));
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize]) == (3))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize]) == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
-                == (2)))
+                == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
                 == (1)))
     );
@@ -1763,13 +1776,13 @@ pub unsafe fn test_77() {
             |__decomp_79| make_7(__decomp_79, 2,)
         );
         assert!(
-            ((((count_4()) == (0)) && (((*__decomp_78).id) == (1))) && ((__decomp_79.id) == (2)))
+            (((count_4()) == (0)) && (((*__decomp_78).id) == (1)) && ((__decomp_79.id) == (2)))
         );
     }
     assert!(
-        ((((count_4()) == (2))
+        (((count_4()) == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
-                == (2)))
+                == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
                 == (1)))
     );
@@ -1824,23 +1837,21 @@ pub unsafe fn test_81(mut flag: bool) {
             temporary!(__tmp_108, Tracked::constructor_1(&raw mut __tmp_108, 8))
         }));
         assert!(((count_4()) == (0)));
-        assert!(
-            (((((*parenthesized).id) == (1)) && (((*element).id) == (2))) && ((*member) == (4)))
-        );
-        assert!((((((*cast).id) == (5)) && (((*chosen).id) == (6))) && (((*last).id) == (8))));
+        assert!(((((*parenthesized).id) == (1)) && (((*element).id) == (2)) && ((*member) == (4))));
+        assert!(((((*cast).id) == (5)) && (((*chosen).id) == (6)) && (((*last).id) == (8))));
     }
     assert!(((count_4()) == (7)));
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (8))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (8))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
-                == (6)))
+                == (6))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
                 == (5)))
     );
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize]) == (4))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize]) == (4))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(4) as usize])
-                == (3)))
+                == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(5) as usize])
                 == (2)))
     );
@@ -2006,7 +2017,8 @@ pub unsafe fn test_88() {
         }
     }
     assert!(
-        ((((sum) == (5)) && ((count_4()) == (1)))
+        (((sum) == (5))
+            && ((count_4()) == (1))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
                 == (1)))
     );
@@ -2186,9 +2198,9 @@ pub unsafe fn test_97() {
     }
     assert!(((count_4()) == (3)));
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (3))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
-                == (2)))
+                == (2))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
                 == (1)))
     );
@@ -2218,13 +2230,13 @@ impl Destructible for p8_extended_order_with_statics_Static {
             (*this).id;
         if (((*this).id) == (1)) {
             assert!(
-                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)) == (4))
+                (((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)) == (4))
                     && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
                         [(0) as usize])
-                        == (4)))
+                        == (4))
                     && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
                         [(1) as usize])
-                        == (3)))
+                        == (3))
                     && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
                         [(2) as usize])
                         == (2)))
@@ -2292,9 +2304,9 @@ pub unsafe fn bind_local_103() {
 }
 pub unsafe fn test_105() {
     assert!(
-        ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut first_100)).id) == (1))
-            && (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut bound_101))).id) == (2)))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut last_102)).id) == (3)))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut first_100)).id) == (1))
+            && (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut bound_101))).id) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut last_102)).id) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)) == (0)))
     );
     bind_local_103();

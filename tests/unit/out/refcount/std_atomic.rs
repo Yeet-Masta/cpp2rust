@@ -2397,7 +2397,9 @@ impl std_shared_ptr_std_atomic_int__ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_std_atomic_int__>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___pointer_block_std_atomic_int__ as ZeroInitialization>::zero_init(),
+                    );
                     std___pointer_block_std_atomic_int__::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -2700,7 +2702,7 @@ impl std_shared_ptr_std_atomic_int__ {}
 pub fn make_shared_17(__return: Ptr<std_shared_ptr_std_atomic_int__>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<std_atomic_int_> = {
-        let __p = Ptr::alloc(<std_atomic_int_>::zero_init());
+        let __p = Ptr::alloc(<std_atomic_int_ as ZeroInitialization>::zero_init());
         std_atomic_int_::constructor_2(__p.clone(), (args.read()));
         __p
     };

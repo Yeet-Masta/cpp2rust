@@ -45,8 +45,9 @@ fn main_0() -> i32 {
     };
     assert!((p.with(|__s| __s.keep) == 7));
     assert!(
-        ((((p.with(|__s| __s.a) == 0) && (p.with(|__s| __s.b) == 0_i64))
-            && (((array_elem!(p, c, 4).read()) as i32) == 0))
+        ((p.with(|__s| __s.a) == 0)
+            && (p.with(|__s| __s.b) == 0_i64)
+            && (((array_elem!(p, c, 4).read()) as i32) == 0)
             && (p.with(|__s| __s.last) == 0))
     );
     field!(p, a).write(1);

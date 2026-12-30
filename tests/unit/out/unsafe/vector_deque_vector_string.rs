@@ -578,12 +578,12 @@ unsafe fn main_0() -> i32 {
     (*((std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(&raw mut ints))).as_ptr()
         as *mut i32)) = 7;
     assert!(
-        ((((*((std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(&raw mut ints),))
+        (((*((std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(&raw mut ints),))
             .as_ptr() as *mut i32))
             == (7))
             && ((*((std_deque_int__std_allocator_int__::back_40(LvalueRef::bind(&raw mut ints),))
                 .as_ptr() as *mut i32))
-                == (2)))
+                == (2))
             && ((*((std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(&raw mut d),))
                 .as_ptr() as *mut i32))
                 == (5)))
@@ -606,7 +606,7 @@ unsafe fn main_0() -> i32 {
         push_2(LvalueRef::bind(_v), LvalueRef::bind(_s))
     });
     assert!(
-        (((((row).size()) == (6_usize))
+        ((((row).size()) == (6_usize))
             && ((*(row).element((3_usize))) == {
                 std::slice::from_raw_parts(
                     (c"text".as_ptr()),
@@ -616,7 +616,7 @@ unsafe fn main_0() -> i32 {
                         + 1,
                 )
                 .to_vec()
-            }))
+            })
             && ((*(row).element((4_usize))) == {
                 std::slice::from_raw_parts(
                     (c"next".as_ptr()),

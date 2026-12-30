@@ -190,22 +190,22 @@ pub fn max_arrays_10() {
                 == 5))
     );
     assert!(
-        ((((((LessThanComparable::is_less(
+        ((LessThanComparable::is_less(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (LessThanComparable::is_less(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))) && (!LessThanComparable::is_less(
+        )) && (!LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))) && (!LessThanComparable::is_less(
+        )) && (!LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))) && (NotEqualComparable::is_not_equal(
+        )) && (NotEqualComparable::is_not_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))) && (!(Cpp17EqualityComparable::is_equal(
+        )) && (!(Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))))
@@ -219,7 +219,7 @@ pub fn max_arrays_10() {
         Rc::new(RefCell::new((0))),
     )));
     assert!(
-        ((({
+        (({
             (*(*(libcc2rs::max(
                 (e.as_pointer()).bind_lvalue_const(),
                 (f.as_pointer()).bind_lvalue_const(),
@@ -234,7 +234,7 @@ pub fn max_arrays_10() {
             && (LessThanComparable::is_less(
                 (f.as_pointer()).bind_lvalue_const(),
                 (e.as_pointer()).bind_lvalue_const()
-            )))
+            ))
             && (NotEqualComparable::is_not_equal(
                 (e.as_pointer()).bind_lvalue_const(),
                 (f.as_pointer()).bind_lvalue_const()

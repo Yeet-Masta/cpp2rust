@@ -614,6 +614,19 @@ GetAllVars(const clang::Stmt *stmt);
 
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var);
 
+bool IsAllocaCall(const clang::Stmt *stmt);
+
+// Whether stmt allocates memory that is freed when its function returns.
+bool CallsAlloca(const clang::Stmt *stmt);
+
+// The spelling of a Rust type without what doesn't change it.
+std::string NormalizeType(std::string type);
+
+// The list in init, of the elements of an array or of the fields of a struct
+// that has no bases, if an element may read those of var before it.
+const clang::InitListExpr *GetSelfReadingList(const clang::Expr *init,
+                                              const clang::VarDecl *var);
+
 // Whether a and b refer to a common variable or field.
 bool ReferToCommonVar(const clang::Stmt *a, const clang::Stmt *b);
 

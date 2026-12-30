@@ -130,7 +130,8 @@ pub fn test_5() {
         CxxVector::construct((v), ((2_usize),))
     });
     assert!(
-        (((defaults_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 0))
+        ((defaults_0.with(|rc| *rc.borrow()) == 2)
+            && (copies_1.with(|rc| *rc.borrow()) == 0)
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     assert!(
@@ -141,7 +142,8 @@ pub fn test_5() {
     ({ reset_4() });
     CxxVector::resize((&mut v), (3_usize));
     assert!(
-        (((defaults_0.with(|rc| *rc.borrow()) == 1) && (copies_1.with(|rc| *rc.borrow()) == 0))
+        ((defaults_0.with(|rc| *rc.borrow()) == 1)
+            && (copies_1.with(|rc| *rc.borrow()) == 0)
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     object!(c, Counted::constructor_1());
@@ -149,13 +151,15 @@ pub fn test_5() {
     ({ reset_4() });
     CxxVector::push_back((&mut v), (c.as_pointer()).bind_lvalue_const());
     assert!(
-        (((defaults_0.with(|rc| *rc.borrow()) == 0) && (copies_1.with(|rc| *rc.borrow()) == 1))
+        ((defaults_0.with(|rc| *rc.borrow()) == 0)
+            && (copies_1.with(|rc| *rc.borrow()) == 1)
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     assert!((((v).element((3_usize)).with(|__s| __s.v) == 5) && ({ (*c.borrow()).v } == 5)));
     CxxVector::push_back((&mut v), (c.as_pointer()).bind_rvalue());
     assert!(
-        (((defaults_0.with(|rc| *rc.borrow()) == 0) && (copies_1.with(|rc| *rc.borrow()) == 1))
+        ((defaults_0.with(|rc| *rc.borrow()) == 0)
+            && (copies_1.with(|rc| *rc.borrow()) == 1)
             && (moves_2.with(|rc| *rc.borrow()) == 1))
     );
     assert!((((v).element((4_usize)).with(|__s| __s.v) == 5) && ({ (*c.borrow()).v } == 0)));
@@ -369,8 +373,8 @@ pub fn test_11() {
     };
     assert!(
         ({
-            (((*w.borrow()).size() == 3_usize)
-                && ((({ (*w.borrow()).element((0_usize)) }).read()) == 1))
+            ((*w.borrow()).size() == 3_usize)
+                && ((({ (*w.borrow()).element((0_usize)) }).read()) == 1)
                 && ((({ (*w.borrow()).element((2_usize)) }).read()) == 3)
         })
     );
@@ -494,24 +498,6 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
         __return.write((args.read()));
     }
 }
-impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
-impl Cpp17Allocator for Alloc_int_ {
-    type ValueType = i32;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
-        let a = a.as_pointer();
-        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
-    }
-    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
-        let a = a.as_pointer();
-        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
-    }
-}
 impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
     fn destroy(a: LvalueRef<Self>, p: Ptr<i32>) {
         let a = a.as_pointer();
@@ -542,6 +528,24 @@ impl Cpp17Allocator for FullAlloc_int_ {
         let a = a.const_cast();
         __return
             .write(({ Self::select_on_container_copy_construction(LvalueRef::bind((a).clone())) }));
+    }
+}
+impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
+impl Cpp17Allocator for Alloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
     }
 }
 impl Cpp17AllocatorDestroy<Counted> for Alloc_Counted_ {}

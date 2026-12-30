@@ -73,9 +73,9 @@ unsafe fn main_0() -> i32 {
             (&mut b).bind_lvalue_const(),
         )
     };
-    let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
-        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*(v).element((0_usize))).v) == (1)))
+    let mut ok: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
+        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1))
+        && (((*(v).element((0_usize))).v) == (1))
         && (((*(v).element((1_usize))).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(

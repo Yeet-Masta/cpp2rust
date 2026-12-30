@@ -1045,6 +1045,9 @@ public:
   virtual bool VisitAtomicExpr(clang::AtomicExpr *expr);
 
   bool ConvertAtomicBuiltin(clang::CallExpr *expr);
+  // Converts a call of a builtin that has no rule, as its operands can have any
+  // type, or aren't evaluated.
+  bool ConvertCompilerBuiltin(clang::CallExpr *expr);
   std::string GetAtomicFunction(std::string_view name) const;
   std::string ConvertAtomicPointer(clang::Expr *expr, bool is_object = false);
   std::string ConvertAtomicOperand(clang::Expr *expr,
@@ -1519,6 +1522,8 @@ protected:
   // Local variables hoisted outside a goto_block so that all labels can see and
   // use the variables.
   std::unordered_set<const clang::VarDecl *> hoisted_decls_;
+  // The variable whose initializer, which reads it, is being converted.
+  const clang::VarDecl *self_reading_var_ = nullptr;
 
   // A call whose result a field is read from, e.g., `f(g()).x`, and the
   // bindings of the temporaries of its arguments, which the read is in the

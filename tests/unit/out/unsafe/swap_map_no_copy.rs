@@ -1123,8 +1123,8 @@ impl MovedPair {
     }
 }
 pub unsafe fn swapped_once_14() -> bool {
-    let mut ok: bool = (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_11)) == (1))
-        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_12)) == (2)))
+    let mut ok: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_11)) == (1))
+        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_12)) == (2))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_13)) == (1));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_11)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_12)) = {
@@ -1213,7 +1213,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
-        assert!((( ( ( ( std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: size ( LvalueRef::bind(&raw const m2 . __base ) , ) ) == ( 2_usize ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_16 = 1 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) } ) ).as_ptr() as *mut Tracked ) ) . v ) == ( 20 ) ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_17 = 2 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_17 ) , ) } ) ).as_ptr() as *mut Tracked ) ) . v ) == ( 10 ) ) ) ))
+        assert!((( ( ( std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: size ( LvalueRef::bind(&raw const m2 . __base ) , ) ) == ( 2_usize ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_16 = 1 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) } ) ).as_ptr() as *mut Tracked ) ) . v ) == ( 20 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_17 = 2 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_17 ) , ) } ) ).as_ptr() as *mut Tracked ) ) . v ) == ( 10 ) ) ) ))
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
     let mut arr: [Tracked; 3] = ZeroInitialization::zero_init();

@@ -1826,9 +1826,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ok: bool = (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_15))
-        == (1))
-        && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_17)).1)))
+    let mut ok: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_15)) == (1))
+        && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_17)).1))
         && (((*std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::operator_arrow(
             LvalueRef::bind(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_17)).0,
@@ -1952,9 +1951,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (0)))
             as i32))
         != 0;
@@ -1977,9 +1976,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (0)))
             as i32))
         != 0;
@@ -1996,9 +1995,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (1)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (0)))
             as i32))
         != 0;
@@ -2022,19 +2021,19 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (4))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (1)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (1)))
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((((moved).1)
+        & ((((moved).1)
             && (((*std___cpp2rust_tree_iterator_std_pair_const_int__Item___false_::operator_arrow(
                 LvalueRef::bind(&raw const (moved).0),
             ))
             .1
-            .value) == (20)))
+            .value) == (20))
             && ((source.value) == (-1_i32))) as i32))
         != 0;
     object!(refs, std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefItem___::constructor_1());
@@ -2069,9 +2068,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (5))
-            && ((counter) == (5)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (5))
+            && ((counter) == (5))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (0))
             && (!((ref_hit).1))) as i32))
         != 0;
     key.prefix_inc();
@@ -2090,9 +2089,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (6))
-            && ((counter) == (7)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (1)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_7)) == (6))
+            && ((counter) == (7))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (1))
             && ((ref_new).1)) as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( ( ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__RefItem___false_ :: operator_arrow ( LvalueRef::bind(&raw const (ref_hit ).0 ) , ) ) ).1 . value ) == ( 5 ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__RefItem___false_ :: operator_arrow ( LvalueRef::bind(&raw const (ref_new ).0 ) , ) ) ).1 . value ) == ( 7 ) ) ) ) as i32 ) ) != 0 ;
@@ -2119,9 +2118,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (0)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (0))
             && (!((temporary_hit).1))) as i32))
         != 0;
     key.prefix_inc();
@@ -2142,9 +2141,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     ok = ((ok as i32)
-        & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (1)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_8)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_9)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_10)) == (1))
             && ((temporary_new).1)) as i32))
         != 0;
     ok = ((ok as i32)

@@ -58,8 +58,9 @@ pub fn swap_scalars_3() {
     );
     assert!(
         ({
-            ((((*array.borrow())[(0) as usize] == 7) && ((*array.borrow())[(1) as usize] == 2))
-                && ((*array.borrow())[(2) as usize] == 5))
+            ((*array.borrow())[(0) as usize] == 7)
+                && ((*array.borrow())[(1) as usize] == 2)
+                && ((*array.borrow())[(2) as usize] == 5)
                 && ((*a.borrow()) == 6)
         })
     );

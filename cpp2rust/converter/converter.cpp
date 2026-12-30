@@ -1156,6 +1156,9 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
     // The derived classes are destroyed already.
     EmitVPtrWrites(dtor->getParent());
   }
+  if (CallsAlloca(decl->getBody())) {
+    StrCat("let __frame = ::libcc2rs::Frame::default();");
+  }
   ConvertBodyStmts(decl->getBody());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     StrCat(DestroyMembers(dtor->getParent()));
@@ -1340,6 +1343,18 @@ bool Converter::ConvertVarDecl(clang::VarDecl *decl) {
     if (decl->getType()->isReferenceType()) {
       llvm::report_fatal_error(
           "self-referential initializer of a reference is not supported");
+    }
+    if (auto *list = GetSelfReadingList(decl->getInit(), decl)) {
+      ScopedValue variable(self_reading_var_, decl);
+      hoisted_decls_.insert(decl);
+      ConvertVarDeclSkipInit(decl);
+      StrCat(token::kAssign,
+             decl->getType()->isArrayType() ? ConvertVarDefaultInit(decl)
+                                            : ConvertVarZeroInit(decl),
+             token::kSemiColon);
+      ConvertInitListIntoStorage(
+          list, GetPlacementReceiver(GetNamedDeclAsString(decl)));
+      return false;
     }
     if (DefaultInitHasSideEffects(ctx_, decl->getType())) {
       // The constructor runs on storage that the initializer can refer to.
@@ -3147,7 +3162,8 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
       ConvertInBlockStorage(expr)) {
     return false;
   }
-  if (ConvertSpecialCall(expr) || ConvertAtomicBuiltin(expr)) {
+  if (ConvertSpecialCall(expr) || ConvertAtomicBuiltin(expr) ||
+      ConvertCompilerBuiltin(expr)) {
     return false;
   }
   std::optional<TempMaterializationCtx> temps;
@@ -3163,6 +3179,60 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
   }
   EmitCallResult(expr, std::move(str), temps ? &*temps : nullptr);
   return false;
+}
+
+bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
+  auto *callee = expr->getDirectCallee();
+  if (!callee || !callee->getBuiltinID()) {
+    return false;
+  }
+  auto name = callee->getName();
+  if (name == "__builtin_assume" || name == "__assume") {
+    // Its operand isn't evaluated.
+    StrCat("()");
+    MarkFresh();
+    return true;
+  }
+  if (name == "__builtin_prefetch") {
+    StrCat(
+        std::format("{{ let _ = {}; }}", ConvertFreshRValue(expr->getArg(0))));
+    MarkFresh();
+    return true;
+  }
+  if (name == "__builtin_assume_aligned") {
+    auto *pointer = expr->getArg(0);
+    bool is_const = pointer->getType()->getPointeeType().isConstQualified();
+    EmitFresh(ConvertFreshRValue(pointer) +
+              (*keyword_unsafe_ && is_const ? ".cast_mut()" : ""));
+    return true;
+  }
+  if (IsAllocaCall(expr)) {
+    EmitFresh(std::format("__frame.alloca{}({})",
+                          *keyword_unsafe_ ? "_unsafe" : "",
+                          ConvertFreshRValue(expr->getArg(0))));
+    return true;
+  }
+  if (!name.consume_front("__builtin_") || !name.consume_back("_overflow")) {
+    return false;
+  }
+  // The type of the operands is part of the name of some.
+  llvm::StringRef operation;
+  for (llvm::StringRef op : {"add", "sub", "mul"}) {
+    if (name.contains(op)) {
+      operation = op;
+    }
+  }
+  if (operation.empty()) {
+    return false;
+  }
+  // The operands no longer borrow the object that is written.
+  StrCat(std::format("::libcc2rs::{}_overflow{}({}, {}, {})", operation.str(),
+                     *keyword_unsafe_ ? "_unsafe" : "",
+                     ConvertAtomicOperand(expr->getArg(0), {}),
+                     ConvertAtomicOperand(expr->getArg(1), {}),
+                     ConvertFreshPointer(expr->getArg(2))));
+  MarkFresh();
+  return true;
 }
 
 bool Converter::CallReturnsReferenceMarker(const clang::CallExpr *expr) const {
@@ -3277,7 +3347,8 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   }
 
   if (auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
-      opcall && !IsUserOperatorCall(opcall)) {
+      opcall && !IsUserOperatorCall(opcall) &&
+      !AsLambdaOperatorCall(opcall->getDirectCallee())) {
     ConvertCXXOperatorCallExpr(opcall);
     return true;
   }
@@ -3830,7 +3901,8 @@ Converter::ConvertCallExpr(clang::CallExpr *expr) {
              method && (GetRecordTrait(method) == &kCopyAssignable ||
                         GetRecordTrait(method) == &kMoveAssignable)) {
     ConvertAssignCall(expr, method);
-  } else if (auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
+  } else if (auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+             opcall && !AsLambdaOperatorCall(opcall->getDirectCallee())) {
     // Calls to other operators are converted by VisitCallExpr.
     assert(IsUserOperatorCall(opcall));
     ConvertUserOperatorCall(opcall);
@@ -5037,7 +5109,14 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
     ConvertCast(type);
     MarkFresh();
   } else if (expr->isLogicalOp()) {
-    {
+    // The operators of a chain associate to the left, and rustfmt takes too
+    // long on deep parentheses.
+    if (auto *chain =
+            clang::dyn_cast<clang::BinaryOperator>(lhs->IgnoreImplicit());
+        chain && chain->getOpcode() == expr->getOpcode()) {
+      PushExprKind push(*this, ExprKind::RValue);
+      ConvertBinaryOperator(chain);
+    } else {
       PushParen paren(*this);
       ConvertBoolOperand(lhs);
     }
@@ -6454,11 +6533,21 @@ void Converter::BuildOrWriteIntoStorage(clang::QualType type, clang::Expr *expr,
     ConvertIntoStorage(expr, std::string(receiver));
     return;
   }
+  if (auto *list = self_reading_var_
+                       ? GetSelfReadingList(expr, self_reading_var_)
+                       : nullptr) {
+    ConvertInitListIntoStorage(list, std::format("({})", receiver));
+    return;
+  }
   std::string value;
   {
     Buffer buf(*this);
     ConvertStoredValue(type, expr);
     value = std::move(buf).str();
+  }
+  if (self_reading_var_) {
+    // What it borrows is given back before the write.
+    value = std::format("{{ {} }}", value);
   }
   StrCat(std::format("({}).write({})", receiver, value));
 }
@@ -6867,7 +6956,17 @@ bool Converter::VisitLambdaExpr(clang::LambdaExpr *expr) {
 }
 
 void Converter::ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) {
-  assert(!decl->isGenericLambda());
+  if (decl->isGenericLambda()) {
+    StrCat("lambda!");
+    PushParen paren(*this);
+    StrCat("Generic", token::kComma, "{}");
+    ForEachLambdaCallOperator(decl, [&](clang::CXXMethodDecl *call_operator) {
+      StrCat(token::kComma);
+      ConvertLambdaClosure(decl, call_operator);
+    });
+    MarkFresh();
+    return;
+  }
   auto call_operator = decl->getLambdaCallOperator();
   auto proto = call_operator->getType()->castAs<clang::FunctionProtoType>();
   StrCat(std::format("FnPtr::<{}>::new", ConvertFunctionPointerType(proto)));
@@ -8689,6 +8788,14 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
           (is_call ? !CallCanReturnArg(ctx_, expr, ph_ctx.arg_idx)
                    : inline_temporaries_));
   if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
+    // A reference to an object of any type can be bound to the array.
+    if (NormalizeType(Mapper::GetParamType(*this, expr, ph_ctx.arg_idx))
+            .contains(NormalizeType(GetUnboxedTypeAsString(arg->getType())))) {
+      Buffer buf(*this);
+      PushExprKind push(*this, ExprKind::RValue);
+      ConvertAddrOf(arg, ctx_.getPointerType(arg->getType()));
+      return std::move(buf).str();
+    }
     return ConvertElementPtr(arg);
   }
   bool borrows = RuleRegistry::BorrowsArg(ctx_, expr, ph_ctx.arg_idx);

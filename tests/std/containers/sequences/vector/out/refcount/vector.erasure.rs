@@ -18,7 +18,8 @@ pub fn test_0() {
     ));
     assert!((CxxVector::erase_value((&mut v), (1)) == 3_usize));
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 2)
             && (((v).element((1_usize)).read()) == 3))
     );
     assert!((CxxVector::erase_value((&mut v), (4)) == 0_usize));
@@ -120,7 +121,8 @@ pub fn test_4() {
         ) == 3_usize)
     );
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 2)
             && (((v).element((1_usize)).read()) == 4))
     );
     assert!(
@@ -246,8 +248,9 @@ pub fn test_6() {
         ) == 2_usize)
     );
     assert!(
-        (((((v).size() == 3_usize) && (((v).element((0_usize)).read()) == 3))
-            && (((v).element((1_usize)).read()) == 6))
+        (((v).size() == 3_usize)
+            && (((v).element((0_usize)).read()) == 3)
+            && (((v).element((1_usize)).read()) == 6)
             && (((v).element((2_usize)).read()) == 9))
     );
 }

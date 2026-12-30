@@ -26,3 +26,7 @@ fn t3() -> StringHash {
 fn f4(a0: &StringHash, a1: &Vec<i8>) -> usize {
     StringHash::hash(a1)
 }
+
+fn f5<T1: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T1> {
+    a0.const_cast()
+}

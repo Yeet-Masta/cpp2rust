@@ -1065,8 +1065,8 @@ unsafe fn main_0() -> i32 {
         ( * ((( { temporary!(__tmp_9, make_key_15 ( &raw mut __tmp_9 , 4 , ) ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_9 ) , ) } ) ).as_ptr() as *mut i32 ) ) = 41
     };
     ok = ((ok as i32)
-        & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_14)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_13)) == (1)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_14)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_13)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_12)) == (2)))
             as i32))
         != 0;
@@ -1081,8 +1081,8 @@ unsafe fn main_0() -> i32 {
     ))
     .as_ptr() as *mut i32)) = 31;
     ok = ((ok as i32)
-        & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_13)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_12)) == (2)))
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_13)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_12)) == (2))
             && ((c.k) == (3))) as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( ( ( ( std___cpp2rust_tree_Key__std_pair_const_Key__int___std___cpp2rust_key_of_map_Key__int___std_less_Key___true_ :: size ( LvalueRef::bind(&raw const m . __base ) , ) ) == ( 4_usize ) ) ) as i32 ) ) != 0 ;

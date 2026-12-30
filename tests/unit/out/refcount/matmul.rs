@@ -212,7 +212,7 @@ pub fn make_unique_0(
     __return: Ptr< std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ >,
     mut size: usize,
 ) {
-    std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_3_1(__return.clone(), { let __n = (size ) as usize; let __p = Ptr::alloc_array((0..__n).map(|_| <std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::zero_init()).collect::<Box<[std_unique_ptr_intarrarr__std_default_delete_intarrarr__]>>()); for __i in 0..__n { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(__p.offset(__i)) ;
+    std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_3_1(__return.clone(), { let __n = (size ) as usize; let __p = Ptr::alloc_array((0..__n).map(|_| <std_unique_ptr_intarrarr__std_default_delete_intarrarr__ as ZeroInitialization>::zero_init()).collect::<Box<[std_unique_ptr_intarrarr__std_default_delete_intarrarr__]>>()); for __i in 0..__n { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(__p.offset(__i)) ;
 } __p } ) ;
     return;
 }

@@ -271,7 +271,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((xs[(0) as usize].v) == (1)) && ((xs[(1) as usize].v) == (2)))
+        (((xs[(0) as usize].v) == (1))
+            && ((xs[(1) as usize].v) == (2))
             && ((xs[(2) as usize].v) == (3)))
     );
     let mut p: Custom = Custom { v: 5 };
@@ -330,7 +331,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((ms[(0) as usize].v) == (4)) && ((ms[(1) as usize].v) == (5)))
+        (((ms[(0) as usize].v) == (4))
+            && ((ms[(1) as usize].v) == (5))
             && ((ms[(2) as usize].v) == (6)))
     );
     assert!(
@@ -421,7 +423,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((bs[(0) as usize].v) == (1)) && ((bs[(1) as usize].v) == (2)))
+        (((bs[(0) as usize].v) == (1))
+            && ((bs[(1) as usize].v) == (2))
             && ((bs[(2) as usize].v) == (3)))
     );
     let mut ri1: RefInt = RefInt { v: 1 };

@@ -244,7 +244,7 @@ pub fn test_6() {
         )
     };
     let mut allocated: Ptr<p7_1_class_prvalue_operands_S> = {
-        let __p = Ptr::alloc(<p7_1_class_prvalue_operands_S>::zero_init());
+        let __p = Ptr::alloc(<p7_1_class_prvalue_operands_S as ZeroInitialization>::zero_init());
         if no {
             p7_1_class_prvalue_operands_S::constructor_1(__p.clone(), 20);
         } else {

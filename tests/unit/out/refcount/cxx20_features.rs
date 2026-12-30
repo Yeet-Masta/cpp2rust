@@ -66,7 +66,10 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
     type IteratorCategory = RandomAccessIteratorTag;
 }
 thread_local!(
-    pub static dynamic_extent_0: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static disable_sized_range_0: Value<bool> = Rc::new(RefCell::new(false));
+);
+thread_local!(
+    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_7_1(this: Ptr<Self>, range: LvalueRef<CxxVector<i32>>) {
@@ -112,13 +115,13 @@ impl std_span_const_int__18446744073709551615_ {
     }
 }
 impl std_span_const_int__18446744073709551615_ {}
-pub fn add_2(mut a: i32, mut b: i32) -> i32 {
+pub fn add_3(mut a: i32, mut b: i32) -> i32 {
     return (a + b);
 }
-pub fn add_3(mut a: f64, mut b: f64) -> f64 {
+pub fn add_4(mut a: f64, mut b: f64) -> f64 {
     return (a + b);
 }
-pub fn lam_4(mut x: i32) -> i32 {
+pub fn lam_5(mut x: i32) -> i32 {
     return (x + 1);
 }
 #[derive(TypeTraits)]
@@ -167,21 +170,21 @@ impl V {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-pub fn total_5(s: std_span_const_int__18446744073709551615_) -> i32 {
+pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {
     let s: Value<std_span_const_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     return ({
-        accumulate_6(
+        accumulate_7(
             ({ std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) }),
             ({ std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) }),
             0,
         )
     });
 }
-pub fn sq_7(mut x: i32) -> i32 {
+pub fn sq_8(mut x: i32) -> i32 {
     return (x * x);
 }
 thread_local!(
-    pub static gg_8: Value<i32> = Rc::new(RefCell::new(({ sq_7(4) })));
+    pub static gg_9: Value<i32> = Rc::new(RefCell::new(({ sq_8(4) })));
 );
 pub type E = i32;
 pub const E_A: E = 0;
@@ -193,9 +196,9 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %g %d\n",
-        ({ add_2(1, 2,) }),
-        ({ add_3(1.5_f64, 2_f64,) }),
-        ({ lam_4(3,) })
+        ({ add_3(1, 2,) }),
+        ({ add_4(1.5_f64, 2_f64,) }),
+        ({ lam_5(3,) })
     );
     let x: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 2 }));
     let y: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 3 }));
@@ -228,7 +231,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({
-            total_5({
+            total_6({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_7_1(
@@ -238,7 +241,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }),
-        gg_8.with(|rc| *rc.borrow())
+        gg_9.with(|rc| *rc.borrow())
     );
     let mut e: E = E_B;
     printf!(b"%d\n", ((e == E_A) as i32));
@@ -259,7 +262,7 @@ fn main_0() -> i32 {
             printf!(b"o\n");
         }
     };
-    let mut d: D_9 = D_9 { i: 1, j: 5 };
+    let mut d: D_10 = D_10 { i: 1, j: 5 };
     printf!(b"%d%d\n", d.i, d.j);
     {
         let mut s: i32 = 0;
@@ -286,23 +289,23 @@ fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct D_9 {
+pub struct D_10 {
     #[offset(0)]
     pub i: i32,
     #[offset(4)]
     pub j: i32,
 }
-impl D_9 {
+impl D_10 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for D_9 {
+impl Default for D_10 {
     fn default() -> Self {
-        { D_9 { i: 1, j: 2 } }
+        { D_10 { i: 1, j: 2 } }
     }
 }
-pub fn accumulate_6(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i32 {
+pub fn accumulate_7(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i32 {
     'loop_: while ({ (first).clone() } != { (last).clone() }) {
         'for_body: {
             init = ({ init } + { (first.read()) });
@@ -322,6 +325,7 @@ impl MoveAssignable for std_optional_int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = dynamic_extent_0.with(|_| ());
-    let _ = gg_8.with(|_| ());
+    let _ = disable_sized_range_0.with(|_| ());
+    let _ = dynamic_extent_1.with(|_| ());
+    let _ = gg_9.with(|_| ());
 }

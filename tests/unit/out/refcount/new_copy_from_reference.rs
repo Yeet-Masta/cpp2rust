@@ -13,7 +13,7 @@ pub fn mk_0(v: LvalueRef<Const<Vec<i8>>>) -> Ptr<Vec<i8>> {
 pub fn mk_1(v: LvalueRef<Const<CxxVector<i32>>>) -> Ptr<CxxVector<i32>> {
     let v = v.const_cast();
     return {
-        let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
+        let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
         CxxVector::construct((__p.clone()), (((v).clone()).bind_lvalue_const(),));
         __p
     };

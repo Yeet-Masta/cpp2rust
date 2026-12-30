@@ -524,7 +524,7 @@ impl std___any_holder_double_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_double_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_double_ as ZeroInitialization>::zero_init());
             std___any_holder_double_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -579,7 +579,7 @@ impl std_any {
         let value = value.as_pointer();
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_double_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_double_ as ZeroInitialization>::zero_init());
                 std___any_holder_double_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -1304,7 +1304,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_type_index__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_type_index__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -1392,7 +1392,7 @@ return ;
 if ( parent ).is_null() { __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
 return ;
 ;
-} __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+} __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
 return ;
 ;
@@ -1595,7 +1595,7 @@ impl Destructible for std_unique_ptr_M__std_default_delete_M__ {
 }
 pub fn make_unique_7(__return: Ptr<std_unique_ptr_M__std_default_delete_M__>) {
     std_unique_ptr_M__std_default_delete_M__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<M>::zero_init());
+        let __p = Ptr::alloc(<M as ZeroInitialization>::zero_init());
         M::constructor_1(__p.clone());
         __p
     });
@@ -2038,7 +2038,7 @@ if ! ( node ).is_null() { __return .write ( (Rc::new(RefCell::new(({ let __v: Va
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new((false )))) ) ;
 return ;
 ;
-} } __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __attach ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_1(__p.clone(), LvalueRef::bind((value ).clone() )) ;
+} } __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __attach ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_1(__p.clone(), LvalueRef::bind((value ).clone() )) ;
 __p } , code , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
 return ;
 ;
@@ -2142,7 +2142,7 @@ let mut last : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .c
 { let mut link : Ptr< std___cpp2rust_hash_link > = other.with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ > = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_2(__p.clone(), LvalueRef::bind(field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base))) , value) )) ;
+'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ > = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_2(__p.clone(), LvalueRef::bind(field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base))) , value) )) ;
 __p } ;
 ;
 ;
@@ -2437,7 +2437,7 @@ impl std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type
 let mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ > = ( { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __find ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , code , ) } ) ;
 ;
 ;
-if ( node ).is_null() { node = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_2_3(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+if ( node ).is_null() { node = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_2_3(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } ;
 ( { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (node ).clone() , code , ) } ) ;
 } return LvalueRef ::bind ( ((*node .upgrade().deref()) . value ).1 .as_pointer() ) ;
@@ -3640,7 +3640,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_18>::zero_init());
+        let __p = Ptr::alloc(<Node_18 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_19.with(Value::clone).borrow()).clone());
@@ -3653,7 +3653,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
 pub fn throwing___throw_out_of_range_11(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_out_of_range>::zero_init());
+            let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
             std_out_of_range::constructor_2(__p.clone(), (what).clone());
             __p
         },
@@ -3672,7 +3672,7 @@ pub fn throwing___throw_out_of_range_11(mut what: Ptr<i8>) {
 pub fn throwing___throw_bad_typeid_20() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_typeid>::zero_init());
+            let __p = Ptr::alloc(<std_bad_typeid as ZeroInitialization>::zero_init());
             std_bad_typeid::constructor_1(__p.clone());
             __p
         },

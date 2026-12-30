@@ -175,8 +175,9 @@ pub fn test_reference_casts_8() {
     let word: Value<u32> = Rc::new(RefCell::new(67305985_u32));
     let bytes: Ptr<u8> = word.as_pointer().reinterpret_cast::<u8>();
     assert!(
-        ((((((elem!(bytes, 0).read()) as i32) == 1) && (((elem!(bytes, 1).read()) as i32) == 2))
-            && (((elem!(bytes, 2).read()) as i32) == 3))
+        ((((elem!(bytes, 0).read()) as i32) == 1)
+            && (((elem!(bytes, 1).read()) as i32) == 2)
+            && (((elem!(bytes, 2).read()) as i32) == 3)
             && (((elem!(bytes, 3).read()) as i32) == 4))
     );
     elem!(bytes, 2).write(170_u8);
@@ -186,9 +187,9 @@ pub fn test_reference_casts_8() {
     assert!((((elem!(word.as_pointer().reinterpret_cast::<u8>(), 1).read()) as i32) == 187));
     let bs: Ptr<u8> = Ptr::<i8>::from_string_literal(b"abc").reinterpret_cast::<u8>();
     assert!(
-        ((((((elem!(bs, 0).read()) as i32) == (('a' as i8) as i32))
-            && (((elem!(bs, 1).read()) as i32) == (('b' as i8) as i32)))
-            && (((elem!(bs, 2).read()) as i32) == (('c' as i8) as i32)))
+        ((((elem!(bs, 0).read()) as i32) == (('a' as i8) as i32))
+            && (((elem!(bs, 1).read()) as i32) == (('b' as i8) as i32))
+            && (((elem!(bs, 2).read()) as i32) == (('c' as i8) as i32))
             && (((elem!(bs, 3).read()) as i32) == 0))
     );
     let pbs: Ptr<u8> = Ptr::<i8>::from_string_literal(b"abc").reinterpret_cast::<u8>();
@@ -207,9 +208,9 @@ pub fn test_reference_casts_8() {
     let wbs: Ptr<u8> =
         Ptr::<u16>::from_string_literal(&[97 as u16, 0 as u16]).reinterpret_cast::<u8>();
     assert!(
-        ((((((elem!(wbs, 0).read()) as i32) == (('a' as i8) as i32))
-            && (((elem!(wbs, 1).read()) as i32) == 0))
-            && (((elem!(wbs, 2).read()) as i32) == 0))
+        ((((elem!(wbs, 0).read()) as i32) == (('a' as i8) as i32))
+            && (((elem!(wbs, 1).read()) as i32) == 0)
+            && (((elem!(wbs, 2).read()) as i32) == 0)
             && (((elem!(wbs, 3).read()) as i32) == 0))
     );
     let wa: Value<WithArray> = Rc::new(RefCell::new(WithArray {
@@ -325,8 +326,8 @@ pub fn test_arrays_of_arrays_12() {
     });
     assert!(
         ({
-            (((*m.borrow())[(1) as usize][(0) as usize] == 9)
-                && ((*m.borrow())[(0) as usize][(1) as usize] == 7))
+            ((*m.borrow())[(1) as usize][(0) as usize] == 9)
+                && ((*m.borrow())[(0) as usize][(1) as usize] == 7)
                 && ((*m.borrow())[(1) as usize][(1) as usize] == 5)
         })
     );

@@ -1,0 +1,577 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [charconv]. The numbers with a fraction are converted by the C library.
+#ifndef _GLIBCXX_CHARCONV
+#define _GLIBCXX_CHARCONV 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_to_chars
+#define __glibcxx_want_constexpr_charconv
+#include <bits/version.h>
+
+#if __cplusplus >= 201703L
+#include <bits/charconv.h>
+#include <bits/error_constants.h>
+#include <cerrno>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 26 "charconv"
+namespace std {
+struct to_chars_result {
+  char *ptr;
+  errc ec;
+#if __cplusplus >= 202002L
+  friend bool operator==(const to_chars_result &,
+                         const to_chars_result &) = default;
+#endif
+#if __cplusplus > 202302L
+  constexpr explicit operator bool() const noexcept { return ec == errc{}; }
+#endif
+};
+
+struct from_chars_result {
+  const char *ptr;
+  errc ec;
+#if __cplusplus >= 202002L
+  friend bool operator==(const from_chars_result &,
+                         const from_chars_result &) = default;
+#endif
+#if __cplusplus > 202302L
+  constexpr explicit operator bool() const noexcept { return ec == errc{}; }
+#endif
+};
+
+enum class chars_format {
+  scientific = 1,
+  fixed = 2,
+  hex = 4,
+  general = fixed | scientific
+};
+constexpr chars_format operator|(chars_format a, chars_format b) noexcept {
+  return static_cast<chars_format>(static_cast<int>(a) | static_cast<int>(b));
+}
+constexpr chars_format operator&(chars_format a, chars_format b) noexcept {
+  return static_cast<chars_format>(static_cast<int>(a) & static_cast<int>(b));
+}
+constexpr chars_format operator^(chars_format a, chars_format b) noexcept {
+  return static_cast<chars_format>(static_cast<int>(a) ^ static_cast<int>(b));
+}
+constexpr chars_format operator~(chars_format a) noexcept {
+  return static_cast<chars_format>(~static_cast<int>(a));
+}
+constexpr chars_format &operator|=(chars_format &a, chars_format b) noexcept {
+  return a = a | b;
+}
+constexpr chars_format &operator&=(chars_format &a, chars_format b) noexcept {
+  return a = a & b;
+}
+constexpr chars_format &operator^=(chars_format &a, chars_format b) noexcept {
+  return a = a ^ b;
+}
+
+template <class T>
+using __charconv_integer = __enable_if_t<
+    is_integral<T>::value && !is_same<remove_cv_t<T>, bool>::value, T>;
+
+template <class T, class = __charconv_integer<T>>
+constexpr to_chars_result to_chars(char *first, char *last, T value,
+                                   int base = 10) {
+  // The digits, from the last one.
+  char digits[sizeof(T) * 8 + 1] = {};
+  int size = 0;
+  bool negative = value < 0;
+  do {
+    int digit = static_cast<int>(value % base);
+    if (digit < 0) {
+      digit = -digit;
+    }
+    digits[size++] =
+        static_cast<char>(digit < 10 ? '0' + digit : 'a' + digit - 10);
+    value = static_cast<T>(value / base);
+  } while (value != 0);
+  if (negative) {
+    digits[size++] = '-';
+  }
+  if (last - first < size) {
+    return {last, errc::value_too_large};
+  }
+  while (size > 0) {
+    *first++ = digits[--size];
+  }
+  return {first, errc{}};
+}
+to_chars_result to_chars(char *, char *, bool, int = 10) = delete;
+
+constexpr int __charconv_digit(char c, int base) noexcept {
+  int digit = c >= '0' && c <= '9'   ? c - '0'
+              : c >= 'a' && c <= 'z' ? c - 'a' + 10
+              : c >= 'A' && c <= 'Z' ? c - 'A' + 10
+                                     : base;
+  return digit < base ? digit : -1;
+}
+
+template <class T, class = __charconv_integer<T>>
+constexpr from_chars_result from_chars(const char *first, const char *last,
+                                       T &value, int base = 10) {
+  const char *p = first;
+  bool negative = false;
+  if constexpr (is_signed<T>::value) {
+    if (p != last && *p == '-') {
+      negative = true;
+      ++p;
+    }
+  }
+  const char *digits = p;
+  T result = 0;
+  bool overflow = false;
+  for (; p != last; ++p) {
+    int digit = std::__charconv_digit(*p, base);
+    if (digit < 0) {
+      break;
+    }
+    if (!overflow) {
+      overflow = __builtin_mul_overflow(result, static_cast<T>(base), &result);
+    }
+    if (!overflow) {
+      overflow =
+          negative
+              ? __builtin_sub_overflow(result, static_cast<T>(digit), &result)
+              : __builtin_add_overflow(result, static_cast<T>(digit), &result);
+    }
+  }
+  if (p == digits) {
+    return {first, errc::invalid_argument};
+  }
+  if (overflow) {
+    return {p, errc::result_out_of_range};
+  }
+  value = result;
+  return {p, errc{}};
+}
+
+// How the C library converts a type.
+inline float __charconv_parse(const char *s, char **end, float) {
+  return std::strtof(s, end);
+}
+inline double __charconv_parse(const char *s, char **end, double) {
+  return std::strtod(s, end);
+}
+inline long double __charconv_parse(const char *s, char **end, long double) {
+  return std::strtold(s, end);
+}
+inline int __charconv_print(char *s, size_t n, char format, int precision,
+                            double value) {
+  const char spec[] = {'%', '.', '*', format, '\0'};
+  return std::snprintf(s, n, spec, precision, value);
+}
+inline int __charconv_print(char *s, size_t n, char format, int precision,
+                            long double value) {
+  const char spec[] = {'%', '.', '*', 'L', format, '\0'};
+  return std::snprintf(s, n, spec, precision, value);
+}
+
+// The positive decimal number 0.DIGITS * 10^exponent.
+struct __charconv_decimal {
+  char digits[40];
+  int size;
+  int exponent;
+};
+
+// Adds one to the last digit of a number written with an exponent, unless all
+// of them are 9.
+inline bool __charconv_next(char *text) {
+  char *p = text;
+  while (*p != 'e') {
+    ++p;
+  }
+  while (p != text) {
+    --p;
+    if (*p == '.') {
+      continue;
+    }
+    if (*p != '9') {
+      ++*p;
+      return true;
+    }
+    *p = '0';
+  }
+  return false;
+}
+
+// The fewest digits that are converted to value.
+template <class T> __charconv_decimal __charconv_shortest(T value) {
+  using Printed = __conditional_t<is_same<T, float>::value, double, T>;
+  __charconv_decimal result = {};
+  char text[64];
+  int exponent = 0;
+  // More of the numbers above a power of two are converted to it.
+  bool power = std::frexp(value, &exponent) == T(0.5);
+  for (int precision = 0;; ++precision) {
+    std::__charconv_print(text, sizeof(text), 'e', precision,
+                          static_cast<Printed>(value));
+    if (precision >= 36 || std::__charconv_parse(text, nullptr, T()) == value) {
+      break;
+    }
+    if (power && std::__charconv_next(text) &&
+        std::__charconv_parse(text, nullptr, T()) == value) {
+      break;
+    }
+  }
+  const char *p = text;
+  for (; *p != 'e'; ++p) {
+    if (*p >= '0' && *p <= '9') {
+      result.digits[result.size++] = *p;
+    }
+  }
+  result.exponent = std::atoi(p + 1) + 1;
+  while (result.size > 1 && result.digits[result.size - 1] == '0') {
+    --result.size;
+  }
+  return result;
+}
+
+struct __charconv_output {
+  char *first;
+  char *last;
+  bool failed;
+
+  void put(char c) {
+    if (first == last) {
+      failed = true;
+    } else {
+      *first++ = c;
+    }
+  }
+  void put(const char *s) {
+    for (; *s != '\0'; ++s) {
+      put(*s);
+    }
+  }
+  to_chars_result result() const {
+    return {failed ? last : first, failed ? errc::value_too_large : errc{}};
+  }
+};
+
+// Writes the sign, and the number too if it isn't finite.
+template <class T>
+bool __charconv_put_special(__charconv_output &out, T &value) {
+  if (std::signbit(value)) {
+    out.put('-');
+    value = -value;
+  }
+  if (std::isnan(value)) {
+    out.put("nan");
+    return true;
+  }
+  if (std::isinf(value)) {
+    out.put("inf");
+    return true;
+  }
+  return false;
+}
+
+inline void __charconv_put_exponent(__charconv_output &out, char letter,
+                                    int exponent, int min_digits) {
+  out.put(letter);
+  out.put(exponent < 0 ? '-' : '+');
+  char digits[8];
+  auto end = std::to_chars(digits, digits + sizeof(digits),
+                           exponent < 0 ? -exponent : exponent)
+                 .ptr;
+  if (end - digits < min_digits) {
+    out.put('0');
+  }
+  for (const char *p = digits; p != end; ++p) {
+    out.put(*p);
+  }
+}
+
+// The leading digit of a number other than zero is 1, or that of a long double
+// is one with its first bit set.
+template <class T>
+void __charconv_put_hex(__charconv_output &out, T value, int precision) {
+  using Printed = __conditional_t<is_same<T, float>::value, double, T>;
+  int scale = 0;
+  if (precision < 0 && value != 0 && value < numeric_limits<T>::min()) {
+    scale = 200;
+    value = std::ldexp(value, scale);
+  }
+  char text[64];
+  const char *format = is_same<T, long double>::value ? "%La" : "%a";
+  const char *p = text;
+  int exponent = 0;
+  if (precision > 40) {
+    precision = 40;
+  }
+  if (precision < 0) {
+    std::snprintf(text, sizeof(text), format, static_cast<Printed>(value));
+  } else {
+    std::__charconv_print(text, sizeof(text), 'a', precision,
+                          static_cast<Printed>(value));
+  }
+  if (is_same<T, float>::value && precision >= 0 && value != 0 &&
+      value < numeric_limits<T>::min()) {
+    // The exponent of a double can be lower than that of a float.
+    std::__charconv_print(text, sizeof(text), 'a', precision,
+                          1 + std::ldexp(static_cast<double>(value), 126));
+    text[2] -= 1;
+    scale = 126;
+  }
+  for (p += 2; *p != 'p'; ++p) {
+    out.put(*p);
+  }
+  exponent = std::atoi(p + 1) - scale;
+  std::__charconv_put_exponent(out, 'p', exponent, 1);
+}
+
+template <class T>
+to_chars_result __charconv_to_chars(char *first, char *last, T value,
+                                    chars_format format, bool plain) {
+  __charconv_output out = {first, last, false};
+  if (std::__charconv_put_special(out, value)) {
+    return out.result();
+  }
+  if (format == chars_format::hex) {
+    std::__charconv_put_hex(out, value, -1);
+    return out.result();
+  }
+  auto decimal = std::__charconv_shortest(value);
+  int exponent = value == 0 ? 0 : decimal.exponent - 1;
+  bool scientific = format == chars_format::scientific;
+  if (plain) {
+    // The shorter one, or else without an exponent.
+    int point = decimal.size > 1;
+    int with_exponent =
+        decimal.size + point + (exponent >= 100 || exponent <= -100 ? 5 : 4);
+    int without = exponent < 0                   ? decimal.size + 1 - exponent
+                  : exponent + 1 >= decimal.size ? exponent + 1
+                                                 : decimal.size + 1;
+    scientific = with_exponent < without;
+  } else if (format == chars_format::general) {
+    // As %g with its default precision.
+    scientific = exponent < -4 || exponent >= 6;
+  }
+  if (scientific) {
+    out.put(decimal.digits[0]);
+    if (decimal.size > 1) {
+      out.put('.');
+      for (int i = 1; i < decimal.size; ++i) {
+        out.put(decimal.digits[i]);
+      }
+    }
+    std::__charconv_put_exponent(out, 'e', exponent, 2);
+  } else if (exponent < 0) {
+    out.put("0.");
+    for (int i = -1; i > exponent; --i) {
+      out.put('0');
+    }
+    for (int i = 0; i < decimal.size; ++i) {
+      out.put(decimal.digits[i]);
+    }
+  } else if (exponent + 1 > decimal.size) {
+    // An integer, whose digits are all written.
+    using Printed = __conditional_t<is_same<T, float>::value, double, T>;
+    int size =
+        std::__charconv_print(nullptr, 0, 'f', 0, static_cast<Printed>(value));
+    char *text = new char[size + 1];
+    std::__charconv_print(text, size + 1, 'f', 0, static_cast<Printed>(value));
+    out.put(text);
+    delete[] text;
+  } else {
+    for (int i = 0; i < decimal.size; ++i) {
+      if (i == exponent + 1) {
+        out.put('.');
+      }
+      out.put(decimal.digits[i]);
+    }
+  }
+  return out.result();
+}
+
+template <class T>
+to_chars_result __charconv_to_chars(char *first, char *last, T value,
+                                    chars_format format, int precision) {
+  __charconv_output out = {first, last, false};
+  if (std::__charconv_put_special(out, value)) {
+    return out.result();
+  }
+  if (precision < 0) {
+    precision = 6;
+  }
+  if (format == chars_format::hex) {
+    std::__charconv_put_hex(out, value, precision);
+    return out.result();
+  }
+  using Printed = __conditional_t<is_same<T, float>::value, double, T>;
+  char letter = format == chars_format::scientific ? 'e'
+                : format == chars_format::fixed    ? 'f'
+                                                   : 'g';
+  int size = std::__charconv_print(nullptr, 0, letter, precision,
+                                   static_cast<Printed>(value));
+  char *text = new char[size + 1];
+  std::__charconv_print(text, size + 1, letter, precision,
+                        static_cast<Printed>(value));
+  out.put(text);
+  delete[] text;
+  return out.result();
+}
+
+inline to_chars_result to_chars(char *first, char *last, float value) {
+  return std::__charconv_to_chars(first, last, value, chars_format(), true);
+}
+inline to_chars_result to_chars(char *first, char *last, float value,
+                                chars_format format) {
+  return std::__charconv_to_chars(first, last, value, format, false);
+}
+inline to_chars_result to_chars(char *first, char *last, float value,
+                                chars_format format, int precision) {
+  return std::__charconv_to_chars(first, last, value, format, precision);
+}
+inline to_chars_result to_chars(char *first, char *last, double value) {
+  return std::__charconv_to_chars(first, last, value, chars_format(), true);
+}
+inline to_chars_result to_chars(char *first, char *last, double value,
+                                chars_format format) {
+  return std::__charconv_to_chars(first, last, value, format, false);
+}
+inline to_chars_result to_chars(char *first, char *last, double value,
+                                chars_format format, int precision) {
+  return std::__charconv_to_chars(first, last, value, format, precision);
+}
+inline to_chars_result to_chars(char *first, char *last, long double value) {
+  return std::__charconv_to_chars(first, last, value, chars_format(), true);
+}
+inline to_chars_result to_chars(char *first, char *last, long double value,
+                                chars_format format) {
+  return std::__charconv_to_chars(first, last, value, format, false);
+}
+inline to_chars_result to_chars(char *first, char *last, long double value,
+                                chars_format format, int precision) {
+  return std::__charconv_to_chars(first, last, value, format, precision);
+}
+
+// The end of word in [first, last), or null.
+inline const char *__charconv_skip(const char *first, const char *last,
+                                   const char *word) {
+  for (; *word != '\0'; ++word, ++first) {
+    if (first == last || (*first | 0x20) != *word) {
+      return nullptr;
+    }
+  }
+  return first;
+}
+
+// The end of the number at first, or first.
+inline const char *__charconv_find_end(const char *first, const char *last,
+                                       chars_format format) {
+  const char *p = first;
+  if (p != last && *p == '-') {
+    ++p;
+  }
+  if (auto *infinity = std::__charconv_skip(p, last, "inf")) {
+    auto *rest = std::__charconv_skip(infinity, last, "inity");
+    return rest ? rest : infinity;
+  }
+  if (auto *nan = std::__charconv_skip(p, last, "nan")) {
+    if (nan != last && *nan == '(') {
+      for (p = nan + 1; p != last; ++p) {
+        if (*p == ')') {
+          return p + 1;
+        }
+        if (*p != '_' && std::__charconv_digit(*p, 36) < 0) {
+          break;
+        }
+      }
+    }
+    return nan;
+  }
+  int base = format == chars_format::hex ? 16 : 10;
+  int digits = 0;
+  for (bool point = false; p != last; ++p) {
+    if (*p == '.' && !point) {
+      point = true;
+    } else if (std::__charconv_digit(*p, base) >= 0) {
+      ++digits;
+    } else {
+      break;
+    }
+  }
+  if (digits == 0) {
+    return first;
+  }
+  if (format == chars_format::fixed) {
+    return p;
+  }
+  const char *end = format == chars_format::scientific ? first : p;
+  if (p != last && (*p | 0x20) == (base == 16 ? 'p' : 'e')) {
+    ++p;
+    if (p != last && (*p == '+' || *p == '-')) {
+      ++p;
+    }
+    for (; p != last && *p >= '0' && *p <= '9'; ++p) {
+      end = p + 1;
+    }
+  }
+  return end;
+}
+
+template <class T>
+from_chars_result __charconv_from_chars(const char *first, const char *last,
+                                        T &value, chars_format format) {
+  const char *end = std::__charconv_find_end(first, last, format);
+  if (end == first) {
+    return {first, errc::invalid_argument};
+  }
+  char *text = new char[end - first + 3];
+  int size = 0;
+  const char *p = first;
+  if (*p == '-') {
+    text[size++] = *p++;
+  }
+  if (format == chars_format::hex) {
+    text[size++] = '0';
+    text[size++] = 'x';
+  }
+  while (p != end) {
+    text[size++] = *p++;
+  }
+  text[size] = '\0';
+  int saved = errno;
+  errno = 0;
+  T result = std::__charconv_parse(text, nullptr, T());
+  bool out_of_range = errno == ERANGE && (std::isinf(result) || result == 0);
+  errno = saved;
+  delete[] text;
+  if (out_of_range) {
+    return {end, errc::result_out_of_range};
+  }
+  value = result;
+  return {end, errc{}};
+}
+
+inline from_chars_result
+from_chars(const char *first, const char *last, float &value,
+           chars_format format = chars_format::general) {
+  return std::__charconv_from_chars(first, last, value, format);
+}
+inline from_chars_result
+from_chars(const char *first, const char *last, double &value,
+           chars_format format = chars_format::general) {
+  return std::__charconv_from_chars(first, last, value, format);
+}
+inline from_chars_result
+from_chars(const char *first, const char *last, long double &value,
+           chars_format format = chars_format::general) {
+  return std::__charconv_from_chars(first, last, value, format);
+}
+} // namespace std
+
+#endif
+#endif

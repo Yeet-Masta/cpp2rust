@@ -530,7 +530,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -667,7 +667,7 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
             __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
             return;
         }
-        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
         return;
     }
@@ -877,7 +877,7 @@ impl Num {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<Num> {
         let this = this.const_cast();
         return {
-            let __p = Ptr::alloc(<Num>::zero_init());
+            let __p = Ptr::alloc(<Num as ZeroInitialization>::zero_init());
             Num::constructor_1(__p.clone(), this.with(|__s| __s.v));
             __p
         };
@@ -1048,7 +1048,7 @@ impl Bin {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<Bin> {
         let this = this.const_cast();
         return {
-            let __p = Ptr::alloc(<Bin>::zero_init());
+            let __p = Ptr::alloc(<Bin as ZeroInitialization>::zero_init());
             Bin::constructor_1(
                 __p.clone(),
                 this.with(|__s| __s.op),
@@ -2181,29 +2181,29 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut n: Ptr<Node> = ({
-        let __p = Ptr::alloc(<Bin>::zero_init());
+        let __p = Ptr::alloc(<Bin as ZeroInitialization>::zero_init());
         Bin::constructor_1(
             __p.clone(),
             ('+' as i8),
             ({
-                let __p = Ptr::alloc(<Num>::zero_init());
+                let __p = Ptr::alloc(<Num as ZeroInitialization>::zero_init());
                 Num::constructor_1(__p.clone(), 3);
                 __p
             })
             .map_non_null(|__p| field_ptr!(__p, __base)),
             ({
-                let __p = Ptr::alloc(<Bin>::zero_init());
+                let __p = Ptr::alloc(<Bin as ZeroInitialization>::zero_init());
                 Bin::constructor_1(
                     __p.clone(),
                     ('*' as i8),
                     ({
-                        let __p = Ptr::alloc(<Num>::zero_init());
+                        let __p = Ptr::alloc(<Num as ZeroInitialization>::zero_init());
                         Num::constructor_1(__p.clone(), 4);
                         __p
                     })
                     .map_non_null(|__p| field_ptr!(__p, __base)),
                     ({
-                        let __p = Ptr::alloc(<Num>::zero_init());
+                        let __p = Ptr::alloc(<Num as ZeroInitialization>::zero_init());
                         Num::constructor_1(__p.clone(), 5);
                         __p
                     })
@@ -2346,7 +2346,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __rhs = ({
-            let __p = Ptr::alloc(<Num>::zero_init());
+            let __p = Ptr::alloc(<Num as ZeroInitialization>::zero_init());
             Num::constructor_1(__p.clone(), 9);
             __p
         })

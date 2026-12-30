@@ -310,7 +310,8 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        (((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (6)))
+        ((((v).size()) == (4_usize))
+            && ((*(v).element((0_usize))) == (6))
             && ((*(v).element((3_usize))) == (9)))
     );
 }
@@ -442,8 +443,9 @@ pub unsafe fn test_6() {
         )
     };
     assert!(
-        ((((((v).size()) == (3_usize)) && ((*(v).element((0_usize))) == (1)))
-            && ((*(v).element((1_usize))) == (4)))
+        ((((v).size()) == (3_usize))
+            && ((*(v).element((0_usize))) == (1))
+            && ((*(v).element((1_usize))) == (4))
             && ((*(v).element((2_usize))) == (5)))
     );
     {
@@ -534,7 +536,8 @@ pub unsafe fn test_7() {
         (&mut (src.as_mut_ptr().offset((5) as isize))).bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (5_usize)) && ((*(v).element((0_usize))) == (1)))
+        ((((v).size()) == (5_usize))
+            && ((*(v).element((0_usize))) == (1))
             && ((*(v).element((4_usize))) == (5)))
     );
     CxxVector::assign_iterators(
@@ -543,7 +546,8 @@ pub unsafe fn test_7() {
         (&mut (src.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (2))
             && ((*(v).element((1_usize))) == (3)))
     );
     assert!((((v).capacity()) >= (5_usize)));
@@ -553,7 +557,8 @@ pub unsafe fn test_7() {
         (&mut (src.as_mut_ptr().offset((4) as isize))).bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (1)))
+        ((((v).size()) == (4_usize))
+            && ((*(v).element((0_usize))) == (1))
             && ((*(v).element((3_usize))) == (4)))
     );
     object!(other, (CxxVector<i32>), |other| Constructor::construct(
@@ -569,7 +574,8 @@ pub unsafe fn test_7() {
         (&mut ((other).end())).bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (3_usize)) && ((*(v).element((0_usize))) == (9)))
+        ((((v).size()) == (3_usize))
+            && ((*(v).element((0_usize))) == (9))
             && ((*(v).element((2_usize))) == (11)))
     );
     CxxVector::assign_iterators(
@@ -653,7 +659,8 @@ pub unsafe fn test_8() {
             .bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (5_usize)) && ((*(v).element((0_usize))) == (1)))
+        ((((v).size()) == (5_usize))
+            && ((*(v).element((0_usize))) == (1))
             && ((*(v).element((4_usize))) == (5)))
     );
     CxxVector::assign_iterators(
@@ -668,7 +675,8 @@ pub unsafe fn test_8() {
             .bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (2))
             && ((*(v).element((1_usize))) == (3)))
     );
     CxxVector::assign_iterators(
@@ -697,7 +705,8 @@ pub unsafe fn test_9() {
         (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2))).bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (4)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (4))
             && ((*(v).element((1_usize))) == (5)))
     );
     CxxVector::assign_list(
@@ -706,7 +715,8 @@ pub unsafe fn test_9() {
             .bind_parameter_object(),
     );
     assert!(
-        (((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (6)))
+        ((((v).size()) == (4_usize))
+            && ((*(v).element((0_usize))) == (6))
             && ((*(v).element((3_usize))) == (9)))
     );
 }
@@ -776,7 +786,8 @@ pub unsafe fn test_10() {
         )
     };
     assert!(
-        (((((v).size()) == (3_usize)) && (((*(v).element((0_usize))).value) == (7)))
+        ((((v).size()) == (3_usize))
+            && (((*(v).element((0_usize))).value) == (7))
             && (((*(v).element((2_usize))).value) == (7)))
     );
     {
@@ -805,7 +816,8 @@ pub unsafe fn test_10() {
         )
     };
     assert!(
-        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).value) == (9)))
+        ((((v).size()) == (5_usize))
+            && (((*(v).element((0_usize))).value) == (9))
             && (((*(v).element((4_usize))).value) == (9)))
     );
 }

@@ -3,6 +3,7 @@
 
 // Members of std::vector that have no translation rule; see
 // rules/string/library.h.
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -67,4 +68,42 @@ void throwing_vector_reserve(std::vector<T, A> &self, size_t n) {
     std::__throw_length_error("vector::reserve");
   }
   self.reserve(n);
+}
+
+#if __cplusplus >= 202002L
+template <class T, class A, class Pred>
+size_t vector_std_erase_if_generic(std::vector<T, A> &self, Pred pred) {
+  return std::erase_if(self, [&pred](T &value) -> bool { return pred(value); });
+}
+#endif
+
+// The iterators whose operator* returns an object.
+template <class T, class A, class I>
+std::vector<T, A> vector_construct_values(I first, I last,
+                                          const A &allocator = A()) {
+  std::vector<T, A> result(allocator);
+  for (; first != last; ++first) {
+    result.emplace_back(*first);
+  }
+  return result;
+}
+template <class T, class A, class I>
+void vector_assign_values(std::vector<T, A> &self, I first, I last) {
+  self.clear();
+  for (; first != last; ++first) {
+    self.emplace_back(*first);
+  }
+}
+template <class T, class A, class I>
+typename std::vector<T, A>::iterator
+vector_insert_values(std::vector<T, A> &self,
+                     typename std::vector<T, A>::const_iterator position,
+                     I first, I last) {
+  auto index = position - self.cbegin();
+  auto size = static_cast<ptrdiff_t>(self.size());
+  for (; first != last; ++first) {
+    self.emplace_back(*first);
+  }
+  std::rotate(self.begin() + index, self.begin() + size, self.end());
+  return self.begin() + index;
 }

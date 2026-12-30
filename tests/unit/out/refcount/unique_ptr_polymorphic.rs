@@ -409,7 +409,7 @@ pub fn make_unique_1(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<B>::zero_init());
+        let __p = Ptr::alloc(<B as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             B::constructor_1(
@@ -431,7 +431,7 @@ pub fn make_unique_2(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_C__std_default_delete_C__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<C>::zero_init());
+        let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
         C::constructor_1(__p.clone(), (args.read()));
         __p
     });
@@ -443,7 +443,7 @@ pub fn make_unique_3(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_C__std_default_delete_C__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<C>::zero_init());
+        let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
         C::constructor_1(__p.clone(), (args.read()));
         __p
     });
@@ -451,7 +451,7 @@ pub fn make_unique_3(
 }
 pub fn make_unique_4(__return: Ptr<std_unique_ptr_B__std_default_delete_B__>, args: Ptr<i8>) {
     std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<B>::zero_init());
+        let __p = Ptr::alloc(<B as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             B::constructor_1(
@@ -920,7 +920,7 @@ fn main_0() -> i32 {
         })
         .with(|__s| __s.k)
     );
-    object!(p, std_unique_ptr_A__std_default_delete_A__::constructor_3_1(({ let __p = Ptr::alloc(<B >::zero_init()); { temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"x" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
+    object!(p, std_unique_ptr_A__std_default_delete_A__::constructor_3_1(({ let __p = Ptr::alloc(<B  as ZeroInitialization>::zero_init()); { temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"x" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -950,7 +950,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ))
     });
     ({
-        std_unique_ptr_A__std_default_delete_A__ :: reset ( LvalueRef::bind(p .as_pointer() ) , ({ let __p = Ptr::alloc(<B >::zero_init()); { temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_12 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"y" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
+        std_unique_ptr_A__std_default_delete_A__ :: reset ( LvalueRef::bind(p .as_pointer() ) , ({ let __p = Ptr::alloc(<B  as ZeroInitialization>::zero_init()); { temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_12 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"y" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
     });
     ({

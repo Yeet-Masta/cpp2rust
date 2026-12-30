@@ -75,11 +75,11 @@ fn main_0() -> i32 {
     root = ({ insert_1((root).clone(), 2) });
     root = ({ insert_1((root).clone(), 3) });
     root = ({ insert_1((root).clone(), 4) });
-    let mut out: bool = (((((({ find_0((root).clone(), 0) }).with(|__s| __s.value) == 0)
-        && (({ find_0((root).clone(), 1) }).with(|__s| __s.value) == 1))
-        && (({ find_0((root).clone(), 2) }).with(|__s| __s.value) == 2))
-        && (({ find_0((root).clone(), 3) }).with(|__s| __s.value) == 3))
-        && (({ find_0((root).clone(), 4) }).with(|__s| __s.value) == 4))
+    let mut out: bool = (({ find_0((root).clone(), 0) }).with(|__s| __s.value) == 0)
+        && (({ find_0((root).clone(), 1) }).with(|__s| __s.value) == 1)
+        && (({ find_0((root).clone(), 2) }).with(|__s| __s.value) == 2)
+        && (({ find_0((root).clone(), 3) }).with(|__s| __s.value) == 3)
+        && (({ find_0((root).clone(), 4) }).with(|__s| __s.value) == 4)
         && (({ find_0((root).clone(), 5) }).is_null());
     ({ del_2((root).clone()) });
     assert!((out));

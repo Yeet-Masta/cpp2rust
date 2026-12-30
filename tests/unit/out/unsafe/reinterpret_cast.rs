@@ -152,8 +152,9 @@ pub unsafe fn test_reference_casts_8() {
     let mut word: u32 = 67305985_u32;
     let bytes: *mut [u8; 4] = (&raw mut word as *mut [u8; 4]);
     assert!(
-        ((((((*bytes)[(0) as usize] as i32) == (1)) && (((*bytes)[(1) as usize] as i32) == (2)))
-            && (((*bytes)[(2) as usize] as i32) == (3)))
+        ((((*bytes)[(0) as usize] as i32) == (1))
+            && (((*bytes)[(1) as usize] as i32) == (2))
+            && (((*bytes)[(2) as usize] as i32) == (3))
             && (((*bytes)[(3) as usize] as i32) == (4)))
     );
     (*bytes)[(2) as usize] = 170_u8;
@@ -167,9 +168,9 @@ pub unsafe fn test_reference_casts_8() {
     );
     let bs: *const [u8; 4] = (c"abc".as_ptr().cast::<[libc::c_char; 4]>() as *const [u8; 4]);
     assert!(
-        ((((((*bs)[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
-            && (((*bs)[(1) as usize] as i32) == (('b' as libc::c_char) as i32)))
-            && (((*bs)[(2) as usize] as i32) == (('c' as libc::c_char) as i32)))
+        ((((*bs)[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
+            && (((*bs)[(1) as usize] as i32) == (('b' as libc::c_char) as i32))
+            && (((*bs)[(2) as usize] as i32) == (('c' as libc::c_char) as i32))
             && (((*bs)[(3) as usize] as i32) == (0)))
     );
     let pbs: *const [u8; 4] = ((c"abc".as_ptr().cast::<[libc::c_char; 4]>()) as *const [u8; 4]);
@@ -183,9 +184,9 @@ pub unsafe fn test_reference_casts_8() {
     );
     let wbs: *const [u8; 4] = (&[97 as u16, 0 as u16] as *const [u16; 2] as *const [u8; 4]);
     assert!(
-        ((((((*wbs)[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
-            && (((*wbs)[(1) as usize] as i32) == (0)))
-            && (((*wbs)[(2) as usize] as i32) == (0)))
+        ((((*wbs)[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
+            && (((*wbs)[(1) as usize] as i32) == (0))
+            && (((*wbs)[(2) as usize] as i32) == (0))
             && (((*wbs)[(3) as usize] as i32) == (0)))
     );
     let mut wa: WithArray = WithArray {
@@ -270,7 +271,8 @@ pub unsafe fn test_arrays_of_arrays_12() {
     (*u)[(0) as usize][(1) as usize] = ((*u)[(0) as usize][(1) as usize]).wrapping_add(5_u32);
     (*u)[(1) as usize][(1) as usize].prefix_inc();
     assert!(
-        ((((m[(1) as usize][(0) as usize]) == (9)) && ((m[(0) as usize][(1) as usize]) == (7)))
+        (((m[(1) as usize][(0) as usize]) == (9))
+            && ((m[(0) as usize][(1) as usize]) == (7))
             && ((m[(1) as usize][(1) as usize]) == (5)))
     );
     assert!(

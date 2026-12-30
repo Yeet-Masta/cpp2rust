@@ -538,7 +538,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -671,7 +671,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
             __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
             return;
         }
-        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , LvalueRef::bind((key ).clone() )) ;
+        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , LvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
         return;
     }
@@ -725,7 +725,8 @@ pub fn test_10() {
         ()
     ));
     assert!(
-        ((((v).size() == 5_usize) && ((v).element((0_usize)).with(|__s| __s.v) == 1))
+        (((v).size() == 5_usize)
+            && ((v).element((0_usize)).with(|__s| __s.v) == 1)
             && ((v).element((4_usize)).with(|__s| __s.v) == 5))
     );
     assert!((constructions_8.with(|rc| *rc.borrow()) == 5));
@@ -752,7 +753,8 @@ pub fn test_11() {
         CxxVector::construct_range((v), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: begin_13 ( LvalueRef::bind(field_ptr!(src .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___true_ :: end_16 ( LvalueRef::bind(field_ptr!(src .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ())
     });
     assert!(
-        ((((v).size() == 5_usize) && ((v).element((0_usize)).with(|__s| __s.v) == 10))
+        (((v).size() == 5_usize)
+            && ((v).element((0_usize)).with(|__s| __s.v) == 10)
             && ((v).element((4_usize)).with(|__s| __s.v) == 50))
     );
     assert!((constructions_8.with(|rc| *rc.borrow()) == 5));
@@ -827,7 +829,8 @@ pub fn test_12() {
         ()
     ));
     assert!(
-        ((((v).size() == 5_usize) && ((v).element((0_usize)).with(|__s| __s.v) == 1))
+        (((v).size() == 5_usize)
+            && ((v).element((0_usize)).with(|__s| __s.v) == 1)
             && ((v).element((4_usize)).with(|__s| __s.v) == 5))
     );
     assert!((constructions_8.with(|rc| *rc.borrow()) == 5));
@@ -955,7 +958,8 @@ pub fn test_14() {
         )
     });
     assert!(
-        ((((v).size() == 3_usize) && ((v).element((0_usize)).with(|__s| __s.v) == 1))
+        (((v).size() == 3_usize)
+            && ((v).element((0_usize)).with(|__s| __s.v) == 1)
             && ((v).element((2_usize)).with(|__s| __s.v) == 3))
     );
     assert!(

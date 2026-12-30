@@ -2242,9 +2242,9 @@ impl std_chrono_year_month_day {
     }
     pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const std_chrono_year_month_day);
-        return (((std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
-            && (std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_))))
-            && (std_chrono_day::ok(LvalueRef::bind(&raw const (*this).day_))))
+        return (std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
+            && (std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_)))
+            && (std_chrono_day::ok(LvalueRef::bind(&raw const (*this).day_)))
             && ((std_chrono_day::to_u32(LvalueRef::bind(&raw const (*this).day_)))
                 <= ({
                     let _y: *const std_chrono_year = &(*this).year_;
@@ -2368,8 +2368,7 @@ impl std_chrono_year_month_day {
                 28
             } as u32);
         }
-        return (if ((((n) == (4_u32)) || ((n) == (6_u32))) || ((n) == (9_u32))) || ((n) == (11_u32))
-        {
+        return (if ((n) == (4_u32)) || ((n) == (6_u32)) || ((n) == (9_u32)) || ((n) == (11_u32)) {
             30
         } else {
             31

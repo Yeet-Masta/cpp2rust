@@ -25,41 +25,9 @@ fn f7(a0: u64) -> i32 {
 fn f8(a0: u64) -> i32 {
     a0.count_ones() as i32
 }
-unsafe fn f9(a0: i64, a1: i64, a2: *mut i64) -> bool {
-    let (val, ovf) = a0.overflowing_mul(a1);
-    *a2 = val;
-    ovf
-}
-unsafe fn f10(a0: i64, a1: i64, a2: *mut i64) -> bool {
-    let (val, ovf) = a0.overflowing_mul(a1);
-    *a2 = val;
-    ovf
-}
 #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
 fn f11() {
     std::hint::spin_loop();
-}
-
-unsafe fn f12(a0: i64, a1: i64, a2: *mut i64) -> bool {
-    let (val, ovf) = a0.overflowing_mul(a1);
-    *a2 = val;
-    ovf
-}
-unsafe fn f13(a0: i64, a1: i64, a2: *mut i64) -> bool {
-    let (val, ovf) = a0.overflowing_mul(a1);
-    *a2 = val;
-    ovf
-}
-
-unsafe fn f14(a0: *mut u8, a1: *const u8, a2: usize) -> *mut u8 {
-    if a2 != 0 {
-        ::std::ptr::copy_nonoverlapping(a1, a0, a2)
-    }
-    a0
-}
-
-fn f15() {
-    std::process::abort()
 }
 
 fn f16(a0: u64) -> i32 {
@@ -68,10 +36,6 @@ fn f16(a0: u64) -> i32 {
 
 fn f17() -> f32 {
     f32::INFINITY
-}
-
-fn f18(a0: *const ::core::ffi::c_char) -> f32 {
-    f32::NAN
 }
 
 fn f19(a0: u32) -> i32 {
@@ -303,6 +267,94 @@ fn f67(a0: f64, a1: f64) -> i32 {
     (a0.is_nan() || a1.is_nan()) as i32
 }
 
-unsafe fn f68(a0: *const ::libc::c_void, a1: *const ::libc::c_void, a2: usize) -> i32 {
-    libc::memcmp(a0, a1, a2)
+fn f69() {
+    std::process::abort()
+}
+
+fn f70() {
+    unreachable!()
+}
+
+fn f71(a0: u16) -> u16 {
+    a0.swap_bytes()
+}
+
+fn f72(a0: u32) -> u32 {
+    a0.swap_bytes()
+}
+
+fn f73(a0: u64) -> u64 {
+    a0.swap_bytes()
+}
+
+fn f74(a0: i32) -> i32 {
+    (a0 ^ (a0 >> (i32::BITS - 1))).leading_zeros() as i32 - 1
+}
+
+fn f75(a0: i64) -> i32 {
+    (a0 ^ (a0 >> (i64::BITS - 1))).leading_zeros() as i32 - 1
+}
+
+fn f76(a0: i64) -> i32 {
+    (a0 ^ (a0 >> (i64::BITS - 1))).leading_zeros() as i32 - 1
+}
+
+fn f77(a0: u8) -> u8 {
+    a0.reverse_bits()
+}
+
+fn f78(a0: u8, a1: u8) -> u8 {
+    a0.rotate_left(a1 as u32)
+}
+
+fn f79(a0: u8, a1: u8) -> u8 {
+    a0.rotate_right(a1 as u32)
+}
+
+fn f80(a0: u16) -> u16 {
+    a0.reverse_bits()
+}
+
+fn f81(a0: u16, a1: u16) -> u16 {
+    a0.rotate_left(a1 as u32)
+}
+
+fn f82(a0: u16, a1: u16) -> u16 {
+    a0.rotate_right(a1 as u32)
+}
+
+fn f83(a0: u32) -> u32 {
+    a0.reverse_bits()
+}
+
+fn f84(a0: u32, a1: u32) -> u32 {
+    a0.rotate_left(a1)
+}
+
+fn f85(a0: u32, a1: u32) -> u32 {
+    a0.rotate_right(a1)
+}
+
+fn f86(a0: u64) -> u64 {
+    a0.reverse_bits()
+}
+
+fn f87(a0: u64, a1: u64) -> u64 {
+    a0.rotate_left(a1 as u32)
+}
+
+fn f88(a0: u64, a1: u64) -> u64 {
+    a0.rotate_right(a1 as u32)
+}
+
+fn f89() -> f64 {
+    f64::INFINITY
+}
+
+fn f90() -> f32 {
+    f32::INFINITY
+}
+
+fn f91() -> f64 {
+    f64::INFINITY
 }

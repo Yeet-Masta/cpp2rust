@@ -46,6 +46,11 @@ If the program catches exceptions, a function whose name starts with
 `throwing_`, e.g., `throwing_stoi`, is preferred to the one without, and to a
 rule. It throws the exceptions that C++ does, where the others panic.
 
+Two more suffixes select a function by its arguments. One whose name ends in
+`_generic` is preferred if an argument is a generic lambda, and one that ends in
+`_values` if an argument is an iterator of a class whose `operator*` returns an
+object rather than a reference, such as `vector_construct_values`.
+
 A pair is a Rust tuple. If its members are objects of classes that may not be
 moved, `pair_construct` of `rules/pair/library.h` replaces the rules of its
 constructors: the converter constructs the arguments of `pair_in_place` in the
@@ -76,6 +81,26 @@ the lines before it change.
 The headers have to compile with every version of C++ that has the class, and
 names that aren't in the standard are reserved ones, starting with
 `__cpp2rust_`.
+
+Formatting is defined in this way: `<charconv>` converts the numbers, `<format>`
+writes into a `std::string` that it then copies to the output, and `<print>`
+writes that string. The compiler has already checked the format strings, so they
+are only checked when they are used. A locale is accepted, but has no effect,
+and the width of a character outside ASCII is an estimate, as in the standard.
+
+## Headers of libstdc++
+
+`<ranges>`, the parts of `<bits/ranges_*.h>` and some iterator adaptors are
+those of libstdc++ itself, as they are written in terms of the concepts and
+classes that they define. `TranslatedHeaders`, in
+`cpp2rust/translated_headers.cpp`, replaces the contents of these headers in
+memory while they are included, with line markers around what is to be
+translated, so that it no longer counts as a part of the system. It lists whole
+headers, parts of a header between two lines, and the few pieces of text that
+have to be written in another way.
+
+The names of the local variables of these headers start with `__`, like those
+that the converter generates, and are hence renamed: `__n` to `n_`.
 
 ## What is translated
 

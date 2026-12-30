@@ -253,6 +253,13 @@ struct ExprMatch {
   llvm::ArrayRef<clang::TemplateArgument> args;
 };
 
+bool CallsPlainFunction(const clang::Expr *expr) {
+  auto *call = llvm::dyn_cast<clang::CallExpr>(expr->IgnoreParenImpCasts());
+  auto *callee = call ? call->getDirectCallee() : nullptr;
+  return callee && !callee->isTemplateInstantiation() &&
+         !llvm::isa<clang::CXXMethodDecl>(callee);
+}
+
 ExprMatch findExpr(const clang::Expr *use) {
   ExprMatch best;
   auto consider = [&](const RuleKeys::ExprKey &key) {
@@ -265,8 +272,10 @@ ExprMatch findExpr(const clang::Expr *use) {
       if (best.rule_decl) {
         auto better = AstMatcher::MoreSpecialized(*sema_, use, it->second.decl,
                                                   best.rule_decl->decl);
-        if (!better && llvm::isa<clang::IntegerLiteral>(use->IgnoreParens())) {
-          // Macros such as EAGAIN and EWOULDBLOCK have the same definition.
+        if (!better && (llvm::isa<clang::IntegerLiteral>(use->IgnoreParens()) ||
+                        CallsPlainFunction(use))) {
+          // Macros such as EAGAIN and EWOULDBLOCK have the same definition, and
+          // abs(int) is a function of <stdlib.h> and of <cmath>.
           better = best.rule_decl->decl;
           if (sema_->getSourceManager().isBeforeInTranslationUnit(
                   it->second.decl->getLocation(), better->getLocation())) {

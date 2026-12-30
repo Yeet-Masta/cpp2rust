@@ -26,7 +26,7 @@ pub fn by_value_4() -> i32 {
             }
         })));
     ();
-    return ({ (*f.borrow()).call() }).clone();
+    return ({ (*f.borrow()).call() });
 }
 pub fn by_value_5(t_0: i32, t_1: i32, t_2: i32) -> i32 {
     let t_0: Value<i32> = Rc::new(RefCell::new(t_0));
@@ -53,7 +53,7 @@ pub fn by_value_5(t_0: i32, t_1: i32, t_2: i32) -> i32 {
             (*t_2.borrow_mut()) = 0
         }
     };
-    return ({ (*f.borrow()).call() }).clone();
+    return ({ (*f.borrow()).call() });
 }
 pub fn by_ref_6(t_0: i32, t_1: i32, t_2: i32) -> i32 {
     let t_0: Value<i32> = Rc::new(RefCell::new(t_0));
@@ -101,7 +101,7 @@ pub fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             });
         }
     )));
-    return ({ (*f.borrow()).call() }).clone();
+    return ({ (*f.borrow()).call() });
 }
 pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
     let t_0: Value<i32> = Rc::new(RefCell::new(t_0));

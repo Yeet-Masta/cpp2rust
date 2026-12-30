@@ -44,4 +44,22 @@ template <class T> constexpr T *to_address(T *p) noexcept { return p; }
 template <class Ptr> constexpr auto to_address(const Ptr &p) noexcept {
   return cpp2rust_library::to_address(p.operator->());
 }
+
+template <class T, class C>
+std::strong_ordering __normal_iterator_operator_Spaceship(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<T, C> &b) {
+  return (a - b) <=> 0;
+}
+template <class T, class U, class C>
+std::strong_ordering __normal_iterator_operator_Spaceship(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return (a - b) <=> 0;
+}
+template <class T, class C>
+T *__normal_iterator_std___to_address(
+    const __gnu_cxx::__normal_iterator<T *, C> &it) {
+  return std::addressof(*it);
+}
 #endif

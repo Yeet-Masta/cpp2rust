@@ -645,3 +645,15 @@ unsafe fn f168(a0: f64, a1: *mut f64) -> f64 {
         (__x - __out).copysign(__x)
     }
 }
+
+fn f169(a0: *const libc::c_char) -> f64 {
+    f64::NAN
+}
+
+fn f170(a0: *const libc::c_char) -> f32 {
+    f32::NAN
+}
+
+fn f171(a0: *const libc::c_char) -> f64 {
+    f64::NAN
+}

@@ -261,8 +261,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*rows.borrow())[(0) as usize][(1) as usize] == 3)
-                && ((*rows.borrow())[(1) as usize][(0) as usize] == 3))
+            ((*rows.borrow())[(0) as usize][(1) as usize] == 3)
+                && ((*rows.borrow())[(1) as usize][(0) as usize] == 3)
                 && ((*rows.borrow())[(1) as usize][(1) as usize] == 8)
         })
     );

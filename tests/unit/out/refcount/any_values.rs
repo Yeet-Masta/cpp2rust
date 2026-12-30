@@ -292,7 +292,7 @@ impl std___any_holder_int_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
             std___any_holder_int_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -463,7 +463,7 @@ impl std___any_holder_std_basic_string_char__std_char_traits_char___std_allocato
 impl std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
-        return ({ let __p = Ptr::alloc(<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()); std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_2(__p.clone(), <std___any_construct >::default() , LvalueRef::bind(field_ref!(this , value).as_pointer() )) ;
+        return ({ let __p = Ptr::alloc(<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_2(__p.clone(), <std___any_construct >::default() , LvalueRef::bind(field_ref!(this , value).as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
@@ -627,7 +627,7 @@ impl std___any_holder_char_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_char_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_char_ as ZeroInitialization>::zero_init());
             std___any_holder_char_::constructor_1_1(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -793,7 +793,7 @@ impl std___any_holder_double_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_double_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_double_ as ZeroInitialization>::zero_init());
             std___any_holder_double_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -835,7 +835,7 @@ impl std_any {
         let value = value.as_pointer();
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
                 std___any_holder_int_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -850,7 +850,7 @@ impl std_any {
 impl std_any {
     pub fn constructor_4_2(this: Ptr<Self>, value: RvalueRef<Vec<i8>>) {
         let value = value.as_pointer();
-        field!(this, value_).write(({ let __p = Ptr::alloc(<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()); std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p.clone(), <std___any_construct >::default() , RvalueRef::bind((value ).clone() )) ;
+        field!(this, value_).write(({ let __p = Ptr::alloc(<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p.clone(), <std___any_construct >::default() , RvalueRef::bind((value ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) );
     }
 }
@@ -859,7 +859,7 @@ impl std_any {
         let value = value.as_pointer();
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_double_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_double_ as ZeroInitialization>::zero_init());
                 std___any_holder_double_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -1250,7 +1250,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_8>::zero_init());
+        let __p = Ptr::alloc(<Node_8 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_9.with(Value::clone).borrow()).clone());

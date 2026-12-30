@@ -33,7 +33,7 @@ impl S {
                 return this_.as_pointer().with(|__s| __s.n);
             }
         )));
-        let mut r: i32 = ({ (*f.borrow()).call() }).clone();
+        let mut r: i32 = ({ (*f.borrow()).call() });
         return ((r * 100) + this.with(|__s| __s.n));
     }
     pub fn snapshot(this: LvalueRef<Self>) -> i32 {
@@ -47,7 +47,7 @@ impl S {
             }
         )));
         field!(this, n).write(99);
-        return ({ (*f.borrow()).call() }).clone();
+        return ({ (*f.borrow()).call() });
     }
     pub fn mixed(this: LvalueRef<Self>, k: i32) -> i32 {
         let this = this.as_pointer();
@@ -62,7 +62,7 @@ impl S {
             }
         )));
         field!(this, n).write(0);
-        return ({ (*f.borrow()).call() }).clone();
+        return ({ (*f.borrow()).call() });
     }
 }
 pub fn main() {

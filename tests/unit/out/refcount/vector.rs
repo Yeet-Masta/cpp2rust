@@ -97,9 +97,9 @@ pub fn assign_lists_2() {
     };
     assert!(
         ({
-            ((((*v.borrow()).size() == 3_usize)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 2))
-                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 1))
+            ((*v.borrow()).size() == 3_usize)
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 2)
+                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 1)
                 && ((({ (*v.borrow()).element((2_usize)) }).read()) == 7)
         })
     );
@@ -587,9 +587,9 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((*v10.borrow()).size() == 1_usize)
-                && ((({ (*v10.borrow()).element((0_usize)) }).read()) == 4))
-                && ((*v11.borrow()).size() == 3_usize))
+            ((*v10.borrow()).size() == 1_usize)
+                && ((({ (*v10.borrow()).element((0_usize)) }).read()) == 4)
+                && ((*v11.borrow()).size() == 3_usize)
                 && ((({ (*v11.borrow()).element((2_usize)) }).read()) == 3)
         })
     );
@@ -603,8 +603,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((*foo.borrow()).a).size() == 2_usize)
-                && ((({ ((*foo.borrow()).a).element((1_usize)) }).read()) == 7))
+            (((*foo.borrow()).a).size() == 2_usize)
+                && ((({ ((*foo.borrow()).a).element((1_usize)) }).read()) == 7)
                 && ((({ ((*foo.borrow()).b).element((0_usize)) }).read()) == 5)
         })
     );
@@ -616,8 +616,8 @@ fn main_0() -> i32 {
     });
     assert!(
         ({
-            ((((*foo.borrow()).a).size() == 1_usize)
-                && ((({ ((*foo.borrow()).a).element((0_usize)) }).read()) == 4))
+            (((*foo.borrow()).a).size() == 1_usize)
+                && ((({ ((*foo.borrow()).a).element((0_usize)) }).read()) == 4)
                 && ((({ (*v10.borrow()).element((1_usize)) }).read()) == 7)
         })
     );
@@ -755,8 +755,8 @@ fn main_0() -> i32 {
             .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
-        ((((({ (*v16.borrow()).element((0_usize)) }).read()) == 10)
-            && ((({ (*v16.borrow()).element((2_usize)) }).read()) == 8))
+        (((({ (*v16.borrow()).element((0_usize)) }).read()) == 10)
+            && ((({ (*v16.borrow()).element((2_usize)) }).read()) == 8)
             && (((after_v16).element((0_usize)).read()) == 0))
     );
     {
@@ -802,12 +802,12 @@ fn main_0() -> i32 {
         }));
         assert!(
             ({
-                ((((*longs.borrow()).size() == 5_usize)
+                ((*longs.borrow()).size() == 5_usize)
                     && (((Indirection::indirection((pos.as_pointer()).bind_lvalue_const()))
                         .as_pointer()
                         .read())
-                        == 1_i64))
-                    && ((({ (*longs.borrow()).element((3_usize)) }).read()) == 3_i64))
+                        == 1_i64)
+                    && ((({ (*longs.borrow()).element((3_usize)) }).read()) == 3_i64)
                     && ((({ (*longs.borrow()).element((4_usize)) }).read()) == 20_i64)
             })
         );
@@ -934,8 +934,8 @@ fn main_0() -> i32 {
         };
         assert!(
             ({
-                (((*same.borrow()).size() == 3_usize)
-                    && ((({ (*same.borrow()).element((0_usize)) }).read()) == 4))
+                ((*same.borrow()).size() == 3_usize)
+                    && ((({ (*same.borrow()).element((0_usize)) }).read()) == 4)
                     && ((({ (*same.borrow()).element((2_usize)) }).read()) == 7)
             })
         );

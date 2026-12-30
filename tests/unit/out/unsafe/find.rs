@@ -827,7 +827,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_18: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            (((v_result_true) && (m_result_true))
+            ((v_result_true)
+                && (m_result_true)
                 && (Cpp17EqualityComparable::is_equal(
                     (temporary!(
                         __tmp_18,

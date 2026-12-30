@@ -100,7 +100,8 @@ unsafe fn main_0() -> i32 {
     t.points[(0) as usize].x = 0;
     assert!((((s.coords[(0) as usize]) == (10)) && ((s.points[(0) as usize].x) == (1))));
     assert!(
-        ((((t.coords[(1) as usize]) == (21)) && ((t.points[(2) as usize].y) == (60)))
+        (((t.coords[(1) as usize]) == (21))
+            && ((t.points[(2) as usize].y) == (60))
             && ((t.tail) == (99)))
     );
     return 0;

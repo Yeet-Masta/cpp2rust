@@ -180,7 +180,8 @@ public:
     if (IsConstructedWithAccess(ctx_, decl)) {
       objects_.push_back(decl);
     } else if (decl->isLocalVarDecl() && decl->hasInit() &&
-               BuildsInStorage(decl->getInit())) {
+               (BuildsInStorage(decl->getInit()) ||
+                GetSelfReadingList(decl->getInit(), decl))) {
       AddressTaken(decl);
     }
     return true;
@@ -209,7 +210,11 @@ public:
 
   bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     if (auto *source = GetTrivialCopySource(expr)) {
-      AddValueUse(source);
+      auto *rule =
+          expr->isElidable() ? nullptr : RuleRegistry::GetExprRule(ctx_, expr);
+      if (!rule || !rule->takesAddress(ctx_, expr, 0, source)) {
+        AddValueUse(source);
+      }
     }
     if (!expr->isElidable()) {
       AddRuleArgs(expr, expr->getArgs(), expr->getNumArgs());
@@ -227,8 +232,13 @@ public:
 
   bool VisitCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
     if (IsTrivialAssignment(expr)) {
-      AddValueUse(expr->getArg(0), /*write=*/true);
-      AddValueUse(IgnoreNoOpCasts(expr->getArg(1)));
+      auto *rule = RuleRegistry::GetExprRule(ctx_, expr);
+      for (unsigned i = 0; i < 2; ++i) {
+        auto *arg = IgnoreNoOpCasts(expr->getArg(i));
+        if (!rule || !rule->takesAddress(ctx_, expr, i, arg)) {
+          AddValueUse(arg, /*write=*/i == 0);
+        }
+      }
     }
     return true;
   }

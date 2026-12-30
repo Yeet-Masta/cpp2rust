@@ -2113,7 +2113,7 @@ pub unsafe fn make_unique_constructors_25() {
         (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
         |array| make_unique_20(array, size,)
     );
-    assert!((( ( ( ( ( * std_unique_ptr_Point__std_default_delete_Point__ :: operator_arrow ( LvalueRef::bind(&raw const from_size ) , ) ) . y ) == ( 6_i64 ) ) ) && ( ( ( ( * std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__ :: operator_arrow ( LvalueRef::bind(&raw const moves ) , ) ) . moves ) == ( 6 ) ) ) ) && ( ( ( ( * ((std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ :: operator_deref ( LvalueRef::bind(&raw const scalar ) , ) ).as_ptr() as *mut u64 ) ) ) == ( 6_u64 ) ) ) ));
+    assert!((( ( ( ( * std_unique_ptr_Point__std_default_delete_Point__ :: operator_arrow ( LvalueRef::bind(&raw const from_size ) , ) ) . y ) == ( 6_i64 ) ) ) && ( ( ( ( * std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__ :: operator_arrow ( LvalueRef::bind(&raw const moves ) , ) ) . moves ) == ( 6 ) ) ) && ( ( ( ( * ((std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ :: operator_deref ( LvalueRef::bind(&raw const scalar ) , ) ).as_ptr() as *mut u64 ) ) ) == ( 6_u64 ) ) ) ));
     assert!(
         ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
             LvalueRef::bind(&raw const array),

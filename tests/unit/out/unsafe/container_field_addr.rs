@@ -40,7 +40,8 @@ pub unsafe fn run_1(mut h: *mut S) {
     let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
     CxxVector::push_back((pv).bind_lvalue(), (((*(pv).cast_const()).size()) as i32));
     assert!(
-        ((((((*h).v).size()) == (2_usize)) && ((*((*h).v).element((0_usize))) == (7)))
+        (((((*h).v).size()) == (2_usize))
+            && ((*((*h).v).element((0_usize))) == (7))
             && ((*((*h).v).element((1_usize))) == (1)))
     );
     assert!((((*h).tag) == (7)));

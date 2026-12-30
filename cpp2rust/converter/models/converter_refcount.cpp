@@ -53,15 +53,6 @@ bool ConverterRefCount::IsVecType(clang::QualType type) {
 
 // A Rust type without whitespace, and with the paths into libcc2rs, which the
 // rules import, unqualified, to compare it with another.
-static std::string NormalizeType(std::string type) {
-  std::erase_if(type, [](char c) { return std::isspace(c); });
-  static constexpr std::string_view kLib = "libcc2rs::";
-  for (size_t pos; (pos = type.find(kLib)) != std::string::npos;) {
-    type.erase(pos, kLib.size());
-  }
-  return type;
-}
-
 // Virtual methods take &mut self, as the fields of the struct are stored in
 // it.
 bool ConverterRefCount::NeedsMutAccess(const clang::CXXMethodDecl *method,
@@ -2082,7 +2073,13 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
         StrCat(std::format("field_ref!({}, {}){}", ConvertRecordPtr(expr), name,
                            AsPointerMethod(type)));
       } else {
-        StrCat(std::format("field_ptr!({}, {})", ConvertRecordPtr(expr), name));
+        // The lambdas without captures that have a signature are of one type.
+        auto *field = clang::dyn_cast<clang::FieldDecl>(expr->getMemberDecl());
+        bool overlapped =
+            field && field->isZeroSize(ctx_) && AsLambdaClass(type);
+        StrCat(std::format("{}field_ptr!({}, {})",
+                           overlapped ? "overlapped_" : "",
+                           ConvertRecordPtr(expr), name));
       }
       str = std::move(buf).str();
     }
@@ -2211,10 +2208,11 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       PushBrace block(*this);
       auto record_name =
           GetRecordName(construct->getConstructor()->getParent());
-      StrCat(std::format("let __n = ({0}) as usize; let __p = "
-                         "Ptr::alloc_array((0..__n).map(|_| "
-                         "<{1}>::zero_init()).collect::<Box<[{1}]>>());",
-                         ToString(*expr->getArraySize()), record_name));
+      StrCat(std::format(
+          "let __n = ({0}) as usize; let __p = "
+          "Ptr::alloc_array((0..__n).map(|_| "
+          "<{1} as ZeroInitialization>::zero_init()).collect::<Box<[{1}]>>());",
+          ToString(*expr->getArraySize()), record_name));
       StrCat("for __i in 0..__n");
       {
         PushBrace loop(*this);
@@ -2257,7 +2255,8 @@ std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
   auto type =
       GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
   if (!IsPlacementNew(expr)) {
-    return std::format("let __p = Ptr::alloc(<{}>::zero_init());", type);
+    return std::format(
+        "let __p = Ptr::alloc(<{} as ZeroInitialization>::zero_init());", type);
   }
   PushConversionKind push(*this, ConversionKind::Unboxed);
   return std::format("let __p = ({}).reinterpret_cast::<{}>();",
@@ -2539,7 +2538,8 @@ ConverterRefCount::ConvertVarDefaultInit(const clang::VarDecl *decl) {
 
 std::string ConverterRefCount::ConvertVarZeroInit(const clang::VarDecl *decl) {
   PushConversionKind push(*this, VarConversionKind(decl));
-  return std::format("<{}>::zero_init()", ToString(decl->getType()));
+  return std::format("<{} as ZeroInitialization>::zero_init()",
+                     ToString(decl->getType()));
 }
 
 std::vector<const char *>

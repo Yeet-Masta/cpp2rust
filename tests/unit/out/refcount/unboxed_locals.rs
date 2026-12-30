@@ -155,8 +155,9 @@ pub fn local_vectors_6(mut first: bool) {
         CxxVector::resize_value((&mut v), (__tmp_2), (__tmp_3))
     };
     assert!(
-        (((((v).size() == 4_usize) && (((v).element((0_usize)).read()) == 1))
-            && (((v).element((1_usize)).read()) == 2))
+        (((v).size() == 4_usize)
+            && (((v).element((0_usize)).read()) == 1)
+            && (((v).element((1_usize)).read()) == 2)
             && (((v).element((3_usize)).read()) == 2))
     );
     assert!(
@@ -262,7 +263,8 @@ pub fn local_vectors_6(mut first: bool) {
         }
     };
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 1))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 1)
             && (((v).element((1_usize)).read()) == 2))
     );
     let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
@@ -390,8 +392,8 @@ pub fn local_vectors_6(mut first: bool) {
     };
     assert!(
         ({
-            (((*erased.borrow()).size() == 3_usize)
-                && ((({ (*erased.borrow()).element((0_usize)) }).read()) == 2))
+            ((*erased.borrow()).size() == 3_usize)
+                && ((({ (*erased.borrow()).element((0_usize)) }).read()) == 2)
                 && ((({ (*erased.borrow()).element((2_usize)) }).read()) == 2)
         })
     );
@@ -577,7 +579,8 @@ fn main_0() -> i32 {
     (vec_).element((0_usize)).write(__rhs);
     (vec_).element((1_usize)).with_mut(|__v| __v.postfix_inc());
     assert!(
-        ((((vec_).size() == 4_usize) && (((vec_).element((0_usize)).read()) == 5))
+        (((vec_).size() == 4_usize)
+            && (((vec_).element((0_usize)).read()) == 5)
             && (((vec_).element((1_usize)).read()) == 2))
     );
     let mut high: i32 = 3;

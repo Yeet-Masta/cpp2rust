@@ -67,7 +67,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p = Ptr::alloc(<CxxVector<u8> >::zero_init()); CxxVector::construct((__p.clone()), ((3_usize ),)) ;
+    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p = Ptr::alloc(<CxxVector<u8>  as ZeroInitialization>::zero_init()); CxxVector::construct((__p.clone()), ((3_usize ),)) ;
 __p } ));
     let mut p: Ptr<u8> = ({
         (( * ( { std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(v .as_pointer() ) , ) } ) .upgrade().deref() ) ).data()

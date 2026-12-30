@@ -172,7 +172,8 @@ pub fn order_physical_2() {
     let mut qx: Ptr<i32> = <Ptr<i32>>::from_int(px.to_int());
     let mut qy: Ptr<i32> = <Ptr<i32>>::from_int(py.to_int());
     assert!(
-        ((({ (qx).clone() } == { (px).clone() }) && (!({ (qx).clone() } < { (px).clone() })))
+        (({ (qx).clone() } == { (px).clone() })
+            && (!({ (qx).clone() } < { (px).clone() }))
             && (!({ (px).clone() } < { (qx).clone() })))
     );
     assert!(
@@ -232,8 +233,8 @@ pub fn order_physical_2() {
     };
     assert!(
         ({
-            (((*ps.borrow())[(0) as usize] == (*ps.borrow())[(1) as usize])
-                && ((*ps.borrow())[(2) as usize] == (*ps.borrow())[(3) as usize]))
+            ((*ps.borrow())[(0) as usize] == (*ps.borrow())[(1) as usize])
+                && ((*ps.borrow())[(2) as usize] == (*ps.borrow())[(3) as usize])
                 && ((*ps.borrow())[(1) as usize] < (*ps.borrow())[(2) as usize])
         })
     );

@@ -698,7 +698,8 @@ pub unsafe fn test_10() {
         }
     });
     assert!(
-        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (1)))
+        ((((v).size()) == (5_usize))
+            && (((*(v).element((0_usize))).v) == (1))
             && (((*(v).element((4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_8)) == (5)));
@@ -730,7 +731,8 @@ pub unsafe fn test_11() {
         }
     });
     assert!(
-        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (10)))
+        ((((v).size()) == (5_usize))
+            && (((*(v).element((0_usize))).v) == (10))
             && (((*(v).element((4_usize))).v) == (50)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_8)) == (5)));
@@ -815,7 +817,8 @@ pub unsafe fn test_12() {
         }
     });
     assert!(
-        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (1)))
+        ((((v).size()) == (5_usize))
+            && (((*(v).element((0_usize))).v) == (1))
             && (((*(v).element((4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_8)) == (5)));
@@ -936,7 +939,8 @@ pub unsafe fn test_14() {
         }
     });
     assert!(
-        (((((v).size()) == (3_usize)) && (((*(v).element((0_usize))).v) == (1)))
+        ((((v).size()) == (3_usize))
+            && (((*(v).element((0_usize))).v) == (1))
             && (((*(v).element((2_usize))).v) == (3)))
     );
     assert!(

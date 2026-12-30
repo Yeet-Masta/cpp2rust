@@ -59,7 +59,8 @@ fn main_0() -> i32 {
     };
     array_elem!(p, arr, p.with(|__s| __s.n)).write(q.with(|__s| __s.in_.x));
     assert!(
-        ((((array_elem!(q, arr, 0).read()) == 3) && ((array_elem!(q, arr, 1).read()) == 4))
+        (((array_elem!(q, arr, 0).read()) == 3)
+            && ((array_elem!(q, arr, 1).read()) == 4)
             && (q.with(|__s| __s.n) == 1))
     );
     libcc2rs::c_free(((p).to_any()));

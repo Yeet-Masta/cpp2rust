@@ -43,6 +43,7 @@
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
+#include "translated_headers.h"
 
 // https://doc.rust-lang.org/reference/keywords.html
 static const char rust_keywords[][12] = {
@@ -2360,11 +2361,15 @@ static std::string GetLexicalSpecializationID(const clang::Decl *decl) {
           clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl)) {
     id += GetMangledTypeName(self);
   }
-  if (const auto *spec =
-          clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(
-              decl->getLexicalDeclContext());
-      spec && decl->getLexicalDeclContext() != decl->getDeclContext()) {
-    id += GetMangledTypeName(spec);
+  // A friend may be defined in a class that is nested in the specialization.
+  if (decl->getLexicalDeclContext() != decl->getDeclContext()) {
+    for (const auto *dc = decl->getLexicalDeclContext(); dc;
+         dc = dc->getLexicalParent()) {
+      if (const auto *spec =
+              clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(dc)) {
+        id += GetMangledTypeName(spec);
+      }
+    }
   }
   for (const auto *dc = decl->getDeclContext(); dc; dc = dc->getParent()) {
     if (const auto *spec =
@@ -2474,6 +2479,22 @@ void EscapeRustKeyword(std::string &name) {
   }
 }
 
+// Whether decl is a local variable of a header of the system that is
+// translated, whose name is one of those that are reserved for the translation,
+// such as __n.
+static bool IsLocalOfTranslatedHeader(const clang::NamedDecl *decl) {
+  if (!clang::isa<clang::VarDecl, clang::BindingDecl>(decl) ||
+      !decl->getDeclContext()->isFunctionOrMethod() || decl->isImplicit() ||
+      !decl->getDeclName().isIdentifier() ||
+      !decl->getName().starts_with("__")) {
+    return false;
+  }
+  const auto &src_mgr = decl->getASTContext().getSourceManager();
+  auto loc = src_mgr.getExpansionLoc(decl->getLocation());
+  return !src_mgr.isInSystemHeader(loc) &&
+         TranslatedHeaders::Contains(src_mgr.getFilename(loc));
+}
+
 std::string GetNamedDeclAsString(const clang::NamedDecl *decl) {
   auto name = decl->getDeclName().isIdentifier() ? decl->getName().str()
                                                  : decl->getNameAsString();
@@ -2538,6 +2559,12 @@ std::string GetNamedDeclAsString(const clang::NamedDecl *decl) {
   if (id) {
     name += '_';
     name += std::to_string(*id);
+  }
+
+  if (IsLocalOfTranslatedHeader(decl)) {
+    llvm::StringRef stem = name;
+    stem.consume_front("__");
+    name = stem.str() + (stem == "this" ? "__" : "_");
   }
 
   EscapeRustKeyword(name);
@@ -3256,6 +3283,13 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
       sema.BuildCXXDefaultInitExpr(decl->getLocation(), field);
 #endif
       instantiations.perform();
+      // No constructor of the class uses an initializer that is invalid for the
+      // template arguments.
+      if (auto *init = field->getInClassInitializer();
+          !init || init->containsErrors()) {
+        field->removeInClassInitializer();
+        field->setInvalidDecl(false);
+      }
     }
   }
   auto define = [&](clang::FunctionDecl *fn, auto &&definer) {
@@ -3630,6 +3664,20 @@ static bool AnyStmt(const clang::Stmt *stmt,
           }));
 }
 
+bool IsAllocaCall(const clang::Stmt *stmt) {
+  auto *call = clang::dyn_cast<clang::CallExpr>(stmt);
+  auto *callee = call ? call->getDirectCallee() : nullptr;
+  if (!callee || !callee->getBuiltinID()) {
+    return false;
+  }
+  auto name = callee->getName();
+  return name == "alloca" || name.starts_with("__builtin_alloca");
+}
+
+bool CallsAlloca(const clang::Stmt *stmt) {
+  return AnyStmt(stmt, IsAllocaCall);
+}
+
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var) {
   if (!stmt || clang::isa<clang::UnaryExprOrTypeTraitExpr>(stmt)) {
     return false;
@@ -3640,6 +3688,41 @@ bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var) {
   return std::ranges::any_of(stmt->children(), [var](const clang::Stmt *child) {
     return ReferencesVar(child, var);
   });
+}
+
+// Whether stmt refers to var other than to take its address.
+static bool ReadsVar(const clang::Stmt *stmt, const clang::VarDecl *var) {
+  if (!stmt) {
+    return false;
+  }
+  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
+    return ref->getDecl() == var;
+  }
+  if (auto *unary = clang::dyn_cast<clang::UnaryOperator>(stmt);
+      unary && unary->getOpcode() == clang::UO_AddrOf) {
+    return false;
+  }
+  return llvm::any_of(stmt->children(), [&](const clang::Stmt *child) {
+    return ReadsVar(child, var);
+  });
+}
+
+const clang::InitListExpr *GetSelfReadingList(const clang::Expr *init,
+                                              const clang::VarDecl *var) {
+  auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(
+      init ? init->IgnoreParenImpCasts() : nullptr);
+  if (!list || list->isTransparent() || !ReadsVar(list, var)) {
+    return nullptr;
+  }
+  if (list->getType()->isConstantArrayType()) {
+    return list;
+  }
+  auto *record = list->getType()->getAsRecordDecl();
+  auto *cxx_record = clang::dyn_cast_or_null<clang::CXXRecordDecl>(record);
+  return record && !record->isUnion() &&
+                 (!cxx_record || cxx_record->getNumBases() == 0)
+             ? list
+             : nullptr;
 }
 
 bool ReferToCommonVar(const clang::Stmt *a, const clang::Stmt *b) {
@@ -4000,13 +4083,29 @@ bool HasConstantEvaluatedInit(const clang::ASTContext &ctx,
          decl->hasConstantInitialization();
 }
 
+std::string NormalizeType(std::string type) {
+  std::erase_if(type, [](char c) { return std::isspace(c); });
+  constexpr std::string_view kLib = "libcc2rs::";
+  for (size_t pos; (pos = type.find(kLib)) != std::string::npos;) {
+    type.erase(pos, kLib.size());
+  }
+  return type;
+}
+
+// The Rust type of a scalar, some of whose typedefs, such as the one of the
+// difference of pointers, have no rule of their own.
+static std::string MapScalar(clang::ASTContext &ctx, clang::QualType type) {
+  auto mapped = Mapper::Map(ctx, type);
+  return mapped.empty() ? Mapper::Map(ctx, type.getCanonicalType()) : mapped;
+}
+
 bool NeedsImplicitScalarCast(clang::ASTContext &ctx, clang::QualType from,
                              clang::QualType to) {
   return !from.isNull() && !to.isNull() && from->isIntegerType() &&
          to->isIntegerType() &&
          from.getCanonicalType().getUnqualifiedType() ==
              to.getCanonicalType().getUnqualifiedType() &&
-         Mapper::Map(ctx, from) != Mapper::Map(ctx, to);
+         MapScalar(ctx, from) != MapScalar(ctx, to);
 }
 
 clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
@@ -4138,7 +4237,7 @@ clang::Expr *IgnoreTransparentUnion(clang::Expr *expr) {
 }
 
 bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type) {
-  return Mapper::Map(ctx, type) != Mapper::Map(ctx, type.getCanonicalType());
+  return MapScalar(ctx, type) != Mapper::Map(ctx, type.getCanonicalType());
 }
 
 std::optional<clang::QualType> GetOperandImplicitConversionTarget(

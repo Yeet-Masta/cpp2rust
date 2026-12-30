@@ -30,3 +30,7 @@ fn t3() -> StringHash {
 fn f4(a0: &StringHash, a1: &Vec<libc::c_char>) -> usize {
     StringHash::hash(a1)
 }
+
+fn f5<T1>(a0: LvalueRef<Const<T1>>) -> *mut T1 {
+    a0.as_ptr() as *mut T1
+}

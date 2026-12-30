@@ -107,8 +107,8 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        (((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
-            && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0))
+        ((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
+            && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0)
             && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1))
     );
     return ({ sum_0(LvalueRef::bind(c.as_pointer())) });

@@ -324,7 +324,8 @@ pub fn test_3() {
         }
     };
     assert!(
-        ((((v).size() == 4_usize) && (((v).element((0_usize)).read()) == 6))
+        (((v).size() == 4_usize)
+            && (((v).element((0_usize)).read()) == 6)
             && (((v).element((3_usize)).read()) == 9))
     );
 }
@@ -486,9 +487,9 @@ pub fn test_6() {
     };
     assert!(
         ({
-            ((((*v.borrow()).size() == 3_usize)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 1))
-                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 4))
+            ((*v.borrow()).size() == 3_usize)
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 1)
+                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 4)
                 && ((({ (*v.borrow()).element((2_usize)) }).read()) == 5)
         })
     );
@@ -599,7 +600,8 @@ pub fn test_7() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 5_usize) && (((v).element((0_usize)).read()) == 1))
+        (((v).size() == 5_usize)
+            && (((v).element((0_usize)).read()) == 1)
             && (((v).element((4_usize)).read()) == 5))
     );
     CxxVector::assign_iterators(
@@ -610,7 +612,8 @@ pub fn test_7() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 2)
             && (((v).element((1_usize)).read()) == 3))
     );
     assert!(((v).capacity() >= 5_usize));
@@ -621,7 +624,8 @@ pub fn test_7() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 4_usize) && (((v).element((0_usize)).read()) == 1))
+        (((v).size() == 4_usize)
+            && (((v).element((0_usize)).read()) == 1)
             && (((v).element((3_usize)).read()) == 4))
     );
     object!(mut other, (CxxVector<i32>), |other| CxxVector::construct(
@@ -639,7 +643,8 @@ pub fn test_7() {
         ((Rc::new(RefCell::new((other).end()))).as_pointer()).bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 3_usize) && (((v).element((0_usize)).read()) == 9))
+        (((v).size() == 3_usize)
+            && (((v).element((0_usize)).read()) == 9)
             && (((v).element((2_usize)).read()) == 11))
     );
     CxxVector::assign_iterators(
@@ -731,7 +736,8 @@ pub fn test_8() {
         .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 5_usize) && (((v).element((0_usize)).read()) == 1))
+        (((v).size() == 5_usize)
+            && (((v).element((0_usize)).read()) == 1)
             && (((v).element((4_usize)).read()) == 5))
     );
     CxxVector::assign_iterators(
@@ -748,7 +754,8 @@ pub fn test_8() {
         .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 2)
             && (((v).element((1_usize)).read()) == 3))
     );
     CxxVector::assign_iterators(
@@ -786,7 +793,8 @@ pub fn test_9() {
         .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 4))
+        (((v).size() == 2_usize)
+            && (((v).element((0_usize)).read()) == 4)
             && (((v).element((1_usize)).read()) == 5))
     );
     CxxVector::assign_list(
@@ -799,7 +807,8 @@ pub fn test_9() {
         .bind_parameter_object(),
     );
     assert!(
-        ((((v).size() == 4_usize) && (((v).element((0_usize)).read()) == 6))
+        (((v).size() == 4_usize)
+            && (((v).element((0_usize)).read()) == 6)
             && (((v).element((3_usize)).read()) == 9))
     );
 }
@@ -870,7 +879,8 @@ pub fn test_10() {
         )
     };
     assert!(
-        ((((v).size() == 3_usize) && ((v).element((0_usize)).with(|__s| __s.value) == 7))
+        (((v).size() == 3_usize)
+            && ((v).element((0_usize)).with(|__s| __s.value) == 7)
             && ((v).element((2_usize)).with(|__s| __s.value) == 7))
     );
     {
@@ -899,7 +909,8 @@ pub fn test_10() {
         )
     };
     assert!(
-        ((((v).size() == 5_usize) && ((v).element((0_usize)).with(|__s| __s.value) == 9))
+        (((v).size() == 5_usize)
+            && ((v).element((0_usize)).with(|__s| __s.value) == 9)
             && ((v).element((4_usize)).with(|__s| __s.value) == 9))
     );
 }

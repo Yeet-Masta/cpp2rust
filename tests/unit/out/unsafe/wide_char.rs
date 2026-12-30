@@ -58,7 +58,8 @@ unsafe fn main_0() -> i32 {
     assert!((((*s.offset((1) as isize)) as i32) == (258)));
     assert!(((*l.offset((1) as isize)) == (258_u32)));
     assert!(
-        ((((*w.offset((2) as isize)) == (0)) && (((*s.offset((2) as isize)) as i32) == (0)))
+        (((*w.offset((2) as isize)) == (0))
+            && (((*s.offset((2) as isize)) as i32) == (0))
             && ((*l.offset((2) as isize)) == (0_u32)))
     );
     assert!(
@@ -89,17 +90,18 @@ unsafe fn main_0() -> i32 {
         .wrapping_div((::std::mem::size_of::<u32>() as usize)) as usize)
         .wrapping_sub(1_usize);
     assert!(
-        (((((nw) == (3_usize)) && ((nb) == (3_usize))) && ((ns) == (3_usize)))
-            && ((nl) == (3_usize)))
+        (((nw) == (3_usize)) && ((nb) == (3_usize)) && ((ns) == (3_usize)) && ((nl) == (3_usize)))
     );
     let pw: [i32; 4] = [258 as i32, 0 as i32, 0 as i32, 0 as i32];
     let ps: [u16; 4] = [258 as u16, 0 as u16, 0 as u16, 0 as u16];
     assert!(
-        ((((pw[(0) as usize]) == (258)) && ((pw[(1) as usize]) == (0)))
+        (((pw[(0) as usize]) == (258))
+            && ((pw[(1) as usize]) == (0))
             && ((pw[(3) as usize]) == (0)))
     );
     assert!(
-        ((((ps[(0) as usize] as i32) == (258)) && ((ps[(1) as usize] as i32) == (0)))
+        (((ps[(0) as usize] as i32) == (258))
+            && ((ps[(1) as usize] as i32) == (0))
             && ((ps[(3) as usize] as i32) == (0)))
     );
     let ew: [i32; 2] = [0 as i32, 0 as i32];
@@ -109,18 +111,17 @@ unsafe fn main_0() -> i32 {
     let mut sc: u16 = (258 as u16);
     let mut lc: u32 = (258 as u32);
     assert!(
-        (((((wc) == (258)) && ((bc as i32) == (65))) && ((sc as i32) == (258)))
-            && ((lc) == (258_u32)))
+        (((wc) == (258)) && ((bc as i32) == (65)) && ((sc as i32) == (258)) && ((lc) == (258_u32)))
     );
     assert!(
-        (((((::std::mem::size_of::<i32>()) == (::std::mem::size_of::<i32>()))
-            && ((::std::mem::size_of::<u8>()) == (1_usize)))
-            && ((::std::mem::size_of::<u16>()) == (2_usize)))
+        (((::std::mem::size_of::<i32>()) == (::std::mem::size_of::<i32>()))
+            && ((::std::mem::size_of::<u8>()) == (1_usize))
+            && ((::std::mem::size_of::<u16>()) == (2_usize))
             && ((::std::mem::size_of::<u32>()) == (4_usize)))
     );
     assert!(
-        ((((*w.offset((1) as isize)) == (258 as i32))
-            && (((*s.offset((1) as isize)) as i32) == ((258 as u16) as i32)))
+        (((*w.offset((1) as isize)) == (258 as i32))
+            && (((*s.offset((1) as isize)) as i32) == ((258 as u16) as i32))
             && ((*l.offset((1) as isize)) == (258 as u32)))
     );
     assert!(
@@ -135,12 +136,13 @@ unsafe fn main_0() -> i32 {
         (((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258 as u32))
             && ((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((1) as isize)) == (0 as u32)))
     );
-    assert!(((((10 as i32) == (10)) && (((9 as u16) as i32) == (9))) && ((92 as u32) == (92_u32))));
+    assert!((((10 as i32) == (10)) && (((9 as u16) as i32) == (9)) && ((92 as u32) == (92_u32))));
     assert!((((97 as i32) + (1)) == (98 as i32)));
     assert!((((122 as u32).wrapping_sub((97 as u32))) == (25_u32)));
     let mut wa: [i32; 3] = [(65 as i32), (258 as i32), (0 as i32)];
     assert!(
-        ((((wa[(0) as usize]) == (65)) && ((wa[(1) as usize]) == (258)))
+        (((wa[(0) as usize]) == (65))
+            && ((wa[(1) as usize]) == (258))
             && ((wa[(2) as usize]) == (0)))
     );
     wa[(0) as usize] = (66 as i32);

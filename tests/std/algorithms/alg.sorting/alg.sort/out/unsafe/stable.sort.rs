@@ -103,9 +103,10 @@ pub unsafe fn test_2() {
         (&mut (<p4_function_object_Descending>::default())).bind_parameter_object(),
     );
     assert!(
-        ((((((*(v).element((0_usize))) == (5)) && ((*(v).element((1_usize))) == (4)))
-            && ((*(v).element((2_usize))) == (3)))
-            && ((*(v).element((3_usize))) == (2)))
+        (((*(v).element((0_usize))) == (5))
+            && ((*(v).element((1_usize))) == (4))
+            && ((*(v).element((2_usize))) == (3))
+            && ((*(v).element((3_usize))) == (2))
             && ((*(v).element((4_usize))) == (1)))
     );
 }
@@ -143,9 +144,10 @@ pub unsafe fn test_3() {
         (&mut (p4_int_result_ByRemainder { divisor: 3 })).bind_parameter_object(),
     );
     assert!(
-        ((((((*(v).element((0_usize))) == (3)) && ((*(v).element((1_usize))) == (6)))
-            && ((*(v).element((2_usize))) == (4)))
-            && ((*(v).element((3_usize))) == (7)))
+        (((*(v).element((0_usize))) == (3))
+            && ((*(v).element((1_usize))) == (6))
+            && ((*(v).element((2_usize))) == (4))
+            && ((*(v).element((3_usize))) == (7))
             && ((*(v).element((4_usize))) == (5)))
     );
 }

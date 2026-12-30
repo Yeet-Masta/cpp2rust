@@ -6,3 +6,7 @@ use libcc2rs::*;
 fn f1<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
+
+fn f2<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
+    a0
+}

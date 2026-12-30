@@ -273,8 +273,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((tallies).element((0_usize)).with(|__s| __s.mutated))
-            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 2))
+        (((tallies).element((0_usize)).with(|__s| __s.mutated))
+            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 2)
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
@@ -311,8 +311,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((!((tallies).element((0_usize)).with(|__s| __s.mutated)))
-            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 3))
+        ((!((tallies).element((0_usize)).with(|__s| __s.mutated)))
+            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 3)
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     return 0;

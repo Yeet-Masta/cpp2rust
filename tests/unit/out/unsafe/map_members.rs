@@ -2259,13 +2259,13 @@ pub unsafe fn compare_28() {
         )
     );
     assert!(
-        ((({
+        (({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & a ;
             operator_eq_17(LvalueRef::bind(_a), LvalueRef::bind(&b))
         }) && (!({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & a ;
             operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&b))
-        }))) && ({
+        })) && ({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & a ;
             operator_le_21(LvalueRef::bind(_a), LvalueRef::bind(&b))
         }))
@@ -2275,13 +2275,13 @@ pub unsafe fn compare_28() {
         ( * ((( { temporary!(__tmp_89 = 2 ); std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___ :: operator_index_4 ( LvalueRef::bind(&raw mut b ) , RvalueRef ::bind ( & mut __tmp_89 ) , ) } ) ).as_ptr() as *mut libc::c_char ) ) = ( 'c' as libc::c_char )
     };
     assert!(
-        ((({
+        (({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & a ;
             operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&b))
         }) && ({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & a ;
             operator_lt_19(LvalueRef::bind(_a), LvalueRef::bind(&b))
-        })) && ({
+        }) && ({
             let _a: *const std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___  = & b ;
             operator_gt_20(LvalueRef::bind(_a), LvalueRef::bind(&a))
         }))
@@ -2313,7 +2313,7 @@ pub unsafe fn reverse_29() {
     {
         temporary!(__tmp_93: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_94: std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true__ = ZeroInitialization::zero_init());
-        assert!((( ( (keys ) == { std::slice::from_raw_parts((c"cba" .as_ptr() ), (0..).take_while(|&i| *(c"cba" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) && ( ( ( ( * ((( { temporary!(__tmp_93 = std::slice::from_raw_parts((c"c" .as_ptr() ), (0..).take_while(|&i| *(c"c" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_93 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 6 ) ) ) ) && ( ( ( (( * std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_94 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____true_ :: crbegin ( LvalueRef::bind(&raw const m . __base ) , ) ) ) ) ) , ) ) ).1 ) == ( 6 ) ) ) ))
+        assert!((( (keys ) == { std::slice::from_raw_parts((c"cba" .as_ptr() ), (0..).take_while(|&i| *(c"cba" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) && ( ( ( ( * ((( { temporary!(__tmp_93 = std::slice::from_raw_parts((c"c" .as_ptr() ), (0..).take_while(|&i| *(c"c" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_93 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 6 ) ) ) && ( ( ( (( * std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_94 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____true_ :: crbegin ( LvalueRef::bind(&raw const m . __base ) , ) ) ) ) ) , ) ) ).1 ) == ( 6 ) ) ) ))
     };
 }
 pub fn main() {

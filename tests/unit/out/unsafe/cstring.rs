@@ -20,13 +20,13 @@ pub unsafe fn test_memcpy_0() {
     };
     assert!(((r) == (dst.as_mut_ptr() as *mut ::libc::c_void)));
     assert!(
-        ((((dst[(0) as usize] as i32) == (('h' as libc::c_char) as i32))
-            && ((dst[(1) as usize] as i32) == (('e' as libc::c_char) as i32)))
+        (((dst[(0) as usize] as i32) == (('h' as libc::c_char) as i32))
+            && ((dst[(1) as usize] as i32) == (('e' as libc::c_char) as i32))
             && ((dst[(2) as usize] as i32) == (('l' as libc::c_char) as i32)))
     );
     assert!(
-        ((((dst[(3) as usize] as i32) == (('l' as libc::c_char) as i32))
-            && ((dst[(4) as usize] as i32) == (('o' as libc::c_char) as i32)))
+        (((dst[(3) as usize] as i32) == (('l' as libc::c_char) as i32))
+            && ((dst[(4) as usize] as i32) == (('o' as libc::c_char) as i32))
             && ((dst[(5) as usize] as i32) == (('\0' as libc::c_char) as i32)))
     );
 }
@@ -42,9 +42,9 @@ pub unsafe fn test_memset_1() {
     };
     assert!(((r) == (buf.as_mut_ptr() as *mut ::libc::c_void)));
     assert!(
-        (((((buf[(0) as usize] as i32) == (('x' as libc::c_char) as i32))
-            && ((buf[(1) as usize] as i32) == (('x' as libc::c_char) as i32)))
-            && ((buf[(2) as usize] as i32) == (('x' as libc::c_char) as i32)))
+        (((buf[(0) as usize] as i32) == (('x' as libc::c_char) as i32))
+            && ((buf[(1) as usize] as i32) == (('x' as libc::c_char) as i32))
+            && ((buf[(2) as usize] as i32) == (('x' as libc::c_char) as i32))
             && ((buf[(3) as usize] as i32) == (('x' as libc::c_char) as i32)))
     );
 }
@@ -147,13 +147,13 @@ pub unsafe fn test_memmove_3() {
     };
     assert!(((r) == (buf.as_mut_ptr().offset((1) as isize) as *mut ::libc::c_void)));
     assert!(
-        ((((buf[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
-            && ((buf[(1) as usize] as i32) == (('a' as libc::c_char) as i32)))
+        (((buf[(0) as usize] as i32) == (('a' as libc::c_char) as i32))
+            && ((buf[(1) as usize] as i32) == (('a' as libc::c_char) as i32))
             && ((buf[(2) as usize] as i32) == (('b' as libc::c_char) as i32)))
     );
     assert!(
-        ((((buf[(3) as usize] as i32) == (('c' as libc::c_char) as i32))
-            && ((buf[(4) as usize] as i32) == (('d' as libc::c_char) as i32)))
+        (((buf[(3) as usize] as i32) == (('c' as libc::c_char) as i32))
+            && ((buf[(4) as usize] as i32) == (('d' as libc::c_char) as i32))
             && ((buf[(5) as usize] as i32) == (('\0' as libc::c_char) as i32)))
     );
 }

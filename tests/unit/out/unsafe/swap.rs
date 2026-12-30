@@ -55,8 +55,9 @@ pub unsafe fn swap_scalars_3() {
         (&mut a).bind_lvalue(),
     );
     assert!(
-        (((((array[(0) as usize]) == (7)) && ((array[(1) as usize]) == (2)))
-            && ((array[(2) as usize]) == (5)))
+        (((array[(0) as usize]) == (7))
+            && ((array[(1) as usize]) == (2))
+            && ((array[(2) as usize]) == (5))
             && ((a) == (6)))
     );
 }

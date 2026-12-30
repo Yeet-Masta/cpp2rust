@@ -397,8 +397,9 @@ impl Holder {
 pub unsafe fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
     let a = (a.as_ptr() as *const Explicit);
     let b = (b.as_ptr() as *const Explicit);
-    return (((((*a).v) == ((*b).v)) && (((*a).inner.x) == ((*b).inner.x)))
-        && (((*a).arr[(0) as usize]) == ((*b).arr[(0) as usize])))
+    return (((*a).v) == ((*b).v))
+        && (((*a).inner.x) == ((*b).inner.x))
+        && (((*a).arr[(0) as usize]) == ((*b).arr[(0) as usize]))
         && (((*a).arr[(1) as usize]) == ((*b).arr[(1) as usize]));
 }
 #[repr(C)]
@@ -692,8 +693,8 @@ unsafe fn main_0() -> i32 {
     let mut d: Explicit = a.clone();
     let _dtor_d = DestroyGuard::new(&raw mut d);
     assert!(
-        (((same_0(LvalueRef::bind(&b), LvalueRef::bind(&a),))
-            && (same_0(LvalueRef::bind(&c), LvalueRef::bind(&a),)))
+        ((same_0(LvalueRef::bind(&b), LvalueRef::bind(&a),))
+            && (same_0(LvalueRef::bind(&c), LvalueRef::bind(&a),))
             && (same_0(LvalueRef::bind(&d), LvalueRef::bind(&a),)))
     );
     object!(e, Explicit::constructor_1(2));
@@ -717,7 +718,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut j: Implicit = i;
     let mut k: Implicit = i;
-    assert!(((((j.v) == (5)) && ((j.inner.x) == (50))) && ((j.arr[(1) as usize]) == (6))));
+    assert!((((j.v) == (5)) && ((j.inner.x) == (50)) && ((j.arr[(1) as usize]) == (6))));
     assert!((((i.v) == (5)) && ((k.v) == (5))));
     let mut l: Implicit = Implicit {
         v: 0,
@@ -725,7 +726,7 @@ unsafe fn main_0() -> i32 {
         arr: [0, 0],
     };
     l = j;
-    assert!(((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5))));
+    assert!((((l.v) == (5)) && ((l.inner.x) == (50)) && ((l.arr[(0) as usize]) == (5))));
     object!(vec_, (CxxVector<Explicit>), |vec_| Constructor::construct(
         (vec_),
         ()
@@ -747,19 +748,19 @@ unsafe fn main_0() -> i32 {
         m2,
         DefaultCopyUserMove::constructor_3(RvalueRef::bind(&mut m))
     );
-    assert!(((((m1.v) == (7)) && ((m2.v) == (7))) && ((m.v) == (0))));
+    assert!((((m1.v) == (7)) && ((m2.v) == (7)) && ((m.v) == (0))));
     object!(m3, DefaultCopyUserMove::constructor_1(1));
     object!(m4, DefaultCopyUserMove::constructor_1(1));
     assign!(m3 = m1);
     assign!(m4 = RvalueRef(m1));
-    assert!(((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0))));
+    assert!((((m3.v) == (7)) && ((m4.v) == (7)) && ((m1.v) == (0))));
     object!(u, UserCopyDefaultMove::constructor_1(8));
     object!(u1, UserCopyDefaultMove::constructor_2(LvalueRef::bind(&u)));
     object!(
         u2,
         UserCopyDefaultMove::constructor_3(RvalueRef::bind(&mut u))
     );
-    assert!(((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8))));
+    assert!((((u1.v) == (108)) && ((u2.v) == (8)) && ((u.v) == (8))));
     object!(u3, UserCopyDefaultMove::constructor_1(1));
     object!(u4, UserCopyDefaultMove::constructor_1(1));
     assign!(u3 = u2);
@@ -768,19 +769,22 @@ unsafe fn main_0() -> i32 {
     object!(p, Buffer::constructor_1(3));
     object!(q, Buffer::constructor_3(RvalueRef::bind(&mut p)));
     assert!(
-        (((((q.n) == (3)) && (((q.data).size()) == (3_usize)))
-            && ((*(q.data).element((2_usize))) == (3)))
+        (((q.n) == (3))
+            && (((q.data).size()) == (3_usize))
+            && ((*(q.data).element((2_usize))) == (3))
             && ((p.data).empty()))
     );
     object!(r, Buffer::constructor_1(1));
     assign!(r = RvalueRef(q));
     assert!(
-        (((((r.n) == (3)) && (((r.data).size()) == (3_usize))) && ((r.arr[(1) as usize]) == (4)))
+        (((r.n) == (3))
+            && (((r.data).size()) == (3_usize))
+            && ((r.arr[(1) as usize]) == (4))
             && ((q.data).empty()))
     );
     assert!(
-        (((((r.rows).size()) == (1_usize))
-            && (((*(r.rows).element((0_usize))).size()) == (3_usize)))
+        ((((r.rows).size()) == (1_usize))
+            && (((*(r.rows).element((0_usize))).size()) == (3_usize))
             && ((q.rows).empty()))
     );
     object!(bufs, (CxxVector<Buffer>), |bufs| Constructor::construct(
@@ -793,8 +797,8 @@ unsafe fn main_0() -> i32 {
         (<RvalueRef<Buffer>>::bind(&mut (*(bufs).element((0_usize)))),),
     );
     assert!(
-        (((((*(bufs).element((1_usize))).n) == (3))
-            && ((((*(bufs).element((1_usize))).data).size()) == (3_usize)))
+        ((((*(bufs).element((1_usize))).n) == (3))
+            && ((((*(bufs).element((1_usize))).data).size()) == (3_usize))
             && (((*(bufs).element((0_usize))).data).empty()))
     );
     object!(o1, Owner::constructor_1());
@@ -808,8 +812,9 @@ unsafe fn main_0() -> i32 {
     );
     object!(o2, Owner::constructor_3(RvalueRef::bind(&mut o1)));
     assert!(
-        (((((o2.n) == (5)) && (((o2.data).size()) == (1_usize)))
-            && ((o2.arr[(1) as usize]) == (6)))
+        (((o2.n) == (5))
+            && (((o2.data).size()) == (1_usize))
+            && ((o2.arr[(1) as usize]) == (6))
             && ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 &raw const o2.p
             ),))
@@ -826,8 +831,9 @@ unsafe fn main_0() -> i32 {
     object!(o3, Owner::constructor_1());
     assign!(o3 = RvalueRef(o2));
     assert!(
-        (((((o3.n) == (5)) && ((*(o3.data).element((0_usize))) == (5)))
-            && ((o3.arr[(0) as usize]) == (5)))
+        (((o3.n) == (5))
+            && ((*(o3.data).element((0_usize))) == (5))
+            && ((o3.arr[(0) as usize]) == (5))
             && ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 &raw const o3.p
             ),))
@@ -865,12 +871,13 @@ unsafe fn main_0() -> i32 {
     );
     object!(h2, Holder::constructor_4(RvalueRef::bind(&mut h1)));
     assert!(
-        (((((h2.inner.x) == (4)) && ((h2.e.v) == (4)))
+        (((h2.inner.x) == (4))
+            && ((h2.e.v) == (4))
             && ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 &raw const h2.p
             ),))
             .as_ptr() as *mut i32))
-                == (9)))
+                == (9))
             && ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
                 &raw const h1.p
             ),))
@@ -879,12 +886,13 @@ unsafe fn main_0() -> i32 {
     object!(h3, Holder::constructor_1(1));
     assign!(h3 = RvalueRef(h2));
     assert!(
-        (((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))
+        (((h3.inner.x) == (4))
+            && ((h3.e.arr[(1) as usize]) == (5))
             && ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 &raw const h3.p
             ),))
             .as_ptr() as *mut i32))
-                == (9)))
+                == (9))
             && ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
                 &raw const h2.p
             ),))
@@ -947,12 +955,13 @@ unsafe fn main_0() -> i32 {
         CxxVector::push_back((&mut a1.w).bind_lvalue(), (4));
         assign!(a2 = a1);
         assert!(
-            ((((a2.v) == (3)) && (((a2.w).size()) == (1_usize))) && (((a1.w).size()) == (1_usize)))
+            (((a2.v) == (3)) && (((a2.w).size()) == (1_usize)) && (((a1.w).size()) == (1_usize)))
         );
         assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));
         assign!(a3 = RvalueRef(a2));
         assert!(
-            ((((a3.v) == (3)) && (((a3.w).size()) == (1_usize)))
+            (((a3.v) == (3))
+                && (((a3.w).size()) == (1_usize))
                 && ((a3.s.self_) == (&mut a3.s as *mut SeesThis)))
         );
         let r: *mut OutOfLineAssign = &mut (*((assign!(a1 = a3)).as_ptr() as *mut OutOfLineAssign));

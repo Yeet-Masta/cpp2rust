@@ -485,7 +485,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                 LvalueRef::bind(this.clone()),
                 this.with(|__s| __s.end_.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_int_::constructor_1_1(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -773,7 +775,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { ((*first.borrow()) ).clone(
                     LvalueRef::bind(this.clone()),
                     (position.__link_).clone(),
                     ({
-                        let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                        let __p = Ptr::alloc(
+                            <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                        );
                         std___cpp2rust_list_node_int_::constructor_1_2(
                             __p.clone(),
                             LvalueRef::bind(

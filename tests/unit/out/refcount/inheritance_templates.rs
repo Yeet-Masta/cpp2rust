@@ -474,7 +474,7 @@ fn main_0() -> i32 {
         ({ Der_double_::thrice(LvalueRef::bind(dd.as_pointer()),) })
     );
     let mut h: Ptr<C> = {
-        let __p = Ptr::alloc(<C>::zero_init());
+        let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
         C::constructor_1(__p.clone());
         __p
     };

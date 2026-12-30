@@ -20,7 +20,8 @@ pub unsafe fn test_0() {
             == (3_usize))
     );
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (2))
             && ((*(v).element((1_usize))) == (3)))
     );
     assert!(
@@ -113,7 +114,8 @@ pub unsafe fn test_4() {
         )) == (3_usize))
     );
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (2))
             && ((*(v).element((1_usize))) == (4)))
     );
     assert!(
@@ -223,8 +225,9 @@ pub unsafe fn test_6() {
         )) == (2_usize))
     );
     assert!(
-        ((((((v).size()) == (3_usize)) && ((*(v).element((0_usize))) == (3)))
-            && ((*(v).element((1_usize))) == (6)))
+        ((((v).size()) == (3_usize))
+            && ((*(v).element((0_usize))) == (3))
+            && ((*(v).element((1_usize))) == (6))
             && ((*(v).element((2_usize))) == (9)))
     );
 }

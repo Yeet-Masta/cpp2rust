@@ -4,3 +4,7 @@
 fn f1<T1>(a0: *mut T1) -> *mut T1 {
     a0
 }
+
+fn f2<T1>(a0: *mut T1) -> *mut T1 {
+    a0
+}

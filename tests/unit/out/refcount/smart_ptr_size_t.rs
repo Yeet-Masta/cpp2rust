@@ -277,7 +277,9 @@ impl std_shared_ptr_unsigned_long_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_unsigned_long_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___pointer_block_unsigned_long_ as ZeroInitialization>::zero_init(),
+                    );
                     std___pointer_block_unsigned_long_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })

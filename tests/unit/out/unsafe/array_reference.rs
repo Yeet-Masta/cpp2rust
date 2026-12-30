@@ -215,8 +215,8 @@ unsafe fn main_0() -> i32 {
     (*q.offset((1) as isize))[(0) as usize] = (*q.offset((0) as isize))[(1) as usize];
     (*q.offset((1) as isize))[(1) as usize] += (*q.offset((0) as isize))[(2) as usize];
     assert!(
-        ((((rows[(0) as usize][(1) as usize]) == (3))
-            && ((rows[(1) as usize][(0) as usize]) == (3)))
+        (((rows[(0) as usize][(1) as usize]) == (3))
+            && ((rows[(1) as usize][(0) as usize]) == (3))
             && ((rows[(1) as usize][(1) as usize]) == (8)))
     );
     assert!(

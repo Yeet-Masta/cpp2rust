@@ -305,7 +305,7 @@ fn main_0() -> i32 {
     object!(d, Counted::constructor_2(LvalueRef::bind(a.as_pointer())));
     assert!((copies_0.with(|rc| *rc.borrow()) == 3));
     assert!(
-        ((({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1)) && ({ (*d.borrow()).v } == 1))
+        (({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1) && ({ (*d.borrow()).v } == 1))
     );
     {
         temporary!(__tmp_2: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -342,8 +342,8 @@ fn main_0() -> i32 {
         Holder::constructor_2(LvalueRef::bind(hold.as_pointer()))
     );
     assert!(
-        ((({ (*hold2.borrow()).c.v } == 8)
-            && (array_elem!(hold2.as_pointer(), arr, 0).with(|__s| __s.v) == 9))
+        (({ (*hold2.borrow()).c.v } == 8)
+            && (array_elem!(hold2.as_pointer(), arr, 0).with(|__s| __s.v) == 9)
             && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));

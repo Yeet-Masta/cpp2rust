@@ -88,6 +88,77 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_type_info {
+    #[offset(0)]
+    #[byte_size(8)]
+    name_: Ptr<i8>,
+}
+impl std_type_info {
+    pub fn constructor_1(this: Ptr<Self>, mut name: Ptr<i8>) {
+        field!(this, name_).write((name).clone());
+    }
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.name_.clone());
+    }
+    pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return (({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) < 0);
+    }
+    pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.const_cast();
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            'loop_: while (((c.read()) as i32) != 0) {
+                'for_body: {
+                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return (({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) == 0);
+    }
+    fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
+        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        'loop_: while (((a.read()) as i32) != 0)
+            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+    }
+}
 impl std___unique_ptr_data_int_ptr__void__ptr__int_ptr___false_ {
     pub fn constructor_3_1(
         this: Ptr<Self>,
@@ -301,77 +372,6 @@ pub fn operator_eq_0(
     let p = p.const_cast();
     return !({ std_unique_ptr__IO_FILE__Closer_::to_bool(LvalueRef::bind((p).clone())) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std_type_info {
-    #[offset(0)]
-    #[byte_size(8)]
-    name_: Ptr<i8>,
-}
-impl std_type_info {
-    pub fn constructor_1(this: Ptr<Self>, mut name: Ptr<i8>) {
-        field!(this, name_).write((name).clone());
-    }
-    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
-    }
-    pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return (({
-            std_type_info::__compare(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((other).clone()),
-            )
-        }) < 0);
-    }
-    pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
-        {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
-            'loop_: while (((c.read()) as i32) != 0) {
-                'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
-                }
-                c.prefix_inc();
-            }
-        }
-        return hash;
-    }
-    pub fn operator_eq(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return (({
-            std_type_info::__compare(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((other).clone()),
-            )
-        }) == 0);
-    }
-    fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
-        {
-            a.prefix_inc();
-            b.prefix_inc();
-        }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
-    }
-}
 impl std_shared_ptr_Node_ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Node>) {
         field!(this, pointer_).write((p).clone());
@@ -405,7 +405,7 @@ impl std_shared_ptr_Node_ {
         if ({ std_weak_ptr_Node_::expired(LvalueRef::bind((other).clone())) }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_bad_weak_ptr>::zero_init());
+                    let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
                     std_bad_weak_ptr::constructor_1(__p.clone());
                     __p
                 },
@@ -492,7 +492,8 @@ impl std_shared_ptr_Node_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_Node_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_Node_ as ZeroInitialization>::zero_init());
                     std___pointer_block_Node_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -588,7 +589,7 @@ impl std_shared_ptr_int_ {
     pub fn constructor_4_1(this: Ptr<Self>, mut p: Ptr<i32>, deleter: FnPtr<fn(Ptr<i32>)>) {
         let deleter: Value<FnPtr<fn(Ptr<i32>)>> = Rc::new(RefCell::new(deleter));
         field!(this, pointer_).write((p).clone());
-        field!(this, block_).write(({ let __p = Ptr::alloc(<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ >::zero_init()); std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__::constructor_1(__p.clone(), (p ).clone() , LvalueRef::bind(deleter .as_pointer() )) ;
+        field!(this, block_).write(({ let __p = Ptr::alloc(<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__  as ZeroInitialization>::zero_init()); std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__::constructor_1(__p.clone(), (p ).clone() , LvalueRef::bind(deleter .as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) );
         ({ std_shared_ptr_int_::__share_this_44_int(LvalueRef::bind(this.clone()), (p).clone()) });
     }
@@ -597,19 +598,8 @@ impl std_shared_ptr_int_ {
     pub fn constructor_4_2(this: Ptr<Self>, mut p: Ptr<i32>, deleter: FnPtr<fn(Ptr<i32>)>) {
         let deleter: Value<FnPtr<fn(Ptr<i32>)>> = Rc::new(RefCell::new(deleter));
         field!(this, pointer_).write((p).clone());
-        field!(this, block_).write(
-            ({
-                let __p =
-                    Ptr::alloc(<std___deleter_block_int_ptr__void__ptr__int_ptr__>::zero_init());
-                std___deleter_block_int_ptr__void__ptr__int_ptr__::constructor_1(
-                    __p.clone(),
-                    (p).clone(),
-                    LvalueRef::bind(deleter.as_pointer()),
-                );
-                __p
-            })
-            .map_non_null(|__p| field_ptr!(__p, __base)),
-        );
+        field!(this, block_).write(({ let __p = Ptr::alloc(<std___deleter_block_int_ptr__void__ptr__int_ptr__  as ZeroInitialization>::zero_init()); std___deleter_block_int_ptr__void__ptr__int_ptr__::constructor_1(__p.clone(), (p ).clone() , LvalueRef::bind(deleter .as_pointer() )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) );
         ({ std_shared_ptr_int_::__share_this_44_int(LvalueRef::bind(this.clone()), (p).clone()) });
     }
 }
@@ -835,7 +825,8 @@ impl std_shared_ptr_Der_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_Der_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_Der_ as ZeroInitialization>::zero_init());
                     std___pointer_block_Der_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -968,7 +959,8 @@ impl std_shared_ptr_intarrarr_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___array_block_int_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___array_block_int_ as ZeroInitialization>::zero_init());
                     std___array_block_int_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -2285,7 +2277,7 @@ impl std_weak_ptr_Node_ {}
 pub fn make_shared_3(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<Node> = {
-        let __p = Ptr::alloc(<Node>::zero_init());
+        let __p = Ptr::alloc(<Node as ZeroInitialization>::zero_init());
         Node::constructor_1(__p.clone(), (args.read()));
         __p
     };
@@ -2294,7 +2286,7 @@ pub fn make_shared_3(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) 
 }
 pub fn make_shared_4(__return: Ptr<std_shared_ptr_Der_>) {
     let mut p: Ptr<Der> = {
-        let __p = Ptr::alloc(<Der>::zero_init());
+        let __p = Ptr::alloc(<Der as ZeroInitialization>::zero_init());
         Der::constructor_1(__p.clone());
         __p
     };
@@ -2935,7 +2927,7 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_12>::zero_init());
+        let __p = Ptr::alloc(<Node_12 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_13.with(Value::clone).borrow()).clone());

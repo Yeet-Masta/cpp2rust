@@ -93,7 +93,7 @@ fn main_0() -> i32 {
     };
     assign!(c = RvalueRef(*(assign!(a = RvalueRef(b))).as_pointer()));
     assert!(
-        ((({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3))
+        (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0) && ({ (*c.borrow()).v } == 3))
     );
     {
         temporary!(__tmp_1: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

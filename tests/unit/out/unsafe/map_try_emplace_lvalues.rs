@@ -4336,7 +4336,7 @@ unsafe fn main_0() -> i32 {
             .1) == (5)))
     );
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_30)).1)
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_30)).1)
             && (((*std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::operator_arrow(
                 LvalueRef::bind(
                     &raw const (*std::cell::LazyCell::force_mut(
@@ -4345,8 +4345,8 @@ unsafe fn main_0() -> i32 {
                     .0
                 ),
             ))
-            .1) == (1)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_26)) == (0)))
+            .1) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_26)) == (0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_27)) == (1)))
     );
     object!(
@@ -4386,9 +4386,9 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        (((((counter) == (4))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) == (2)))
+        (((counter) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) == (2))
             && (!((hit).1)))
     );
     key.prefix_inc();
@@ -4407,8 +4407,8 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((((counter) == (7))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (1)))
+        (((counter) == (7))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (1))
             && ((inserted).1))
     );
     object!(
@@ -4426,8 +4426,8 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((((counter) == (9))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (1)))
+        (((counter) == (9))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (1))
             && (!((assigned).1)))
     );
     key.prefix_inc();
@@ -4446,8 +4446,8 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((((counter) == (15))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (2)))
+        (((counter) == (15))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (2))
             && ((compound).1))
     );
     assert!(
@@ -4480,7 +4480,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((index) == (1)) && ((array[(0) as usize]) == (4)))
+        (((index) == (1))
+            && ((array[(0) as usize]) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (3)))
     );
     key.prefix_inc();
@@ -4498,7 +4499,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((index) == (2)) && ((array[(1) as usize]) == (8)))
+        (((index) == (2))
+            && ((array[(1) as usize]) == (8))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (4)))
     );
     {
@@ -4534,7 +4536,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((a) == (0)) && ((b) == (1)))
+        (((a) == (0))
+            && ((b) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (4)))
     );
     choose = true;
@@ -4552,7 +4555,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((a) == (1)) && ((b) == (1)))
+        (((a) == (1))
+            && ((b) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_15)) == (4)))
     );
     {
@@ -4597,7 +4601,7 @@ unsafe fn main_0() -> i32 {
             std_map_int__unsigned_int__std_less_int___std_allocator_std_pair_const_int__unsigned_int___ :: try_emplace_8_unsigned_char_ref ( LvalueRef::bind(&raw mut unsigned_map ) , narrowed , LvalueRef ::bind ( & key ) , LvalueRef ::bind ( match ({ 2  }, (& mut bytes [ ( index .postfix_inc() ) as usize ]  as *mut u8)) { (__tmp_32, __tmp_31) => { __tmp_31.write(( ( (*__tmp_31) as i32 ) + __tmp_32 ) as u8 ); __tmp_31 } } ) , )
         }
     );
-    assert!((( ( ( ( index ) == ( 1 ) ) ) && ( ( ( ( bytes [ ( 0 ) as usize ] as i32 ) ) == ( 1 ) ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__unsigned_int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (narrowed ).0 ) , ) ) ).1 ) == ( 1_u32 ) ) ) ));
+    assert!((( ( ( index ) == ( 1 ) ) ) && ( ( ( ( bytes [ ( 0 ) as usize ] as i32 ) ) == ( 1 ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__unsigned_int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (narrowed ).0 ) , ) ) ).1 ) == ( 1_u32 ) ) ) ));
     object!(
         changed,
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_1()
@@ -4628,7 +4632,8 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        ((((effects) == (1)) && ((erased).1))
+        (((effects) == (1))
+            && ((erased).1)
             && (((*std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::operator_arrow(
                 LvalueRef::bind(&raw const (erased).0),
             ))
@@ -4654,7 +4659,8 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        ((((effects) == (2)) && (!((updated).1)))
+        (((effects) == (2))
+            && (!((updated).1))
             && (((*std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::operator_arrow(
                 LvalueRef::bind(&raw const (updated).0),
             ))
@@ -4759,17 +4765,19 @@ unsafe fn main_0() -> i32 {
                     }
                 );
                 assert!(
-                    (((((((moved) == (1)) && ((forwarded) == (1))) && ((xvalue) == (1)))
-                        && ((lvalue) == (1)))
-                        && ((assigned) == (5)))
+                    (((moved) == (1))
+                        && ((forwarded) == (1))
+                        && ((xvalue) == (1))
+                        && ((lvalue) == (1))
+                        && ((assigned) == (5))
                         && ((nested) == (1)))
                 );
                 assert!(
-                    (((((((((r0).1) as i32) == (!(hit != 0) as i32))
-                        && ((((r1).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((r2).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((r3).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((r4).1) as i32) == (!(hit != 0) as i32)))
+                    (((((r0).1) as i32) == (!(hit != 0) as i32))
+                        && ((((r1).1) as i32) == (!(hit != 0) as i32))
+                        && ((((r2).1) as i32) == (!(hit != 0) as i32))
+                        && ((((r3).1) as i32) == (!(hit != 0) as i32))
+                        && ((((r4).1) as i32) == (!(hit != 0) as i32))
                         && ((((r5).1) as i32) == (!(hit != 0) as i32)))
                 );
                 {
@@ -4902,8 +4910,8 @@ unsafe fn main_0() -> i32 {
                                         })))
                             );
                             assert!(
-                                ((((((prefix).1) as i32) == (!(hit != 0) as i32))
-                                    && ((((assignment).1) as i32) == (!(hit != 0) as i32)))
+                                (((((prefix).1) as i32) == (!(hit != 0) as i32))
+                                    && ((((assignment).1) as i32) == (!(hit != 0) as i32))
                                     && ((((compound).1) as i32) == (!(hit != 0) as i32)))
                             );
                             assert!((( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__Item___false_ :: operator_arrow ( LvalueRef::bind(&raw const (prefix ).0 ) , ) ) ).1 . value ) == ( ( if ( hit != 0 ) { 42 } else { 3 } ) ) ) ));
@@ -4970,11 +4978,11 @@ unsafe fn main_0() -> i32 {
                         && ((index) == (1)))
                 );
                 assert!(
-                    ((((((member).1) as i32) == (!(hit != 0) as i32))
-                        && ((((nested).1) as i32) == (!(hit != 0) as i32)))
+                    (((((member).1) as i32) == (!(hit != 0) as i32))
+                        && ((((nested).1) as i32) == (!(hit != 0) as i32))
                         && ((((element).1) as i32) == (!(hit != 0) as i32)))
                 );
-                assert!((( ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (member ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 5 } ) ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (nested ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 5 } ) ) ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (element ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 6 } ) ) ) ) ));
+                assert!((( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (member ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 5 } ) ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (nested ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 5 } ) ) ) ) && ( ( ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(&raw const (element ).0 ) , ) ) ).1 ) == ( ( if ( hit != 0 ) { 42 } else { 6 } ) ) ) ) ));
                 {
                     let mut choose: i32 = 0;
                     'loop_: while ((choose) < (2)) {
@@ -5156,11 +5164,11 @@ unsafe fn main_0() -> i32 {
                         && ((index) == (1)))
                 );
                 assert!(
-                    (((((((((arrow).1) as i32) == (!(hit != 0) as i32))
-                        && ((((nested).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((element).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((get).1) as i32) == (!(hit != 0) as i32)))
-                        && ((((deref).1) as i32) == (!(hit != 0) as i32)))
+                    (((((arrow).1) as i32) == (!(hit != 0) as i32))
+                        && ((((nested).1) as i32) == (!(hit != 0) as i32))
+                        && ((((element).1) as i32) == (!(hit != 0) as i32))
+                        && ((((get).1) as i32) == (!(hit != 0) as i32))
+                        && ((((deref).1) as i32) == (!(hit != 0) as i32))
                         && ((((indirect).1) as i32) == (!(hit != 0) as i32)))
                 );
                 {
@@ -5269,8 +5277,8 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) == (3))
-            && (!((string_hit).1)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) == (3))
+            && (!((string_hit).1))
             && ((text) == {
                 std::slice::from_raw_parts(
                     (c"value".as_ptr()),
@@ -5293,7 +5301,7 @@ unsafe fn main_0() -> i32 {
             std_map_int__std_basic_string_char___std_less_int___std_allocator_std_pair_const_int__std_basic_string_char____ :: try_emplace_8_class_std_basic_string_char_ ( LvalueRef::bind(&raw mut strings ) , string_new , LvalueRef ::bind ( & key ) , RvalueRef ::bind ( & mut ( * ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) .prefix_inc() ; & mut text  }) ) ) , )
         }
     );
-    assert!((( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) ) == ( 4 ) ) ) && ( (string_new ).1 ) ) && ( ((( * std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char____false_ :: operator_arrow ( LvalueRef::bind(&raw const (string_new ).0 ) , ) ) ).1 ) == { std::slice::from_raw_parts((c"value" .as_ptr() ), (0..).take_while(|&i| *(c"value" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) ));
+    assert!((( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_16)) ) == ( 4 ) ) ) && ( (string_new ).1 ) && ( ((( * std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char____false_ :: operator_arrow ( LvalueRef::bind(&raw const (string_new ).0 ) , ) ) ).1 ) == { std::slice::from_raw_parts((c"value" .as_ptr() ), (0..).take_while(|&i| *(c"value" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) ));
     return 0;
 }
 pub unsafe fn pair_construct_0(

@@ -61,7 +61,7 @@ pub unsafe fn test_2() {
     let mut a: [i32; 3] = [1, 2, 3];
     let mut i: i32 = 0;
     let mut elem_old: i32 = a[(i.postfix_inc()) as usize].postfix_inc();
-    assert!(((((elem_old) == (1)) && ((a[(0) as usize]) == (2))) && ((i) == (1))));
+    assert!((((elem_old) == (1)) && ((a[(0) as usize]) == (2)) && ((i) == (1))));
     let mut p: *mut i32 = a.as_mut_ptr();
     let mut first: i32 = (*p.postfix_inc());
     assert!((((first) == (2)) && ((p) == (a.as_mut_ptr().offset((1) as isize)))));
@@ -73,7 +73,7 @@ pub unsafe fn test_2() {
     assert!((((q_old) == (a.as_mut_ptr())) && ((q) == (a.as_mut_ptr().offset((1) as isize)))));
     let mut seen: i32 = 0;
     let mut passed: i32 = take_1(x.postfix_inc(), (&mut seen as *mut i32));
-    assert!(((((passed) == (4)) && ((seen) == (4))) && ((x) == (5))));
+    assert!((((passed) == (4)) && ((seen) == (4)) && ((x) == (5))));
     let mut sum: i32 = 0;
     {
         let mut k: usize = 0_usize;

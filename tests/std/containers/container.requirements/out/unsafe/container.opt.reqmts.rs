@@ -174,16 +174,16 @@ pub unsafe fn test_1() {
         })
     );
     assert!(
-        ((((is_lt(CxxVector::compare_three_way(
+        ((is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         ))) && (is_gt(CxxVector::compare_three_way(
             (&mut b).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
-        )))) && (is_lteq(CxxVector::compare_three_way(
+        ))) && (is_lteq(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
-        )))) && (is_gteq(CxxVector::compare_three_way(
+        ))) && (is_gteq(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
         ))))
@@ -264,13 +264,13 @@ pub unsafe fn test_2() {
         })
     );
     assert!(
-        (((!Cpp17EqualityComparable::is_equal(
+        ((!Cpp17EqualityComparable::is_equal(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         )) && (is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
-        )))) && (is_gt(CxxVector::compare_three_way(
+        ))) && (is_gt(CxxVector::compare_three_way(
             (&mut b).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
         ))))
@@ -312,21 +312,19 @@ pub unsafe fn test_3() {
         })
     );
     assert!(
-        ((((!(is_lt(CxxVector::compare_three_way(
+        ((!(is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         )))) && (!(is_gt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
+        )))) && (!(is_lteq(CxxVector::compare_three_way(
+            (&mut a).bind_lvalue_const(),
+            (&mut b).bind_lvalue_const()
+        )))) && (!(is_gteq(CxxVector::compare_three_way(
+            (&mut a).bind_lvalue_const(),
+            (&mut b).bind_lvalue_const()
         )))))
-            && (!(is_lteq(CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const()
-            )))))
-            && (!(is_gteq(CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const()
-            )))))
     );
 }
 pub unsafe fn test_4() {

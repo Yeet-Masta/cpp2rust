@@ -193,7 +193,7 @@ pub fn make_unique_1(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_A__std_default_delete_A__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<A>::zero_init());
+        let __p = Ptr::alloc(<A as ZeroInitialization>::zero_init());
         A::constructor_1(__p.clone(), (args.read()));
         __p
     });
@@ -308,7 +308,7 @@ impl std_shared_ptr_Node_ {
         if ({ std_weak_ptr_Node_::expired(LvalueRef::bind((other).clone())) }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_bad_weak_ptr>::zero_init());
+                    let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
                     std_bad_weak_ptr::constructor_1(__p.clone());
                     __p
                 },
@@ -393,7 +393,8 @@ impl std_shared_ptr_Node_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_Node_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_Node_ as ZeroInitialization>::zero_init());
                     std___pointer_block_Node_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -535,21 +536,8 @@ impl std_shared_ptr_A_ {
                 .upgrade()
                 .deref()),
             ));
-            let __rhs = ({
-                let __p =
-                    Ptr::alloc(<std___deleter_block_A_ptr__std_default_delete_A__>::zero_init());
-                std___deleter_block_A_ptr__std_default_delete_A__::constructor_1(
-                    __p.clone(),
-                    ({
-                        std_unique_ptr_A__std_default_delete_A__::get(LvalueRef::bind(
-                            (other).clone(),
-                        ))
-                    }),
-                    LvalueRef::bind(copy.as_pointer()),
-                );
-                __p
-            })
-            .map_non_null(|__p| field_ptr!(__p, __base));
+            let __rhs = ({ let __p = Ptr::alloc(<std___deleter_block_A_ptr__std_default_delete_A__  as ZeroInitialization>::zero_init()); std___deleter_block_A_ptr__std_default_delete_A__::constructor_1(__p.clone(), ( { std_unique_ptr_A__std_default_delete_A__ :: get ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(copy .as_pointer() )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
             field!(this, block_).write(__rhs);
             let __rhs = ({
                 std_unique_ptr_A__std_default_delete_A__::get(LvalueRef::bind((other).clone()))
@@ -670,7 +658,8 @@ impl std_shared_ptr_A_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_A_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_A_ as ZeroInitialization>::zero_init());
                     std___pointer_block_A_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -860,7 +849,8 @@ impl std_shared_ptr_Base_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_Der_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_Der_ as ZeroInitialization>::zero_init());
                     std___pointer_block_Der_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -990,7 +980,8 @@ impl std_shared_ptr_Der_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_Der_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_Der_ as ZeroInitialization>::zero_init());
                     std___pointer_block_Der_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -2058,7 +2049,7 @@ impl std_weak_ptr_Node_ {}
 pub fn make_shared_3(__return: Ptr<std_shared_ptr_A_>, args: LvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<A> = {
-        let __p = Ptr::alloc(<A>::zero_init());
+        let __p = Ptr::alloc(<A as ZeroInitialization>::zero_init());
         A::constructor_1(__p.clone(), (args.read()));
         __p
     };
@@ -2068,7 +2059,7 @@ pub fn make_shared_3(__return: Ptr<std_shared_ptr_A_>, args: LvalueRef<i32>) {
 pub fn make_shared_4(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<Node> = {
-        let __p = Ptr::alloc(<Node>::zero_init());
+        let __p = Ptr::alloc(<Node as ZeroInitialization>::zero_init());
         Node::constructor_1(__p.clone(), (args.read()));
         __p
     };
@@ -2077,7 +2068,7 @@ pub fn make_shared_4(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) 
 }
 pub fn make_shared_5(__return: Ptr<std_shared_ptr_Der_>) {
     let mut p: Ptr<Der> = {
-        let __p = Ptr::alloc(<Der>::zero_init());
+        let __p = Ptr::alloc(<Der as ZeroInitialization>::zero_init());
         Der::constructor_1(__p.clone());
         __p
     };
@@ -2417,7 +2408,7 @@ fn main_0() -> i32 {
         object!(
             p,
             std_shared_ptr_A_::constructor_3_1({
-                let __p = Ptr::alloc(<A>::zero_init());
+                let __p = Ptr::alloc(<A as ZeroInitialization>::zero_init());
                 A::constructor_1(__p.clone(), 1);
                 __p
             })
@@ -2484,7 +2475,7 @@ fn main_0() -> i32 {
         );
         ({
             std_shared_ptr_A_::reset_25_struct_A_void(LvalueRef::bind(p.as_pointer()), {
-                let __p = Ptr::alloc(<A>::zero_init());
+                let __p = Ptr::alloc(<A as ZeroInitialization>::zero_init());
                 A::constructor_1(__p.clone(), 3);
                 __p
             })
@@ -2648,7 +2639,7 @@ fn main_0() -> i32 {
         object!(
             raw_,
             std_shared_ptr_Base_::constructor_3_1({
-                let __p = Ptr::alloc(<Der>::zero_init());
+                let __p = Ptr::alloc(<Der as ZeroInitialization>::zero_init());
                 Der::constructor_1(__p.clone());
                 __p
             })
@@ -2807,7 +2798,7 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_12>::zero_init());
+        let __p = Ptr::alloc(<Node_12 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_13.with(Value::clone).borrow()).clone());

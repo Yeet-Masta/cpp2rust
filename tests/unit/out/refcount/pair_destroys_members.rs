@@ -128,7 +128,8 @@ impl std_shared_ptr_T_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_T_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_T_ as ZeroInitialization>::zero_init());
                     std___pointer_block_T_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -443,7 +444,7 @@ impl std_shared_ptr_T_ {}
 pub fn make_shared_0(__return: Ptr<std_shared_ptr_T_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<T> = {
-        let __p = Ptr::alloc(<T>::zero_init());
+        let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
         T::constructor_1(__p.clone(), (args.read()));
         __p
     };

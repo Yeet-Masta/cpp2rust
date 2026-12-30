@@ -269,8 +269,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*(tallies).element((0_usize))).mutated)
-            && (((*(tallies).element((1_usize))).seen) == (2)))
+        (((*(tallies).element((0_usize))).mutated)
+            && (((*(tallies).element((1_usize))).seen) == (2))
             && ((counters[(1) as usize].hits) == (3)))
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
@@ -306,8 +306,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((!((*(tallies).element((0_usize))).mutated))
-            && (((*(tallies).element((1_usize))).seen) == (3)))
+        ((!((*(tallies).element((0_usize))).mutated))
+            && (((*(tallies).element((1_usize))).seen) == (3))
             && ((counters[(1) as usize].hits) == (3)))
     );
     return 0;

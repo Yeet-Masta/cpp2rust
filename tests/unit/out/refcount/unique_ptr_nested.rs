@@ -342,7 +342,7 @@ pub fn make_unique_1(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_Outer__std_default_delete_Outer__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Outer>::zero_init());
+        let __p = Ptr::alloc(<Outer as ZeroInitialization>::zero_init());
         Outer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
         __p
     });

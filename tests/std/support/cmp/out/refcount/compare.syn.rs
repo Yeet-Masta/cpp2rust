@@ -20,34 +20,34 @@ pub fn test_0() {
         (*libcc2rs::partial_ordering_unordered().upgrade().deref()),
     ));
     assert!(
-        (((libcc2rs::is_eq(({ (*equivalent.borrow()) })))
-            && (!(libcc2rs::is_eq(({ (*less.borrow()) })))))
+        ((libcc2rs::is_eq(({ (*equivalent.borrow()) })))
+            && (!(libcc2rs::is_eq(({ (*less.borrow()) }))))
             && (!(libcc2rs::is_eq(({ (*unordered.borrow()) })))))
     );
     assert!(
-        (((libcc2rs::is_neq(({ (*less.borrow()) })))
-            && (libcc2rs::is_neq(({ (*unordered.borrow()) }))))
+        ((libcc2rs::is_neq(({ (*less.borrow()) })))
+            && (libcc2rs::is_neq(({ (*unordered.borrow()) })))
             && (!(libcc2rs::is_neq(({ (*equivalent.borrow()) })))))
     );
     assert!(
-        (((libcc2rs::is_lt(({ (*less.borrow()) })))
-            && (!(libcc2rs::is_lt(({ (*equivalent.borrow()) })))))
+        ((libcc2rs::is_lt(({ (*less.borrow()) })))
+            && (!(libcc2rs::is_lt(({ (*equivalent.borrow()) }))))
             && (!(libcc2rs::is_lt(({ (*unordered.borrow()) })))))
     );
     assert!(
-        (((libcc2rs::is_lteq(({ (*less.borrow()) })))
-            && (libcc2rs::is_lteq(({ (*equivalent.borrow()) }))))
+        ((libcc2rs::is_lteq(({ (*less.borrow()) })))
+            && (libcc2rs::is_lteq(({ (*equivalent.borrow()) })))
             && (!(libcc2rs::is_lteq(({ (*greater.borrow()) })))))
     );
     assert!((!(libcc2rs::is_lteq(({ (*unordered.borrow()) })))));
     assert!(
-        (((libcc2rs::is_gt(({ (*greater.borrow()) })))
-            && (!(libcc2rs::is_gt(({ (*equivalent.borrow()) })))))
+        ((libcc2rs::is_gt(({ (*greater.borrow()) })))
+            && (!(libcc2rs::is_gt(({ (*equivalent.borrow()) }))))
             && (!(libcc2rs::is_gt(({ (*unordered.borrow()) })))))
     );
     assert!(
-        (((libcc2rs::is_gteq(({ (*greater.borrow()) })))
-            && (libcc2rs::is_gteq(({ (*equivalent.borrow()) }))))
+        ((libcc2rs::is_gteq(({ (*greater.borrow()) })))
+            && (libcc2rs::is_gteq(({ (*equivalent.borrow()) })))
             && (!(libcc2rs::is_gteq(({ (*less.borrow()) })))))
     );
     assert!((!(libcc2rs::is_gteq(({ (*unordered.borrow()) })))));

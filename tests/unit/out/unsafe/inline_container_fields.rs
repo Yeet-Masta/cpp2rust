@@ -253,8 +253,8 @@ unsafe fn main_0() -> i32 {
     t.grid[(0) as usize][(0) as usize] = 100;
     (*(*(t.rows).element((0_usize))).element((0_usize))) = 100;
     assert!(
-        (((((*(s.elems).element((2_usize))).hist[(0) as usize]) == (0))
-            && ((s.grid[(0) as usize][(0) as usize]) == (0)))
+        ((((*(s.elems).element((2_usize))).hist[(0) as usize]) == (0))
+            && ((s.grid[(0) as usize][(0) as usize]) == (0))
             && ((*(*(s.rows).element((0_usize))).element((0_usize))) == (1)))
     );
     assert!((((*((*(t.elems).element((2_usize))).coeffs).element((1_usize))) as i32) == (7)));
@@ -291,7 +291,7 @@ unsafe fn main_0() -> i32 {
         (((moved.grid[(0) as usize][(0) as usize]) == (100))
             && ((moved.grid[(1) as usize][(2) as usize]) == (5)))
     );
-    assert!((((((moved.elems).size()) == (4_usize)) && ((t.elems).empty())) && ((t.rows).empty())));
+    assert!(((((moved.elems).size()) == (4_usize)) && ((t.elems).empty()) && ((t.rows).empty())));
     assert!((((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7))));
     object!(assigned, (State), |assigned| {
         (&raw mut (*assigned).count).write(0_i32);
@@ -316,9 +316,9 @@ unsafe fn main_0() -> i32 {
         Constructor::construct(&raw mut (*(cb))[__i], ((&raw mut (ca)[__i]).bind_rvalue(),));
     });
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
-            && ((cb[(1_usize)].v) == (5)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0))
+            && ((cb[(1_usize)].v) == (5))
             && ((ca[(1_usize)].v) == (-1_i32)))
     );
     object!(cc, ([Counted; 3]), |cc| Constructor::construct(
@@ -326,8 +326,8 @@ unsafe fn main_0() -> i32 {
         ((&raw const *(&mut cb)).bind_lvalue_const(),)
     ));
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
-            && ((cc[(1_usize)].v) == (5)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
+            && ((cc[(1_usize)].v) == (5))
             && ((cb[(1_usize)].v) == (5)))
     );
     assert!(((3) == (3_usize)));
@@ -338,8 +338,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (0)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (0))
             && ((cb[(2_usize)].v) == (8)))
     );
     {
@@ -348,13 +348,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (3))
-            && ((ca[(2_usize)].v) == (8)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (3))
+            && ((ca[(2_usize)].v) == (8))
             && ((cb[(2_usize)].v) == (-1_i32)))
     );
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3)))
     );
     let mut va: [CxxVector<i32>; 2] =

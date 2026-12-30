@@ -1,0 +1,68 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [print.syn]
+#ifndef _GLIBCXX_PRINT
+#define _GLIBCXX_PRINT 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_print
+#include <bits/version.h>
+
+#ifdef __cpp_lib_print
+#include <cerrno>
+#include <cstdio>
+#include <format>
+#include <system_error>
+
+// Not a system header, even if one includes it.
+# 21 "print"
+namespace std {
+inline void __print(FILE *stream, string_view text) {
+  if (std::fwrite(text.data(), 1, text.size(), stream) != text.size()) {
+    throw system_error(error_code(EIO, generic_category()));
+  }
+}
+
+inline void vprint_unicode(FILE *stream, string_view format, format_args args) {
+  std::__print(stream, std::vformat(format, args));
+}
+inline void vprint_unicode(string_view format, format_args args) {
+  std::__print(stdout, std::vformat(format, args));
+}
+inline void vprint_nonunicode(FILE *stream, string_view format,
+                              format_args args) {
+  std::__print(stream, std::vformat(format, args));
+}
+inline void vprint_nonunicode(string_view format, format_args args) {
+  std::__print(stdout, std::vformat(format, args));
+}
+
+template <class... Args>
+void print(FILE *stream, format_string<Args...> format, Args &&...args) {
+  std::__print(stream,
+               std::vformat(format.get(), std::make_format_args(args...)));
+}
+template <class... Args>
+void print(format_string<Args...> format, Args &&...args) {
+  std::__print(stdout,
+               std::vformat(format.get(), std::make_format_args(args...)));
+}
+template <class... Args>
+void println(FILE *stream, format_string<Args...> format, Args &&...args) {
+  std::__print(stream,
+               std::vformat(format.get(), std::make_format_args(args...)) +
+                   '\n');
+}
+template <class... Args>
+void println(format_string<Args...> format, Args &&...args) {
+  std::__print(stdout,
+               std::vformat(format.get(), std::make_format_args(args...)) +
+                   '\n');
+}
+inline void println(FILE *stream) { std::__print(stream, "\n"); }
+inline void println() { std::__print(stdout, "\n"); }
+} // namespace std
+#endif
+#endif

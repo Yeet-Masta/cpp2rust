@@ -43,8 +43,9 @@ fn main_0() -> i32 {
         ((__tmp_0).clone())
     };
     assert!(
-        ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 2))
-            && ((p.with(|__s| __s.in_.b) as i32) == 3))
+        ((p.with(|__s| __s.x) == 1)
+            && ((p.with(|__s| __s.in_.a) as i32) == 2)
+            && ((p.with(|__s| __s.in_.b) as i32) == 3)
             && (p.with(|__s| __s.z) == 4))
     );
     let n: Value<In> = Rc::new(RefCell::new(In { a: 5_i16, b: 6_i16 }));
@@ -54,8 +55,9 @@ fn main_0() -> i32 {
         ((__tmp_1).clone())
     };
     assert!(
-        ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 5))
-            && ((p.with(|__s| __s.in_.b) as i32) == 6))
+        ((p.with(|__s| __s.x) == 1)
+            && ((p.with(|__s| __s.in_.a) as i32) == 5)
+            && ((p.with(|__s| __s.in_.b) as i32) == 6)
             && (p.with(|__s| __s.z) == 4))
     );
     let mut bz: Ptr<u8> = (field_ptr!(p, z)).reinterpret_cast::<u8>();

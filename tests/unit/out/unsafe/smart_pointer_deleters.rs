@@ -88,6 +88,69 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_type_info {
+    name_: *const libc::c_char,
+}
+impl std_type_info {
+    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
+        (&raw mut (*this).name_).write(name);
+    }
+    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const std_type_info);
+        return (*this).name_;
+    }
+    pub unsafe fn before(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+    }
+    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const std_type_info);
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: *const libc::c_char = (*this).name_;
+            'loop_: while (((*c) as i32) != (0)) {
+                'for_body: {
+                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+    }
+    unsafe fn __compare(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> i32 {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        let mut a: *const libc::c_char = (*this).name_;
+        let mut b: *const libc::c_char = (*other).name_;
+        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+    }
+}
 impl std___unique_ptr_data_int_ptr__void__ptr__int_ptr___false_ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -286,69 +349,6 @@ pub unsafe fn operator_eq_0(
 ) -> bool {
     let p = (p.as_ptr() as *const std_unique_ptr__IO_FILE__Closer_);
     return !(std_unique_ptr__IO_FILE__Closer_::to_bool(LvalueRef::bind(&raw const (*p))));
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std_type_info {
-    name_: *const libc::c_char,
-}
-impl std_type_info {
-    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
-        (&raw mut (*this).name_).write(name);
-    }
-    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_type_info);
-        return (*this).name_;
-    }
-    pub unsafe fn before(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
-    }
-    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_type_info);
-        let mut hash: usize = (14695981039346656037_u64 as usize);
-        {
-            let mut c: *const libc::c_char = (*this).name_;
-            'loop_: while (((*c) as i32) != (0)) {
-                'for_body: {
-                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
-                }
-                c.prefix_inc();
-            }
-        }
-        return hash;
-    }
-    pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
-    }
-    unsafe fn __compare(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> i32 {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        let mut a: *const libc::c_char = (*this).name_;
-        let mut b: *const libc::c_char = (*other).name_;
-        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
-            a.prefix_inc();
-            b.prefix_inc();
-        }
-        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
-    }
 }
 impl std_shared_ptr_Node_ {
     pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Node) {

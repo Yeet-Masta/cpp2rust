@@ -68,6 +68,8 @@ private:
   std::unordered_set<std::string> keys_;
   std::unordered_set<std::string> loaded_rules_;
   std::unordered_set<std::string> loaded_requirements_;
+  // Whether the headers of the builtins of the C library were included.
+  bool builtin_headers_included_ = false;
   std::set<std::vector<const void *>> instantiated_;
   std::vector<const clang::FunctionDecl *> instantiations_;
   std::vector<RuleRegistry::RequirementImpl> &impls_;

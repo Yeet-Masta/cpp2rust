@@ -1196,7 +1196,7 @@ pub fn make_unique_3(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     std_unique_ptr_Point__std_default_delete_Point__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Point>::zero_init());
+        let __p = Ptr::alloc(<Point as ZeroInitialization>::zero_init());
         Point::constructor_1(__p.clone(), (args_0.read()), (args_1.read()));
         __p
     });
@@ -1210,7 +1210,7 @@ pub fn make_unique_4(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     std_unique_ptr_Point__std_default_delete_Point__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Point>::zero_init());
+        let __p = Ptr::alloc(<Point as ZeroInitialization>::zero_init());
         Point::constructor_1(__p.clone(), (args_0.read()), (args_1.read()));
         __p
     });
@@ -1234,7 +1234,7 @@ pub fn make_unique_6(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     std_unique_ptr_Point__std_default_delete_Point__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Point>::zero_init());
+        let __p = Ptr::alloc(<Point as ZeroInitialization>::zero_init());
         Point::constructor_1(__p.clone(), (args_0.read()), (args_1.read()));
         __p
     });
@@ -1248,7 +1248,7 @@ pub fn make_unique_7(
     std_unique_ptr_SelfPointer__std_default_delete_SelfPointer__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<SelfPointer>::zero_init());
+            let __p = Ptr::alloc(<SelfPointer as ZeroInitialization>::zero_init());
             SelfPointer::constructor_1(__p.clone(), (args.read()));
             __p
         },
@@ -1263,7 +1263,7 @@ pub fn make_unique_8(
     std_unique_ptr_Incremented__std_default_delete_Incremented__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<Incremented>::zero_init());
+            let __p = Ptr::alloc(<Incremented as ZeroInitialization>::zero_init());
             Incremented::constructor_1(__p.clone(), (args.read()));
             __p
         },
@@ -1278,7 +1278,7 @@ pub fn make_unique_9(
     std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<MoveCounter>::zero_init());
+            let __p = Ptr::alloc(<MoveCounter as ZeroInitialization>::zero_init());
             MoveCounter::constructor_1(__p.clone(), (args.read()));
             __p
         },
@@ -1293,7 +1293,7 @@ pub fn make_unique_10(
     std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<MoveCounter>::zero_init());
+            let __p = Ptr::alloc(<MoveCounter as ZeroInitialization>::zero_init());
             MoveCounter::constructor_2(__p.clone(), RvalueRef::bind((args).clone()));
             __p
         },
@@ -1306,7 +1306,7 @@ pub fn make_unique_11(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_Text__std_default_delete_Text__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Text>::zero_init());
+        let __p = Ptr::alloc(<Text as ZeroInitialization>::zero_init());
         Text::constructor_1(__p.clone(), (args.read()));
         __p
     });
@@ -1318,7 +1318,7 @@ pub fn make_unique_12(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_Text__std_default_delete_Text__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Text>::zero_init());
+        let __p = Ptr::alloc(<Text as ZeroInitialization>::zero_init());
         Text::constructor_2(__p.clone(), (args.read()));
         __p
     });
@@ -1332,7 +1332,7 @@ pub fn make_unique_13(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     std_unique_ptr_Point__std_default_delete_Point__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Point>::zero_init());
+        let __p = Ptr::alloc(<Point as ZeroInitialization>::zero_init());
         Point::constructor_1(
             __p.clone(),
             ((args_0.read()) as i32),
@@ -1350,7 +1350,7 @@ pub fn make_unique_14(
     std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<MoveCounter>::zero_init());
+            let __p = Ptr::alloc(<MoveCounter as ZeroInitialization>::zero_init());
             MoveCounter::constructor_1(__p.clone(), ((args.read()) as i32));
             __p
         },
@@ -1376,7 +1376,7 @@ pub fn make_unique_16(
     std_unique_ptr_DestroyCounter__std_default_delete_DestroyCounter__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<DestroyCounter>::zero_init());
+            let __p = Ptr::alloc(<DestroyCounter as ZeroInitialization>::zero_init());
             DestroyCounter::constructor_1(__p.clone(), (args.read()));
             __p
         },
@@ -1391,7 +1391,7 @@ pub fn make_unique_17(
     std_unique_ptr_SafePointer__std_default_delete_SafePointer__::constructor_3_1(
         __return.clone(),
         {
-            let __p = Ptr::alloc(<SafePointer>::zero_init());
+            let __p = Ptr::alloc(<SafePointer as ZeroInitialization>::zero_init());
             SafePointer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
         },
@@ -2264,7 +2264,7 @@ pub fn make_unique_constructors_25() {
         |array| ({ make_unique_20(array.clone(), { (*size.borrow()) },) })
     );
     assert!(
-        (((({
+        ((({
             std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                 from_size.as_pointer(),
             ))
@@ -2277,7 +2277,7 @@ pub fn make_unique_constructors_25() {
                 )
             })
             .with(|__s| __s.moves)
-                == 6))
+                == 6)
             && ((({
                 std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
                     LvalueRef::bind(scalar.as_pointer()),

@@ -18,6 +18,7 @@
 #include "ast_consumer.h"
 #include "converter/factory.h"
 #include "converter/rules/rules_loader.h"
+#include "translated_headers.h"
 
 namespace cpp2rust {
 class FrontendAction : public clang::ASTFrontendAction {
@@ -50,6 +51,8 @@ public:
   }
 
   bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
+    CI.getPreprocessor().addPPCallbacks(
+        std::make_unique<TranslatedHeaders>(CI.getSourceManager()));
     CI.getPreprocessor().AddPragmaHandler(
         new RulesLoader::PragmaHandler(CI, model_, requirements_));
     return true;
@@ -71,6 +74,12 @@ public:
   std::unique_ptr<clang::ASTConsumer>
   CreateASTConsumer(clang::CompilerInstance &, llvm::StringRef) override {
     return std::make_unique<HierarchyConsumer>();
+  }
+
+  bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
+    CI.getPreprocessor().addPPCallbacks(
+        std::make_unique<TranslatedHeaders>(CI.getSourceManager()));
+    return true;
   }
 };
 

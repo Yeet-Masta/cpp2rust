@@ -146,7 +146,7 @@ pub fn test_6() {
             }
         }),
     ));
-    assert!(({ ({ ({ (*lambda.borrow()).call() }).clone() } != { (enclosing).clone() }) }));
+    assert!(({ ({ ({ (*lambda.borrow()).call() }) } != { (enclosing).clone() }) }));
     assert!(
         ({
             let mut __it1 = (enclosing).to_c_string_iterator();

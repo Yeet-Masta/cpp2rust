@@ -24,7 +24,8 @@ unsafe fn main_0() -> i32 {
         (buf.offset((2) as isize)).bind_lvalue(),
     );
     assert!(
-        ((((*buf.offset((0) as isize)) == (3)) && ((*buf.offset((1) as isize)) == (2)))
+        (((*buf.offset((0) as isize)) == (3))
+            && ((*buf.offset((1) as isize)) == (2))
             && ((*buf.offset((2) as isize)) == (1)))
     );
     swap(

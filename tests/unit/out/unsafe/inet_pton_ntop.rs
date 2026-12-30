@@ -115,8 +115,9 @@ unsafe fn main_0() -> i32 {
         }) == (1))
     );
     assert!(
-        (((((buf[(0) as usize] as i32) == (1)) && ((buf[(1) as usize] as i32) == (2)))
-            && ((buf[(2) as usize] as i32) == (3)))
+        (((buf[(0) as usize] as i32) == (1))
+            && ((buf[(1) as usize] as i32) == (2))
+            && ((buf[(2) as usize] as i32) == (3))
             && ((buf[(3) as usize] as i32) == (4)))
     );
     assert!(
@@ -169,7 +170,8 @@ unsafe fn main_0() -> i32 {
         }) == (1))
     );
     assert!(
-        ((((buf[(0) as usize] as i32) == (32)) && ((buf[(1) as usize] as i32) == (1)))
+        (((buf[(0) as usize] as i32) == (32))
+            && ((buf[(1) as usize] as i32) == (1))
             && ((buf[(15) as usize] as i32) == (5)))
     );
     let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];

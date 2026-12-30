@@ -25,3 +25,7 @@ using t3 = std::hash<std::string>;
 std::size_t f4(const std::hash<std::string> &a0, const std::string &a1) {
   return a0(a1);
 }
+
+template <typename T1> std::reference_wrapper<const T1> f5(const T1 &a0) {
+  return std::reference_wrapper<const T1>(a0);
+}

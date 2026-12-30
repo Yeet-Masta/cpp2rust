@@ -79,9 +79,9 @@ unsafe fn main_0() -> i32 {
         .as_ptr()
     };
     assert!(
-        ((((*((Indirection::indirection((&mut r).bind_lvalue_const())).as_ptr() as *mut i32))
+        (((*((Indirection::indirection((&mut r).bind_lvalue_const())).as_ptr() as *mut i32))
             == (9))
-            && ((*(v).element((0_usize))) == (9)))
+            && ((*(v).element((0_usize))) == (9))
             && (((v).size()) == (4_usize)))
     );
     let c: *const CxxVector<i32> = &v;

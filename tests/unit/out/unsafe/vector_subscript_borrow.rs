@@ -95,8 +95,8 @@ unsafe fn main_0() -> i32 {
     };
     (*(items).element((2_usize))).postfix_inc();
     assert!(
-        ((((*(items).element((0_usize))) == (0_u32))
-            && ((*(items).element((1_usize))) == (7_u32)))
+        (((*(items).element((0_usize))) == (0_u32))
+            && ((*(items).element((1_usize))) == (7_u32))
             && ((*(items).element((2_usize))) == (5_u32)))
     );
     (*match ({ ((*(v).element((0_usize))) as usize) },) {

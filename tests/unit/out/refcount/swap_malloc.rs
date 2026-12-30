@@ -22,7 +22,8 @@ fn main_0() -> i32 {
         (buf.offset((2) as isize)).bind_lvalue(),
     );
     assert!(
-        ((((elem!(buf, 0).read()) == 3) && ((elem!(buf, 1).read()) == 2))
+        (((elem!(buf, 0).read()) == 3)
+            && ((elem!(buf, 1).read()) == 2)
             && ((elem!(buf, 2).read()) == 1))
     );
     swap(

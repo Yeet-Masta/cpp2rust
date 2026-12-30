@@ -11,6 +11,8 @@
 
 #include <vector>
 
+#include "translated_headers.h"
+
 namespace cpp2rust {
 bool IsInLibraryHeader(const clang::Decl *decl) {
   const auto &src_mgr = decl->getASTContext().getSourceManager();
@@ -24,7 +26,8 @@ bool IsInLibraryHeader(const clang::Decl *decl) {
     return src_mgr.getBufferName(src_mgr.getExpansionLoc(loc)) ==
            kRuleLibraryBuffer;
   }
-  return file.starts_with(LIBRARY_INCLUDE_DIR "/");
+  return file.starts_with(LIBRARY_INCLUDE_DIR "/") ||
+         TranslatedHeaders::Contains(file);
 }
 
 namespace {
@@ -68,6 +71,18 @@ public:
     if (IsOutsideClass(decl) && IsInLibraryHeader(decl)) {
       return true;
     }
+    // The classes of a partial specialization are among those of its template.
+    if (auto *partial =
+            llvm::dyn_cast<clang::ClassTemplatePartialSpecializationDecl>(decl);
+        partial && IsInLibraryHeader(partial->getSpecializedTemplate())) {
+      for (auto *spec : partial->getSpecializedTemplate()->specializations()) {
+        if (spec->getSpecializedTemplateOrPartial()
+                .dyn_cast<clang::ClassTemplatePartialSpecializationDecl *>() ==
+            partial) {
+          pending_.push_back(spec);
+        }
+      }
+    }
     return RecursiveASTVisitor::TraverseDecl(decl);
   }
 
@@ -92,6 +107,20 @@ public:
             IsInLibraryHeader(definition)) {
           pending_.push_back(definition);
         }
+      }
+    }
+    return true;
+  }
+
+  // The functions that a class defines as friends are translated with it.
+  bool VisitFriendDecl(clang::FriendDecl *decl) {
+    auto *friend_decl = decl->getFriendDecl();
+    if (auto *fn = llvm::dyn_cast_or_null<clang::FunctionDecl>(friend_decl)) {
+      AddFriend(fn);
+    } else if (auto *tmpl = llvm::dyn_cast_or_null<clang::FunctionTemplateDecl>(
+                   friend_decl)) {
+      for (auto *spec : tmpl->specializations()) {
+        AddFriend(spec);
       }
     }
     return true;
@@ -179,6 +208,12 @@ private:
     if (IsInLibraryHeader(decl) &&
         used_.insert(decl->getCanonicalDecl()).second) {
       pending_.push_back(decl);
+    }
+  }
+
+  void AddFriend(clang::FunctionDecl *fn) {
+    if (!fn->isDependentContext() && fn->isThisDeclarationADefinition()) {
+      Require(fn);
     }
   }
 

@@ -47,7 +47,9 @@ fn main_0() -> i32 {
     if ((zero != 0) || (!(np).is_null())) {
         assert!((false));
     }
-    if ((((n != 0) && (u != 0)) && (!(p).is_null()))
+    if ((n != 0)
+        && (u != 0)
+        && (!(p).is_null())
         && ((code as u32) == ((Code_CODE_OK as i32) as u32)))
     {
         assert!((true));
@@ -126,7 +128,7 @@ fn main_0() -> i32 {
     if ((x < y) || (!(({ returns_one_2() }) != 0))) {
         assert!((false));
     }
-    if (((!((p).is_null())) && (({ returns_one_2() }) != 0)) && (n != 0)) {
+    if ((!((p).is_null())) && (({ returns_one_2() }) != 0) && (n != 0)) {
         assert!((true));
     }
     return 0;

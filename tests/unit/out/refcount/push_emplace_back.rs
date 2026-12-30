@@ -381,7 +381,7 @@ impl std_deque_Pair__std_allocator_Pair__ {
         let args_1 = args_1.as_pointer();
         ({
             std_deque_Pair__std_allocator_Pair__::__link_back(LvalueRef::bind(this.clone()), {
-                let __p = Ptr::alloc(<Pair>::zero_init());
+                let __p = Ptr::alloc(<Pair as ZeroInitialization>::zero_init());
                 Pair::constructor_3(__p.clone(), (args_0.read()), (args_1.read()));
                 __p
             })
@@ -578,7 +578,7 @@ impl std_deque_Owner__std_allocator_Owner__ {
         let args = args.as_pointer();
         ({
             std_deque_Owner__std_allocator_Owner__::__link_back(LvalueRef::bind(this.clone()), {
-                let __p = Ptr::alloc(<Owner>::zero_init());
+                let __p = Ptr::alloc(<Owner as ZeroInitialization>::zero_init());
                 Owner::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
                 __p
             })
@@ -1024,7 +1024,7 @@ pub fn make_unique_1(
     args: Ptr<i32>,
 ) {
     std_unique_ptr_FromArray__std_default_delete_FromArray__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<FromArray>::zero_init());
+        let __p = Ptr::alloc(<FromArray as ZeroInitialization>::zero_init());
         FromArray::constructor_1(__p.clone(), (args).clone());
         __p
     });
@@ -1462,8 +1462,8 @@ pub fn emplace_from_arrays_22() {
     CxxVector::emplace_back((&mut v), (array.decay(), OverloadMarker::<1>));
     assert!(
         ({
-            (((v).element((0_usize)).with(|__s| __s.n) == 15)
-                && ((v).element((1_usize)).with(|__s| __s.n) == 7))
+            ((v).element((0_usize)).with(|__s| __s.n) == 15)
+                && ((v).element((1_usize)).with(|__s| __s.n) == 7)
                 && ((*array.borrow())[(0) as usize] == 0)
         })
     );
@@ -1699,8 +1699,8 @@ pub fn push_copied_29() {
     };
     CxxVector::push_back((&mut v), (c.as_pointer()).bind_rvalue());
     assert!(
-        ((((v).element((0_usize)).with(|__s| __s.n) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.n) == 12))
+        (((v).element((0_usize)).with(|__s| __s.n) == 2)
+            && ((v).element((1_usize)).with(|__s| __s.n) == 12)
             && ((v).element((2_usize)).with(|__s| __s.n) == 11))
     );
 }
@@ -1741,10 +1741,10 @@ pub fn fill_scalars_30() {
     };
     assert!(
         ({
-            (((((*v.borrow()).size() == 7_usize)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 4))
-                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 8))
-                && ((({ (*v.borrow()).element((2_usize)) }).read()) == 8))
+            ((*v.borrow()).size() == 7_usize)
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 4)
+                && ((({ (*v.borrow()).element((1_usize)) }).read()) == 8)
+                && ((({ (*v.borrow()).element((2_usize)) }).read()) == 8)
                 && ((({ (*v.borrow()).element((6_usize)) }).read()) == 4)
         })
     );
@@ -1756,8 +1756,8 @@ pub fn fill_scalars_30() {
     );
     assert!(
         ({
-            (((*v.borrow()).size() == 4_usize)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 8))
+            ((*v.borrow()).size() == 4_usize)
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 8)
                 && ((({ (*v.borrow()).element((3_usize)) }).read()) == 8)
         })
     );
@@ -2047,8 +2047,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*ints.borrow()).size() == 3_usize)
-                && ((({ (*ints.borrow()).element((1_usize)) }).read()) == 5))
+            ((*ints.borrow()).size() == 3_usize)
+                && ((({ (*ints.borrow()).element((1_usize)) }).read()) == 5)
                 && ((({ (*ints.borrow()).element((2_usize)) }).read()) == 10)
         })
     );
@@ -2118,8 +2118,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*self_values.borrow()).size() == 3_usize)
-                && ((({ (*self_values.borrow()).element((1_usize)) }).read()) == 1_i64))
+            ((*self_values.borrow()).size() == 3_usize)
+                && ((({ (*self_values.borrow()).element((1_usize)) }).read()) == 1_i64)
                 && ((({ (*self_values.borrow()).element((2_usize)) }).read()) == 8_i64)
         })
     );
@@ -2215,9 +2215,9 @@ fn main_0() -> i32 {
     });
     assert!(
         ({
-            (((*pointers.borrow()).size() == 3_usize)
+            ((*pointers.borrow()).size() == 3_usize)
                 && ((({ (*pointers.borrow()).element((0_usize)) }).read())
-                    == ({ (*chunks.borrow()).element((0_usize)) })))
+                    == ({ (*chunks.borrow()).element((0_usize)) }))
                 && ((({ (*pointers.borrow()).element((2_usize)) }).read())
                     == ({ (*chunks.borrow()).element((2_usize)) }))
         })
@@ -2229,14 +2229,14 @@ fn main_0() -> i32 {
     ({ push_values_27(LvalueRef::bind(pushed.as_pointer())) });
     assert!(
         ({
-            (((*pushed.borrow()).size() == 5_usize)
-                && ((({ (*pushed.borrow()).element((0_usize)) }).read()) == 3))
+            ((*pushed.borrow()).size() == 5_usize)
+                && ((({ (*pushed.borrow()).element((0_usize)) }).read()) == 3)
                 && ((({ (*pushed.borrow()).element((1_usize)) }).read()) == 9)
         })
     );
     assert!(
-        ((((({ (*pushed.borrow()).element((2_usize)) }).read()) == 3)
-            && ((({ (*pushed.borrow()).element((3_usize)) }).read()) == 3))
+        (((({ (*pushed.borrow()).element((2_usize)) }).read()) == 3)
+            && ((({ (*pushed.borrow()).element((3_usize)) }).read()) == 3)
             && ((({ (*pushed.borrow()).element((4_usize)) }).read()) == 5))
     );
     ({ push_self_reads_28((pushed.as_pointer())) });
@@ -2247,8 +2247,8 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        ((((({ (*pushed.borrow()).element((6_usize)) }).read()) == 5)
-            && ((({ (*pushed.borrow()).element((7_usize)) }).read()) == 2))
+        (((({ (*pushed.borrow()).element((6_usize)) }).read()) == 5)
+            && ((({ (*pushed.borrow()).element((7_usize)) }).read()) == 2)
             && ((({ (*pushed.borrow()).element((8_usize)) }).read()) == 2))
     );
     ({ push_copied_29() });

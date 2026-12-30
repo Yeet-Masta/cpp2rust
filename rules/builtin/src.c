@@ -23,25 +23,13 @@ unsigned long long f6(unsigned long long x) { return __builtin_bswap64(x); }
 #endif
 int f7(unsigned long x) { return __builtin_ctzl(x); }
 int f8(unsigned long x) { return __builtin_popcountl(x); }
-int f12(long a, long b, long *r) { return __builtin_mul_overflow(a, b, r); }
-int f13(long long a, long long b, long long *r) {
-  return __builtin_mul_overflow(a, b, r);
-}
 #if defined(__x86_64__) || defined(__i386__)
 void f11(void) { return __builtin_ia32_pause(); }
 #endif
 
-void *f14(void *dst, const void *src, __SIZE_TYPE__ n) {
-  return __builtin_memcpy(dst, src, n);
-}
-
-void f15(void) { return __builtin_abort(); }
-
 int f16(unsigned long x) { return __builtin_clzl(x); }
 
 float f17(void) { return __builtin_inff(); }
-
-float f18(const char *tagp) { return __builtin_nanf(tagp); }
 
 int f19(unsigned int x) { return __builtin_popcount(x); }
 
@@ -147,6 +135,64 @@ int f66(long double x, long double y) { return __builtin_islessgreater(x, y); }
 
 int f67(long double x, long double y) { return __builtin_isunordered(x, y); }
 
-int f68(const void *a, const void *b, __SIZE_TYPE__ n) {
-  return __builtin_memcmp(a, b, n);
+void f69(void) { return __builtin_trap(); }
+
+void f70(void) { return __builtin_unreachable(); }
+
+__UINT16_TYPE__ f71(__UINT16_TYPE__ x) { return __builtin_bswap16(x); }
+
+__UINT32_TYPE__ f72(__UINT32_TYPE__ x) { return __builtin_bswap32(x); }
+
+__UINT64_TYPE__ f73(__UINT64_TYPE__ x) { return __builtin_bswap64(x); }
+
+int f74(int x) { return __builtin_clrsb(x); }
+
+int f75(long x) { return __builtin_clrsbl(x); }
+
+int f76(long long x) { return __builtin_clrsbll(x); }
+
+__UINT8_TYPE__ f77(__UINT8_TYPE__ x) { return __builtin_bitreverse8(x); }
+
+__UINT8_TYPE__ f78(__UINT8_TYPE__ x, __UINT8_TYPE__ n) {
+  return __builtin_rotateleft8(x, n);
 }
+
+__UINT8_TYPE__ f79(__UINT8_TYPE__ x, __UINT8_TYPE__ n) {
+  return __builtin_rotateright8(x, n);
+}
+
+__UINT16_TYPE__ f80(__UINT16_TYPE__ x) { return __builtin_bitreverse16(x); }
+
+__UINT16_TYPE__ f81(__UINT16_TYPE__ x, __UINT16_TYPE__ n) {
+  return __builtin_rotateleft16(x, n);
+}
+
+__UINT16_TYPE__ f82(__UINT16_TYPE__ x, __UINT16_TYPE__ n) {
+  return __builtin_rotateright16(x, n);
+}
+
+__UINT32_TYPE__ f83(__UINT32_TYPE__ x) { return __builtin_bitreverse32(x); }
+
+__UINT32_TYPE__ f84(__UINT32_TYPE__ x, __UINT32_TYPE__ n) {
+  return __builtin_rotateleft32(x, n);
+}
+
+__UINT32_TYPE__ f85(__UINT32_TYPE__ x, __UINT32_TYPE__ n) {
+  return __builtin_rotateright32(x, n);
+}
+
+__UINT64_TYPE__ f86(__UINT64_TYPE__ x) { return __builtin_bitreverse64(x); }
+
+__UINT64_TYPE__ f87(__UINT64_TYPE__ x, __UINT64_TYPE__ n) {
+  return __builtin_rotateleft64(x, n);
+}
+
+__UINT64_TYPE__ f88(__UINT64_TYPE__ x, __UINT64_TYPE__ n) {
+  return __builtin_rotateright64(x, n);
+}
+
+double f89(void) { return __builtin_huge_val(); }
+
+float f90(void) { return __builtin_huge_valf(); }
+
+double f91(void) { return __builtin_inf(); }

@@ -767,7 +767,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*(lts).element((0_usize))).v) == (1)) && (((*(lts).element((1_usize))).v) == (2)))
+        ((((*(lts).element((0_usize))).v) == (1))
+            && (((*(lts).element((1_usize))).v) == (2))
             && (((*(lts).element((2_usize))).v) == (3)))
     );
     object!(eqs, (CxxVector<Eq_>), |eqs| Constructor::construct(

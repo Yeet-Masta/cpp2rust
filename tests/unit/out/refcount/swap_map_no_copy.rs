@@ -550,7 +550,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Tracked__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Tracked__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Tracked__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__Tracked__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Tracked__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Tracked__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Tracked__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__Tracked__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -687,7 +687,7 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
             __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
             return;
         }
-        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Tracked__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Tracked__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__Tracked__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__Tracked__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
         return;
     }
@@ -1182,8 +1182,8 @@ impl MovedPair {
     }
 }
 pub fn swapped_once_14() -> bool {
-    let mut ok: bool = ((moves_11.with(|rc| *rc.borrow()) == 1)
-        && (move_assigns_12.with(|rc| *rc.borrow()) == 2))
+    let mut ok: bool = (moves_11.with(|rc| *rc.borrow()) == 1)
+        && (move_assigns_12.with(|rc| *rc.borrow()) == 2)
         && (moved_dtors_13.with(|rc| *rc.borrow()) == 1);
     moves_11.with(|rc| {
         *rc.borrow_mut() = {
@@ -1284,7 +1284,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( ( ( ( { std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: size ( LvalueRef::bind(field_ptr!(m2 .as_pointer() , __base) ) , ) } ) == 2_usize ) ) && ( ( (( { temporary!(__tmp_17 = Rc::new(RefCell::new(1 ))); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , ) } ) ).as_pointer().with(|__s| __s . v ) == 20 ) ) ) && ( ( (( { temporary!(__tmp_18 = Rc::new(RefCell::new(2 ))); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , RvalueRef ::bind ( __tmp_18.as_pointer() ) , ) } ) ).as_pointer().with(|__s| __s . v ) == 10 ) ) ))
+        assert!((( ( ( { std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___true_ :: size ( LvalueRef::bind(field_ptr!(m2 .as_pointer() , __base) ) , ) } ) == 2_usize ) ) && ( ( (( { temporary!(__tmp_17 = Rc::new(RefCell::new(1 ))); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , ) } ) ).as_pointer().with(|__s| __s . v ) == 20 ) ) && ( ( (( { temporary!(__tmp_18 = Rc::new(RefCell::new(2 ))); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , RvalueRef ::bind ( __tmp_18.as_pointer() ) , ) } ) ).as_pointer().with(|__s| __s . v ) == 10 ) ) ))
     };
     assert!((copies_8.with(|rc| *rc.borrow()) == 0));
     let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(

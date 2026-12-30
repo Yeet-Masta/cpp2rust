@@ -2645,9 +2645,9 @@ impl std_chrono_year_month_day {
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((({ std_chrono_year::ok(LvalueRef::bind(field_ptr!(this, year_))) })
-            && ({ std_chrono_month::ok(LvalueRef::bind(field_ptr!(this, month_))) }))
-            && ({ std_chrono_day::ok(LvalueRef::bind(field_ptr!(this, day_))) }))
+        return ({ std_chrono_year::ok(LvalueRef::bind(field_ptr!(this, year_))) })
+            && ({ std_chrono_month::ok(LvalueRef::bind(field_ptr!(this, month_))) })
+            && ({ std_chrono_day::ok(LvalueRef::bind(field_ptr!(this, day_))) })
             && (({ std_chrono_day::to_u32(LvalueRef::bind(field_ptr!(this, day_))) })
                 <= ({
                     std_chrono_year_month_day::__last(
@@ -2761,7 +2761,7 @@ impl std_chrono_year_month_day {
                 28
             } as u32);
         }
-        return (if (((n == 4_u32) || (n == 6_u32)) || (n == 9_u32)) || (n == 11_u32) {
+        return (if (n == 4_u32) || (n == 6_u32) || (n == 9_u32) || (n == 11_u32) {
             30
         } else {
             31

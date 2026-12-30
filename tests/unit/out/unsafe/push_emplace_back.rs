@@ -1373,7 +1373,8 @@ pub unsafe fn emplace_from_arrays_22() {
     &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ((&constant as *const [i32; 3]),));
     &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ((&mut array as *mut [i32; 2]),));
     assert!(
-        (((((*(v).element((0_usize))).n) == (15)) && (((*(v).element((1_usize))).n) == (7)))
+        ((((*(v).element((0_usize))).n) == (15))
+            && (((*(v).element((1_usize))).n) == (7))
             && ((array[(0) as usize]) == (0)))
     );
     {
@@ -1572,7 +1573,8 @@ pub unsafe fn push_copied_29() {
     };
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_rvalue());
     assert!(
-        (((((*(v).element((0_usize))).n) == (2)) && (((*(v).element((1_usize))).n) == (12)))
+        ((((*(v).element((0_usize))).n) == (2))
+            && (((*(v).element((1_usize))).n) == (12))
             && (((*(v).element((2_usize))).n) == (11)))
     );
 }
@@ -1614,9 +1616,10 @@ pub unsafe fn fill_scalars_30() {
         )
     };
     assert!(
-        (((((((v).size()) == (7_usize)) && ((*(v).element((0_usize))) == (4)))
-            && ((*(v).element((1_usize))) == (8)))
-            && ((*(v).element((2_usize))) == (8)))
+        ((((v).size()) == (7_usize))
+            && ((*(v).element((0_usize))) == (4))
+            && ((*(v).element((1_usize))) == (8))
+            && ((*(v).element((2_usize))) == (8))
             && ((*(v).element((6_usize))) == (4)))
     );
     CxxVector::assign_fill(
@@ -1630,7 +1633,8 @@ pub unsafe fn fill_scalars_30() {
         (&mut *(v).element((1_usize))).bind_lvalue_const(),
     );
     assert!(
-        (((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (8)))
+        ((((v).size()) == (4_usize))
+            && ((*(v).element((0_usize))) == (8))
             && ((*(v).element((3_usize))) == (8)))
     );
 }
@@ -1811,7 +1815,8 @@ unsafe fn main_0() -> i32 {
     let mut q: *mut i32 = emplace_addr_17(LvalueRef::bind(&mut ints));
     (*q) += 1;
     assert!(
-        (((((ints).size()) == (3_usize)) && ((*(ints).element((1_usize))) == (5)))
+        ((((ints).size()) == (3_usize))
+            && ((*(ints).element((1_usize))) == (5))
             && ((*(ints).element((2_usize))) == (10)))
     );
     let mut ints_queue: std_deque_int__std_allocator_int__ =
@@ -1871,8 +1876,8 @@ unsafe fn main_0() -> i32 {
     (*((emplace_ref_self_read_19(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
         1_i64;
     assert!(
-        (((((self_values).size()) == (3_usize))
-            && ((*(self_values).element((1_usize))) == (1_i64)))
+        ((((self_values).size()) == (3_usize))
+            && ((*(self_values).element((1_usize))) == (1_i64))
             && ((*(self_values).element((2_usize))) == (8_i64)))
     );
     assert!(
@@ -1946,9 +1951,9 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut chunks),
     );
     assert!(
-        (((((pointers).size()) == (3_usize))
+        ((((pointers).size()) == (3_usize))
             && ((*(pointers).element((0_usize)))
-                == (&mut (*(chunks).element((0_usize))) as *mut Chunk)))
+                == (&mut (*(chunks).element((0_usize))) as *mut Chunk))
             && ((*(pointers).element((2_usize)))
                 == (&mut (*(chunks).element((2_usize))) as *mut Chunk)))
     );
@@ -1958,17 +1963,20 @@ unsafe fn main_0() -> i32 {
     ));
     push_values_27(LvalueRef::bind(&mut pushed));
     assert!(
-        (((((pushed).size()) == (5_usize)) && ((*(pushed).element((0_usize))) == (3)))
+        ((((pushed).size()) == (5_usize))
+            && ((*(pushed).element((0_usize))) == (3))
             && ((*(pushed).element((1_usize))) == (9)))
     );
     assert!(
-        ((((*(pushed).element((2_usize))) == (3)) && ((*(pushed).element((3_usize))) == (3)))
+        (((*(pushed).element((2_usize))) == (3))
+            && ((*(pushed).element((3_usize))) == (3))
             && ((*(pushed).element((4_usize))) == (5)))
     );
     push_self_reads_28((&mut pushed as *mut CxxVector<i32>));
     assert!(((((pushed).size()) == (9_usize)) && ((*(pushed).element((0_usize))) == (12))));
     assert!(
-        ((((*(pushed).element((6_usize))) == (5)) && ((*(pushed).element((7_usize))) == (2)))
+        (((*(pushed).element((6_usize))) == (5))
+            && ((*(pushed).element((7_usize))) == (2))
             && ((*(pushed).element((8_usize))) == (2)))
     );
     push_copied_29();

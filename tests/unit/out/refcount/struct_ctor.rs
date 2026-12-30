@@ -82,14 +82,14 @@ fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
-        ((((({ foo_0(LvalueRef::bind(x.as_pointer()),) })
+        (((({ foo_0(LvalueRef::bind(x.as_pointer()),) })
             .as_pointer()
             .read())
             == 3)
             && ((({ StructWithCtor::x1(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
                 .const_cast()
                 .read())
-                == 2))
+                == 2)
             && ((({ StructWithCtor::x2(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
                 .const_cast()
                 .read())

@@ -173,7 +173,7 @@ fn main_0() -> i32 {
     assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));
     assert!((!({ S::is(LvalueRef::bind(s.as_pointer()), (t.as_pointer()),) })));
     let mut p: Ptr<S> = {
-        let __p = Ptr::alloc(<S>::zero_init());
+        let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
         S::constructor_1(__p.clone(), 1);
         __p
     };
@@ -182,7 +182,7 @@ fn main_0() -> i32 {
     assert!((p.with(|__s| __s.a_) == 2));
     p.delete();
     let mut h: Ptr<S> = {
-        let __p = Ptr::alloc(<S>::zero_init());
+        let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
         S::constructor_1(__p.clone(), 5);
         __p
     };

@@ -481,8 +481,8 @@ fn main_0() -> i32 {
     });
     assign!(hc1 = hc2);
     assert!(
-        ((({ (*hc1.borrow()).c.v } == 4)
-            && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5))
+        (({ (*hc1.borrow()).c.v } == 4)
+            && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5)
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6))
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
@@ -492,8 +492,8 @@ fn main_0() -> i32 {
     assign!(e2 = e1);
     assert!(
         ({
-            ((((*e2.borrow()).w).size() == 1_usize)
-                && ((({ ((*e2.borrow()).w).element((0_usize)) }).read()) == 5))
+            (((*e2.borrow()).w).size() == 1_usize)
+                && ((({ ((*e2.borrow()).w).element((0_usize)) }).read()) == 5)
                 && (((*e1.borrow()).w).size() == 1_usize)
         })
     );

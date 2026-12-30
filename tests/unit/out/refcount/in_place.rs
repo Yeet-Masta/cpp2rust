@@ -292,7 +292,7 @@ impl std___any_holder_P_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_P_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_P_ as ZeroInitialization>::zero_init());
             std___any_holder_P_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -339,7 +339,7 @@ impl std_any {
         let _a0: Value<Tag<P>> = Rc::new(RefCell::new(_a0));
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_P_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_P_ as ZeroInitialization>::zero_init());
                 std___any_holder_P_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -534,7 +534,7 @@ impl std_optional_P_ {
         let args_2 = args_2.as_pointer();
         let _a0: Value<Tag<()>> = Rc::new(RefCell::new(_a0));
         field!(this, value_).write({
-            let __p = Ptr::alloc(<P>::zero_init());
+            let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
             P::constructor_1(__p.clone(), (args_1.read()), (args_2.read()));
             __p
         });
@@ -575,7 +575,7 @@ impl std_variant_int__P_ {
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
         field!(this, index_).write(({ __cpp2rust_index_among_4() }));
         let __rhs = {
-            let __p = Ptr::alloc(<P>::zero_init());
+            let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
             P::constructor_1(__p.clone(), (args_1.read()), (args_2.read()));
             __p
         };
@@ -599,7 +599,7 @@ impl std_variant_int__P_ {
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
         field!(this, index_).write((1_u64 as usize));
         let __rhs = {
-            let __p = Ptr::alloc(<P>::zero_init());
+            let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
             P::constructor_1(__p.clone(), (args_1.read()), (args_2.read()));
             __p
         };
@@ -972,7 +972,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_11>::zero_init());
+        let __p = Ptr::alloc(<Node_11 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_12.with(Value::clone).borrow()).clone());

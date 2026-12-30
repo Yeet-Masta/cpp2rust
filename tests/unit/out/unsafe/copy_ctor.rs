@@ -279,7 +279,7 @@ unsafe fn main_0() -> i32 {
     object!(c, Counted::constructor_2(LvalueRef::bind(&a)));
     object!(d, Counted::constructor_2(LvalueRef::bind(&a)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
-    assert!(((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1))));
+    assert!((((b.v) == (1)) && ((c.v) == (1)) && ((d.v) == (1))));
     {
         temporary!(__tmp_2: Counted = ZeroInitialization::zero_init());
         assert!(
@@ -312,7 +312,8 @@ unsafe fn main_0() -> i32 {
     });
     object!(hold2, Holder::constructor_2(LvalueRef::bind(&hold)));
     assert!(
-        ((((hold2.c.v) == (8)) && ((hold2.arr[(0) as usize].v) == (9)))
+        (((hold2.c.v) == (8))
+            && ((hold2.arr[(0) as usize].v) == (9))
             && ((hold2.arr[(1) as usize].v) == (10)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (9)));

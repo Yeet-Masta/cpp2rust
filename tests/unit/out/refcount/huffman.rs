@@ -637,7 +637,7 @@ pub fn make_unique_0(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_MinHeap__std_default_delete_MinHeap__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<MinHeap>::zero_init());
+        let __p = Ptr::alloc(<MinHeap as ZeroInitialization>::zero_init());
         MinHeap::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
         __p
     });
@@ -1223,7 +1223,7 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        (((((((({
+        (((({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(out.as_pointer()),
                 0_usize,
@@ -1240,7 +1240,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 100))
+                == 100)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(out.as_pointer()),
@@ -1249,7 +1249,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 101))
+                == 101)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(out.as_pointer()),
@@ -1258,7 +1258,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 1100))
+                == 1100)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(out.as_pointer()),
@@ -1267,7 +1267,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 1101))
+                == 1101)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(out.as_pointer()),

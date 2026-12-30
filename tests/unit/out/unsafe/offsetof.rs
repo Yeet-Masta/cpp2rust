@@ -22,7 +22,7 @@ pub struct Layout {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Frame {
+pub struct Frame_ {
     pub tag: u16,
     pub body: [libc::c_char; 64],
 }
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
     let mut text: *const libc::c_char = c"example-body".as_ptr();
     let mut len: usize = (libc::strlen((text))).wrapping_add(1_usize);
     let mut total: usize =
-        ((::std::mem::offset_of!(Frame, body) as u64).wrapping_add((len as u64)) as usize);
+        ((::std::mem::offset_of!(Frame_, body) as u64).wrapping_add((len as u64)) as usize);
     assert!(((total) == ((2_usize).wrapping_add(len))));
     return 0;
 }

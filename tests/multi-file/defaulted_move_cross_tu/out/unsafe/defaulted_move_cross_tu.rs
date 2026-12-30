@@ -98,8 +98,8 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        ((((T::size(LvalueRef::bind(&raw const t),)) == (0))
-            && ((T::size(LvalueRef::bind(&raw const u),)) == (0)))
+        (((T::size(LvalueRef::bind(&raw const t),)) == (0))
+            && ((T::size(LvalueRef::bind(&raw const u),)) == (0))
             && ((T::size(LvalueRef::bind(&raw const w),)) == (1)))
     );
     return sum_0(LvalueRef::bind(&c));

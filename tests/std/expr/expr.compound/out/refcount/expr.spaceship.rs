@@ -130,8 +130,8 @@ pub fn test_1() {
         })
     );
     assert!(
-        (((!(libcc2rs::is_lt(({ (*unordered.borrow()) }))))
-            && (!(libcc2rs::is_gt(({ (*unordered.borrow()) })))))
+        ((!(libcc2rs::is_lt(({ (*unordered.borrow()) }))))
+            && (!(libcc2rs::is_gt(({ (*unordered.borrow()) }))))
             && (!(libcc2rs::is_eq(({ (*unordered.borrow()) })))))
     );
     assert!(

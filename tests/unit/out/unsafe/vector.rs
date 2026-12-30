@@ -84,8 +84,9 @@ pub unsafe fn assign_lists_2() {
         }
     };
     assert!(
-        ((((((v).size()) == (3_usize)) && ((*(v).element((0_usize))) == (2)))
-            && ((*(v).element((1_usize))) == (1)))
+        ((((v).size()) == (3_usize))
+            && ((*(v).element((0_usize))) == (2))
+            && ((*(v).element((1_usize))) == (1))
             && ((*(v).element((2_usize))) == (7)))
     );
     let assigned: *mut CxxVector<i32> = {
@@ -513,8 +514,9 @@ unsafe fn main_0() -> i32 {
     ));
     Swappable::swap((&mut v10).bind_lvalue(), (&mut v11).bind_lvalue());
     assert!(
-        ((((((v10).size()) == (1_usize)) && ((*(v10).element((0_usize))) == (4)))
-            && (((v11).size()) == (3_usize)))
+        ((((v10).size()) == (1_usize))
+            && ((*(v10).element((0_usize))) == (4))
+            && (((v11).size()) == (3_usize))
             && ((*(v11).element((2_usize))) == (3)))
     );
     object!(foo, Foo::constructor_1());
@@ -523,12 +525,14 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut foo.b).bind_lvalue(), (7));
     Swappable::swap((&mut foo.a).bind_lvalue(), (&mut foo.b).bind_lvalue());
     assert!(
-        (((((foo.a).size()) == (2_usize)) && ((*(foo.a).element((1_usize))) == (7)))
+        ((((foo.a).size()) == (2_usize))
+            && ((*(foo.a).element((1_usize))) == (7))
             && ((*(foo.b).element((0_usize))) == (5)))
     );
     exchange_1(LvalueRef::bind(&mut foo.a), LvalueRef::bind(&mut v10));
     assert!(
-        (((((foo.a).size()) == (1_usize)) && ((*(foo.a).element((0_usize))) == (4)))
+        ((((foo.a).size()) == (1_usize))
+            && ((*(foo.a).element((0_usize))) == (4))
             && ((*(v10).element((1_usize))) == (7)))
     );
     object!(v12, (CxxVector<i32>), |v12| Constructor::construct(
@@ -632,7 +636,8 @@ unsafe fn main_0() -> i32 {
     (*((Indirection::indirection((&mut inserted_copy).bind_lvalue_const())).as_ptr()
         as *mut i32)) += 1;
     assert!(
-        ((((*(v16).element((0_usize))) == (10)) && ((*(v16).element((2_usize))) == (8)))
+        (((*(v16).element((0_usize))) == (10))
+            && ((*(v16).element((2_usize))) == (8))
             && ((*(after_v16).element((0_usize))) == (0)))
     );
     {
@@ -670,11 +675,11 @@ unsafe fn main_0() -> i32 {
             )
         };
         assert!(
-            ((((((longs).size()) == (5_usize))
+            ((((longs).size()) == (5_usize))
                 && ((*((Indirection::indirection((&mut pos).bind_lvalue_const())).as_ptr()
                     as *mut i64))
-                    == (1_i64)))
-                && ((*(longs).element((3_usize))) == (3_i64)))
+                    == (1_i64))
+                && ((*(longs).element((3_usize))) == (3_i64))
                 && ((*(longs).element((4_usize))) == (20_i64)))
         );
         object!(more, (CxxVector<i32>), |more| Constructor::construct(
@@ -770,7 +775,8 @@ unsafe fn main_0() -> i32 {
             )
         };
         assert!(
-            (((((same).size()) == (3_usize)) && ((*(same).element((0_usize))) == (4)))
+            ((((same).size()) == (3_usize))
+                && ((*(same).element((0_usize))) == (4))
                 && ((*(same).element((2_usize))) == (7)))
         );
     }

@@ -136,8 +136,9 @@ pub unsafe fn local_vectors_6(mut first: bool) {
         (&mut *(v).element((1_usize))).bind_lvalue_const(),
     );
     assert!(
-        ((((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (1)))
-            && ((*(v).element((1_usize))) == (2)))
+        ((((v).size()) == (4_usize))
+            && ((*(v).element((0_usize))) == (1))
+            && ((*(v).element((1_usize))) == (2))
             && ((*(v).element((3_usize))) == (2)))
     );
     assert!(
@@ -225,7 +226,8 @@ pub unsafe fn local_vectors_6(mut first: bool) {
         )
     };
     assert!(
-        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (1)))
+        ((((v).size()) == (2_usize))
+            && ((*(v).element((0_usize))) == (1))
             && ((*(v).element((1_usize))) == (2)))
     );
     let mut array: [i32; 3] = [1, 2, 3];
@@ -343,7 +345,8 @@ pub unsafe fn local_vectors_6(mut first: bool) {
         )
     };
     assert!(
-        (((((erased).size()) == (3_usize)) && ((*(erased).element((0_usize))) == (2)))
+        ((((erased).size()) == (3_usize))
+            && ((*(erased).element((0_usize))) == (2))
             && ((*(erased).element((2_usize))) == (2)))
     );
     object!(a, (CxxVector<i32>), |a| Constructor::construct(
@@ -517,7 +520,8 @@ unsafe fn main_0() -> i32 {
     (*(vec_).element((0_usize))) = ((*(vec_).element((3_usize))) + (1));
     (*(vec_).element((1_usize))).postfix_inc();
     assert!(
-        (((((vec_).size()) == (4_usize)) && ((*(vec_).element((0_usize))) == (5)))
+        ((((vec_).size()) == (4_usize))
+            && ((*(vec_).element((0_usize))) == (5))
             && ((*(vec_).element((1_usize))) == (2)))
     );
     let mut high: i32 = 3;

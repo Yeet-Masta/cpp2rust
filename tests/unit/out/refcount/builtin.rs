@@ -53,39 +53,15 @@ pub fn test_nanf_10() {
 }
 pub fn test_mul_overflow_long_11() {
     let r: Value<i64> = Rc::new(RefCell::new(0_i64));
-    assert!(
-        (!({
-            let (val, ovf) = (3_i64).overflowing_mul((7_i64));
-            (r.as_pointer()).write(val);
-            ovf
-        }))
-    );
+    assert!((!(::libcc2rs::mul_overflow(3_i64, 7_i64, (r.as_pointer())))));
     assert!(({ ((*r.borrow()) == 21_i64) }));
-    assert!(
-        ({
-            let (val, ovf) = (9223372036854775807_i64).overflowing_mul((2_i64));
-            (r.as_pointer()).write(val);
-            ovf
-        })
-    );
+    assert!((::libcc2rs::mul_overflow(9223372036854775807_i64, 2_i64, (r.as_pointer()))));
 }
 pub fn test_mul_overflow_long_long_12() {
     let r: Value<i64> = Rc::new(RefCell::new(0_i64));
-    assert!(
-        (!({
-            let (val, ovf) = (1000_i64).overflowing_mul((1000_i64));
-            (r.as_pointer()).write(val);
-            ovf
-        }))
-    );
+    assert!((!(::libcc2rs::mul_overflow(1000_i64, 1000_i64, (r.as_pointer())))));
     assert!(({ ((*r.borrow()) == 1000000_i64) }));
-    assert!(
-        ({
-            let (val, ovf) = (9223372036854775807_i64).overflowing_mul((2_i64));
-            (r.as_pointer()).write(val);
-            ovf
-        })
-    );
+    assert!((::libcc2rs::mul_overflow(9223372036854775807_i64, 2_i64, (r.as_pointer()))));
 }
 pub fn main() {
     __cpp2rust_init_globals();

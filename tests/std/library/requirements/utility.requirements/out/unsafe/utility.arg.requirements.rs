@@ -742,8 +742,8 @@ pub unsafe fn test_6() {
         }
     );
     assert!(
-        (((((*(tickets).element((0_usize))).number) == (4))
-            && (((*(tickets).element((1_usize))).number) == (7)))
+        ((((*(tickets).element((0_usize))).number) == (4))
+            && (((*(tickets).element((1_usize))).number) == (7))
             && (((*(tickets).element((2_usize))).number) == (9)))
     );
     PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();

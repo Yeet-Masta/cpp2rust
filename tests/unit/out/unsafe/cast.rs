@@ -161,7 +161,7 @@ pub unsafe fn order_physical_2() {
     let mut py: *mut i32 = (&mut y as *mut i32);
     let mut qx: *mut i32 = ((px as usize) as *mut i32);
     let mut qy: *mut i32 = ((py as usize) as *mut i32);
-    assert!(((((qx) == (px)) && (!((qx) < (px)))) && (!((px) < (qx)))));
+    assert!((((qx) == (px)) && (!((qx) < (px))) && (!((px) < (qx)))));
     assert!(((((px) < (py)) as i32) == (((qx) < (py)) as i32)));
     assert!(((((px) < (py)) as i32) == (((px) < (qy)) as i32)));
     assert!(((((px) < (py)) as i32) == (((qx) < (qy)) as i32)));
@@ -212,8 +212,8 @@ pub unsafe fn order_physical_2() {
         }
     };
     assert!(
-        ((((ps[(0) as usize]) == (ps[(1) as usize]))
-            && ((ps[(2) as usize]) == (ps[(3) as usize])))
+        (((ps[(0) as usize]) == (ps[(1) as usize]))
+            && ((ps[(2) as usize]) == (ps[(3) as usize]))
             && ((ps[(1) as usize]) < (ps[(2) as usize])))
     );
     let mut sentinel: *mut i32 = ((-1_i32 as usize) as *mut i32);

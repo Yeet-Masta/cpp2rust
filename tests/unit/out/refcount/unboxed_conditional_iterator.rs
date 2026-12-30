@@ -159,9 +159,9 @@ fn main_0() -> i32 {
     ({ lehmer_3(sigma.decay(), 4_u32, code.decay()) });
     assert!(
         ({
-            ((((*code.borrow())[(0) as usize] == 2_u32)
-                && ((*code.borrow())[(1) as usize] == 0_u32))
-                && ((*code.borrow())[(2) as usize] == 1_u32))
+            ((*code.borrow())[(0) as usize] == 2_u32)
+                && ((*code.borrow())[(1) as usize] == 0_u32)
+                && ((*code.borrow())[(2) as usize] == 1_u32)
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );

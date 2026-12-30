@@ -617,8 +617,7 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
 }
 pub fn test_28() {
     let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = {
-        let __p =
-            Ptr::alloc(<p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init());
+        let __p = Ptr::alloc(<p9_destructor_not_potentially_invoked_HasUndefinedDestructor  as ZeroInitialization>::zero_init());
         p9_destructor_not_potentially_invoked_HasUndefinedDestructor::constructor_1(__p.clone());
         __p
     };

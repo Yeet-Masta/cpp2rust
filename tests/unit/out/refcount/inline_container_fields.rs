@@ -349,8 +349,8 @@ fn main_0() -> i32 {
     .write(100);
     assert!(
         ({
-            (((array_elem!(({ ((*s.borrow()).elems).element((2_usize)) }), hist, 0).read()) == 0)
-                && ((*s.borrow()).grid[(0) as usize][(0) as usize] == 0))
+            ((array_elem!(({ ((*s.borrow()).elems).element((2_usize)) }), hist, 0).read()) == 0)
+                && ((*s.borrow()).grid[(0) as usize][(0) as usize] == 0)
                 && ((({
                     (*({ ((*s.borrow()).rows).element((0_usize)) })
                         .upgrade()
@@ -428,7 +428,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((*moved.borrow()).elems).size() == 4_usize) && (((*t.borrow()).elems).empty()))
+            (((*moved.borrow()).elems).size() == 4_usize)
+                && (((*t.borrow()).elems).empty())
                 && (((*t.borrow()).rows).empty())
         })
     );
@@ -491,8 +492,9 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        ((((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 0))
-            && ({ (*cb.borrow())[1_usize].v } == 5))
+        ((moves_3.with(|rc| *rc.borrow()) == 3)
+            && (copies_2.with(|rc| *rc.borrow()) == 0)
+            && ({ (*cb.borrow())[1_usize].v } == 5)
             && ({ (*ca.borrow())[1_usize].v } == -1_i32))
     );
     object!(cc, (Box<[Counted]>), |cc| {
@@ -506,7 +508,8 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        (((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))
+        ((copies_2.with(|rc| *rc.borrow()) == 3)
+            && ({ (*cc.borrow())[1_usize].v } == 5)
             && ({ (*cb.borrow())[1_usize].v } == 5))
     );
     assert!((3 == 3_usize));
@@ -518,8 +521,8 @@ fn main_0() -> i32 {
         (cb.as_pointer())
     };
     assert!(
-        (((copy_assigns_4.with(|rc| *rc.borrow()) == 3)
-            && (move_assigns_5.with(|rc| *rc.borrow()) == 0))
+        ((copy_assigns_4.with(|rc| *rc.borrow()) == 3)
+            && (move_assigns_5.with(|rc| *rc.borrow()) == 0)
             && ({ (*cb.borrow())[2_usize].v } == 8))
     );
     {
@@ -529,11 +532,13 @@ fn main_0() -> i32 {
         (ca.as_pointer())
     };
     assert!(
-        (((move_assigns_5.with(|rc| *rc.borrow()) == 3) && ({ (*ca.borrow())[2_usize].v } == 8))
+        ((move_assigns_5.with(|rc| *rc.borrow()) == 3)
+            && ({ (*ca.borrow())[2_usize].v } == 8)
             && ({ (*cb.borrow())[2_usize].v } == -1_i32))
     );
     assert!(
-        (((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 3))
+        ((moves_3.with(|rc| *rc.borrow()) == 3)
+            && (copies_2.with(|rc| *rc.borrow()) == 3)
             && (copy_assigns_4.with(|rc| *rc.borrow()) == 3))
     );
     let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(

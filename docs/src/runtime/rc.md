@@ -169,6 +169,11 @@ struct to the field, which `field_ptr!`, `array_field_ptr!` and `field_ref!`
 pass. These pointers allocate their parent once, and access the field through
 the pointer to the struct without looking it up.
 
+Two fields of the same type have different addresses, except a
+`[[no_unique_address]]` field of a class without members, such as a lambda. As
+the offset doesn't identify such a field, `overlapped_field_ptr!(p, f)` creates
+a `Nested` pointer to it.
+
 An element that is only read or written, as in `p->arr[i] = x` or
 `y = p->v[i].z`, needs no pointer: `array_elem!(p, arr, i)` and
 `vec_elem!(p, v, i)` are its place, which is accessed in a closure that borrows

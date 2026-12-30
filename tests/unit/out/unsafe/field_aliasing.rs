@@ -48,7 +48,8 @@ unsafe fn main_0() -> i32 {
     (*p).n += 1;
     (*p).arr[((*p).n) as usize] = (*q).in_.x;
     assert!(
-        (((((*q).arr[(0) as usize]) == (3)) && (((*q).arr[(1) as usize]) == (4)))
+        ((((*q).arr[(0) as usize]) == (3))
+            && (((*q).arr[(1) as usize]) == (4))
             && (((*q).n) == (1)))
     );
     c_free((p as *mut ::libc::c_void));

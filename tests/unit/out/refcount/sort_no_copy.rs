@@ -555,7 +555,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_Bag__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_Bag__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_Bag__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_Bag__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_Bag__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_Bag__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_Bag__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_Bag__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -692,7 +692,7 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
             __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
             return;
         }
-        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_Bag__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_Bag__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+        __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_Bag__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_Bag__int__::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
         return;
     }
@@ -868,10 +868,10 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((({ (*arr.borrow())[(0) as usize].v } == 1)
-            && ({ (*arr.borrow())[(1) as usize].v } == 1))
-            && ({ (*arr.borrow())[(2) as usize].v } == 3))
-            && ({ (*arr.borrow())[(3) as usize].v } == 4))
+        (({ (*arr.borrow())[(0) as usize].v } == 1)
+            && ({ (*arr.borrow())[(1) as usize].v } == 1)
+            && ({ (*arr.borrow())[(2) as usize].v } == 3)
+            && ({ (*arr.borrow())[(3) as usize].v } == 4)
             && ({ (*arr.borrow())[(4) as usize].v } == 5))
     );
     assert!((copies_8.with(|rc| *rc.borrow()) == 0));
@@ -933,9 +933,9 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((vec_).element((0_usize)).with(|__s| __s.v) == 1)
-            && ((vec_).element((1_usize)).with(|__s| __s.v) == 2))
-            && ((vec_).element((2_usize)).with(|__s| __s.v) == 7))
+        (((vec_).element((0_usize)).with(|__s| __s.v) == 1)
+            && ((vec_).element((1_usize)).with(|__s| __s.v) == 2)
+            && ((vec_).element((2_usize)).with(|__s| __s.v) == 7)
             && ((vec_).element((3_usize)).with(|__s| __s.v) == 8))
     );
     assert!((copies_8.with(|rc| *rc.borrow()) == 0));
@@ -998,8 +998,8 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((vec_).element((0_usize)).with(|__s| __s.v) == 1)
-            && ((vec_).element((1_usize)).with(|__s| __s.v) == 8))
+        (((vec_).element((0_usize)).with(|__s| __s.v) == 1)
+            && ((vec_).element((1_usize)).with(|__s| __s.v) == 8)
             && ((vec_).element((3_usize)).with(|__s| __s.v) == 2))
     );
     assert!((copies_8.with(|rc| *rc.borrow()) == 0));
@@ -1059,8 +1059,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((((*bags.borrow())[(0) as usize].items).empty())
-                && (((*bags.borrow())[(1) as usize].items).size() == 1_usize))
+            (((*bags.borrow())[(0) as usize].items).empty())
+                && (((*bags.borrow())[(1) as usize].items).size() == 1_usize)
                 && (((*bags.borrow())[(2) as usize].items).size() == 2_usize)
         })
     );
@@ -1116,8 +1116,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((((*(bag_vec).element((0_usize)).upgrade().deref()).items).empty())
-                && (((*(bag_vec).element((1_usize)).upgrade().deref()).items).size() == 1_usize))
+            (((*(bag_vec).element((0_usize)).upgrade().deref()).items).empty())
+                && (((*(bag_vec).element((1_usize)).upgrade().deref()).items).size() == 1_usize)
                 && (({
                     ((*(bag_vec).element((2_usize)).upgrade().deref()).items).element((1_usize))
                 })
@@ -1340,8 +1340,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((moves).element((0_usize)).with(|__s| __s.v) == 1)
-            && ((moves).element((1_usize)).with(|__s| __s.v) == 2))
+        (((moves).element((0_usize)).with(|__s| __s.v) == 1)
+            && ((moves).element((1_usize)).with(|__s| __s.v) == 2)
             && ((moves).element((2_usize)).with(|__s| __s.v) == 3))
     );
     stable_sort(
@@ -1362,8 +1362,8 @@ fn main_0() -> i32 {
         .bind_parameter_object(),
     );
     assert!(
-        ((((moves).element((0_usize)).with(|__s| __s.v) == 3)
-            && ((moves).element((1_usize)).with(|__s| __s.v) == 2))
+        (((moves).element((0_usize)).with(|__s| __s.v) == 3)
+            && ((moves).element((1_usize)).with(|__s| __s.v) == 2)
             && ((moves).element((2_usize)).with(|__s| __s.v) == 1))
     );
     return copies_8.with(|rc| *rc.borrow());

@@ -92,9 +92,9 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((((*buf.borrow())[(0) as usize] as i32) == 1)
-                && (((*buf.borrow())[(1) as usize] as i32) == 2))
-                && (((*buf.borrow())[(2) as usize] as i32) == 3))
+            ((((*buf.borrow())[(0) as usize] as i32) == 1)
+                && (((*buf.borrow())[(1) as usize] as i32) == 2)
+                && (((*buf.borrow())[(2) as usize] as i32) == 3)
                 && (((*buf.borrow())[(3) as usize] as i32) == 4))
         })
     );
@@ -238,8 +238,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (((((*buf.borrow())[(0) as usize] as i32) == 32)
-                && (((*buf.borrow())[(1) as usize] as i32) == 1))
+            ((((*buf.borrow())[(0) as usize] as i32) == 32)
+                && (((*buf.borrow())[(1) as usize] as i32) == 1)
                 && (((*buf.borrow())[(15) as usize] as i32) == 5))
         })
     );

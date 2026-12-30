@@ -91,8 +91,9 @@ unsafe fn main_0() -> i32 {
         (__tmp_2)
     };
     assert!(
-        (((((p2[(1) as usize].a) == (5)) && ((p2[(1) as usize].b as i32) == (6)))
-            && ((p2[(1) as usize].c as i32) == (7)))
+        (((p2[(1) as usize].a) == (5))
+            && ((p2[(1) as usize].b as i32) == (6))
+            && ((p2[(1) as usize].c as i32) == (7))
             && ((p2[(1) as usize].d as i32) == (8)))
     );
     let mut r: [reordered; 2] = [
@@ -137,7 +138,8 @@ unsafe fn main_0() -> i32 {
         (__tmp_6)
     };
     assert!(
-        ((((r2[(1) as usize].a as i32) == (4)) && ((r2[(1) as usize].b) == (5)))
+        (((r2[(1) as usize].a as i32) == (4))
+            && ((r2[(1) as usize].b) == (5))
             && ((r2[(1) as usize].c as i32) == (6)))
     );
     let mut n: [nested; 2] = [
@@ -185,7 +187,8 @@ unsafe fn main_0() -> i32 {
         (__tmp_10)
     };
     assert!(
-        ((((n2[(1) as usize].t.a as i32) == (4)) && ((n2[(1) as usize].t.b) == (5.5_f64)))
+        (((n2[(1) as usize].t.a as i32) == (4))
+            && ((n2[(1) as usize].t.b) == (5.5_f64))
             && ((n2[(1) as usize].c as i32) == (6)))
     );
     let mut a: [array; 2] = [
@@ -228,8 +231,8 @@ unsafe fn main_0() -> i32 {
         (__tmp_14)
     };
     assert!(
-        ((((a2[(1) as usize].name[(1) as usize] as i32) == ('d' as i32))
-            && ((a2[(1) as usize].name[(2) as usize] as i32) == (0)))
+        (((a2[(1) as usize].name[(1) as usize] as i32) == ('d' as i32))
+            && ((a2[(1) as usize].name[(2) as usize] as i32) == (0))
             && ((a2[(1) as usize].x) == (2)))
     );
     return 0;

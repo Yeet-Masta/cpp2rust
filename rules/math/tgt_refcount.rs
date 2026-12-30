@@ -71,3 +71,15 @@ fn f168(a0: f64, a1: Ptr<f64>) -> f64 {
         (__x - __out).copysign(__x)
     }
 }
+
+fn f169(a0: Ptr<i8>) -> f64 {
+    f64::NAN
+}
+
+fn f170(a0: Ptr<i8>) -> f32 {
+    f32::NAN
+}
+
+fn f171(a0: Ptr<i8>) -> f64 {
+    f64::NAN
+}

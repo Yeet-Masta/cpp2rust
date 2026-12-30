@@ -254,10 +254,11 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *mut node_t)) as *mut node_t),
     );
     assert!(
-        ((((((((*find_1(ptr1, 0,)).value) == (0)) && (((*find_1(ptr1, 1,)).value) == (1)))
-            && (((*find_1(ptr1, 2,)).value) == (2)))
-            && (((*find_1(ptr1, 3,)).value) == (3)))
-            && (((*find_1(ptr1, 4,)).value) == (4)))
+        ((((*find_1(ptr1, 0,)).value) == (0))
+            && (((*find_1(ptr1, 1,)).value) == (1))
+            && (((*find_1(ptr1, 2,)).value) == (2))
+            && (((*find_1(ptr1, 3,)).value) == (3))
+            && (((*find_1(ptr1, 4,)).value) == (4))
             && ((find_1(ptr1, 5,)).is_null()))
     );
     return 0;

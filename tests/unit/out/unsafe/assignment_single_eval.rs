@@ -1917,7 +1917,7 @@ pub unsafe fn test_alias_scopes_46(mut parameter: i16) {
         }
     );
     result = ({
-        let __tmp_106 = (mutate.call()).clone();
+        let __tmp_106 = mutate.call();
         local = ((local as f64) + __tmp_106) as i16;
         local
     });
@@ -2707,7 +2707,7 @@ unsafe fn main_0() -> i32 {
             });
         }
     );
-    value = (assign_captured.call()).clone();
+    value = assign_captured.call();
     libc::printf(
         c"captured indirect %d %d\n".as_ptr() as *const libc::c_char,
         (value),

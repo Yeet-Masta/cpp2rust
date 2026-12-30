@@ -52,8 +52,7 @@ unsafe fn main_0() -> i32 {
     let mut ceil_wide: u64 = ((wide).wrapping_add(1_u64)).next_power_of_two();
     let mut rot_wide: u64 = (wide).rotate_left((60) as u32);
     assert!(
-        ((((floor_byte as i32) == (128)) && ((ceil_wide) == (256_u64)))
-            && ((rot_wide) == (15_u64)))
+        (((floor_byte as i32) == (128)) && ((ceil_wide) == (256_u64)) && ((rot_wide) == (15_u64)))
     );
     let mut ul: u64 = (((1_u64) << (40)) | (1_u64));
     assert!(((((ul).count_ones() as i32) == (2)) && (((ul).leading_zeros() as i32) == (23))));

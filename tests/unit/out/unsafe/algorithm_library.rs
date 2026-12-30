@@ -1979,7 +1979,7 @@ pub unsafe fn generate_44(
     ) {
         'for_body: {
             (*((Indirection::indirection((first).bind_lvalue_const())).as_ptr() as *mut i32)) =
-                (gen_.call()).clone();
+                gen_.call();
         }
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }

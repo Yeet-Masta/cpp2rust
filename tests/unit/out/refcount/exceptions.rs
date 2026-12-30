@@ -343,7 +343,7 @@ pub fn f_0(mut k: i32) -> i32 {
         __v if __v == 0 => {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<Derived>::zero_init());
+                    let __p = Ptr::alloc(<Derived as ZeroInitialization>::zero_init());
                     Derived::constructor_1(__p.clone(), 5);
                     __p
                 },

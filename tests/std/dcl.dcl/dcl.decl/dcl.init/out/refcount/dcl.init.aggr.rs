@@ -415,7 +415,9 @@ pub fn test_4() {
     );
     assert!(({ (*chosen.borrow()).first.value } == 23));
     let mut allocated: Ptr<p4_2_elements_from_initializer_clauses_Pair> = {
-        let __p = Ptr::alloc(<p4_2_elements_from_initializer_clauses_Pair>::zero_init());
+        let __p = Ptr::alloc(
+            <p4_2_elements_from_initializer_clauses_Pair as ZeroInitialization>::zero_init(),
+        );
         {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(__p.clone(), first),

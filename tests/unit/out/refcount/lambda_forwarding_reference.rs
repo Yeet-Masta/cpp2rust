@@ -54,7 +54,10 @@ impl H__lambda_at_lambda_forwarding_reference_cpp_25_20__ {
 pub fn h_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
     let mut p: Ptr<H__lambda_at_lambda_forwarding_reference_cpp_25_20__> = {
-        let __p = Ptr::alloc(<H__lambda_at_lambda_forwarding_reference_cpp_25_20__>::zero_init());
+        let __p = Ptr::alloc(
+            <H__lambda_at_lambda_forwarding_reference_cpp_25_20__ as ZeroInitialization>::zero_init(
+            ),
+        );
         H__lambda_at_lambda_forwarding_reference_cpp_25_20__::constructor_1(
             __p.clone(),
             RvalueRef::bind((f).clone()),

@@ -200,6 +200,14 @@ pub(crate) fn format_integer(
     pad(out, spec, zero, prefix.as_bytes(), digits.as_bytes());
 }
 
+// The characters of type wchar_t in UTF-8.
+fn wide_to_bytes(text: &[i32]) -> Vec<u8> {
+    text.iter()
+        .map(|c| char::from_u32(*c as u32).unwrap_or(char::REPLACEMENT_CHARACTER))
+        .collect::<String>()
+        .into_bytes()
+}
+
 // Writes the bytes, up to the precision.
 pub(crate) fn format_bytes(out: &mut Vec<u8>, spec: &Spec, bytes: &[u8]) {
     let len = spec.precision.map_or(bytes.len(), |p| p.min(bytes.len()));
@@ -210,6 +218,7 @@ pub(crate) fn format_bytes(out: &mut Vec<u8>, spec: &Spec, bytes: &[u8]) {
 enum Length {
     Char,
     Short,
+    Long,
     Other,
 }
 
@@ -228,7 +237,7 @@ fn integer_arg(arg: &VaArg, length: Length, signed: bool) -> (bool, u64) {
     let bits = match length {
         Length::Char => 8,
         Length::Short => 16,
-        Length::Other => bits,
+        Length::Long | Length::Other => bits,
     };
     let unused = 64 - bits;
     if signed {
@@ -298,6 +307,8 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
                 } else {
                     Length::Short
                 };
+            } else if *modifier == b'l' {
+                length = Length::Long;
             }
             rest = &rest[1..];
         }
@@ -310,9 +321,34 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
         rest = tail;
         match conversion {
             b'%' => out.push(b'%'),
-            b'c' => {
+            b'c' if length != Length::Long => {
                 spec.precision = None;
                 format_bytes(&mut out, &spec, &[i32::get(next()) as u8]);
+            }
+            b'c' => {
+                spec.precision = None;
+                format_bytes(&mut out, &spec, &wide_to_bytes(&[i32::get(next())]));
+            }
+            b's' if length == Length::Long => {
+                let VaArg::Ptr(p) = next() else {
+                    panic!("format_c: %ls expects a string argument")
+                };
+                let p = p.reinterpret_cast::<i32>();
+                let limit = spec.precision.unwrap_or(usize::MAX);
+                let mut bytes = Vec::new();
+                for i in 0.. {
+                    // A character is written whole, or not at all.
+                    if bytes.len() >= limit {
+                        break;
+                    }
+                    let c = p.offset(i).read();
+                    let encoded = wide_to_bytes(&[c]);
+                    if c == 0 || bytes.len() + encoded.len() > limit {
+                        break;
+                    }
+                    bytes.extend(encoded);
+                }
+                format_bytes(&mut out, &spec, &bytes);
             }
             b's' => {
                 let VaArg::Ptr(p) = next() else {

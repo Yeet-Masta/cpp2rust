@@ -129,7 +129,7 @@ fn f18(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f64 {
 }
 
 fn f19(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>) -> f32 {
-    libcc2rs::c_strtod(a0, a1) as f32
+    libcc2rs::c_strtof(a0, a1)
 }
 
 fn f24(a0: Ptr<i8>) -> f64 {

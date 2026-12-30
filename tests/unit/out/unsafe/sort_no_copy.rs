@@ -848,9 +848,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((((arr[(0) as usize].v) == (1)) && ((arr[(1) as usize].v) == (1)))
-            && ((arr[(2) as usize].v) == (3)))
-            && ((arr[(3) as usize].v) == (4)))
+        (((arr[(0) as usize].v) == (1))
+            && ((arr[(1) as usize].v) == (1))
+            && ((arr[(2) as usize].v) == (3))
+            && ((arr[(3) as usize].v) == (4))
             && ((arr[(4) as usize].v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
@@ -920,9 +921,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((((*(vec_).element((0_usize))).v) == (1))
-            && (((*(vec_).element((1_usize))).v) == (2)))
-            && (((*(vec_).element((2_usize))).v) == (7)))
+        ((((*(vec_).element((0_usize))).v) == (1))
+            && (((*(vec_).element((1_usize))).v) == (2))
+            && (((*(vec_).element((2_usize))).v) == (7))
             && (((*(vec_).element((3_usize))).v) == (8)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
@@ -977,7 +978,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        (((((*(vec_).element((0_usize))).v) == (1)) && (((*(vec_).element((1_usize))).v) == (8)))
+        ((((*(vec_).element((0_usize))).v) == (1))
+            && (((*(vec_).element((1_usize))).v) == (8))
             && (((*(vec_).element((3_usize))).v) == (2)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
@@ -1043,8 +1045,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((bags[(0) as usize].items).empty())
-            && (((bags[(1) as usize].items).size()) == (1_usize)))
+        (((bags[(0) as usize].items).empty())
+            && (((bags[(1) as usize].items).size()) == (1_usize))
             && (((bags[(2) as usize].items).size()) == (2_usize)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
@@ -1109,8 +1111,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*(bag_vec).element((0_usize))).items).empty())
-            && ((((*(bag_vec).element((1_usize))).items).size()) == (1_usize)))
+        ((((*(bag_vec).element((0_usize))).items).empty())
+            && ((((*(bag_vec).element((1_usize))).items).size()) == (1_usize))
             && (((*((*(bag_vec).element((2_usize))).items).element((1_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
@@ -1323,8 +1325,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*(moves).element((0_usize))).v) == (1))
-            && (((*(moves).element((1_usize))).v) == (2)))
+        ((((*(moves).element((0_usize))).v) == (1))
+            && (((*(moves).element((1_usize))).v) == (2))
             && (((*(moves).element((2_usize))).v) == (3)))
     );
     stable_sort(
@@ -1342,8 +1344,8 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),
     );
     assert!(
-        (((((*(moves).element((0_usize))).v) == (3))
-            && (((*(moves).element((1_usize))).v) == (2)))
+        ((((*(moves).element((0_usize))).v) == (3))
+            && (((*(moves).element((1_usize))).v) == (2))
             && (((*(moves).element((2_usize))).v) == (1)))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8));

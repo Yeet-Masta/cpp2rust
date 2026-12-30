@@ -922,7 +922,7 @@ impl<T> Ptr<T> {
         match shape {
             FieldShape::Array => Ref::map(Ptr::<Box<[T]>>::borrow_field(root, field), |a| &a[idx]),
             FieldShape::Vec => Ref::map(Ptr::<Vec<T>>::borrow_field(root, field), |v| &v[idx]),
-            FieldShape::Single => unreachable!(),
+            FieldShape::Single => Self::borrow_field(root, idx),
         }
     }
 
@@ -944,7 +944,7 @@ impl<T> Ptr<T> {
             FieldShape::Vec => RefMut::map(Ptr::<Vec<T>>::borrow_field_mut(root, field), |v| {
                 &mut v[idx]
             }),
-            FieldShape::Single => unreachable!(),
+            FieldShape::Single => Self::borrow_field_mut(root, idx),
         }
     }
 

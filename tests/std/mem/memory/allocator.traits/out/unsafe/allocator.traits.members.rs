@@ -114,8 +114,8 @@ pub unsafe fn test_5() {
         Constructor::construct((v), ((2_usize),))
     });
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0)))
     );
     assert!(((((*(v).element((0_usize))).v) == (7)) && (((*(v).element((1_usize))).v) == (7))));
@@ -123,8 +123,8 @@ pub unsafe fn test_5() {
     reset_4();
     CxxVector::resize((&mut v).bind_lvalue(), (3_usize));
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0)))
     );
     object!(c, Counted::constructor_1());
@@ -132,15 +132,15 @@ pub unsafe fn test_5() {
     reset_4();
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_lvalue_const());
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (0))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0)))
     );
     assert!(((((*(v).element((3_usize))).v) == (5)) && ((c.v) == (5))));
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_rvalue());
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (0))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_0)) == (0))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1)))
     );
     assert!(((((*(v).element((4_usize))).v) == (5)) && ((c.v) == (0))));
@@ -346,7 +346,8 @@ pub unsafe fn test_11() {
         )
     };
     assert!(
-        (((((w).size()) == (3_usize)) && ((*(w).element((0_usize))) == (1)))
+        ((((w).size()) == (3_usize))
+            && ((*(w).element((0_usize))) == (1))
             && ((*(w).element((2_usize))) == (3)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) == (3)));
@@ -474,24 +475,6 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
         __return.write((*args));
     }
 }
-impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
-impl Cpp17Allocator for Alloc_int_ {
-    type ValueType = i32;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
-        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
-    }
-    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
-    }
-}
 impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
     unsafe fn destroy(a: LvalueRef<Self>, p: *mut i32) {
         let a = (a.as_ptr() as *mut Self);
@@ -526,6 +509,24 @@ impl Cpp17Allocator for FullAlloc_int_ {
         __return.write(Self::select_on_container_copy_construction(
             LvalueRef::bind(&raw const (*a)),
         ));
+    }
+}
+impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
+impl Cpp17Allocator for Alloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
 impl Cpp17AllocatorDestroy<Counted> for Alloc_Counted_ {}

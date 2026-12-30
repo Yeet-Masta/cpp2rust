@@ -1154,7 +1154,7 @@ unsafe fn main_0() -> i32 {
         )
     );
     assert!(
-        (((((((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
+        (((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
             LvalueRef::bind(&raw const out),
             0_usize,
         ))
@@ -1165,25 +1165,25 @@ unsafe fn main_0() -> i32 {
                 1_usize,
             ))
             .as_ptr() as *mut i32))
-                == (100)))
+                == (100))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const out),
                 2_usize,
             ))
             .as_ptr() as *mut i32))
-                == (101)))
+                == (101))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const out),
                 3_usize,
             ))
             .as_ptr() as *mut i32))
-                == (1100)))
+                == (1100))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const out),
                 4_usize,
             ))
             .as_ptr() as *mut i32))
-                == (1101)))
+                == (1101))
             && ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(&raw const out),
                 5_usize,

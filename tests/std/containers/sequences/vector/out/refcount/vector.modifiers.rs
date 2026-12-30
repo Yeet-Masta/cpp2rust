@@ -68,13 +68,13 @@ pub fn test_0() {
         )
     };
     assert!(
-        ((((v).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.moves) == 2))
+        (((v).element((0_usize)).with(|__s| __s.value) == 1)
+            && ((v).element((0_usize)).with(|__s| __s.moves) == 2)
             && ((v).element((0_usize)).with(|__s| __s.copies) == 0))
     );
     assert!(
-        ((((v).element((1_usize)).with(|__s| __s.value) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.moves) == 1))
+        (((v).element((1_usize)).with(|__s| __s.value) == 2)
+            && ((v).element((1_usize)).with(|__s| __s.moves) == 1)
             && ((v).element((1_usize)).with(|__s| __s.copies) == 0))
     );
 }
@@ -144,13 +144,13 @@ pub fn test_1() {
         )
     };
     assert!(
-        ((((v).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.moves) == 1))
+        (((v).element((0_usize)).with(|__s| __s.value) == 1)
+            && ((v).element((0_usize)).with(|__s| __s.moves) == 1)
             && ((v).element((0_usize)).with(|__s| __s.copies) == 1))
     );
     assert!(
-        ((((v).element((1_usize)).with(|__s| __s.value) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.moves) == 1))
+        (((v).element((1_usize)).with(|__s| __s.value) == 2)
+            && ((v).element((1_usize)).with(|__s| __s.moves) == 1)
             && ((v).element((1_usize)).with(|__s| __s.copies) == 0))
     );
 }
@@ -391,9 +391,9 @@ pub fn test_6() {
     assert!((assignments_5.with(|rc| *rc.borrow()) == 2));
     assert!(
         ({
-            ((((*v.borrow()).size() == 3_usize)
-                && (({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.value) == 0))
-                && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.value) == 3))
+            ((*v.borrow()).size() == 3_usize)
+                && (({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.value) == 0)
+                && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.value) == 3)
                 && (({ (*v.borrow()).element((2_usize)) }).with(|__s| __s.value) == 4)
         })
     );

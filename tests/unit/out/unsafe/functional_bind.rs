@@ -2360,14 +2360,14 @@ pub unsafe fn bind_56() {
         temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
         assert!(
-            (((({
+            ((({
                 temporary!(__tmp_10 = 1);
                 std___cpp2rust_bind__lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut copy ) , RvalueRef ::bind ( & mut __tmp_10 ) , )
             }) == (6))
                 && (({
                     temporary!(__tmp_11 = 1);
                     std___cpp2rust_bind__lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut copy ) , RvalueRef ::bind ( & mut __tmp_11 ) , )
-                }) == (7)))
+                }) == (7))
                 && ((total) == (5)))
         )
     };

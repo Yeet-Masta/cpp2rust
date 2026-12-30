@@ -587,7 +587,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -672,7 +672,7 @@ return ;
 if ( parent ).is_null() { __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_shared_ptr_P____std___cpp2rust_key_of_map_std_basic_string_char___std_shared_ptr_P____std_less_std_basic_string_char____true_ :: lower_bound_53 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
 return ;
 ;
-} __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_shared_ptr_P____std___cpp2rust_key_of_map_std_basic_string_char___std_shared_ptr_P____std_less_std_basic_string_char____true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
+} __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_shared_ptr_P____std___cpp2rust_key_of_map_std_basic_string_char___std_shared_ptr_P____std_less_std_basic_string_char____true_ :: __attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , { let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_shared_ptr_P___::constructor_2_2(__p.clone(), <std___cpp2rust_mapped >::default() , RvalueRef::bind((key ).clone() )) ;
 __p } , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
 return ;
 ;
@@ -1147,7 +1147,7 @@ pub fn make_unique_6(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_T__std_default_delete_T__::constructor_3_2(__return.clone(), {
-        let __p = Ptr::alloc(<T>::zero_init());
+        let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
         T::constructor_1(__p.clone(), (args.read()));
         __p
     });
@@ -1155,7 +1155,7 @@ pub fn make_unique_6(
 }
 pub fn make_unique_7(__return: Ptr<std_unique_ptr_L__std_default_delete_L__>) {
     std_unique_ptr_L__std_default_delete_L__::constructor_3_2(__return.clone(), {
-        let __p = Ptr::alloc(<L>::zero_init());
+        let __p = Ptr::alloc(<L as ZeroInitialization>::zero_init());
         L::constructor_1(__p.clone());
         __p
     });
@@ -1253,7 +1253,7 @@ impl std_shared_ptr_Obs_ {
         if ({ std_weak_ptr_Obs_::expired(LvalueRef::bind((other).clone())) }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_bad_weak_ptr>::zero_init());
+                    let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
                     std_bad_weak_ptr::constructor_1(__p.clone());
                     __p
                 },
@@ -1402,18 +1402,8 @@ impl std_shared_ptr_std_basic_string_char__ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((32usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p =
-                        Ptr::alloc(<std___pointer_block_std_basic_string_char__>::zero_init());
-                    std___pointer_block_std_basic_string_char__::constructor_1(
-                        __p.clone(),
-                        (p).clone(),
-                    );
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___pointer_block_std_basic_string_char__::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -1581,7 +1571,8 @@ impl std_shared_ptr_P_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_P_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_P_ as ZeroInitialization>::zero_init());
                     std___pointer_block_P_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -2289,7 +2280,7 @@ impl std_shared_ptr_P_ {}
 impl std_weak_ptr_Obs_ {}
 pub fn make_shared_8(__return: Ptr<std_shared_ptr_P_>, args: Ptr<i8>) {
     let mut p: Ptr<P> = {
-        let __p = Ptr::alloc(<P>::zero_init());
+        let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             P::constructor_1(

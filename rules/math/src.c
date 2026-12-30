@@ -342,3 +342,9 @@ double f166(double x, double *y) { return modf(x, y); }
 float f167(float x, float *y) { return modff(x, y); }
 
 long double f168(long double x, long double *y) { return modfl(x, y); }
+
+double f169(const char *tag) { return nan(tag); }
+
+float f170(const char *tag) { return nanf(tag); }
+
+long double f171(const char *tag) { return nanl(tag); }

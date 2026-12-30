@@ -69,18 +69,18 @@ pub fn test_2() {
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 4));
     assert!(
-        ((((({
+        ((({
             let __idx0 = (0) as usize;
             log_0.with(|rc| rc.borrow()[__idx0])
         }) == 14)
             && (({
                 let __idx0 = (1) as usize;
                 log_0.with(|rc| rc.borrow()[__idx0])
-            }) == 13))
+            }) == 13)
             && (({
                 let __idx0 = (2) as usize;
                 log_0.with(|rc| rc.borrow()[__idx0])
-            }) == 12))
+            }) == 12)
             && (({
                 let __idx0 = (3) as usize;
                 log_0.with(|rc| rc.borrow()[__idx0])
@@ -174,14 +174,14 @@ pub fn local_array_7() {
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 3));
     assert!(
-        (((({
+        ((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 3)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (2) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
@@ -224,18 +224,18 @@ pub fn nested_local_array_8() {
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 4));
     assert!(
-        ((((({
+        ((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 4)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 3))
+            }) == 3)
             && (({
                 let __idx0 = (2) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (3) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
@@ -321,14 +321,14 @@ impl Destructible for p14_1_static_array_Checker {
         let this = this.as_pointer();
         assert!((next_13.with(|rc| *rc.borrow()) == 3));
         assert!(
-            (((({
+            ((({
                 let __idx0 = (0) as usize;
                 order_12.with(|rc| rc.borrow()[__idx0])
             }) == 3)
                 && (({
                     let __idx0 = (1) as usize;
                     order_12.with(|rc| rc.borrow()[__idx0])
-                }) == 2))
+                }) == 2)
                 && (({
                     let __idx0 = (2) as usize;
                     order_12.with(|rc| rc.borrow()[__idx0])

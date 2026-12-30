@@ -7,6 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub unsafe fn end_0(arr_: *const [u32; 3]) -> *const u32 {
+    return (*arr_).as_ptr().offset((3_u64) as isize);
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -61,10 +64,10 @@ impl TestAllocator_double_ {
         };
     }
 }
-pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
+pub unsafe fn copy_1(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
     let copy_vector = (copy_vector.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
 }
-pub unsafe fn fn_1(
+pub unsafe fn fn_2(
     v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
@@ -163,7 +166,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_2,
                 Constructor::construct((&raw mut __tmp_2), ((&mut v2).bind_lvalue_const(),))
             );
-            copy_0(ParameterObject::bind(&mut __tmp_2))
+            copy_1(ParameterObject::bind(&mut __tmp_2))
         })
     };
     assert!((((v2).size()) == (3_usize)));
@@ -263,7 +266,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_3,
                 Constructor::construct((&raw mut __tmp_3), ((&mut v8).bind_lvalue_const(),))
             );
-            fn_1(
+            fn_2(
                 LvalueRef::bind(&mut v7),
                 ParameterObject::bind(&mut __tmp_3),
             )
@@ -287,7 +290,8 @@ unsafe fn main_0() -> i32 {
     });
     assert!((((v9).size()) == (3_usize)));
     assert!(
-        ((((*(v9).element((0_usize))) == (1_u32)) && ((*(v9).element((1_usize))) == (2_u32)))
+        (((*(v9).element((0_usize))) == (1_u32))
+            && ((*(v9).element((1_usize))) == (2_u32))
             && ((*(v9).element((2_usize))) == (3_u32)))
     );
     object!(v10, (CxxVector<u64>), |v10| {
@@ -307,7 +311,8 @@ unsafe fn main_0() -> i32 {
     });
     assert!((((v10).size()) == (3_usize)));
     assert!(
-        ((((*(v10).element((0_usize))) == (1_u64)) && ((*(v10).element((1_usize))) == (2_u64)))
+        (((*(v10).element((0_usize))) == (1_u64))
+            && ((*(v10).element((1_usize))) == (2_u64))
             && ((*(v10).element((2_usize))) == (3_u64)))
     );
     object!(v11, (CxxVector<i32>), |v11| {
@@ -327,7 +332,8 @@ unsafe fn main_0() -> i32 {
     });
     assert!((((v11).size()) == (3_usize)));
     assert!(
-        ((((*(v11).element((0_usize))) == (1)) && ((*(v11).element((1_usize))) == (2)))
+        (((*(v11).element((0_usize))) == (1))
+            && ((*(v11).element((1_usize))) == (2))
             && ((*(v11).element((2_usize))) == (3)))
     );
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
@@ -341,13 +347,14 @@ unsafe fn main_0() -> i32 {
                 (v12).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_10 = src1.as_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_11 = (src1).as_ptr().add((src1).len()))).bind_parameter_object(),
+                (temporary!(__tmp_11 = end_0(&src1,))).bind_parameter_object(),
             );
         }
     });
     assert!((((v12).size()) == (3_usize)));
     assert!(
-        ((((*(v12).element((0_usize))) == (1_u32)) && ((*(v12).element((1_usize))) == (2_u32)))
+        (((*(v12).element((0_usize))) == (1_u32))
+            && ((*(v12).element((1_usize))) == (2_u32))
             && ((*(v12).element((2_usize))) == (3_u32)))
     );
     let mut buf: [u8; 5] = [10_u8, 20_u8, 30_u8, 40_u8, 50_u8];

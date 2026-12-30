@@ -443,7 +443,8 @@ unsafe fn main_0() -> i32 {
     });
     assign!(hc1 = hc2);
     assert!(
-        ((((hc1.c.v) == (4)) && ((hc1.arr[(0) as usize].v) == (5)))
+        (((hc1.c.v) == (4))
+            && ((hc1.arr[(0) as usize].v) == (5))
             && ((hc1.arr[(1) as usize].v) == (6)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
@@ -452,7 +453,8 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut e1.w).bind_lvalue(), (5));
     assign!(e2 = e1);
     assert!(
-        (((((e2.w).size()) == (1_usize)) && ((*(e2.w).element((0_usize))) == (5)))
+        ((((e2.w).size()) == (1_usize))
+            && ((*(e2.w).element((0_usize))) == (5))
             && (((e1.w).size()) == (1_usize)))
     );
     object!(sw1, Swapped::constructor_1(1));

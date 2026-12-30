@@ -1251,7 +1251,7 @@ pub fn stof_32(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
     let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
     libcc2rs::cpp2rust_errno().write(0);
-    let mut value: f32 = libcc2rs::c_strtod(((begin).clone()), (after.as_pointer())) as f32;
+    let mut value: f32 = libcc2rs::c_strtof(((begin).clone()), (after.as_pointer()));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
         std::process::abort();
     }

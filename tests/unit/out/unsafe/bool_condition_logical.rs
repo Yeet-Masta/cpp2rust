@@ -48,7 +48,7 @@ unsafe fn main_0() -> i32 {
     if (zero != 0) || (!(np).is_null()) {
         assert!((false));
     }
-    if (((n != 0) && (u != 0)) && (!(p).is_null())) && ((code as i32) == (Code_CODE_OK as i32)) {
+    if (n != 0) && (u != 0) && (!(p).is_null()) && ((code as i32) == (Code_CODE_OK as i32)) {
         assert!((true));
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)) = 0;
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
     if ((x) < (y)) || (!(returns_one_2() != 0)) {
         assert!((false));
     }
-    if ((!((p).is_null())) && (returns_one_2() != 0)) && ((n) != (0)) {
+    if (!((p).is_null())) && (returns_one_2() != 0) && ((n) != (0)) {
         assert!((true));
     }
     return 0;

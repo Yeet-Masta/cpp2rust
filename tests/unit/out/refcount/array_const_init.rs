@@ -95,7 +95,7 @@ fn main_0() -> i32 {
         }
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
-    assert!((((b[(0) as usize] == 1) && (b[(1) as usize] == 0)) && (b[(2) as usize] == 2)));
+    assert!(((b[(0) as usize] == 1) && (b[(1) as usize] == 0) && (b[(2) as usize] == 2)));
     {
         let mut i: i32 = 3;
         'loop_: while (i < 6) {
@@ -126,7 +126,7 @@ fn main_0() -> i32 {
     let mut t: [i32; 2] = [0_i32; 2];
     assert!(((t[(0) as usize] == 0) && (t[(1) as usize] == 0)));
     let mut u: [i32; 3] = [5, 6, 0_i32];
-    assert!((((u[(0) as usize] == 5) && (u[(1) as usize] == 6)) && (u[(2) as usize] == 0)));
+    assert!(((u[(0) as usize] == 5) && (u[(1) as usize] == 6) && (u[(2) as usize] == 0)));
     assert!(
         (({
             let __idx0 = (4) as usize;
@@ -134,18 +134,18 @@ fn main_0() -> i32 {
         }) == 0)
     );
     assert!(
-        ((((({
+        ((({
             let __idx0 = (0) as usize;
             k_2.with(|rc| rc.borrow()[__idx0])
         }) == 3)
             && (({
                 let __idx0 = (1) as usize;
                 k_2.with(|rc| rc.borrow()[__idx0])
-            }) == 0))
+            }) == 0)
             && (({
                 let __idx0 = (2) as usize;
                 k_2.with(|rc| rc.borrow()[__idx0])
-            }) == 4))
+            }) == 4)
             && (({
                 let __idx0 = (7) as usize;
                 k_2.with(|rc| rc.borrow()[__idx0])

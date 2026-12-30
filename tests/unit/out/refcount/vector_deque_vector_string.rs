@@ -211,7 +211,7 @@ field!(other, size_) .write( 0_usize ) ;
 } pub fn operator_index_34 ( this: LvalueRef<Self> , mut i : usize , ) -> LvalueRef<CxxVector<Vec<i8>> > { let this = this.as_pointer(); return LvalueRef ::bind ( ( elem!(this .with(|__s| __s . slots_ .clone()) , ( ( ( this .with(|__s| __s . first_ ) ) . wrapping_add ( i ) ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) ) ;
 } pub fn front_38 ( this: LvalueRef<Self> , ) -> LvalueRef<CxxVector<Vec<i8>> > { let this = this.as_pointer(); return LvalueRef ::bind ( (( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: operator_index_34 ( LvalueRef::bind((( this ) ).clone()) , 0_usize , ) } ) ).as_pointer() ) ;
 } pub fn back_40 ( this: LvalueRef<Self> , ) -> LvalueRef<CxxVector<Vec<i8>> > { let this = this.as_pointer(); return LvalueRef ::bind ( (( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: operator_index_34 ( LvalueRef::bind((( this ) ).clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( 1_usize ) , ) } ) ).as_pointer() ) ;
-} pub fn push_back_42 ( this: LvalueRef<Self> , value: LvalueRef<Const<CxxVector<Vec<i8>> >>, ) { let this = this.as_pointer(); let value = value.const_cast(); ( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: __link_back ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<CxxVector<Vec<i8>> >::zero_init()); CxxVector::construct((__p.clone()), (((value ).clone()).bind_lvalue_const(),)) ;
+} pub fn push_back_42 ( this: LvalueRef<Self> , value: LvalueRef<Const<CxxVector<Vec<i8>> >>, ) { let this = this.as_pointer(); let value = value.const_cast(); ( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: __link_back ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<CxxVector<Vec<i8>>  as ZeroInitialization>::zero_init()); CxxVector::construct((__p.clone()), (((value ).clone()).bind_lvalue_const(),)) ;
 __p } , ) } ) ;
 } pub fn pop_front ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { let __p = ( elem!(this .with(|__s| __s . slots_ .clone()) , ( this .with(|__s| __s . first_ ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
@@ -241,7 +241,7 @@ field!(this , first_) .write( 0_usize ) ;
 } fn __link_back ( this: LvalueRef<Self> , mut value : Ptr< CxxVector<Vec<i8>> > , ) { let this = this.as_pointer(); ( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: __reserve_one ( LvalueRef::bind(this.clone()) , ) } ) ;
 elem!(this .with(|__s| __s . slots_ .clone()) , ( ( ( this .with(|__s| __s . first_ ) ) . wrapping_add ( this .with(|__s| __s . size_ ) ) ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .write( (value ).clone() ) ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
-} pub fn emplace_back_44 ( this: LvalueRef<Self> , ) -> LvalueRef<CxxVector<Vec<i8>> > { let this = this.as_pointer(); ( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: __link_back ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<CxxVector<Vec<i8>> >::zero_init()); CxxVector::construct((__p.clone()), ()) ;
+} pub fn emplace_back_44 ( this: LvalueRef<Self> , ) -> LvalueRef<CxxVector<Vec<i8>> > { let this = this.as_pointer(); ( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: __link_back ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<CxxVector<Vec<i8>>  as ZeroInitialization>::zero_init()); CxxVector::construct((__p.clone()), ()) ;
 __p } , ) } ) ;
 return LvalueRef ::bind ( (( { std_deque_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_allocator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: back_40 ( LvalueRef::bind(this.clone()) , ) } ) ).as_pointer() ) ;
 } fn __append_63_class_std___cpp2rust_deque_iterator_class_std_vector_class_std_basic_string_char_____true_ ( this: LvalueRef<Self> , first : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true_ , last : std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true_ , ) { let this = this.as_pointer(); let first : Value<std___cpp2rust_deque_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____true_ >  = Rc::new(RefCell::new(first)) ;
@@ -716,7 +716,7 @@ fn main_0() -> i32 {
         .as_pointer()
         .write(7);
     assert!(
-        ((((({
+        (((({
             std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(ints.as_pointer()))
         })
         .as_pointer()
@@ -727,7 +727,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 2))
+                == 2)
             && ((({
                 std_deque_int__std_allocator_int__::front_38(LvalueRef::bind(d.as_pointer()))
             })
@@ -762,14 +762,14 @@ fn main_0() -> i32 {
     });
     assert!(
         ({
-            (((*row.borrow()).size() == 6_usize)
+            ((*row.borrow()).size() == 6_usize)
                 && (match (({ (*row.borrow()).element((3_usize)) }),) {
                     (__tmp_15,) => (Ptr::<i8>::from_string_literal(b"text")).with_c_str(|__s| {
                         (*__tmp_15.upgrade().deref())
                             [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     }),
-                }))
+                })
                 && (match (({ (*row.borrow()).element((4_usize)) }),) {
                     (__tmp_16,) => (Ptr::<i8>::from_string_literal(b"next")).with_c_str(|__s| {
                         (*__tmp_16.upgrade().deref())

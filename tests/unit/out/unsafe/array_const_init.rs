@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
     assert!(
-        ((((b[(0) as usize]) == (1)) && ((b[(1) as usize]) == (0))) && ((b[(2) as usize]) == (2)))
+        (((b[(0) as usize]) == (1)) && ((b[(1) as usize]) == (0)) && ((b[(2) as usize]) == (2)))
     );
     {
         let mut i: i32 = 3;
@@ -118,13 +118,13 @@ unsafe fn main_0() -> i32 {
     assert!((((t[(0) as usize]) == (0)) && ((t[(1) as usize]) == (0))));
     let mut u: [i32; 3] = [5, 6, 0_i32];
     assert!(
-        ((((u[(0) as usize]) == (5)) && ((u[(1) as usize]) == (6))) && ((u[(2) as usize]) == (0)))
+        (((u[(0) as usize]) == (5)) && ((u[(1) as usize]) == (6)) && ((u[(2) as usize]) == (0)))
     );
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1))[(4) as usize]) == (0)));
     assert!(
-        ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(0) as usize]) == (3))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(1) as usize]) == (0)))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(2) as usize]) == (4)))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(0) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(1) as usize]) == (0))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(2) as usize]) == (4))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut k_2))[(7) as usize]) == (0)))
     );
     return 0;

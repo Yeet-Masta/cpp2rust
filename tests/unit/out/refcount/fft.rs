@@ -453,7 +453,7 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        (((((((((({
+        (((({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(reals.as_pointer()),
                 0_usize,
@@ -470,7 +470,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 0))
+                == 0)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(reals.as_pointer()),
@@ -479,7 +479,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == -2_i32))
+                == -2_i32)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(imgs.as_pointer()),
@@ -488,7 +488,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 2))
+                == 2)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(reals.as_pointer()),
@@ -497,7 +497,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == -2_i32))
+                == -2_i32)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(imgs.as_pointer()),
@@ -506,7 +506,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == 0))
+                == 0)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(reals.as_pointer()),
@@ -515,7 +515,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == -2_i32))
+                == -2_i32)
             && ((({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(imgs.as_pointer()),

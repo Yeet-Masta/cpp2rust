@@ -141,7 +141,8 @@ fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(a.as_pointer())));
         assert!(
-            (((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1))
+            ((alive_0.with(|rc| *rc.borrow()) == 2)
+                && (copies_1.with(|rc| *rc.borrow()) == 1)
                 && (moves_2.with(|rc| *rc.borrow()) == 0))
         );
         array_elem!(b.as_pointer(), data, 0).write(100);
@@ -159,14 +160,14 @@ fn main_0() -> i32 {
         assert!((({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2)));
         assign!(d = b);
         assert!(
-            ((({ (*d.borrow()).size } == 4)
-                && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
+            (({ (*d.borrow()).size } == 4)
+                && ((array_elem!(d.as_pointer(), data, 0).read()) == 100)
                 && (copies_1.with(|rc| *rc.borrow()) == 2))
         );
         assign!(d = RvalueRef(c));
         assert!(
-            ((((array_elem!(d.as_pointer(), data, 0).read()) == 0)
-                && ({ (*c.borrow()).size } == 0))
+            (((array_elem!(d.as_pointer(), data, 0).read()) == 0)
+                && ({ (*c.borrow()).size } == 0)
                 && (moves_2.with(|rc| *rc.borrow()) == 3))
         );
         assign!(d = RvalueRef(d));

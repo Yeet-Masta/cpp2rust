@@ -229,8 +229,8 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((nv).element((0_usize)).with(|__s| __s.v) == 4)
-            && ((nv).element((0_usize)).with(|__s| __s.moves) == 1))
+        (((nv).element((0_usize)).with(|__s| __s.v) == 4)
+            && ((nv).element((0_usize)).with(|__s| __s.moves) == 1)
             && ((nv).element((0_usize)).with(|__s| __s.copies) == 0))
     );
     return 0;

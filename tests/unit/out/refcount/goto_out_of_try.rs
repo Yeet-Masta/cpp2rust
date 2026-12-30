@@ -126,7 +126,7 @@ pub fn g_1(mut n: i32) -> i32 {
 }
 pub fn h_2(mut n: i32) -> i32 {
     let k: Value<i32> = Rc::new(RefCell::new(0_i32));
-    let a: Value<T> = <Value<T>>::zero_init();
+    let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     goto_block!({
         '__entry: {

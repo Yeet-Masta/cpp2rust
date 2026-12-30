@@ -78,7 +78,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     ({ (*({ get_1() }).as_pointer().upgrade().deref()).element((1_usize)) }).write(4_u8);
-    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p = Ptr::alloc(<CxxVector<u8> >::zero_init()); CxxVector::construct((__p.clone()), ((3_usize ),)) ;
+    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p = Ptr::alloc(<CxxVector<u8>  as ZeroInitialization>::zero_init()); CxxVector::construct((__p.clone()), ((3_usize ),)) ;
 __p } ));
     ({ (( (*(( { std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_deref ( LvalueRef::bind(v .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ) ).element((2_usize )) }) .write( 5_u8 ) ;
     assert!(

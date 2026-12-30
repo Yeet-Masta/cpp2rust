@@ -181,7 +181,8 @@ impl std_shared_ptr_InOut_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_InOut_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_InOut_ as ZeroInitialization>::zero_init());
                     std___pointer_block_InOut_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -262,7 +263,8 @@ impl std_shared_ptr_In_ {
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
-                    let __p = Ptr::alloc(<std___pointer_block_In_>::zero_init());
+                    let __p =
+                        Ptr::alloc(<std___pointer_block_In_ as ZeroInitialization>::zero_init());
                     std___pointer_block_In_::constructor_1(__p.clone(), (p).clone());
                     __p
                 })
@@ -715,7 +717,7 @@ impl std_shared_ptr_InOut_ {}
 impl std_shared_ptr_In_ {}
 pub fn make_shared_0(__return: Ptr<std_shared_ptr_InOut_>) {
     let mut p: Ptr<InOut> = {
-        let __p = Ptr::alloc(<InOut>::zero_init());
+        let __p = Ptr::alloc(<InOut as ZeroInitialization>::zero_init());
         InOut::constructor_1(__p.clone());
         __p
     };
@@ -724,7 +726,7 @@ pub fn make_shared_0(__return: Ptr<std_shared_ptr_InOut_>) {
 }
 pub fn make_shared_1(__return: Ptr<std_shared_ptr_In_>) {
     let mut p: Ptr<In> = {
-        let __p = Ptr::alloc(<In>::zero_init());
+        let __p = Ptr::alloc(<In as ZeroInitialization>::zero_init());
         In::constructor_1(__p.clone());
         __p
     };

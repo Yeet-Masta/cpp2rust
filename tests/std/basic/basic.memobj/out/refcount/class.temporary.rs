@@ -201,7 +201,8 @@ pub fn test_14() {
                 && (({ count_4() }) == 1)
         };
         assert!(
-            (((alive) && (({ count_4() }) == 2))
+            ((alive)
+                && (({ count_4() }) == 2)
                 && (({
                     let __idx0 = (1) as usize;
                     destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -244,7 +245,8 @@ pub fn test_15() {
         })
     };
     assert!(
-        (((bumped == 4) && (({ count_4() }) == 3))
+        ((bumped == 4)
+            && (({ count_4() }) == 3)
             && (({
                 let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -255,7 +257,8 @@ pub fn test_15() {
         temporary!(__tmp_7 = Rc::new(RefCell::new(Plain { id: 5 }))).with(|__s| __s.id)
     };
     assert!(
-        (((plain == 5) && (({ count_4() }) == 4))
+        ((plain == 5)
+            && (({ count_4() }) == 4)
             && (({
                 let __idx0 = (3) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -266,7 +269,8 @@ pub fn test_15() {
         temporary!(__tmp_8, ({ make_nested_9(__tmp_8.as_pointer(), 6,) })).with(|__s| __s.inner.id)
     };
     assert!(
-        (((inner == 6) && (({ count_4() }) == 5))
+        ((inner == 6)
+            && (({ count_4() }) == 5)
             && (({
                 let __idx0 = (4) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -362,11 +366,11 @@ pub fn test_18() {
     };
     assert!((alive));
     assert!(
-        (((({ count_4() }) == 2)
+        ((({ count_4() }) == 2)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -380,7 +384,8 @@ pub fn test_19() {
         make_7(declared.clone(), 4)
     }));
     assert!(
-        ((({ (*declared.borrow()).id } == 4) && (constructions_2.with(|rc| *rc.borrow()) == 1))
+        (({ (*declared.borrow()).id } == 4)
+            && (constructions_2.with(|rc| *rc.borrow()) == 1)
             && (({ count_4() }) == 0))
     );
 }
@@ -451,7 +456,8 @@ pub fn test_22() {
         object!(second, (Tracked), |second| ({ make_7(second.clone(), 2,) }));
         object!(converted, Tracked::constructor_1(4));
         assert!(
-            (((({ count_4() }) == 0) && ({ (*first.borrow()).id } == 1))
+            ((({ count_4() }) == 0)
+                && ({ (*first.borrow()).id } == 1)
                 && ({ (*second.borrow()).id } == 2))
         );
         assert!(({ (*converted.borrow()).id } == 4));
@@ -654,7 +660,8 @@ pub fn test_31(mut flag: bool) {
         }
     };
     assert!(
-        (((seen == 3) && (({ count_4() }) == 1))
+        ((seen == 3)
+            && (({ count_4() }) == 1)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -669,7 +676,7 @@ pub fn test_31(mut flag: bool) {
             }) == 4)
     };
     assert!(
-        (((skipped) && (({ count_4() }) == 1)) && (constructions_2.with(|rc| *rc.borrow()) == 1))
+        ((skipped) && (({ count_4() }) == 1) && (constructions_2.with(|rc| *rc.borrow()) == 1))
     );
 }
 pub fn test_32() {
@@ -930,9 +937,7 @@ pub fn test_44() {
             ({ count_4() }),
         ]
     };
-    assert!(
-        (((values[(0) as usize] == 1) && (values[(1) as usize] == 0)) && (({ count_4() }) == 1))
-    );
+    assert!(((values[(0) as usize] == 1) && (values[(1) as usize] == 0) && (({ count_4() }) == 1)));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -970,7 +975,7 @@ pub fn test_45() {
     ({ reset_3() });
     let mut defaults: p4_default_member_initializer_of_constructor_Defaults =
         <p4_default_member_initializer_of_constructor_Defaults>::default();
-    assert!((((defaults.id == 1) && (defaults.seen == 1)) && (({ count_4() }) == 1)));
+    assert!(((defaults.id == 1) && (defaults.seen == 1) && (({ count_4() }) == 1)));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1013,8 +1018,8 @@ pub fn test_46() {
         }
     };
     assert!(
-        ((({ (*elements.borrow())[(0) as usize].seen } == 0)
-            && ({ (*elements.borrow())[(1) as usize].seen } == 0))
+        (({ (*elements.borrow())[(0) as usize].seen } == 0)
+            && ({ (*elements.borrow())[(1) as usize].seen } == 0)
             && (({ count_4() }) == 2))
     );
 }
@@ -1049,7 +1054,8 @@ pub fn test_47() {
         )
     });
     assert!(
-        ((({ (*direct.borrow()).id } == 1) && ({ (*direct.borrow()).seen } == 0))
+        (({ (*direct.borrow()).id } == 1)
+            && ({ (*direct.borrow()).seen } == 0)
             && (({ count_4() }) == 1))
     );
     object!(copied, (p4_constructor_argument_Wrapper), |copied| {
@@ -1063,7 +1069,8 @@ pub fn test_47() {
         )
     });
     assert!(
-        ((({ (*copied.borrow()).id } == 2) && ({ (*copied.borrow()).seen } == 1))
+        (({ (*copied.borrow()).id } == 2)
+            && ({ (*copied.borrow()).seen } == 1)
             && (({ count_4() }) == 2))
     );
 }
@@ -1168,11 +1175,11 @@ pub fn test_51(mut flag: bool) {
     ({ reset_3() });
     let mut late: bool = {
         temporary!(__tmp_57: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((constructions_2.with(|rc| *rc.borrow()) == 0)
+        (constructions_2.with(|rc| *rc.borrow()) == 0)
             && (({
                 temporary!(__tmp_57, Tracked::constructor_1(__tmp_57.as_pointer(), 1));
                 id_of_11(LvalueRef::bind(__tmp_57.as_pointer()))
-            }) == 1))
+            }) == 1)
             && (constructions_2.with(|rc| *rc.borrow()) == 1)
     };
     assert!((late));
@@ -1188,7 +1195,7 @@ pub fn test_51(mut flag: bool) {
         }
     };
     assert!(
-        (((seen == 1) && (constructions_2.with(|rc| *rc.borrow()) == 1)) && (({ count_4() }) == 1))
+        ((seen == 1) && (constructions_2.with(|rc| *rc.borrow()) == 1) && (({ count_4() }) == 1))
     );
 }
 pub fn test_52(mut flag: bool) {
@@ -1206,7 +1213,8 @@ pub fn test_52(mut flag: bool) {
         .with(|__s| __s.id)
     };
     assert!(
-        (((id == 1) && (({ count_4() }) == 1))
+        ((id == 1)
+            && (({ count_4() }) == 1)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1225,7 +1233,8 @@ pub fn test_52(mut flag: bool) {
         .with(|__s| __s.id)
     };
     assert!(
-        (((plain == 3) && (({ count_4() }) == 2))
+        ((plain == 3)
+            && (({ count_4() }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1292,7 +1301,8 @@ impl p4_new_expression_argument_Wrapper {
 pub fn test_54() {
     ({ reset_3() });
     let mut wrapper: Ptr<p4_new_expression_argument_Wrapper> = {
-        let __p = Ptr::alloc(<p4_new_expression_argument_Wrapper>::zero_init());
+        let __p =
+            Ptr::alloc(<p4_new_expression_argument_Wrapper as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_63: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             p4_new_expression_argument_Wrapper::constructor_1(
@@ -1315,7 +1325,8 @@ pub fn test_57() {
     ({ reset_3() });
     assert!((({ once_55() }) && (({ count_4() }) == 1)));
     assert!(
-        ((({ once_55() }) && (({ count_4() }) == 1))
+        (({ once_55() })
+            && (({ count_4() }) == 1)
             && (constructions_2.with(|rc| *rc.borrow()) == 1))
     );
 }
@@ -1386,7 +1397,8 @@ pub fn test_61() {
             && (({ count_4() }) == 2)
     };
     assert!(
-        (((alive) && (({ count_4() }) == 3))
+        ((alive)
+            && (({ count_4() }) == 3)
             && (({
                 let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1404,7 +1416,8 @@ pub fn test_62() {
         })
     };
     assert!(
-        ((({ (*target.borrow()).id } == 1) && (({ count_4() }) == 1))
+        (({ (*target.borrow()).id } == 1)
+            && (({ count_4() }) == 1)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1418,7 +1431,8 @@ pub fn test_62() {
         })
     };
     assert!(
-        ((({ (*target.borrow()).id } == 2) && (({ count_4() }) == 2))
+        (({ (*target.borrow()).id } == 2)
+            && (({ count_4() }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1507,10 +1521,32 @@ pub fn test_65() {
 }
 pub fn test_66() {
     ({ reset_3() });
-    let mut id : i32 = ({ temporary!(__tmp_73: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { ({ ((*temporary!(__tmp_73 = Rc::new(RefCell::new(lambda! ( { let tracked : Value<Tracked > = Rc::new(RefCell::new({ let __v: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Tracked::constructor_1(__v.as_pointer(), 1 ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
-} , | | -> i32 { return { (*tracked.borrow()) . id  } ;
-} ) ))) .upgrade().deref()) ).clone() }) .call ( ) } ) } ).clone() ;
+    let mut id: i32 = {
+        temporary!(__tmp_73: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            ({
+                (*temporary!(
+                    __tmp_73 = Rc::new(RefCell::new(lambda!(
+                        {
+                            let tracked: Value<Tracked> = Rc::new(RefCell::new({
+                                let __v: Value<Tracked> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Tracked::constructor_1(__v.as_pointer(), 1);
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }));
+                        },
+                        || -> i32 {
+                            return { (*tracked.borrow()).id };
+                        }
+                    )))
+                )
+                .upgrade()
+                .deref())
+                .clone()
+            })
+            .call()
+        })
+    };
     assert!(((id == 1) && (({ count_4() }) == 1)));
     let mut alive: bool = {
         temporary!(__tmp_74: Value<FnPtr<fn() -> bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1539,7 +1575,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
         }) && (({ count_4() }) == 1)
     };
     assert!(
-        (((alive) && (({ count_4() }) == 2))
+        ((alive)
+            && (({ count_4() }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1579,8 +1616,8 @@ pub fn test_67() {
         }
     };
     assert!(
-        ((({ (*elements.borrow())[(0) as usize].seen } == 0)
-            && ({ (*elements.borrow())[(1) as usize].seen } == 1))
+        (({ (*elements.borrow())[(0) as usize].seen } == 0)
+            && ({ (*elements.borrow())[(1) as usize].seen } == 1)
             && (({ count_4() }) == 2))
     );
 }
@@ -1605,7 +1642,9 @@ pub fn test_68() {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
             (0..__n)
-                .map(|_| <p5_default_argument_of_new_array_Element>::zero_init())
+                .map(|_| {
+                    <p5_default_argument_of_new_array_Element as ZeroInitialization>::zero_init()
+                })
                 .collect::<Box<[p5_default_argument_of_new_array_Element]>>(),
         );
         for __i in 0..__n {
@@ -1623,8 +1662,8 @@ pub fn test_68() {
         __p
     };
     assert!(
-        (((elem!(elements, 0).with(|__s| __s.seen) == 0)
-            && (elem!(elements, 1).with(|__s| __s.seen) == 1))
+        ((elem!(elements, 0).with(|__s| __s.seen) == 0)
+            && (elem!(elements, 1).with(|__s| __s.seen) == 1)
             && (({ count_4() }) == 2))
     );
     elements.delete();
@@ -1705,11 +1744,11 @@ pub fn test_71() {
         assert!(({ (({ count_4() }) == 0) && ((*list.borrow()).size() == 2_usize) }));
     }
     assert!(
-        (((({ count_4() }) == 2)
+        ((({ count_4() }) == 2)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1815,11 +1854,11 @@ pub fn test_76() {
             )
         };
         assert!(
-            (((({ count_4() }) == 1)
+            ((({ count_4() }) == 1)
                 && (({
                     let __idx0 = (0) as usize;
                     destroyed_0.with(|rc| rc.borrow()[__idx0])
-                }) == -1_i32))
+                }) == -1_i32)
                 && (converted.with(|__s| __s.id) == 1))
         );
         temporary!(__tmp_91: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1840,23 +1879,24 @@ pub fn test_76() {
         let field: Ptr<i32> = temporary!(__tmp_95 = Rc::new(RefCell::new(bits.field)));
         bits.field = 1;
         assert!(
-            (((({ count_4() }) == 1) && (constructed.with(|__s| __s.id) == 2))
+            ((({ count_4() }) == 1)
+                && (constructed.with(|__s| __s.id) == 2)
                 && (listed.with(|__s| __s.id) == 3))
         );
         assert!(
-            ((((widened.read()) == 4_f64) && ((copied.read()) == 5_i64)) && ((field.read()) == 7))
+            (((widened.read()) == 4_f64) && ((copied.read()) == 5_i64) && ((field.read()) == 7))
         );
     }
     assert!((({ count_4() }) == 4));
     assert!(
-        (((({
+        ((({
             let __idx0 = (1) as usize;
             destroyed_0.with(|rc| rc.borrow()[__idx0])
         }) == 3)
             && (({
                 let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (3) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1873,16 +1913,17 @@ pub fn test_77() {
             make_7(__decomp_79.clone(), 2)
         }));
         assert!(
-            (((({ count_4() }) == 0) && (__decomp_78.with(|__s| __s.id) == 1))
+            ((({ count_4() }) == 0)
+                && (__decomp_78.with(|__s| __s.id) == 1)
                 && ({ (*__decomp_79.borrow()).id } == 2))
         );
     }
     assert!(
-        (((({ count_4() }) == 2)
+        ((({ count_4() }) == 2)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -1943,38 +1984,40 @@ pub fn test_81(mut flag: bool) {
         };
         assert!((({ count_4() }) == 0));
         assert!(
-            (((parenthesized.with(|__s| __s.id) == 1) && (element.with(|__s| __s.id) == 2))
+            ((parenthesized.with(|__s| __s.id) == 1)
+                && (element.with(|__s| __s.id) == 2)
                 && ((member.read()) == 4))
         );
         assert!(
-            (((cast.with(|__s| __s.id) == 5) && (chosen.with(|__s| __s.id) == 6))
+            ((cast.with(|__s| __s.id) == 5)
+                && (chosen.with(|__s| __s.id) == 6)
                 && (last.with(|__s| __s.id) == 8))
         );
     }
     assert!((({ count_4() }) == 7));
     assert!(
-        (((({
+        ((({
             let __idx0 = (0) as usize;
             destroyed_0.with(|rc| rc.borrow()[__idx0])
         }) == 8)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 6))
+            }) == 6)
             && (({
                 let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
             }) == 5))
     );
     assert!(
-        (((({
+        ((({
             let __idx0 = (3) as usize;
             destroyed_0.with(|rc| rc.borrow()[__idx0])
         }) == 4)
             && (({
                 let __idx0 = (4) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 3))
+            }) == 3)
             && (({
                 let __idx0 = (5) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -2164,7 +2207,8 @@ pub fn test_88() {
         }
     }
     assert!(
-        (((sum == 5) && (({ count_4() }) == 1))
+        ((sum == 5)
+            && (({ count_4() }) == 1)
             && (({
                 let __idx0 = (0) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -2363,14 +2407,14 @@ pub fn test_97() {
     }
     assert!((({ count_4() }) == 3));
     assert!(
-        (((({
+        ((({
             let __idx0 = (0) as usize;
             destroyed_0.with(|rc| rc.borrow()[__idx0])
         }) == 3)
             && (({
                 let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            }) == 2))
+            }) == 2)
             && (({
                 let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
@@ -2407,15 +2451,15 @@ impl Destructible for p8_extended_order_with_statics_Static {
             this.with(|__s| __s.id);
         if (this.with(|__s| __s.id) == 1) {
             assert!(
-                ((((next_99.with(|rc| *rc.borrow()) == 4)
+                ((next_99.with(|rc| *rc.borrow()) == 4)
                     && (({
                         let __idx0 = (0) as usize;
                         order_98.with(|rc| rc.borrow()[__idx0])
-                    }) == 4))
+                    }) == 4)
                     && (({
                         let __idx0 = (1) as usize;
                         order_98.with(|rc| rc.borrow()[__idx0])
-                    }) == 3))
+                    }) == 3)
                     && (({
                         let __idx0 = (2) as usize;
                         order_98.with(|rc| rc.borrow()[__idx0])
@@ -2479,9 +2523,9 @@ pub fn bind_local_103() {
 }
 pub fn test_105() {
     assert!(
-        (((({ (*first_100.with(Value::clone).borrow()).id } == 1)
-            && (bound_101.with(Ptr::clone).with(|__s| __s.id) == 2))
-            && ({ (*last_102.with(Value::clone).borrow()).id } == 3))
+        (({ (*first_100.with(Value::clone).borrow()).id } == 1)
+            && (bound_101.with(Ptr::clone).with(|__s| __s.id) == 2)
+            && ({ (*last_102.with(Value::clone).borrow()).id } == 3)
             && (next_99.with(|rc| *rc.borrow()) == 0))
     );
     ({ bind_local_103() });

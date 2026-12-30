@@ -1,0 +1,75 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The header of libstdc++ is translated.
+#if !defined(_GLIBCXX_RANGES) && __cplusplus > 201703L
+#include <bits/version.h>
+#include <compare>
+#include <concepts>
+#include <initializer_list>
+#include <iterator>
+#include <optional>
+#include <span>
+#include <string_view>
+#include <tuple>
+#include <variant>
+
+// Not a system header, even if one includes it.
+# 20 "ranges"
+namespace std {
+// What it uses of the std::optional of libstdc++.
+template <class F> struct _Optional_func {
+  F &_M_f;
+};
+template <class F> _Optional_func(F &) -> _Optional_func<F>;
+
+template <class T> struct __cpp2rust_optional_storage {
+  T *value = nullptr;
+
+  constexpr __cpp2rust_optional_storage() {}
+  template <class... Args>
+  constexpr explicit __cpp2rust_optional_storage(in_place_t, Args &&...args)
+      : value(new T(std::forward<Args>(args)...)) {}
+};
+template <class T> struct __cpp2rust_optional_payload {
+  __cpp2rust_optional_storage<T> _M_payload;
+  bool _M_engaged = false;
+
+  template <class... Args> constexpr void _M_construct(Args &&...args) {
+    _M_payload.value = new T(std::forward<Args>(args)...);
+    _M_engaged = true;
+  }
+  template <class F, class Arg>
+  constexpr void _M_apply(_Optional_func<F> f, Arg &&arg) {
+    _M_payload.value = new T(f._M_f(std::forward<Arg>(arg)));
+    _M_engaged = true;
+  }
+};
+template <class T> struct _Optional_base {
+  __cpp2rust_optional_payload<T> _M_payload;
+
+  constexpr _Optional_base() {}
+  constexpr ~_Optional_base() { delete _M_payload._M_payload.value; }
+  constexpr bool _M_is_engaged() const noexcept {
+    return _M_payload._M_engaged;
+  }
+  constexpr T &_M_get() const noexcept { return *_M_payload._M_payload.value; }
+  constexpr void _M_reset() noexcept {
+    delete _M_payload._M_payload.value;
+    _M_payload._M_payload.value = nullptr;
+    _M_payload._M_engaged = false;
+  }
+};
+
+// And of the headers of span and string_view.
+namespace __detail {
+template <class T> inline constexpr bool __is_span = false;
+template <class T, size_t N> inline constexpr bool __is_span<span<T, N>> = true;
+template <class T> inline constexpr bool __is_basic_string_view = false;
+template <class C, class T>
+inline constexpr bool __is_basic_string_view<basic_string_view<C, T>> = true;
+} // namespace __detail
+} // namespace std
+#include_next <ranges>
+#endif

@@ -299,7 +299,7 @@ impl std___any_holder_Point_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_Point_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_Point_ as ZeroInitialization>::zero_init());
             std___any_holder_Point_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -464,7 +464,7 @@ impl std___any_holder_int_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
             std___any_holder_int_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -511,7 +511,7 @@ impl std_any {
         let _a0: Value<Tag<Point>> = Rc::new(RefCell::new(_a0));
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_Point_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_Point_ as ZeroInitialization>::zero_init());
                 std___any_holder_Point_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -530,7 +530,7 @@ impl std_any {
         let _a0: Value<Tag<i32>> = Rc::new(RefCell::new(_a0));
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
                 std___any_holder_int_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -617,7 +617,7 @@ impl std_any {
         let args_1 = args_1.as_pointer();
         ({ std_any::reset(LvalueRef::bind(this.clone())) });
         let mut holder: Ptr<std___any_holder_Point_> = {
-            let __p = Ptr::alloc(<std___any_holder_Point_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_Point_ as ZeroInitialization>::zero_init());
             std___any_holder_Point_::constructor_1_1(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -866,7 +866,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_5>::zero_init());
+        let __p = Ptr::alloc(<Node_5 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_6.with(Value::clone).borrow()).clone());

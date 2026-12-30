@@ -163,7 +163,7 @@ fn main_0() -> i32 {
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
     let mut heap: Ptr<S> = {
-        let __p = Ptr::alloc(<S>::zero_init());
+        let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
         {
             (field_ptr!(__p.clone(), tag)).write(0_i32);
             (field_ptr!(__p.clone(), c)).write(<Counter>::default());

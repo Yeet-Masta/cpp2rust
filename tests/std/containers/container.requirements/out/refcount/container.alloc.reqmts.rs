@@ -154,7 +154,8 @@ pub fn test_6() {
     });
     assert!(({ (u).data() } != { (p).clone() }));
     assert!(
-        ((((u).size() == 2_usize) && (((u).element((0_usize)).read()) == 1))
+        (((u).size() == 2_usize)
+            && (((u).element((0_usize)).read()) == 1)
             && (((u).element((1_usize)).read()) == 2))
     );
     assert!(

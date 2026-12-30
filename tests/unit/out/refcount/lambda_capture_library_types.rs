@@ -219,7 +219,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new((*inner.borrow()).copy_from()));
         },
         || -> i32 {
-            return ({ (*inner.borrow()).call() }).clone();
+            return ({ (*inner.borrow()).call() });
         }
     )));
     assert!(({ (({ (*outer.borrow()).call() }) == 1) }));

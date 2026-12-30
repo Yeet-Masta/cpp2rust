@@ -189,17 +189,8 @@ impl std_function_int__Base_ref__int__ {
                 return Ptr::<std___cpp2rust_callable_base_int__Base_ref__int_>::null();
             }
         }
-        return ({
-            let __p = Ptr::alloc(
-                <std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>::zero_init(),
-            );
-            std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::constructor_2(
-                __p.clone(),
-                RvalueRef::bind((f).clone()),
-            );
-            __p
-        })
-        .map_non_null(|__p| field_ptr!(__p, __base));
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::constructor_2(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
 }
 impl Destructible for std_function_int__Base_ref__int__ {
@@ -483,17 +474,8 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
         this: LvalueRef<Const<Self>>,
     ) -> Ptr<std___cpp2rust_callable_base_int__Base_ref__int_> {
         let this = this.const_cast();
-        return ({
-            let __p = Ptr::alloc(
-                <std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>::zero_init(),
-            );
-            std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::constructor_1(
-                __p.clone(),
-                LvalueRef::bind(field_ptr!(this, f_)),
-            );
-            __p
-        })
-        .map_non_null(|__p| field_ptr!(__p, __base));
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::constructor_1(__p.clone(), LvalueRef::bind(field_ptr!(this , f_) )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
     pub fn constructor_4(
         this: Ptr<Self>,

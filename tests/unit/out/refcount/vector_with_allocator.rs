@@ -6,6 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+pub fn end_0(arr_: Ptr<u32>) -> Ptr<u32> {
+    return arr_.offset((3_u64) as isize);
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -38,10 +41,10 @@ impl TestAllocator_double_ {
         p.delete();
     }
 }
-pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
+pub fn copy_1(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
     let copy_vector = copy_vector.as_pointer();
 }
-pub fn fn_1(
+pub fn fn_2(
     v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
@@ -180,7 +183,7 @@ fn main_0() -> i32 {
                     ((v2.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            copy_0(ParameterObject::bind(__tmp_2.as_pointer()))
+            copy_1(ParameterObject::bind(__tmp_2.as_pointer()))
         })
     };
     assert!(({ ((*v2.borrow()).size() == 3_usize) }));
@@ -312,7 +315,7 @@ fn main_0() -> i32 {
                     ((v8.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            fn_1(
+            fn_2(
                 LvalueRef::bind(v7.as_pointer()),
                 ParameterObject::bind(__tmp_3.as_pointer()),
             )
@@ -328,8 +331,8 @@ fn main_0() -> i32 {
     ));
     assert!(((v9).size() == 3_usize));
     assert!(
-        (((((v9).element((0_usize)).read()) == 1_u32)
-            && (((v9).element((1_usize)).read()) == 2_u32))
+        ((((v9).element((0_usize)).read()) == 1_u32)
+            && (((v9).element((1_usize)).read()) == 2_u32)
             && (((v9).element((2_usize)).read()) == 3_u32))
     );
     object!(mut v10, (CxxVector<u64>), |v10| CxxVector::construct_range(
@@ -341,8 +344,8 @@ fn main_0() -> i32 {
     ));
     assert!(((v10).size() == 3_usize));
     assert!(
-        (((((v10).element((0_usize)).read()) == 1_u64)
-            && (((v10).element((1_usize)).read()) == 2_u64))
+        ((((v10).element((0_usize)).read()) == 1_u64)
+            && (((v10).element((1_usize)).read()) == 2_u64)
             && (((v10).element((2_usize)).read()) == 3_u64))
     );
     object!(mut v11, (CxxVector<i32>), |v11| CxxVector::construct_range(
@@ -354,20 +357,21 @@ fn main_0() -> i32 {
     ));
     assert!(((v11).size() == 3_usize));
     assert!(
-        (((((v11).element((0_usize)).read()) == 1) && (((v11).element((1_usize)).read()) == 2))
+        ((((v11).element((0_usize)).read()) == 1)
+            && (((v11).element((1_usize)).read()) == 2)
             && (((v11).element((2_usize)).read()) == 3))
     );
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u32, 2_u32, 3_u32])));
     object!(mut v12, (CxxVector<u32>), |v12| CxxVector::construct_range(
         (v12),
         ((Rc::new(RefCell::new(src1.decay()))).as_pointer()).bind_parameter_object(),
-        ((Rc::new(RefCell::new((src1.decay()).to_end()))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new(({ end_0(src1.decay(),) })))).as_pointer()).bind_parameter_object(),
         ()
     ));
     assert!(((v12).size() == 3_usize));
     assert!(
-        (((((v12).element((0_usize)).read()) == 1_u32)
-            && (((v12).element((1_usize)).read()) == 2_u32))
+        ((((v12).element((0_usize)).read()) == 1_u32)
+            && (((v12).element((1_usize)).read()) == 2_u32)
             && (((v12).element((2_usize)).read()) == 3_u32))
     );
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([

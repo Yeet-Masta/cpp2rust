@@ -1015,7 +1015,7 @@ pub fn __invoke_26(f: RvalueRef<FnPtr<fn()>>) {
 pub fn __invoke_27(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
     let f = f.as_pointer();
     {
-        return ({ ({ (*f.upgrade().deref()).clone() }).call() }).clone();
+        return ({ ({ (*f.upgrade().deref()).clone() }).call() });
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -1110,7 +1110,7 @@ pub fn __invoke_33(
 pub fn __invoke_34(f: RvalueRef<FnPtr<fn() -> i64>>) -> i64 {
     let f = f.as_pointer();
     {
-        return ({ ({ (*f.upgrade().deref()).clone() }).call() }).clone();
+        return ({ ({ (*f.upgrade().deref()).clone() }).call() });
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -1153,6 +1153,2386 @@ pub fn __invoke_r_36(
     }
     panic!("ub: non-void function does not return a value")
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_type_info {
+    #[offset(0)]
+    #[byte_size(8)]
+    name_: Ptr<i8>,
+}
+impl std_type_info {
+    pub fn constructor_1(this: Ptr<Self>, mut name: Ptr<i8>) {
+        field!(this, name_).write((name).clone());
+    }
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.name_.clone());
+    }
+    pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return (({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) < 0);
+    }
+    pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.const_cast();
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            'loop_: while (((c.read()) as i32) != 0) {
+                'for_body: {
+                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return (({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) == 0);
+    }
+    fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
+        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        'loop_: while (((a.read()) as i32) != 0)
+            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+    }
+}
+impl std___cpp2rust_tuple_elements_0__int_ {
+    pub fn constructor_2_1(
+        this: Ptr<Self>,
+        mut _a0: std___cpp2rust_elements_tag,
+        first: RvalueRef<i32>,
+    ) {
+        let first = first.as_pointer();
+        field!(this, __base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        field!(this, element).write((first.read()));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(4)]
+pub struct std___cpp2rust_tuple_elements_0__int_ {
+    #[offset(0)]
+    #[byte_size(1)]
+    pub __base: std___cpp2rust_tuple_elements_1_,
+    #[offset(0)]
+    pub element: i32,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__int_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__int_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__int_> for std___cpp2rust_tuple_elements_1_ {
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_0__int_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_0__int_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std___cpp2rust_tuple_elements_1_ {}
+impl std___cpp2rust_tuple_elements_1_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_tuple_elements_1_ {
+    fn default() -> Self {
+        { std___cpp2rust_tuple_elements_1_ {} }
+    }
+}
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_
+{
+    #[offset(0)]
+    #[byte_size(1)]
+    pub __base: std___cpp2rust_tuple_elements_1_,
+    #[offset(0)]
+    #[byte_size(8)]
+    pub element:
+        Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
+impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_, __base))) } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { }
+impl std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {
+    pub fn constructor_2_1(
+        this: Ptr<Self>,
+        mut tag: std___cpp2rust_elements_tag,
+        first: RvalueRef<i32>,
+        rest: Ptr<i8>,
+    ) {
+        let first = first.as_pointer();
+        std___cpp2rust_tuple_elements_1__const_char_ptr_::constructor_2_1(
+            field_ptr!(this, __base),
+            tag,
+            (rest).clone(),
+        );
+        field!(this, element).write((first.read()));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std___cpp2rust_tuple_elements_1__const_char_ptr_,
+    #[offset(8)]
+    pub element: i32,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1__const_char_ptr_>
+    for std___cpp2rust_tuple_elements_0__int__const_char_ptr_
+{
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>
+    for std___cpp2rust_tuple_elements_1__const_char_ptr_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>(
+                offset_of_field!(
+                    std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
+                    __base
+                ),
+            )
+        })
+    }
+}
+impl Upcast<std___cpp2rust_tuple_elements_2_>
+    for std___cpp2rust_tuple_elements_0__int__const_char_ptr_
+{
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>
+    for std___cpp2rust_tuple_elements_2_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__const_char_ptr_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_1__const_char_ptr_,
+                __base
+            ))
+            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {}
+impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {
+    pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag, first: Ptr<i8>) {
+        field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        field!(this, element).write((first).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_1__const_char_ptr_ {
+    #[offset(0)]
+    #[byte_size(1)]
+    pub __base: std___cpp2rust_tuple_elements_2_,
+    #[offset(0)]
+    #[byte_size(8)]
+    pub element: Ptr<i8>,
+}
+impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__const_char_ptr_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_1__const_char_ptr_>
+    for std___cpp2rust_tuple_elements_2_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__const_char_ptr_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_1__const_char_ptr_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std___cpp2rust_tuple_elements_2_ {}
+impl std___cpp2rust_tuple_elements_2_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_tuple_elements_2_ {
+    fn default() -> Self {
+        { std___cpp2rust_tuple_elements_2_ {} }
+    }
+}
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , }
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
+impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_, __base))) } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > , }
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
+impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_, __base))) } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { }
+impl std___cpp2rust_tuple_elements_0__int__int_ {
+    pub fn constructor_2_1(
+        this: Ptr<Self>,
+        mut tag: std___cpp2rust_elements_tag,
+        first: RvalueRef<i32>,
+        rest: RvalueRef<i32>,
+    ) {
+        let first = first.as_pointer();
+        let rest = rest.as_pointer();
+        std___cpp2rust_tuple_elements_1__int_::constructor_2_1(
+            field_ptr!(this, __base),
+            tag,
+            RvalueRef::bind((rest).clone()),
+        );
+        field!(this, element).write((first.read()));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_0__int__int_ {
+    #[offset(0)]
+    #[byte_size(4)]
+    pub __base: std___cpp2rust_tuple_elements_1__int_,
+    #[offset(4)]
+    pub element: i32,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_0__int__int_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__int__int_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__int__int_>
+    for std___cpp2rust_tuple_elements_1__int_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int__int_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_0__int__int_,
+                __base
+            ))
+        })
+    }
+}
+impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__int__int_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__int__int_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__int__int_> for std___cpp2rust_tuple_elements_2_ {
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_1__int_,
+                __base
+            ))
+            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__int_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_0__int__int_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_0__int__int_ {}
+impl std___cpp2rust_tuple_elements_1__int_ {
+    pub fn constructor_2_1(
+        this: Ptr<Self>,
+        mut _a0: std___cpp2rust_elements_tag,
+        first: RvalueRef<i32>,
+    ) {
+        let first = first.as_pointer();
+        field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        field!(this, element).write((first.read()));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(4)]
+pub struct std___cpp2rust_tuple_elements_1__int_ {
+    #[offset(0)]
+    #[byte_size(1)]
+    pub __base: std___cpp2rust_tuple_elements_2_,
+    #[offset(0)]
+    pub element: i32,
+}
+impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_2_ {
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_1__int_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_1__int_ {}
+impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
+    pub fn constructor_2_1(
+        this: Ptr<Self>,
+        mut _a0: std___cpp2rust_elements_tag,
+        first: RvalueRef<std_stop_token>,
+    ) {
+        let first = first.as_pointer();
+        field!(this, __base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        std_stop_token::constructor_5(field_ptr!(this, element), RvalueRef::bind((first).clone()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(16)]
+pub struct std___cpp2rust_tuple_elements_0__std_stop_token_ {
+    #[offset(0)]
+    #[byte_size(1)]
+    pub __base: std___cpp2rust_tuple_elements_1_,
+    #[offset(0)]
+    #[byte_size(16)]
+    pub element: std_stop_token,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std_stop_token_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_0__std_stop_token_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_1_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0__std_stop_token_>
+    for std___cpp2rust_tuple_elements_1_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_tuple_elements_1_>,
+    ) -> Ptr<std___cpp2rust_tuple_elements_0__std_stop_token_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std_stop_token_>(offset_of_field!(
+                std___cpp2rust_tuple_elements_0__std_stop_token_,
+                __base
+            ))
+        })
+    }
+}
+impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_stop_token_>>,
+    ) {
+        let _a0 = _a0.const_cast();
+        field!(this, __base).write(_a0.with(|__s| __s.__base));
+        std_stop_token::constructor_4(
+            field_ptr!(this, element),
+            LvalueRef::bind(field_ptr!(_a0, element)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
+            }
+        });
+    }
+    pub fn constructor_5(
+        this: Ptr<Self>,
+        _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
+        std_stop_token::constructor_5(
+            field_ptr!(this, element),
+            RvalueRef::bind(field_ptr!(_a0, element)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
+            }
+        });
+    }
+}
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > , }
+impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
+impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_, __base))) } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_elements_tag {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_indices__ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_indices_0_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_indices_0__1_ {}
+pub fn __cpp2rust_element_37(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
+) -> LvalueRef<i32> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_38(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
+) -> LvalueRef<
+    Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
+> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_39(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
+) -> LvalueRef<i32> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_40(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
+) -> LvalueRef<Ptr<i8>> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_41 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_42 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_43(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
+) -> LvalueRef<i32> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_44(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
+) -> LvalueRef<i32> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_45(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
+) -> LvalueRef<std_stop_token> {
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_46 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
+    let elements = elements.as_pointer();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+pub fn __cpp2rust_element_47(
+    elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>,
+) -> LvalueRef<
+    Const<
+        Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
+    >,
+> {
+    let elements = elements.const_cast();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_48 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >>{
+    let elements = elements.const_cast();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_49 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >>{
+    let elements = elements.const_cast();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}pub fn __cpp2rust_element_50 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >>{
+    let elements = elements.const_cast();
+    return LvalueRef::bind(field_ptr!(elements, element));
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_tuple__ {}
+impl std_tuple__ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
+        let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
+    }
+}
+impl Default for std_tuple__ {
+    fn default() -> Self {
+        { std_tuple__ {} }
+    }
+}
+impl std_tuple_int_ {
+    pub fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<i32>) {
+        let values = values.as_pointer();
+        std___cpp2rust_tuple_elements_0__int_::constructor_2_1(
+            field_ptr!(this, __elements),
+            <std___cpp2rust_elements_tag>::default(),
+            RvalueRef::bind((values).clone()),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(4)]
+pub struct std_tuple_int_ {
+    #[offset(0)]
+    #[byte_size(4)]
+    pub __elements: std___cpp2rust_tuple_elements_0__int_,
+}
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
+} }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(8)]
+pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ , }
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_47 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
+(( { __cpp2rust_element_38 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_38 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
+(( { __cpp2rust_element_38 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} }
+impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ :: __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl MoveAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl std_tuple_int__const_char_ptr_ {
+    pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: Ptr<i8>) {
+        let values_0 = values_0.as_pointer();
+        std___cpp2rust_tuple_elements_0__int__const_char_ptr_::constructor_2_1(
+            field_ptr!(this, __elements),
+            <std___cpp2rust_elements_tag>::default(),
+            RvalueRef::bind((values_0).clone()),
+            (values_1).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(16)]
+pub struct std_tuple_int__const_char_ptr_ {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub __elements: std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
+}
+impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
+} }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(8)]
+pub struct std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ , }
+impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn __assign_19_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_48 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
+(( { __cpp2rust_element_41 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_20_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_41 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
+(( { __cpp2rust_element_41 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} }
+impl CopyAssignable for std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ :: __assign_19_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl MoveAssignable for std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
+} }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(8)]
+pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ , }
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
+(( { __cpp2rust_element_42 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_42 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
+(( { __cpp2rust_element_42 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} }
+impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ :: __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl MoveAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl std_tuple_int__int_ {
+    pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) {
+        let values_0 = values_0.as_pointer();
+        let values_1 = values_1.as_pointer();
+        std___cpp2rust_tuple_elements_0__int__int_::constructor_2_1(
+            field_ptr!(this, __elements),
+            <std___cpp2rust_elements_tag>::default(),
+            RvalueRef::bind((values_0).clone()),
+            RvalueRef::bind((values_1).clone()),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(8)]
+pub struct std_tuple_int__int_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __elements: std___cpp2rust_tuple_elements_0__int__int_,
+}
+impl std_tuple_int__int_ {
+    fn __assign_moved_20_int_int_0_1(
+        this: LvalueRef<Self>,
+        other: LvalueRef<std_tuple_int__int_>,
+        mut _a1: std___cpp2rust_indices_0__1_,
+    ) {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        {
+            let __rhs =
+                (({ __cpp2rust_element_43(LvalueRef::bind(field_ptr!(other, __elements))) })
+                    .as_pointer()
+                    .read());
+            ({ __cpp2rust_element_43(LvalueRef::bind(field_ptr!(this, __elements))) })
+                .as_pointer()
+                .write(__rhs);
+            let __rhs = (({
+                __cpp2rust_element_44(LvalueRef::bind(field_ptr!(
+                    field_ptr!(other, __elements),
+                    __base
+                )))
+            })
+            .as_pointer()
+            .read());
+            ({
+                __cpp2rust_element_44(LvalueRef::bind(field_ptr!(
+                    field_ptr!(this, __elements),
+                    __base
+                )))
+            })
+            .as_pointer()
+            .write(__rhs)
+        };
+    }
+}
+impl MoveAssignable for std_tuple_int__int_ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_tuple_int__int_>,
+    ) -> LvalueRef<std_tuple_int__int_> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std_tuple_int__int_::__assign_moved_20_int_int_0_1(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+                <std___cpp2rust_indices_0__1_>::default(),
+            )
+        });
+        return LvalueRef::bind((this).clone());
+    }
+}
+impl std_tuple_std_stop_token_ {
+    pub fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<std_stop_token>) {
+        let values = values.as_pointer();
+        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_2_1(
+            field_ptr!(this, __elements),
+            <std___cpp2rust_elements_tag>::default(),
+            RvalueRef::bind((values).clone()),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible)]
+#[byte_size(16)]
+pub struct std_tuple_std_stop_token_ {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub __elements: std___cpp2rust_tuple_elements_0__std_stop_token_,
+}
+impl std_tuple_std_stop_token_ {
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_tuple_std_stop_token_>>) {
+        let _a0 = _a0.const_cast();
+        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_4(
+            field_ptr!(this, __elements),
+            LvalueRef::bind(field_ptr!(_a0, __elements)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_tuple_std_stop_token_>) {
+        let _a0 = _a0.as_pointer();
+        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_5(
+            field_ptr!(this, __elements),
+            RvalueRef::bind(field_ptr!(_a0, __elements)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
+            }
+        });
+    }
+}
+impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
+} }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[byte_size(8)]
+pub struct std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ , }
+impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn __assign_19_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_50 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
+(( { __cpp2rust_element_46 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_20_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_46 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
+(( { __cpp2rust_element_46 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
+} }
+impl CopyAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ :: __assign_19_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+impl MoveAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+return LvalueRef ::bind ( (this ).clone() ) ;
+} }
+pub fn get_51(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_37(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_52(
+    t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
+) -> LvalueRef<
+    Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
+> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_38(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_53(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_39(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_54(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<Ptr<i8>> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_40(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}pub fn get_55 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_41(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}pub fn get_56 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_42(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_57(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_43(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_58(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_44(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_59(t: LvalueRef<std_tuple_std_stop_token_>) -> LvalueRef<std_stop_token> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_45(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}pub fn get_60 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_46(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_logic_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_logic_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
+        __cast: |__this, __type| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_logic_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std_exception> for std_logic_error {
+    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_logic_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_logic_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_logic_error {
+    fn delete_virtual(__p: Ptr<std_logic_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return (field_ref!(this, __what).decay());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_runtime_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_runtime_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_runtime_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std_exception> for std_runtime_error {
+    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_runtime_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_runtime_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_runtime_error {
+    fn delete_virtual(__p: Ptr<std_runtime_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return (field_ref!(this, __what).decay());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std_error_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std_error_category_VTable>,
+}
+pub struct std_error_category_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<std_error_category>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std_error_category>),
+    pub name: fn(LvalueRef<Const<std_error_category>>) -> Ptr<i8>,
+    pub message: fn(LvalueRef<Const<std_error_category>>, Ptr<Vec<i8>>, i32),
+    pub default_error_condition:
+        fn(LvalueRef<Const<std_error_category>>, i32) -> std_error_condition,
+    pub equivalent_8: fn(
+        LvalueRef<Const<std_error_category>>,
+        i32,
+        LvalueRef<Const<std_error_condition>>,
+    ) -> bool,
+    pub equivalent_9:
+        fn(LvalueRef<Const<std_error_category>>, LvalueRef<Const<std_error_code>>, i32) -> bool,
+}
+impl std_error_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std_error_category>(c"St14error_category"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_error_category>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |_| pure_virtual_call(),
+        name: |__this| pure_virtual_call(),
+        message: |__this, __a0, __a1| pure_virtual_call(),
+        default_error_condition: |__this, __a0| {
+            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std_error_category>>) -> Ptr<i8> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().name;
+        __f(this)
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().message;
+        __f(this, __a0, __a1)
+    }
+    pub fn default_error_condition_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: i32,
+    ) -> std_error_condition {
+        let __f = this
+            .const_cast()
+            .with(|__s| __s.__vptr)
+            .get()
+            .default_error_condition;
+        __f(this, __a0)
+    }
+    pub fn equivalent_8_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: i32,
+        __a1: LvalueRef<Const<std_error_condition>>,
+    ) -> bool {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_8;
+        __f(this, __a0, __a1)
+    }
+    pub fn equivalent_9_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: LvalueRef<Const<std_error_code>>,
+        __a1: i32,
+    ) -> bool {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_9;
+        __f(this, __a0, __a1)
+    }
+}
+impl Polymorphic for std_error_category {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_error_category>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_error_category {
+    fn delete_virtual(__p: Ptr<std_error_category>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_error_category {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std_error_category::__VTABLE_0));
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_error_category>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return (this == (other));
+    }
+    pub fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_error_category>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(this), &(other)));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_error_condition {
+    #[offset(0)]
+    value_: i32,
+    #[offset(8)]
+    #[byte_size(8)]
+    category_: Ptr<std_error_category>,
+}
+impl std_error_condition {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn assign(
+        this: LvalueRef<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let this = this.as_pointer();
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn clear(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        ({
+            std_error_condition::assign(
+                LvalueRef::bind(this.clone()),
+                0,
+                LvalueRef::bind(({ generic_category_61() }).const_cast()),
+            )
+        });
+    }
+    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
+        return this.with(|__s| __s.value_);
+    }
+    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
+        let this = this.const_cast();
+        ({
+            std_error_category::message_virtual(
+                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                __return.clone(),
+                this.with(|__s| __s.value_),
+            )
+        });
+        return;
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return (this.with(|__s| __s.value_) != 0);
+    }
+}
+impl Default for std_error_condition {
+    fn default() -> Self {
+        {
+            std_error_condition {
+                value_: 0,
+                category_: (({ generic_category_61() }).const_cast()),
+            }
+        }
+    }
+}
+impl std_error_code {
+    pub fn constructor_3_1(this: Ptr<Self>, mut e: std_future_errc) {
+        this.write(({ make_error_code_62(e) }));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_error_code {
+    #[offset(0)]
+    value_: i32,
+    #[offset(8)]
+    #[byte_size(8)]
+    category_: Ptr<std_error_category>,
+}
+impl std_error_code {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn assign(
+        this: LvalueRef<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let this = this.as_pointer();
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn clear(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        ({
+            std_error_code::assign(
+                LvalueRef::bind(this.clone()),
+                0,
+                LvalueRef::bind(({ system_category_63() }).const_cast()),
+            )
+        });
+    }
+    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
+        return this.with(|__s| __s.value_);
+    }
+    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+    }
+    pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
+        let this = this.const_cast();
+        return ({
+            std_error_category::default_error_condition_virtual(
+                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                this.with(|__s| __s.value_),
+            )
+        });
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
+        let this = this.const_cast();
+        ({
+            std_error_category::message_virtual(
+                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                __return.clone(),
+                this.with(|__s| __s.value_),
+            )
+        });
+        return;
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return (this.with(|__s| __s.value_) != 0);
+    }
+}
+impl Default for std_error_code {
+    fn default() -> Self {
+        {
+            std_error_code {
+                value_: 0,
+                category_: (({ system_category_63() }).const_cast()),
+            }
+        }
+    }
+}
+pub fn operator_eq_64(
+    a: LvalueRef<Const<std_error_code>>,
+    b: LvalueRef<Const<std_error_code>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({
+        std_error_category::operator_eq(
+            LvalueRef::bind(
+                ({ std_error_code::category(LvalueRef::bind((a).clone())) }).const_cast(),
+            ),
+            LvalueRef::bind(
+                ({ std_error_code::category(LvalueRef::bind((b).clone())) }).const_cast(),
+            ),
+        )
+    }) && ({ ({ std_error_code::value(LvalueRef::bind((a).clone())) }) } == {
+        ({ std_error_code::value(LvalueRef::bind((b).clone())) })
+    });
+}
+pub fn operator_eq_65(
+    a: LvalueRef<Const<std_error_condition>>,
+    b: LvalueRef<Const<std_error_condition>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({
+        std_error_category::operator_eq(
+            LvalueRef::bind(
+                ({ std_error_condition::category(LvalueRef::bind((a).clone())) }).const_cast(),
+            ),
+            LvalueRef::bind(
+                ({ std_error_condition::category(LvalueRef::bind((b).clone())) }).const_cast(),
+            ),
+        )
+    }) && ({ ({ std_error_condition::value(LvalueRef::bind((a).clone())) }) } == {
+        ({ std_error_condition::value(LvalueRef::bind((b).clone())) })
+    });
+}
+impl std_error_category {
+    pub fn default_error_condition(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+    ) -> std_error_condition {
+        let this = this.const_cast();
+        return {
+            let __v: Value<std_error_condition> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_condition::constructor_2(
+                __v.as_pointer(),
+                code,
+                LvalueRef::bind((this).clone()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+    }
+}
+impl std_error_category {
+    pub fn equivalent_8(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+        condition: LvalueRef<Const<std_error_condition>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let condition = condition.const_cast();
+        return {
+            temporary!(__tmp_37: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_37 = Rc::new(RefCell::new(
+                        ({
+                            std_error_category::default_error_condition_virtual(
+                                LvalueRef::bind(this.clone()),
+                                code,
+                            )
+                        })
+                    ))
+                );
+                operator_eq_65(
+                    LvalueRef::bind(__tmp_37.as_pointer()),
+                    LvalueRef::bind((condition).clone()),
+                )
+            })
+        };
+    }
+}
+impl std_error_category {
+    pub fn equivalent_9(
+        this: LvalueRef<Const<Self>>,
+        code: LvalueRef<Const<std_error_code>>,
+        mut condition: i32,
+    ) -> bool {
+        let this = this.const_cast();
+        let code = code.const_cast();
+        return ({
+            std_error_category::operator_eq(
+                LvalueRef::bind((this).clone()),
+                LvalueRef::bind(
+                    ({ std_error_code::category(LvalueRef::bind((code).clone())) }).const_cast(),
+                ),
+            )
+        }) && ({ ({ std_error_code::value(LvalueRef::bind((code).clone())) }) } == {
+            condition
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std___cpp2rust_generic_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_error_category,
+}
+impl std___cpp2rust_generic_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std___cpp2rust_generic_category>(c"St27__cpp2rust_generic_category"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_error_category>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            __p.delete();
+        },
+        name: |__this| {
+            std___cpp2rust_generic_category::name(LvalueRef::bind(
+                (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
+                    offset_of_field!(std___cpp2rust_generic_category, __base),
+                ),
+            ))
+        },
+        message: |__this, __a0, __a1| {
+            std___cpp2rust_generic_category::message(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
+                        offset_of_field!(std___cpp2rust_generic_category, __base),
+                    ),
+                ),
+                __a0,
+                __a1,
+            )
+        },
+        default_error_condition: |__this, __a0| {
+            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_generic_category>>) -> Ptr<i8> {
+        std_error_category::name_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std___cpp2rust_generic_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        std_error_category::message_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+            __a1,
+        )
+    }
+}
+impl Upcast<std_error_category> for std___cpp2rust_generic_category {
+    fn upcast(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<std_error_category> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_generic_category> for std_error_category {
+    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_generic_category> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ))
+        })
+    }
+}
+impl Polymorphic for std___cpp2rust_generic_category {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___cpp2rust_generic_category {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_generic_category>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_generic_category {
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"generic");
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
+        let this = this.const_cast();
+        __return.write({
+            let mut __bytes = (libcc2rs::c_strerror((code))).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        return;
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_error_category::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr)
+            .write(VPtr::new(&std___cpp2rust_generic_category::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits)]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std___cpp2rust_system_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_error_category,
+}
+impl std___cpp2rust_system_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std___cpp2rust_system_category>(c"St26__cpp2rust_system_category"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_error_category>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            __p.delete();
+        },
+        name: |__this| {
+            std___cpp2rust_system_category::name(LvalueRef::bind(
+                (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                    offset_of_field!(std___cpp2rust_system_category, __base),
+                ),
+            ))
+        },
+        message: |__this, __a0, __a1| {
+            std___cpp2rust_system_category::message(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                        offset_of_field!(std___cpp2rust_system_category, __base),
+                    ),
+                ),
+                __a0,
+                __a1,
+            )
+        },
+        default_error_condition: |__this, __a0| {
+            std___cpp2rust_system_category::default_error_condition(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                        offset_of_field!(std___cpp2rust_system_category, __base),
+                    ),
+                ),
+                __a0,
+            )
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_system_category>>) -> Ptr<i8> {
+        std_error_category::name_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std___cpp2rust_system_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        std_error_category::message_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+            __a1,
+        )
+    }
+    pub fn default_error_condition_virtual(
+        this: LvalueRef<Const<std___cpp2rust_system_category>>,
+        __a0: i32,
+    ) -> std_error_condition {
+        std_error_category::default_error_condition_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+        )
+    }
+}
+impl Upcast<std_error_category> for std___cpp2rust_system_category {
+    fn upcast(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<std_error_category> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_system_category> for std_error_category {
+    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_system_category> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ))
+        })
+    }
+}
+impl Polymorphic for std___cpp2rust_system_category {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___cpp2rust_system_category {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_system_category>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_system_category {
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"system");
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
+        let this = this.const_cast();
+        __return.write({
+            let mut __bytes = (libcc2rs::c_strerror((code))).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        return;
+    }
+    pub fn default_error_condition(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+    ) -> std_error_condition {
+        let this = this.const_cast();
+        return {
+            let __v: Value<std_error_condition> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_condition::constructor_2(
+                __v.as_pointer(),
+                code,
+                LvalueRef::bind(({ generic_category_61() }).const_cast()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_error_category::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr)
+            .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
+    }
+}
+pub fn generic_category_61() -> LvalueRef<Const<std_error_category>> {
+    return LvalueRef::bind(field_ptr!(category_66.with(|v| v.as_pointer()), __base));
+}
+pub fn system_category_63() -> LvalueRef<Const<std_error_category>> {
+    return LvalueRef::bind(field_ptr!(category_67.with(|v| v.as_pointer()), __base));
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(56)]
+pub struct std_system_error {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_runtime_error,
+    #[offset(40)]
+    #[byte_size(16)]
+    code_: std_error_code,
+}
+impl std_system_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_system_error>(c"St12system_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_system_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+                        .clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_runtime_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
+            ))
+        },
+    };
+}
+impl Upcast<std_runtime_error> for std_system_error {
+    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_runtime_error> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_system_error> for std_runtime_error {
+    fn downcast(__p: Ptr<std_runtime_error>) -> Ptr<std_system_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+        })
+    }
+}
+impl Upcast<std_exception> for std_system_error {
+    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std_system_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_system_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_system_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_system_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_system_error {
+    fn delete_virtual(__p: Ptr<std_system_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_system_error {
+    pub fn constructor_1(this: Ptr<Self>, code: std_error_code) {
+        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
+        {
+            temporary!(__tmp_38: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_runtime_error::constructor_1(
+                field_ptr!(this, __base),
+                LvalueRef::bind(temporary!(
+                    __tmp_38,
+                    ({
+                        std_error_code::message(
+                            LvalueRef::bind(code.as_pointer()),
+                            __tmp_38.as_pointer(),
+                        )
+                    })
+                )),
+            )
+        };
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write((*code.borrow()).clone());
+    }
+    pub fn constructor_2(this: Ptr<Self>, code: std_error_code, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
+        {
+            temporary!(__tmp_40: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_39: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_runtime_error::constructor_1(
+                field_ptr!(this, __base),
+                LvalueRef::bind(temporary!(
+                    __tmp_39 = Rc::new(RefCell::new({
+                        let mut __s = ({
+                            let mut r = ({ (*what.upgrade().deref()).clone() });
+                            r.pop();
+                            (Ptr::<i8>::from_string_literal(b": "))
+                                .with_c_str(|__s| r.extend_from_slice(__s));
+                            r.push(0);
+                            r
+                        });
+                        __s.append_chars(
+                            (*temporary!(
+                                __tmp_40,
+                                ({
+                                    std_error_code::message(
+                                        LvalueRef::bind(code.as_pointer()),
+                                        __tmp_40.as_pointer(),
+                                    )
+                                })
+                            )
+                            .upgrade()
+                            .deref())
+                            .chars(),
+                        );
+                        __s
+                    }))
+                )),
+            )
+        };
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write((*code.borrow()).clone());
+    }
+    pub fn constructor_3(this: Ptr<Self>, mut code: std_error_code, mut what: Ptr<i8>) {
+        {
+            temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_system_error::constructor_2(
+                this.clone(),
+                (code).clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_41 = Rc::new(RefCell::new({
+                        let mut __bytes = (what).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+            )
+        };
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        std_system_error::constructor_1(this.clone(), {
+            let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_code::constructor_2(
+                __v.as_pointer(),
+                value,
+                LvalueRef::bind((category).clone()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
+    }
+    pub fn constructor_5(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+        what: LvalueRef<Const<Vec<i8>>>,
+    ) {
+        let category = category.const_cast();
+        let what = what.const_cast();
+        std_system_error::constructor_2(
+            this.clone(),
+            {
+                let __v: Value<std_error_code> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_error_code::constructor_2(
+                    __v.as_pointer(),
+                    value,
+                    LvalueRef::bind((category).clone()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((what).clone()),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
+    }
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+        mut what: Ptr<i8>,
+    ) {
+        let category = category.const_cast();
+        {
+            temporary!(__tmp_42: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_system_error::constructor_2(
+                this.clone(),
+                {
+                    let __v: Value<std_error_code> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    std_error_code::constructor_2(
+                        __v.as_pointer(),
+                        value,
+                        LvalueRef::bind((category).clone()),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                },
+                LvalueRef::bind(temporary!(
+                    __tmp_42 = Rc::new(RefCell::new({
+                        let mut __bytes = (what).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+            )
+        };
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
+    }
+    pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field_ptr!(this, code_));
+    }
+    pub fn constructor_8(this: Ptr<Self>, _a0: LvalueRef<Const<std_system_error>>) {
+        let _a0 = _a0.const_cast();
+        std_runtime_error::constructor_4(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write(_a0.with(|__s| __s.code_.clone()));
+    }
+    pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
+        let _a0 = _a0.as_pointer();
+        std_runtime_error::constructor_5(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
+    }
+}
+libcc2rs::shared_static!(
+    static category_66: Value<std___cpp2rust_generic_category> = {
+        let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
+            let __v: Value<std___cpp2rust_generic_category> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_generic_category::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                category_66.with(Value::clone).as_pointer(),
+            ))
+        });
+        __static
+    };
+);
+libcc2rs::shared_static!(
+    static category_67: Value<std___cpp2rust_system_category> = {
+        let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
+            let __v: Value<std___cpp2rust_system_category> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_system_category::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                category_67.with(Value::clone).as_pointer(),
+            ))
+        });
+        __static
+    };
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1564,77 +3944,6 @@ impl Destructible for std_unique_ptr_long__std_default_delete_long__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i64>::null());
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std_type_info {
-    #[offset(0)]
-    #[byte_size(8)]
-    name_: Ptr<i8>,
-}
-impl std_type_info {
-    pub fn constructor_1(this: Ptr<Self>, mut name: Ptr<i8>) {
-        field!(this, name_).write((name).clone());
-    }
-    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
-    }
-    pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return (({
-            std_type_info::__compare(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((other).clone()),
-            )
-        }) < 0);
-    }
-    pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
-        {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
-            'loop_: while (((c.read()) as i32) != 0) {
-                'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
-                }
-                c.prefix_inc();
-            }
-        }
-        return hash;
-    }
-    pub fn operator_eq(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return (({
-            std_type_info::__compare(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((other).clone()),
-            )
-        }) == 0);
-    }
-    fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
-        {
-            a.prefix_inc();
-            b.prefix_inc();
-        }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
-    }
-}
 impl std_shared_ptr_std___cpp2rust_stop_state_ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<std___cpp2rust_stop_state>) {
         field!(this, pointer_).write((p).clone());
@@ -1716,18 +4025,8 @@ impl std_shared_ptr_std___cpp2rust_stop_state_ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((72usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p =
-                        Ptr::alloc(<std___pointer_block_std___cpp2rust_stop_state_>::zero_init());
-                    std___pointer_block_std___cpp2rust_stop_state_::constructor_1(
-                        __p.clone(),
-                        (p).clone(),
-                    );
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_stop_state_  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_stop_state_::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -1779,13 +4078,13 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_stop_state_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_37: Value<std_shared_ptr_std___cpp2rust_stop_state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_43: Value<std_shared_ptr_std___cpp2rust_stop_state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_stop_state_::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_37,
+                        __tmp_43,
                         std_shared_ptr_std___cpp2rust_stop_state_::constructor_10(
-                            __tmp_37.as_pointer(),
+                            __tmp_43.as_pointer(),
                             LvalueRef::bind((other).clone())
                         )
                     )),
@@ -1804,13 +4103,13 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_stop_state_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_38: Value<std_shared_ptr_std___cpp2rust_stop_state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_44: Value<std_shared_ptr_std___cpp2rust_stop_state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_stop_state_::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_38,
+                        __tmp_44,
                         std_shared_ptr_std___cpp2rust_stop_state_::constructor_12(
-                            __tmp_38.as_pointer(),
+                            __tmp_44.as_pointer(),
                             RvalueRef::bind((other).clone())
                         )
                     )),
@@ -1914,19 +4213,8 @@ impl std_shared_ptr_std___cpp2rust_future_state_void__ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((112usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p = Ptr::alloc(
-                        <std___pointer_block_std___cpp2rust_future_state_void__>::zero_init(),
-                    );
-                    std___pointer_block_std___cpp2rust_future_state_void__::constructor_1(
-                        __p.clone(),
-                        (p).clone(),
-                    );
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_future_state_void__  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_future_state_void__::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -1979,13 +4267,13 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_void__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_39: Value<std_shared_ptr_std___cpp2rust_future_state_void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_45: Value<std_shared_ptr_std___cpp2rust_future_state_void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_void__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_39,
+                        __tmp_45,
                         std_shared_ptr_std___cpp2rust_future_state_void__::constructor_10(
-                            __tmp_39.as_pointer(),
+                            __tmp_45.as_pointer(),
                             LvalueRef::bind((other).clone())
                         )
                     )),
@@ -2004,13 +4292,13 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_void__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_40: Value<std_shared_ptr_std___cpp2rust_future_state_void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_46: Value<std_shared_ptr_std___cpp2rust_future_state_void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_void__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_40,
+                        __tmp_46,
                         std_shared_ptr_std___cpp2rust_future_state_void__::constructor_12(
-                            __tmp_40.as_pointer(),
+                            __tmp_46.as_pointer(),
                             RvalueRef::bind((other).clone())
                         )
                     )),
@@ -2166,13 +4454,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_41: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_47: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_41,
+                        __tmp_47,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_1(
-                            __tmp_41.as_pointer(),
+                            __tmp_47.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2189,13 +4477,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_42: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_48: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_42,
+                        __tmp_48,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_2(
-                            __tmp_42.as_pointer(),
+                            __tmp_48.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2210,13 +4498,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_43: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_49: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_43,
+                        __tmp_49,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_4(
-                            __tmp_43.as_pointer(),
+                            __tmp_49.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2231,13 +4519,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_44: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_50: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_44,
+                        __tmp_50,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_5(
-                            __tmp_44.as_pointer(),
+                            __tmp_50.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2256,7 +4544,7 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((144usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ >::zero_init()); std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2288,7 +4576,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((144usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ >::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2318,19 +4606,8 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((120usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p = Ptr::alloc(
-                        <std___pointer_block_std___cpp2rust_future_state_int__>::zero_init(),
-                    );
-                    std___pointer_block_std___cpp2rust_future_state_int__::constructor_1(
-                        __p.clone(),
-                        (p).clone(),
-                    );
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_future_state_int__  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_future_state_int__::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -2358,7 +4635,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((136usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ >::zero_init()); std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2388,7 +4665,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((128usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ >::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2523,13 +4800,13 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_int__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_45: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_51: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_45,
+                        __tmp_51,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_10(
-                            __tmp_45.as_pointer(),
+                            __tmp_51.as_pointer(),
                             LvalueRef::bind((other).clone())
                         )
                     )),
@@ -2548,13 +4825,13 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_int__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_46: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_52: Value<std_shared_ptr_std___cpp2rust_future_state_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_46,
+                        __tmp_52,
                         std_shared_ptr_std___cpp2rust_future_state_int__::constructor_12(
-                            __tmp_46.as_pointer(),
+                            __tmp_52.as_pointer(),
                             RvalueRef::bind((other).clone())
                         )
                     )),
@@ -2594,14 +4871,14 @@ swap((field_ptr!(this , block_) ).bind_lvalue(), (field_ptr!(other , block_) ).b
 } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ > { let this = this.const_cast(); return LvalueRef ::bind ( this .with(|__s| __s . pointer_ .clone()) ) ;
 } pub fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> Ptr< std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ > { let this = this.const_cast(); return this .with(|__s| __s . pointer_ .clone()) ;
 } pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( this .with(|__s| __s . pointer_ .clone()) ).is_null() ) ;
-} pub fn reset_26_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , ) { let this = this.as_pointer(); { temporary!(__tmp_47: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_47, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_3_1(__tmp_47.as_pointer(), (p ).clone() ) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
-} pub fn reset_26_class_std___cpp2rust_deferred_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , ) { let this = this.as_pointer(); { temporary!(__tmp_48: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_48, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_3_2(__tmp_48.as_pointer(), (p ).clone() ) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
+} pub fn reset_26_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , ) { let this = this.as_pointer(); { temporary!(__tmp_53: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_53, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_3_1(__tmp_53.as_pointer(), (p ).clone() ) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
+} pub fn reset_26_class_std___cpp2rust_deferred_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( this: LvalueRef<Self> , mut p : Ptr< std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , ) { let this = this.as_pointer(); { temporary!(__tmp_54: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_54, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_3_2(__tmp_54.as_pointer(), (p ).clone() ) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
 } fn __new_block_40_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr___ ( mut p : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , _a1 : FalseType , ) -> Ptr< std___control_block > { let _a1 : Value<FalseType >  = Rc::new(RefCell::new(_a1)) ;
 const _: () = assert!(true, "!is_void<U>::value"); ;
 ;
 const _: () = assert!(( 152usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
-match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ >::zero_init()); std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
+match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 ; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
@@ -2611,7 +4888,7 @@ const _: () = assert!(true, "!is_void<U>::value"); ;
 ;
 const _: () = assert!(( 152usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
-match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ >::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
+match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 ; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
@@ -2623,10 +4900,10 @@ panic!("ub: non-void function does not return a value") } fn __share_43_class_st
 } }
 impl Destructible for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___control_block::release ( this .with(|__s| __s . block_ .clone()) , ) } ) ;
 } }
-impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) -> LvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this = this.as_pointer(); let other = other.const_cast(); { temporary!(__tmp_49: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_49, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_10(__tmp_49.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
+impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) -> LvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this = this.as_pointer(); let other = other.const_cast(); { temporary!(__tmp_55: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_55, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_10(__tmp_55.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) -> LvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this = this.as_pointer(); let other = other.as_pointer(); { temporary!(__tmp_50: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_50, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_12(__tmp_50.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
+impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) -> LvalueRef<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this = this.as_pointer(); let other = other.as_pointer(); { temporary!(__tmp_56: Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: swap ( LvalueRef::bind(temporary!(__tmp_56, std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_12(__tmp_56.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , ) } ) } ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl Default for std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn default() -> Self { { std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { pointer_ : Ptr::<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___>::null() , block_ : Ptr::<std___control_block>::null() , } } } }
@@ -2726,13 +5003,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_long__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_51: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_57: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_long__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_51,
+                        __tmp_57,
                         std_shared_ptr_std___cpp2rust_future_state_long__::constructor_3_1(
-                            __tmp_51.as_pointer(),
+                            __tmp_57.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2747,13 +5024,13 @@ impl std_shared_ptr_std___cpp2rust_future_state_long__ {
     ) {
         let this = this.as_pointer();
         {
-            temporary!(__tmp_52: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_58: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_long__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_52,
+                        __tmp_58,
                         std_shared_ptr_std___cpp2rust_future_state_long__::constructor_3_2(
-                            __tmp_52.as_pointer(),
+                            __tmp_58.as_pointer(),
                             (p).clone()
                         )
                     )),
@@ -2770,7 +5047,7 @@ impl std_shared_ptr_std___cpp2rust_future_state_long__ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((152usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ >::zero_init()); std___pointer_block_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2800,7 +5077,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((152usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ >::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____::constructor_1(__p.clone(), (p ).clone() ) ;
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
@@ -2873,13 +5150,13 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_long__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_53: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_59: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_long__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_53,
+                        __tmp_59,
                         std_shared_ptr_std___cpp2rust_future_state_long__::constructor_10(
-                            __tmp_53.as_pointer(),
+                            __tmp_59.as_pointer(),
                             LvalueRef::bind((other).clone())
                         )
                     )),
@@ -2898,13 +5175,13 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_long__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_54: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_60: Value<std_shared_ptr_std___cpp2rust_future_state_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_long__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_54,
+                        __tmp_60,
                         std_shared_ptr_std___cpp2rust_future_state_long__::constructor_12(
-                            __tmp_54.as_pointer(),
+                            __tmp_60.as_pointer(),
                             RvalueRef::bind((other).clone())
                         )
                     )),
@@ -3010,19 +5287,8 @@ impl std_shared_ptr_std___cpp2rust_future_state_int_ref__ {
         const _: () = assert!(true, "!is_void<U>::value");;
         const _: () = assert!((120usize > 0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
-            return ::libcc2rs::Flow::Return(
-                ({
-                    let __p = Ptr::alloc(
-                        <std___pointer_block_std___cpp2rust_future_state_int_ref__>::zero_init(),
-                    );
-                    std___pointer_block_std___cpp2rust_future_state_int_ref__::constructor_1(
-                        __p.clone(),
-                        (p).clone(),
-                    );
-                    __p
-                })
-                .map_non_null(|__p| field_ptr!(__p, __base)),
-            );
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_future_state_int_ref__  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_future_state_int_ref__::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -3075,13 +5341,13 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_future_state_int_ref__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_55: Value<std_shared_ptr_std___cpp2rust_future_state_int_ref__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_61: Value<std_shared_ptr_std___cpp2rust_future_state_int_ref__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int_ref__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_55,
+                        __tmp_61,
                         std_shared_ptr_std___cpp2rust_future_state_int_ref__::constructor_10(
-                            __tmp_55.as_pointer(),
+                            __tmp_61.as_pointer(),
                             LvalueRef::bind((other).clone())
                         )
                     )),
@@ -3100,13 +5366,13 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_future_state_int_ref__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_56: Value<std_shared_ptr_std___cpp2rust_future_state_int_ref__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_62: Value<std_shared_ptr_std___cpp2rust_future_state_int_ref__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 std_shared_ptr_std___cpp2rust_future_state_int_ref__::swap(
                     LvalueRef::bind(temporary!(
-                        __tmp_56,
+                        __tmp_62,
                         std_shared_ptr_std___cpp2rust_future_state_int_ref__::constructor_12(
-                            __tmp_56.as_pointer(),
+                            __tmp_62.as_pointer(),
                             RvalueRef::bind((other).clone())
                         )
                     )),
@@ -4175,18 +6441,18 @@ impl std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_
 impl std_shared_ptr_std___cpp2rust_future_state_long__ {}
 impl std_shared_ptr_std___cpp2rust_future_state_long__ {}
 impl std_shared_ptr_std___cpp2rust_future_state_int_ref__ {}
-pub fn make_shared_37(__return: Ptr<std_shared_ptr_std___cpp2rust_stop_state_>) {
+pub fn make_shared_68(__return: Ptr<std_shared_ptr_std___cpp2rust_stop_state_>) {
     let mut p: Ptr<std___cpp2rust_stop_state> = {
-        let __p = Ptr::alloc(<std___cpp2rust_stop_state>::zero_init());
+        let __p = Ptr::alloc(<std___cpp2rust_stop_state as ZeroInitialization>::zero_init());
         std___cpp2rust_stop_state::constructor_1(__p.clone());
         __p
     };
     std_shared_ptr_std___cpp2rust_stop_state_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn make_shared_38(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int__>) {
+pub fn make_shared_69(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int__>) {
     let mut p: Ptr<std___cpp2rust_future_state_int_> = {
-        let __p = Ptr::alloc(<std___cpp2rust_future_state_int_>::zero_init());
+        let __p = Ptr::alloc(<std___cpp2rust_future_state_int_ as ZeroInitialization>::zero_init());
         std___cpp2rust_future_state_int_::constructor_1(__p.clone());
         __p
     };
@@ -4196,9 +6462,10 @@ pub fn make_shared_38(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_i
     );
     return;
 }
-pub fn make_shared_39(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
+pub fn make_shared_70(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
     let mut p: Ptr<std___cpp2rust_future_state_void_> = {
-        let __p = Ptr::alloc(<std___cpp2rust_future_state_void_>::zero_init());
+        let __p =
+            Ptr::alloc(<std___cpp2rust_future_state_void_ as ZeroInitialization>::zero_init());
         std___cpp2rust_future_state_void_::constructor_1(__p.clone());
         __p
     };
@@ -4208,9 +6475,10 @@ pub fn make_shared_39(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_v
     );
     return;
 }
-pub fn make_shared_40(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int_ref__>) {
+pub fn make_shared_71(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int_ref__>) {
     let mut p: Ptr<std___cpp2rust_future_state_int_ref_> = {
-        let __p = Ptr::alloc(<std___cpp2rust_future_state_int_ref_>::zero_init());
+        let __p =
+            Ptr::alloc(<std___cpp2rust_future_state_int_ref_ as ZeroInitialization>::zero_init());
         std___cpp2rust_future_state_int_ref_::constructor_1(__p.clone());
         __p
     };
@@ -4220,7 +6488,7 @@ pub fn make_shared_40(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_i
     );
     return;
 }
-pub fn operator_eq_41(
+pub fn operator_eq_72(
     a: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
     b: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
 ) -> bool {
@@ -4232,14 +6500,14 @@ pub fn operator_eq_41(
         ({ std_shared_ptr_std___cpp2rust_stop_state_::get(LvalueRef::bind((b).clone())) })
     });
 }
-pub fn operator_eq_42(
+pub fn operator_eq_73(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
     mut _a1: AnyPtr,
 ) -> bool {
     let p = p.const_cast();
     return !({ std_shared_ptr_std___cpp2rust_stop_state_::to_bool(LvalueRef::bind((p).clone())) });
 }
-pub fn operator_eq_43(
+pub fn operator_eq_74(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_void__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -4248,7 +6516,7 @@ pub fn operator_eq_43(
         std_shared_ptr_std___cpp2rust_future_state_void__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_44(
+pub fn operator_eq_75(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -4257,7 +6525,7 @@ pub fn operator_eq_44(
         std_shared_ptr_std___cpp2rust_future_state_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_45(
+pub fn operator_eq_76(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -4266,7 +6534,7 @@ pub fn operator_eq_45(
         std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: to_bool ( LvalueRef::bind((p ).clone()) , )
     });
 }
-pub fn operator_eq_46(
+pub fn operator_eq_77(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_long__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -4275,7 +6543,7 @@ pub fn operator_eq_46(
         std_shared_ptr_std___cpp2rust_future_state_long__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_47(
+pub fn operator_eq_78(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int_ref__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -4284,2324 +6552,15 @@ pub fn operator_eq_47(
         std_shared_ptr_std___cpp2rust_future_state_int_ref__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-impl std___cpp2rust_tuple_elements_0__int_ {
-    pub fn constructor_2_1(
-        this: Ptr<Self>,
-        mut _a0: std___cpp2rust_elements_tag,
-        first: RvalueRef<i32>,
-    ) {
-        let first = first.as_pointer();
-        field!(this, __base).write(<std___cpp2rust_tuple_elements_1_>::default());
-        field!(this, element).write((first.read()));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(4)]
-pub struct std___cpp2rust_tuple_elements_0__int_ {
-    #[offset(0)]
-    #[byte_size(1)]
-    pub __base: std___cpp2rust_tuple_elements_1_,
-    #[offset(0)]
-    pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_> for std___cpp2rust_tuple_elements_1_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_0__int_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(1)]
-pub struct std___cpp2rust_tuple_elements_1_ {}
-impl std___cpp2rust_tuple_elements_1_ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for std___cpp2rust_tuple_elements_1_ {
-    fn default() -> Self {
-        { std___cpp2rust_tuple_elements_1_ {} }
-    }
-}
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_
-{
-    #[offset(0)]
-    #[byte_size(1)]
-    pub __base: std___cpp2rust_tuple_elements_1_,
-    #[offset(0)]
-    #[byte_size(8)]
-    pub element:
-        Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_, __base))) } }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { }
-impl std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {
-    pub fn constructor_2_1(
-        this: Ptr<Self>,
-        mut tag: std___cpp2rust_elements_tag,
-        first: RvalueRef<i32>,
-        rest: Ptr<i8>,
-    ) {
-        let first = first.as_pointer();
-        std___cpp2rust_tuple_elements_1__const_char_ptr_::constructor_2_1(
-            field_ptr!(this, __base),
-            tag,
-            (rest).clone(),
-        );
-        field!(this, element).write((first.read()));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(16)]
-pub struct std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std___cpp2rust_tuple_elements_1__const_char_ptr_,
-    #[offset(8)]
-    pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1__const_char_ptr_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>
-    for std___cpp2rust_tuple_elements_1__const_char_ptr_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>(
-                offset_of_field!(
-                    std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__const_char_ptr_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__const_char_ptr_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__const_char_ptr_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_0__int__const_char_ptr_ {}
-impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {
-    pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag, first: Ptr<i8>) {
-        field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        field!(this, element).write((first).clone());
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_1__const_char_ptr_ {
-    #[offset(0)]
-    #[byte_size(1)]
-    pub __base: std___cpp2rust_tuple_elements_2_,
-    #[offset(0)]
-    #[byte_size(8)]
-    pub element: Ptr<i8>,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__const_char_ptr_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__const_char_ptr_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__const_char_ptr_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__const_char_ptr_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__const_char_ptr_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(1)]
-pub struct std___cpp2rust_tuple_elements_2_ {}
-impl std___cpp2rust_tuple_elements_2_ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for std___cpp2rust_tuple_elements_2_ {
-    fn default() -> Self {
-        { std___cpp2rust_tuple_elements_2_ {} }
-    }
-}
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , }
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_, __base))) } }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > , }
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_, __base))) } }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { }
-impl std___cpp2rust_tuple_elements_0__int__int_ {
-    pub fn constructor_2_1(
-        this: Ptr<Self>,
-        mut tag: std___cpp2rust_elements_tag,
-        first: RvalueRef<i32>,
-        rest: RvalueRef<i32>,
-    ) {
-        let first = first.as_pointer();
-        let rest = rest.as_pointer();
-        std___cpp2rust_tuple_elements_1__int_::constructor_2_1(
-            field_ptr!(this, __base),
-            tag,
-            RvalueRef::bind((rest).clone()),
-        );
-        field!(this, element).write((first.read()));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_0__int__int_ {
-    #[offset(0)]
-    #[byte_size(4)]
-    pub __base: std___cpp2rust_tuple_elements_1__int_,
-    #[offset(4)]
-    pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_0__int__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__int_>
-    for std___cpp2rust_tuple_elements_1__int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__int_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__int__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__int_> for std___cpp2rust_tuple_elements_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__int_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__int_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_0__int__int_ {}
-impl std___cpp2rust_tuple_elements_1__int_ {
-    pub fn constructor_2_1(
-        this: Ptr<Self>,
-        mut _a0: std___cpp2rust_elements_tag,
-        first: RvalueRef<i32>,
-    ) {
-        let first = first.as_pointer();
-        field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        field!(this, element).write((first.read()));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(4)]
-pub struct std___cpp2rust_tuple_elements_1__int_ {
-    #[offset(0)]
-    #[byte_size(1)]
-    pub __base: std___cpp2rust_tuple_elements_2_,
-    #[offset(0)]
-    pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__int_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_1__int_ {}
-impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
-    pub fn constructor_2_1(
-        this: Ptr<Self>,
-        mut _a0: std___cpp2rust_elements_tag,
-        first: RvalueRef<std_stop_token>,
-    ) {
-        let first = first.as_pointer();
-        field!(this, __base).write(<std___cpp2rust_tuple_elements_1_>::default());
-        std_stop_token::constructor_5(field_ptr!(this, element), RvalueRef::bind((first).clone()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
-            }
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
-pub struct std___cpp2rust_tuple_elements_0__std_stop_token_ {
-    #[offset(0)]
-    #[byte_size(1)]
-    pub __base: std___cpp2rust_tuple_elements_1_,
-    #[offset(0)]
-    #[byte_size(16)]
-    pub element: std_stop_token,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std_stop_token_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__std_stop_token_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__std_stop_token_>
-    for std___cpp2rust_tuple_elements_1_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__std_stop_token_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std_stop_token_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__std_stop_token_,
-                __base
-            ))
-        })
-    }
-}
-impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
-    pub fn constructor_4(
-        this: Ptr<Self>,
-        _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_stop_token_>>,
-    ) {
-        let _a0 = _a0.const_cast();
-        field!(this, __base).write(_a0.with(|__s| __s.__base));
-        std_stop_token::constructor_4(
-            field_ptr!(this, element),
-            LvalueRef::bind(field_ptr!(_a0, element)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
-            }
-        });
-    }
-    pub fn constructor_5(
-        this: Ptr<Self>,
-        _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
-    ) {
-        let _a0 = _a0.as_pointer();
-        field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
-        std_stop_token::constructor_5(
-            field_ptr!(this, element),
-            RvalueRef::bind(field_ptr!(_a0, element)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, element)));
-            }
-        });
-    }
-}
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub  fn constructor_2_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >, ) { let first = first.as_pointer(); field!(this, __base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); field!(this, element).write((first.read()) ); } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_tuple_elements_1_ , #[offset(0)] #[byte_size(8)] pub element : Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > , }
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ {  fn upcast(__p: Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > ) -> Ptr< std___cpp2rust_tuple_elements_1_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_> for std___cpp2rust_tuple_elements_1_ {  fn downcast(__p: Ptr< std___cpp2rust_tuple_elements_1_ > ) -> Ptr< std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_>(offset_of_field!(std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_, __base))) } }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std___cpp2rust_elements_tag {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std___cpp2rust_indices__ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std___cpp2rust_indices_0_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std___cpp2rust_indices_0__1_ {}
-pub fn __cpp2rust_element_48(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
-) -> LvalueRef<i32> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_49(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
-) -> LvalueRef<
-    Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
-> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_50(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
-) -> LvalueRef<i32> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_51(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
-) -> LvalueRef<Ptr<i8>> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_52 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_53 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_54(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
-) -> LvalueRef<i32> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_55(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
-) -> LvalueRef<i32> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_56(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
-) -> LvalueRef<std_stop_token> {
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_57 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
-    let elements = elements.as_pointer();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-pub fn __cpp2rust_element_58(
-    elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>,
-) -> LvalueRef<
-    Const<
-        Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
-    >,
-> {
-    let elements = elements.const_cast();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_59 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >>{
-    let elements = elements.const_cast();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_60 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >>{
-    let elements = elements.const_cast();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_61 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >>{
-    let elements = elements.const_cast();
-    return LvalueRef::bind(field_ptr!(elements, element));
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(1)]
-pub struct std_tuple__ {}
-impl std_tuple__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-    pub fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
-    }
-}
-impl Default for std_tuple__ {
-    fn default() -> Self {
-        { std_tuple__ {} }
-    }
-}
-impl std_tuple_int_ {
-    pub fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<i32>) {
-        let values = values.as_pointer();
-        std___cpp2rust_tuple_elements_0__int_::constructor_2_1(
-            field_ptr!(this, __elements),
-            <std___cpp2rust_elements_tag>::default(),
-            RvalueRef::bind((values).clone()),
-        );
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(4)]
-pub struct std_tuple_int_ {
-    #[offset(0)]
-    #[byte_size(4)]
-    pub __elements: std___cpp2rust_tuple_elements_0__int_,
-}
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
-} }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(8)]
-pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_58 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
-(( { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
-(( { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} }
-impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ :: __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl MoveAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl std_tuple_int__const_char_ptr_ {
-    pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: Ptr<i8>) {
-        let values_0 = values_0.as_pointer();
-        std___cpp2rust_tuple_elements_0__int__const_char_ptr_::constructor_2_1(
-            field_ptr!(this, __elements),
-            <std___cpp2rust_elements_tag>::default(),
-            RvalueRef::bind((values_0).clone()),
-            (values_1).clone(),
-        );
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(16)]
-pub struct std_tuple_int__const_char_ptr_ {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub __elements: std___cpp2rust_tuple_elements_0__int__const_char_ptr_,
-}
-impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
-} }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(8)]
-pub struct std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn __assign_19_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_59 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
-(( { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_20_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
-(( { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} }
-impl CopyAssignable for std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ :: __assign_19_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl MoveAssignable for std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
-} }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(8)]
-pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_60 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
-(( { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
-(( { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} }
-impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ :: __assign_19_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl MoveAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl std_tuple_int__int_ {
-    pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) {
-        let values_0 = values_0.as_pointer();
-        let values_1 = values_1.as_pointer();
-        std___cpp2rust_tuple_elements_0__int__int_::constructor_2_1(
-            field_ptr!(this, __elements),
-            <std___cpp2rust_elements_tag>::default(),
-            RvalueRef::bind((values_0).clone()),
-            RvalueRef::bind((values_1).clone()),
-        );
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(8)]
-pub struct std_tuple_int__int_ {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __elements: std___cpp2rust_tuple_elements_0__int__int_,
-}
-impl std_tuple_int__int_ {
-    fn __assign_moved_20_int_int_0_1(
-        this: LvalueRef<Self>,
-        other: LvalueRef<std_tuple_int__int_>,
-        mut _a1: std___cpp2rust_indices_0__1_,
-    ) {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
-        {
-            let __rhs =
-                (({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(other, __elements))) })
-                    .as_pointer()
-                    .read());
-            ({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(this, __elements))) })
-                .as_pointer()
-                .write(__rhs);
-            let __rhs = (({
-                __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
-                    field_ptr!(other, __elements),
-                    __base
-                )))
-            })
-            .as_pointer()
-            .read());
-            ({
-                __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
-                    field_ptr!(this, __elements),
-                    __base
-                )))
-            })
-            .as_pointer()
-            .write(__rhs)
-        };
-    }
-}
-impl MoveAssignable for std_tuple_int__int_ {
-    fn move_assign(
-        this: LvalueRef<Self>,
-        other: RvalueRef<std_tuple_int__int_>,
-    ) -> LvalueRef<std_tuple_int__int_> {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
-        ({
-            std_tuple_int__int_::__assign_moved_20_int_int_0_1(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((other).clone()),
-                <std___cpp2rust_indices_0__1_>::default(),
-            )
-        });
-        return LvalueRef::bind((this).clone());
-    }
-}
-impl std_tuple_std_stop_token_ {
-    pub fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<std_stop_token>) {
-        let values = values.as_pointer();
-        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_2_1(
-            field_ptr!(this, __elements),
-            <std___cpp2rust_elements_tag>::default(),
-            RvalueRef::bind((values).clone()),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
-            }
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible)]
-#[byte_size(16)]
-pub struct std_tuple_std_stop_token_ {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub __elements: std___cpp2rust_tuple_elements_0__std_stop_token_,
-}
-impl std_tuple_std_stop_token_ {
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_tuple_std_stop_token_>>) {
-        let _a0 = _a0.const_cast();
-        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_4(
-            field_ptr!(this, __elements),
-            LvalueRef::bind(field_ptr!(_a0, __elements)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
-            }
-        });
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_tuple_std_stop_token_>) {
-        let _a0 = _a0.as_pointer();
-        std___cpp2rust_tuple_elements_0__std_stop_token_::constructor_5(
-            field_ptr!(this, __elements),
-            RvalueRef::bind(field_ptr!(_a0, __elements)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __elements)));
-            }
-        });
-    }
-}
-impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
-} }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
-#[byte_size(8)]
-pub struct std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn __assign_19_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs = ((( { __cpp2rust_element_61 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).const_cast().read()) ;
-(( { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_20_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs = ((( { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) } ) ).as_pointer().read()) ;
-(( { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) } ) ).as_pointer() .write( __rhs ) ;
-} }
-impl CopyAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let this = this.as_pointer(); let other = other.const_cast(); ( { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ :: __assign_19_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-impl MoveAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let this = this.as_pointer(); let other = other.as_pointer(); ( { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ :: __assign_moved_20_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
-return LvalueRef ::bind ( (this ).clone() ) ;
-} }
-pub fn get_62(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_48(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_63(
-    t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
-) -> LvalueRef<
-    Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
-> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_49(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_64(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_50(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_65(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<Ptr<i8>> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_51(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}pub fn get_66 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_52(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}pub fn get_67 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_53(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_68(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_69(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}
-pub fn get_70(t: LvalueRef<std_tuple_std_stop_token_>) -> LvalueRef<std_stop_token> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_56(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}pub fn get_71 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_57(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_logic_error {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-    #[offset(8)]
-    #[byte_size(32)]
-    __what: Vec<i8>,
-}
-impl std_logic_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
-        __cast: |__this, __type| {
-            let __p =
-                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_logic_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p =
-                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_logic_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_logic_error>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_logic_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_logic_error {
-    fn delete_virtual(__p: Ptr<std_logic_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_logic_error {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write((*what.upgrade().deref()).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write({
-            let mut __bytes = (what).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what)
-            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_runtime_error {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-    #[offset(8)]
-    #[byte_size(32)]
-    __what: Vec<i8>,
-}
-impl std_runtime_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_runtime_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_runtime_error {
-    fn delete_virtual(__p: Ptr<std_runtime_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_runtime_error {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write((*what.upgrade().deref()).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write({
-            let mut __bytes = (what).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what)
-            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_three_way_comparable]
-#[derive(CppRecord, Destructible)]
-#[virtual_delete]
-#[byte_size(8)]
-pub struct std_error_category {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __vptr: VPtr<std_error_category_VTable>,
-}
-pub struct std_error_category_VTable {
-    pub __type: TypeInfo,
-    pub __cast: fn(Ptr<std_error_category>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
-    pub __delete: fn(Ptr<std_error_category>),
-    pub name: fn(LvalueRef<Const<std_error_category>>) -> Ptr<i8>,
-    pub message: fn(LvalueRef<Const<std_error_category>>, Ptr<Vec<i8>>, i32),
-    pub default_error_condition:
-        fn(LvalueRef<Const<std_error_category>>, i32) -> std_error_condition,
-    pub equivalent_8: fn(
-        LvalueRef<Const<std_error_category>>,
-        i32,
-        LvalueRef<Const<std_error_condition>>,
-    ) -> bool,
-    pub equivalent_9:
-        fn(LvalueRef<Const<std_error_category>>, LvalueRef<Const<std_error_code>>, i32) -> bool,
-}
-impl std_error_category {
-    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
-        __type: TypeInfo::of::<std_error_category>(c"St14error_category"),
-        __cast: |__this, __type| {
-            let __p = __this;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(__p.clone()));
-            }
-            None
-        },
-        __delete: |_| pure_virtual_call(),
-        name: |__this| pure_virtual_call(),
-        message: |__this, __a0, __a1| pure_virtual_call(),
-        default_error_condition: |__this, __a0| {
-            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
-        },
-        equivalent_8: |__this, __a0, __a1| {
-            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-        equivalent_9: |__this, __a0, __a1| {
-            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-    };
-    pub fn name_virtual(this: LvalueRef<Const<std_error_category>>) -> Ptr<i8> {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().name;
-        __f(this)
-    }
-    pub fn message_virtual(
-        this: LvalueRef<Const<std_error_category>>,
-        __a0: Ptr<Vec<i8>>,
-        __a1: i32,
-    ) {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().message;
-        __f(this, __a0, __a1)
-    }
-    pub fn default_error_condition_virtual(
-        this: LvalueRef<Const<std_error_category>>,
-        __a0: i32,
-    ) -> std_error_condition {
-        let __f = this
-            .const_cast()
-            .with(|__s| __s.__vptr)
-            .get()
-            .default_error_condition;
-        __f(this, __a0)
-    }
-    pub fn equivalent_8_virtual(
-        this: LvalueRef<Const<std_error_category>>,
-        __a0: i32,
-        __a1: LvalueRef<Const<std_error_condition>>,
-    ) -> bool {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_8;
-        __f(this, __a0, __a1)
-    }
-    pub fn equivalent_9_virtual(
-        this: LvalueRef<Const<std_error_category>>,
-        __a0: LvalueRef<Const<std_error_code>>,
-        __a1: i32,
-    ) -> bool {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_9;
-        __f(this, __a0, __a1)
-    }
-}
-impl Polymorphic for std_error_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_error_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_error_category {
-    fn delete_virtual(__p: Ptr<std_error_category>) {
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_error_category {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, __vptr).write(VPtr::new(&std_error_category::__VTABLE_0));
-    }
-    pub fn operator_eq(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_error_category>>,
-    ) -> bool {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return (this == (other));
-    }
-    pub fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_error_category>>,
-    ) -> libcc2rs::StrongOrdering {
-        let this = this.const_cast();
-        let other = other.const_cast();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(this), &(other)));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(16)]
-pub struct std_error_condition {
-    #[offset(0)]
-    value_: i32,
-    #[offset(8)]
-    #[byte_size(8)]
-    category_: Ptr<std_error_category>,
-}
-impl std_error_condition {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-    pub fn constructor_2(
-        this: Ptr<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-    ) {
-        let category = category.const_cast();
-        field!(this, value_).write(value);
-        field!(this, category_).write((category).clone());
-    }
-    pub fn assign(
-        this: LvalueRef<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-    ) {
-        let this = this.as_pointer();
-        let category = category.const_cast();
-        field!(this, value_).write(value);
-        field!(this, category_).write((category).clone());
-    }
-    pub fn clear(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        ({
-            std_error_condition::assign(
-                LvalueRef::bind(this.clone()),
-                0,
-                LvalueRef::bind(({ generic_category_72() }).const_cast()),
-            )
-        });
-    }
-    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.const_cast();
-        return this.with(|__s| __s.value_);
-    }
-    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
-        let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
-    }
-    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
-        let this = this.const_cast();
-        ({
-            std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                __return.clone(),
-                this.with(|__s| __s.value_),
-            )
-        });
-        return;
-    }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
-    }
-}
-impl Default for std_error_condition {
-    fn default() -> Self {
-        {
-            std_error_condition {
-                value_: 0,
-                category_: (({ generic_category_72() }).const_cast()),
-            }
-        }
-    }
-}
-impl std_error_code {
-    pub fn constructor_3_1(this: Ptr<Self>, mut e: std_future_errc) {
-        this.write(({ make_error_code_73(e) }));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(16)]
-pub struct std_error_code {
-    #[offset(0)]
-    value_: i32,
-    #[offset(8)]
-    #[byte_size(8)]
-    category_: Ptr<std_error_category>,
-}
-impl std_error_code {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-    pub fn constructor_2(
-        this: Ptr<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-    ) {
-        let category = category.const_cast();
-        field!(this, value_).write(value);
-        field!(this, category_).write((category).clone());
-    }
-    pub fn assign(
-        this: LvalueRef<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-    ) {
-        let this = this.as_pointer();
-        let category = category.const_cast();
-        field!(this, value_).write(value);
-        field!(this, category_).write((category).clone());
-    }
-    pub fn clear(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        ({
-            std_error_code::assign(
-                LvalueRef::bind(this.clone()),
-                0,
-                LvalueRef::bind(({ system_category_74() }).const_cast()),
-            )
-        });
-    }
-    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.const_cast();
-        return this.with(|__s| __s.value_);
-    }
-    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
-        let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
-    }
-    pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
-        let this = this.const_cast();
-        return ({
-            std_error_category::default_error_condition_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                this.with(|__s| __s.value_),
-            )
-        });
-    }
-    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
-        let this = this.const_cast();
-        ({
-            std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                __return.clone(),
-                this.with(|__s| __s.value_),
-            )
-        });
-        return;
-    }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
-    }
-}
-impl Default for std_error_code {
-    fn default() -> Self {
-        {
-            std_error_code {
-                value_: 0,
-                category_: (({ system_category_74() }).const_cast()),
-            }
-        }
-    }
-}
-pub fn operator_eq_75(
-    a: LvalueRef<Const<std_error_code>>,
-    b: LvalueRef<Const<std_error_code>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return ({
-        std_error_category::operator_eq(
-            LvalueRef::bind(
-                ({ std_error_code::category(LvalueRef::bind((a).clone())) }).const_cast(),
-            ),
-            LvalueRef::bind(
-                ({ std_error_code::category(LvalueRef::bind((b).clone())) }).const_cast(),
-            ),
-        )
-    }) && ({ ({ std_error_code::value(LvalueRef::bind((a).clone())) }) } == {
-        ({ std_error_code::value(LvalueRef::bind((b).clone())) })
-    });
-}
-pub fn operator_eq_76(
-    a: LvalueRef<Const<std_error_condition>>,
-    b: LvalueRef<Const<std_error_condition>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return ({
-        std_error_category::operator_eq(
-            LvalueRef::bind(
-                ({ std_error_condition::category(LvalueRef::bind((a).clone())) }).const_cast(),
-            ),
-            LvalueRef::bind(
-                ({ std_error_condition::category(LvalueRef::bind((b).clone())) }).const_cast(),
-            ),
-        )
-    }) && ({ ({ std_error_condition::value(LvalueRef::bind((a).clone())) }) } == {
-        ({ std_error_condition::value(LvalueRef::bind((b).clone())) })
-    });
-}
-impl std_error_category {
-    pub fn default_error_condition(
-        this: LvalueRef<Const<Self>>,
-        mut code: i32,
-    ) -> std_error_condition {
-        let this = this.const_cast();
-        return {
-            let __v: Value<std_error_condition> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_error_condition::constructor_2(
-                __v.as_pointer(),
-                code,
-                LvalueRef::bind((this).clone()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-    }
-}
-impl std_error_category {
-    pub fn equivalent_8(
-        this: LvalueRef<Const<Self>>,
-        mut code: i32,
-        condition: LvalueRef<Const<std_error_condition>>,
-    ) -> bool {
-        let this = this.const_cast();
-        let condition = condition.const_cast();
-        return {
-            temporary!(__tmp_57: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_57 = Rc::new(RefCell::new(
-                        ({
-                            std_error_category::default_error_condition_virtual(
-                                LvalueRef::bind(this.clone()),
-                                code,
-                            )
-                        })
-                    ))
-                );
-                operator_eq_76(
-                    LvalueRef::bind(__tmp_57.as_pointer()),
-                    LvalueRef::bind((condition).clone()),
-                )
-            })
-        };
-    }
-}
-impl std_error_category {
-    pub fn equivalent_9(
-        this: LvalueRef<Const<Self>>,
-        code: LvalueRef<Const<std_error_code>>,
-        mut condition: i32,
-    ) -> bool {
-        let this = this.const_cast();
-        let code = code.const_cast();
-        return ({
-            std_error_category::operator_eq(
-                LvalueRef::bind((this).clone()),
-                LvalueRef::bind(
-                    ({ std_error_code::category(LvalueRef::bind((code).clone())) }).const_cast(),
-                ),
-            )
-        }) && ({ ({ std_error_code::value(LvalueRef::bind((code).clone())) }) } == {
-            condition
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_three_way_comparable]
-#[derive(CppRecord, Destructible)]
-#[virtual_delete]
-#[byte_size(8)]
-pub struct std___cpp2rust_generic_category {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_error_category,
-}
-impl std___cpp2rust_generic_category {
-    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
-        __type: TypeInfo::of::<std___cpp2rust_generic_category>(c"St27__cpp2rust_generic_category"),
-        __cast: |__this, __type| {
-            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
-                std___cpp2rust_generic_category,
-                __base
-            ));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
-                std___cpp2rust_generic_category,
-                __base
-            ));
-            __p.delete();
-        },
-        name: |__this| {
-            std___cpp2rust_generic_category::name(LvalueRef::bind(
-                (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
-                    offset_of_field!(std___cpp2rust_generic_category, __base),
-                ),
-            ))
-        },
-        message: |__this, __a0, __a1| {
-            std___cpp2rust_generic_category::message(
-                LvalueRef::bind(
-                    (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
-                        offset_of_field!(std___cpp2rust_generic_category, __base),
-                    ),
-                ),
-                __a0,
-                __a1,
-            )
-        },
-        default_error_condition: |__this, __a0| {
-            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
-        },
-        equivalent_8: |__this, __a0, __a1| {
-            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-        equivalent_9: |__this, __a0, __a1| {
-            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-    };
-    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_generic_category>>) -> Ptr<i8> {
-        std_error_category::name_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-    pub fn message_virtual(
-        this: LvalueRef<Const<std___cpp2rust_generic_category>>,
-        __a0: Ptr<Vec<i8>>,
-        __a1: i32,
-    ) {
-        std_error_category::message_virtual(
-            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
-            __a0,
-            __a1,
-        )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    fn upcast(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_generic_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
-                std___cpp2rust_generic_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std___cpp2rust_generic_category {
-    fn delete_virtual(__p: Ptr<std___cpp2rust_generic_category>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std___cpp2rust_generic_category {
-    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"generic");
-    }
-    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
-        let this = this.const_cast();
-        __return.write({
-            let mut __bytes = (libcc2rs::c_strerror((code))).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        return;
-    }
-    pub fn constructor_1(this: Ptr<Self>) {
-        std_error_category::constructor_1(field_ptr!(this, __base));
-        field!(field!(this, __base), __vptr)
-            .write(VPtr::new(&std___cpp2rust_generic_category::__VTABLE_0));
-    }
-}
-#[derive(TypeTraits)]
-#[is_three_way_comparable]
-#[derive(CppRecord, Destructible)]
-#[virtual_delete]
-#[byte_size(8)]
-pub struct std___cpp2rust_system_category {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_error_category,
-}
-impl std___cpp2rust_system_category {
-    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
-        __type: TypeInfo::of::<std___cpp2rust_system_category>(c"St26__cpp2rust_system_category"),
-        __cast: |__this, __type| {
-            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
-                std___cpp2rust_system_category,
-                __base
-            ));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
-                std___cpp2rust_system_category,
-                __base
-            ));
-            __p.delete();
-        },
-        name: |__this| {
-            std___cpp2rust_system_category::name(LvalueRef::bind(
-                (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
-                    offset_of_field!(std___cpp2rust_system_category, __base),
-                ),
-            ))
-        },
-        message: |__this, __a0, __a1| {
-            std___cpp2rust_system_category::message(
-                LvalueRef::bind(
-                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
-                        offset_of_field!(std___cpp2rust_system_category, __base),
-                    ),
-                ),
-                __a0,
-                __a1,
-            )
-        },
-        default_error_condition: |__this, __a0| {
-            std___cpp2rust_system_category::default_error_condition(
-                LvalueRef::bind(
-                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
-                        offset_of_field!(std___cpp2rust_system_category, __base),
-                    ),
-                ),
-                __a0,
-            )
-        },
-        equivalent_8: |__this, __a0, __a1| {
-            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-        equivalent_9: |__this, __a0, __a1| {
-            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
-        },
-    };
-    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_system_category>>) -> Ptr<i8> {
-        std_error_category::name_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-    pub fn message_virtual(
-        this: LvalueRef<Const<std___cpp2rust_system_category>>,
-        __a0: Ptr<Vec<i8>>,
-        __a1: i32,
-    ) {
-        std_error_category::message_virtual(
-            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
-            __a0,
-            __a1,
-        )
-    }
-    pub fn default_error_condition_virtual(
-        this: LvalueRef<Const<std___cpp2rust_system_category>>,
-        __a0: i32,
-    ) -> std_error_condition {
-        std_error_category::default_error_condition_virtual(
-            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
-            __a0,
-        )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    fn upcast(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_system_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
-                std___cpp2rust_system_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std___cpp2rust_system_category {
-    fn delete_virtual(__p: Ptr<std___cpp2rust_system_category>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std___cpp2rust_system_category {
-    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"system");
-    }
-    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
-        let this = this.const_cast();
-        __return.write({
-            let mut __bytes = (libcc2rs::c_strerror((code))).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        return;
-    }
-    pub fn default_error_condition(
-        this: LvalueRef<Const<Self>>,
-        mut code: i32,
-    ) -> std_error_condition {
-        let this = this.const_cast();
-        return {
-            let __v: Value<std_error_condition> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_error_condition::constructor_2(
-                __v.as_pointer(),
-                code,
-                LvalueRef::bind(({ generic_category_72() }).const_cast()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-    }
-    pub fn constructor_1(this: Ptr<Self>) {
-        std_error_category::constructor_1(field_ptr!(this, __base));
-        field!(field!(this, __base), __vptr)
-            .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
-    }
-}
-pub fn generic_category_72() -> LvalueRef<Const<std_error_category>> {
-    return LvalueRef::bind(field_ptr!(category_77.with(|v| v.as_pointer()), __base));
-}
-pub fn system_category_74() -> LvalueRef<Const<std_error_category>> {
-    return LvalueRef::bind(field_ptr!(category_78.with(|v| v.as_pointer()), __base));
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(56)]
-pub struct std_system_error {
-    #[offset(0)]
-    #[byte_size(40)]
-    pub __base: std_runtime_error,
-    #[offset(40)]
-    #[byte_size(16)]
-    code_: std_error_code,
-}
-impl std_system_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_system_error>(c"St12system_error"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_system_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_runtime_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
-            ))
-        },
-    };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    fn downcast(__p: Ptr<std_runtime_error>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_system_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_system_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_system_error {
-    fn delete_virtual(__p: Ptr<std_system_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_system_error {
-    pub fn constructor_1(this: Ptr<Self>, code: std_error_code) {
-        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
-        {
-            temporary!(__tmp_58: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_runtime_error::constructor_1(
-                field_ptr!(this, __base),
-                LvalueRef::bind(temporary!(
-                    __tmp_58,
-                    ({
-                        std_error_code::message(
-                            LvalueRef::bind(code.as_pointer()),
-                            __tmp_58.as_pointer(),
-                        )
-                    })
-                )),
-            )
-        };
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write((*code.borrow()).clone());
-    }
-    pub fn constructor_2(this: Ptr<Self>, code: std_error_code, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
-        {
-            temporary!(__tmp_60: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_59: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_runtime_error::constructor_1(
-                field_ptr!(this, __base),
-                LvalueRef::bind(temporary!(
-                    __tmp_59 = Rc::new(RefCell::new({
-                        let mut __s = ({
-                            let mut r = ({ (*what.upgrade().deref()).clone() });
-                            r.pop();
-                            (Ptr::<i8>::from_string_literal(b": "))
-                                .with_c_str(|__s| r.extend_from_slice(__s));
-                            r.push(0);
-                            r
-                        });
-                        __s.append_chars(
-                            (*temporary!(
-                                __tmp_60,
-                                ({
-                                    std_error_code::message(
-                                        LvalueRef::bind(code.as_pointer()),
-                                        __tmp_60.as_pointer(),
-                                    )
-                                })
-                            )
-                            .upgrade()
-                            .deref())
-                            .chars(),
-                        );
-                        __s
-                    }))
-                )),
-            )
-        };
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write((*code.borrow()).clone());
-    }
-    pub fn constructor_3(this: Ptr<Self>, mut code: std_error_code, mut what: Ptr<i8>) {
-        {
-            temporary!(__tmp_61: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_system_error::constructor_2(
-                this.clone(),
-                (code).clone(),
-                LvalueRef::bind(temporary!(
-                    __tmp_61 = Rc::new(RefCell::new({
-                        let mut __bytes = (what).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    }))
-                )),
-            )
-        };
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
-            }
-        });
-    }
-    pub fn constructor_4(
-        this: Ptr<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-    ) {
-        let category = category.const_cast();
-        std_system_error::constructor_1(this.clone(), {
-            let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_error_code::constructor_2(
-                __v.as_pointer(),
-                value,
-                LvalueRef::bind((category).clone()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
-            }
-        });
-    }
-    pub fn constructor_5(
-        this: Ptr<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-        what: LvalueRef<Const<Vec<i8>>>,
-    ) {
-        let category = category.const_cast();
-        let what = what.const_cast();
-        std_system_error::constructor_2(
-            this.clone(),
-            {
-                let __v: Value<std_error_code> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_error_code::constructor_2(
-                    __v.as_pointer(),
-                    value,
-                    LvalueRef::bind((category).clone()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((what).clone()),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
-            }
-        });
-    }
-    pub fn constructor_6(
-        this: Ptr<Self>,
-        mut value: i32,
-        category: LvalueRef<Const<std_error_category>>,
-        mut what: Ptr<i8>,
-    ) {
-        let category = category.const_cast();
-        {
-            temporary!(__tmp_62: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_system_error::constructor_2(
-                this.clone(),
-                {
-                    let __v: Value<std_error_code> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_error_code::constructor_2(
-                        __v.as_pointer(),
-                        value,
-                        LvalueRef::bind((category).clone()),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                },
-                LvalueRef::bind(temporary!(
-                    __tmp_62 = Rc::new(RefCell::new({
-                        let mut __bytes = (what).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    }))
-                )),
-            )
-        };
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
-            }
-        });
-    }
-    pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
-        let this = this.const_cast();
-        return LvalueRef::bind(field_ptr!(this, code_));
-    }
-    pub fn constructor_8(this: Ptr<Self>, _a0: LvalueRef<Const<std_system_error>>) {
-        let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write(_a0.with(|__s| __s.code_.clone()));
-    }
-    pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
-        let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
-            field_ptr!(this, __base),
-            RvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
-    }
-}
-libcc2rs::shared_static!(
-    static category_77: Value<std___cpp2rust_generic_category> = {
-        let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
-            let __v: Value<std___cpp2rust_generic_category> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std___cpp2rust_generic_category::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_77.with(Value::clone).as_pointer(),
-            ))
-        });
-        __static
-    };
-);
-libcc2rs::shared_static!(
-    static category_78: Value<std___cpp2rust_system_category> = {
-        let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
-            let __v: Value<std___cpp2rust_system_category> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std___cpp2rust_system_category::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_78.with(Value::clone).as_pointer(),
-            ))
-        });
-        __static
-    };
-);
 pub fn __cpp2rust_check_thread_79(mut error: i32) {
     if (error != 0) {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_system_error>::zero_init());
+                let __p = Ptr::alloc(<std_system_error as ZeroInitialization>::zero_init());
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_72() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_61() }).const_cast()),
                 );
                 __p
             },
@@ -7058,16 +7017,8 @@ impl Default for std___cpp2rust_thread_exit_actions {
 }
 pub fn __cpp2rust_at_thread_exit_83(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    let mut action: Ptr<std___cpp2rust_thread_exit_action> = ({
-        let __p =
-            Ptr::alloc(<std___cpp2rust_thread_exit_call__lambda_at_future_383_31__>::zero_init());
-        std___cpp2rust_thread_exit_call__lambda_at_future_383_31__::constructor_1(
-            __p.clone(),
-            RvalueRef::bind(f.as_pointer()),
-        );
-        __p
-    })
-    .map_non_null(|__p| field_ptr!(__p, __base));
+    let mut action : Ptr< std___cpp2rust_thread_exit_action > = ({ let __p = Ptr::alloc(<std___cpp2rust_thread_exit_call__lambda_at_future_383_31__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_exit_call__lambda_at_future_383_31__::constructor_1(__p.clone(), RvalueRef::bind(f .as_pointer() )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     field!(action, next).write({ (*actions_84.with(Value::clone).borrow()).first.clone() });
     (*actions_84.with(Value::clone).borrow_mut()).first = (action).clone();
 }
@@ -7220,7 +7171,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ :: call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write(_a0.with(|__s| __s . f_ .clone()) ); field!(this, args_).write(_a0.with(|__s| __s . args_ .clone()) ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_23 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_63 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_23 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_52 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
 } }
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_1_1(this: Ptr<Self>, f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)> > >, values: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let f = f.as_pointer(); let values = values.as_pointer(); std___cpp2rust_thread_main::constructor_1(field_ptr!(this, __base)) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write((f.read()) ); std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_3_1(field_ptr!(this, args_), RvalueRef::bind((values ).clone() )) ;
@@ -7241,7 +7192,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_strin
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ :: call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write(_a0.with(|__s| __s . f_ .clone()) ); field!(this, args_).write(_a0.with(|__s| __s . args_ .clone()) ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_25 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_66 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_25 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_55 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
 } }
 impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__ {
     pub fn constructor_1_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
@@ -7440,7 +7391,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ :: call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write(_a0.with(|__s| __s . f_ .clone()) ); field!(this, args_).write(_a0.with(|__s| __s . args_ .clone()) ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_28 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_67 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_28 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_56 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
 } }
 impl std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_ {
     pub fn constructor_1_1(
@@ -7611,10 +7562,10 @@ impl std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_ {
             __invoke_30(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_68(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_57(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
                 RvalueRef::bind(
-                    ({ get_69(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_58(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         });
@@ -8182,7 +8133,7 @@ impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token
             __invoke_33(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_70(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_59(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         });
@@ -8207,7 +8158,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ :: call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write(_a0.with(|__s| __s . f_ .clone()) ); field!(this, args_).write(_a0.with(|__s| __s . args_ .clone()) ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_35 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_71 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); ( { __invoke_35 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_60 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
 } }
 pub fn __cpp2rust_run_thread_85(mut main: AnyPtr) -> AnyPtr {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(main .reinterpret_cast::<std___cpp2rust_thread_main>() ));
@@ -8224,7 +8175,7 @@ impl std_thread {
     pub fn constructor_2_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8245,7 +8196,7 @@ impl std_thread {
         let args_1 = args_1.as_pointer();
         let args_2 = args_2.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_ >::zero_init()); std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8264,7 +8215,7 @@ impl std_thread {
         let f = f.as_pointer();
         let args = args.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8283,7 +8234,7 @@ impl std_thread {
         let f = f.as_pointer();
         let args = args.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8302,7 +8253,7 @@ impl std_thread {
         let f = f.as_pointer();
         let args = args.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8316,7 +8267,7 @@ impl std_thread {
     pub fn constructor_2_6(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8330,7 +8281,7 @@ impl std_thread {
     pub fn constructor_2_7(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8349,7 +8300,7 @@ impl std_thread {
         let f = f.as_pointer();
         let args = args.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_ >::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8368,7 +8319,7 @@ impl std_thread {
         let f = f.as_pointer();
         let args = args.as_pointer();
         field!(this, id_).write(<std_thread_id>::default());
-        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
             __cpp2rust_check_thread_79 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_85) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
@@ -8783,7 +8734,7 @@ impl std_stop_callback__lambda_at_std_future_cpp_87_33__ {
             }
         });
         if (!({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -8904,7 +8855,7 @@ impl Destructible for std_stop_callback__lambda_at_std_future_cpp_87_33__ {
             &std_stop_callback__lambda_at_std_future_cpp_87_33__::__VTABLE_0,
         ));
         if !({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -8953,7 +8904,7 @@ impl std_stop_token {
     pub fn stop_requested(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -8970,7 +8921,7 @@ impl std_stop_token {
     pub fn stop_possible(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -8991,7 +8942,7 @@ impl std_stop_token {
         let this = this.const_cast();
         let other = other.const_cast();
         return ({
-            operator_eq_41(
+            operator_eq_72(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 LvalueRef::bind(field_ptr!(other, state_)),
             )
@@ -9061,7 +9012,7 @@ pub struct std_stop_source {
 }
 impl std_stop_source {
     pub fn constructor_1(this: Ptr<Self>) {
-        ({ make_shared_37(field_ptr!(this, state_)) });
+        ({ make_shared_68(field_ptr!(this, state_)) });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -9103,7 +9054,7 @@ impl std_stop_source {
             }
         });
         if !({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9153,7 +9104,7 @@ impl std_stop_source {
     pub fn stop_possible(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return !({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9162,7 +9113,7 @@ impl std_stop_source {
     pub fn stop_requested(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9179,7 +9130,7 @@ impl std_stop_source {
     pub fn request_stop(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
         return (!({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9200,7 +9151,7 @@ impl std_stop_source {
         let this = this.const_cast();
         let other = other.const_cast();
         return ({
-            operator_eq_41(
+            operator_eq_72(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 LvalueRef::bind(field_ptr!(other, state_)),
             )
@@ -9211,7 +9162,7 @@ impl Destructible for std_stop_source {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !({
-            operator_eq_42(
+            operator_eq_73(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -10398,7 +10349,7 @@ impl std___cpp2rust_future_category {
 pub fn future_category_95() -> LvalueRef<Const<std_error_category>> {
     return LvalueRef::bind(field_ptr!(category_96.with(|v| v.as_pointer()), __base));
 }
-pub fn make_error_code_73(mut e: std_future_errc) -> std_error_code {
+pub fn make_error_code_62(mut e: std_future_errc) -> std_error_code {
     return {
         let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_code::constructor_2(
@@ -10528,7 +10479,7 @@ impl std_future_error {
                                     std_error_code::message(
                                         LvalueRef::bind(temporary!(
                                             __tmp_79 =
-                                                Rc::new(RefCell::new(({ make_error_code_73(e,) })))
+                                                Rc::new(RefCell::new(({ make_error_code_62(e,) })))
                                         )),
                                         __tmp_78.as_pointer(),
                                     )
@@ -10550,7 +10501,7 @@ impl std_future_error {
         });
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_future_error::__VTABLE_0));
-        field!(this, code_).write(({ make_error_code_73(e) }));
+        field!(this, code_).write(({ make_error_code_62(e) }));
     }
     pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
         let this = this.const_cast();
@@ -11727,14 +11678,14 @@ impl std_promise_int_ref_ {
 impl std_packaged_task_int__int__int__ {
     pub fn constructor_2_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32, i32) -> i32>>) {
         let f = f.as_pointer();
-        ({ make_shared_38(field_ptr!(this, state_)) });
+        ({ make_shared_69(field_ptr!(this, state_)) });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, state_)));
             }
         });
-        std_unique_ptr_std___cpp2rust_task_int__int__int___std_default_delete_std___cpp2rust_task_int__int__int___::constructor_3_2(field_ptr!(this, task_), ({ let __p = Ptr::alloc(<std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__int_ >::zero_init()); std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__int_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
+        std_unique_ptr_std___cpp2rust_task_int__int__int___std_default_delete_std___cpp2rust_task_int__int__int___::constructor_3_2(field_ptr!(this, task_), ({ let __p = Ptr::alloc(<std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__int_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -11863,14 +11814,14 @@ impl std_packaged_task_int__int__int__ {
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if ({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -11895,7 +11846,7 @@ impl Destructible for std_packaged_task_int__int__int__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -12083,7 +12034,7 @@ impl std___cpp2rust_future_base {
         if this.with(|__s| __s.claimed_) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(
                         __p.clone(),
                         std_future_errc_promise_already_satisfied,
@@ -12166,7 +12117,7 @@ impl std___cpp2rust_future_base {
         if this.with(|__s| __s.retrieved_) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(
                         __p.clone(),
                         std_future_errc_future_already_retrieved,
@@ -12522,7 +12473,7 @@ impl std___cpp2rust_future_state_int_ {
             ({
                 temporary!(
                     __tmp_93 = Rc::new(RefCell::new(
-                        ({ ({ (*f.upgrade().deref()).clone() }).call() }).clone()
+                        ({ ({ (*f.upgrade().deref()).clone() }).call() })
                     ))
                 );
                 std___cpp2rust_future_state_int_::set_1_int(
@@ -13052,14 +13003,14 @@ impl std___cpp2rust_future_void_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.const_cast();
         if ({
-            operator_eq_43(
+            operator_eq_74(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13137,7 +13088,7 @@ impl std___cpp2rust_future_int_ {
     pub fn valid(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return !({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13165,14 +13116,14 @@ impl std___cpp2rust_future_int_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_int_> {
         let this = this.const_cast();
         if ({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13261,14 +13212,14 @@ impl std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_all
     }    fn state ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >{
         let this = this.const_cast();
         if ({
-            operator_eq_45(
+            operator_eq_76(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13377,14 +13328,14 @@ impl std___cpp2rust_future_long_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_long_> {
         let this = this.const_cast();
         if ({
-            operator_eq_46(
+            operator_eq_77(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13481,14 +13432,14 @@ impl std___cpp2rust_future_int_ref_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_int_ref_> {
         let this = this.const_cast();
         if ({
-            operator_eq_47(
+            operator_eq_78(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13569,7 +13520,7 @@ pub struct std___cpp2rust_promise_void_ {
 }
 impl std___cpp2rust_promise_void_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        ({ make_shared_39(field_ptr!(this, state_)) });
+        ({ make_shared_70(field_ptr!(this, state_)) });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -13617,14 +13568,14 @@ impl std___cpp2rust_promise_void_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.as_pointer();
         if ({
-            operator_eq_43(
+            operator_eq_74(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13701,7 +13652,7 @@ impl Destructible for std___cpp2rust_promise_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_43(
+            operator_eq_74(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13731,7 +13682,7 @@ pub struct std___cpp2rust_promise_int_ {
 }
 impl std___cpp2rust_promise_int_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        ({ make_shared_38(field_ptr!(this, state_)) });
+        ({ make_shared_69(field_ptr!(this, state_)) });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -13779,14 +13730,14 @@ impl std___cpp2rust_promise_int_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_int_> {
         let this = this.as_pointer();
         if ({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13819,7 +13770,7 @@ impl Destructible for std___cpp2rust_promise_int_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_44(
+            operator_eq_75(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13849,7 +13800,7 @@ pub struct std___cpp2rust_promise_int_ref_ {
 }
 impl std___cpp2rust_promise_int_ref_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        ({ make_shared_40(field_ptr!(this, state_)) });
+        ({ make_shared_71(field_ptr!(this, state_)) });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -13897,14 +13848,14 @@ impl std___cpp2rust_promise_int_ref_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_int_ref_> {
         let this = this.as_pointer();
         if ({
-            operator_eq_47(
+            operator_eq_78(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
         }) {
             ::libcc2rs::throw(
                 {
-                    let __p = Ptr::alloc(<std_future_error>::zero_init());
+                    let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                     std_future_error::constructor_1(__p.clone(), std_future_errc_no_state);
                     __p
                 },
@@ -13937,7 +13888,7 @@ impl Destructible for std___cpp2rust_promise_int_ref_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_47(
+            operator_eq_78(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -14793,7 +14744,7 @@ impl std___cpp2rust_async_call_int__int__ptr__int___int_ {
             __invoke_22(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_62(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_51(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         });
@@ -14821,7 +14772,7 @@ pub struct std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char
 impl std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_ { pub fn operator_call ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , ) { let this = this.as_pointer(); ( { std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_ :: call_3_0_1 ( LvalueRef::bind(this.clone()) , __return.clone() , <std___cpp2rust_indices_0__1_ >::default() , ) } ) ;
 return ;
 ;
-} fn call_3_0_1 ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this = this.as_pointer(); ( { __invoke_24 ( __return.clone() , RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_64 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( (( { get_65 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
+} fn call_3_0_1 ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this = this.as_pointer(); ( { __invoke_24 ( __return.clone() , RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (( { get_53 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( (( { get_54 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) } ) ).as_pointer() ) , ) } ) ;
 return ;
 ;
 } }
@@ -14918,12 +14869,12 @@ pub fn async_105(
     let _dtor_state = DestroyGuard::new(&state);
     if (({ operator_bitand_97(policy, std_launch_async) }) == std_launch_async) {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >::zero_init()); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__  as ZeroInitialization>::zero_init()); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     } else {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_deferred_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >::zero_init()); std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_deferred_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__  as ZeroInitialization>::zero_init()); std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     }
@@ -14956,12 +14907,12 @@ pub fn async_106(
     let _dtor_state = DestroyGuard::new(&state);
     if (({ operator_bitand_97(policy, std_launch_async) }) == std_launch_async) {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: reset_26_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >::zero_init()); std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: reset_26_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__  as ZeroInitialization>::zero_init()); std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     } else {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: reset_26_class_std___cpp2rust_deferred_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >::zero_init()); std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: reset_26_class_std___cpp2rust_deferred_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__  as ZeroInitialization>::zero_init()); std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     }
@@ -14990,12 +14941,12 @@ pub fn async_107(
     let _dtor_state = DestroyGuard::new(&state);
     if (({ operator_bitand_97(policy, std_launch_async) }) == std_launch_async) {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_long__ :: reset_26_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >::zero_init()); std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_long__ :: reset_26_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___  as ZeroInitialization>::zero_init()); std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     } else {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_long__ :: reset_26_class_std___cpp2rust_deferred_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >::zero_init()); std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_long__ :: reset_26_class_std___cpp2rust_deferred_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___  as ZeroInitialization>::zero_init()); std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     }
@@ -15033,12 +14984,12 @@ pub fn async_108(
     let _dtor_state = DestroyGuard::new(&state);
     if (({ operator_bitand_97(policy, std_launch_async) }) == std_launch_async) {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >::zero_init()); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___  as ZeroInitialization>::zero_init()); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     } else {
         ({
-            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_deferred_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >::zero_init()); std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
+            std_shared_ptr_std___cpp2rust_future_state_int__ :: reset_26_class_std___cpp2rust_deferred_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____void ( LvalueRef::bind(state .as_pointer() ) , { let __p = Ptr::alloc(<std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___  as ZeroInitialization>::zero_init()); std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::constructor_1(__p.clone(), RvalueRef::bind(call .as_pointer() )) ;
 __p } , )
         });
     }
@@ -15481,7 +15432,9 @@ fn main_0() -> i32 {
                     {
                         ::libcc2rs::throw(
                             {
-                                let __p = Ptr::alloc(<std_runtime_error>::zero_init());
+                                let __p = Ptr::alloc(
+                                    <std_runtime_error as ZeroInitialization>::zero_init(),
+                                );
                                 std_runtime_error::constructor_2(
                                     __p.clone(),
                                     Ptr::<i8>::from_string_literal(b"oops"),
@@ -15629,7 +15582,7 @@ fn main_0() -> i32 {
                                             std_future_errc_broken_promise
                                         )
                                     );
-                                    operator_eq_75(
+                                    operator_eq_64(
                                         LvalueRef::bind(
                                             ({
                                                 std_future_error::code(LvalueRef::bind((x).clone()))
@@ -16038,7 +15991,7 @@ pub fn make_exception_ptr_99(object: ParameterObject<std_future_error>) -> Excep
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
             {
-                let __p = Ptr::alloc(<std_future_error>::zero_init());
+                let __p = Ptr::alloc(<std_future_error as ZeroInitialization>::zero_init());
                 std_future_error::constructor_3(__p.clone(), LvalueRef::bind((object).clone()));
                 __p
             },

@@ -11,6 +11,321 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_type_info {
+    name_: *const libc::c_char,
+}
+impl std_type_info {
+    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
+        (&raw mut (*this).name_).write(name);
+    }
+    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const std_type_info);
+        return (*this).name_;
+    }
+    pub unsafe fn before(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+    }
+    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const std_type_info);
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: *const libc::c_char = (*this).name_;
+            'loop_: while (((*c) as i32) != (0)) {
+                'for_body: {
+                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+    }
+    unsafe fn __compare(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> i32 {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        let mut a: *const libc::c_char = (*this).name_;
+        let mut b: *const libc::c_char = (*other).name_;
+        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+    }
+}
+pub unsafe fn __invoke_0(f: RvalueRef<FnPtr<Generic>>) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    {
+        (*f).spec::<fn()>(0).call();
+        return;
+    }
+}
+pub unsafe fn __invoke_1(f: RvalueRef<FnPtr<Generic>>) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    {
+        (*f).spec::<fn()>(0).call();
+        return;
+    }
+}
+pub unsafe fn __invoke_2(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<FnPtr<fn(*mut i32)>>) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let args = (args.as_ptr() as *mut FnPtr<fn(*mut i32)>);
+    {
+        (*f).spec::<fn(LvalueRef<FnPtr<fn(*mut i32)>>)>(0)
+            .call(LvalueRef::bind(args));
+        return;
+    }
+}
+impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub unsafe fn constructor_2_1(
+        this: *mut Self,
+        mut _a0: std___cpp2rust_elements_tag,
+        first: RvalueRef<FnPtr<fn(*mut i32)>>,
+    ) {
+        let first = (first.as_ptr() as *mut FnPtr<fn(*mut i32)>);
+        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        (&raw mut (*this).element).write(first);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
+pub struct std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub element: *mut FnPtr<fn(*mut i32)>,
+}
+impl Upcast<std___cpp2rust_tuple_elements_1_>
+    for std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_
+{
+    unsafe fn upcast(
+        __p: *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
+    ) -> *mut std___cpp2rust_tuple_elements_1_ {
+        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
+    }
+}
+impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>
+    for std___cpp2rust_tuple_elements_1_
+{
+    unsafe fn downcast(
+        __p: *mut std___cpp2rust_tuple_elements_1_,
+    ) -> *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
+        (derived_ptr!(
+            __p,
+            std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
+            __base
+        ) as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_)
+    }
+}
+impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub unsafe fn constructor_5(
+        this: *mut Self,
+        _a0: RvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
+    ) {
+        let _a0 = (_a0.as_ptr()
+            as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_);
+        (&raw mut (*this).__base).write((*_a0).__base);
+        (&raw mut (*this).element).write((*_a0).element);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_tuple_elements_1_ {
+    __empty: u8,
+}
+impl std___cpp2rust_tuple_elements_1_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_tuple_elements_1_ {
+    fn default() -> Self {
+        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_elements_tag {
+    __empty: u8,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_indices__ {
+    __empty: u8,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_indices_0_ {
+    __empty: u8,
+}
+pub unsafe fn __cpp2rust_element_3(
+    elements: LvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
+) -> LvalueRef<FnPtr<fn(*mut i32)>> {
+    let elements = (elements.as_ptr()
+        as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_);
+    return LvalueRef::bind((*elements).element);
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_tuple__ {
+    __empty: u8,
+}
+impl std_tuple__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
+        let this = (this.as_ptr() as *mut std_tuple__);
+        let _a0 = (_a0.as_ptr() as *mut std_tuple__);
+    }
+}
+impl Default for std_tuple__ {
+    fn default() -> Self {
+        unsafe { std_tuple__ { __empty: 0 } }
+    }
+}
+impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub unsafe fn constructor_3_1(this: *mut Self, values: RvalueRef<FnPtr<fn(*mut i32)>>) {
+        let values = (values.as_ptr() as *mut FnPtr<fn(*mut i32)>);
+        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_2_1(
+            &raw mut (*this).__elements,
+            <std___cpp2rust_elements_tag>::default(),
+            RvalueRef::bind(values),
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub __elements: std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
+}
+impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
+    pub unsafe fn constructor_5(
+        this: *mut Self,
+        _a0: RvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
+        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_5(
+            &raw mut (*this).__elements,
+            RvalueRef::bind(&mut (*_a0).__elements),
+        );
+    }
+}
+pub unsafe fn get_4(
+    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
+) -> LvalueRef<FnPtr<fn(*mut i32)>> {
+    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
+    return LvalueRef::bind(
+        ((__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+            as *mut FnPtr<fn(*mut i32)>),
+    );
+}
+pub unsafe fn __cpp2rust_apply_5(
+    f: RvalueRef<FnPtr<Generic>>,
+    t: LvalueRef<std_tuple__>,
+    mut _a2: std___cpp2rust_indices__,
+) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__);
+    __invoke_0(RvalueRef::bind(f));
+    return;
+}
+pub unsafe fn __cpp2rust_apply_6(
+    f: RvalueRef<FnPtr<Generic>>,
+    t: LvalueRef<std_tuple__>,
+    mut _a2: std___cpp2rust_indices__,
+) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__);
+    __invoke_1(RvalueRef::bind(f));
+    return;
+}
+pub unsafe fn __cpp2rust_apply_7(
+    f: RvalueRef<FnPtr<Generic>>,
+    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
+    mut _a2: std___cpp2rust_indices_0_,
+) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
+    __invoke_2(
+        RvalueRef::bind(f),
+        LvalueRef::bind(((get_4(LvalueRef::bind(t))).as_ptr() as *mut FnPtr<fn(*mut i32)>)),
+    );
+    return;
+}
+pub unsafe fn apply_8(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__);
+    __cpp2rust_apply_5(
+        RvalueRef::bind(f),
+        LvalueRef::bind(t),
+        <std___cpp2rust_indices__>::default(),
+    );
+    return;
+}
+pub unsafe fn apply_9(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__);
+    __cpp2rust_apply_6(
+        RvalueRef::bind(f),
+        LvalueRef::bind(t),
+        <std___cpp2rust_indices__>::default(),
+    );
+    return;
+}
+pub unsafe fn apply_10(
+    f: RvalueRef<FnPtr<Generic>>,
+    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
+) {
+    let f = (f.as_ptr() as *mut FnPtr<Generic>);
+    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
+    __cpp2rust_apply_7(
+        RvalueRef::bind(f),
+        LvalueRef::bind(t),
+        <std___cpp2rust_indices_0_>::default(),
+    );
+    return;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
     __empty: u8,
@@ -117,92 +432,6 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
-    }
-}
-pub unsafe fn __invoke_0(f: RvalueRef<FnPtr<Generic>>) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    {
-        (*f).spec::<fn()>(0).call();
-        return;
-    }
-}
-pub unsafe fn __invoke_1(f: RvalueRef<FnPtr<Generic>>) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    {
-        (*f).spec::<fn()>(0).call();
-        return;
-    }
-}
-pub unsafe fn __invoke_2(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<FnPtr<fn(*mut i32)>>) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *mut FnPtr<fn(*mut i32)>);
-    {
-        (*f).spec::<fn(LvalueRef<FnPtr<fn(*mut i32)>>)>(0)
-            .call(LvalueRef::bind(args));
-        return;
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std_type_info {
-    name_: *const libc::c_char,
-}
-impl std_type_info {
-    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
-        (&raw mut (*this).name_).write(name);
-    }
-    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_type_info);
-        return (*this).name_;
-    }
-    pub unsafe fn before(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
-    }
-    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_type_info);
-        let mut hash: usize = (14695981039346656037_u64 as usize);
-        {
-            let mut c: *const libc::c_char = (*this).name_;
-            'loop_: while (((*c) as i32) != (0)) {
-                'for_body: {
-                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
-                }
-                c.prefix_inc();
-            }
-        }
-        return hash;
-    }
-    pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
-    }
-    unsafe fn __compare(
-        this: LvalueRef<Const<Self>>,
-        other: LvalueRef<Const<std_type_info>>,
-    ) -> i32 {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        let mut a: *const libc::c_char = (*this).name_;
-        let mut b: *const libc::c_char = (*other).name_;
-        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
-            a.prefix_inc();
-            b.prefix_inc();
-        }
-        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
     }
 }
 impl std_shared_ptr_int_ {
@@ -623,7 +852,7 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
         return if std_type_info::operator_eq(
             LvalueRef::bind(&raw const (*type_)),
             LvalueRef::bind(
-                ((type_info_of_3(c"Z4mainE3$_0".as_ptr())).as_ptr() as *const std_type_info),
+                ((type_info_of_11(c"Z4mainE3$_0".as_ptr())).as_ptr() as *const std_type_info),
             ),
         ) {
             ((&mut (*this).deleter_) as *mut _ as *mut ::libc::c_void)
@@ -665,235 +894,6 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
     }
 }
 impl std_shared_ptr_int_ {}
-impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub unsafe fn constructor_2_1(
-        this: *mut Self,
-        mut _a0: std___cpp2rust_elements_tag,
-        first: RvalueRef<FnPtr<fn(*mut i32)>>,
-    ) {
-        let first = (first.as_ptr() as *mut FnPtr<fn(*mut i32)>);
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
-        (&raw mut (*this).element).write(first);
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
-pub struct std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
-    pub element: *mut FnPtr<fn(*mut i32)>,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_>
-    for std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>
-    for std___cpp2rust_tuple_elements_1_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_)
-    }
-}
-impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub unsafe fn constructor_5(
-        this: *mut Self,
-        _a0: RvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
-    ) {
-        let _a0 = (_a0.as_ptr()
-            as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_);
-        (&raw mut (*this).__base).write((*_a0).__base);
-        (&raw mut (*this).element).write((*_a0).element);
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
-}
-impl std___cpp2rust_tuple_elements_1_ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for std___cpp2rust_tuple_elements_1_ {
-    fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std___cpp2rust_indices__ {
-    __empty: u8,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std___cpp2rust_indices_0_ {
-    __empty: u8,
-}
-pub unsafe fn __cpp2rust_element_4(
-    elements: LvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
-) -> LvalueRef<FnPtr<fn(*mut i32)>> {
-    let elements = (elements.as_ptr()
-        as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_);
-    return LvalueRef::bind((*elements).element);
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std_tuple__ {
-    __empty: u8,
-}
-impl std_tuple__ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-    pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
-        let this = (this.as_ptr() as *mut std_tuple__);
-        let _a0 = (_a0.as_ptr() as *mut std_tuple__);
-    }
-}
-impl Default for std_tuple__ {
-    fn default() -> Self {
-        unsafe { std_tuple__ { __empty: 0 } }
-    }
-}
-impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub unsafe fn constructor_3_1(this: *mut Self, values: RvalueRef<FnPtr<fn(*mut i32)>>) {
-        let values = (values.as_ptr() as *mut FnPtr<fn(*mut i32)>);
-        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_2_1(
-            &raw mut (*this).__elements,
-            <std___cpp2rust_elements_tag>::default(),
-            RvalueRef::bind(values),
-        );
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub __elements: std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
-}
-impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub unsafe fn constructor_5(
-        this: *mut Self,
-        _a0: RvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
-    ) {
-        let _a0 = (_a0.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
-        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_5(
-            &raw mut (*this).__elements,
-            RvalueRef::bind(&mut (*_a0).__elements),
-        );
-    }
-}
-pub unsafe fn get_5(
-    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
-) -> LvalueRef<FnPtr<fn(*mut i32)>> {
-    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
-    return LvalueRef::bind(
-        ((__cpp2rust_element_4(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
-            as *mut FnPtr<fn(*mut i32)>),
-    );
-}
-pub unsafe fn __cpp2rust_apply_6(
-    f: RvalueRef<FnPtr<Generic>>,
-    t: LvalueRef<std_tuple__>,
-    mut _a2: std___cpp2rust_indices__,
-) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__);
-    __invoke_0(RvalueRef::bind(f));
-    return;
-}
-pub unsafe fn __cpp2rust_apply_7(
-    f: RvalueRef<FnPtr<Generic>>,
-    t: LvalueRef<std_tuple__>,
-    mut _a2: std___cpp2rust_indices__,
-) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__);
-    __invoke_1(RvalueRef::bind(f));
-    return;
-}
-pub unsafe fn __cpp2rust_apply_8(
-    f: RvalueRef<FnPtr<Generic>>,
-    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
-    mut _a2: std___cpp2rust_indices_0_,
-) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
-    __invoke_2(
-        RvalueRef::bind(f),
-        LvalueRef::bind(((get_5(LvalueRef::bind(t))).as_ptr() as *mut FnPtr<fn(*mut i32)>)),
-    );
-    return;
-}
-pub unsafe fn apply_9(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__);
-    __cpp2rust_apply_6(
-        RvalueRef::bind(f),
-        LvalueRef::bind(t),
-        <std___cpp2rust_indices__>::default(),
-    );
-    return;
-}
-pub unsafe fn apply_10(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__);
-    __cpp2rust_apply_7(
-        RvalueRef::bind(f),
-        LvalueRef::bind(t),
-        <std___cpp2rust_indices__>::default(),
-    );
-    return;
-}
-pub unsafe fn apply_11(
-    f: RvalueRef<FnPtr<Generic>>,
-    t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
-) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
-    __cpp2rust_apply_8(
-        RvalueRef::bind(f),
-        LvalueRef::bind(t),
-        <std___cpp2rust_indices_0_>::default(),
-    );
-    return;
-}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ {
@@ -948,7 +948,7 @@ impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int__
                         )
                     );
                     let _t: *mut std_tuple__ = &mut (*this).args_;
-                    apply_9(RvalueRef::bind(&mut __tmp_2), LvalueRef::bind(_t))
+                    apply_8(RvalueRef::bind(&mut __tmp_2), LvalueRef::bind(_t))
                 })
             };
         }
@@ -1015,7 +1015,7 @@ impl Destructible
                     );
                     let _t: *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ =
                         &mut (*this).args_;
-                    apply_11(RvalueRef::bind(&mut __tmp_3), LvalueRef::bind(_t))
+                    apply_10(RvalueRef::bind(&mut __tmp_3), LvalueRef::bind(_t))
                 })
             };
         }
@@ -1101,7 +1101,7 @@ impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int
                         )
                     );
                     let _t: *mut std_tuple__ = &mut (*this).args_;
-                    apply_10(RvalueRef::bind(&mut __tmp_4), LvalueRef::bind(_t))
+                    apply_9(RvalueRef::bind(&mut __tmp_4), LvalueRef::bind(_t))
                 })
             };
         }
@@ -1222,7 +1222,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
     );
     0
 }
-pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_11(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }

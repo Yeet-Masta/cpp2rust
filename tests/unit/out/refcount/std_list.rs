@@ -1298,7 +1298,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                 this.with(|__s| __s.end_.clone())
                     .with(|__s| __s.next.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_int_::constructor_1_2(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -1317,7 +1319,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                 LvalueRef::bind(this.clone()),
                 this.with(|__s| __s.end_.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_int_::constructor_1_2(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -1351,7 +1355,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                 LvalueRef::bind(this.clone()),
                 (position.__link_).clone(),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_int_::constructor_1_2(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -1379,7 +1385,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                         LvalueRef::bind(this.clone()),
                         (position.__link_).clone(),
                         ({
-                            let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                            let __p = Ptr::alloc(
+                                <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                            );
                             std___cpp2rust_list_node_int_::constructor_1_1(
                                 __p.clone(),
                                 LvalueRef::bind((value).clone()),
@@ -1899,7 +1907,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                 LvalueRef::bind(this.clone()),
                 this.with(|__s| __s.end_.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_int_::constructor_1_3(__p.clone());
                     __p
                 })
@@ -1926,7 +1936,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                     LvalueRef::bind(this.clone()),
                     (position.__link_).clone(),
                     ({
-                        let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                        let __p = Ptr::alloc(
+                            <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                        );
                         std___cpp2rust_list_node_int_::constructor_1_1(
                             __p.clone(),
                             LvalueRef::bind((first).clone()),
@@ -1970,7 +1982,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std_list_int__std_allocat
                     LvalueRef::bind(this.clone()),
                     (position.__link_).clone(),
                     ({
-                        let __p = Ptr::alloc(<std___cpp2rust_list_node_int_>::zero_init());
+                        let __p = Ptr::alloc(
+                            <std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init(),
+                        );
                         std___cpp2rust_list_node_int_::constructor_1_1(
                             __p.clone(),
                             LvalueRef::bind(
@@ -2723,7 +2737,9 @@ impl std_list_T__std_allocator_T__ {
                 this.with(|__s| __s.end_.clone())
                     .with(|__s| __s.next.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_T_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_T_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_T_::constructor_1_2(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -2742,7 +2758,9 @@ impl std_list_T__std_allocator_T__ {
                 LvalueRef::bind(this.clone()),
                 this.with(|__s| __s.end_.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_T_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_T_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_T_::constructor_1_2(
                         __p.clone(),
                         RvalueRef::bind((value).clone()),
@@ -2846,7 +2864,9 @@ impl std_list_T__std_allocator_T__ {
                 LvalueRef::bind(this.clone()),
                 this.with(|__s| __s.end_.clone()),
                 ({
-                    let __p = Ptr::alloc(<std___cpp2rust_list_node_T_>::zero_init());
+                    let __p = Ptr::alloc(
+                        <std___cpp2rust_list_node_T_ as ZeroInitialization>::zero_init(),
+                    );
                     std___cpp2rust_list_node_T_::constructor_1_1(
                         __p.clone(),
                         RvalueRef::bind((args).clone()),
@@ -3121,21 +3141,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
             position.__link_.with(|__s| __s.previous.clone());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             ({
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::__link(
-                    LvalueRef::bind(this.clone()),
-                    (position.__link_).clone(),
-                    ({
-                        let __p = Ptr::alloc(
-                            <std___cpp2rust_list_node_std_basic_string_char__>::zero_init(),
-                        );
-                        std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(
-                            __p.clone(),
-                            LvalueRef::bind((first).clone()),
-                        );
-                        __p
-                    })
-                    .map_non_null(|__p| field_ptr!(__p, __base)),
-                )
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: __link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(__p.clone(), LvalueRef::bind((first ).clone() )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             });
             first.prefix_inc();
         }
@@ -3345,7 +3352,7 @@ pub struct std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_
 }
 impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, end_).write(Ptr::alloc( <std___cpp2rust_list_link >::default() ) ); field!(this, size_).write(0_usize ); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __reset ( LvalueRef::bind(this.clone()) , ) } ) ;
 } pub fn back_35 ( this: LvalueRef<Self> , ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!((this .with(|__s| __s . end_ .clone()) .with(|__s| __s . previous .clone()) ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___>(offset_of_field!(std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___, __base))) , value) ) ;
-} pub fn push_back_42 ( this: LvalueRef<Self> , value: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) { let this = this.as_pointer(); let value = value.as_pointer(); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __link ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . end_ .clone()) , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ >::zero_init()); std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___::constructor_1_1(__p.clone(), RvalueRef::bind((value ).clone() )) ;
+} pub fn push_back_42 ( this: LvalueRef<Self> , value: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) { let this = this.as_pointer(); let value = value.as_pointer(); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __link ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . end_ .clone()) , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___::constructor_1_1(__p.clone(), RvalueRef::bind((value ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
 } pub fn clear ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); let mut link : Ptr< std___cpp2rust_list_link > = this .with(|__s| __s . end_ .clone()) .with(|__s| __s . next .clone()) ;
 ;

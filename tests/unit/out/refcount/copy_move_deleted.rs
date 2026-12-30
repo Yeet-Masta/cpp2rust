@@ -158,7 +158,8 @@ fn main_0() -> i32 {
     });
     object!(d, Container::constructor_3(RvalueRef::bind(c.as_pointer())));
     assert!(
-        ((({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
+        (({ (*d.borrow()).inner.v } == 6)
+            && ({ (*d.borrow()).tag } == 7)
             && ({ (*c.borrow()).inner.v } == 0))
     );
     object!(h, VecHolder::constructor_1());

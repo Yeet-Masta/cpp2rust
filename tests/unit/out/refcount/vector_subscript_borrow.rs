@@ -117,8 +117,8 @@ fn main_0() -> i32 {
     };
     (items).element((2_usize)).with_mut(|__v| __v.postfix_inc());
     assert!(
-        (((((items).element((0_usize)).read()) == 0_u32)
-            && (((items).element((1_usize)).read()) == 7_u32))
+        ((((items).element((0_usize)).read()) == 0_u32)
+            && (((items).element((1_usize)).read()) == 7_u32)
             && (((items).element((2_usize)).read()) == 5_u32))
     );
     {

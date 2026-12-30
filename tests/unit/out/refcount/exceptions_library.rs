@@ -782,7 +782,7 @@ impl std___any_holder_int_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
             std___any_holder_int_::constructor_1_2(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -958,7 +958,7 @@ impl std___any_holder_char_ {
     pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___any_value> {
         let this = this.const_cast();
         return ({
-            let __p = Ptr::alloc(<std___any_holder_char_>::zero_init());
+            let __p = Ptr::alloc(<std___any_holder_char_ as ZeroInitialization>::zero_init());
             std___any_holder_char_::constructor_1_1(
                 __p.clone(),
                 <std___any_construct>::default(),
@@ -1011,7 +1011,7 @@ impl std_any {
         let value = value.as_pointer();
         field!(this, value_).write(
             ({
-                let __p = Ptr::alloc(<std___any_holder_int_>::zero_init());
+                let __p = Ptr::alloc(<std___any_holder_int_ as ZeroInitialization>::zero_init());
                 std___any_holder_int_::constructor_1_1(
                     __p.clone(),
                     <std___any_construct>::default(),
@@ -2739,7 +2739,7 @@ let mut last : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .c
 { let mut link : Ptr< std___cpp2rust_hash_link > = other.with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_hash_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_hash_node_std_pair_const_int__int__, __base))) , value) )) ;
+'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_hash_node_std_pair_const_int__int__, __base))) , value) )) ;
 __p } ;
 ;
 ;
@@ -3347,7 +3347,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_int__int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -3446,7 +3446,7 @@ link = (left ).clone() ;
 } } fn __copy ( mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__, __base))) , value) )) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = ({ let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__  as ZeroInitialization>::zero_init()); std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__::constructor_1_1(__p.clone(), LvalueRef::bind(field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__, __base))) , value) )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
@@ -5277,7 +5277,7 @@ fn main_0() -> i32 {
             FnPtr::<fn()>::new(|| {
                 ::libcc2rs::throw(
                     {
-                        let __p = Ptr::alloc(<std_bad_alloc>::zero_init());
+                        let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
                         std_bad_alloc::constructor_1(__p.clone());
                         __p
                     },
@@ -5409,7 +5409,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_57>::zero_init());
+        let __p = Ptr::alloc(<Node_57 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
             (field_ptr!(__p.clone(), next)).write((*first_58.with(Value::clone).borrow()).clone());
@@ -5443,7 +5443,7 @@ pub fn dynamic_cast_or_throw_55(object: LvalueRef<B>) -> LvalueRef<D> {
 pub fn throwing___throw_invalid_argument_61(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_invalid_argument>::zero_init());
+            let __p = Ptr::alloc(<std_invalid_argument as ZeroInitialization>::zero_init());
             std_invalid_argument::constructor_2(__p.clone(), (what).clone());
             __p
         },
@@ -5462,7 +5462,7 @@ pub fn throwing___throw_invalid_argument_61(mut what: Ptr<i8>) {
 pub fn throwing___throw_length_error_62(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_length_error>::zero_init());
+            let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
             std_length_error::constructor_2(__p.clone(), (what).clone());
             __p
         },
@@ -5481,7 +5481,7 @@ pub fn throwing___throw_length_error_62(mut what: Ptr<i8>) {
 pub fn throwing___throw_out_of_range_8(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_out_of_range>::zero_init());
+            let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
             std_out_of_range::constructor_2(__p.clone(), (what).clone());
             __p
         },
@@ -5500,7 +5500,7 @@ pub fn throwing___throw_out_of_range_8(mut what: Ptr<i8>) {
 pub fn throwing___throw_bad_cast_60() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_cast>::zero_init());
+            let __p = Ptr::alloc(<std_bad_cast as ZeroInitialization>::zero_init());
             std_bad_cast::constructor_1(__p.clone());
             __p
         },
@@ -5516,7 +5516,7 @@ pub fn throwing___throw_bad_cast_60() {
 pub fn throwing___throw_bad_typeid_59() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_typeid>::zero_init());
+            let __p = Ptr::alloc(<std_bad_typeid as ZeroInitialization>::zero_init());
             std_bad_typeid::constructor_1(__p.clone());
             __p
         },
@@ -5532,7 +5532,7 @@ pub fn throwing___throw_bad_typeid_59() {
 pub fn throwing___throw_bad_function_call_4() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_function_call>::zero_init());
+            let __p = Ptr::alloc(<std_bad_function_call as ZeroInitialization>::zero_init());
             std_bad_function_call::constructor_1(__p.clone());
             __p
         },
@@ -5548,7 +5548,7 @@ pub fn throwing___throw_bad_function_call_4() {
 pub fn throwing___throw_bad_optional_access_12() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_optional_access>::zero_init());
+            let __p = Ptr::alloc(<std_bad_optional_access as ZeroInitialization>::zero_init());
             std_bad_optional_access::constructor_1(__p.clone());
             __p
         },
@@ -5564,7 +5564,7 @@ pub fn throwing___throw_bad_optional_access_12() {
 pub fn throwing___throw_bad_variant_access_18() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_variant_access>::zero_init());
+            let __p = Ptr::alloc(<std_bad_variant_access as ZeroInitialization>::zero_init());
             std_bad_variant_access::constructor_1(__p.clone());
             __p
         },
@@ -5580,7 +5580,7 @@ pub fn throwing___throw_bad_variant_access_18() {
 pub fn throwing___throw_bad_any_cast_3() {
     ::libcc2rs::throw(
         {
-            let __p = Ptr::alloc(<std_bad_any_cast>::zero_init());
+            let __p = Ptr::alloc(<std_bad_any_cast as ZeroInitialization>::zero_init());
             std_bad_any_cast::constructor_1(__p.clone());
             __p
         },

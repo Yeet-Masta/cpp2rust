@@ -137,7 +137,8 @@ pub unsafe fn test_6() {
     });
     assert!((((u).data()) != (p)));
     assert!(
-        (((((u).size()) == (2_usize)) && ((*(u).element((0_usize))) == (1)))
+        ((((u).size()) == (2_usize))
+            && ((*(u).element((0_usize))) == (1))
             && ((*(u).element((1_usize))) == (2)))
     );
     assert!(

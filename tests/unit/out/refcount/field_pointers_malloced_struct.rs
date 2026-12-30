@@ -72,8 +72,7 @@ fn main_0() -> i32 {
         field!(s, a).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        (((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13))
-            && (s.with(|__s| __s.c) == 99))
+        ((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13) && (s.with(|__s| __s.c) == 99))
     );
     libcc2rs::c_free(((s).to_any()));
     return 0;

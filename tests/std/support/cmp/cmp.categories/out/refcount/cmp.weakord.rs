@@ -95,15 +95,15 @@ pub fn test_2() {
         (*libcc2rs::weak_ordering_greater().upgrade().deref()),
     ));
     assert!(
-        (((((libcc2rs::is_lt(({ (*less.borrow()) })))
-            && (libcc2rs::is_lteq(({ (*less.borrow()) }))))
-            && (!(libcc2rs::is_eq(({ (*less.borrow()) })))))
-            && (!(libcc2rs::is_gt(({ (*less.borrow()) })))))
+        ((libcc2rs::is_lt(({ (*less.borrow()) })))
+            && (libcc2rs::is_lteq(({ (*less.borrow()) })))
+            && (!(libcc2rs::is_eq(({ (*less.borrow()) }))))
+            && (!(libcc2rs::is_gt(({ (*less.borrow()) }))))
             && (!(libcc2rs::is_gteq(({ (*less.borrow()) })))))
     );
     assert!(
-        (((libcc2rs::is_eq(({ (*equivalent.borrow()) })))
-            && (libcc2rs::is_lteq(({ (*equivalent.borrow()) }))))
+        ((libcc2rs::is_eq(({ (*equivalent.borrow()) })))
+            && (libcc2rs::is_lteq(({ (*equivalent.borrow()) })))
             && (libcc2rs::is_gteq(({ (*equivalent.borrow()) }))))
     );
     assert!(
@@ -111,9 +111,9 @@ pub fn test_2() {
             && (!(libcc2rs::is_gt(({ (*equivalent.borrow()) })))))
     );
     assert!(
-        ((((libcc2rs::is_gt(({ (*greater.borrow()) })))
-            && (libcc2rs::is_gteq(({ (*greater.borrow()) }))))
-            && (!(libcc2rs::is_eq(({ (*greater.borrow()) })))))
+        ((libcc2rs::is_gt(({ (*greater.borrow()) })))
+            && (libcc2rs::is_gteq(({ (*greater.borrow()) })))
+            && (!(libcc2rs::is_eq(({ (*greater.borrow()) }))))
             && (!(libcc2rs::is_lt(({ (*greater.borrow()) })))))
     );
     assert!((!(libcc2rs::is_eq(({ (*greater.borrow()) })))));

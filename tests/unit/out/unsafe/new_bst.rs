@@ -72,11 +72,11 @@ unsafe fn main_0() -> i32 {
     root = insert_1(root, 2);
     root = insert_1(root, 3);
     root = insert_1(root, 4);
-    let mut out: bool = (((((((*find_0(root, 0)).value) == (0))
-        && (((*find_0(root, 1)).value) == (1)))
-        && (((*find_0(root, 2)).value) == (2)))
-        && (((*find_0(root, 3)).value) == (3)))
-        && (((*find_0(root, 4)).value) == (4)))
+    let mut out: bool = (((*find_0(root, 0)).value) == (0))
+        && (((*find_0(root, 1)).value) == (1))
+        && (((*find_0(root, 2)).value) == (2))
+        && (((*find_0(root, 3)).value) == (3))
+        && (((*find_0(root, 4)).value) == (4))
         && ((find_0(root, 5)).is_null());
     del_2(root);
     assert!((out));

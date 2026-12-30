@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = bytes.as_pointer();
     let mut buf: Ptr<CxxVector<i32>> = {
-        let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
+        let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
         CxxVector::construct(
             (__p.clone()),
             (
