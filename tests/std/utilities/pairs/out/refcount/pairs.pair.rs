@@ -189,33 +189,34 @@ pub fn operator_eq_0(
     });
 }
 pub fn test_1() {
-    let source: Value<(
-        Value<std_unique_ptr_int__std_default_delete_int__>,
-        Value<i32>,
-    )> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    object!(
+        source,
         (
-            Rc::new(RefCell::new(
-                ({
-                    let __v: Value<std_unique_ptr_int__std_default_delete_int__> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_unique_ptr_int__std_default_delete_int__::constructor_6(
-                        __v.as_pointer(),
-                        RvalueRef::bind(temporary!(
-                            __tmp_0,
-                            std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
-                                __tmp_0.as_pointer(),
-                                Ptr::alloc(1)
-                            )
-                        )),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            )),
-            Rc::new(RefCell::new((2))),
-        )
-    }));
-    let _dtor_source = DestroyGuard::new(&source);
+            (
+                Value<std_unique_ptr_int__std_default_delete_int__>,
+                Value<i32>
+            )
+        ),
+        |source| {
+            temporary!(__tmp_0: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_0,
+                    std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                        __tmp_0.as_pointer(),
+                        Ptr::alloc(1)
+                    )
+                );
+                temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
+                pair_construct_2(
+                    source.clone(),
+                    RvalueRef::bind(__tmp_0.as_pointer()),
+                    RvalueRef::bind(__tmp_1.as_pointer()),
+                )
+            })
+        }
+    );
     object!(
         target,
         (
@@ -247,29 +248,31 @@ pub fn test_1() {
     );
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
-pub fn test_2() {
+pub fn test_3() {
     object!(
         owner,
         std_unique_ptr_int__std_default_delete_int__::constructor_3_2(Ptr::alloc(3))
     );
-    let moved: Value<(
-        Value<std_unique_ptr_int__std_default_delete_int__>,
-        Value<i32>,
-    )> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
+    object!(
+        moved,
+        (
+            (
+                Value<std_unique_ptr_int__std_default_delete_int__>,
+                Value<i32>
+            )
+        ),
+        |moved| {
+            temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                let __v: Value<std_unique_ptr_int__std_default_delete_int__> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_unique_ptr_int__std_default_delete_int__::constructor_6(
-                    __v.as_pointer(),
+                temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
+                pair_construct_2(
+                    moved.clone(),
                     RvalueRef::bind(owner.as_pointer()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }),
-        )),
-        Rc::new(RefCell::new((1))),
-    )));
-    let _dtor_moved = DestroyGuard::new(&moved);
+                    RvalueRef::bind(__tmp_2.as_pointer()),
+                )
+            })
+        }
+    );
     assert!(
         (({
             std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(owner.as_pointer()))
@@ -337,34 +340,35 @@ pub fn test_2() {
     );
     assert!(({ (((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32)) }));
 }
-pub fn test_3() {
-    let source: Value<(
-        Value<i32>,
-        Value<std_unique_ptr_int__std_default_delete_int__>,
-    )> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+pub fn test_4() {
+    object!(
+        source,
         (
-            Rc::new(RefCell::new((0))),
-            Rc::new(RefCell::new(
-                ({
-                    let __v: Value<std_unique_ptr_int__std_default_delete_int__> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_unique_ptr_int__std_default_delete_int__::constructor_6(
-                        __v.as_pointer(),
-                        RvalueRef::bind(temporary!(
-                            __tmp_1,
-                            std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
-                                __tmp_1.as_pointer(),
-                                Ptr::alloc(81)
-                            )
-                        )),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            )),
-        )
-    }));
-    let _dtor_source = DestroyGuard::new(&source);
+            (
+                Value<i32>,
+                Value<std_unique_ptr_int__std_default_delete_int__>
+            )
+        ),
+        |source| {
+            temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
+                temporary!(
+                    __tmp_4,
+                    std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                        __tmp_4.as_pointer(),
+                        Ptr::alloc(81)
+                    )
+                );
+                pair_construct_5(
+                    source.clone(),
+                    RvalueRef::bind(__tmp_3.as_pointer()),
+                    RvalueRef::bind(__tmp_4.as_pointer()),
+                )
+            })
+        }
+    );
     let mut original: Ptr<i32> = ({
         std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind({
             (*source.borrow()).1.as_pointer()
@@ -412,34 +416,35 @@ pub fn test_3() {
         .is_null())
     );
 }
-pub fn test_4() {
-    let source: Value<(
-        Value<i32>,
-        Value<std_unique_ptr_int__std_default_delete_int__>,
-    )> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+pub fn test_6() {
+    object!(
+        source,
         (
-            Rc::new(RefCell::new((4))),
-            Rc::new(RefCell::new(
-                ({
-                    let __v: Value<std_unique_ptr_int__std_default_delete_int__> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_unique_ptr_int__std_default_delete_int__::constructor_6(
-                        __v.as_pointer(),
-                        RvalueRef::bind(temporary!(
-                            __tmp_2,
-                            std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
-                                __tmp_2.as_pointer(),
-                                Ptr::alloc(9)
-                            )
-                        )),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            )),
-        )
-    }));
-    let _dtor_source = DestroyGuard::new(&source);
+            (
+                Value<i32>,
+                Value<std_unique_ptr_int__std_default_delete_int__>
+            )
+        ),
+        |source| {
+            temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_6: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(__tmp_5 = Rc::new(RefCell::new(4)));
+                temporary!(
+                    __tmp_6,
+                    std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                        __tmp_6.as_pointer(),
+                        Ptr::alloc(9)
+                    )
+                );
+                pair_construct_5(
+                    source.clone(),
+                    RvalueRef::bind(__tmp_5.as_pointer()),
+                    RvalueRef::bind(__tmp_6.as_pointer()),
+                )
+            })
+        }
+    );
     let mut original: Ptr<i32> = ({
         std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind({
             (*source.borrow()).1.as_pointer()
@@ -489,7 +494,7 @@ pub fn test_4() {
         .is_null())
     );
 }
-pub fn test_5() {
+pub fn test_7() {
     let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((1))),
         Rc::new(RefCell::new((2))),
@@ -577,7 +582,7 @@ pub fn test_5() {
     ));
     assert!((ordered));
 }
-pub fn test_6() {
+pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -616,7 +621,7 @@ pub fn test_6() {
     assert!(({ ((*u.borrow()) == 1) }));
     assert!(({ ({ (*(*at_u.borrow()).0.borrow()).clone() } == { (v.as_pointer()) }) }));
 }
-pub fn test_7() {
+pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -636,7 +641,7 @@ pub fn test_7() {
     assert!(({ ((*y.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
 }
-pub fn test_8() {
+pub fn test_10() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     let y: Value<i32> = Rc::new(RefCell::new(4));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -661,7 +666,7 @@ pub fn test_8() {
         ))
     );
 }
-pub fn test_9() {
+pub fn test_11() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
@@ -674,7 +679,7 @@ pub fn test_9() {
     ({ (*to_x.borrow()).get_value::<1>().as_pointer() }).write(3);
     assert!(({ ((*(*to_x.borrow()).1.borrow()) == 3) }));
 }
-pub fn test_10() {
+pub fn test_12() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let read_only: Value<(Value<LvalueRef<Const<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue_const())),
@@ -686,7 +691,7 @@ pub fn test_10() {
         ({ ({ ((*read_only.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) })
     );
 }
-pub fn test_11() {
+pub fn test_13() {
     let x: Value<i32> = Rc::new(RefCell::new(2));
     let owned: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_rvalue())),
@@ -721,17 +726,55 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     ({ test_1() });
-    ({ test_2() });
     ({ test_3() });
     ({ test_4() });
-    ({ test_5() });
     ({ test_6() });
     ({ test_7() });
     ({ test_8() });
     ({ test_9() });
     ({ test_10() });
     ({ test_11() });
+    ({ test_12() });
+    ({ test_13() });
     return 0;
+}
+pub fn pair_construct_2(
+    __return: Ptr<(
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+        Value<i32>,
+    )>,
+    first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    second: RvalueRef<i32>,
+) {
+    let first = first.as_pointer();
+    let second = second.as_pointer();
+    {
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            (__return.clone()).with(|__p| __p.0.as_pointer()),
+            RvalueRef::bind((first).clone()),
+        );
+        ((__return.clone()).with(|__p| __p.1.as_pointer())).write((second.read()));
+    };
+    return;
+}
+pub fn pair_construct_5(
+    __return: Ptr<(
+        Value<i32>,
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+    )>,
+    first: RvalueRef<i32>,
+    second: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+) {
+    let first = first.as_pointer();
+    let second = second.as_pointer();
+    {
+        ((__return.clone()).with(|__p| __p.0.as_pointer())).write((first.read()));
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            (__return.clone()).with(|__p| __p.1.as_pointer()),
+            RvalueRef::bind((second).clone()),
+        );
+    };
+    return;
 }
 impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_int__std_default_delete_int__ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

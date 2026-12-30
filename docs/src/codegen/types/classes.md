@@ -147,9 +147,38 @@ pointer that may be null, that is a part of a class, a template argument, the
 operand of `delete`, `dynamic_cast` or `typeid`, or that is cast to a derived
 class, requires a vtable.
 
-> [!WARNING]
->
-> Virtual base classes are not supported.
+## Virtual bases
+
+All the bases of an object with the same virtual base share one object of it. A
+Rust struct has the same layout whether it is a base or a complete object, so
+each class has, for each of its virtual bases, storage and a pointer:
+
+```cpp
+struct A { int a; };
+struct B : virtual A { int b; };
+struct C : virtual A { int c; };
+struct D : B, C {};
+```
+
+```rust
+pub struct B {
+    pub __vbase_ptr: *mut A,
+    pub __vbase: VirtualBase<A>,
+    pub b: i32,
+}
+```
+
+A complete `B` uses its own storage. In a `D`, the pointers of `B` and `C` are
+to the `A` in the storage of `D`, and the storage of `B` and `C` isn't used. A
+conversion to the virtual base reads the pointer (`virtual_base_ptr!`).
+
+A constructor has two functions: `constructor_1` constructs a complete object,
+and `constructor_1_base` a base of another, whose virtual bases are constructed
+already. `VirtualBase` also has the pointer to the object that has the vtable of
+the base, which `area_virtual` finds the overrider with.
+
+The size of a class with virtual bases is hence larger than in C++, and its
+bytes can't be read in the refcount model.
 
 ## Templates
 

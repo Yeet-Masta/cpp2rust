@@ -325,7 +325,18 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
         return syn::Error::new_spanned(input, "memberwise derives need a struct")
             .to_compile_error();
     };
-    let members: Vec<_> = data.fields.members().collect();
+    let members: Vec<_> = data
+        .fields
+        .members()
+        .zip(&data.fields)
+        .filter(|(_, field)| {
+            !field
+                .attrs
+                .iter()
+                .any(|attr| attr.path().is_ident("not_assigned"))
+        })
+        .map(|(member, _)| member)
+        .collect();
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";

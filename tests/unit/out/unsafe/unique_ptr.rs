@@ -542,7 +542,7 @@ pub struct std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_
 {
     pub pointer_: *mut Vec<libc::c_char>,
 }
-impl std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ { pub unsafe fn constructor_2 ( this: *mut Self , mut p: *mut Vec<libc::c_char> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut Vec<libc::c_char> , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ ); let mut deleter : std_default_delete_std_basic_string_char_arrarr_ = <std_default_delete_std_basic_string_char_arrarr_ >::default() ;
+impl std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ { pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Vec<libc::c_char> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut Vec<libc::c_char> , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ ); let mut deleter : std_default_delete_std_basic_string_char_arrarr_ = <std_default_delete_std_basic_string_char_arrarr_ >::default() ;
 ;
 ;
 std_default_delete_std_basic_string_char_arrarr_ :: operator_call_3_class_std_basic_string_char_ ( LvalueRef::bind(&raw const deleter ) , p , ) ;

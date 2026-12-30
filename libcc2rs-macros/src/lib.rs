@@ -352,14 +352,14 @@ pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
 //
 // Implements the C++ defaulted copy and move assignments of S that are named by
 // the memberwise attribute (copy_assign, move_assign), which assign each field,
-// in declaration order.
+// in declaration order, except for those with the attribute not_assigned.
 
-#[proc_macro_derive(Memberwise, attributes(memberwise))]
+#[proc_macro_derive(Memberwise, attributes(memberwise, not_assigned))]
 pub fn derive_memberwise(input: TokenStream) -> TokenStream {
     constructor::expand_memberwise(input, false)
 }
 
-#[proc_macro_derive(MemberwiseUnsafe, attributes(memberwise))]
+#[proc_macro_derive(MemberwiseUnsafe, attributes(memberwise, not_assigned))]
 pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand_memberwise(input, true)
 }

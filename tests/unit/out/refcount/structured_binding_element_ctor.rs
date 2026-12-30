@@ -107,51 +107,51 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
     assert!(({ (*__decomp_6.borrow()).a.v } == 1));
-    let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new({
+    object!(p, ((Value<Elem>, Value<Elem>)), |p| {
         temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (
-            Rc::new(RefCell::new(
-                ({
-                    let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Elem::constructor_3(
-                        __v.as_pointer(),
-                        RvalueRef::bind(temporary!(
-                            __tmp_0,
-                            Elem::constructor_1(__tmp_0.as_pointer(), 7)
-                        )),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            )),
-            Rc::new(RefCell::new(
-                ({
-                    let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Elem::constructor_3(
-                        __v.as_pointer(),
-                        RvalueRef::bind(temporary!(
-                            __tmp_1,
-                            Elem::constructor_1(__tmp_1.as_pointer(), 8)
-                        )),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            )),
-        )
-    }));
+        ({
+            temporary!(__tmp_0, Elem::constructor_1(__tmp_0.as_pointer(), 7));
+            temporary!(__tmp_1, Elem::constructor_1(__tmp_1.as_pointer(), 8));
+            pair_construct_7(
+                p.clone(),
+                RvalueRef::bind(__tmp_0.as_pointer()),
+                RvalueRef::bind(__tmp_1.as_pointer()),
+            )
+        })
+    });
     before_copies = copies_0.with(|rc| *rc.borrow());
-    object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {
+    object!(__decomp_8, ((Value<Elem>, Value<Elem>)), |__decomp_8| {
         Constructor::construct(
-            (__decomp_7.clone()),
+            (__decomp_8.clone()),
             ((p.as_pointer()).bind_lvalue_const(),),
         )
     });
-    let x: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<0>().as_pointer() });
-    let y: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<1>().as_pointer() });
+    let x: Ptr<Elem> = ({ (*__decomp_8.borrow()).get_value::<0>().as_pointer() });
+    let y: Ptr<Elem> = ({ (*__decomp_8.borrow()).get_value::<1>().as_pointer() });
     assert!((copies_0.with(|rc| *rc.borrow()) == (before_copies + 2)));
     assert!(({ (*x.upgrade().deref()).v } == ({ (*(*p.borrow()).0.borrow()).v } + 100)));
     assert!(({ (*y.upgrade().deref()).v } == ({ (*(*p.borrow()).1.borrow()).v } + 100)));
     return 0;
+}
+pub fn pair_construct_7(
+    __return: Ptr<(Value<Elem>, Value<Elem>)>,
+    first: RvalueRef<Elem>,
+    second: RvalueRef<Elem>,
+) {
+    let first = first.as_pointer();
+    let second = second.as_pointer();
+    {
+        Elem::constructor_3(
+            (__return.clone()).with(|__p| __p.0.as_pointer()),
+            RvalueRef::bind((first).clone()),
+        );
+        Elem::constructor_3(
+            (__return.clone()).with(|__p| __p.1.as_pointer()),
+            RvalueRef::bind((second).clone()),
+        );
+    };
+    return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

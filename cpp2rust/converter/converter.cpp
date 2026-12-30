@@ -1361,13 +1361,6 @@ bool Converter::VisitRecordDecl(clang::RecordDecl *decl) {
 }
 
 void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && cxx->getNumVBases() != 0) {
-    curr_loc_ = cxx->getLocation();
-    ReportUnsupported(llvm::Twine("virtual inheritance, in class '") +
-                      cxx->getName() + "'");
-  }
-
   // Enums and static variables. In rust they live outside the record
   for (auto *d : decl->decls()) {
     if (auto *enum_decl = llvm::dyn_cast<clang::EnumDecl>(d)) {
@@ -1879,18 +1872,53 @@ std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
              : kConstructName;
 }
 
+// The names in a list of Rust parameters.
+static std::string GetParameterNames(std::string_view params) {
+  std::string names;
+  int depth = 0;
+  size_t start = 0;
+  for (size_t i = 0; i < params.size(); ++i) {
+    char c = params[i];
+    if (c == '(' || c == '[' || c == '<') {
+      ++depth;
+    } else if (c == ')' || c == ']' || (c == '>' && params[i - 1] != '-')) {
+      --depth;
+    } else if (depth == 0 && c == ',') {
+      start = i + 1;
+    } else if (depth == 0 && c == ':' && start != std::string_view::npos) {
+      auto name = llvm::StringRef(params.substr(start, i - start)).trim();
+      name.consume_front("mut ");
+      names += name.trim().str() + ", ";
+      start = std::string_view::npos;
+    }
+  }
+  return names;
+}
+
 bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
   if (!IsConvertedConstructor(decl)) {
     return false;
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  StrCat(AccessSpecifierAsString(decl->getAccess()));
-  StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
+  std::string params;
   {
-    PushParen paren(*this);
-    StrCat(GetConstructorSelf(), token::kComma);
+    Buffer buf(*this);
     ConvertFunctionParameters(decl);
+    params = std::move(buf).str();
+  }
+  auto name = GetCtorName(decl);
+  StrCat(AccessSpecifierAsString(decl->getAccess()));
+  if (GetVirtualBaseFields(decl->getParent()).empty()) {
+    StrCat(std::format("{} fn {}({}, {})", keyword_unsafe_, name,
+                       GetConstructorSelf(), params));
+  } else {
+    // Only the constructor of a complete object constructs its virtual bases.
+    StrCat(std::format(
+        "{0} fn {1}({2}, {3}) {{ Self::{1}_base(this, true, {4}) }} {5} {0} "
+        "fn {1}_base({2}, __complete: bool, {3})",
+        keyword_unsafe_, name, GetConstructorSelf(), params,
+        GetParameterNames(params), AccessSpecifierAsString(decl->getAccess())));
   }
   {
     PushBrace brace(*this);
@@ -1928,7 +1956,9 @@ void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
   if (decl->isDelegatingConstructor()) {
     auto *init = (*decl->init_begin())->getInit();
     if (BuildsInStorage(init)) {
+      base_constructor_arg_ = "__complete";
       ConstructInPlace(init, GetDelegatingReceiver());
+      base_constructor_arg_ = nullptr;
       if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl->getParent()))) {
         EmitUnwindGuard(DestroyObject());
       }
@@ -1957,6 +1987,14 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   // The virtual tables are those of the class from the construction of its
   // bases on.
   bool sets_vptrs = true;
+  for (const auto *field : GetVirtualBaseFields(record_decl)) {
+    auto name = GetNamedDeclAsString(field);
+    auto pointer = GetNamedDeclAsString(GetVirtualBasePointer(field));
+    StrCat(ConvertConstructorFieldWrite(
+        pointer, std::format("VirtualBase::init({}, __complete, {})",
+                             GetFieldPlacementReceiver(name),
+                             GetVirtualBase(GetDelegatingReceiver(), field))));
+  }
   for (const auto *field : GetAllFields(record_decl)) {
     if (sets_vptrs && !GetBaseOfField(field)) {
       EmitVPtrWrites(record_decl);
@@ -1964,11 +2002,27 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     }
     auto field_name = GetNamedDeclAsString(field);
     auto *init = GetFieldInitializer(definition, field);
+    if (GetVirtualBasePointer(field)) {
+      if (init) {
+        StrCat("if __complete");
+        PushBrace brace(*this);
+        ConstructBase(record_decl, field, init,
+                      GetVirtualBase(GetDelegatingReceiver(), field));
+      }
+      if (llvm::is_contained(FieldsToDestroy(record_decl), field)) {
+        EmitUnwindGuard(DestroyMember(field));
+      }
+      continue;
+    }
     if (auto *inherited =
             clang::dyn_cast_or_null<clang::CXXInheritedCtorInitExpr>(init)) {
       init = BuildInheritedConstruct(*sema_, definition, inherited);
     }
-    if (init && BuildsInStorage(init)) {
+    if (init && GetBaseOfField(field) &&
+        !GetVirtualBaseFields(field->getType()->getAsCXXRecordDecl()).empty()) {
+      ConstructBase(record_decl, field, init,
+                    GetFieldPlacementReceiver(field_name));
+    } else if (init && BuildsInStorage(init)) {
       ConstructInPlace(init, GetFieldPlacementReceiver(field_name));
     } else {
       std::string value;
@@ -1988,17 +2042,69 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   }
 }
 
+// Constructs a base of an object of class record, or of a base of one, which
+// shares its virtual bases.
+void Converter::ConstructBase(const clang::CXXRecordDecl *record,
+                              const clang::FieldDecl *field, clang::Expr *init,
+                              const std::string &receiver) {
+  for (auto *shared :
+       GetVirtualBaseFields(field->getType()->getAsCXXRecordDecl())) {
+    for (auto *own : GetVirtualBaseFields(record)) {
+      if (ctx_.hasSameUnqualifiedType(own->getType(), shared->getType())) {
+        StrCat(std::format("({}).write({});",
+                           GetFieldReceiver(std::format("({})", receiver),
+                                            GetNamedDeclAsString(
+                                                GetVirtualBasePointer(shared))),
+                           GetVirtualBase(GetDelegatingReceiver(), own)));
+      }
+    }
+  }
+  base_constructor_arg_ = "false";
+  ConvertFullExpression(
+      [&] { BuildOrWriteIntoStorage(field->getType(), init, receiver); });
+  StrCat(token::kSemiColon);
+  base_constructor_arg_ = nullptr;
+}
+
+std::string Converter::GetVirtualBase(const std::string &object,
+                                      const clang::FieldDecl *field) {
+  return std::format("(*{}).{}", object,
+                     GetNamedDeclAsString(GetVirtualBasePointer(field)));
+}
+
 std::string
 Converter::ConvertConstructorFieldWrite(const std::string &field_name,
                                         const std::string &value) {
   return std::format("(&raw mut (*this).{}).write({});", field_name, value);
 }
 
+// An assignment changes the virtual bases that the class names, but not the
+// pointers to them.
+void Converter::EmitNotAssigned(const clang::FieldDecl *field) {
+  if (!GetMemberwiseMethods(GetRecordOfField(field)).empty()) {
+    StrCat("#[not_assigned]");
+  }
+}
+
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
+  if (auto *pointer = GetVirtualBasePointer(decl);
+      pointer && EmitsReprCForRecords()) {
+    EmitNotAssigned(decl);
+    VisitFieldDecl(pointer);
+    if (!IsDirectBase(decl)) {
+      EmitNotAssigned(decl);
+    }
+  }
   auto access_spec = AccessSpecifierAsString(decl->getAccess());
   auto field_name = GetNamedDeclAsString(decl);
   StrCat(access_spec, std::move(field_name), token::kColon);
-  Convert(decl->getType());
+  if (GetVirtualBasePointer(decl)) {
+    StrCat("VirtualBase<");
+    Convert(decl->getType());
+    StrCat('>');
+  } else {
+    Convert(decl->getType());
+  }
   StrCat(token::kComma);
   return false;
 }
@@ -2867,6 +2973,19 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
     return true;
   }
 
+  // See rules/pair/library.h.
+  if (auto *callee = expr->getDirectCallee(); callee && IsPairInPlace(callee)) {
+    auto receiver = in_place_.receiver;
+    PushBrace brace(*this);
+    for (unsigned i = 0; i < expr->getNumArgs(); ++i) {
+      BuildOrWriteIntoStorage(callee->getParamDecl(i)->getType(),
+                              expr->getArg(i),
+                              GetPairMemberReceiver(receiver, i));
+      StrCat(token::kSemiColon);
+    }
+    return true;
+  }
+
   // p->~T() on a scalar is a no-op
   if (clang::isa<clang::CXXPseudoDestructorExpr>(
           expr->getCallee()->IgnoreParenImpCasts())) {
@@ -3122,6 +3241,18 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
     }
   }
 
+  // The left operand of a shift or a subscript is evaluated first.
+  if (auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+      op && arg_begin == 0 && info.args.size() == 2 &&
+      (op->getOperator() == clang::OO_LessLess ||
+       op->getOperator() == clang::OO_GreaterGreater ||
+       op->getOperator() == clang::OO_Subscript) &&
+      info.args[0].kind == Kind::Hoisted &&
+      info.args[1].kind == Kind::Materialized &&
+      MayHaveSideEffects(ctx_, info.args[0].expr)) {
+    return info;
+  }
+
   // Inline arguments that don't alias
   clang::Expr *receiver = GetCallObject(expr);
   for (auto &ca : info.args) {
@@ -3297,10 +3428,32 @@ void Converter::EmitVariadicArgs(llvm::ArrayRef<clang::Expr *> args,
   }
 }
 
-void Converter::EmitCall(CallInfo &&info) {
-  EmitHoistedArgs(info);
+void Converter::HoistReceiver(const CallInfo &info) {
+  auto *object = GetCallObject(info.expr);
+  if (ufcs_receiver_.empty() || !HoistsArgs(info) || !object ||
+      !MayHaveSideEffects(ctx_, object)) {
+    return;
+  }
+  StrCat(std::format("let __object = {};", ufcs_receiver_));
+  ufcs_receiver_ = "__object";
+}
 
-  if (info.is_fn_ptr_call) {
+void Converter::EmitCall(CallInfo &&info) {
+  std::string method;
+  if (clang::isa<clang::CXXMemberCallExpr>(info.expr) && !info.is_fn_ptr_call) {
+    Buffer buf(*this);
+    PushExprKind push(*this, ExprKind::Callee);
+    Convert(GetCallee(info.expr));
+    method = std::move(buf).str();
+  }
+  HoistReceiver(info);
+  auto receiver = std::exchange(ufcs_receiver_, std::string());
+  EmitHoistedArgs(info);
+  ufcs_receiver_ = std::move(receiver);
+
+  if (!method.empty()) {
+    StrCat(method);
+  } else if (info.is_fn_ptr_call) {
     EmitFnPtrCall(info.expr);
   } else if (info.is_libc_passthrough) {
     auto *direct_callee = info.expr->getDirectCallee();
@@ -3353,11 +3506,19 @@ void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
   bool block = HoistsArgs(info) || (!isVoid() && !*keyword_unsafe_);
   PushParen outer(*this, block);
   PushBrace brace(*this, block);
-  EmitHoistedArgs(info);
-  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
-    if (method->isInstance()) {
-      SetUFCSReceiver(expr->getArg(0), false, method);
+  auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee);
+  std::string receiver;
+  if (method && method->isInstance()) {
+    SetUFCSReceiver(expr->getArg(0), false, method);
+    // The right operand of an assignment is evaluated first.
+    if (!expr->isAssignmentOp()) {
+      HoistReceiver(info);
     }
+    receiver = std::exchange(ufcs_receiver_, std::string());
+  }
+  EmitHoistedArgs(info);
+  ufcs_receiver_ = std::move(receiver);
+  if (method) {
     StrCat(GetUFCSName(method), token::kDoubleColon,
            GetCalledMethodName(method, nullptr));
   } else {
@@ -3760,6 +3921,24 @@ Converter::BuildBaseAccess(clang::Expr *object, bool is_arrow,
   for (auto *field : path) {
     auto field_type =
         ctx_.getQualifiedType(field->getType(), object_type.getQualifiers());
+    if (auto *pointer = GetVirtualBasePointer(field)) {
+      auto *base = clang::MemberExpr::CreateImplicit(
+          ctx_, object, is_arrow, pointer, pointer->getType(),
+          is_arrow ? clang::VK_LValue : object->getValueKind(),
+          clang::OK_Ordinary);
+      object = clang::UnaryOperator::Create(
+          ctx_,
+          clang::ImplicitCastExpr::Create(
+              ctx_, pointer->getType(), clang::CK_LValueToRValue, base,
+              /*BasePath=*/nullptr, clang::VK_PRValue,
+              clang::FPOptionsOverride()),
+          clang::UO_Deref, field_type, clang::VK_LValue, clang::OK_Ordinary,
+          object->getExprLoc(), /*CanOverflow=*/false,
+          clang::FPOptionsOverride());
+      is_arrow = false;
+      object_type = field_type;
+      continue;
+    }
     object = clang::MemberExpr::CreateImplicit(
         ctx_, object, is_arrow, field, field_type,
         is_arrow ? clang::VK_LValue : object->getValueKind(),
@@ -3874,13 +4053,33 @@ Converter::GetBaseFieldPath(llvm::ArrayRef<clang::FieldDecl *> path) {
 
 std::string Converter::ConvertUpcast(std::string ptr, clang::QualType type,
                                      llvm::ArrayRef<clang::FieldDecl *> path) {
-  return std::format("(base_ptr!({}, {}) as {})", ptr, GetBaseFieldPath(path),
-                     ToString(type));
+  while (!path.empty()) {
+    auto direct = path.take_until(GetVirtualBasePointer);
+    if (direct.empty()) {
+      ptr = std::format(
+          "virtual_base_ptr!({}, {})", ptr,
+          GetNamedDeclAsString(GetVirtualBasePointer(path.front())));
+      path = path.drop_front();
+    } else {
+      ptr = std::format("base_ptr!({}, {})", ptr, GetBaseFieldPath(direct));
+      path = path.drop_front(direct.size());
+    }
+  }
+  return std::format("({} as {})", ptr, ToString(type));
 }
 
 std::string Converter::ConvertDowncast(std::string ptr, clang::QualType type,
                                        llvm::ArrayRef<clang::FieldDecl *> path,
                                        bool /*never_null*/) {
+  if (GetVirtualBasePointer(path.front())) {
+    auto base = path.front()->getType();
+    if (path.size() > 1) {
+      ptr = ConvertDowncast(ptr, ctx_.getPointerType(base), path.drop_front(),
+                            /*never_null=*/true);
+    }
+    return std::format("(VirtualBase::<{}>::owner({} as *mut _) as {})",
+                       ToString(base), ptr, ToString(type));
+  }
   return std::format("(derived_ptr!({}, {}, {}) as {})", ptr,
                      GetRecordName(GetRecordOfField(path.front())),
                      GetBaseFieldPath(path), ToString(type));
@@ -5763,6 +5962,11 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   return false;
 }
 
+std::string Converter::GetPairMemberReceiver(const std::string &pair,
+                                             unsigned index) {
+  return std::format("&raw mut (*{}).{}", pair, index);
+}
+
 void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
                                  const std::string &argument_as_string) {
   if (expr->isArrayForm()) {
@@ -5815,6 +6019,11 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   }
   HoistMaterializedTempBindings hoist_temps(*this, /*as_block=*/true);
   auto ctor = expr->getConstructor();
+  // Whether the object is complete, for the constructor of a base.
+  auto *complete = std::exchange(base_constructor_arg_, nullptr);
+  if (GetVirtualBaseFields(ctor->getParent()).empty()) {
+    complete = nullptr;
+  }
   ScopedValue inline_args(inline_temporaries_,
                           !IsUserDefinedDecl(ctor->getParent()));
   std::string args;
@@ -5852,8 +6061,10 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     }
     return;
   }
-  StrCat(std::format("{}::{}({}{}{})", GetRecordName(ctor->getParent()),
-                     GetCtorName(ctor), in_place_.receiver,
+  StrCat(std::format("{}::{}{}({}{}{}{})", GetRecordName(ctor->getParent()),
+                     GetCtorName(ctor), complete ? "_base" : "",
+                     in_place_.receiver,
+                     complete ? std::format(", {}", complete) : "",
                      args.empty() ? "" : ", ", args));
 }
 
@@ -7170,7 +7381,15 @@ void Converter::EmitVPtrWrites(const clang::CXXRecordDecl *decl) {
     return;
   }
   size_t index = 0;
+  const clang::FieldDecl *virtual_base = nullptr;
   for (const auto &path : GetVPtrPaths(decl)) {
+    if (!path.empty() && GetVirtualBasePointer(path.front()) &&
+        virtual_base != path.front()) {
+      virtual_base = path.front();
+      StrCat(std::format("VirtualBase::set_owner({}, {});",
+                         GetVirtualBase(GetDelegatingReceiver(), virtual_base),
+                         GetDelegatingReceiver()));
+    }
     StrCat(ConvertVPtrWrite(path, std::format("VPtr::new(&{}::{})",
                                               GetRecordName(decl),
                                               GetVTableName(index++))));
@@ -7179,8 +7398,14 @@ void Converter::EmitVPtrWrites(const clang::CXXRecordDecl *decl) {
 
 std::string Converter::ConvertVPtrWrite(const BasePath &path,
                                         const std::string &value) {
-  auto field = GetBaseFieldPath(path);
-  return std::format("(&raw mut (*this).{}{}__vptr).write({});", field,
+  std::string object = "this";
+  llvm::ArrayRef<clang::FieldDecl *> fields = path;
+  if (!path.empty() && GetVirtualBasePointer(path.front())) {
+    object = GetVirtualBase(object, path.front());
+    fields = fields.drop_front();
+  }
+  auto field = GetBaseFieldPath(fields);
+  return std::format("(&raw mut (*{}).{}{}__vptr).write({});", object, field,
                      field.empty() ? "" : ".", value);
 }
 
@@ -7207,7 +7432,13 @@ std::string Converter::ConvertThunk(const clang::CXXRecordDecl *decl,
   auto *record = decl;
   const clang::CXXMethodDecl *overrider = nullptr;
   size_t depth = 0;
-  while (!(overrider = GetOverrider(record, method))) {
+  bool is_virtual = !path.empty() && GetVirtualBasePointer(path.front());
+  if (is_virtual) {
+    // It may be a method of another base, which has the same virtual base.
+    overrider = GetFinalOverrider(decl, method);
+    record = overrider->getParent();
+  }
+  while (!overrider && !(overrider = GetOverrider(record, method))) {
     record = path[depth++]->getType()->getAsCXXRecordDecl();
   }
   if (overrider->isPureVirtual()) {
@@ -7219,7 +7450,15 @@ std::string Converter::ConvertThunk(const clang::CXXRecordDecl *decl,
   };
   auto ptr = GetReferredObjectPointer(
       "__this", ctx_.getLValueReferenceType(this_type(method->getParent())));
-  if (depth < path.size()) {
+  if (is_virtual) {
+    ptr = ConvertDowncast(ptr, ctx_.getPointerType(this_type(decl)), path,
+                          /*never_null=*/true);
+    if (auto to_overrider = GetPathToBase(decl, record);
+        !to_overrider.empty()) {
+      ptr = ConvertUpcast(ptr, ctx_.getPointerType(this_type(record)),
+                          to_overrider);
+    }
+  } else if (depth < path.size()) {
     ptr = ConvertDowncast(ptr, ctx_.getPointerType(this_type(record)),
                           llvm::ArrayRef(path).drop_front(depth),
                           /*never_null=*/true);
@@ -7303,7 +7542,8 @@ std::string Converter::ConvertVTable(const clang::CXXRecordDecl *decl,
           }
           auto *type = field->getType()->getAsCXXRecordDecl();
           if (!IsUserDefinedDecl(type) ||
-              specifier->getAccessSpecifier() != clang::AS_public) {
+              specifier->getAccessSpecifier() != clang::AS_public ||
+              (specifier->isVirtual() && record != decl)) {
             continue;
           }
           auto to_base = prefix;
@@ -7424,6 +7664,9 @@ void Converter::EmitPointerConversions(const clang::CXXRecordDecl *decl) {
           if (!GetBaseOfField(field) || !IsUserDefinedDecl(base)) {
             break;
           }
+          if (GetVirtualBasePointer(field) && !path.empty()) {
+            continue;
+          }
           auto base_path = path;
           base_path.push_back(field);
           bases.emplace_back(base->getDefinition(), base_path);
@@ -7440,11 +7683,15 @@ void Converter::EmitPointerConversions(const clang::CXXRecordDecl *decl) {
     auto base_type = pointer_to(base);
     auto base_name = GetRecordName(base);
     StrCat(std::format(
-        "impl Upcast<{0}> for {1} {{ {2} fn upcast(__p: {3}) -> {4} {{ {5} }} "
-        "}} impl Downcast<{1}> for {0} {{ {2} fn downcast(__p: {4}) -> {3} {{ "
-        "{6} }} }}",
+        "impl Upcast<{}> for {} {{ {} fn upcast(__p: {}) -> {} {{ {} }} }}",
         base_name, name, keyword_unsafe_, ToString(type), ToString(base_type),
-        ConvertUpcast("__p", base_type, path),
+        ConvertUpcast("__p", base_type, path)));
+    if (llvm::any_of(path, GetVirtualBasePointer)) {
+      continue;
+    }
+    StrCat(std::format(
+        "impl Downcast<{}> for {} {{ {} fn downcast(__p: {}) -> {} {{ {} }} }}",
+        name, base_name, keyword_unsafe_, ToString(base_type), ToString(type),
         ConvertDowncast("__p", type, path, /*never_null=*/false)));
   }
   if (!UsesVTable(decl)) {

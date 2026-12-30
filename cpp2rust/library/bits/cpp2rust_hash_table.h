@@ -27,6 +27,13 @@ template <class Value> struct __cpp2rust_hash_node : __cpp2rust_hash_link {
   template <class... Args>
   explicit __cpp2rust_hash_node(Args &&...args)
       : code(0), value(std::forward<Args>(args)...) {}
+  template <class K, class... Args>
+  __cpp2rust_hash_node(__cpp2rust_mapped, K &&key, Args &&...args)
+      : code(0),
+        value(std::__cpp2rust_pair_in_place<typename Value::first_type,
+                                   typename Value::second_type>(
+            typename Value::first_type(std::forward<K>(key)),
+            typename Value::second_type(std::forward<Args>(args)...))) {}
 };
 
 // The first size of a table that is not less than n.

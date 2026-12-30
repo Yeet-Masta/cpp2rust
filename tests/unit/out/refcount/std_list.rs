@@ -3343,7 +3343,7 @@ pub struct std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_
     #[offset(8)]
     size_: usize,
 }
-impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub fn constructor_1 ( this: Ptr<Self> , ) { field!(this, end_).write(Ptr::alloc( <std___cpp2rust_list_link >::default() ) ); field!(this, size_).write(0_usize ); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __reset ( LvalueRef::bind(this.clone()) , ) } ) ;
+impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, end_).write(Ptr::alloc( <std___cpp2rust_list_link >::default() ) ); field!(this, size_).write(0_usize ); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __reset ( LvalueRef::bind(this.clone()) , ) } ) ;
 } pub fn back_35 ( this: LvalueRef<Self> , ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!((this .with(|__s| __s . end_ .clone()) .with(|__s| __s . previous .clone()) ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___>(offset_of_field!(std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___, __base))) , value) ) ;
 } pub fn push_back_42 ( this: LvalueRef<Self> , value: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) { let this = this.as_pointer(); let value = value.as_pointer(); ( { std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __link ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . end_ .clone()) , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ >::zero_init()); std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___::constructor_1_1(__p.clone(), RvalueRef::bind((value ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
@@ -3437,6 +3437,33 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
             Rc::new(RefCell::new(<std_default_delete_int_>::default()));
         std_default_delete_int_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
     }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                )
+            });
+        }
+    }
+    pub fn __assign_8_int_ptr_struct_std_default_delete_int__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<i32>,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
+    }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<i32>) {
@@ -3495,6 +3522,19 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_int__std_default_delete_int__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn make_unique_12(
@@ -4185,9 +4225,4 @@ impl MoveAssignable for std_list_std_basic_string_char___std_allocator_std_basic
 }
 impl CopyAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::move_assign is never defined") } }
-impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
-    }
-}
 pub fn __cpp2rust_init_globals() {}

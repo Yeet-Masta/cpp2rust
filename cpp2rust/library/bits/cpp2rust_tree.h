@@ -29,6 +29,12 @@ template <class Value> struct __cpp2rust_tree_node : __cpp2rust_tree_link {
   template <class... Args>
   explicit __cpp2rust_tree_node(Args &&...args)
       : value(std::forward<Args>(args)...) {}
+  template <class K, class... Args>
+  __cpp2rust_tree_node(__cpp2rust_mapped, K &&key, Args &&...args)
+      : value(std::__cpp2rust_pair_in_place<typename Value::first_type,
+                                   typename Value::second_type>(
+            typename Value::first_type(std::forward<K>(key)),
+            typename Value::second_type(std::forward<Args>(args)...))) {}
 };
 
 inline __cpp2rust_tree_link *__cpp2rust_tree_next(__cpp2rust_tree_link *link) {

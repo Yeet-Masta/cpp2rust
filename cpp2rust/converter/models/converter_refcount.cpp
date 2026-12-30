@@ -702,7 +702,10 @@ ConverterRefCount::ConvertUpcast(std::string ptr, clang::QualType type,
                                  llvm::ArrayRef<clang::FieldDecl *> path) {
   std::string base = "__p";
   for (auto *field : path) {
-    base = std::format("field_ptr!({}, {})", base, GetNamedDeclAsString(field));
+    base = GetVirtualBasePointer(field)
+               ? GetVirtualBase(base, field)
+               : std::format("field_ptr!({}, {})", base,
+                             GetNamedDeclAsString(field));
   }
   return std::format("({}).map_non_null(|__p| {})", ptr, base);
 }
@@ -713,6 +716,13 @@ ConverterRefCount::ConvertDowncast(std::string ptr, clang::QualType type,
                                    bool never_null) {
   std::string derived = never_null ? std::format("({})", ptr) : "__p";
   for (auto *field : llvm::reverse(path)) {
+    if (GetVirtualBasePointer(field)) {
+      PushConversionKind push(*this, ConversionKind::Unboxed);
+      derived = std::format("VirtualBase::<{}>::owner::<{}>(&{})",
+                            ToString(field->getType()),
+                            GetRecordName(GetRecordOfField(field)), derived);
+      continue;
+    }
     auto record = GetRecordName(GetRecordOfField(field));
     derived += std::format(".derived_ptr::<{0}>(offset_of_field!({0}, {1}))",
                            record, GetNamedDeclAsString(field));
@@ -738,9 +748,24 @@ std::string ConverterRefCount::ConvertVPtrWrite(const BasePath &path,
                                                 const std::string &value) {
   std::string object = SelfName();
   for (auto *field : path) {
+    if (GetVirtualBasePointer(field)) {
+      object = GetVirtualBase(object, field);
+      continue;
+    }
     object = std::format("field!({}, {})", object, GetNamedDeclAsString(field));
   }
   return std::format("field!({}, __vptr).write({});", object, value);
+}
+
+std::string ConverterRefCount::GetPairMemberReceiver(const std::string &pair,
+                                                     unsigned index) {
+  return std::format("({}).with(|__p| __p.{}.as_pointer())", pair, index);
+}
+
+std::string ConverterRefCount::GetVirtualBase(const std::string &object,
+                                              const clang::FieldDecl *field) {
+  return std::format("{}.with(|__s| __s.{}.clone())", object,
+                     GetNamedDeclAsString(GetVirtualBasePointer(field)));
 }
 
 std::string ConverterRefCount::ReadVPtr(const std::string &ptr) {
@@ -841,8 +866,7 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
 
 void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
   auto type = ctx_.getCanonicalTagType(decl);
-  StrCat(std::format("#[byte_size({})]",
-                     ctx_.getTypeSizeInChars(type).getQuantity()));
+  StrCat(std::format("#[byte_size({})]", GetByteSize(ctx_, type)));
   // The integers of pointers are aligned as malloc aligns them (see
   // libcc2rs/src/escape.rs), unless the type is over-aligned.
   if (auto align = ctx_.getTypeAlignInChars(type).getQuantity(); align > 16) {
@@ -899,14 +923,24 @@ static std::vector<uint64_t> GetArrayLengths(const clang::ASTContext &ctx,
 
 bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
   // The C offset of the field, which locates it for pointers to it.
-  StrCat(std::format("#[offset({})]", GetFieldByteOffset(decl)));
+  auto offset = GetFieldByteOffset(decl);
+  if (auto *pointer = GetVirtualBasePointer(decl)) {
+    auto size = ctx_.getTypeSizeInChars(ctx_.VoidPtrTy).getQuantity();
+    StrCat(std::format("#[offset({})] #[byte_size({})]", offset - size, size));
+    PushConversionKind push(*this, ConversionKind::Pointee);
+    EmitNotAssigned(decl);
+    Converter::VisitFieldDecl(pointer);
+    if (!IsDirectBase(decl)) {
+      EmitNotAssigned(decl);
+    }
+  }
+  StrCat(std::format("#[offset({})]", offset));
   // Only arithmetic types have the same size in Rust as in C.
   auto type = decl->getType().getCanonicalType();
   if (!type->isIntegerType() &&
       !type->isSpecificBuiltinType(clang::BuiltinType::Float) &&
       !type->isSpecificBuiltinType(clang::BuiltinType::Double)) {
-    StrCat(std::format("#[byte_size({})]",
-                       ctx_.getTypeSizeInChars(decl->getType()).getQuantity()));
+    StrCat(std::format("#[byte_size({})]", GetByteSize(ctx_, decl->getType())));
   }
   if (auto lengths = GetArrayLengths(ctx_, decl->getType()); !lengths.empty()) {
     std::string args;

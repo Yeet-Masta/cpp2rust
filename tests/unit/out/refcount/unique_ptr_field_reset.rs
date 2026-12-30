@@ -65,6 +65,20 @@ impl std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
             });
         }
     }
+    pub fn __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<Data>,
+        _a1: LvalueRef<std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
+    }
 }
 impl Default for std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
     fn default() -> Self {
@@ -139,6 +153,19 @@ impl Destructible for std_unique_ptr_Data__std_default_delete_Data__ {
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Data>::null());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Data__std_default_delete_Data__>,
+    ) -> LvalueRef<std_unique_ptr_Data__std_default_delete_Data__> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ :: __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Data__std_default_delete_Data__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -267,11 +294,6 @@ fn main_0() -> i32 {
                 == 6))
     );
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_unique_ptr_Data__std_default_delete_Data__::move_assign is never defined")
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = trace_0.with(|_| ());

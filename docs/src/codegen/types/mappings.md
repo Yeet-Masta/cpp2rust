@@ -20,6 +20,7 @@ refcount boxing. `T` stands for the translated inner type.
 | `va_list`                      | [`VaList`](../../runtime/va-args.md)                         | [`VaList`](../../runtime/va-args.md)                |
 | lambda closure                 | `impl Fn(A) -> R` as a parameter, `_` elsewhere              | same                                                |
 | `std::unique_ptr<T>`, ...      | a struct per type ([library in C++](../../rules/library.md)) | same                                                |
+| `std::pair<T, U>`              | `(T, U)`                                                     | `(Value<T>, Value<U>)`                              |
 | `std::vector<T>` and other STL | by type rule (`Vec<T>`)                                      | by type rule (`Vec<T>`)                             |
 
 Other built-ins (`wchar_t`, `long double`, `char16_t`) are omitted. Rvalue
@@ -43,8 +44,7 @@ table, which would fail if `Item` were not in it.
 `char` is `libc::c_char` in the unsafe model, whose signedness follows the
 platform like C's, and `i8` in the refcount model (see
 [C Strings](../../runtime/cstr.md)). Since most C implementations have signed
-`char`, the refcount model is set to switch to `i8`
-([#246](https://github.com/Cpp2Rust/cpp2rust/issues/246)).
+`char`, the refcount model has the same.
 
 ## Arrays
 

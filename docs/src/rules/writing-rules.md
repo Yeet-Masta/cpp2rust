@@ -237,7 +237,7 @@ it as usual
 (`fn f30<'a>(a0: &'a mut Vec<i8>, a1: &mut Vec<i8>) -> &'a mut Vec<i8>`); the
 preprocessor drops lifetimes from the types it records. In the refcount model a
 Rust reference to anything else, which the converter can't make a pointer of, is
-rejected; such rules return a `Ptr` instead, e.g., the `std::map::operator[]`
+rejected; such rules return a `Ptr` instead, e.g., the `std::vector::operator[]`
 rule.
 
 ## Operators
@@ -246,14 +246,10 @@ Write operators with explicit `operator` call syntax, in member form
 (`x.operator@(...)`) or free form (`operator@(a, b)`):
 
 ```cpp
-// rules/map/src.cpp
-template <typename T1, typename T2>
-T2 &f1(std::map<T1, T2> &o, const T1 &key) { return o.operator[](key); }
-
-template <typename T1, typename T2>
-bool f11(typename std::map<T1, T2>::iterator a,
-         typename std::map<T1, T2>::iterator b) {
-  return operator!=(a, b);
+// rules/vector/src.cpp
+template <typename T1, typename T2 = std::allocator<T1>>
+T1 &f123(std::vector<T1, T2> &o, std::size_t idx) {
+  return o.operator[](idx);
 }
 ```
 
@@ -261,9 +257,7 @@ Post-increment is distinguished from pre-increment by the usual dummy `int`
 parameter: `a0.operator++(a1)` versus `it.operator++()`. Conversion operators
 use the same explicit syntax: `a0.operator T1 &()` in `rules/functional` matches
 the conversion of a `std::reference_wrapper<T1>` back to a reference. Field
-accesses are rules of their own, matched by the field: `it->first` and
-`it->second` through iterators, plain `o.second` on a pair (`rules/map`,
-`rules/pair`).
+accesses are rules of their own, matched by the field.
 
 ## Callable arguments
 
@@ -298,14 +292,13 @@ There is no iterator abstraction: an iterator type gets a type rule, and every
 operation on it its own expression rule (`operator*`, `operator++`,
 `operator!=`, ...). What the type maps to is up to the rule:
 `std::string::iterator` becomes a plain pointer (`*mut libc::c_char` unsafe,
-`Ptr<u8>` refcount), while `std::map` iterators become the runtime types
-`libcc2rs::UnsafeMapIterator`/`MapIterator`. Dependent iterator types are named
-with `typename`:
+`Ptr<i8>` refcount). Those of the containers that are translated from C++ are
+classes like any other. Dependent iterator types are named with `typename`:
 
 ```cpp
-// rules/map/src.cpp
+// rules/vector/src.cpp
 template <typename T1, typename T2>
-using t2 = typename std::map<T1, T2>::const_iterator;
+using t9 = typename std::vector<T1, T2>::size_type;
 ```
 
 ## Types

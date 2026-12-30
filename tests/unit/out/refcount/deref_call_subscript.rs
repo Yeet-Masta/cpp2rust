@@ -37,12 +37,12 @@ pub struct std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigne
     #[byte_size(8)]
     pub pointer_: Ptr<CxxVector<u8>>,
 }
-impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub fn constructor_2 ( this: Ptr<Self> , mut p: Ptr< CxxVector<u8> > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< CxxVector<u8> > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ > = Rc::new(RefCell::new(<std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() )) ;
+impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub  fn constructor_2(this: Ptr<Self>, mut p: Ptr< CxxVector<u8> > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< CxxVector<u8> > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ > = Rc::new(RefCell::new(<std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() )) ;
 ;
 ;
 std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ :: operator_call ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;
 } }
-impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub fn constructor_3_1 ( this: Ptr<Self> , mut p: Ptr< CxxVector<u8> > , ) { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
+impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub  fn constructor_3_1(this: Ptr<Self>, mut p: Ptr< CxxVector<u8> > , ) { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
 } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

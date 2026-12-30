@@ -45,7 +45,7 @@ pub struct Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_ove
     #[byte_size(1)]
     pub __base_2: Plain,
 }
-impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub fn constructor_3 ( this: Ptr<Self> , _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write((*_a0.upgrade().deref()) . __base .move_from() ); field!(this, __base_1).write((*_a0.upgrade().deref()) . __base_1 .move_from() ); field!(this, __base_2).write({ (*_a0.upgrade().deref()) . __base_2  } ); } }
+impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write((*_a0.upgrade().deref()) . __base .move_from() ); field!(this, __base_1).write((*_a0.upgrade().deref()) . __base_1 .move_from() ); field!(this, __base_2).write({ (*_a0.upgrade().deref()) . __base_2  } ); } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

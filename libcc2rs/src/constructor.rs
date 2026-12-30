@@ -1164,16 +1164,27 @@ impl<A: TriviallyMoveAssignableUnsafe, B: TriviallyMoveAssignableUnsafe>
 {
 }
 
-// TODO: destroy the members; this destructor does nothing.
-impl<A: ByteRepr, B: ByteRepr> Destructible for (A, B) {
-    fn destroy(_this: LvalueRef<Self>) {}
+impl<A: Destructible + ByteRepr, B: Destructible + ByteRepr> Destructible for (Value<A>, Value<B>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let (a, b) = pair_members(&this.as_pointer());
+        B::destroy(LvalueRef::bind(b));
+        A::destroy(LvalueRef::bind(a));
+    }
 }
 
-impl<A: TriviallyDestructible, B: TriviallyDestructible> TriviallyDestructible for (A, B) {}
+impl<A: TriviallyDestructible + ByteRepr, B: TriviallyDestructible + ByteRepr> TriviallyDestructible
+    for (Value<A>, Value<B>)
+{
+}
 
-// TODO: destroy the members; this destructor does nothing.
-impl<A, B> DestructibleUnsafe for (A, B) {
-    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
+impl<A: DestructibleUnsafe, B: DestructibleUnsafe> DestructibleUnsafe for (A, B) {
+    unsafe fn destroy(this: LvalueRefUnsafe<Self>) {
+        unsafe {
+            let this = this.as_ptr();
+            B::destroy(LvalueRefUnsafe::bind(&raw mut (*this).1));
+            A::destroy(LvalueRefUnsafe::bind(&raw mut (*this).0));
+        }
+    }
 }
 
 impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> TriviallyDestructibleUnsafe

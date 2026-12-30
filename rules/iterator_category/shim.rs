@@ -1,18 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::rc::Rc;
-
 use crate::{
     Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
     EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
-    LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDecrement, PostfixDecrementUnsafe,
-    PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
-    PrefixIncrement, PrefixIncrementUnsafe, Ptr, RemoveCvref, Subscripting, SubscriptingUnsafe,
-    Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
+    LvalueRefUnsafe, PostfixDecrement, PostfixDecrementUnsafe, PostfixIncrement,
+    PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe, PrefixIncrement,
+    PrefixIncrementUnsafe, Ptr, RemoveCvref, Subscripting, SubscriptingUnsafe, Subtraction,
+    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, ZeroInitializationUnsafe,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -465,130 +463,6 @@ macro_rules! iterator_copy_move_unsafe {
         }
     };
 }
-
-pub enum BidirectionalIterator<T> {
-    Map(Value<MapNode<T>>),
-}
-
-impl<T> crate::ZeroInitialization for BidirectionalIterator<T> {
-    fn zero_init() -> Self {
-        Self::default()
-    }
-}
-
-impl<T> Default for BidirectionalIterator<T> {
-    fn default() -> Self {
-        Self::Map(MapNode::header())
-    }
-}
-
-impl<T: 'static> crate::Constructor<()> for BidirectionalIterator<T> {
-    fn construct(this: Ptr<Self>, _: ()) {
-        this.write(Self::default());
-    }
-}
-
-iterator_copy_move!(<T: 'static> BidirectionalIterator<T>, |it| match it {
-    BidirectionalIterator::Map(node) => BidirectionalIterator::Map(node.clone()),
-});
-
-impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
-
-iterator_traits!(
-    <T: ByteRepr> BidirectionalIterator<T>,
-    Ptr<T>,
-    LvalueRef<T>,
-    BidirectionalIteratorTag
-);
-
-crate::operators!(
-    <T: 'static> BidirectionalIterator<T>,
-    is_equal = |this, rhs| this.with(|a| {
-        rhs.with(|b| match (a, b) {
-            (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
-        })
-    }),
-    is_not_equal = |this, rhs| this.with(|a| {
-        rhs.with(|b| match (a, b) {
-            (Self::Map(a), Self::Map(b)) => !Rc::ptr_eq(a, b),
-        })
-    }),
-);
-
-bidirectional_operators!(
-    BidirectionalIterator<T>,
-    |it| deref: match it {
-        Self::Map(node) => MapNode::value(node),
-    },
-    next: match it {
-        Self::Map(node) => *node = MapNode::next(node),
-    },
-    prev: match it {
-        Self::Map(node) => *node = MapNode::prev(node),
-    }
-);
-
-pub enum BidirectionalIteratorUnsafe<T> {
-    Map(*mut MapNodeUnsafe<T>),
-}
-
-impl<T: 'static> ByteRepr for BidirectionalIteratorUnsafe<T> {}
-
-impl<T> Default for BidirectionalIteratorUnsafe<T> {
-    fn default() -> Self {
-        Self::Map(std::ptr::null_mut())
-    }
-}
-
-impl<T> crate::ConstructorUnsafe<()> for BidirectionalIteratorUnsafe<T> {
-    unsafe fn construct(this: *mut Self, _: ()) {
-        unsafe { std::ptr::write(this, Self::default()) }
-    }
-}
-
-impl<T> crate::ZeroInitializationUnsafe for BidirectionalIteratorUnsafe<T> {
-    unsafe fn zero_init() -> Self {
-        Self::default()
-    }
-}
-
-iterator_copy_move_unsafe!(BidirectionalIteratorUnsafe<T>, |it| match it {
-    BidirectionalIteratorUnsafe::Map(node) => BidirectionalIteratorUnsafe::Map(*node),
-});
-
-iterator_traits!(
-    <T: ZeroInitializationUnsafe> BidirectionalIteratorUnsafe<T>,
-    *mut T,
-    LvalueRefUnsafe<T>,
-    BidirectionalIteratorTag
-);
-
-crate::operators_unsafe!(
-    <T: 'static> BidirectionalIteratorUnsafe<T>,
-    is_equal = |this, rhs| unsafe {
-        match (&*this, &*rhs) {
-            (Self::Map(a), Self::Map(b)) => a == b,
-        }
-    },
-    is_not_equal = |this, rhs| unsafe {
-        match (&*this, &*rhs) {
-            (Self::Map(a), Self::Map(b)) => a != b,
-        }
-    },
-);
-
-bidirectional_operators_unsafe!(
-    BidirectionalIteratorUnsafe<T>,
-    |it| deref: match it {
-        Self::Map(node) => MapNodeUnsafe::value(*node),
-    },
-    next: match it {
-        Self::Map(node) => *node = MapNodeUnsafe::next(*node),
-    },
-    prev: match it {
-        Self::Map(node) => *node = MapNodeUnsafe::prev(*node),
-    }
-);
 
 macro_rules! random_access_iterator {
     ($name:ident, $bound:tt, $ptr:ty, $null:expr, $offset:expr, $distance:expr) => {

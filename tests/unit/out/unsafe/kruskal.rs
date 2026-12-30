@@ -98,6 +98,32 @@ impl std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
             p,
         );
     }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Edge) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_);
+        let mut old: *mut Edge = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1(
+        this: LvalueRef<Self>,
+        mut p: *mut Edge,
+        _a1: LvalueRef<std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_>,
+    ) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_);
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_);
+        std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
 }
 impl Default for std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
     fn default() -> Self {
@@ -140,6 +166,32 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
             as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_);
         let mut deleter: std_default_delete_intarrarr_ = <std_default_delete_intarrarr_>::default();
         std_default_delete_intarrarr_::operator_call_3_int(LvalueRef::bind(&raw const deleter), p);
+    }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut i32) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_);
+        let mut old: *mut i32 = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_int_ptr_struct_std_default_delete_intarrarr__1(
+        this: LvalueRef<Self>,
+        mut p: *mut i32,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>,
+    ) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_);
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_);
+        std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
     }
 }
 impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
@@ -218,6 +270,26 @@ impl Destructible for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
+impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__>,
+    ) -> LvalueRef<std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__> {
+        let this =
+            (this.as_ptr() as *mut std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__);
+        let other =
+            (other.as_ptr() as *mut std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__);
+        ({
+            let _p: *mut Edge = std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ :: __assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
+    }
+}
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub unsafe fn constructor_1_1(this: *mut Self) {
         (&raw mut (*this).data_).write(
@@ -281,6 +353,25 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
+    ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> {
+        let this = (this.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__);
+        let other =
+            (other.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__);
+        ({
+            let _p: *mut i32 = std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ :: __assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn make_unique_0(
@@ -778,19 +869,5 @@ unsafe fn main_0() -> i32 {
     let mut total_weight: f64 = MSTKruskal_4(LvalueRef::bind(&mut graph));
     assert!(((total_weight) == (19_f64)));
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::move_assign is never defined"
-        )
-    }
-}
-impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_intarrarr__std_default_delete_intarrarr__::move_assign is never defined"
-        )
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

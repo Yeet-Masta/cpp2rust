@@ -162,7 +162,7 @@ let mut q : Ptr< Vec<i8> > = ( { allocator_traits_allocate_5 ( LvalueRef ::bind 
 field!(this , c) .write( k ) ;
 } ( { allocator_traits_construct_9 ( LvalueRef ::bind ( field_ptr!(this , a) ) , this .with(|__s| __s . d .clone()) . offset ( ( this .with(|__s| __s . n ) ) as isize ) , LvalueRef ::bind ( (v ).clone() ) , ) } ) ;
 field!(this , n) .with_mut(|__v| { __v. prefix_inc (); }) ;
-} pub fn constructor_1 ( this: Ptr<Self> , ) { field!(this, a).write(CxxAllocator::zero_init() ); field!(this, d).write(Ptr::<Vec<i8>>::null() ); field!(this, n).write(0_usize ); field!(this, c).write(0_usize ); } }
+} pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, a).write(CxxAllocator::zero_init() ); field!(this, d).write(Ptr::<Vec<i8>>::null() ); field!(this, n).write(0_usize ); field!(this, c).write(0_usize ); } }
 impl Destructible for Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { let mut i : usize = 0_usize ;
 ;
 ;

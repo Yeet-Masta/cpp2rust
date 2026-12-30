@@ -2,7 +2,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// [map], of the comparisons that have no translation rules.
+// [map]
 #ifndef CPP2RUST_LIBRARY_STL_MAP_H
 #define CPP2RUST_LIBRARY_STL_MAP_H 1
 
@@ -13,14 +13,8 @@
 // Not a system header, even if one includes it.
 # 15 "bits/stl_map.h"
 namespace std {
-template <class Compare, class Key> struct __cpp2rust_is_less : false_type {};
-template <class Key> struct __cpp2rust_is_less<less<Key>, Key> : true_type {};
-
-// The maps that aren't of std::less<Key>, which have translation rules.
 template <class Key, class T, class Compare>
-class map<Key, T, Compare,
-          typename enable_if<!__cpp2rust_is_less<Compare, Key>::value,
-                             allocator<pair<const Key, T>>>::type>
+class map<Key, T, Compare, allocator<pair<const Key, T>>>
     : public __cpp2rust_tree<Key, pair<const Key, T>,
                              __cpp2rust_key_of_map<Key, T>, Compare, true> {
   typedef __cpp2rust_tree<Key, pair<const Key, T>,
@@ -64,22 +58,26 @@ public:
     return position->second;
   }
 
+  using Base::emplace;
+  // With a key, there is no value to construct if the map has it.
+  template <
+      class K, class U,
+      typename enable_if<
+          is_same<typename remove_cv<typename remove_reference<K>::type>::type,
+                  Key>::value,
+          int>::type = 0>
+  pair<typename Base::iterator, bool> emplace(K &&key, U &&value) {
+    return __try_emplace(std::forward<K>(key), std::forward<U>(value));
+  }
+
   template <class... Args>
   pair<typename Base::iterator, bool> try_emplace(const Key &key,
                                                   Args &&...args) {
-    typename Base::iterator position = this->find(key);
-    if (position != this->end()) {
-      return pair<typename Base::iterator, bool>(position, false);
-    }
-    return this->emplace(key, T(std::forward<Args>(args)...));
+    return __try_emplace(key, std::forward<Args>(args)...);
   }
   template <class... Args>
   pair<typename Base::iterator, bool> try_emplace(Key &&key, Args &&...args) {
-    typename Base::iterator position = this->find(key);
-    if (position != this->end()) {
-      return pair<typename Base::iterator, bool>(position, false);
-    }
-    return this->emplace(std::move(key), T(std::forward<Args>(args)...));
+    return __try_emplace(std::move(key), std::forward<Args>(args)...);
   }
   template <class U>
   pair<typename Base::iterator, bool> insert_or_assign(const Key &key,
@@ -100,13 +98,31 @@ public:
     }
     return this->emplace(std::move(key), std::forward<U>(value));
   }
+
+private:
+  template <class K, class... Args>
+  pair<typename Base::iterator, bool> __try_emplace(K &&key, Args &&...args) {
+    __cpp2rust_tree_link *parent = this->__unique_parent(key);
+    if (parent == nullptr) {
+      return pair<typename Base::iterator, bool>(this->lower_bound(key), false);
+    }
+    return pair<typename Base::iterator, bool>(
+        this->__attach(parent, new __cpp2rust_tree_node<pair<const Key, T>>(
+                                   __cpp2rust_mapped(), std::forward<K>(key),
+                                   std::forward<Args>(args)...)),
+        true);
+  }
 };
 
-// Those of all the maps.
 template <class K, class T, class C>
 bool operator==(const map<K, T, C, allocator<pair<const K, T>>> &a,
                 const map<K, T, C, allocator<pair<const K, T>>> &b) {
   return a.size() == b.size() && std::__cpp2rust_equal(a, b);
+}
+template <class K, class T, class C>
+void swap(map<K, T, C, allocator<pair<const K, T>>> &a,
+          map<K, T, C, allocator<pair<const K, T>>> &b) noexcept {
+  a.swap(b);
 }
 #if __cplusplus >= 202002L
 template <class K, class T, class C>

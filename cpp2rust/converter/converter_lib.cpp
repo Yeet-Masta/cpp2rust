@@ -3,6 +3,7 @@
 
 #include "converter/converter_lib.h"
 
+#include <clang/AST/CXXInheritance.h>
 #include <clang/AST/DeclFriend.h>
 #include <clang/AST/DeclTemplate.h>
 #include <clang/AST/ExprCXX.h>
@@ -744,13 +745,19 @@ bool HasVirtualDelete(const clang::CXXRecordDecl *decl) {
   return dtor && dtor->isVirtual() && UsesVTable(definition);
 }
 
-std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl) {
+std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl,
+                                   bool complete) {
   std::vector<BasePath> paths;
   for (auto *field : GetAllFields(decl->getDefinition())) {
-    if (!GetBaseOfField(field)) {
+    auto *base = GetBaseOfField(field);
+    if (!base) {
       break;
     }
-    for (auto &rest : GetVPtrPaths(field->getType()->getAsCXXRecordDecl())) {
+    if (base->isVirtual() && !complete) {
+      continue;
+    }
+    for (auto &rest : GetVPtrPaths(field->getType()->getAsCXXRecordDecl(),
+                                   /*complete=*/false)) {
       rest.insert(rest.begin(), field);
       paths.push_back(std::move(rest));
     }
@@ -765,6 +772,12 @@ BasePath GetPathToBase(const clang::CXXRecordDecl *decl,
                        const clang::CXXRecordDecl *base) {
   if (decl->getCanonicalDecl() == base->getCanonicalDecl()) {
     return {};
+  }
+  for (auto *field : GetVirtualBaseFields(decl)) {
+    if (field->getType()->getAsCXXRecordDecl()->getCanonicalDecl() ==
+        base->getCanonicalDecl()) {
+      return {field};
+    }
   }
   for (auto *field : GetAllFields(decl->getDefinition())) {
     if (!GetBaseOfField(field)) {
@@ -794,6 +807,23 @@ const clang::CXXMethodDecl *GetOverrider(const clang::CXXRecordDecl *decl,
   return it == decl->getDefinition()->methods().end() ? nullptr : *it;
 }
 
+const clang::CXXMethodDecl *
+GetFinalOverrider(const clang::CXXRecordDecl *decl,
+                  const clang::CXXMethodDecl *method) {
+  clang::CXXFinalOverriderMap overriders;
+  decl->getDefinition()->getFinalOverriders(overriders);
+  for (const auto &[overridden, subobjects] : overriders) {
+    if (overridden->getCanonicalDecl() != method->getCanonicalDecl()) {
+      continue;
+    }
+    // Those of an ambiguous one can't be called.
+    for (const auto &[subobject, methods] : subobjects) {
+      return methods.back().Method;
+    }
+  }
+  return method;
+}
+
 bool IsTraitMethod(const clang::CXXMethodDecl *method) {
   return method->isVirtual() && !UsesVTable(method->getParent());
 }
@@ -809,6 +839,8 @@ struct BaseFields {
     const clang::CXXBaseSpecifier *specifier;
   };
   llvm::DenseMap<const clang::FieldDecl *, Base> bases;
+  // The pointers to the virtual bases, by the fields that hold the bases.
+  llvm::DenseMap<const clang::FieldDecl *, clang::FieldDecl *> pointers;
 };
 BaseFields base_fields;
 } // namespace
@@ -816,6 +848,7 @@ BaseFields base_fields;
 void ResetBaseFields() {
   base_fields.by_record.clear();
   base_fields.bases.clear();
+  base_fields.pointers.clear();
 }
 
 bool IsBaseWithoutState(const clang::CXXRecordDecl *base) {
@@ -852,32 +885,71 @@ GetBaseFields(const clang::CXXRecordDecl *decl) {
       decl->getBeginLoc(), decl->getLocation(), decl->getIdentifier());
   parent->setImplicit();
   parent->setInvalidDecl();
-  unsigned index = 0;
-  for (const auto &base : decl->bases()) {
-    auto *record = base.getType()->getAsCXXRecordDecl();
-    if (IsBaseWithoutState(record)) {
-      continue;
-    }
-    auto name =
-        index == 0 ? std::string("__base") : std::format("__base_{}", index);
-    ++index;
-    auto type = base.getType().getUnqualifiedType();
+  auto create = [&](const clang::CXXBaseSpecifier &base,
+                    const std::string &name, unsigned index,
+                    clang::QualType type) {
     auto *field = clang::FieldDecl::Create(
         ctx, parent, base.getBeginLoc(), base.getBeginLoc(),
-        &ctx.Idents.get(name), type,
-        ctx.getTrivialTypeSourceInfo(type, base.getBeginLoc()),
+        &ctx.Idents.get(index == 0 ? name : std::format("{}_{}", name, index)),
+        type, ctx.getTrivialTypeSourceInfo(type, base.getBeginLoc()),
         /*BW=*/nullptr, /*Mutable=*/false, clang::ICIS_NoInit);
     field->setImplicit();
     field->setAccess(clang::AS_public);
-    base_fields.bases[field] = {decl, &base};
-    fields.push_back(field);
-  }
+    return field;
+  };
+  auto add = [&](const auto &bases, bool is_virtual) {
+    unsigned index = 0;
+    for (const auto &base : bases) {
+      if (base.isVirtual() != is_virtual ||
+          IsBaseWithoutState(base.getType()->getAsCXXRecordDecl())) {
+        continue;
+      }
+      auto type = base.getType().getUnqualifiedType();
+      auto *field =
+          create(base, is_virtual ? "__vbase" : "__base", index, type);
+      base_fields.bases[field] = {decl, &base};
+      if (is_virtual) {
+        base_fields.pointers[field] =
+            create(base, "__vbase_ptr", index, ctx.getPointerType(type));
+      }
+      fields.push_back(field);
+      ++index;
+    }
+  };
+  // The virtual bases of all the bases are constructed first.
+  add(decl->vbases(), /*is_virtual=*/true);
+  add(decl->bases(), /*is_virtual=*/false);
   return base_fields.by_record[decl] = std::move(fields);
 }
 
 const clang::CXXBaseSpecifier *GetBaseOfField(const clang::FieldDecl *field) {
   auto it = base_fields.bases.find(field);
   return it == base_fields.bases.end() ? nullptr : it->second.specifier;
+}
+
+std::vector<clang::FieldDecl *>
+GetVirtualBaseFields(const clang::CXXRecordDecl *decl) {
+  std::vector<clang::FieldDecl *> fields;
+  if (decl->hasDefinition() && decl->getNumVBases() != 0) {
+    for (auto *field : GetBaseFields(decl->getDefinition())) {
+      if (GetBaseOfField(field)->isVirtual()) {
+        fields.push_back(field);
+      }
+    }
+  }
+  return fields;
+}
+
+clang::FieldDecl *GetVirtualBasePointer(const clang::FieldDecl *field) {
+  auto it = base_fields.pointers.find(field);
+  return it == base_fields.pointers.end() ? nullptr : it->second;
+}
+
+bool IsDirectBase(const clang::FieldDecl *field) {
+  return llvm::any_of(GetRecordOfField(field)->bases(), [&](const auto &base) {
+    return base.isVirtual() && field->getASTContext().hasSameUnqualifiedType(
+                                   base.getType(), field->getType());
+  });
 }
 
 const clang::CXXRecordDecl *GetRecordOfField(const clang::FieldDecl *field) {
@@ -891,7 +963,8 @@ clang::FieldDecl *GetBaseField(const clang::CXXRecordDecl *decl,
                                const clang::CXXBaseSpecifier *base) {
   auto type = base->getType()->getCanonicalTypeUnqualified();
   for (auto *field : GetBaseFields(decl->getDefinition())) {
-    if (field->getType()->getCanonicalTypeUnqualified() == type) {
+    if (field->getType()->getCanonicalTypeUnqualified() == type &&
+        GetBaseOfField(field)->isVirtual() == base->isVirtual()) {
       return field;
     }
   }
@@ -907,8 +980,62 @@ std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl) {
   return fields;
 }
 
+// Whether objects of a type have the bases of a class with virtual bases more
+// than once, unlike in C++, as each such class has storage for them.
+static bool HasStorageOfVirtualBases(clang::QualType type) {
+  auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
+  if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record)) {
+    return false;
+  }
+  return record->getNumVBases() != 0 ||
+         llvm::any_of(GetAllFields(record), [](const auto *field) {
+           return HasStorageOfVirtualBases(field->getType());
+         });
+}
+
+// The offset of the end of record, or of one of its fields, in the layout of a
+// record with storage of virtual bases.
+static uint64_t GetStorageOffset(const clang::CXXRecordDecl *record,
+                                 const clang::FieldDecl *until) {
+  auto &ctx = record->getASTContext();
+  uint64_t pointer = ctx.getTypeSizeInChars(ctx.VoidPtrTy).getQuantity();
+  uint64_t offset = HasVPtr(record) ? pointer : 0;
+  for (auto *field : GetAllFields(record)) {
+    if (GetVirtualBasePointer(field)) {
+      offset = llvm::alignTo(offset, pointer) + pointer;
+    }
+    offset = llvm::alignTo(
+        offset, ctx.getTypeAlignInChars(field->getType()).getQuantity());
+    if (field == until) {
+      return offset;
+    }
+    offset += GetByteSize(ctx, field->getType());
+  }
+  return llvm::alignTo(
+      std::max<uint64_t>(offset, 1),
+      ctx.getTypeAlignInChars(ctx.getCanonicalTagType(record)).getQuantity());
+}
+
+uint64_t GetByteSize(clang::ASTContext &ctx, clang::QualType type) {
+  if (!HasStorageOfVirtualBases(type)) {
+    return ctx.getTypeSizeInChars(type).getQuantity();
+  }
+  if (auto *array = ctx.getAsConstantArrayType(type)) {
+    return array->getSize().getZExtValue() *
+           GetByteSize(ctx, array->getElementType());
+  }
+  return type->isArrayType()
+             ? 0
+             : GetStorageOffset(type->getAsCXXRecordDecl()->getDefinition(),
+                                nullptr);
+}
+
 uint64_t GetFieldByteOffset(const clang::FieldDecl *field) {
   auto &ctx = field->getASTContext();
+  if (auto *record = GetRecordOfField(field);
+      record && HasStorageOfVirtualBases(ctx.getCanonicalTagType(record))) {
+    return GetStorageOffset(record->getDefinition(), field);
+  }
   if (auto *base = GetBaseOfField(field)) {
     const auto &layout = ctx.getASTRecordLayout(GetRecordOfField(field));
     auto *record = base->getType()->getAsCXXRecordDecl();
@@ -1251,7 +1378,7 @@ static bool HasUserCopyConstructor(
   };
   // The copy of an object doesn't copy its virtual table pointer, as the
   // source may be the base of an object of a derived class.
-  if (UsesVTable(cxx)) {
+  if (UsesVTable(cxx) || cxx->getNumVBases() != 0) {
     return true;
   }
   // A library type, such as std::vector<T>, copies the objects of its type
@@ -1745,6 +1872,17 @@ bool UsesReturnSlot(clang::QualType type) {
   return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
 }
 
+bool IsPairInPlace(const clang::FunctionDecl *function) {
+  if (!function->getIdentifier()) {
+    return false;
+  }
+  auto *space =
+      clang::dyn_cast<clang::NamespaceDecl>(function->getDeclContext());
+  return function->getName() == "__cpp2rust_pair_in_place" ||
+         (function->getName() == "pair_in_place" && space &&
+          space->getName() == "cpp2rust_library");
+}
+
 bool RequirementBuildsInStorage(const clang::FunctionDecl *method) {
   auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
   return clang::isa<clang::DeclStmt>(body->body_front());
@@ -1917,6 +2055,9 @@ bool IsConvertibleCXXMethodDecl(const clang::CXXMethodDecl *decl) {
 }
 
 bool IsConvertibleFunctionDecl(const clang::FunctionDecl *decl) {
+  if (IsPairInPlace(decl)) {
+    return false;
+  }
   return decl->hasBody() && decl->isThisDeclarationADefinition();
 }
 
@@ -2982,6 +3123,95 @@ clang::Expr *BuildInheritedConstruct(clang::Sema &sema,
   return result.get();
 }
 
+namespace {
+// The functions that a function uses, directly or not.
+class UsedFunctions : public clang::RecursiveASTVisitor<UsedFunctions> {
+public:
+  explicit UsedFunctions(clang::FunctionDecl *function) {
+    Add(function);
+    while (!pending_.empty()) {
+      current_ = pending_.pop_back_val();
+      if (current_->isInvalidDecl()) {
+        failed_.insert(current_);
+      }
+      TraverseDecl(current_);
+    }
+  }
+
+  // Those that have errors, or use such functions.
+  const llvm::SmallPtrSet<clang::FunctionDecl *, 8> &GetFailed() {
+    llvm::SmallVector<clang::FunctionDecl *> pending(failed_.begin(),
+                                                     failed_.end());
+    while (!pending.empty()) {
+      for (auto *user : users_[pending.pop_back_val()]) {
+        if (failed_.insert(user).second) {
+          pending.push_back(user);
+        }
+      }
+    }
+    return failed_;
+  }
+
+  bool shouldVisitTemplateInstantiations() const { return true; }
+
+  bool shouldVisitImplicitCode() const { return true; }
+
+  bool VisitExpr(clang::Expr *expr) {
+    if (expr->containsErrors()) {
+      failed_.insert(current_);
+    }
+    return true;
+  }
+
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    return Use(expr->getDecl());
+  }
+
+  bool VisitMemberExpr(clang::MemberExpr *expr) {
+    return Use(expr->getMemberDecl());
+  }
+
+  bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
+    return Use(expr->getConstructor());
+  }
+
+private:
+  bool Use(clang::ValueDecl *decl) {
+    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
+        function && function->isTemplateInstantiation()) {
+      if (auto *definition = function->getDefinition()) {
+        users_[definition].push_back(current_);
+        Add(definition);
+      }
+    }
+    return true;
+  }
+
+  void Add(clang::FunctionDecl *function) {
+    if (seen_.insert(function).second) {
+      pending_.push_back(function);
+    }
+  }
+
+  clang::FunctionDecl *current_ = nullptr;
+  llvm::SmallVector<clang::FunctionDecl *> pending_;
+  llvm::SmallPtrSet<clang::FunctionDecl *, 8> seen_;
+  llvm::SmallPtrSet<clang::FunctionDecl *, 8> failed_;
+  llvm::DenseMap<clang::FunctionDecl *,
+                 llvm::SmallVector<clang::FunctionDecl *, 2>>
+      users_;
+};
+} // namespace
+
+// The members of a class template that can't be instantiated, as the copy
+// constructor of a map whose values can't be copied, don't exist.
+static void DeleteFailedInstantiations(clang::FunctionDecl *function) {
+  for (auto *failed : UsedFunctions(function).GetFailed()) {
+    failed->setBody(nullptr);
+    failed->setDeletedAsWritten(true);
+  }
+}
+
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
   // The parameters of inherited constructors have no names.
   for (auto *ctor : decl->ctors()) {
@@ -3018,6 +3248,7 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
       instantiations.perform();
     }
     if (trial.failed() || errors.hasErrorOccurred()) {
+      DeleteFailedInstantiations(fn);
       fn->setDeletedAsWritten(true);
     }
   };
@@ -3046,7 +3277,8 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
   for (auto *method : decl->methods()) {
     if (method->isMoveAssignmentOperator() && !method->isUserProvided() &&
         !method->doesThisDeclarationHaveABody() && !method->isDeleted() &&
-        NeedsDefaultedMoveAssignment(decl) && !IsDerivedCopyOrMove(method)) {
+        NeedsDefaultedMoveAssignment(decl)) {
+      // Even if it is derived, which uses those of the bases and fields.
       define(method, [&] {
         sema.DefineImplicitMoveAssignment(decl->getLocation(), method);
       });
@@ -3412,9 +3644,10 @@ bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
 
 clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
                                  const clang::FieldDecl *field) {
-  if (GetBaseOfField(field)) {
+  if (auto *base = GetBaseOfField(field)) {
     for (const auto *init : ctor->inits()) {
       if (init->isBaseInitializer() &&
+          init->isBaseVirtual() == base->isVirtual() &&
           field->getASTContext().hasSameUnqualifiedType(
               clang::QualType(init->getBaseClass(), 0), field->getType())) {
         return init->getInit();
@@ -3479,6 +3712,7 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
   auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
   auto *ctor = GetConvertedDefaultConstructor(cxx);
   if (!ctor || ctor->getNumParams() != 0 || cxx->isPolymorphic() ||
+      cxx->getNumVBases() != 0 ||
       cxx->getNumBases() != GetBaseFields(cxx).size()) {
     return false;
   }

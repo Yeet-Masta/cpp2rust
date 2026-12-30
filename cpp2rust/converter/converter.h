@@ -277,6 +277,16 @@ public:
 
   std::string GetBaseFieldPath(llvm::ArrayRef<clang::FieldDecl *> path);
 
+  // The pointer that object, a pointer, has to its virtual base in field.
+  virtual std::string GetVirtualBase(const std::string &object,
+                                     const clang::FieldDecl *field);
+  // The storage of a member of a pair, given that of the pair.
+  virtual std::string GetPairMemberReceiver(const std::string &pair,
+                                            unsigned index);
+  void EmitNotAssigned(const clang::FieldDecl *field);
+  void ConstructBase(const clang::CXXRecordDecl *record,
+                     const clang::FieldDecl *field, clang::Expr *init,
+                     const std::string &receiver);
   virtual std::string ConvertUpcast(std::string ptr, clang::QualType type,
                                     llvm::ArrayRef<clang::FieldDecl *> path);
   virtual std::string ConvertDowncast(std::string ptr, clang::QualType type,
@@ -678,6 +688,10 @@ public:
                                          clang::QualType to);
 
   void ConvertFunctionPointerTransmute(clang::Expr *expr, clang::QualType type);
+
+  // Evaluates the object of the call of a member before the arguments that are
+  // evaluated before the call.
+  void HoistReceiver(const CallInfo &info);
 
   void EmitHoistedArgs(CallInfo &info);
 
@@ -1380,6 +1394,9 @@ protected:
   // made. Computed on first use, if not given.
   std::shared_ptr<const BoxedVars> boxed_vars_;
   // The parts of the library headers to translate. Computed on first use.
+  // For the next constructor of a class with virtual bases, the argument that
+  // says whether it constructs a complete object, or null if it does.
+  const char *base_constructor_arg_ = nullptr;
   std::shared_ptr<const LibraryUses> library_uses_;
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;

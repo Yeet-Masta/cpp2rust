@@ -42,12 +42,12 @@ pub struct std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigne
 {
     pub pointer_: *mut CxxVector<u8>,
 }
-impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub unsafe fn constructor_2 ( this: *mut Self , mut p: *mut CxxVector<u8> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut CxxVector<u8> , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ ); let mut deleter : std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ = <std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() ;
+impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub unsafe fn constructor_2(this: *mut Self, mut p: *mut CxxVector<u8> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut CxxVector<u8> , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ ); let mut deleter : std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ = <std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() ;
 ;
 ;
 std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ :: operator_call ( LvalueRef::bind(&raw const deleter ) , p , ) ;
 } }
-impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub unsafe fn constructor_3_1 ( this: *mut Self , mut p: *mut CxxVector<u8> , ) { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::constructor_2(&raw mut (*this).data_, p ) ;
+impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut CxxVector<u8> , ) { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::constructor_2(&raw mut (*this).data_, p ) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]

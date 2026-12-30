@@ -92,6 +92,33 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
             (p).clone(),
         );
     }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Inner>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<Inner> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__destroy(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                )
+            });
+        }
+    }
+    pub fn __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<Inner>,
+        _a1: LvalueRef<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
+    }
 }
 impl Default for std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
     fn default() -> Self {
@@ -210,6 +237,19 @@ impl Destructible for std_unique_ptr_Inner__std_default_delete_Inner__ {
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Inner>::null());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__>,
+    ) -> LvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ :: __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Inner__std_default_delete_Inner__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
     }
 }
 impl std_unique_ptr_Outer__std_default_delete_Outer__ {
@@ -457,13 +497,6 @@ fn main_0() -> i32 {
             == 135)
     );
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Inner__std_default_delete_Inner__::move_assign is never defined"
-        )
-    }
 }
 impl MoveAssignable for std_unique_ptr_Outer__std_default_delete_Outer__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {

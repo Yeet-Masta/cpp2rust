@@ -119,10 +119,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: S = ZeroInitialization::zero_init());
         assert!(
             ((({
-                temporary!(__tmp_0 = S { v: 4 });
+                temporary!(__tmp_1 = S { v: 4 });
                 S::operator_add_1(
-                    LvalueRef::bind(&(*(temporary!(__tmp_1 = S { v: 3 })))),
-                    LvalueRef::bind(&mut __tmp_0),
+                    LvalueRef::bind(&(*(temporary!(__tmp_0 = S { v: 3 })))),
+                    LvalueRef::bind(&mut __tmp_1),
                 )
             })
             .v) == (7))

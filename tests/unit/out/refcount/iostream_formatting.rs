@@ -458,19 +458,15 @@ fn main_0() -> i32 {
         match (
             match (
                 ({
+                    let _o: Ptr<Stream> = ({
+                        operator_shl_0(
+                            LvalueRef::bind(libcc2rs::cout()),
+                            LvalueRef::bind(p.as_pointer()),
+                        )
+                    })
+                    .as_pointer();
                     temporary!(__tmp_21 = Rc::new(RefCell::new(P { x: 3, y: 4_f64 })));
-                    operator_shl_0(
-                        LvalueRef::bind(
-                            ({
-                                operator_shl_0(
-                                    LvalueRef::bind(libcc2rs::cout()),
-                                    LvalueRef::bind(p.as_pointer()),
-                                )
-                            })
-                            .as_pointer(),
-                        ),
-                        LvalueRef::bind(__tmp_21.as_pointer()),
-                    )
+                    operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(__tmp_21.as_pointer()))
                 })
                 .as_pointer(),
                 { ({ side_2() }) },

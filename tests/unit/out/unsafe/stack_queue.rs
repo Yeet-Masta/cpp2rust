@@ -550,6 +550,18 @@ impl std_list_int__std_allocator_int__ {
         }
         std_list_int__std_allocator_int__::__reset(LvalueRef::bind(this));
     }
+    pub unsafe fn swap(this: LvalueRef<Self>, other: LvalueRef<std_list_int__std_allocator_int__>) {
+        let this = (this.as_ptr() as *mut std_list_int__std_allocator_int__);
+        let other = (other.as_ptr() as *mut std_list_int__std_allocator_int__);
+        swap(
+            (&mut (*this).end_).bind_lvalue(),
+            (&mut (*other).end_).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+    }
     unsafe fn __reset(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_list_int__std_allocator_int__);
         (*(*this).end_).next = (*this).end_;
@@ -749,6 +761,20 @@ impl CopyAssignable for std_list_int__std_allocator_int__ {
                     std_list_int__std_allocator_int__::end_20(LvalueRef::bind(&raw const (*other)));
                 std_list_int__std_allocator_int__ :: assign_12_class_std___cpp2rust_list_iterator_int__true__0 ( LvalueRef::bind(this ) , _first , _last , )
             });
+        }
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl MoveAssignable for std_list_int__std_allocator_int__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_list_int__std_allocator_int__>,
+    ) -> LvalueRef<std_list_int__std_allocator_int__> {
+        let this = (this.as_ptr() as *mut std_list_int__std_allocator_int__);
+        let other = (other.as_ptr() as *mut std_list_int__std_allocator_int__);
+        if ((this) != (other)) {
+            std_list_int__std_allocator_int__::clear(LvalueRef::bind(this));
+            std_list_int__std_allocator_int__::swap(LvalueRef::bind(this), LvalueRef::bind(other));
         }
         return LvalueRef::bind(&mut (*this));
     }
@@ -1042,6 +1068,29 @@ impl std_deque_int__std_allocator_int__ {
             std_deque_int__std_allocator_int__::pop_front(LvalueRef::bind(this));
         }
     }
+    pub unsafe fn swap(
+        this: LvalueRef<Self>,
+        other: LvalueRef<std_deque_int__std_allocator_int__>,
+    ) {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        let other = (other.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        swap(
+            (&mut (*this).slots_).bind_lvalue(),
+            (&mut (*other).slots_).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).capacity_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).capacity_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).first_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).first_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+    }
     unsafe fn __const_iterator(
         this: LvalueRef<Const<Self>>,
         mut index: usize,
@@ -1220,6 +1269,20 @@ impl CopyAssignable for std_deque_int__std_allocator_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
+impl MoveAssignable for std_deque_int__std_allocator_int__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_deque_int__std_allocator_int__>,
+    ) -> LvalueRef<std_deque_int__std_allocator_int__> {
+        let this = (this.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        let other = (other.as_ptr() as *mut std_deque_int__std_allocator_int__);
+        if ((this) != (other)) {
+            std_deque_int__std_allocator_int__::clear(LvalueRef::bind(this));
+            std_deque_int__std_allocator_int__::swap(LvalueRef::bind(this), LvalueRef::bind(other));
+        }
+        return LvalueRef::bind(&mut (*this));
+    }
+}
 impl Default for std_deque_int__std_allocator_int__ {
     fn default() -> Self {
         unsafe {
@@ -1382,6 +1445,31 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
                 LvalueRef::bind(this),
             );
         }
+    }
+    pub unsafe fn swap(
+        this: LvalueRef<Self>,
+        other: LvalueRef<std_deque_std_basic_string_char___std_allocator_std_basic_string_char___>,
+    ) {
+        let this = (this.as_ptr()
+            as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___);
+        let other = (other.as_ptr()
+            as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___);
+        swap(
+            (&mut (*this).slots_).bind_lvalue(),
+            (&mut (*other).slots_).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).capacity_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).capacity_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).first_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).first_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
+        swap(
+            ((&mut (*this).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+            ((&mut (*other).size_ as *mut usize).cast::<u64>()).bind_lvalue(),
+        );
     }
     unsafe fn __const_iterator(
         this: LvalueRef<Const<Self>>,
@@ -1563,6 +1651,27 @@ impl CopyAssignable for std_deque_std_basic_string_char___std_allocator_std_basi
                 let _last: std___cpp2rust_deque_iterator_std_basic_string_char___true_  = std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_20 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
                 std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: assign_12_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true__0 ( LvalueRef::bind(this ) , _first , _last , )
             });
+        }
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl MoveAssignable for std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_deque_std_basic_string_char___std_allocator_std_basic_string_char___>,
+    ) -> LvalueRef<std_deque_std_basic_string_char___std_allocator_std_basic_string_char___> {
+        let this = (this.as_ptr()
+            as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___);
+        let other = (other.as_ptr()
+            as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___);
+        if ((this) != (other)) {
+            std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::clear(
+                LvalueRef::bind(this),
+            );
+            std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::swap(
+                LvalueRef::bind(this),
+                LvalueRef::bind(other),
+            );
         }
         return LvalueRef::bind(&mut (*this));
     }
@@ -1863,14 +1972,14 @@ pub struct std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int__
     c: CxxVector<(i32, i32)>,
     comp: FnPtr<fn(ParameterObject<(i32, i32)>, ParameterObject<(i32, i32)>) -> bool>,
 }
-impl std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ { pub unsafe fn constructor_2 ( this: *mut Self , compare: LvalueRef<Const<FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool > >>, ) { let compare = (compare.as_ptr() as *const FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool > ); Constructor::construct((&raw mut (*this).c), ()) ;
+impl std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ { pub unsafe fn constructor_2(this: *mut Self, compare: LvalueRef<Const<FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool > >>, ) { let compare = (compare.as_ptr() as *const FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool > ); Constructor::construct((&raw mut (*this).c), ()) ;
 (&raw mut (*this).comp).write(( * compare ) .copy_from() ); } pub unsafe fn empty ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); return (( * this ) . c ).empty() ;
 } pub unsafe fn top ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<(i32, i32) >> { let this = (this.as_ptr() as *const std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); return LvalueRef ::bind ( & *(( * this ) . c ).front() ) ;
 } pub unsafe fn push_10 ( this: LvalueRef<Self> , value: RvalueRef<(i32, i32) >, ) { let this = (this.as_ptr() as *mut std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); let value = (value.as_ptr() as *mut (i32, i32) ); CxxVector::push_back((& mut ( * this ) . c ).bind_lvalue(), (value ).bind_rvalue()) ;
 { temporary!(__tmp_19: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());temporary!(__tmp_20: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());( { temporary!(__tmp_19 = (( * this ) . c ).begin() ); temporary!(__tmp_20 = (( * this ) . c ).end() ); let _comp: FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool >  = ( * this ) . comp .copy_from() ; push_heap_10 ( ParameterObject::bind(& mut __tmp_19) , ParameterObject::bind(& mut __tmp_20) , _comp , ) } ) } ;
 } pub unsafe fn pop ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); { temporary!(__tmp_21: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());temporary!(__tmp_22: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());( { temporary!(__tmp_21 = (( * this ) . c ).begin() ); temporary!(__tmp_22 = (( * this ) . c ).end() ); let _comp: FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool >  = ( * this ) . comp .copy_from() ; pop_heap_11 ( ParameterObject::bind(& mut __tmp_21) , ParameterObject::bind(& mut __tmp_22) , _comp , ) } ) } ;
 CxxVector::pop_back((& mut ( * this ) . c ).bind_lvalue()) ;
-} pub unsafe fn constructor_8 ( this: *mut Self , _a0: RvalueRef<std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ >, ) { let _a0 = (_a0.as_ptr() as *mut std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); Constructor::construct((&raw mut (*this).c), ((& mut ( * _a0 ) . c ).bind_rvalue(),)) ;
+} pub unsafe fn constructor_8(this: *mut Self, _a0: RvalueRef<std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ >, ) { let _a0 = (_a0.as_ptr() as *mut std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); Constructor::construct((&raw mut (*this).c), ((& mut ( * _a0 ) . c ).bind_rvalue(),)) ;
 (&raw mut (*this).comp).write(( * _a0 ) . comp .move_from() ); } pub unsafe fn emplace_11_int_int ( this: LvalueRef<Self> , args_0: RvalueRef<i32 >, args_1: RvalueRef<i32 >, ) { let this = (this.as_ptr() as *mut std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__ ); let args_0 = (args_0.as_ptr() as *mut i32 ); let args_1 = (args_1.as_ptr() as *mut i32 ); &mut *CxxVector::emplace_back((& mut ( * this ) . c ).bind_lvalue(), (<RvalueRef<i32 >>::bind(args_0 ),<RvalueRef<i32 >>::bind(args_1 ),)) ;
 { temporary!(__tmp_23: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());temporary!(__tmp_24: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());( { temporary!(__tmp_23 = (( * this ) . c ).begin() ); temporary!(__tmp_24 = (( * this ) . c ).end() ); let _comp: FnPtr<fn(ParameterObject<(i32, i32) >,ParameterObject<(i32, i32) >,) -> bool >  = ( * this ) . comp .copy_from() ; push_heap_10 ( ParameterObject::bind(& mut __tmp_23) , ParameterObject::bind(& mut __tmp_24) , _comp , ) } ) } ;
 } }
@@ -1883,12 +1992,12 @@ pub struct std_stack_std_basic_string_char___std_deque_std_basic_string_char___s
 {
     c: std_deque_std_basic_string_char___std_allocator_std_basic_string_char___,
 }
-impl std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = (this.as_ptr() as *const std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); return std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: size ( LvalueRef::bind(&raw const ( * this ) . c ) , ) ;
+impl std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = (this.as_ptr() as *const std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); return std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: size ( LvalueRef::bind(&raw const ( * this ) . c ) , ) ;
 } pub unsafe fn top_6 ( this: LvalueRef<Self> , ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); return LvalueRef ::bind ( ((std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: back_40 ( LvalueRef::bind(&raw mut ( * this ) . c ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ;
 } pub unsafe fn push_9 ( this: LvalueRef<Self> , value: RvalueRef<Vec<libc::c_char> >, ) { let this = (this.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); let value = (value.as_ptr() as *mut Vec<libc::c_char> ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: push_back_43 ( LvalueRef::bind(&raw mut ( * this ) . c ) , RvalueRef ::bind ( value ) , ) ;
 } pub unsafe fn pop ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: pop_back ( LvalueRef::bind(&raw mut ( * this ) . c ) , ) ;
-} pub unsafe fn constructor_5 ( this: *mut Self , _a0: LvalueRef<Const<std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ >>, ) { let _a0 = (_a0.as_ptr() as *const std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::constructor_6(&raw mut (*this).c, LvalueRef::bind(& ( * _a0 ) . c )) ;
-} pub unsafe fn constructor_6 ( this: *mut Self , _a0: RvalueRef<std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ >, ) { let _a0 = (_a0.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::constructor_7(&raw mut (*this).c, RvalueRef::bind(& mut ( * _a0 ) . c )) ;
+} pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ >>, ) { let _a0 = (_a0.as_ptr() as *const std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::constructor_6(&raw mut (*this).c, LvalueRef::bind(& ( * _a0 ) . c )) ;
+} pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ >, ) { let _a0 = (_a0.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::constructor_7(&raw mut (*this).c, RvalueRef::bind(& mut ( * _a0 ) . c )) ;
 } pub unsafe fn emplace_10_const_char__ref_arr2arr ( this: LvalueRef<Self> , args : *const [ libc::c_char ; 2] , ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ ); return LvalueRef ::bind ( ((std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: emplace_back_44_const_char__ref_arr2arr ( LvalueRef::bind(&raw mut ( * this ) . c ) , args , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ;
 } }
 impl Default for std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ { fn default() -> Self { unsafe { std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ { c : <std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ >::default() , } } } }
@@ -2973,23 +3082,6 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_list_iterator_int__true_
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
-    }
-}
-impl MoveAssignable for std_deque_int__std_allocator_int__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_deque_int__std_allocator_int__::move_assign is never defined")
-    }
-}
-impl MoveAssignable for std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::move_assign is never defined"
-        )
-    }
-}
-impl MoveAssignable for std_list_int__std_allocator_int__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_list_int__std_allocator_int__::move_assign is never defined")
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

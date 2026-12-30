@@ -34,7 +34,8 @@ public:
     size_t code = this->hash_(key);
     __cpp2rust_hash_node<pair<const Key, T>> *node = this->__find(key, code);
     if (node == nullptr) {
-      node = new __cpp2rust_hash_node<pair<const Key, T>>(key, T());
+      node = new __cpp2rust_hash_node<pair<const Key, T>>(__cpp2rust_mapped(),
+                                                          key);
       this->__attach(node, code);
     }
     return node->value.second;
@@ -43,7 +44,8 @@ public:
     size_t code = this->hash_(key);
     __cpp2rust_hash_node<pair<const Key, T>> *node = this->__find(key, code);
     if (node == nullptr) {
-      node = new __cpp2rust_hash_node<pair<const Key, T>>(std::move(key), T());
+      node = new __cpp2rust_hash_node<pair<const Key, T>>(__cpp2rust_mapped(),
+                                                          std::move(key));
       this->__attach(node, code);
     }
     return node->value.second;
@@ -74,9 +76,10 @@ public:
                                                  false);
     }
     return pair<typename Base::iterator, bool>(
-        this->__attach(new __cpp2rust_hash_node<pair<const Key, T>>(
-                           key, T(std::forward<Args>(args)...)),
-                       code),
+        this->__attach(
+            new __cpp2rust_hash_node<pair<const Key, T>>(
+                __cpp2rust_mapped(), key, std::forward<Args>(args)...),
+            code),
         true);
   }
   template <class U>
@@ -105,7 +108,8 @@ public:
     }
     return pair<typename Base::iterator, bool>(
         this->__attach(new __cpp2rust_hash_node<pair<const Key, T>>(
-                           std::move(key), T(std::forward<Args>(args)...)),
+                           __cpp2rust_mapped(), std::move(key),
+                           std::forward<Args>(args)...),
                        code),
         true);
   }

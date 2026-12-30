@@ -1387,6 +1387,33 @@ impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
             (p).clone(),
         );
     }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Resource>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<Resource> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__destroy(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                )
+            });
+        }
+    }
+    pub fn __assign_8_class_Resource_ptr_struct_std_default_delete_class_Resource__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<Resource>,
+        _a1: LvalueRef<std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
+    }
 }
 impl std_unique_ptr_Resource__std_default_delete_Resource__ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Resource>) {
@@ -1446,6 +1473,20 @@ impl Destructible for std_unique_ptr_Resource__std_default_delete_Resource__ {
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Resource>::null());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__>,
+    ) -> LvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ :: __assign_8_class_Resource_ptr_struct_std_default_delete_class_Resource__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Resource__std_default_delete_Resource__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn make_unique_6(
@@ -2473,13 +2514,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Resource {
         let (args,) = __args;
         let args = args.const_cast();
         __return.write((*args.upgrade().deref()).clone());
-    }
-}
-impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Resource__std_default_delete_Resource__::move_assign is never defined"
-        )
     }
 }
 pub fn __cpp2rust_init_globals() {}

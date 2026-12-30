@@ -5,10 +5,6 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t4<T1>() -> BidirectionalIterator<T1> {
-    BidirectionalIterator::default()
-}
-
 fn t5<T1: ByteRepr>() -> RandomAccessIterator<T1> {
     RandomAccessIterator::default()
 }

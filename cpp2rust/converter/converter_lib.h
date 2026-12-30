@@ -87,6 +87,19 @@ bool IsBaseWithoutState(const clang::CXXRecordDecl *base);
 // The base that field holds, or null for a field that the class declares.
 const clang::CXXBaseSpecifier *GetBaseOfField(const clang::FieldDecl *field);
 
+// A class with virtual bases has a field with storage for each of them, which
+// is only used by a complete object, and a pointer to the base, which is in the
+// storage of the complete object that the object is a base of.
+std::vector<clang::FieldDecl *>
+GetVirtualBaseFields(const clang::CXXRecordDecl *decl);
+
+// The pointer to the virtual base that field holds, or null for other fields.
+clang::FieldDecl *GetVirtualBasePointer(const clang::FieldDecl *field);
+
+// Whether the virtual base that field holds is one of the bases that its class
+// names.
+bool IsDirectBase(const clang::FieldDecl *field);
+
 // The class whose struct has field.
 const clang::CXXRecordDecl *GetRecordOfField(const clang::FieldDecl *field);
 
@@ -100,6 +113,10 @@ std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl);
 
 // The offset of a field, which may hold a base, in the C++ layout of its class.
 uint64_t GetFieldByteOffset(const clang::FieldDecl *field);
+
+// The size of the objects of a type: that in C++, unless they have storage for
+// virtual bases.
+uint64_t GetByteSize(clang::ASTContext &ctx, clang::QualType type);
 
 // The fields that lead from the derived class to the base class of a cast
 // between them. Empty if a base on the way has no field.
@@ -124,6 +141,12 @@ void CollectHierarchies(clang::ASTContext &ctx);
 
 bool UsesVTable(const clang::CXXRecordDecl *decl);
 
+// The method that a virtual call of method, of a virtual base of decl, calls
+// for an object of class decl.
+const clang::CXXMethodDecl *
+GetFinalOverrider(const clang::CXXRecordDecl *decl,
+                  const clang::CXXMethodDecl *method);
+
 // Whether method is called through a trait.
 bool IsTraitMethod(const clang::CXXMethodDecl *method);
 
@@ -137,8 +160,10 @@ bool IntroducesVirtualDestructor(const clang::CXXRecordDecl *decl);
 bool HasVirtualDelete(const clang::CXXRecordDecl *decl);
 
 // The paths to the bases of decl that have a virtual table pointer, and an
-// empty path if decl has one, in the order of their construction.
-std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl);
+// empty path if decl has one, in the order of their construction. Those to
+// virtual bases are only a part of complete objects.
+std::vector<BasePath> GetVPtrPaths(const clang::CXXRecordDecl *decl,
+                                   bool complete = true);
 
 // The first declaration of a virtual method, whose class has it in its virtual
 // table.
@@ -331,6 +356,10 @@ bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);
 bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool UsesReturnSlot(clang::QualType type);
+
+// Whether the arguments of a function are the members of the pair that it
+// returns; see rules/pair/library.h.
+bool IsPairInPlace(const clang::FunctionDecl *function);
 
 bool RequirementBuildsInStorage(const clang::FunctionDecl *method);
 

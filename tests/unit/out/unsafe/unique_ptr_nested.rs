@@ -113,6 +113,32 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
         let mut deleter: std_default_delete_Inner_ = <std_default_delete_Inner_>::default();
         std_default_delete_Inner_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Inner) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let mut old: *mut Inner = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1(
+        this: LvalueRef<Self>,
+        mut p: *mut Inner,
+        _a1: LvalueRef<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>,
+    ) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
 }
 impl Default for std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
     fn default() -> Self {
@@ -221,6 +247,24 @@ impl Destructible for std_unique_ptr_Inner__std_default_delete_Inner__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__>,
+    ) -> LvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__> {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
+        let other = (other.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
+        ({
+            let _p: *mut Inner = std_unique_ptr_Inner__std_default_delete_Inner__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ :: __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl std_unique_ptr_Outer__std_default_delete_Outer__ {
@@ -432,13 +476,6 @@ unsafe fn main_0() -> i32 {
             == (135))
     );
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Inner__std_default_delete_Inner__::move_assign is never defined"
-        )
-    }
 }
 impl MoveAssignable for std_unique_ptr_Outer__std_default_delete_Outer__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {

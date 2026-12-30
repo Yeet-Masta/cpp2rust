@@ -70,6 +70,33 @@ impl std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
             (p).clone(),
         );
     }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Edge>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<Edge> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__destroy(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                )
+            });
+        }
+    }
+    pub fn __assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<Edge>,
+        _a1: LvalueRef<std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
+    }
 }
 impl Default for std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
     fn default() -> Self {
@@ -117,6 +144,33 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
             LvalueRef::bind(deleter.as_pointer()),
             (p).clone(),
         );
+    }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                )
+            });
+        }
+    }
+    pub fn __assign_8_int_ptr_struct_std_default_delete_intarrarr__1(
+        this: LvalueRef<Self>,
+        mut p: Ptr<i32>,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>,
+    ) {
+        let this = this.as_pointer();
+        let _a1 = _a1.as_pointer();
+        ({
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__reset(
+                LvalueRef::bind(this.clone()),
+                (p).clone(),
+            )
+        });
     }
 }
 impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
@@ -197,6 +251,19 @@ impl Destructible for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__
         field!(field!(this, data_), pointer_).write(Ptr::<Edge>::null());
     }
 }
+impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__>,
+    ) -> LvalueRef<std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ :: __assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
+    }
+}
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub fn constructor_1_1(this: Ptr<Self>) {
         field!(this, data_).write(
@@ -264,6 +331,19 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+    }
+}
+impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
+    ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        ({
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ :: __assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        });
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn make_unique_0(
@@ -898,19 +978,5 @@ fn main_0() -> i32 {
     let mut total_weight: f64 = ({ MSTKruskal_4(LvalueRef::bind(graph.as_pointer())) });
     assert!((total_weight == 19_f64));
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::move_assign is never defined"
-        )
-    }
-}
-impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_intarrarr__std_default_delete_intarrarr__::move_assign is never defined"
-        )
-    }
 }
 pub fn __cpp2rust_init_globals() {}

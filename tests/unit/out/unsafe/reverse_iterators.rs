@@ -140,7 +140,7 @@ pub struct std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_v
 {
     base_: RandomAccessIterator<i32>,
 }
-impl std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ { pub unsafe fn constructor_2 ( this: *mut Self , base: ParameterObject<RandomAccessIterator<i32> >, ) { let base = (base.as_ptr() as *mut RandomAccessIterator<i32> ); Constructor::construct((&raw mut (*this).base_), ((base ).bind_lvalue_const(),)) ;
+impl std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ { pub unsafe fn constructor_2(this: *mut Self, base: ParameterObject<RandomAccessIterator<i32> >, ) { let base = (base.as_ptr() as *mut RandomAccessIterator<i32> ); Constructor::construct((&raw mut (*this).base_), ((base ).bind_lvalue_const(),)) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<i32 >> { let this = (this.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ ); object!(position, (RandomAccessIterator<i32> ), |position| Constructor::construct((position), ((& ( * this ) . base_ ).bind_lvalue_const(),)) ); ;
 ;
 PrefixDecrement::prefix_decrement((& mut position ).bind_lvalue()).as_ptr() ;

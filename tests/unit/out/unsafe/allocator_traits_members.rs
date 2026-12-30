@@ -145,7 +145,7 @@ let mut q : *mut Vec<libc::c_char> = allocator_traits_allocate_5 ( LvalueRef ::b
 ( * this ) . c = k ;
 } ( { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( ( * this ) . n ) as isize ) ; allocator_traits_construct_9 ( LvalueRef ::bind ( _allocator ) , _object , LvalueRef ::bind ( v ) , ) } ) ;
 ( * this ) . n .prefix_inc() ;
-} pub unsafe fn constructor_1 ( this: *mut Self , ) { (&raw mut (*this).a).write(CxxAllocator::zero_init() ); (&raw mut (*this).d).write(std::ptr::null_mut() ); (&raw mut (*this).n).write(0_usize ); (&raw mut (*this).c).write(0_usize ); } }
+} pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).a).write(CxxAllocator::zero_init() ); (&raw mut (*this).d).write(std::ptr::null_mut() ); (&raw mut (*this).n).write(0_usize ); (&raw mut (*this).c).write(0_usize ); } }
 impl Destructible for Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ ); { let mut i : usize = 0_usize ;
 ;
 ;

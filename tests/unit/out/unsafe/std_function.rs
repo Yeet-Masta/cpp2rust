@@ -398,6 +398,28 @@ impl CopyAssignable for std_function_void__const_std_basic_string_char__ref__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
+impl MoveAssignable for std_function_void__const_std_basic_string_char__ref__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_function_void__const_std_basic_string_char__ref__>,
+    ) -> LvalueRef<std_function_void__const_std_basic_string_char__ref__> {
+        let this = (this.as_ptr() as *mut std_function_void__const_std_basic_string_char__ref__);
+        let other = (other.as_ptr() as *mut std_function_void__const_std_basic_string_char__ref__);
+        if ((this) != (other)) {
+            {
+                let __p = (*this).callable_;
+                if !__p.is_null() {
+                    let __p = (__p as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ );
+                    let __f = (*__p).__vptr.get().__delete;
+                    __f(__p);
+                }
+            };
+            (*this).callable_ = (*other).callable_;
+            (*other).callable_ = std::ptr::null_mut();
+        }
+        return LvalueRef::bind(&mut (*this));
+    }
+}
 impl Default for std_function_void__const_std_basic_string_char__ref__ {
     fn default() -> Self {
         unsafe {
@@ -1576,15 +1598,15 @@ impl Upcast<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_
 impl Downcast<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_> for std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ { unsafe fn downcast(__p: *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ) -> *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_  { (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) } }
 impl Polymorphic for std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) -> *mut __D { if __p.is_null() { return ::std::ptr::null_mut(); } let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ); let __f = (*__p).__vptr.get().__cast; __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D } }
 impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) { let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ); let __f = (*__p).__vptr.get().__delete; __f(__p); } }
-impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { pub unsafe fn constructor_1 ( this: *mut Self , f: LvalueRef<Const<FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> >>, ) { let f = (f.as_ptr() as *const FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(&raw mut (*this).__base) ;
-(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) .copy_from() ); } pub unsafe fn constructor_2 ( this: *mut Self , f: RvalueRef<FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> >, ) { let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { pub unsafe fn constructor_1(this: *mut Self, f: LvalueRef<Const<FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> >>, ) { let f = (f.as_ptr() as *const FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(&raw mut (*this).__base) ;
+(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) .copy_from() ); } pub unsafe fn constructor_2(this: *mut Self, f: RvalueRef<FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> >, ) { let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,)> ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * f ) .move_from() ); } pub unsafe fn call ( this: LvalueRef<Self> , args: LvalueRef<Const<Vec<libc::c_char> >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); let args = (args.as_ptr() as *const Vec<libc::c_char> ); { ( * this ) . f_ .call ( LvalueRef ::bind ( args ) , ) ;
 return ;
 ;
 } } pub unsafe fn clone ( this: LvalueRef<Const<Self>> , ) -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ { let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); return (base_ptr!({ let __p: *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_  = Box::leak(Box::new(<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >::zero_init())); std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::constructor_1(__p, LvalueRef::bind(& ( * this ) . f_ )) ;
 __p } , __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ) ;
-} pub unsafe fn constructor_4 ( this: *mut Self , _a0: LvalueRef<Const<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
-(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .copy_from() ); } pub unsafe fn constructor_5 ( this: *mut Self , _a0: RvalueRef<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
+} pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
+(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .copy_from() ); } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .move_from() ); } }
 pub unsafe fn operator_eq_0(
     f: LvalueRef<Const<std_function_void__const_std_basic_string_char__ref__>>,
@@ -1869,21 +1891,21 @@ unsafe fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: std_plus_int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: std_plus_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
         libc::printf(
             c"%d%d%d %d\n".as_ptr() as *const libc::c_char,
             (*(a).element((0_usize))),
             (*(a).element((1_usize))),
             (*(a).element((2_usize))),
             ({
-                temporary!(__tmp_12 = 2);
-                temporary!(__tmp_13 = 3);
+                temporary!(__tmp_13 = 2);
+                temporary!(__tmp_14 = 3);
                 std_plus_int_::operator_call(
-                    LvalueRef::bind(&(*(temporary!(__tmp_14 = <std_plus_int_>::default())))),
-                    LvalueRef::bind(&mut __tmp_12),
+                    LvalueRef::bind(&(*(temporary!(__tmp_12 = <std_plus_int_>::default())))),
                     LvalueRef::bind(&mut __tmp_13),
+                    LvalueRef::bind(&mut __tmp_14),
                 )
             }),
         )
@@ -1992,13 +2014,6 @@ impl CopyAssignable for std_function_int__int__ {
 impl MoveAssignable for std_function_int__int__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::move_assign is never defined")
-    }
-}
-impl MoveAssignable for std_function_void__const_std_basic_string_char__ref__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_function_void__const_std_basic_string_char__ref__::move_assign is never defined"
-        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

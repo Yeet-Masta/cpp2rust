@@ -1600,7 +1600,7 @@ private:
         }
       }
     }
-    if (HasRule(expr)) {
+    if (!IsPairOfClasses(callee) && HasRule(expr)) {
       return nullptr;
     }
     for (const auto &name :
@@ -1729,9 +1729,35 @@ private:
     return call.get();
   }
 
+  // Whether a function constructs a pair from the values of its members, some
+  // of which are objects that can't be moved to it, as a rule does.
+  static bool IsPairOfClasses(const clang::FunctionDecl *callee) {
+    return llvm::isa<clang::CXXConstructorDecl>(callee) &&
+           callee->getNumParams() > 1 &&
+           HasClassInPair(
+               clang::cast<clang::CXXConstructorDecl>(callee)->getParent());
+  }
+
+  static bool HasClassInPair(const clang::CXXRecordDecl *record) {
+    auto *pair =
+        llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(record);
+    if (!pair || !pair->isInStdNamespace() || pair->getName() != "pair") {
+      return false;
+    }
+    return llvm::any_of(pair->getTemplateArgs().asArray(), [](const auto &arg) {
+      auto type = arg.getAsType();
+      auto *member = type->getAsCXXRecordDecl();
+      return member && (HasClassInPair(member) ||
+                        (IsUserDefinedDecl(member) && UsesReturnSlot(type)));
+    });
+  }
+
   // The rules of std::make_pair are for the arguments that don't decay, and
   // aren't constants.
   static bool NeedsLibraryPair(const clang::CallExpr *call) {
+    if (HasClassInPair(call->getType()->getAsCXXRecordDecl())) {
+      return true;
+    }
     return llvm::any_of(call->arguments(), [](const clang::Expr *arg) {
       return arg->getType()->isArrayType() ||
              arg->getType()->isFunctionType() ||

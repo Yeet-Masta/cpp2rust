@@ -458,6 +458,10 @@ private:
 
   const char *GetThrowFunction() const override { return "throw"; }
 
+  std::string GetPairMemberReceiver(const std::string &pair,
+                                    unsigned index) override;
+  std::string GetVirtualBase(const std::string &object,
+                             const clang::FieldDecl *field) override;
   std::string ConvertUpcast(std::string ptr, clang::QualType type,
                             llvm::ArrayRef<clang::FieldDecl *> path) override;
   std::string ConvertDowncast(std::string ptr, clang::QualType type,

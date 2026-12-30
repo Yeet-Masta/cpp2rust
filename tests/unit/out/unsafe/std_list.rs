@@ -2962,7 +2962,7 @@ pub struct std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_
     end_: *mut std___cpp2rust_list_link,
     size_: usize,
 }
-impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub unsafe fn constructor_1 ( this: *mut Self , ) { (&raw mut (*this).end_).write((Box::leak(Box::<std___cpp2rust_list_link >::new(<std___cpp2rust_list_link >::default() )) as *mut std___cpp2rust_list_link ) ); (&raw mut (*this).size_).write(0_usize ); std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __reset ( LvalueRef::bind(this ) , ) ;
+impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).end_).write((Box::leak(Box::<std___cpp2rust_list_link >::new(<std___cpp2rust_list_link >::default() )) as *mut std___cpp2rust_list_link ) ); (&raw mut (*this).size_).write(0_usize ); std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __reset ( LvalueRef::bind(this ) , ) ;
 } pub unsafe fn back_35 ( this: LvalueRef<Self> , ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__ > { let this = (this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ ); return LvalueRef ::bind ( & mut ( * (derived_ptr!(( * ( * this ) . end_ ) . previous , std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___, __base) as *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ ) ) . value ) ;
 } pub unsafe fn push_back_42 ( this: LvalueRef<Self> , value: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) { let this = (this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ ); let value = (value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ); ( { let _next: *mut std___cpp2rust_list_link  = ( * this ) . end_ ; std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ :: __link ( LvalueRef::bind(this ) , _next , (base_ptr!({ let __p: *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___  = Box::leak(Box::new(<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ >::zero_init())); std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___::constructor_1_1(__p, RvalueRef::bind(value )) ;
 __p } , __base) as *mut std___cpp2rust_list_link ) , ) } ) ;
@@ -3064,6 +3064,32 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut i32) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        let mut old: *mut i32 = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_int_ptr_struct_std_default_delete_int__1(
+        this: LvalueRef<Self>,
+        mut p: *mut i32,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+    ) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        let _a1 =
+            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
     pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut i32) {
@@ -3119,6 +3145,24 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
+        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        ({
+            let _p: *mut i32 = std_unique_ptr_int__std_default_delete_int__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn make_unique_12(
@@ -3750,9 +3794,4 @@ impl MoveAssignable for std_list_std_basic_string_char___std_allocator_std_basic
 }
 impl CopyAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::move_assign is never defined") } }
-impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
-    }
-}
 pub unsafe fn __cpp2rust_init_globals() {}

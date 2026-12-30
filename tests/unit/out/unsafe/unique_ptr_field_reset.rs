@@ -73,6 +73,20 @@ impl std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
             );
         }
     }
+    pub unsafe fn __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1(
+        this: LvalueRef<Self>,
+        mut p: *mut Data,
+        _a1: LvalueRef<std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_>,
+    ) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_);
+        let _a1 =
+            (_a1.as_ptr() as *mut std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_);
+        std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
 }
 impl Default for std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
     fn default() -> Self {
@@ -142,6 +156,24 @@ impl Destructible for std_unique_ptr_Data__std_default_delete_Data__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Data__std_default_delete_Data__>,
+    ) -> LvalueRef<std_unique_ptr_Data__std_default_delete_Data__> {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Data__std_default_delete_Data__);
+        let other = (other.as_ptr() as *mut std_unique_ptr_Data__std_default_delete_Data__);
+        ({
+            let _p: *mut Data = std_unique_ptr_Data__std_default_delete_Data__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ :: __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -245,11 +277,6 @@ unsafe fn main_0() -> i32 {
             .v) == (6)))
     );
     return 0;
-}
-impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_unique_ptr_Data__std_default_delete_Data__::move_assign is never defined")
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const trace_0);

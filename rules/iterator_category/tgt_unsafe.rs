@@ -3,10 +3,6 @@
 
 use libcc2rs::unsafe_model::*;
 
-fn t4<T1>() -> BidirectionalIterator<T1> {
-    BidirectionalIterator::default()
-}
-
 fn t5<T1>() -> RandomAccessIterator<T1> {
     RandomAccessIterator::default()
 }

@@ -294,6 +294,10 @@ public:
 
   bool VisitUnaryOperator(clang::UnaryOperator *expr) {
     if (expr->isIncrementDecrementOp()) {
+      // The use of the object that is the result is that of the result.
+      if (expr->isGLValue()) {
+        return true;
+      }
       if (expr->getSubExpr()->getType()->isScalarType()) {
         AddValueUse(expr->getSubExpr(), /*write=*/true);
       } else {

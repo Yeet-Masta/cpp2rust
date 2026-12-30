@@ -29,6 +29,15 @@ template <class K, class T> struct __cpp2rust_key_of_map {
   static const K &key(const pair<const K, T> &value) { return value.first; }
 };
 
+// As pair_in_place of rules/pair/library.h.
+template <class T1, class T2> pair<T1, T2> __cpp2rust_pair_in_place(T1, T2) {
+  __builtin_unreachable();
+}
+
+// Selects the constructor of a node of a map with the arguments of the
+// constructor of the mapped value.
+struct __cpp2rust_mapped {};
+
 template <class It>
 using __cpp2rust_enable_iterator = typename enable_if<
     is_convertible<typename iterator_traits<It>::iterator_category,

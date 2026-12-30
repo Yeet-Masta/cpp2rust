@@ -30,9 +30,10 @@ takes the object as its first parameter, a reference. A constructor returns the
 object, and is called with the template arguments of the class.
 
 ```cpp
-template <class K, class T, class C, class A>
-bool map_contains(const std::map<K, T, C, A> &self, const K &key) {
-  return self.find(key) != self.end();
+template <class T1, class T2>
+void pair_swap(std::pair<T1, T2> &self, std::pair<T1, T2> &other) {
+  std::swap(self.first, other.first);
+  std::swap(self.second, other.second);
 }
 ```
 
@@ -44,6 +45,11 @@ one if the use has a natural translation, and a function if it doesn't.
 If the program catches exceptions, a function whose name starts with
 `throwing_`, e.g., `throwing_stoi`, is preferred to the one without, and to a
 rule. It throws the exceptions that C++ does, where the others panic.
+
+A pair is a Rust tuple. If its members are objects of classes that may not be
+moved, `pair_construct` of `rules/pair/library.h` replaces the rules of its
+constructors: the converter constructs the arguments of `pair_in_place` in the
+pair that it returns.
 
 The function templates that no rule is written for, such as most of
 `<algorithm>`, are redirected by name before the rules are loaded.

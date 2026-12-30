@@ -436,7 +436,7 @@ pub struct std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_
     #[byte_size(8)]
     pub pointer_: Ptr<Vec<i8>>,
 }
-impl std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ { pub fn constructor_2 ( this: Ptr<Self> , mut p: Ptr< Vec<i8> > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std_basic_string_char_arrarr_ > = Rc::new(RefCell::new(<std_default_delete_std_basic_string_char_arrarr_ >::default() )) ;
+impl std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ { pub  fn constructor_2(this: Ptr<Self>, mut p: Ptr< Vec<i8> > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std_basic_string_char_arrarr_ > = Rc::new(RefCell::new(<std_default_delete_std_basic_string_char_arrarr_ >::default() )) ;
 ;
 ;
 std_default_delete_std_basic_string_char_arrarr_ :: operator_call_3_class_std_basic_string_char_ ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;

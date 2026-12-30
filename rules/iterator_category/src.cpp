@@ -9,18 +9,6 @@ template <
     typename It, typename T1 = typename std::iterator_traits<It>::value_type,
     typename = typename std::enable_if<
         std::is_base_of<
-            std::bidirectional_iterator_tag,
-            typename std::iterator_traits<It>::iterator_category>::value &&
-        !std::is_base_of<
-            std::random_access_iterator_tag,
-            typename std::iterator_traits<It>::iterator_category>::value &&
-        !std::is_pointer<It>::value>::type>
-using t4 = It;
-
-template <
-    typename It, typename T1 = typename std::iterator_traits<It>::value_type,
-    typename = typename std::enable_if<
-        std::is_base_of<
             std::random_access_iterator_tag,
             typename std::iterator_traits<It>::iterator_category>::value &&
         !std::is_pointer<It>::value>::type>

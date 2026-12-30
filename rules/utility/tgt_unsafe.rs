@@ -30,3 +30,11 @@ fn t3<const T1: usize>() -> Tag<()> {
 fn f10<const T1: usize>() -> Tag<()> {
     Tag::new()
 }
+
+fn t4() -> Tag<()> {
+    Tag::new()
+}
+
+fn f11() -> Tag<()> {
+    Tag::new()
+}

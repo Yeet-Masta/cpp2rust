@@ -190,10 +190,10 @@ fn main_0() -> i32 {
         assert!(
             ({
                 ({
-                    temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 4 })));
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 4 })));
                     S::operator_add_1(
-                        LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 3 })))),
-                        LvalueRef::bind(__tmp_0.as_pointer()),
+                        LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 3 })))),
+                        LvalueRef::bind(__tmp_1.as_pointer()),
                     )
                 })
                 .v

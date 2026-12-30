@@ -700,31 +700,27 @@ fn main_0() -> i32 {
         ({ std_complex_double_::imag_4(LvalueRef::bind(p.as_pointer()),) })
     );
     {
-        temporary!(__tmp_43: Value<std_complex_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_44: Value<std_complex_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (({
+            let _os: Ptr<Stream> = match (({
+                operator_shl_6(
+                    LvalueRef::bind(libcc2rs::cout()),
+                    LvalueRef::bind(a.as_pointer()),
+                )
+            })
+            .as_pointer(),)
+            {
+                (__tmp_43,) => {
+                    __tmp_43.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    (__tmp_43).clone()
+                }
+            };
             temporary!(
-                __tmp_43 = Rc::new(RefCell::new(
+                __tmp_44 = Rc::new(RefCell::new(
                     ({ conj_10(LvalueRef::bind(b.as_pointer()),) })
                 ))
             );
-            operator_shl_6(
-                LvalueRef::bind(
-                    match (({
-                        operator_shl_6(
-                            LvalueRef::bind(libcc2rs::cout()),
-                            LvalueRef::bind(a.as_pointer()),
-                        )
-                    })
-                    .as_pointer(),)
-                    {
-                        (__tmp_44,) => {
-                            __tmp_44.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
-                            (__tmp_44).clone()
-                        }
-                    },
-                ),
-                LvalueRef::bind(__tmp_43.as_pointer()),
-            )
+            operator_shl_6(LvalueRef::bind(_os), LvalueRef::bind(__tmp_44.as_pointer()))
         })
         .as_pointer(),)
         {

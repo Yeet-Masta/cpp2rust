@@ -38,7 +38,7 @@ pub struct Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_ove
     pub __base_1: FnPtr<fn(*mut Vec<libc::c_char>, LvalueRef<Const<Vec<libc::c_char>>>)>,
     pub __base_2: Plain,
 }
-impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub unsafe fn constructor_3 ( this: *mut Self , _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 = (_a0.as_ptr() as *mut Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ ); (&raw mut (*this).__base).write(( * _a0 ) . __base .move_from() ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 .move_from() ); (&raw mut (*this).__base_2).write(( * _a0 ) . __base_2 ); } }
+impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 = (_a0.as_ptr() as *mut Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ ); (&raw mut (*this).__base).write(( * _a0 ) . __base .move_from() ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 .move_from() ); (&raw mut (*this).__base_2).write(( * _a0 ) . __base_2 ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

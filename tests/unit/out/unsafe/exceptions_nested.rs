@@ -1235,6 +1235,32 @@ impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
         let mut deleter: std_default_delete_Resource_ = <std_default_delete_Resource_>::default();
         std_default_delete_Resource_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Resource) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_);
+        let mut old: *mut Resource = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_class_Resource_ptr_struct_std_default_delete_class_Resource__1(
+        this: LvalueRef<Self>,
+        mut p: *mut Resource,
+        _a1: LvalueRef<std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_>,
+    ) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_);
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_);
+        std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
 }
 impl std_unique_ptr_Resource__std_default_delete_Resource__ {
     pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Resource) {
@@ -1291,6 +1317,24 @@ impl Destructible for std_unique_ptr_Resource__std_default_delete_Resource__ {
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__>,
+    ) -> LvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = (this.as_ptr() as *mut std_unique_ptr_Resource__std_default_delete_Resource__);
+        let other = (other.as_ptr() as *mut std_unique_ptr_Resource__std_default_delete_Resource__);
+        ({
+            let _p: *mut Resource = std_unique_ptr_Resource__std_default_delete_Resource__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_  = & mut ( * other ) . data_ ;
+            std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ :: __assign_8_class_Resource_ptr_struct_std_default_delete_class_Resource__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn make_unique_6(
@@ -2343,13 +2387,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Resource {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args).clone());
-    }
-}
-impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_unique_ptr_Resource__std_default_delete_Resource__::move_assign is never defined"
-        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

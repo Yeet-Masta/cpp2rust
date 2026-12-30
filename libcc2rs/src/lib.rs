@@ -43,6 +43,9 @@ pub use exception::{
 mod tag;
 pub use tag::Tag;
 
+mod virtual_base;
+pub use virtual_base::{VirtualBase, VirtualBaseUnsafe};
+
 mod vtable;
 pub use vtable::{TypeInfo, VPtr, pure_virtual_call};
 
@@ -196,7 +199,6 @@ pub mod unsafe_model {
     pub use crate::AllocatorTraitsUnsafe as AllocatorTraits;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
-    pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
     pub use crate::BinaryPredicateUnsafe as BinaryPredicate;
     pub use crate::BitwiseAndAssignmentUnsafe as BitwiseAndAssignment;
     pub use crate::BitwiseAndUnsafe as BitwiseAnd;
@@ -266,8 +268,6 @@ pub mod unsafe_model {
     pub use crate::LogicalNotUnsafe as LogicalNot;
     pub use crate::LogicalOrUnsafe as LogicalOr;
     pub use crate::LvalueRefUnsafe as LvalueRef;
-    pub use crate::MapNodeUnsafe as MapNode;
-    pub use crate::MapUnsafe as Map;
     pub use crate::MemberwiseUnsafe as Memberwise;
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
@@ -318,6 +318,7 @@ pub mod unsafe_model {
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
     pub use crate::UpcastUnsafe as Upcast;
     pub use crate::ValueInitializationUnsafe as ValueInitialization;
+    pub use crate::VirtualBaseUnsafe as VirtualBase;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::array_three_way_unsafe as array_three_way;
@@ -339,7 +340,6 @@ pub mod unsafe_model {
     pub use crate::cout_unsafe as cout;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
     pub use crate::lambda_unsafe as lambda;
-    pub use crate::map_emplace_constructed_unsafe as map_emplace_constructed;
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
