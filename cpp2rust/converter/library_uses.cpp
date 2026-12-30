@@ -83,6 +83,11 @@ public:
     return true;
   }
 
+  bool VisitUnaryExprOrTypeTraitExpr(clang::UnaryExprOrTypeTraitExpr *expr) {
+    AddType(expr->getTypeOfArgument());
+    return true;
+  }
+
   bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     AddDecl(expr->getDecl());
     return true;

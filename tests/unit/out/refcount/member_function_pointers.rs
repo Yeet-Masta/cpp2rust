@@ -1267,6 +1267,110 @@ pub fn mem_fn_17(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_P_ {}
+impl std_default_delete_P_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<P>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((40usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_P_ptr__std_default_delete_P___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<P>,
+}
+impl std___unique_ptr_data_P_ptr__std_default_delete_P___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<P>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<P>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_P_> =
+            Rc::new(RefCell::new(<std_default_delete_P_>::default()));
+        std_default_delete_P_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
+    }
+}
+impl std_unique_ptr_P__std_default_delete_P__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<P>) {
+        std___unique_ptr_data_P_ptr__std_default_delete_P___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_P__std_default_delete_P__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_P_ptr__std_default_delete_P___true_,
+}
+impl std_unique_ptr_P__std_default_delete_P__ {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<P> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+    }
+}
+impl Destructible for std_unique_ptr_P__std_default_delete_P__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_P_ptr__std_default_delete_P___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<P>::null());
+    }
+}
+pub fn make_unique_18(
+    __return: Ptr<std_unique_ptr_P__std_default_delete_P__>,
+    args_0: Ptr<i8>,
+    args_1: RvalueRef<i32>,
+) {
+    let args_1 = args_1.as_pointer();
+    std_unique_ptr_P__std_default_delete_P__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<P>::zero_init());
+        {
+            temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            P::constructor_1(
+                __p.clone(),
+                ParameterObject::bind(temporary!(
+                    __tmp_0 = Rc::new(RefCell::new({
+                        let mut __bytes = (args_0).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+                (args_1.read()),
+            )
+        };
+        __p
+    });
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
@@ -1421,11 +1525,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(p, (P), |p| {
-        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         P::constructor_1(
             p.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_0 = Rc::new(RefCell::new({
+                __tmp_1 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"ann")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -1435,11 +1539,11 @@ fn main_0() -> i32 {
         )
     });
     object!(q, (P), |q| {
-        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         P::constructor_1(
             q.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_1 = Rc::new(RefCell::new({
+                __tmp_2 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"bob")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -1468,8 +1572,8 @@ fn main_0() -> i32 {
     ({ grow.call(LvalueRef::bind((ptr).clone()), 2) });
     printf!(b"%d %d\n", { (*p.borrow()).age }, { (*q.borrow()).age });
     {
-        temporary!(__tmp_2: Value<std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" , ( std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ :: operator_call_2_struct_P_ref_struct_P_ref ( LvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(( { mem_fn_16 ( MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,LvalueRef<Const<P >>,) -> bool >::new(P::older) ) , ) } ) )))) , LvalueRef ::bind ( p .as_pointer() ) , LvalueRef ::bind ( q .as_pointer() ) , ) as i32 ) )
+        temporary!(__tmp_3: Value<std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        printf!( b"%d\n" , ( std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ :: operator_call_2_struct_P_ref_struct_P_ref ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( { mem_fn_16 ( MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,LvalueRef<Const<P >>,) -> bool >::new(P::older) ) , ) } ) )))) , LvalueRef ::bind ( p .as_pointer() ) , LvalueRef ::bind ( q .as_pointer() ) , ) as i32 ) )
     };
     let mut s: MemberFunctionPointer<FnPtr<fn(LvalueRef<P>) -> LvalueRef<P>>> =
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<P>) -> LvalueRef<P>>::new(P::self_));
@@ -1484,18 +1588,18 @@ fn main_0() -> i32 {
     let mut r: MemberFunctionPointer<FnPtr<fn(RvalueRef<P>) -> i32>> =
         MemberFunctionPointer::new(FnPtr::<fn(RvalueRef<P>) -> i32>::new(P::refq_7));
     {
-        temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<P > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<P > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
             ({ l.call(LvalueRef::bind(p.as_pointer()),) }),
             ({
                 r.call(RvalueRef::bind(temporary!(
-                    __tmp_3,
+                    __tmp_4,
                     P::constructor_1(
-                        __tmp_3.as_pointer(),
+                        __tmp_4.as_pointer(),
                         ParameterObject::bind(temporary!(
-                            __tmp_4 = Rc::new(RefCell::new({
+                            __tmp_5 = Rc::new(RefCell::new({
                                 let mut __bytes =
                                     (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
                                 __bytes.push(0);
@@ -1523,12 +1627,12 @@ fn main_0() -> i32 {
         ({ plus.call(LvalueRef::bind(p.as_pointer()), 3,) })
     );
     {
-        temporary!(__tmp_5: Value<Machine > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<Machine > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             Machine::feed(
                 LvalueRef::bind(temporary!(
-                    __tmp_5,
-                    Machine::constructor_1(__tmp_5.as_pointer())
+                    __tmp_6,
+                    Machine::constructor_1(__tmp_6.as_pointer())
                 )),
                 Ptr::<i8>::from_string_literal(b"xsabes1"),
             )
@@ -1546,15 +1650,15 @@ fn main_0() -> i32 {
             >
         ),
         |ops| {
-            temporary!(__tmp_7: Value<Box<[ (Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>) ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-            temporary!(__tmp_6: Value<CxxInitializerList<(Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_8: Value<std_less_std_basic_string_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_9: Value<CxxAllocator<(Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_8: Value<Box<[ (Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>) ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_7: Value<CxxInitializerList<(Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_9: Value<std_less_std_basic_string_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_10: Value<CxxAllocator<(Value<Vec<i8>>, Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    __tmp_7 = Rc::new(RefCell::new(CxxInitializerList::new(
                         (temporary!(
-                            __tmp_7 = Rc::new(RefCell::new(Box::<[_]>::from([(
+                            __tmp_8 = Rc::new(RefCell::new(Box::<[_]>::from([(
                                 Rc::new(RefCell::new(
                                     ({
                                         let mut __bytes =
@@ -1575,33 +1679,33 @@ fn main_0() -> i32 {
                     )))
                 );
                 temporary!(
-                    __tmp_8 = Rc::new(RefCell::new(<std_less_std_basic_string_char__>::default()))
+                    __tmp_9 = Rc::new(RefCell::new(<std_less_std_basic_string_char__>::default()))
                 );
-                temporary!(__tmp_9 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                map_construct_18(
+                temporary!(__tmp_10 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                map_construct_19(
                     ops.clone(),
-                    ParameterObject::bind(__tmp_6.as_pointer()),
-                    LvalueRef::bind(__tmp_8.as_pointer()),
+                    ParameterObject::bind(__tmp_7.as_pointer()),
                     LvalueRef::bind(__tmp_9.as_pointer()),
+                    LvalueRef::bind(__tmp_10.as_pointer()),
                 )
             })
         }
     );
     {
-        temporary!(__tmp_11: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             (match (temporary!(
-                __tmp_11 = Rc::new(RefCell::new({
+                __tmp_12 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"grow")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             ),)
             {
-                (__tmp_10,) => {
+                (__tmp_11,) => {
                     ({
                         (*ops.borrow_mut())
-                            .subscript_move((__tmp_10), || MemberFunctionPointer::null())
+                            .subscript_move((__tmp_11), || MemberFunctionPointer::null())
                     })
                 }
             }
@@ -1611,12 +1715,12 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", { (*p.borrow()).age });
     object!(mut v, (CxxVector<P>), |v| {
-        temporary!(__tmp_12: Value<Box<[ P ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_13: Value<Box<[ P ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
             (v),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(
-                    __tmp_12 = Rc::new(RefCell::new(Box::<[_]>::from([
+                    __tmp_13 = Rc::new(RefCell::new(Box::<[_]>::from([
                         (*p.borrow()).clone(),
                         (*q.borrow()).clone(),
                     ])))
@@ -1633,14 +1737,14 @@ fn main_0() -> i32 {
         ()
     ));
     {
-        temporary!(__tmp_13: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_14: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_13 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_14 = Rc::new(RefCell::new((v).end())));
-            transform_19(
-                ParameterObject::bind(__tmp_13.as_pointer()),
+            temporary!(__tmp_14 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_15 = Rc::new(RefCell::new((v).end())));
+            transform_20(
                 ParameterObject::bind(__tmp_14.as_pointer()),
+                ParameterObject::bind(__tmp_15.as_pointer()),
                 ({ back_inserter_0(LvalueRef::bind(names.as_pointer())) }),
                 ({
                     mem_fn_17(DataMemberPointer::from_offset(
@@ -1655,25 +1759,40 @@ fn main_0() -> i32 {
         (({ (*names.borrow()).element((0_usize)) }).decay()),
         (({ (*names.borrow()).element((1_usize)) }).decay())
     );
-    let u: Value<UniquePtr<P>> = Rc::new(RefCell::new(UniquePtr::<P>::make((
-        Ptr::<i8>::from_string_literal(b"uni"),
-        <RvalueRef<i32>>::bind((Rc::new(RefCell::new(3))).as_pointer()),
-    ))));
-    let _dtor_u = DestroyGuard::new(&u);
+    object!(u, (std_unique_ptr_P__std_default_delete_P__), |u| {
+        temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_16 = Rc::new(RefCell::new(3)));
+            make_unique_18(
+                u.clone(),
+                Ptr::<i8>::from_string_literal(b"uni"),
+                RvalueRef::bind(__tmp_16.as_pointer()),
+            )
+        })
+    });
     printf!(
         b"%s\n",
-        (({ g.call(LvalueRef::bind(({ (*u.borrow()).get() })),) })
-            .const_cast()
-            .decay())
+        (({
+            g.call(LvalueRef::bind(
+                (({
+                    std_unique_ptr_P__std_default_delete_P__::operator_deref(LvalueRef::bind(
+                        u.as_pointer(),
+                    ))
+                })
+                .as_pointer()),
+            ))
+        })
+        .const_cast()
+        .decay())
     );
-    let bound : Value<std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ > = Rc::new(RefCell::new({ temporary!(__tmp_15: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<i8> >>> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_15 = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<i8> >>>::new(P::get) ) ))); bind_15 ( RvalueRef ::bind ( __tmp_15.as_pointer() ) , LvalueRef ::bind ( _1_13.with(|v| v.as_pointer()) ) , ) } ) } )) ;
+    let bound : Value<std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ > = Rc::new(RefCell::new({ temporary!(__tmp_17: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<i8> >>> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_17 = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<i8> >>>::new(P::get) ) ))); bind_15 ( RvalueRef ::bind ( __tmp_17.as_pointer() ) , LvalueRef ::bind ( _1_13.with(|v| v.as_pointer()) ) , ) } ) } )) ;
     printf!( b"%s\n" , ((( { std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ :: operator_call_2_struct_P_ref ( LvalueRef::bind(bound .as_pointer() ) , LvalueRef ::bind ( q .as_pointer() ) , ) } ) ).const_cast() .decay()) );
     object!(fn_, (std_function_void__P_ptr__int__), |fn_| {
-        temporary!(__tmp_16: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<P >,i32 ,)> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_function_void__P_ptr__int__::constructor_5_1(
             fn_.clone(),
             RvalueRef::bind(temporary!(
-                __tmp_16 = Rc::new(RefCell::new(MemberFunctionPointer::new(FnPtr::<
+                __tmp_18 = Rc::new(RefCell::new(MemberFunctionPointer::new(FnPtr::<
                     fn(LvalueRef<P>, i32),
                 >::new(
                     P::grow
@@ -1703,7 +1822,7 @@ fn main_0() -> i32 {
         (grow == MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<P>, i32)>::new(P::grow)));
     printf!(b"%d\n", (same as i32));
     0
-}pub fn transform_19 ( first : ParameterObject<RandomAccessIterator<P> > , last : ParameterObject<RandomAccessIterator<P> > , out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , op : std___cpp2rust_mem_fn_std_basic_string_char__P_ptr_ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
+}pub fn transform_20 ( first : ParameterObject<RandomAccessIterator<P> > , last : ParameterObject<RandomAccessIterator<P> > , out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , op : std___cpp2rust_mem_fn_std_basic_string_char__P_ptr_ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
     let first = first.as_pointer();
     let last = last.as_pointer();
     let out : Value<std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ >  = Rc::new(RefCell::new(out)) ;
@@ -1720,7 +1839,7 @@ fn main_0() -> i32 {
     }
     return (*out.borrow()).clone();
 }
-pub fn map_construct_18(
+pub fn map_construct_19(
     __return: Ptr<
         Map<
             Vec<i8>,
@@ -1791,7 +1910,7 @@ pub fn map_construct_18(
                     Value<bool>,
                 )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 ({
-                    map_insert_20(
+                    map_insert_21(
                         __v.as_pointer(),
                         LvalueRef::bind(map.as_pointer()),
                         LvalueRef::bind((value).clone()),
@@ -1803,7 +1922,7 @@ pub fn map_construct_18(
     __return.write(std::mem::take((&mut (*map.borrow_mut()))));
     return;
 }
-pub fn map_insert_20(
+pub fn map_insert_21(
     __return: Ptr<(
         Value<
             BidirectionalIterator<(
@@ -1861,31 +1980,6 @@ pub fn map_insert_20(
     });
     return;
 }
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(Ptr<i8>, RvalueRef<i32>), OrphanRuleMarker> for P {
-    fn construct_from(p: Ptr<Self>, __args: (Ptr<i8>, RvalueRef<i32>)) {
-        let (args_1, args_2) = __args;
-        let args_2 = args_2.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            {
-                temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                P::constructor_1(
-                    __p.clone(),
-                    ParameterObject::bind(temporary!(
-                        __tmp_17 = Rc::new(RefCell::new({
-                            let mut __bytes = (args_1).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        }))
-                    )),
-                    (args_2.read()),
-                )
-            };
-            __p
-        });
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for P {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -1900,6 +1994,7 @@ impl Constructor<(RvalueRef<Self>,)> for P {
         P::constructor_4(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(
@@ -1978,6 +2073,11 @@ impl CopyAssignable for std_tuple_std___cpp2rust_placeholder_1__ {
 impl MoveAssignable for std_tuple_std___cpp2rust_placeholder_1__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_tuple_std___cpp2rust_placeholder_1__::move_assign is never defined")
+    }
+}
+impl MoveAssignable for std_unique_ptr_P__std_default_delete_P__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_P__std_default_delete_P__::move_assign is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {

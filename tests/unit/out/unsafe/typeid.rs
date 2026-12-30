@@ -747,6 +747,193 @@ impl std_hash_std_type_index_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_B_ {
+    __empty: u8,
+}
+impl std_default_delete_B_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut B) {
+        let this = (this.as_ptr() as *const std_default_delete_B_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(((::std::mem::size_of::<B>()) > (0_usize)), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                let __p = (__p as *mut B);
+                let __f = (*__p).__vptr.get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_M_ {
+    __empty: u8,
+}
+impl std_default_delete_M_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut M) {
+        let this = (this.as_ptr() as *const std_default_delete_M_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(((::std::mem::size_of::<M>()) > (0_usize)), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                let __p = (base_ptr!(__p, __base_1.__base) as *mut B);
+                let __f = (*__p).__vptr.get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_M_ptr__std_default_delete_M___true_ {
+    pub pointer_: *mut M,
+}
+impl std___unique_ptr_data_M_ptr__std_default_delete_M___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut M) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut M) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_M_ptr__std_default_delete_M___true_);
+        let mut deleter: std_default_delete_M_ = <std_default_delete_M_>::default();
+        std_default_delete_M_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std___unique_ptr_data_B_ptr__std_default_delete_B___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut B,
+        _a1: LvalueRef<std___unique_ptr_data_M_ptr__std_default_delete_M___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 = (_a1.as_ptr() as *mut std___unique_ptr_data_M_ptr__std_default_delete_M___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_B_ptr__std_default_delete_B___true_ {
+    pub pointer_: *mut B,
+}
+impl std___unique_ptr_data_B_ptr__std_default_delete_B___true_ {
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut B) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_B_ptr__std_default_delete_B___true_);
+        let mut deleter: std_default_delete_B_ = <std_default_delete_B_>::default();
+        std_default_delete_B_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std_unique_ptr_B__std_default_delete_B__ {
+    pub unsafe fn constructor_7_1(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    ) {
+        let other = (other.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__);
+        std___unique_ptr_data_B_ptr__std_default_delete_B___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            (base_ptr!(
+                std_unique_ptr_M__std_default_delete_M__::release(LvalueRef::bind(
+                    &raw mut (*other)
+                ),),
+                __base_1.__base
+            ) as *mut B),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_B__std_default_delete_B__ {
+    data_: std___unique_ptr_data_B_ptr__std_default_delete_B___true_,
+}
+impl std_unique_ptr_B__std_default_delete_B__ {
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<B> {
+        let this = (this.as_ptr() as *const std_unique_ptr_B__std_default_delete_B__);
+        return LvalueRef::bind(&mut (*(*this).data_.pointer_));
+    }
+}
+impl Destructible for std_unique_ptr_B__std_default_delete_B__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = (this.as_ptr() as *mut std_unique_ptr_B__std_default_delete_B__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut B = (*this).data_.pointer_;
+                std___unique_ptr_data_B_ptr__std_default_delete_B___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl std_unique_ptr_M__std_default_delete_M__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut M) {
+        std___unique_ptr_data_M_ptr__std_default_delete_M___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_M__std_default_delete_M__ {
+    data_: std___unique_ptr_data_M_ptr__std_default_delete_M___true_,
+}
+impl std_unique_ptr_M__std_default_delete_M__ {
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut M {
+        let this = (this.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__);
+        let mut p: *mut M = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_M__std_default_delete_M__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = (this.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut M = (*this).data_.pointer_;
+                std___unique_ptr_data_M_ptr__std_default_delete_M___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+pub unsafe fn make_unique_1(__return: *mut std_unique_ptr_M__std_default_delete_M__) {
+    std_unique_ptr_M__std_default_delete_M__::constructor_3_1(__return, {
+        let __p: *mut M = Box::leak(Box::new(<M>::zero_init()));
+        M::constructor_1(__p);
+        __p
+    });
+    return;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_type_index {
     info_: *const std_type_info,
@@ -974,16 +1161,16 @@ impl std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_ch
         });
     }
 }
-pub unsafe fn __cpp2rust_next_bucket_count_1(mut n: usize) -> usize {
+pub unsafe fn __cpp2rust_next_bucket_count_2(mut n: usize) -> usize {
     if ((n) < (14_usize)) {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut small_2))[(n)] as usize);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut small_3))[(n)] as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div((::std::mem::size_of::<u32>() as usize));
     let mut first: usize = 0_usize;
     'loop_: while ((count) > (0_usize)) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_3))
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_4))
             [((first).wrapping_add(half))] as usize)
             < (n))
         {
@@ -997,7 +1184,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_1(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_3))[(first)] as usize)
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_4))[(first)] as usize)
     } else {
         ((n) | (1_usize))
     };
@@ -1108,7 +1295,7 @@ return ;
 ;
 } panic!("ub: non-void function does not return a value") } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<std_type_index >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_type_index__std_basic_string_char__::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base) as *const std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ ) ) . value ) , ) ).as_ptr() as *const std_type_index ) ) ;
 } unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base) as *const std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let mut count : usize = __cpp2rust_next_bucket_count_1 ( n , ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let mut count : usize = __cpp2rust_next_bucket_count_2 ( n , ) ;
 ;
 ;
 if ( ( n ) != ( 0_usize ) ) { ( * this ) . next_resize_ = ( ( ( ( ( count as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
@@ -1242,13 +1429,13 @@ impl CopyAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const
 std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_2: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
+static mut small_3: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_3: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
+static mut primes_4: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -1512,7 +1699,7 @@ std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_bas
 } pub unsafe fn at_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_type_index >>, ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ ); let key = (key.as_ptr() as *const std_type_index ); let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = ( { let _key: *const std_type_index  = key ; let _code: usize  = std_hash_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , LvalueRef ::bind ( key ) , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __find ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( _key ) , _code , ) } ) ;
 ;
 ;
-if ( node ).is_null() { throwing___throw_out_of_range_4 ( c"unordered_map::at" .as_ptr() , ) ;
+if ( node ).is_null() { throwing___throw_out_of_range_5 ( c"unordered_map::at" .as_ptr() , ) ;
 } return LvalueRef ::bind ( & mut (( * node ) . value ).1 ) ;
 } pub unsafe fn constructor_3 ( this: *mut Self , _a0: LvalueRef<Const<std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ >>, ) { let _a0 = (_a0.as_ptr() as *const std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::constructor_4(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
@@ -1938,32 +2125,32 @@ pub const ns_E_A: ns_E = 0;
 pub struct ns_S {
     __empty: u8,
 }
-pub unsafe fn name_of_5() -> *const libc::c_char {
+pub unsafe fn name_of_6() -> *const libc::c_char {
     return std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0(c"3BoxIN2ns1EEE".as_ptr())).as_ptr()
             as *const std_type_info)),
     ));
 }
-pub unsafe fn name_of_6() -> *const libc::c_char {
+pub unsafe fn name_of_7() -> *const libc::c_char {
     return std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0(c"PFicN2ns1SEE".as_ptr())).as_ptr() as *const std_type_info)),
     ));
 }
-pub unsafe fn name_of_7() -> *const libc::c_char {
+pub unsafe fn name_of_8() -> *const libc::c_char {
     return std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0(c"A3_i".as_ptr())).as_ptr() as *const std_type_info)),
     ));
 }
-pub unsafe fn name_of_8() -> *const libc::c_char {
+pub unsafe fn name_of_9() -> *const libc::c_char {
     return std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0(c"St6vectorIiSaIiEE".as_ptr())).as_ptr()
             as *const std_type_info)),
     ));
 }
-pub static mut calls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn get_10(b: LvalueRef<B>) -> LvalueRef<B> {
+pub static mut calls_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn get_11(b: LvalueRef<B>) -> LvalueRef<B> {
     let b = (b.as_ptr() as *mut B);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_9)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_10)).prefix_inc();
     return LvalueRef::bind(b);
 }
 pub fn main() {
@@ -2046,9 +2233,9 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%s %s %s\n".as_ptr() as *const libc::c_char,
-        (name_of_5()),
         (name_of_6()),
         (name_of_7()),
+        (name_of_8()),
     );
     libc::printf(
         c"%s %s\n".as_ptr() as *const libc::c_char,
@@ -2058,7 +2245,7 @@ unsafe fn main_0() -> i32 {
             ))
             .as_ptr() as *const std_type_info)),
         ))),
-        (name_of_8()),
+        (name_of_9()),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -2066,7 +2253,7 @@ unsafe fn main_0() -> i32 {
             == ((type_info_of_0(c"i".as_ptr())).as_ptr() as *const std_type_info)) as i32),
     );
     type_info_of_0({
-        let __p: *const B = ((get_10(LvalueRef::bind(b))).as_ptr() as *mut B);
+        let __p: *const B = ((get_11(LvalueRef::bind(b))).as_ptr() as *mut B);
         if __p.is_null() {
             std::ptr::null()
         } else {
@@ -2076,7 +2263,7 @@ unsafe fn main_0() -> i32 {
     });
     std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0({
-            let __p: *const B = ((get_10(LvalueRef::bind(b))).as_ptr() as *mut B);
+            let __p: *const B = ((get_11(LvalueRef::bind(b))).as_ptr() as *mut B);
             if __p.is_null() {
                 std::ptr::null()
             } else {
@@ -2088,14 +2275,14 @@ unsafe fn main_0() -> i32 {
     ));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_9)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_10)),
     );
     std_type_info::name(LvalueRef::bind(
         &raw const (*((type_info_of_0(c"i".as_ptr())).as_ptr() as *const std_type_info)),
     ));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_9)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_10)),
     );
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
@@ -2268,11 +2455,13 @@ __v } ), (std::slice::from_raw_parts((c"D" .as_ptr() ), (0..).take_while(|&i| *(
         }
         _ => unreachable!(),
     };
-    let mut up: UniquePtr<B> = {
-        temporary!(__tmp_15: UniquePtr<M> = ZeroInitialization::zero_init());
-        (*(temporary!(__tmp_15 = UniquePtr::<M>::make(())))).take_as::<B>()
-    };
-    let _dtor_up = DestroyGuard::new(&raw mut up);
+    object!(up, (std_unique_ptr_B__std_default_delete_B__), |up| {
+        temporary!(__tmp_15: std_unique_ptr_M__std_default_delete_M__ = ZeroInitialization::zero_init());
+        std_unique_ptr_B__std_default_delete_B__::constructor_7_1(
+            up,
+            RvalueRef::bind(temporary!(__tmp_15, make_unique_1(&raw mut __tmp_15,))),
+        )
+    });
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (({
@@ -2281,7 +2470,11 @@ __v } ), (std::slice::from_raw_parts((c"D" .as_ptr() ), (0..).take_while(|&i| *(
             std_type_info::operator_eq(
                 LvalueRef::bind(
                     &raw const (*((type_info_of_0({
-                        let __p: *const B = (up).get();
+                        let __p: *const B =
+                            ((std_unique_ptr_B__std_default_delete_B__::operator_deref(
+                                LvalueRef::bind(&raw const up),
+                            ))
+                            .as_ptr() as *mut B);
                         if __p.is_null() {
                             std::ptr::null()
                         } else {
@@ -2589,10 +2782,10 @@ impl std_out_of_range {
 }
 pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        throwing___throw_bad_typeid_13();
+        throwing___throw_bad_typeid_14();
     }
     {
-        let mut node: *mut Node_11 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
+        let mut node: *mut Node_12 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -2606,18 +2799,18 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
-        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)) = {
+        let __p: *mut Node_12 = Box::leak(Box::new(<Node_12>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
             (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)));
+                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
 }
-pub unsafe fn throwing___throw_out_of_range_4(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_5(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -2636,7 +2829,7 @@ pub unsafe fn throwing___throw_out_of_range_4(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_typeid_13() {
+pub unsafe fn throwing___throw_bad_typeid_14() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_typeid = Box::leak(Box::new(<std_bad_typeid>::zero_init()));
@@ -2657,11 +2850,11 @@ pub unsafe fn throwing___throw_bad_typeid_13() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_11 {
+pub struct Node_12 {
     pub info: std_type_info,
-    pub next: *mut Node_11,
+    pub next: *mut Node_12,
 }
-static mut first_12: std::cell::LazyCell<*mut Node_11> =
+static mut first_13: std::cell::LazyCell<*mut Node_12> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for std_type_index {
     type Result = bool;
@@ -2672,17 +2865,6 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
-    }
-}
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(), OrphanRuleMarker> for M {
-    unsafe fn construct_from(p: *mut Self, __args: ()) {
-        let () = __args;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            M::constructor_1(__p);
-            __p
-        });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_type_index {
@@ -2708,6 +2890,16 @@ impl Constructor<(RvalueRef<Self>,)> for std_type_index {
 }
 impl MoveAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::move_assign is never defined") } }
 impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char_____std_pair_const_std_type_index__std_basic_string_char___ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char_____std_pair_const_std_type_index__std_basic_string_char___::move_assign is never defined") } }
+impl MoveAssignable for std_unique_ptr_B__std_default_delete_B__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_B__std_default_delete_B__::move_assign is never defined")
+    }
+}
+impl MoveAssignable for std_unique_ptr_M__std_default_delete_M__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_M__std_default_delete_M__::move_assign is never defined")
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const calls_9);
+    std::cell::LazyCell::force(&*&raw const calls_10);
 }

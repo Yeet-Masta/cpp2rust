@@ -9,6 +9,94 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_int_ptrarrarr_ {}
+impl std_default_delete_int_ptrarrarr_ {
+    pub fn operator_call_3_int_ptr(this: LvalueRef<Const<Self>>, mut p: Ptr<Ptr<i32>>) {
+        let this = this.const_cast();
+        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Ptr<i32>>,
+}
+impl std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Ptr<i32>>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Ptr<i32>>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_int_ptrarrarr_> =
+            Rc::new(RefCell::new(<std_default_delete_int_ptrarrarr_>::default()));
+        std_default_delete_int_ptrarrarr_::operator_call_3_int_ptr(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+impl std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Ptr<i32>>) {
+        std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_,
+}
+impl std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
+    pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Ptr<i32>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(
+            this.with(|__s| __s.data_.pointer_.clone())
+                .offset((i) as isize),
+        );
+    }
+}
+impl Destructible for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Ptr<i32>>::null());
+    }
+}
+pub fn make_unique_0(
+    __return: Ptr<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,
+    mut size: usize,
+) {
+    std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::constructor_3_1(
+        __return.clone(),
+        Ptr::alloc_array(
+            (0..size)
+                .map(|_| Ptr::<i32>::null())
+                .collect::<Box<[Ptr<i32>]>>(),
+        ),
+    );
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Pair {
@@ -19,7 +107,7 @@ pub struct Pair {
     #[byte_size(8)]
     pub x2: Ptr<i32>,
 }
-pub fn mkPair_0(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
+pub fn mkPair_1(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
     let x1 = x1.as_pointer();
     let x2 = x2.as_pointer();
     return Pair {
@@ -27,24 +115,42 @@ pub fn mkPair_0(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
         x2: (x2).clone(),
     };
 }
-pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) {
+pub fn fill_2(
+    arr: LvalueRef<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,
+    n1: LvalueRef<i32>,
+) {
     let arr = arr.as_pointer();
     let n1 = n1.as_pointer();
     let n2: Value<i32> = Rc::new(RefCell::new((n1.read())));
     let pair: Value<Pair> = Rc::new(RefCell::new(
         ({
-            mkPair_0(
+            mkPair_1(
                 LvalueRef::bind((n1).clone()),
                 LvalueRef::bind(n2.as_pointer()),
             )
         }),
     ));
-    ({ (*arr.upgrade().deref()).decay().offset((0_usize)) })
-        .write(({ (*pair.borrow()).x1.clone() }).clone());
-    ({ (*arr.upgrade().deref()).decay().offset((1_usize)) })
-        .write(({ (*pair.borrow()).x2.clone() }).clone());
+    ({
+        std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
+            LvalueRef::bind((arr).clone()),
+            0_usize,
+        )
+    })
+    .as_pointer()
+    .write(({ (*pair.borrow()).x1.clone() }).clone());
+    ({
+        std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
+            LvalueRef::bind((arr).clone()),
+            1_usize,
+        )
+    })
+    .as_pointer()
+    .write(({ (*pair.borrow()).x2.clone() }).clone());
 }
-pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) -> bool {
+pub fn any_3(
+    arr: LvalueRef<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,
+    n1: LvalueRef<i32>,
+) -> bool {
     let arr = arr.as_pointer();
     let n1 = n1.as_pointer();
     let mut out: bool = false;
@@ -52,10 +158,7 @@ pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>)
         let mut i: i32 = 0;
         'loop_: while ({ i } < { (n1.read()) }) {
             'for_body: {
-                out = (out)
-                    || (((({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read())
-                        .read())
-                        == 0);
+                out = ( out ) || ( ( ( ((( { std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) .read() ) == 0 ) ) ;
             }
             i.prefix_inc();
         }
@@ -68,24 +171,29 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(2));
-    let arr: Value<Option<Value<Box<[Ptr<i32>]>>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-            (0..({ ((*n.borrow()) as usize) }))
-                .map(|_| Ptr::<i32>::null())
-                .collect::<Box<[_]>>(),
-        )))));
-    let _dtor_arr = DestroyGuard::new(&arr);
+    object!(
+        arr,
+        (std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__),
+        |arr| ({ make_unique_0(arr.clone(), { ((*n.borrow()) as usize) },) })
+    );
     ({
-        fill_1(
+        fill_2(
             LvalueRef::bind(arr.as_pointer()),
             LvalueRef::bind(n.as_pointer()),
         )
     });
     return (({
-        any_2(
+        any_3(
             LvalueRef::bind(arr.as_pointer()),
             LvalueRef::bind(n.as_pointer()),
         )
     }) as i32);
+}
+impl MoveAssignable for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::move_assign is never defined"
+        )
+    }
 }
 pub fn __cpp2rust_init_globals() {}

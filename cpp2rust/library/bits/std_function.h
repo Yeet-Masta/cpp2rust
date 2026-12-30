@@ -146,6 +146,10 @@ private:
   __cpp2rust_callable_base<R, Args...> *callable_;
 };
 
+// Used by <future>.
+template <class F>
+struct __is_location_invariant : is_trivially_copyable<F>::type {};
+
 #if __cpp_deduction_guides >= 201606
 template <class> struct __function_guide_helper {};
 template <class R, class F, bool N, class... Args>
@@ -156,6 +160,8 @@ template <class R, class F, bool N, class... Args>
 struct __function_guide_helper<R (F::*)(Args...) const noexcept(N)> {
   using type = R(Args...);
 };
+template <class F, class Operator>
+using __function_guide_t = typename __function_guide_helper<Operator>::type;
 template <class R, class... Args>
 function(R (*)(Args...)) -> function<R(Args...)>;
 template <class F, class S = typename __function_guide_helper<

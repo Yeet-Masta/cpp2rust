@@ -11,6 +11,198 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Value_ {
+    __empty: u8,
+}
+impl std_default_delete_Value_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Value_) {
+        let this = (this.as_ptr() as *const std_default_delete_Value_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Value_>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                let __p = (__p as *mut Value_);
+                let __f = (*__p).__vptr.get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Rc_ {
+    __empty: u8,
+}
+impl std_default_delete_Rc_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Rc_) {
+        let this = (this.as_ptr() as *const std_default_delete_Rc_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Rc_>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                let __p = (base_ptr!(__p, __base) as *mut Value_);
+                let __f = (*__p).__vptr.get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_ {
+    pub pointer_: *mut Rc_,
+}
+impl std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Rc_) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Rc_) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_);
+        let mut deleter: std_default_delete_Rc_ = <std_default_delete_Rc_>::default();
+        std_default_delete_Rc_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut Value_,
+        _a1: LvalueRef<std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 =
+            (_a1.as_ptr() as *mut std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    pub pointer_: *mut Value_,
+}
+impl std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Value_) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_);
+        let mut deleter: std_default_delete_Value_ = <std_default_delete_Value_>::default();
+        std_default_delete_Value_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std_unique_ptr_Value__std_default_delete_Value__ {
+    pub unsafe fn constructor_7_1(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_Rc__std_default_delete_Rc__>,
+    ) {
+        let other = (other.as_ptr() as *mut std_unique_ptr_Rc__std_default_delete_Rc__);
+        std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            (base_ptr!(
+                std_unique_ptr_Rc__std_default_delete_Rc__::release(LvalueRef::bind(
+                    &raw mut (*other)
+                ),),
+                __base
+            ) as *mut Value_),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Value__std_default_delete_Value__ {
+    data_: std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_,
+}
+impl std_unique_ptr_Value__std_default_delete_Value__ {
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Value_ {
+        let this = (this.as_ptr() as *const std_unique_ptr_Value__std_default_delete_Value__);
+        return (*this).data_.pointer_;
+    }
+}
+impl Destructible for std_unique_ptr_Value__std_default_delete_Value__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Value__std_default_delete_Value__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Value_ = (*this).data_.pointer_;
+                std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl std_unique_ptr_Rc__std_default_delete_Rc__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Rc_) {
+        std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Rc__std_default_delete_Rc__ {
+    data_: std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_,
+}
+impl std_unique_ptr_Rc__std_default_delete_Rc__ {
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Rc_ {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Rc__std_default_delete_Rc__);
+        let mut p: *mut Rc_ = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Rc__std_default_delete_Rc__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Rc__std_default_delete_Rc__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Rc_ = (*this).data_.pointer_;
+                std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+pub unsafe fn make_unique_0(__return: *mut std_unique_ptr_Rc__std_default_delete_Rc__) {
+    std_unique_ptr_Rc__std_default_delete_Rc__::constructor_3_1(__return, {
+        let __p: *mut Rc_ = Box::leak(Box::new(<Rc_>::zero_init()));
+        Rc_::constructor_1(__p);
+        __p
+    });
+    return;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Vec_ {
     pub x: f32,
@@ -431,11 +623,13 @@ unsafe fn main_0() -> i32 {
         p: (&mut k as *mut i32),
     };
     (*p.p) = 6;
-    let mut r: UniquePtr<Value_> = {
-        temporary!(__tmp_2: UniquePtr<Rc_> = ZeroInitialization::zero_init());
-        (*(temporary!(__tmp_2 = UniquePtr::<Rc_>::make(())))).take_as::<Value_>()
-    };
-    let _dtor_r = DestroyGuard::new(&raw mut r);
+    object!(r, (std_unique_ptr_Value__std_default_delete_Value__), |r| {
+        temporary!(__tmp_2: std_unique_ptr_Rc__std_default_delete_Rc__ = ZeroInitialization::zero_init());
+        std_unique_ptr_Value__std_default_delete_Value__::constructor_7_1(
+            r,
+            RvalueRef::bind(temporary!(__tmp_2, make_unique_0(&raw mut __tmp_2,))),
+        )
+    });
     let mut it: Iterator_ = Iterator_ { i: 0 };
     let mut c: i32 = 0;
     'loop_: while Iterator_::next(LvalueRef::bind(&raw mut it)) {
@@ -493,7 +687,11 @@ unsafe fn main_0() -> i32 {
             (o.v),
             (String_::c(LvalueRef::bind(&raw const s))),
             (k),
-            (Value_::get_virtual(LvalueRef::bind(&raw mut (*(r).get())))),
+            (Value_::get_virtual(LvalueRef::bind(
+                &raw mut (*std_unique_ptr_Value__std_default_delete_Value__::operator_arrow(
+                    LvalueRef::bind(&raw const r),
+                )),
+            ))),
             (c),
             (q.k),
             (res.ok),
@@ -506,17 +704,6 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(), OrphanRuleMarker> for Rc_ {
-    unsafe fn construct_from(p: *mut Self, __args: ()) {
-        let () = __args;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            Rc_::constructor_1(__p);
-            __p
-        });
-    }
-}
 impl Constructor<()> for Option_ {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -528,6 +715,18 @@ impl Constructor<(RvalueRef<Self>,)> for Vec_ {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
+    }
+}
+impl MoveAssignable for std_unique_ptr_Rc__std_default_delete_Rc__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_Rc__std_default_delete_Rc__::move_assign is never defined")
+    }
+}
+impl MoveAssignable for std_unique_ptr_Value__std_default_delete_Value__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Value__std_default_delete_Value__::move_assign is never defined"
+        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

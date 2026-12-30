@@ -7,25 +7,272 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn test_0() {
-    let mut source: (UniquePtr<i32>, i32) =
-        ((UniquePtr::new((Box::leak(Box::new(1)) as *mut i32))), (2));
-    let _dtor_source = DestroyGuard::new(&raw mut source);
-    object!(target, ((UniquePtr<i32>, i32)), |target| {
-        Constructor::construct((target), ((&mut source).bind_rvalue(),))
-    });
-    assert!(((*((target).0).get()) == (1)));
-    assert!((((target).1) == (2)));
-    assert!((((source).0).is_null()));
-    assert!((((source).1) == (2)));
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_int_ {
+    __empty: u8,
+}
+impl std_default_delete_int_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
+        let this = (this.as_ptr() as *const std_default_delete_int_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<i32>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut i32,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 =
+            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub pointer_: *mut i32,
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut i32) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
+        std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut i32) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        let mut old: *mut i32 = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                LvalueRef::bind(this),
+                old,
+            );
+        }
+    }
+    pub unsafe fn __assign_8_int_ptr_struct_std_default_delete_int__1(
+        this: LvalueRef<Self>,
+        mut p: *mut i32,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+    ) {
+        let this =
+            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        let _a1 =
+            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
+            LvalueRef::bind(this),
+            p,
+        );
+    }
+}
+impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    fn default() -> Self {
+        unsafe {
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+                pointer_: std::ptr::null_mut(),
+            }
+        }
+    }
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub unsafe fn constructor_1_1(this: *mut Self) {
+        (&raw mut (*this).data_)
+            .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
+    }
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub unsafe fn constructor_3_2(this: *mut Self, mut p: *mut i32) {
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_int__std_default_delete_int__ {
+    data_: std___unique_ptr_data_int_ptr__std_default_delete_int___true_,
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub unsafe fn constructor_6(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) {
+        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
+                &raw mut (*other),
+            )),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        return LvalueRef::bind(&mut (*(*this).data_.pointer_));
+    }
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut i32 {
+        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        return !(((*this).data_.pointer_).is_null());
+    }
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut i32 {
+        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let mut p: *mut i32 = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut i32 = (*this).data_.pointer_;
+                std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
+        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        ({
+            let _p: *mut i32 = std_unique_ptr_int__std_default_delete_int__::release(
+                LvalueRef::bind(&raw mut (*other)),
+            );
+            let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
+                &mut (*other).data_;
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+        });
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+pub unsafe fn operator_eq_0(
+    p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
+    mut _a1: *mut ::libc::c_void,
+) -> bool {
+    let p = (p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+    return !(std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind(
+        &raw const (*p),
+    )));
 }
 pub unsafe fn test_1() {
-    let mut owner: UniquePtr<i32> = UniquePtr::new((Box::leak(Box::new(3)) as *mut i32));
-    let _dtor_owner = DestroyGuard::new(&raw mut owner);
-    let mut moved: (UniquePtr<i32>, i32) = (((owner).take()), (1));
+    let mut source: (std_unique_ptr_int__std_default_delete_int__, i32) = {
+        temporary!(__tmp_0: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        (
+            ({
+                let mut __v: std_unique_ptr_int__std_default_delete_int__ =
+                    ZeroInitialization::zero_init();
+                std_unique_ptr_int__std_default_delete_int__::constructor_6(
+                    &raw mut __v,
+                    RvalueRef::bind(temporary!(
+                        __tmp_0,
+                        std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                            &raw mut __tmp_0,
+                            (Box::leak(Box::new(1)) as *mut i32)
+                        )
+                    )),
+                );
+                __v
+            }),
+            (2),
+        )
+    };
+    let _dtor_source = DestroyGuard::new(&raw mut source);
+    object!(
+        target,
+        ((std_unique_ptr_int__std_default_delete_int__, i32)),
+        |target| Constructor::construct((target), ((&mut source).bind_rvalue(),))
+    );
+    assert!(
+        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (target).0
+        ),))
+        .as_ptr() as *mut i32))
+            == (1))
+    );
+    assert!((((target).1) == (2)));
+    assert!(
+        ({
+            let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
+            operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
+        })
+    );
+    assert!((((source).1) == (2)));
+}
+pub unsafe fn test_2() {
+    object!(
+        owner,
+        std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+            (Box::leak(Box::new(3)) as *mut i32)
+        )
+    );
+    let mut moved: (std_unique_ptr_int__std_default_delete_int__, i32) = (
+        ({
+            let mut __v: std_unique_ptr_int__std_default_delete_int__ =
+                ZeroInitialization::zero_init();
+            std_unique_ptr_int__std_default_delete_int__::constructor_6(
+                &raw mut __v,
+                RvalueRef::bind(&mut owner),
+            );
+            __v
+        }),
+        (1),
+    );
     let _dtor_moved = DestroyGuard::new(&raw mut moved);
-    assert!((((owner).get()).is_null()));
-    assert!(((*((moved).0).get()) == (3)));
+    assert!(
+        ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(&raw const owner),))
+            .is_null())
+    );
+    assert!(
+        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (moved).0
+        ),))
+        .as_ptr() as *mut i32))
+            == (3))
+    );
     assert!((((moved).1) == (1)));
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         (c"abc".as_ptr()),
@@ -66,33 +313,108 @@ pub unsafe fn test_1() {
     assert!((((bound).0.as_ptr() as *const i32) == ((&mut referent as *mut i32).cast_const())));
     assert!(((((bound).1) as i32) == (('c' as libc::c_char) as i32)));
 }
-pub unsafe fn test_2() {
-    let mut source: (i32, UniquePtr<i32>) =
-        ((0), (UniquePtr::new((Box::leak(Box::new(81)) as *mut i32))));
-    let _dtor_source = DestroyGuard::new(&raw mut source);
-    let mut original: *mut i32 = ((source).1).get();
-    object!(converted, ((i64, UniquePtr<i32>)), |converted| {
-        Constructor::construct((converted), ((&mut source).bind_rvalue(),))
-    });
-    assert!((((converted).0) == (0_i64)));
-    assert!(((((converted).1).get()) == (original)));
-    assert!(((*((converted).1).get()) == (81)));
-    assert!(((((source).1).get()).is_null()));
-}
 pub unsafe fn test_3() {
-    let mut source: (i32, UniquePtr<i32>) =
-        ((4), (UniquePtr::new((Box::leak(Box::new(9)) as *mut i32))));
+    let mut source: (i32, std_unique_ptr_int__std_default_delete_int__) = {
+        temporary!(__tmp_1: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        (
+            (0),
+            ({
+                let mut __v: std_unique_ptr_int__std_default_delete_int__ =
+                    ZeroInitialization::zero_init();
+                std_unique_ptr_int__std_default_delete_int__::constructor_6(
+                    &raw mut __v,
+                    RvalueRef::bind(temporary!(
+                        __tmp_1,
+                        std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                            &raw mut __tmp_1,
+                            (Box::leak(Box::new(81)) as *mut i32)
+                        )
+                    )),
+                );
+                __v
+            }),
+        )
+    };
     let _dtor_source = DestroyGuard::new(&raw mut source);
-    let mut original: *mut i32 = ((source).1).get();
-    let mut target: (i64, UniquePtr<i32>) = (0_i64, UniquePtr::default());
+    let mut original: *mut i32 =
+        std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(&raw const (source).1));
+    object!(
+        converted,
+        ((i64, std_unique_ptr_int__std_default_delete_int__)),
+        |converted| Constructor::construct((converted), ((&mut source).bind_rvalue(),))
+    );
+    assert!((((converted).0) == (0_i64)));
+    assert!(
+        ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
+            &raw const (converted).1
+        ),)) == (original))
+    );
+    assert!(
+        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (converted).1
+        ),))
+        .as_ptr() as *mut i32))
+            == (81))
+    );
+    assert!(
+        ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
+            &raw const (source).1
+        ),))
+        .is_null())
+    );
+}
+pub unsafe fn test_4() {
+    let mut source: (i32, std_unique_ptr_int__std_default_delete_int__) = {
+        temporary!(__tmp_2: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        (
+            (4),
+            ({
+                let mut __v: std_unique_ptr_int__std_default_delete_int__ =
+                    ZeroInitialization::zero_init();
+                std_unique_ptr_int__std_default_delete_int__::constructor_6(
+                    &raw mut __v,
+                    RvalueRef::bind(temporary!(
+                        __tmp_2,
+                        std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+                            &raw mut __tmp_2,
+                            (Box::leak(Box::new(9)) as *mut i32)
+                        )
+                    )),
+                );
+                __v
+            }),
+        )
+    };
+    let _dtor_source = DestroyGuard::new(&raw mut source);
+    let mut original: *mut i32 =
+        std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(&raw const (source).1));
+    let mut target: (i64, std_unique_ptr_int__std_default_delete_int__) = (
+        0_i64,
+        <std_unique_ptr_int__std_default_delete_int__>::default_constructed(),
+    );
     let _dtor_target = DestroyGuard::new(&raw mut target);
     AssignableFrom::assign_from((&mut target).bind_lvalue(), (&mut source).bind_rvalue()).as_ptr();
     assert!((((target).0) == (4_i64)));
-    assert!(((((target).1).get()) == (original)));
-    assert!(((*((target).1).get()) == (9)));
-    assert!(((((source).1).get()).is_null()));
+    assert!(
+        ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
+            &raw const (target).1
+        ),)) == (original))
+    );
+    assert!(
+        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (target).1
+        ),))
+        .as_ptr() as *mut i32))
+            == (9))
+    );
+    assert!(
+        ((std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(
+            &raw const (source).1
+        ),))
+        .is_null())
+    );
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_5() {
     let mut a: (i32, i32) = ((1), (2));
     let mut b: (i32, i32) = ((1), (3));
     let mut c: (i32, i32) = ((2), (0));
@@ -155,7 +477,7 @@ pub unsafe fn test_4() {
             ));
     assert!((ordered));
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_6() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), (0));
@@ -176,7 +498,7 @@ pub unsafe fn test_5() {
     assert!(((u) == (1)));
     assert!((((at_u).0) == (&mut v as *mut i32)));
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), (0));
@@ -186,7 +508,7 @@ pub unsafe fn test_6() {
     assert!(((y) == (2)));
     assert!((((to_x).0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
 }
-pub unsafe fn test_7() {
+pub unsafe fn test_8() {
     let mut x: i32 = 4;
     let mut y: i32 = 4;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), (0));
@@ -205,7 +527,7 @@ pub unsafe fn test_7() {
         ))
     );
 }
-pub unsafe fn test_8() {
+pub unsafe fn test_9() {
     let mut x: i32 = 1;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), (0));
     (*((*(to_x).get_mut::<0>()).as_ptr() as *mut i32)) = 7;
@@ -213,14 +535,14 @@ pub unsafe fn test_8() {
     (*(to_x).get_mut::<1>()) = 3;
     assert!((((to_x).1) == (3)));
 }
-pub unsafe fn test_9() {
+pub unsafe fn test_10() {
     let mut x: i32 = 1;
     let mut read_only: (LvalueRef<Const<i32>>, i32) = ((&mut x).bind_lvalue_const(), (0));
     x = 5;
     assert!(((*((read_only).0.as_ptr() as *const i32)) == (5)));
     assert!((((read_only).0.as_ptr() as *const i32) == ((&mut x as *mut i32).cast_const())));
 }
-pub unsafe fn test_10() {
+pub unsafe fn test_11() {
     let mut x: i32 = 2;
     let mut owned: (RvalueRef<i32>, i32) = ((&mut x).bind_rvalue(), (0));
     (*((owned).0.as_ptr() as *mut i32)) = 7;
@@ -241,7 +563,6 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_0();
     test_1();
     test_2();
     test_3();
@@ -252,6 +573,30 @@ unsafe fn main_0() -> i32 {
     test_8();
     test_9();
     test_10();
+    test_11();
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            __return,
+            RvalueRef::bind(args),
+        );
+    }
+}
+impl AssignableFrom<RvalueRef<Self>> for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: RvalueRef<Self>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *mut Self);
+        LvalueRef::bind(&mut (*((assign!((*lhs) = RvalueRef((*rhs)))).as_ptr() as *mut Self)))
+    }
+}
+impl Constructor<()> for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(__return);
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -6,16 +6,196 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn add_sizes_0(mut a: usize, mut b: usize) -> usize {
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_unsigned_longarrarr_ {}
+impl std_default_delete_unsigned_longarrarr_ {
+    pub fn operator_call_3_unsigned_long(this: LvalueRef<Const<Self>>, mut p: Ptr<u64>) {
+        let this = this.const_cast();
+        const _: () = assert!((::std::mem::size_of::<u64>() > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_unsigned_long_ {}
+impl std_default_delete_unsigned_long_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<u64>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((::std::mem::size_of::<u64>() > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<u64>,
+}
+impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<u64>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<u64>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_unsigned_longarrarr_> = Rc::new(RefCell::new(
+            <std_default_delete_unsigned_longarrarr_>::default(),
+        ));
+        std_default_delete_unsigned_longarrarr_::operator_call_3_unsigned_long(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<u64>,
+}
+impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<u64>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_unsigned_long_> =
+            Rc::new(RefCell::new(<std_default_delete_unsigned_long_>::default()));
+        std_default_delete_unsigned_long_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<u64>) {
+        let this = this.as_pointer();
+        let mut old: Ptr<u64> = this.with(|__s| __s.pointer_.clone());
+        field!(this, pointer_).write((p).clone());
+        if !((old).is_null()) {
+            ({
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
+            });
+        }
+    }
+}
+impl Default for std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    fn default() -> Self {
+        {
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+                pointer_: Ptr::<u64>::null(),
+            }
+        }
+    }
+}
+impl std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<u64>) {
+        std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_,
+}
+impl std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<u64> {
+        let this = this.const_cast();
+        return LvalueRef::bind(
+            this.with(|__s| __s.data_.pointer_.clone())
+                .offset((i) as isize),
+        );
+    }
+}
+impl Destructible for std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<u64>::null());
+    }
+}
+impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    pub fn constructor_1_1(this: Ptr<Self>) {
+        field!(this, data_).write(<std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ >::default() );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_,
+}
+impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<u64> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+    }
+    pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<u64> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn reset(this: LvalueRef<Self>, mut p: Ptr<u64>) {
+        let this = this.as_pointer();
+        ({
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __reset ( LvalueRef::bind(field_ptr!(this , data_) ) , (p ).clone() , )
+        });
+    }
+}
+impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<u64>::null());
+    }
+}
+pub fn make_unique_0(
+    __return: Ptr<std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__>,
+    mut size: usize,
+) {
+    std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__::constructor_3_1(
+        __return.clone(),
+        Ptr::alloc_array((0..size).map(|_| 0_u64).collect::<Box<[u64]>>()),
+    );
+    return;
+}
+pub fn add_sizes_1(mut a: usize, mut b: usize) -> usize {
     return (a).wrapping_add(b);
 }
-pub fn take_ulong_1(mut x: u64) -> u64 {
+pub fn take_ulong_2(mut x: u64) -> u64 {
     return x;
 }
-pub fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
+pub fn sub_signed_3(mut a: isize, mut b: isize) -> isize {
     return (a - b);
 }
-pub fn size_t_in_rules_3() {
+pub fn size_t_in_rules_4() {
     let s: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_usize, 2_usize])));
     swap(
         ((s.decay().offset(0)).reinterpret_cast::<u64>()).bind_lvalue(),
@@ -178,20 +358,40 @@ pub fn size_t_in_rules_3() {
                 && ((*(*p3.borrow()).0.borrow()) == 5_u64)
         })
     );
-    let ua: Value<Option<Value<Box<[u64]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-        (0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>(),
-    )))));
-    let _dtor_ua = DestroyGuard::new(&ua);
-    ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
-    assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
-    let u: Value<UniquePtr<u64>> = Rc::new(RefCell::new(UniquePtr::default()));
-    let _dtor_u = DestroyGuard::new(&u);
-    UniquePtr::reset(
-        (u.as_pointer()).bind_lvalue(),
-        (Ptr::alloc((3_usize as u64))),
+    object!(
+        ua,
+        (std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__),
+        |ua| ({ make_unique_0(ua.clone(), 3_usize,) })
     );
-    let mut up: Ptr<usize> = ({ (*u.borrow()).get() }).reinterpret_cast::<usize>();
-    assert!((((up.read()) == 3_usize) && ((({ (*u.borrow()).get() }).read()) == 3_u64)));
+    (( { std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(ua .as_pointer() ) , 1_usize , ) } ) ).as_pointer() .write( 4_u64 ) ;
+    assert!((( ((( { std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(ua .as_pointer() ) , 1_usize , ) } ) ).as_pointer().read()) == 4_u64 ) ));
+    object!(
+        u,
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
+    );
+    ({
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(
+            LvalueRef::bind(u.as_pointer()),
+            Ptr::alloc((3_usize as u64)),
+        )
+    });
+    let mut up: Ptr<usize> = ({
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::get(LvalueRef::bind(
+            u.as_pointer(),
+        ))
+    })
+    .reinterpret_cast::<usize>();
+    assert!(
+        (((up.read()) == 3_usize)
+            && ((({
+                std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
+                    LvalueRef::bind(u.as_pointer()),
+                )
+            })
+            .as_pointer()
+            .read())
+                == 3_u64))
+    );
     object!(v, (CxxVector<u64>), |v| CxxVector::construct(
         (v.clone()),
         ((3_usize),)
@@ -309,8 +509,16 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
     )));
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
-    ({ (*u.borrow()).get() }).write({ ((*k.borrow()) as u64) });
-    ({ (*ua.borrow()).decay().offset((0_usize)) }).write({ ((*k.borrow()) as u64) });
+    let __rhs = ((*k.borrow()) as u64);
+    ({
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
+            LvalueRef::bind(u.as_pointer()),
+        )
+    })
+    .as_pointer()
+    .write(__rhs);
+    let __rhs = ((*k.borrow()) as u64);
+    (( { std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(ua .as_pointer() ) , 0_usize , ) } ) ).as_pointer() .write( __rhs ) ;
     object!(v3, (CxxVector<u64>), |v3| CxxVector::construct(
         (v3.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -436,7 +644,7 @@ fn main_0() -> i32 {
     sz = (sz).wrapping_add(1_usize);
     assert!((sz == 21_usize));
     let mut fr: usize = ({
-        add_sizes_0(
+        add_sizes_1(
             ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
             (ul as usize),
         )
@@ -445,7 +653,7 @@ fn main_0() -> i32 {
         (fr == ((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize) as usize)
             .wrapping_add(10_usize))
     );
-    let mut fr2: u64 = ({ take_ulong_1((sz as u64)) });
+    let mut fr2: u64 = ({ take_ulong_2((sz as u64)) });
     assert!((fr2 == 21_u64));
     let mut lo: usize = ((libcc2rs::min(
         (sz as u64),
@@ -497,7 +705,7 @@ fn main_0() -> i32 {
     assert!((arr[(idx) as usize] == 2_usize));
     let mut s1: isize = 5_isize;
     let mut s2: isize = 12_isize;
-    let mut sd: isize = ({ sub_signed_2(s1, s2) });
+    let mut sd: isize = ({ sub_signed_3(s1, s2) });
     assert!((sd == (-7_i32 as isize)));
     assert!((sd < 0_isize));
     let mut l: i64 = 3_i64;
@@ -553,7 +761,7 @@ fn main_0() -> i32 {
     libcc2rs::cpp2rust_errno().write(42);
     assert!(((libcc2rs::cpp2rust_errno().read()) == 42));
     assert!((u32::from_be((u32::to_be((7_u32)))) == 7_u32));
-    ({ size_t_in_rules_3() });
+    ({ size_t_in_rules_4() });
     return 0;
 }
 pub struct OrphanRuleMarker;
@@ -581,6 +789,22 @@ impl
             ));
             __p
         });
+    }
+}
+impl MoveAssignable for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable
+    for std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__
+{
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__::move_assign is never defined"
+        )
     }
 }
 pub fn __cpp2rust_init_globals() {}

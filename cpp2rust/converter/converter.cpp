@@ -2881,6 +2881,16 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
       !TypeNeedsDestruction(ctx_.getCanonicalTagType(dtor->getParent()))) {
     MarkFresh();
     return true;
+  } else if (dtor && !IsUserDefinedDecl(dtor)) {
+    auto *member =
+        clang::cast<clang::MemberExpr>(expr->getCallee()->IgnoreParens());
+    auto *base = member->getBase();
+    StrCat(
+        std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}))",
+                    member->isArrow() ? ConvertFreshRValue(base)
+                                      : ConvertFreshPointer(base)));
+    MarkFresh();
+    return true;
   }
 
   if (auto conversion = clang::dyn_cast_or_null<clang::CXXConversionDecl>(
@@ -3917,7 +3927,16 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   }
   case clang::CastKind::CK_BitCast: {
     PushParen paren(*this);
-    Convert(sub_expr);
+    auto pointer = ToString(sub_expr);
+    bool is_reference = llvm::StringRef(pointer).ltrim(" (").starts_with("&") &&
+                        !llvm::StringRef(pointer).contains(" as *") &&
+                        !llvm::StringRef(pointer).contains("&raw");
+    StrCat(pointer);
+    if (is_reference) {
+      // A reference is cast to a pointer of its type first.
+      StrCat(type->getPointeeType().isConstQualified() ? "as *const _"
+                                                       : "as *mut _");
+    }
     ConvertCast(type);
     MarkFresh();
     break;
@@ -8227,6 +8246,10 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
       if (auto moved = ConvertMoveConstruction(arg)) {
         return *moved;
       }
+    } else if (arg->isLValue()) {
+      if (auto copied = ConvertCopyConstruction(arg)) {
+        return *copied;
+      }
     }
     return ConvertFreshRValue(arg, ph_ctx.implicit_convert_to);
   }
@@ -8272,6 +8295,31 @@ Converter::ConvertMoveConstruction(clang::Expr *arg) {
   PushExprKind push(*this, ExprKind::FreshRValue);
   Convert(init);
   return std::move(buf).str();
+}
+
+// A copy of an object of a class that has no Clone, as it isn't copied bitwise.
+std::optional<std::string>
+Converter::ConvertCopyConstruction(clang::Expr *arg) {
+  auto *record = arg->getType()->getAsCXXRecordDecl();
+  if (!record || !IsUserDefinedDecl(record) ||
+      !HasUserCopyConstructor(record)) {
+    return std::nullopt;
+  }
+  bool is_const = arg->getType().isConstQualified();
+  for (auto *ctor : record->ctors()) {
+    if (!ctor->isDeleted() && ctor->isCopyConstructor() &&
+        (!is_const || ctor->getParamDecl(0)
+                          ->getType()
+                          .getNonReferenceType()
+                          .isConstQualified())) {
+      Buffer buf(*this);
+      PushExprKind push(*this, ExprKind::FreshRValue);
+      Convert(MakeConstructExpr(ctx_, arg->getType().getUnqualifiedType(), ctor,
+                                arg));
+      return std::move(buf).str();
+    }
+  }
+  return std::nullopt;
 }
 
 std::string Converter::ConvertBorrowMut(clang::Expr *arg) {

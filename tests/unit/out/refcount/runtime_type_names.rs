@@ -9,6 +9,197 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Value_ {}
+impl std_default_delete_Value_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Value_>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = (p).clone();
+            if !__p.is_null() {
+                let __p = __p.clone();
+                let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Rc_ {}
+impl std_default_delete_Rc_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Rc_>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = (p).clone();
+            if !__p.is_null() {
+                let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+                let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Rc_>,
+}
+impl std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Rc_>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Rc_>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Rc_> =
+            Rc::new(RefCell::new(<std_default_delete_Rc_>::default()));
+        std_default_delete_Rc_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
+    }
+}
+impl std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<Value_>,
+        _a1: LvalueRef<std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Value_>,
+}
+impl std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_ {
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Value_>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Value_> =
+            Rc::new(RefCell::new(<std_default_delete_Value_>::default()));
+        std_default_delete_Value_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+impl std_unique_ptr_Value__std_default_delete_Value__ {
+    pub fn constructor_7_1(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_Rc__std_default_delete_Rc__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_Rc__std_default_delete_Rc__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            })
+            .map_non_null(|__p| field_ptr!(__p, __base)),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Value__std_default_delete_Value__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_,
+}
+impl std_unique_ptr_Value__std_default_delete_Value__ {
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Value_> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+}
+impl Destructible for std_unique_ptr_Value__std_default_delete_Value__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Value_ptr__std_default_delete_Value___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Value_>::null());
+    }
+}
+impl std_unique_ptr_Rc__std_default_delete_Rc__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Rc_>) {
+        std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Rc__std_default_delete_Rc__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_,
+}
+impl std_unique_ptr_Rc__std_default_delete_Rc__ {
+    pub fn release(this: LvalueRef<Self>) -> Ptr<Rc_> {
+        let this = this.as_pointer();
+        let mut p: Ptr<Rc_> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<Rc_>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Rc__std_default_delete_Rc__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Rc_ptr__std_default_delete_Rc___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Rc_>::null());
+    }
+}
+pub fn make_unique_0(__return: Ptr<std_unique_ptr_Rc__std_default_delete_Rc__>) {
+    std_unique_ptr_Rc__std_default_delete_Rc__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<Rc_>::zero_init());
+        Rc_::constructor_1(__p.clone());
+        __p
+    });
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Vec_ {
@@ -459,12 +650,16 @@ fn main_0() -> i32 {
         p: (k.as_pointer()),
     };
     p.p.write(6);
-    let r: Value<UniquePtr<Value_>> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: Value<UniquePtr<Rc_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (temporary!(__tmp_2 = Rc::new(RefCell::new(UniquePtr::<Rc_>::make(())))))
-            .with_mut(|__v: &mut UniquePtr<Rc_>| __v.take_as::<Value_>())
-    }));
-    let _dtor_r = DestroyGuard::new(&r);
+    object!(r, (std_unique_ptr_Value__std_default_delete_Value__), |r| {
+        temporary!(__tmp_2: Value<std_unique_ptr_Rc__std_default_delete_Rc__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_Value__std_default_delete_Value__::constructor_7_1(
+            r.clone(),
+            RvalueRef::bind(temporary!(
+                __tmp_2,
+                ({ make_unique_0(__tmp_2.as_pointer(),) })
+            )),
+        )
+    });
     let it: Value<Iterator_> = Rc::new(RefCell::new(Iterator_ { i: 0 }));
     let mut c: i32 = 0;
     'loop_: while ({ Iterator_::next(LvalueRef::bind(it.as_pointer())) }) {
@@ -532,7 +727,15 @@ fn main_0() -> i32 {
             { (*o.borrow()).v },
             ({ String_::c(LvalueRef::bind(s.as_pointer()),) }),
             { (*k.borrow()) },
-            ({ Value_::get_virtual(LvalueRef::bind(({ (*r.borrow()).get() })),) }),
+            ({
+                Value_::get_virtual(LvalueRef::bind(
+                    ({
+                        std_unique_ptr_Value__std_default_delete_Value__::operator_arrow(
+                            LvalueRef::bind(r.as_pointer()),
+                        )
+                    }),
+                ))
+            }),
             c,
             q.k,
             res.ok,
@@ -545,17 +748,6 @@ fn main_0() -> i32 {
     };
     0
 }
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(), OrphanRuleMarker> for Rc_ {
-    fn construct_from(p: Ptr<Self>, __args: ()) {
-        let () = __args;
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            Rc_::constructor_1(__p.clone());
-            __p
-        });
-    }
-}
 impl Constructor<()> for Option_ {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
@@ -567,6 +759,18 @@ impl Constructor<(RvalueRef<Self>,)> for Vec_ {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Rc__std_default_delete_Rc__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_Rc__std_default_delete_Rc__::move_assign is never defined")
+    }
+}
+impl MoveAssignable for std_unique_ptr_Value__std_default_delete_Value__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Value__std_default_delete_Value__::move_assign is never defined"
+        )
     }
 }
 pub fn __cpp2rust_init_globals() {}

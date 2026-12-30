@@ -226,3 +226,7 @@ unsafe extern "C" {
 unsafe fn t3() -> ::libc::fpos_t {
     std::mem::zeroed()
 }
+
+fn t4() -> ::libc::FILE {
+    unimplemented!()
+}

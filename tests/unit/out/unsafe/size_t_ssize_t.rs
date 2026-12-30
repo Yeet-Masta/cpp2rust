@@ -7,16 +7,212 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn add_sizes_0(mut a: usize, mut b: usize) -> usize {
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_unsigned_longarrarr_ {
+    __empty: u8,
+}
+impl std_default_delete_unsigned_longarrarr_ {
+    pub unsafe fn operator_call_3_unsigned_long(this: LvalueRef<Const<Self>>, mut p: *mut u64) {
+        let this = (this.as_ptr() as *const std_default_delete_unsigned_longarrarr_);
+        const _: () = assert!(
+            ((::std::mem::size_of::<u64>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                        / ::std::mem::size_of::<u64>(),
+                )))
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_unsigned_long_ {
+    __empty: u8,
+}
+impl std_default_delete_unsigned_long_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut u64) {
+        let this = (this.as_ptr() as *const std_default_delete_unsigned_long_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<u64>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ {
+    pub pointer_: *mut u64,
+}
+impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut u64) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut u64) {
+        let this = (this.as_ptr() as *mut std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ );
+        let mut deleter: std_default_delete_unsigned_longarrarr_ =
+            <std_default_delete_unsigned_longarrarr_>::default();
+        std_default_delete_unsigned_longarrarr_::operator_call_3_unsigned_long(
+            LvalueRef::bind(&raw const deleter),
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    pub pointer_: *mut u64,
+}
+impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut u64) {
+        let this = (this.as_ptr() as *mut std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ );
+        let mut deleter: std_default_delete_unsigned_long_ =
+            <std_default_delete_unsigned_long_>::default();
+        std_default_delete_unsigned_long_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut u64) {
+        let this = (this.as_ptr() as *mut std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ );
+        let mut old: *mut u64 = (*this).pointer_;
+        (*this).pointer_ = p;
+        if !((old).is_null()) {
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(this ) , old , ) ;
+        }
+    }
+}
+impl Default for std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+    fn default() -> Self {
+        unsafe {
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ {
+                pointer_: std::ptr::null_mut(),
+            }
+        }
+    }
+}
+impl std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut u64) {
+        std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_::constructor_2(&raw mut (*this).data_, p ) ;
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    data_: std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_,
+}
+impl std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<u64> {
+        let this = (this.as_ptr()
+            as *const std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__);
+        return LvalueRef::bind(&mut (*(*this).data_.pointer_.offset((i) as isize)));
+    }
+}
+impl Destructible for std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr()
+            as *mut std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut u64 = (*this).data_.pointer_;
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_longarrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    pub unsafe fn constructor_1_1(this: *mut Self) {
+        (&raw mut (*this).data_).write(<std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ >::default() );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    data_: std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_,
+}
+impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<u64> {
+        let this = (this.as_ptr()
+            as *const std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__);
+        return LvalueRef::bind(&mut (*(*this).data_.pointer_));
+    }
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut u64 {
+        let this = (this.as_ptr()
+            as *const std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn reset(this: LvalueRef<Self>, mut p: *mut u64) {
+        let this = (this.as_ptr()
+            as *mut std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__);
+        std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__reset(
+            LvalueRef::bind(&raw mut (*this).data_),
+            p,
+        );
+    }
+}
+impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr()
+            as *mut std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut u64 = (*this).data_.pointer_;
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+pub unsafe fn make_unique_0(
+    __return: *mut std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__,
+    mut size: usize,
+) {
+    std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__::constructor_3_1(
+        __return,
+        Box::leak((0..size).map(|_| 0_u64).collect::<Box<[u64]>>()).as_mut_ptr(),
+    );
+    return;
+}
+pub unsafe fn add_sizes_1(mut a: usize, mut b: usize) -> usize {
     return (a).wrapping_add(b);
 }
-pub unsafe fn take_ulong_1(mut x: u64) -> u64 {
+pub unsafe fn take_ulong_2(mut x: u64) -> u64 {
     return x;
 }
-pub unsafe fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
+pub unsafe fn sub_signed_3(mut a: isize, mut b: isize) -> isize {
     return ((a) - (b));
 }
-pub unsafe fn size_t_in_rules_3() {
+pub unsafe fn size_t_in_rules_4() {
     let mut s: [usize; 2] = [1_usize, 2_usize];
     swap(
         ((&mut s[(0) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
@@ -128,27 +324,27 @@ pub unsafe fn size_t_in_rules_3() {
     AssignableFrom::assign_from((&mut p).bind_lvalue(), (&mut pi).bind_lvalue_const()).as_ptr();
     AssignableFrom::assign_from((&mut p).bind_lvalue(), (&mut (((7), (8)))).bind_rvalue()).as_ptr();
     assert!((((((p).0) == (7_u64)) && (((p2).1) == (4_u64))) && (((p3).0) == (5_u64))));
-    let mut ua: Option<Box<[u64]>> = Some((0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>());
-    let _dtor_ua = DestroyGuard::new(&raw mut ua);
-    (*(ua)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
-        .add((1_usize))) = 4_u64;
-    assert!(
-        ((*(ua)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
-            .add((1_usize)))
-            == (4_u64))
+    object!(
+        ua,
+        (std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__),
+        |ua| make_unique_0(ua, 3_usize,)
     );
-    let mut u: UniquePtr<u64> = UniquePtr::default();
-    let _dtor_u = DestroyGuard::new(&raw mut u);
-    UniquePtr::reset(
-        (&mut u).bind_lvalue(),
+    ( * ((std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(&raw const ua ) , 1_usize , ) ).as_ptr() as *mut u64 ) ) = 4_u64 ;
+    assert!((( ( ( * ((std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(&raw const ua ) , 1_usize , ) ).as_ptr() as *mut u64 ) ) ) == ( 4_u64 ) ) ));
+    object!(
+        u,
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
+    );
+    std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(
+        LvalueRef::bind(&raw mut u),
         (Box::leak(Box::new((3_usize as u64))) as *mut u64),
     );
-    let mut up: *mut usize = ((u).get() as *mut u64).cast::<usize>();
-    assert!((((*up) == (3_usize)) && ((*(u).get()) == (3_u64))));
+    let mut up: *mut usize =
+        (std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::get(LvalueRef::bind(
+            &raw const u,
+        )) as *mut u64)
+            .cast::<usize>();
+    assert!((( ( ( ( * up ) ) == ( 3_usize ) ) ) && ( ( ( ( * ((std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ :: operator_deref ( LvalueRef::bind(&raw const u ) , ) ).as_ptr() as *mut u64 ) ) ) == ( 3_u64 ) ) ) ));
     object!(v, (CxxVector<u64>), |v| Constructor::construct(
         (v),
         ((3_usize),)
@@ -259,11 +455,11 @@ pub unsafe fn size_t_in_rules_3() {
     k = (ar3[(1_usize)] as usize);
     let mut pk: (u64, u64) = ((k as u64), (k as u64));
     (pk).0 = (k as u64);
-    (*(u).get()) = (k as u64);
-    (*(ua)
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
-        .add((0_usize))) = (k as u64);
+    (*((std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
+        LvalueRef::bind(&raw const u),
+    ))
+    .as_ptr() as *mut u64)) = (k as u64);
+    ( * ((std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(&raw const ua ) , 0_usize , ) ).as_ptr() as *mut u64 ) ) = ( k as u64 ) ;
     object!(v3, (CxxVector<u64>), |v3| Constructor::construct(
         (v3),
         (
@@ -366,7 +562,7 @@ unsafe fn main_0() -> i32 {
     );
     sz = (sz).wrapping_add(1_usize);
     assert!(((sz) == (21_usize)));
-    let mut fr: usize = add_sizes_0(
+    let mut fr: usize = add_sizes_1(
         ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
         (ul as usize),
     );
@@ -375,7 +571,7 @@ unsafe fn main_0() -> i32 {
             == (((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize) as usize)
                 .wrapping_add(10_usize)))
     );
-    let mut fr2: u64 = take_ulong_1((sz as u64));
+    let mut fr2: u64 = take_ulong_2((sz as u64));
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
         temporary!(__tmp_15: u64 = ZeroInitialization::zero_init());
@@ -467,7 +663,7 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(idx)]) == (2_usize)));
     let mut s1: isize = 5_isize;
     let mut s2: isize = 12_isize;
-    let mut sd: isize = sub_signed_2(s1, s2);
+    let mut sd: isize = sub_signed_3(s1, s2);
     assert!(((sd) == (-7_i32 as isize)));
     assert!(((sd) < (0_isize)));
     let mut l: i64 = 3_i64;
@@ -583,7 +779,7 @@ unsafe fn main_0() -> i32 {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 42;
     assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (42)));
     assert!(((u32::from_be((u32::to_be((7_u32))))) == (7_u32)));
-    size_t_in_rules_3();
+    size_t_in_rules_4();
     return 0;
 }
 pub struct OrphanRuleMarker;
@@ -608,6 +804,22 @@ impl
             (__p).write(((*args_2), (*args_3)));
             __p
         });
+    }
+}
+impl MoveAssignable for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable
+    for std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__
+{
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__::move_assign is never defined"
+        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

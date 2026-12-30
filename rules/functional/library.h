@@ -11,6 +11,12 @@ template <class T> std::reference_wrapper<T> ref(T &object) {
 template <class T> std::reference_wrapper<const T> cref(const T &object) {
   return std::reference_wrapper<const T>(object);
 }
+template <class T, class... Args>
+auto reference_wrapper_operator_Call(const std::reference_wrapper<T> &wrapper,
+                                     Args &&...args)
+    -> decltype(std::__invoke(wrapper.get(), std::forward<Args>(args)...)) {
+  return std::__invoke(wrapper.get(), std::forward<Args>(args)...);
+}
 
 #if __cplusplus >= 201703L
 template <class F, class... Args>

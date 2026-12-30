@@ -26,6 +26,10 @@ std::string Map(Converter &converter, clang::QualType qual_type);
 std::optional<TranslationRule::Elems> Elems(Converter &converter,
                                             clang::QualType qual_type);
 std::string MapInitializer(Converter &converter, clang::QualType qual_type);
+// Whether libcc2rs has a function that a pointer to a library function points
+// to.
+bool HasFunctionOfRuntime(const clang::FunctionDecl *decl);
+
 std::string MapFunctionName(clang::ASTContext &ctx,
                             const clang::FunctionDecl *decl);
 std::string GetParamType(Converter &converter, const clang::Expr *expr,

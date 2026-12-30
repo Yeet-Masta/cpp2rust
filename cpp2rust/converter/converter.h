@@ -1258,6 +1258,7 @@ protected:
   // The construction of an object from the rvalue arg, by the constructor
   // that C++ picks, if it isn't a bitwise move.
   std::optional<std::string> ConvertMoveConstruction(clang::Expr *arg);
+  std::optional<std::string> ConvertCopyConstruction(clang::Expr *arg);
 
   // The places that the arguments of the rule being converted are borrowed
   // through, with the names they are borrowed as, e.g., a pointer and the

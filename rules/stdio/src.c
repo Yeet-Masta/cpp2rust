@@ -131,3 +131,7 @@ int (*f51)(FILE *, const char *, ...) = fscanf;
 int (*f52)(const char *, const char *, ...) = sscanf;
 
 typedef fpos_t t3;
+
+#if defined(__GLIBC__)
+typedef struct _IO_FILE t4;
+#endif

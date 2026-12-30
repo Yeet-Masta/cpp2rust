@@ -579,12 +579,54 @@ public:
   bool VisitCastExpr(const clang::CastExpr *expr) {
     if (expr->getCastKind() == clang::CK_BaseToDerived) {
       RequireVTable(expr->getSubExpr()->getType());
+    } else if (expr->getCastKind() == clang::CK_NullToPointer) {
+      RequireVTable(expr->getType());
+    }
+    return true;
+  }
+
+  // A pointer to a trait object can't be null, or a part of a record.
+  bool VisitFieldDecl(const clang::FieldDecl *decl) {
+    RequireVTable(StripPointersAndArrays(decl->getType().getCanonicalType()));
+    return true;
+  }
+
+  bool VisitVarDecl(const clang::VarDecl *decl) {
+    if (!decl->hasInit() && !clang::isa<clang::ParmVarDecl>(decl)) {
+      RequireVTable(StripPointersAndArrays(decl->getType().getCanonicalType()));
+    }
+    return true;
+  }
+
+  // Generic code may do anything with a class.
+  bool VisitFunctionDecl(const clang::FunctionDecl *decl) {
+    AddTemplateArgs(decl->getTemplateSpecializationArgs());
+    return true;
+  }
+
+  bool VisitDeclRefExpr(const clang::DeclRefExpr *expr) {
+    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(expr->getDecl());
+        function && !expr->isInstantiationDependent()) {
+      AddTemplateArgs(function->getTemplateSpecializationArgs());
     }
     return true;
   }
 
 private:
-  // The library classes that take an abstract class, such as
+  void AddTemplateArgs(const clang::TemplateArgumentList *args) {
+    if (!args) {
+      return;
+    }
+    for (const auto &arg : args->asArray()) {
+      if (arg.getKind() == clang::TemplateArgument::Type) {
+        RequireVTable(
+            StripPointersAndArrays(arg.getAsType().getCanonicalType()),
+            /*through_pointer=*/false);
+      }
+    }
+  }
+
+  // The class templates that take an abstract class, such as
   // std::unique_ptr<T>, delete its objects.
   void AddType(clang::QualType type) {
     if (type.isNull() || type->isDependentType()) {
@@ -603,7 +645,7 @@ private:
     }
     auto *spec = llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
         type->getAsCXXRecordDecl());
-    if (!spec || IsUserDefinedDecl(spec)) {
+    if (!spec || spec->isDependentContext()) {
       return;
     }
     for (const auto &arg : spec->getTemplateArgs().asArray()) {

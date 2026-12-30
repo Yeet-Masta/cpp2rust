@@ -313,3 +313,7 @@ fn f52(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
 fn t3() -> i64 {
     0
 }
+
+fn t4() -> CFile {
+    unimplemented!()
+}

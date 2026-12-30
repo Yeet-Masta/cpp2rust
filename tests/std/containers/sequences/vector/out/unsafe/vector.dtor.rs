@@ -72,7 +72,7 @@ pub unsafe fn test_3() {
         __p
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
-    Destructible::destroy((p).bind_lvalue());
+    Destructible::destroy(ReferenceBinding::bind_lvalue(p));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (4)));
     c_free((p as *mut ::libc::c_void));
 }

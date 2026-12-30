@@ -7,8 +7,411 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Temporary_ {
+    __empty: u8,
+}
+impl std_default_delete_Temporary_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Temporary) {
+        let this = (this.as_ptr() as *const std_default_delete_Temporary_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Temporary>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Nested_ {
+    __empty: u8,
+}
+impl std_default_delete_Nested_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Nested) {
+        let this = (this.as_ptr() as *const std_default_delete_Nested_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Nested>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ {
+    __empty: u8,
+}
+impl std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ {
+    pub unsafe fn operator_call(
+        this: LvalueRef<Const<Self>>,
+        mut p: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__,
+    ) {
+        let this = (this.as_ptr()
+            as *const std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<std_unique_ptr_Temporary__std_default_delete_Temporary__>())
+                > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Noncopy_ {
+    __empty: u8,
+}
+impl std_default_delete_Noncopy_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Noncopy) {
+        let this = (this.as_ptr() as *const std_default_delete_Noncopy_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Noncopy>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+impl std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut Temporary,
+        _a1: LvalueRef<std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    pub pointer_: *mut Temporary,
+}
+impl std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Temporary) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Temporary) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_);
+        let mut deleter: std_default_delete_Temporary_ = <std_default_delete_Temporary_>::default();
+        std_default_delete_Temporary_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_ {
+    pub pointer_: *mut Nested,
+}
+impl std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Nested) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Nested) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_);
+        let mut deleter: std_default_delete_Nested_ = <std_default_delete_Nested_>::default();
+        std_default_delete_Nested_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_
+{
+    pub pointer_: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__,
+}
+impl std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ { pub unsafe fn constructor_2 ( this: *mut Self , mut p: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__ , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut std_unique_ptr_Temporary__std_default_delete_Temporary__ , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ ); let mut deleter : std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ = <std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ >::default() ;
+;
+;
+std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ :: operator_call ( LvalueRef::bind(&raw const deleter ) , p , ) ;
+} }
+impl std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut Noncopy,
+        _a1: LvalueRef<std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    pub pointer_: *mut Noncopy,
+}
+impl std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Noncopy) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Noncopy) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_);
+        let mut deleter: std_default_delete_Noncopy_ = <std_default_delete_Noncopy_>::default();
+        std_default_delete_Noncopy_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Temporary) {
+        std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    data_: std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_,
+}
+impl std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    pub unsafe fn constructor_6(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+    ) {
+        let other =
+            (other.as_ptr() as *mut std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            std_unique_ptr_Temporary__std_default_delete_Temporary__::release(LvalueRef::bind(
+                &raw mut (*other),
+            )),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Temporary> {
+        let this =
+            (this.as_ptr() as *const std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        return LvalueRef::bind(&mut (*(*this).data_.pointer_));
+    }
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Temporary {
+        let this =
+            (this.as_ptr() as *const std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut Temporary {
+        let this =
+            (this.as_ptr() as *const std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Temporary {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        let mut p: *mut Temporary = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Temporary__std_default_delete_Temporary__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Temporary = (*this).data_.pointer_;
+                std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl std_unique_ptr_Nested__std_default_delete_Nested__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Nested) {
+        std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Nested__std_default_delete_Nested__ {
+    data_: std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_,
+}
+impl std_unique_ptr_Nested__std_default_delete_Nested__ {
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Nested {
+        let this = (this.as_ptr() as *const std_unique_ptr_Nested__std_default_delete_Nested__);
+        return (*this).data_.pointer_;
+    }
+}
+impl Destructible for std_unique_ptr_Nested__std_default_delete_Nested__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Nested__std_default_delete_Nested__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Nested = (*this).data_.pointer_;
+                std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+impl std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { pub unsafe fn constructor_3_1 ( this: *mut Self , mut p: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__ , ) { std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_::constructor_2(&raw mut (*this).data_, p ) ;
+} }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { data_ : std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ , }
+impl std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__ > { let this = (this.as_ptr() as *const std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ ); return LvalueRef ::bind ( & mut ( * ( * this ) . data_ . pointer_ ) ) ;
+} }
+impl Destructible for std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
+} ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
+} }
+impl std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Noncopy) {
+        std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    data_: std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_,
+}
+impl std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    pub unsafe fn constructor_6(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+    ) {
+        let other = (other.as_ptr() as *mut std_unique_ptr_Noncopy__std_default_delete_Noncopy__);
+        std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            std_unique_ptr_Noncopy__std_default_delete_Noncopy__::release(LvalueRef::bind(
+                &raw mut (*other),
+            )),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Noncopy {
+        let this = (this.as_ptr() as *const std_unique_ptr_Noncopy__std_default_delete_Noncopy__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Noncopy {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Noncopy__std_default_delete_Noncopy__);
+        let mut p: *mut Noncopy = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Noncopy__std_default_delete_Noncopy__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Noncopy = (*this).data_.pointer_;
+                std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+pub unsafe fn make_unique_0(
+    __return: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__,
+) {
+    std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_3_1(__return, {
+        let __p: *mut Temporary = Box::leak(Box::new(<Temporary>::zero_init()));
+        Temporary::constructor_1(__p);
+        __p
+    });
+    return;
+}
+pub unsafe fn make_unique_1(__return: *mut std_unique_ptr_Nested__std_default_delete_Nested__) {
+    std_unique_ptr_Nested__std_default_delete_Nested__::constructor_3_1(__return, {
+        let __p: *mut Nested = Box::leak(Box::new(<Nested>::zero_init()));
+        Nested::constructor_1(__p);
+        __p
+    });
+    return;
+}
+pub unsafe fn make_unique_2(
+    __return: *mut std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____,
+    args: RvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+) {
+    let args = (args.as_ptr() as *mut std_unique_ptr_Temporary__std_default_delete_Temporary__);
+    std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____::constructor_3_1(__return, { let __p: *mut std_unique_ptr_Temporary__std_default_delete_Temporary__  = Box::leak(Box::new(<std_unique_ptr_Temporary__std_default_delete_Temporary__ >::zero_init())); std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_6(__p, RvalueRef::bind(args )) ;
+__p } ) ;
+    return;
+}
+pub unsafe fn make_unique_3(__return: *mut std_unique_ptr_Noncopy__std_default_delete_Noncopy__) {
+    std_unique_ptr_Noncopy__std_default_delete_Noncopy__::constructor_3_1(
+        __return,
+        (Box::leak(Box::<Noncopy>::new(<Noncopy>::default())) as *mut Noncopy),
+    );
+    return;
+}
+pub static mut made_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut visits_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -27,7 +430,7 @@ impl Item {
             (*counter) += amount;
             (*counter)
         });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)).prefix_inc();
     }
 }
 impl Default for Item {
@@ -35,17 +438,17 @@ impl Default for Item {
         unsafe { Item { value: 0 } }
     }
 }
-pub unsafe fn receiver_2(m: LvalueRef<Map<i32, (i32, Item)>>) -> LvalueRef<Map<i32, (i32, Item)>> {
+pub unsafe fn receiver_6(m: LvalueRef<Map<i32, (i32, Item)>>) -> LvalueRef<Map<i32, (i32, Item)>> {
     let m = (m.as_ptr() as *mut Map<i32, (i32, Item)>);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)).prefix_inc();
     return LvalueRef::bind(m);
 }
-pub unsafe fn place_3(n: LvalueRef<i32>) -> LvalueRef<i32> {
+pub unsafe fn place_7(n: LvalueRef<i32>) -> LvalueRef<i32> {
     let n = (n.as_ptr() as *mut i32);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)).prefix_inc();
     return LvalueRef::bind(n);
 }
-pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
+pub static mut temporary_calls_8: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -60,7 +463,7 @@ impl Temporary {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(5);
         (&raw mut (*this).data).write([6, 7]);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -76,14 +479,14 @@ impl Nested {
         Temporary::constructor_1(&raw mut (*this).inner);
     }
 }
-pub unsafe fn make_temporary_5() -> Temporary {
+pub unsafe fn make_temporary_9() -> Temporary {
     return {
         let mut __v: Temporary = ZeroInitialization::zero_init();
         Temporary::constructor_1(&raw mut __v);
         __v
     };
 }
-pub unsafe fn make_nested_6() -> Nested {
+pub unsafe fn make_nested_10() -> Nested {
     return {
         let mut __v: Nested = ZeroInitialization::zero_init();
         Nested::constructor_1(&raw mut __v);
@@ -96,19 +499,27 @@ pub unsafe fn make_nested_6() -> Nested {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct Owner {
-    pub ptr: UniquePtr<Temporary>,
+    pub ptr: std_unique_ptr_Temporary__std_default_delete_Temporary__,
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(UniquePtr::<Temporary>::make(()));
+        make_unique_0(&raw mut (*this).ptr);
     }
     pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *mut Owner);
-        return LvalueRef::bind(&(*((*this).ptr).get()).n);
+        return LvalueRef::bind(
+            &(*std_unique_ptr_Temporary__std_default_delete_Temporary__::operator_arrow(
+                LvalueRef::bind(&raw const (*this).ptr),
+            ))
+            .n,
+        );
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Owner>) {
         let _a0 = (_a0.as_ptr() as *mut Owner);
-        (&raw mut (*this).ptr).write(((*_a0).ptr).take());
+        std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_6(
+            &raw mut (*this).ptr,
+            RvalueRef::bind(&mut (*_a0).ptr),
+        );
     }
 }
 #[repr(C)]
@@ -155,60 +566,66 @@ impl Default for Held {
         }
     }
 }
-pub static mut global_values_7: std::cell::LazyCell<Map<i32, (i32, i32)>> =
+pub static mut global_values_11: std::cell::LazyCell<Map<i32, (i32, i32)>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: Map<i32, (i32, i32)> = Map::new();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut global_values_11),
                 ))
             });
             __static
         }
     });
-pub static mut global_key_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut conditional_key_9: std::cell::LazyCell<i32> =
+pub static mut global_key_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut conditional_key_13: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 1 });
-pub static mut owned_key_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
-pub static mut global_a_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut global_b_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut global_choose_13: std::cell::LazyCell<bool> =
+pub static mut owned_key_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
+pub static mut global_a_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut global_b_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut global_choose_17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut global_temporary_14: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
+pub static mut global_temporary_18: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __args = make_temporary_5().n;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)),
+            let __args = make_temporary_9().n;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_11)).try_emplace(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_12)),
                 || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args),
             )
         }
     });
-pub static mut global_conditional_15: std::cell::LazyCell<(
+pub static mut global_conditional_19: std::cell::LazyCell<(
     BidirectionalIterator<(i32, i32)>,
     bool,
 )> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __args = if (*std::cell::LazyCell::force_mut(&mut *&raw mut global_choose_13)) {
-            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_11)).prefix_inc())
+        let __args = if (*std::cell::LazyCell::force_mut(&mut *&raw mut global_choose_17)) {
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_15)).prefix_inc())
         } else {
-            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)).prefix_inc())
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_16)).prefix_inc())
         };
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut conditional_key_9)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_11)).try_emplace(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut conditional_key_13)),
             || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args),
         )
     }
 });
-pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
+pub static mut global_owned_20: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            temporary!(__tmp_0: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+            temporary!(__tmp_0: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
             {
-                let __args = (*(*temporary!(__tmp_0 = UniquePtr::<Temporary>::make(()))).get()).n;
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)),
+                let __args =
+                    (*std_unique_ptr_Temporary__std_default_delete_Temporary__::operator_arrow(
+                        LvalueRef::bind(
+                            &(*(temporary!(__tmp_0, make_unique_0(&raw mut __tmp_0,)))),
+                        ),
+                    ))
+                    .n;
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_11)).try_emplace(
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_14)),
                     || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args),
                 )
             }
@@ -222,33 +639,33 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_temporary_14)).1)
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_temporary_18)).1)
             && (((*Indirection::indirection(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_temporary_14)).0)
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_temporary_18)).0)
                     .bind_lvalue_const()
             )
             .as_ptr())
             .1) == (5)))
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_owned_16)).1)
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_owned_20)).1)
             && (((*Indirection::indirection(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_owned_16)).0)
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_owned_20)).0)
                     .bind_lvalue_const()
             )
             .as_ptr())
             .1) == (5)))
     );
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_15)).1)
+        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_19)).1)
             && (((*Indirection::indirection(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_15)).0)
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_conditional_19)).0)
                     .bind_lvalue_const()
             )
             .as_ptr())
             .1) == (1)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_11)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)) == (1)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_15)) == (0)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_16)) == (1)))
     );
     let mut m: Map<i32, (i32, Item)> = Map::new();
     let _dtor_m = DestroyGuard::new(&raw mut m);
@@ -266,18 +683,18 @@ unsafe fn main_0() -> i32 {
             })
         }
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) = 0;
     let mut hit: (BidirectionalIterator<(i32, Item)>, bool) = {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         {
             let __args = (
                 <LvalueRef<i32>>::bind(
-                    &mut (*(*((place_3(LvalueRef::bind(&mut counter))).as_ptr() as *mut i32))
+                    &mut (*(*((place_7(LvalueRef::bind(&mut counter))).as_ptr() as *mut i32))
                         .prefix_inc()),
                 ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_2 = 2)),
             );
-            (*((receiver_2(LvalueRef::bind(&mut m))).as_ptr() as *mut Map<i32, (i32, Item)>))
+            (*((receiver_6(LvalueRef::bind(&mut m))).as_ptr() as *mut Map<i32, (i32, Item)>))
                 .try_emplace((key), || {
                     map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
                 })
@@ -285,8 +702,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (((((counter) == (4))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (2)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (0)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)) == (2)))
             && (!((hit).1)))
     );
     key.prefix_inc();
@@ -303,7 +720,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((counter) == (7)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (1)))
+        ((((counter) == (7)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (1)))
             && ((inserted).1))
     );
     let mut assigned: (BidirectionalIterator<(i32, Item)>, bool) = {
@@ -324,7 +741,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((counter) == (9)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (1)))
+        ((((counter) == (9)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (1)))
             && (!((assigned).1)))
     );
     key.prefix_inc();
@@ -347,7 +764,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((((counter) == (15))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (2)))
             && ((compound).1))
     );
     assert!(
@@ -377,7 +794,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((((index) == (1)) && ((array[(0) as usize]) == (4)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (3)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (3)))
     );
     key.prefix_inc();
     {
@@ -404,7 +821,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((((index) == (2)) && ((array[(1) as usize]) == (8)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (4)))
     );
     {
         temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
@@ -424,7 +841,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((counter) == (16)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
+        (((counter) == (16)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (4)))
     );
     let mut a: i32 = 0;
     let mut b: i32 = 0;
@@ -447,7 +864,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((((a) == (0)) && ((b) == (1)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (4)))
     );
     choose = true;
     {
@@ -468,7 +885,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((((a) == (1)) && ((b) == (1)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (4)))
     );
     {
         temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
@@ -488,7 +905,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((counter) == (17)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
+        (((counter) == (17)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_4)) == (4)))
     );
     let mut unsigned_map: Map<i32, (i32, u32)> = Map::new();
     let _dtor_unsigned_map = DestroyGuard::new(&raw mut unsigned_map);
@@ -902,28 +1319,28 @@ unsafe fn main_0() -> i32 {
                     }
                 }
                 let mut before: i32 =
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8));
                 let mut index: i32 = 0;
                 let mut member: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    let __args = make_temporary_5().n;
+                    let __args = make_temporary_9().n;
                     (values).try_emplace((keys[(0) as usize]), || {
                         map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                     })
                 };
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    let __args = make_nested_6().inner.n;
+                    let __args = make_nested_10().inner.n;
                     (values).try_emplace((keys[(1) as usize]), || {
                         map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                     })
                 };
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    let __args = make_temporary_5().data[(index.postfix_inc()) as usize];
+                    let __args = make_temporary_9().data[(index.postfix_inc()) as usize];
                     (values).try_emplace((keys[(2) as usize]), || {
                         map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                     })
                 };
                 assert!(
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4))
+                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8))
                         == ((before) + (3)))
                         && ((index) == (1)))
                 );
@@ -964,7 +1381,7 @@ unsafe fn main_0() -> i32 {
                                 };
                             }
                             before =
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8));
                             index = 0;
                             let mut value: i32 = 0;
                             {
@@ -973,9 +1390,9 @@ unsafe fn main_0() -> i32 {
                                     {
                                         let __args = (<RvalueRef<i32>>::bind(
                                             &mut (*if (choose != 0) {
-                                                (&mut make_nested_6().inner.n as *mut i32)
+                                                (&mut make_nested_10().inner.n as *mut i32)
                                             } else {
-                                                (&mut (*(temporary!(__tmp_33 = make_temporary_5())))
+                                                (&mut (*(temporary!(__tmp_33 = make_temporary_9())))
                                                     .data
                                                     [(index.postfix_inc()) as usize]
                                                     as *mut i32)
@@ -997,7 +1414,7 @@ unsafe fn main_0() -> i32 {
                             };
                             assert!(
                                 (((*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut temporary_calls_4
+                                    &mut *&raw mut temporary_calls_8
                                 )) == ((before) + (1)))
                                     && ((index) == (if (choose != 0) { 0 } else { 1 })))
                             );
@@ -1030,7 +1447,7 @@ unsafe fn main_0() -> i32 {
                                 };
                             }
                             before =
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8));
                             {
                                 temporary!(__tmp_34: Temporary = ZeroInitialization::zero_init());
                                 temporary!(__tmp_35: i32 = ZeroInitialization::zero_init());
@@ -1038,9 +1455,9 @@ unsafe fn main_0() -> i32 {
                                     {
                                         let __args = (
                                             (if (choose != 0) {
-                                                (&mut make_nested_6().inner.data as *mut [i32; 2])
+                                                (&mut make_nested_10().inner.data as *mut [i32; 2])
                                             } else {
-                                                (&mut (*temporary!(__tmp_34 = make_temporary_5()))
+                                                (&mut (*temporary!(__tmp_34 = make_temporary_9()))
                                                     .data
                                                     as *mut [i32; 2])
                                             }
@@ -1064,7 +1481,7 @@ unsafe fn main_0() -> i32 {
                             };
                             assert!(
                                 (((*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut temporary_calls_4
+                                    &mut *&raw mut temporary_calls_8
                                 )) == ((before) + (1)))
                                     && ((value) == (if (hit != 0) { 10 } else { 7 })))
                             );
@@ -1097,84 +1514,78 @@ unsafe fn main_0() -> i32 {
                     }
                 }
                 let mut before: i32 =
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8));
                 let mut index: i32 = 0;
                 let mut arrow: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_36: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_36: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
                     {
-                        let __args =
-                            (*(*temporary!(__tmp_36 = UniquePtr::<Temporary>::make(()))).get()).n;
+                        let __args = ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_36, make_unique_0 ( &raw mut __tmp_36 , ) ) ) ) ) , ) ) . n ;
                         (values).try_emplace((keys[(0) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_37: UniquePtr<Nested> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_37: std_unique_ptr_Nested__std_default_delete_Nested__ = ZeroInitialization::zero_init());
                     {
-                        let __args = (*(*temporary!(__tmp_37 = UniquePtr::<Nested>::make(())))
-                            .get())
-                        .inner
-                        .n;
+                        let __args =
+                            (*std_unique_ptr_Nested__std_default_delete_Nested__::operator_arrow(
+                                LvalueRef::bind(
+                                    &(*(temporary!(__tmp_37, make_unique_1(&raw mut __tmp_37,)))),
+                                ),
+                            ))
+                            .inner
+                            .n;
                         (values).try_emplace((keys[(1) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_38: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_38: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
                     {
-                        let __args = (*(*temporary!(__tmp_38 = UniquePtr::<Temporary>::make(())))
-                            .get())
-                        .data[(index.postfix_inc()) as usize];
+                        let __args = ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_38, make_unique_0 ( &raw mut __tmp_38 , ) ) ) ) ) , ) ) . data [ ( index .postfix_inc() ) as usize ] ;
                         (values).try_emplace((keys[(2) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut get: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_39: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_39: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
                     {
                         let __args =
-                            (*(*temporary!(__tmp_39 = UniquePtr::<Temporary>::make(()))).get()).n;
+                            (*std_unique_ptr_Temporary__std_default_delete_Temporary__::get(
+                                LvalueRef::bind(
+                                    &(*(temporary!(__tmp_39, make_unique_0(&raw mut __tmp_39,)))),
+                                ),
+                            ))
+                            .n;
                         (values).try_emplace((keys[(3) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut deref: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_40: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_40: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
                     {
-                        let __args =
-                            (*(*temporary!(__tmp_40 = UniquePtr::<Temporary>::make(()))).get()).n;
+                        let __args = ( ( * ((std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_40, make_unique_0 ( &raw mut __tmp_40 , ) ) ) ) ) , ) ).as_ptr() as *mut Temporary ) ) ) . n ;
                         (values).try_emplace((keys[(4) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 let mut indirect: (BidirectionalIterator<(i32, i32)>, bool) = {
-                    temporary!(__tmp_42: UniquePtr<Temporary> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_41: UniquePtr<UniquePtr<Temporary>> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_42: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_41: std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ = ZeroInitialization::zero_init());
                     {
-                        let __args = (*(*(*temporary!(
-                            __tmp_41 = UniquePtr::<UniquePtr<Temporary>>::make((<RvalueRef<
-                                UniquePtr<Temporary>,
-                            >>::bind(
-                                temporary!(
-                                __tmp_42 = UniquePtr::<Temporary>::make(())
-                            )
-                            ),))
-                        ))
-                        .get())
-                        .get())
-                        .n;
+                        let __args = ( ( * ((std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_41, ( { temporary!(__tmp_42, make_unique_0 ( &raw mut __tmp_42 , ) ); make_unique_2 ( &raw mut __tmp_41 , RvalueRef ::bind ( & mut __tmp_42 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut std_unique_ptr_Temporary__std_default_delete_Temporary__ ) ) ) , ) ).as_ptr() as *mut Temporary ) ) ) . n ;
                         (values).try_emplace((keys[(5) as usize]), || {
                             map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
                         })
                     }
                 };
                 assert!(
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4))
+                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8))
                         == ((before) + (6)))
                         && ((index) == (1)))
                 );
@@ -1225,29 +1636,18 @@ unsafe fn main_0() -> i32 {
                                 };
                             }
                             before =
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_8));
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_43: UniquePtr<Temporary> = ZeroInitialization::zero_init());
-                                temporary!(__tmp_44: UniquePtr<Temporary> = ZeroInitialization::zero_init());
+                                temporary!(__tmp_43: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
+                                temporary!(__tmp_44: std_unique_ptr_Temporary__std_default_delete_Temporary__ = ZeroInitialization::zero_init());
                                 {
                                     {
                                         let __args = (<LvalueRef<i32>>::bind(if (choose != 0) {
-                                            (&mut (*(*temporary!(
-                                                __tmp_43 = UniquePtr::<Temporary>::make(())
-                                            ))
-                                            .get())
-                                            .n
-                                                as *mut i32)
+                                            ( & mut ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_43, make_unique_0 ( &raw mut __tmp_43 , ) ) ) ) ) , ) ) . n as *mut i32 )
                                         } else {
-                                            (&mut (*(*temporary!(
-                                                __tmp_44 = UniquePtr::<Temporary>::make(())
-                                            ))
-                                            .get())
-                                            .data
-                                                [(index.postfix_inc()) as usize]
-                                                as *mut i32)
+                                            ( & mut ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_44, make_unique_0 ( &raw mut __tmp_44 , ) ) ) ) ) , ) ) . data [ ( index .postfix_inc() ) as usize ] as *mut i32 )
                                         }),);
                                         (references).try_emplace((key), || {
                                             map_emplace_constructed::<
@@ -1265,7 +1665,7 @@ unsafe fn main_0() -> i32 {
                             };
                             assert!(
                                 (((*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut temporary_calls_4
+                                    &mut *&raw mut temporary_calls_8
                                 )) == ((before) + (1)))
                                     && ((index) == (if (choose != 0) { 0 } else { 1 })))
                             );
@@ -1316,25 +1716,37 @@ unsafe fn main_0() -> i32 {
             hit.prefix_inc();
         }
     }
-    let mut move_only: Map<i32, (i32, (UniquePtr<Noncopy>, i32))> = Map::new();
+    let mut move_only: Map<
+        i32,
+        (
+            i32,
+            (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+        ),
+    > = Map::new();
     let _dtor_move_only = DestroyGuard::new(&raw mut move_only);
     let mut move_new: (
-        BidirectionalIterator<(i32, (UniquePtr<Noncopy>, i32))>,
+        BidirectionalIterator<(
+            i32,
+            (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+        )>,
         bool,
     ) = {
-        temporary!(__tmp_46: UniquePtr<Noncopy> = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: std_unique_ptr_Noncopy__std_default_delete_Noncopy__ = ZeroInitialization::zero_init());
         temporary!(__tmp_47: i32 = ZeroInitialization::zero_init());
         {
             let __args = (
-                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
-                    __tmp_46 = UniquePtr::<Noncopy>::make(())
-                )),
+                <RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>>::bind(
+                    temporary!(__tmp_46, make_unique_3(&raw mut __tmp_46,)),
+                ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_47 = 7)),
             );
             (move_only).try_emplace((key), || {
                 map_emplace_constructed::<
-                    (UniquePtr<Noncopy>, i32),
-                    CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
+                    (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+                    CxxAllocator<(
+                        i32,
+                        (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+                    )>,
                     _,
                     _,
                 >(__args)
@@ -1342,22 +1754,28 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut move_hit: (
-        BidirectionalIterator<(i32, (UniquePtr<Noncopy>, i32))>,
+        BidirectionalIterator<(
+            i32,
+            (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+        )>,
         bool,
     ) = {
-        temporary!(__tmp_48: UniquePtr<Noncopy> = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: std_unique_ptr_Noncopy__std_default_delete_Noncopy__ = ZeroInitialization::zero_init());
         temporary!(__tmp_49: i32 = ZeroInitialization::zero_init());
         {
             let __args = (
-                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
-                    __tmp_48 = UniquePtr::<Noncopy>::make(())
-                )),
+                <RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>>::bind(
+                    temporary!(__tmp_48, make_unique_3(&raw mut __tmp_48,)),
+                ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_49 = 9)),
             );
             (move_only).try_emplace((key), || {
                 map_emplace_constructed::<
-                    (UniquePtr<Noncopy>, i32),
-                    CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
+                    (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+                    CxxAllocator<(
+                        i32,
+                        (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+                    )>,
                     _,
                     _,
                 >(__args)
@@ -1366,10 +1784,14 @@ unsafe fn main_0() -> i32 {
     };
     assert!((((move_new).1) && (!((move_hit).1))));
     assert!(
-        ((((*(((*Indirection::indirection((&mut (move_new).0).bind_lvalue_const()).as_ptr())
-            .1)
-            .0)
-            .get())
+        ((((*std_unique_ptr_Noncopy__std_default_delete_Noncopy__::operator_arrow(
+            LvalueRef::bind(
+                &raw const ((*Indirection::indirection((&mut (move_new).0).bind_lvalue_const())
+                    .as_ptr())
+                .1)
+                    .0
+            ),
+        ))
         .n) == (5))
             && ((((*Indirection::indirection((&mut (move_hit).0).bind_lvalue_const()).as_ptr())
                 .1)
@@ -1395,14 +1817,14 @@ unsafe fn main_0() -> i32 {
     let mut string_hit: (BidirectionalIterator<(i32, Vec<libc::c_char>)>, bool) = {
         let __args = (<RvalueRef<Vec<libc::c_char>>>::bind(
             &mut (*({
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)).prefix_inc();
                 &mut text
             })),
         ),);
         (strings ).try_emplace((key ), || map_emplace_constructed::<Vec<libc::c_char> , CxxAllocator<(i32, Vec<libc::c_char>)> , _, _>(__args))
     };
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (3))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)) == (3))
             && (!((string_hit).1)))
             && ((text) == {
                 std::slice::from_raw_parts(
@@ -1419,14 +1841,14 @@ unsafe fn main_0() -> i32 {
     let mut string_new: (BidirectionalIterator<(i32, Vec<libc::c_char>)>, bool) = {
         let __args = (<RvalueRef<Vec<libc::c_char>>>::bind(
             &mut (*({
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)).prefix_inc();
                 &mut text
             })),
         ),);
         (strings ).try_emplace((key ), || map_emplace_constructed::<Vec<libc::c_char> , CxxAllocator<(i32, Vec<libc::c_char>)> , _, _>(__args))
     };
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (4)) && ((string_new).1))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_5)) == (4)) && ((string_new).1))
             && (((*Indirection::indirection((&mut (string_new).0).bind_lvalue_const()).as_ptr())
                 .1)
                 == {
@@ -1443,16 +1865,6 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(), OrphanRuleMarker> for Temporary {
-    unsafe fn construct_from(p: *mut Self, __args: ()) {
-        let () = __args;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            Temporary::constructor_1(__p);
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Self)>,
@@ -1534,32 +1946,6 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
-    unsafe fn construct_from(p: *mut Self, __args: ()) {
-        let () = __args;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            Nested::constructor_1(__p);
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<UniquePtr<Temporary>>,), OrphanRuleMarker>
-    for UniquePtr<Temporary>
-{
-    unsafe fn construct_from(
-        p: *mut UniquePtr<Temporary>,
-        __args: (RvalueRef<UniquePtr<Temporary>>,),
-    ) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut UniquePtr<Temporary>);
-        &({
-            let __p: *mut UniquePtr<Temporary> = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args).take());
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<Const<i32>>,), OrphanRuleMarker>
     for Held
@@ -1581,33 +1967,53 @@ impl
 }
 impl
     Cpp17EmplaceConstructible<
-        CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>,
-        (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
+        CxxAllocator<(
+            i32,
+            (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+        )>,
+        (
+            RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+            RvalueRef<i32>,
+        ),
         OrphanRuleMarker,
-    > for (UniquePtr<Noncopy>, i32)
+    > for (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32)
 {
     unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>>,
-        p: *mut (UniquePtr<Noncopy>, i32),
-        __args: (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
+        a: LvalueRef<
+            CxxAllocator<(
+                i32,
+                (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+            )>,
+        >,
+        p: *mut (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+        __args: (
+            RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+            RvalueRef<i32>,
+        ),
     ) {
         let (args_2, args_3) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<(i32, (UniquePtr<Noncopy>, i32))>);
-        let args_2 = (args_2.as_ptr() as *mut UniquePtr<Noncopy>);
+        let a = (a.as_ptr()
+            as *mut CxxAllocator<(
+                i32,
+                (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32),
+            )>);
+        let args_2 = (args_2.as_ptr() as *mut std_unique_ptr_Noncopy__std_default_delete_Noncopy__);
         let args_3 = (args_3.as_ptr() as *mut i32);
         &({
-            let __p: *mut (UniquePtr<Noncopy>, i32) = (p as *mut ::libc::c_void).cast();
-            (__p).write((((*args_2).take()), (*args_3)));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(), OrphanRuleMarker> for Noncopy {
-    unsafe fn construct_from(p: *mut Self, __args: ()) {
-        let () = __args;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            (__p).write(<Self>::default());
+            let __p: *mut (std_unique_ptr_Noncopy__std_default_delete_Noncopy__, i32) =
+                (p as *mut ::libc::c_void).cast();
+            (__p).write((
+                ({
+                    let mut __v: std_unique_ptr_Noncopy__std_default_delete_Noncopy__ =
+                        ZeroInitialization::zero_init();
+                    std_unique_ptr_Noncopy__std_default_delete_Noncopy__::constructor_6(
+                        &raw mut __v,
+                        RvalueRef::bind(args_2),
+                    );
+                    __v
+                }),
+                (*args_3),
+            ));
             __p
         });
     }
@@ -1674,18 +2080,40 @@ impl Constructor<()> for Held {
         __return.write(<Self>::default());
     }
 }
+impl MoveAssignable for std_unique_ptr_Nested__std_default_delete_Nested__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Nested__std_default_delete_Nested__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Noncopy__std_default_delete_Noncopy__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Temporary__std_default_delete_Temporary__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const made_0);
-    std::cell::LazyCell::force(&*&raw const visits_1);
-    std::cell::LazyCell::force(&*&raw const temporary_calls_4);
-    std::cell::LazyCell::force(&*&raw const global_values_7);
-    std::cell::LazyCell::force(&*&raw const global_key_8);
-    std::cell::LazyCell::force(&*&raw const conditional_key_9);
-    std::cell::LazyCell::force(&*&raw const owned_key_10);
-    std::cell::LazyCell::force(&*&raw const global_a_11);
-    std::cell::LazyCell::force(&*&raw const global_b_12);
-    std::cell::LazyCell::force(&*&raw const global_choose_13);
-    std::cell::LazyCell::force(&*&raw const global_temporary_14);
-    std::cell::LazyCell::force(&*&raw const global_conditional_15);
-    std::cell::LazyCell::force(&*&raw const global_owned_16);
+    std::cell::LazyCell::force(&*&raw const made_4);
+    std::cell::LazyCell::force(&*&raw const visits_5);
+    std::cell::LazyCell::force(&*&raw const temporary_calls_8);
+    std::cell::LazyCell::force(&*&raw const global_values_11);
+    std::cell::LazyCell::force(&*&raw const global_key_12);
+    std::cell::LazyCell::force(&*&raw const conditional_key_13);
+    std::cell::LazyCell::force(&*&raw const owned_key_14);
+    std::cell::LazyCell::force(&*&raw const global_a_15);
+    std::cell::LazyCell::force(&*&raw const global_b_16);
+    std::cell::LazyCell::force(&*&raw const global_choose_17);
+    std::cell::LazyCell::force(&*&raw const global_temporary_18);
+    std::cell::LazyCell::force(&*&raw const global_conditional_19);
+    std::cell::LazyCell::force(&*&raw const global_owned_20);
 }

@@ -209,7 +209,7 @@ public:
   }
 #endif
 
-  constexpr unsigned long long to_ullong() const {
+  unsigned long long to_ullong() const {
     for (size_t i = 1; i < kWords; ++i) {
       if (words_[i] != 0) {
         __throw_overflow_error("_Base_bitset::_M_do_to_ullong");
@@ -217,7 +217,7 @@ public:
     }
     return words_[0];
   }
-  constexpr unsigned long to_ulong() const {
+  unsigned long to_ulong() const {
     for (size_t i = 1; i < kWords; ++i) {
       if (words_[i] != 0) {
         __throw_overflow_error("_Base_bitset::_M_do_to_ulong");

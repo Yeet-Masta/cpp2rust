@@ -37,6 +37,7 @@
 #include "converter/converter_lib.h"
 #include "converter/exceptions.h"
 #include "converter/library_uses.h"
+#include "converter/mapper.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "logging.h"
@@ -1210,8 +1211,23 @@ public:
     if (!rules_loaded_) {
       return true;
     }
+    if (auto *call = llvm::dyn_cast<clang::CallExpr>(stmt)) {
+      kept_.insert(call->getCallee()->IgnoreParenImpCasts());
+      // The rule for the output of a manipulator, like std::endl, names it.
+      if (auto *op = llvm::dyn_cast<clang::CXXOperatorCallExpr>(call);
+          op && (op->getOperator() == clang::OO_LessLess ||
+                 op->getOperator() == clang::OO_GreaterGreater)) {
+        for (auto *arg : call->arguments()) {
+          kept_.insert(arg->IgnoreParenImpCasts());
+        }
+      }
+    }
     for (auto &child : stmt->children()) {
       auto *expr = llvm::dyn_cast_or_null<clang::Expr>(child);
+      if (auto *ref = llvm::dyn_cast_or_null<clang::DeclRefExpr>(expr)) {
+        child = RedirectFunctionReference(ref);
+        continue;
+      }
       if (auto *rewritten =
               llvm::dyn_cast_or_null<clang::CXXRewrittenBinaryOperator>(expr)) {
         child = RedirectRewritten(rewritten);
@@ -1327,6 +1343,64 @@ private:
     default:
       return "";
     }
+  }
+
+  // A reference to a function that has a translation rule, other than to call
+  // it, refers to a function of the program that calls it.
+  clang::Expr *RedirectFunctionReference(clang::DeclRefExpr *ref) {
+    auto *function = llvm::dyn_cast<clang::FunctionDecl>(ref->getDecl());
+    if (!function || kept_.contains(ref) || function->isVariadic() ||
+        ref->isInstantiationDependent() ||
+        llvm::isa<clang::CXXMethodDecl>(function) ||
+        IsUserDefinedDecl(function) || !function->getIdentifier() ||
+        !function->getType()->isFunctionProtoType() ||
+        !RuleRegistry::HasExprRule(function) ||
+        Mapper::HasFunctionOfRuntime(function)) {
+      return ref;
+    }
+    auto loc = ref->getLocation();
+    auto *&wrapper = wrappers_[function->getCanonicalDecl()];
+    if (!wrapper) {
+      wrapper = MakeWrapper(function, loc);
+      redirected_ = true;
+    }
+    return sema_.BuildDeclRefExpr(wrapper, wrapper->getType(), clang::VK_LValue,
+                                  loc);
+  }
+
+  clang::FunctionDecl *MakeWrapper(clang::FunctionDecl *function,
+                                   clang::SourceLocation loc) {
+    auto *unit = ctx_.getTranslationUnitDecl();
+    auto type = function->getType();
+    auto &name = ctx_.Idents.get((function->getName() + "_pointer").str());
+    auto *wrapper = clang::FunctionDecl::Create(
+        ctx_, unit, loc, loc, &name, type, ctx_.getTrivialTypeSourceInfo(type),
+        clang::SC_Static);
+    clang::Sema::ContextRAII context(sema_, wrapper);
+    llvm::SmallVector<clang::ParmVarDecl *> params;
+    llvm::SmallVector<clang::Expr *> args;
+    for (auto *original : function->parameters()) {
+      auto param_type = original->getType();
+      auto &param_name = ctx_.Idents.get("arg" + std::to_string(params.size()));
+      auto *param = clang::ParmVarDecl::Create(
+          ctx_, wrapper, loc, loc, &param_name, param_type,
+          ctx_.getTrivialTypeSourceInfo(param_type), clang::SC_None, nullptr);
+      param->setScopeInfo(0, params.size());
+      params.push_back(param);
+      args.push_back(sema_.BuildDeclRefExpr(
+          param, param_type.getNonReferenceType(), clang::VK_LValue, loc));
+    }
+    wrapper->setParams(params);
+    auto *callee =
+        sema_.BuildDeclRefExpr(function, type, clang::VK_LValue, loc);
+    kept_.insert(callee);
+    auto call = sema_.BuildCallExpr(nullptr, callee, loc, args, loc);
+    assert(!call.isInvalid() && "cannot call the function of a pointer");
+    auto *result = clang::ReturnStmt::Create(ctx_, loc, call.get(), nullptr);
+    wrapper->setBody(clang::CompoundStmt::Create(
+        ctx_, {result}, clang::FPOptionsOverride(), loc, loc));
+    unit->addDecl(wrapper);
+    return wrapper;
   }
 
   // The call that a member call, a construction, or a call of a function with
@@ -1705,6 +1779,8 @@ private:
   bool rules_loaded_ = false;
   // The operators of the rewritten expressions that have a rule.
   llvm::DenseSet<const clang::Expr *> kept_;
+  // The functions that pointers to library functions point to.
+  llvm::DenseMap<const clang::FunctionDecl *, clang::FunctionDecl *> wrappers_;
 };
 } // namespace
 

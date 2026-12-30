@@ -7,6 +7,31 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_int_ {
+    __empty: u8,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub pointer_: *mut i32,
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_int__std_default_delete_int__ {
+    data_: std___unique_ptr_data_int_ptr__std_default_delete_int___true_,
+}
+impl std_unique_ptr_int__std_default_delete_int__ {}
 impl std___cpp2rust_tuple_elements_0__int__E__G_ {
     pub unsafe fn constructor_2_1(
         this: *mut Self,
@@ -203,24 +228,6 @@ impl Default for std___cpp2rust_tuple_elements_3_ {
         unsafe { std___cpp2rust_tuple_elements_3_ { __empty: 0 } }
     }
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
-}
-impl std___cpp2rust_tuple_elements_2_ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for std___cpp2rust_tuple_elements_2_ {
-    fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
-    }
-}
 impl std___cpp2rust_tuple_elements_0__E__int_ {
     pub unsafe fn constructor_2_1(
         this: *mut Self,
@@ -314,6 +321,24 @@ impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_el
     }
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_tuple_elements_2_ {
+    __empty: u8,
+}
+impl std___cpp2rust_tuple_elements_2_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_tuple_elements_2_ {
+    fn default() -> Self {
+        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -497,7 +522,7 @@ unsafe fn main_0() -> i32 {
         (E::f(LvalueRef::bind(&raw const (*b)))),
         (G::g(LvalueRef::bind(&raw const (*c)))),
         (*((get_5(LvalueRef::bind(&mut t))).as_ptr() as *mut i32)),
-        (::std::mem::size_of::<UniquePtr<i32>>()),
+        (::std::mem::size_of::<std_unique_ptr_int__std_default_delete_int__>()),
     );
     object!(u, (std_tuple_E__int_), |u| {
         temporary!(__tmp_3: E = ZeroInitialization::zero_init());
@@ -535,6 +560,16 @@ impl CopyAssignable for std_tuple_int__E__G_ {
 impl MoveAssignable for std_tuple_int__E__G_ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_tuple_int__E__G_::move_assign is never defined")
+    }
+}
+impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        unreachable!("std_unique_ptr_int__std_default_delete_int__::destroy is never defined")
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

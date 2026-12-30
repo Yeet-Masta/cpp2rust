@@ -5,15 +5,27 @@ use std::marker::PhantomData;
 use std::mem::MaybeUninit;
 
 use crate::{
-    ByteRepr, Const, Constructor, ConstructorUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe,
-    Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe,
-    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, ZeroInitialization,
-    ZeroInitializationUnsafe,
+    ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    Cpp17Allocator, Cpp17AllocatorUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
+    Destructible, DestructibleUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
+    MoveAssignableUnsafe, NotEqualComparable, NotEqualComparableUnsafe, Ptr, RvalueRef,
+    RvalueRefUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
 };
 
 // std::allocator<T> in the refcount model.
 pub struct CxxAllocator<T>(PhantomData<T>);
+
+impl<T> Clone for CxxAllocator<T> {
+    fn clone(&self) -> Self {
+        Self(PhantomData)
+    }
+}
+
+impl<T> Default for CxxAllocator<T> {
+    fn default() -> Self {
+        Self(PhantomData)
+    }
+}
 
 impl<T> ZeroInitialization for CxxAllocator<T> {
     fn zero_init() -> Self {
@@ -87,6 +99,12 @@ impl<T: ByteRepr> NotEqualComparable for CxxAllocator<T> {
     }
 }
 
+impl<T: ByteRepr> CopyAssignable for CxxAllocator<T> {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        this
+    }
+}
+
 impl<T: ByteRepr> MoveAssignable for CxxAllocator<T> {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         this
@@ -113,6 +131,18 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
 
 // std::allocator<T> in the unsafe model.
 pub struct CxxAllocatorUnsafe<T>(PhantomData<T>);
+
+impl<T> Clone for CxxAllocatorUnsafe<T> {
+    fn clone(&self) -> Self {
+        Self(PhantomData)
+    }
+}
+
+impl<T> Default for CxxAllocatorUnsafe<T> {
+    fn default() -> Self {
+        Self(PhantomData)
+    }
+}
 
 impl<T: 'static> ByteRepr for CxxAllocatorUnsafe<T> {}
 
@@ -194,6 +224,15 @@ impl<T: 'static> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
         _: LvalueRefUnsafe<Const<Self>>,
     ) -> bool {
         false
+    }
+}
+
+impl<T> CopyAssignableUnsafe for CxxAllocatorUnsafe<T> {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        _: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
+        this
     }
 }
 

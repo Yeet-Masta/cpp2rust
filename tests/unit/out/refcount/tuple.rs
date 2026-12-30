@@ -2495,7 +2495,7 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
     pub fn constructor_2_1(
         this: Ptr<Self>,
         mut tag: std___cpp2rust_elements_tag,
-        first: RvalueRef<UniquePtr<i32>>,
+        first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
         rest: RvalueRef<i32>,
     ) {
         let first = first.as_pointer();
@@ -2505,7 +2505,10 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
             tag,
             RvalueRef::bind((rest).clone()),
         );
-        field!(this, element).write(first.with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            field_ptr!(this, element),
+            RvalueRef::bind((first).clone()),
+        );
     }
 }
 #[derive(TypeTraits)]
@@ -2519,7 +2522,7 @@ pub struct std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_dele
     pub __base: std___cpp2rust_tuple_elements_1__int_,
     #[offset(8)]
     #[byte_size(8)]
-    pub element: UniquePtr<i32>,
+    pub element: std_unique_ptr_int__std_default_delete_int__,
 }
 impl Upcast<std___cpp2rust_tuple_elements_1__int_>
     for std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int____int_
@@ -2572,8 +2575,10 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
     ) {
         let _a0 = _a0.as_pointer();
         field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
-        field!(this, element)
-            .write(field!(_a0, element).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            field_ptr!(this, element),
+            RvalueRef::bind(field_ptr!(_a0, element)),
+        );
     }
 }
 impl std___cpp2rust_tuple_elements_0__const_int_ref__const_int_ref_ {
@@ -2920,7 +2925,7 @@ pub fn __cpp2rust_element_28(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int____int_,
     >,
-) -> LvalueRef<UniquePtr<i32>> {
+) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
@@ -3430,7 +3435,7 @@ impl std_tuple_int_ref__int_ref__long_refref__int_ref__int_ref_ {
 impl std_tuple_std_unique_ptr_int__std_default_delete_int____int_ {
     pub fn constructor_3_1(
         this: Ptr<Self>,
-        values_0: RvalueRef<UniquePtr<i32>>,
+        values_0: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
         values_1: RvalueRef<i32>,
     ) {
         let values_0 = values_0.as_pointer();
@@ -3675,7 +3680,7 @@ pub fn get_49(t: LvalueRef<std_tuple_int__int__long__int__int_>) -> LvalueRef<i3
 }
 pub fn get_50(
     t: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int____int_>,
-) -> LvalueRef<UniquePtr<i32>> {
+) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({ __cpp2rust_element_28(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
@@ -4463,6 +4468,136 @@ pub fn swap_96(a: LvalueRef<std_tuple_int__int_>, b: LvalueRef<std_tuple_int__in
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_int_ {}
+impl std_default_delete_int_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<i32>,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<i32>,
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<i32>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<i32>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_int_> =
+            Rc::new(RefCell::new(<std_default_delete_int_>::default()));
+        std_default_delete_int_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
+    }
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<i32>) {
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_int__std_default_delete_int__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_int_ptr__std_default_delete_int___true_,
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
+        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+    }
+}
+pub fn operator_eq_97(
+    p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
+    mut _a1: AnyPtr,
+) -> bool {
+    let p = p.const_cast();
+    return !({
+        std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
+    });
+}
+pub fn make_unique_98(
+    __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
+    args: RvalueRef<i32>,
+) {
+    let args = args.as_pointer();
+    std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
+        __return.clone(),
+        Ptr::alloc((args.read())),
+    );
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Pt {
@@ -4477,7 +4612,7 @@ impl Pt {
         field!(this, y).write(y);
     }
 }
-pub fn mk_97(__return: Ptr<std_tuple_int__std_basic_string_char___double_>) {
+pub fn mk_99(__return: Ptr<std_tuple_int__std_basic_string_char___double_>) {
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4532,12 +4667,12 @@ fn main_0() -> i32 {
     ({ get_33(LvalueRef::bind(t.as_pointer())) })
         .as_pointer()
         .write(7);
-    let __decomp_98: Value<std_tuple_int__double__std_basic_string_char__> =
+    let __decomp_100: Value<std_tuple_int__double__std_basic_string_char__> =
         Rc::new(RefCell::new((*t.borrow()).clone()));
-    let _dtor___decomp_98 = DestroyGuard::new(&__decomp_98);
-    let a: Ptr<i32> = ({ get_55(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
-    let b: Ptr<f64> = ({ get_56(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
-    let c: Ptr<Vec<i8>> = ({ get_57(RvalueRef::bind(__decomp_98.as_pointer())) }).as_pointer();
+    let _dtor___decomp_100 = DestroyGuard::new(&__decomp_100);
+    let a: Ptr<i32> = ({ get_55(RvalueRef::bind(__decomp_100.as_pointer())) }).as_pointer();
+    let b: Ptr<f64> = ({ get_56(RvalueRef::bind(__decomp_100.as_pointer())) }).as_pointer();
+    let c: Ptr<Vec<i8>> = ({ get_57(RvalueRef::bind(__decomp_100.as_pointer())) }).as_pointer();
     printf!(b"%d %g %s\n", (a.read()), (b.read()), (c.decay()));
     let i: Value<i32> = Rc::new(RefCell::new(0_i32));
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
@@ -4546,7 +4681,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_11: Value<std_tuple_int__std_basic_string_char___double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_11, ({ mk_97(__tmp_11.as_pointer(),) }));
+            temporary!(__tmp_11, ({ mk_99(__tmp_11.as_pointer(),) }));
             std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ :: operator_assign_13_int_class_std_basic_string_char__double ( LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { tie_68 ( LvalueRef ::bind ( i .as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , LvalueRef ::bind ( ignore_60.with(|v| v.as_pointer()) ) , ) } ) )))) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
         })
     };
@@ -4672,14 +4807,22 @@ fn main_0() -> i32 {
         up,
         (std_tuple_std_unique_ptr_int__std_default_delete_int____int_),
         |up| {
-            temporary!(__tmp_22: Value<UniquePtr<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_22: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_tuple_std_unique_ptr_int__std_default_delete_int____int_::constructor_3_1(
                 up.clone(),
                 RvalueRef::bind(temporary!(
-                    __tmp_22 = Rc::new(RefCell::new(UniquePtr::<i32>::make(3)))
+                    __tmp_22,
+                    ({
+                        temporary!(__tmp_23 = Rc::new(RefCell::new(3)));
+                        make_unique_98(
+                            __tmp_22.as_pointer(),
+                            RvalueRef::bind(__tmp_23.as_pointer()),
+                        )
+                    })
                 )),
-                RvalueRef::bind(temporary!(__tmp_23 = Rc::new(RefCell::new(4)))),
+                RvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(4)))),
             )
         }
     );
@@ -4692,18 +4835,16 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         (({
-            (*({ get_50(LvalueRef::bind(uq.as_pointer())) })
-                .as_pointer()
-                .upgrade()
-                .deref())
-            .get()
+            std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+                ({ get_50(LvalueRef::bind(uq.as_pointer())) }).as_pointer(),
+            ))
         })
+        .as_pointer()
         .read()),
-        (((*({ get_50(LvalueRef::bind(up.as_pointer()),) })
-            .as_pointer()
-            .upgrade()
-            .deref())
-        .is_null()) as i32)
+        ((operator_eq_97(
+            LvalueRef::bind(({ get_50(LvalueRef::bind(up.as_pointer()),) }).as_pointer()),
+            Ptr::<()>::null().to_any(),
+        )) as i32)
     );
     printf!(
         b"%d\n",
@@ -4715,40 +4856,40 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Map::new()));
     let _dtor_m = DestroyGuard::new(&m);
     {
-        temporary!(__tmp_26: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_27: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_25: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_26: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_25,
+            __tmp_26,
             std_tuple_int__int_::constructor_3_2(
-                __tmp_25.as_pointer(),
-                RvalueRef::bind(temporary!(__tmp_26 = Rc::new(RefCell::new(1)))),
-                RvalueRef::bind(temporary!(__tmp_27 = Rc::new(RefCell::new(2))))
+                __tmp_26.as_pointer(),
+                RvalueRef::bind(temporary!(__tmp_27 = Rc::new(RefCell::new(1)))),
+                RvalueRef::bind(temporary!(__tmp_28 = Rc::new(RefCell::new(2))))
             )
         ),)
         {
-            (__tmp_24,) => ({ (*m.borrow_mut()).subscript_move((__tmp_24), || 0_i32) }),
+            (__tmp_25,) => ({ (*m.borrow_mut()).subscript_move((__tmp_25), || 0_i32) }),
         }
         .write(3)
     };
     {
-        temporary!(__tmp_30: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_29: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_30: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_29 = Rc::new(RefCell::new(
+            __tmp_30 = Rc::new(RefCell::new(
                 ({
-                    temporary!(__tmp_30 = Rc::new(RefCell::new(0)));
-                    temporary!(__tmp_31 = Rc::new(RefCell::new(5)));
+                    temporary!(__tmp_31 = Rc::new(RefCell::new(0)));
+                    temporary!(__tmp_32 = Rc::new(RefCell::new(5)));
                     make_tuple_64(
-                        RvalueRef::bind(__tmp_30.as_pointer()),
                         RvalueRef::bind(__tmp_31.as_pointer()),
+                        RvalueRef::bind(__tmp_32.as_pointer()),
                     )
                 })
             ))
         ),)
         {
-            (__tmp_28,) => ({ (*m.borrow_mut()).subscript_move((__tmp_28), || 0_i32) }),
+            (__tmp_29,) => ({ (*m.borrow_mut()).subscript_move((__tmp_29), || 0_i32) }),
         }
         .write(4)
     };
@@ -4761,16 +4902,16 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let __decomp_99: Ptr<(Value<std_tuple_int__int_>, Value<i32>)> =
+            let __decomp_101: Ptr<(Value<std_tuple_int__int_>, Value<i32>)> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
             let k: Ptr<std_tuple_int__int_> = ({
-                (*__decomp_99.upgrade().deref())
+                (*__decomp_101.upgrade().deref())
                     .get_value::<0>()
                     .as_pointer()
             });
             let x: Ptr<i32> = ({
-                (*__decomp_99.upgrade().deref())
+                (*__decomp_101.upgrade().deref())
                     .get_value::<1>()
                     .as_pointer()
             });
@@ -4804,11 +4945,11 @@ fn main_0() -> i32 {
                     let a = a.const_cast();
                     let b = b.const_cast();
                     return {
-                        temporary!(__tmp_32: Value<std_tuple_const_int_ref__const_int_ref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_33: Value<std_tuple_const_int_ref__const_int_ref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_34: Value<std_tuple_const_int_ref__const_int_ref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         ({
                             temporary!(
-                                __tmp_32 = Rc::new(RefCell::new(
+                                __tmp_33 = Rc::new(RefCell::new(
                                     ({
                                         tie_70(
                                             LvalueRef::bind(field_ptr!(a, x)),
@@ -4818,7 +4959,7 @@ fn main_0() -> i32 {
                                 ))
                             );
                             temporary!(
-                                __tmp_33 = Rc::new(RefCell::new(
+                                __tmp_34 = Rc::new(RefCell::new(
                                     ({
                                         tie_70(
                                             LvalueRef::bind(field_ptr!(b, x)),
@@ -4828,8 +4969,8 @@ fn main_0() -> i32 {
                                 ))
                             );
                             operator_lt_95(
-                                LvalueRef::bind(__tmp_32.as_pointer()),
                                 LvalueRef::bind(__tmp_33.as_pointer()),
+                                LvalueRef::bind(__tmp_34.as_pointer()),
                             )
                         })
                     };
@@ -4838,16 +4979,16 @@ fn main_0() -> i32 {
         )),
     );
     {
-        temporary!(__tmp_34: Value<Pt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_35: Value<Pt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_36: Value<Pt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             (({
-                temporary!(__tmp_34, Pt::constructor_1(__tmp_34.as_pointer(), 1, 2));
-                temporary!(__tmp_35, Pt::constructor_1(__tmp_35.as_pointer(), 1, 3));
+                temporary!(__tmp_35, Pt::constructor_1(__tmp_35.as_pointer(), 1, 2));
+                temporary!(__tmp_36, Pt::constructor_1(__tmp_36.as_pointer(), 1, 3));
                 (*lt.borrow()).call(
-                    LvalueRef::bind(__tmp_34.as_pointer()),
                     LvalueRef::bind(__tmp_35.as_pointer()),
+                    LvalueRef::bind(__tmp_36.as_pointer()),
                 )
             }) as i32)
         )
@@ -4997,6 +5138,11 @@ impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int____
         unreachable!(
             "std_tuple_std_unique_ptr_int__std_default_delete_int____int_::move_assign is never defined"
         )
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {

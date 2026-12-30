@@ -6,11 +6,395 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Temporary_ {}
+impl std_default_delete_Temporary_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Temporary>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((12usize > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Nested_ {}
+impl std_default_delete_Nested_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Nested>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((12usize > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ {}
+impl std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ {
+    pub fn operator_call(
+        this: LvalueRef<Const<Self>>,
+        mut p: Ptr<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+    ) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Noncopy_ {}
+impl std_default_delete_Noncopy_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Noncopy>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((4usize > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+impl std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<Temporary>,
+        _a1: LvalueRef<std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Temporary>,
+}
+impl std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Temporary>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Temporary>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Temporary_> =
+            Rc::new(RefCell::new(<std_default_delete_Temporary_>::default()));
+        std_default_delete_Temporary_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Nested>,
+}
+impl std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Nested>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Nested>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Nested_> =
+            Rc::new(RefCell::new(<std_default_delete_Nested_>::default()));
+        std_default_delete_Nested_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_
+{
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+}
+impl std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ { pub fn constructor_2 ( this: Ptr<Self> , mut p: Ptr< std_unique_ptr_Temporary__std_default_delete_Temporary__ > , ) { field!(this, pointer_).write((p ).clone() ); } pub fn __destroy ( this: LvalueRef<Self> , mut p : Ptr< std_unique_ptr_Temporary__std_default_delete_Temporary__ > , ) { let this = this.as_pointer(); let deleter : Value<std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ > = Rc::new(RefCell::new(<std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ >::default() )) ;
+;
+;
+std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary___ :: operator_call ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;
+} }
+impl std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<Noncopy>,
+        _a1: LvalueRef<std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Noncopy>,
+}
+impl std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Noncopy>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Noncopy>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Noncopy_> =
+            Rc::new(RefCell::new(<std_default_delete_Noncopy_>::default()));
+        std_default_delete_Noncopy_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+impl std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Temporary>) {
+        std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_,
+}
+impl std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_Temporary__std_default_delete_Temporary__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Temporary> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+    }
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Temporary> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<Temporary> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<Temporary> {
+        let this = this.as_pointer();
+        let mut p: Ptr<Temporary> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<Temporary>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Temporary_ptr__std_default_delete_Temporary___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Temporary>::null());
+    }
+}
+impl std_unique_ptr_Nested__std_default_delete_Nested__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Nested>) {
+        std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Nested__std_default_delete_Nested__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_,
+}
+impl std_unique_ptr_Nested__std_default_delete_Nested__ {
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Nested> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+}
+impl Destructible for std_unique_ptr_Nested__std_default_delete_Nested__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Nested_ptr__std_default_delete_Nested___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Nested>::null());
+    }
+}
+impl std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { pub fn constructor_3_1 ( this: Ptr<Self> , mut p: Ptr< std_unique_ptr_Temporary__std_default_delete_Temporary__ > , ) { std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_::constructor_2(field_ptr!(this, data_), (p ).clone() ) ;
+} }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ , }
+impl std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__ > { let this = this.const_cast(); return LvalueRef ::bind ( this .with(|__s| __s . data_ . pointer_ .clone()) ) ;
+} }
+impl Destructible for std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( this .with(|__s| __s . data_ . pointer_ .clone()) ).is_null() ) { ( { std___unique_ptr_data_std_unique_ptr_Temporary__std_default_delete_Temporary___ptr__std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary_____true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , ) } ) ;
+} field!(field!(this , data_), pointer_) .write( Ptr::<std_unique_ptr_Temporary__std_default_delete_Temporary__>::null() ) ;
+} }
+impl std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Noncopy>) {
+        std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_,
+}
+impl std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_Noncopy__std_default_delete_Noncopy__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Noncopy> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<Noncopy> {
+        let this = this.as_pointer();
+        let mut p: Ptr<Noncopy> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<Noncopy>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Noncopy_ptr__std_default_delete_Noncopy___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Noncopy>::null());
+    }
+}
+pub fn make_unique_0(__return: Ptr<std_unique_ptr_Temporary__std_default_delete_Temporary__>) {
+    std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<Temporary>::zero_init());
+        Temporary::constructor_1(__p.clone());
+        __p
+    });
+    return;
+}
+pub fn make_unique_1(__return: Ptr<std_unique_ptr_Nested__std_default_delete_Nested__>) {
+    std_unique_ptr_Nested__std_default_delete_Nested__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<Nested>::zero_init());
+        Nested::constructor_1(__p.clone());
+        __p
+    });
+    return;
+}
+pub fn make_unique_2(
+    __return: Ptr< std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ >,
+    args: RvalueRef<std_unique_ptr_Temporary__std_default_delete_Temporary__>,
+) {
+    let args = args.as_pointer();
+    std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____::constructor_3_1(__return.clone(), { let __p = Ptr::alloc(<std_unique_ptr_Temporary__std_default_delete_Temporary__ >::zero_init()); std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_6(__p.clone(), RvalueRef::bind((args ).clone() )) ;
+__p } ) ;
+    return;
+}
+pub fn make_unique_3(__return: Ptr<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>) {
+    std_unique_ptr_Noncopy__std_default_delete_Noncopy__::constructor_3_1(
+        __return.clone(),
+        Ptr::alloc(<Noncopy>::default()),
+    );
+    return;
+}
 thread_local!(
-    pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static made_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static visits_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -33,7 +417,7 @@ impl Item {
             };
             (counter.read())
         });
-        (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*made_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Default for Item {
@@ -41,20 +425,20 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
-pub fn receiver_2(
+pub fn receiver_6(
     m: LvalueRef<Map<i32, (Value<i32>, Value<Item>)>>,
 ) -> LvalueRef<Map<i32, (Value<i32>, Value<Item>)>> {
     let m = m.as_pointer();
-    (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+    (*visits_5.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((m).clone());
 }
-pub fn place_3(n: LvalueRef<i32>) -> LvalueRef<i32> {
+pub fn place_7(n: LvalueRef<i32>) -> LvalueRef<i32> {
     let n = n.as_pointer();
-    (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+    (*visits_5.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((n).clone());
 }
 thread_local!(
-    pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
+    pub static temporary_calls_8: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -73,7 +457,7 @@ impl Temporary {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(5);
         field!(this, data).write(Box::<[_]>::from([6, 7]));
-        (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
+        (*temporary_calls_8.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(TypeTraits)]
@@ -91,14 +475,14 @@ impl Nested {
         Temporary::constructor_1(field_ptr!(this, inner));
     }
 }
-pub fn make_temporary_5() -> Temporary {
+pub fn make_temporary_9() -> Temporary {
     return {
         let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Temporary::constructor_1(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn make_nested_6() -> Nested {
+pub fn make_nested_10() -> Nested {
     return {
         let __v: Value<Nested> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Nested::constructor_1(__v.as_pointer());
@@ -113,20 +497,29 @@ pub fn make_nested_6() -> Nested {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    pub ptr: UniquePtr<Temporary>,
+    pub ptr: std_unique_ptr_Temporary__std_default_delete_Temporary__,
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(UniquePtr::<Temporary>::make(()));
+        ({ make_unique_0(field_ptr!(this, ptr)) });
     }
     pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(field_ptr!(({ ((*this.upgrade().deref()).ptr).get() }), n));
+        return LvalueRef::bind(field_ptr!(
+            ({
+                std_unique_ptr_Temporary__std_default_delete_Temporary__::operator_arrow(
+                    LvalueRef::bind(field_ptr!(this, ptr)),
+                )
+            }),
+            n
+        ));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut UniquePtr<Temporary>| __v.take()));
+        std_unique_ptr_Temporary__std_default_delete_Temporary__::constructor_6(
+            field_ptr!(this, ptr),
+            RvalueRef::bind(field_ptr!(_a0, ptr)),
+        );
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -177,45 +570,45 @@ impl Default for Held {
     }
 }
 thread_local!(
-    pub static global_values_7: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
+    pub static global_values_11: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
         let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                global_values_7.with(Value::clone).as_pointer(),
+                global_values_11.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 thread_local!(
-    pub static global_key_8: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_key_12: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static conditional_key_9: Value<i32> = Rc::new(RefCell::new(1));
+    pub static conditional_key_13: Value<i32> = Rc::new(RefCell::new(1));
 );
 thread_local!(
-    pub static owned_key_10: Value<i32> = Rc::new(RefCell::new(2));
+    pub static owned_key_14: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static global_a_11: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_a_15: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static global_b_12: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_b_16: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static global_choose_13: Value<bool> = Rc::new(RefCell::new(false));
+    pub static global_choose_17: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static global_temporary_14: Value<(
+    pub static global_temporary_18: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __args = { ({ make_temporary_5() }).n };
+        let __args = { ({ make_temporary_9() }).n };
         let (__it, __inserted) = Map::try_emplace(
-            (global_values_7.with(|v| v.as_pointer()))
+            (global_values_11.with(|v| v.as_pointer()))
                 .bind_lvalue()
                 .as_pointer(),
-            (global_key_8.with(|rc| *rc.borrow())),
+            (global_key_12.with(|rc| *rc.borrow())),
             || map_emplace_constructed::<i32, CxxAllocator<(Value<i32>, Value<i32>)>, _, _>(__args),
         );
         (
@@ -225,22 +618,22 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static global_conditional_15: Value<(
+    pub static global_conditional_19: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
         let __args = {
-            if global_choose_13.with(|rc| *rc.borrow()) {
-                (*(*global_a_11.with(Value::clone).borrow_mut()).prefix_inc())
+            if global_choose_17.with(|rc| *rc.borrow()) {
+                (*(*global_a_15.with(Value::clone).borrow_mut()).prefix_inc())
             } else {
-                (*(*global_b_12.with(Value::clone).borrow_mut()).prefix_inc())
+                (*(*global_b_16.with(Value::clone).borrow_mut()).prefix_inc())
             }
         };
         let (__it, __inserted) = Map::try_emplace(
-            (global_values_7.with(|v| v.as_pointer()))
+            (global_values_11.with(|v| v.as_pointer()))
                 .bind_lvalue()
                 .as_pointer(),
-            (conditional_key_9.with(|rc| *rc.borrow())),
+            (conditional_key_13.with(|rc| *rc.borrow())),
             || map_emplace_constructed::<i32, CxxAllocator<(Value<i32>, Value<i32>)>, _, _>(__args),
         );
         (
@@ -250,24 +643,26 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static global_owned_16: Value<(
+    pub static global_owned_20: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __args = {
-                (*temporary!(__tmp_0 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(()))))
-                    .upgrade()
-                    .deref())
-                .get()
-                .with(|__s| __s.n)
-            };
+            let __args = ({
+                std_unique_ptr_Temporary__std_default_delete_Temporary__::operator_arrow(
+                    LvalueRef::bind(temporary!(
+                        __tmp_0,
+                        ({ make_unique_0(__tmp_0.as_pointer(),) })
+                    )),
+                )
+            })
+            .with(|__s| __s.n);
             let (__it, __inserted) = Map::try_emplace(
-                (global_values_7.with(|v| v.as_pointer()))
+                (global_values_11.with(|v| v.as_pointer()))
                     .bind_lvalue()
                     .as_pointer(),
-                (owned_key_10.with(|rc| *rc.borrow())),
+                (owned_key_14.with(|rc| *rc.borrow())),
                 || {
                     map_emplace_constructed::<i32, CxxAllocator<(Value<i32>, Value<i32>)>, _, _>(
                         __args,
@@ -288,12 +683,12 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!(
         ({
-            (*(*global_temporary_14.with(Value::clone).borrow())
+            (*(*global_temporary_18.with(Value::clone).borrow())
                 .1
                 .borrow())
                 && ((*(*Indirection::indirection(
                     ({
-                        (*global_temporary_14.with(Value::clone).borrow())
+                        (*global_temporary_18.with(Value::clone).borrow())
                             .0
                             .as_pointer()
                     })
@@ -309,10 +704,10 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (*(*global_owned_16.with(Value::clone).borrow()).1.borrow())
+            (*(*global_owned_20.with(Value::clone).borrow()).1.borrow())
                 && ((*(*Indirection::indirection(
                     ({
-                        (*global_owned_16.with(Value::clone).borrow())
+                        (*global_owned_20.with(Value::clone).borrow())
                             .0
                             .as_pointer()
                     })
@@ -328,12 +723,12 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (((*(*global_conditional_15.with(Value::clone).borrow())
+            (((*(*global_conditional_19.with(Value::clone).borrow())
                 .1
                 .borrow())
                 && ((*(*Indirection::indirection(
                     ({
-                        (*global_conditional_15.with(Value::clone).borrow())
+                        (*global_conditional_19.with(Value::clone).borrow())
                             .0
                             .as_pointer()
                     })
@@ -345,8 +740,8 @@ fn main_0() -> i32 {
                 .1
                 .borrow())
                     == 1))
-                && (global_a_11.with(|rc| *rc.borrow()) == 0))
-                && (global_b_12.with(|rc| *rc.borrow()) == 1)
+                && (global_a_15.with(|rc| *rc.borrow()) == 0))
+                && (global_b_16.with(|rc| *rc.borrow()) == 1)
         })
     );
     let m: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
@@ -372,7 +767,7 @@ fn main_0() -> i32 {
             )
         }
     };
-    made_0.with(|rc| *rc.borrow_mut() = 0);
+    made_4.with(|rc| *rc.borrow_mut() = 0);
     let hit: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -381,7 +776,7 @@ fn main_0() -> i32 {
         {
             let __args = (
                 <LvalueRef<i32>>::bind({
-                    let __tmp_2 = ({ place_3(LvalueRef::bind(counter.as_pointer())) }).as_pointer();
+                    let __tmp_2 = ({ place_7(LvalueRef::bind(counter.as_pointer())) }).as_pointer();
                     __tmp_2.with_mut(|__v| {
                         __v.prefix_inc();
                     });
@@ -390,7 +785,7 @@ fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(2)))),
             );
             let (__it, __inserted) = Map::try_emplace(
-                (({ receiver_2(LvalueRef::bind(m.as_pointer())) }).as_pointer())
+                (({ receiver_6(LvalueRef::bind(m.as_pointer())) }).as_pointer())
                     .bind_lvalue()
                     .as_pointer(),
                 (key),
@@ -408,8 +803,8 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ((((*counter.borrow()) == 4) && (made_0.with(|rc| *rc.borrow()) == 0))
-                && (visits_1.with(|rc| *rc.borrow()) == 2))
+            ((((*counter.borrow()) == 4) && (made_4.with(|rc| *rc.borrow()) == 0))
+                && (visits_5.with(|rc| *rc.borrow()) == 2))
                 && (!(*(*hit.borrow()).1.borrow()))
         })
     );
@@ -444,7 +839,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 7) && (made_0.with(|rc| *rc.borrow()) == 1))
+            (((*counter.borrow()) == 7) && (made_4.with(|rc| *rc.borrow()) == 1))
                 && (*(*inserted.borrow()).1.borrow())
         })
     );
@@ -477,7 +872,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 9) && (made_0.with(|rc| *rc.borrow()) == 1))
+            (((*counter.borrow()) == 9) && (made_4.with(|rc| *rc.borrow()) == 1))
                 && (!(*(*assigned.borrow()).1.borrow()))
         })
     );
@@ -511,7 +906,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 15) && (made_0.with(|rc| *rc.borrow()) == 2))
+            (((*counter.borrow()) == 15) && (made_4.with(|rc| *rc.borrow()) == 2))
                 && (*(*compound.borrow()).1.borrow())
         })
     );
@@ -562,7 +957,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ((index == 1) && ((*array.borrow())[(0) as usize] == 4))
-                && (made_0.with(|rc| *rc.borrow()) == 3)
+                && (made_4.with(|rc| *rc.borrow()) == 3)
         })
     );
     key.prefix_inc();
@@ -593,7 +988,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ((index == 2) && ((*array.borrow())[(1) as usize] == 8))
-                && (made_0.with(|rc| *rc.borrow()) == 4)
+                && (made_4.with(|rc| *rc.borrow()) == 4)
         })
     );
     {
@@ -622,7 +1017,7 @@ fn main_0() -> i32 {
             )
         }
     };
-    assert!(({ ((*counter.borrow()) == 16) && (made_0.with(|rc| *rc.borrow()) == 4) }));
+    assert!(({ ((*counter.borrow()) == 16) && (made_4.with(|rc| *rc.borrow()) == 4) }));
     let a: Value<i32> = Rc::new(RefCell::new(0));
     let b: Value<i32> = Rc::new(RefCell::new(0));
     let mut choose: bool = false;
@@ -663,7 +1058,7 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*a.borrow()) == 0) && ((*b.borrow()) == 1)) && (made_0.with(|rc| *rc.borrow()) == 4)
+            (((*a.borrow()) == 0) && ((*b.borrow()) == 1)) && (made_4.with(|rc| *rc.borrow()) == 4)
         })
     );
     choose = true;
@@ -704,7 +1099,7 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*a.borrow()) == 1) && ((*b.borrow()) == 1)) && (made_0.with(|rc| *rc.borrow()) == 4)
+            (((*a.borrow()) == 1) && ((*b.borrow()) == 1)) && (made_4.with(|rc| *rc.borrow()) == 4)
         })
     );
     {
@@ -731,7 +1126,7 @@ fn main_0() -> i32 {
             )
         }
     };
-    assert!(({ ((*counter.borrow()) == 17) && (made_0.with(|rc| *rc.borrow()) == 4) }));
+    assert!(({ ((*counter.borrow()) == 17) && (made_4.with(|rc| *rc.borrow()) == 4) }));
     let unsigned_map: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_unsigned_map = DestroyGuard::new(&unsigned_map);
     let mut n: u32 = !0_u32;
@@ -1426,13 +1821,13 @@ fn main_0() -> i32 {
                         }
                     }
                 }
-                let mut before: i32 = temporary_calls_4.with(|rc| *rc.borrow());
+                let mut before: i32 = temporary_calls_8.with(|rc| *rc.borrow());
                 let mut index: i32 = 0;
                 let member: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    let __args = { ({ make_temporary_5() }).n };
+                    let __args = { ({ make_temporary_9() }).n };
                     let (__it, __inserted) = Map::try_emplace(
                         (values.as_pointer()).bind_lvalue().as_pointer(),
                         ({ (*keys.borrow())[(0) as usize] }),
@@ -1454,7 +1849,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    let __args = { ({ make_nested_6() }).inner.n };
+                    let __args = { ({ make_nested_10() }).inner.n };
                     let (__it, __inserted) = Map::try_emplace(
                         (values.as_pointer()).bind_lvalue().as_pointer(),
                         ({ (*keys.borrow())[(1) as usize] }),
@@ -1479,7 +1874,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_42: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (array_elem!(
-                            temporary!(__tmp_42 = Rc::new(RefCell::new(({ make_temporary_5() })))),
+                            temporary!(__tmp_42 = Rc::new(RefCell::new(({ make_temporary_9() })))),
                             data,
                             index.postfix_inc()
                         )
@@ -1503,7 +1898,7 @@ fn main_0() -> i32 {
                     }
                 }));
                 assert!(
-                    ((temporary_calls_4.with(|rc| *rc.borrow()) == (before + 3)) && (index == 1))
+                    ((temporary_calls_8.with(|rc| *rc.borrow()) == (before + 3)) && (index == 1))
                 );
                 assert!(
                     ({
@@ -1572,7 +1967,7 @@ fn main_0() -> i32 {
                                     )
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = temporary_calls_8.with(|rc| *rc.borrow());
                             index = 0;
                             let mut value: i32 = 0;
                             {
@@ -1583,7 +1978,7 @@ fn main_0() -> i32 {
                                         let __args = (<RvalueRef<i32>>::bind(if (choose != 0) {
                                             (match temporary!(
                                                 __tmp_44 =
-                                                    Rc::new(RefCell::new(({ make_nested_6() })))
+                                                    Rc::new(RefCell::new(({ make_nested_10() })))
                                             ) {
                                                 __tmp_43 => {
                                                     field_ptr!(field_ptr!(__tmp_43, inner), n)
@@ -1592,7 +1987,7 @@ fn main_0() -> i32 {
                                         } else {
                                             (match temporary!(
                                                 __tmp_46 =
-                                                    Rc::new(RefCell::new(({ make_temporary_5() })))
+                                                    Rc::new(RefCell::new(({ make_temporary_9() })))
                                             ) {
                                                 __tmp_45 => array_field_ptr!(__tmp_45, data),
                                             })
@@ -1626,7 +2021,7 @@ fn main_0() -> i32 {
                                 }
                             };
                             assert!(
-                                ((temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
+                                ((temporary_calls_8.with(|rc| *rc.borrow()) == (before + 1))
                                     && (index == (if (choose != 0) { 0 } else { 1 })))
                             );
                             assert!(
@@ -1672,7 +2067,7 @@ fn main_0() -> i32 {
                                     )
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = temporary_calls_8.with(|rc| *rc.borrow());
                             {
                                 temporary!(__tmp_48: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 temporary!(__tmp_50: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1683,7 +2078,7 @@ fn main_0() -> i32 {
                                             if (choose != 0) {
                                                 (match temporary!(
                                                     __tmp_48 = Rc::new(RefCell::new(
-                                                        ({ make_nested_6() })
+                                                        ({ make_nested_10() })
                                                     ))
                                                 ) {
                                                     __tmp_47 => array_field_ptr!(
@@ -1694,7 +2089,7 @@ fn main_0() -> i32 {
                                             } else {
                                                 (match temporary!(
                                                     __tmp_50 = Rc::new(RefCell::new(
-                                                        ({ make_temporary_5() })
+                                                        ({ make_temporary_9() })
                                                     ))
                                                 ) {
                                                     __tmp_49 => array_field_ptr!(__tmp_49, data),
@@ -1735,7 +2130,7 @@ fn main_0() -> i32 {
                                 }
                             };
                             assert!(
-                                ((temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
+                                ((temporary_calls_8.with(|rc| *rc.borrow()) == (before + 1))
                                     && (value == (if (hit != 0) { 10 } else { 7 })))
                             );
                         }
@@ -1769,23 +2164,15 @@ fn main_0() -> i32 {
                         }
                     }
                 }
-                let mut before: i32 = temporary_calls_4.with(|rc| *rc.borrow());
+                let mut before: i32 = temporary_calls_8.with(|rc| *rc.borrow());
                 let mut index: i32 = 0;
                 let arrow: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_52: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_52: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (*temporary!(
-                                __tmp_52 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
-                            )
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .with(|__s| __s.n)
-                        };
+                        let __args = ( { std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_52, ( { make_unique_0 ( __tmp_52.as_pointer() , ) } ) )) , ) } ) .with(|__s| __s . n ) ;
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(0) as usize] }),
@@ -1808,17 +2195,17 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_53: Value<UniquePtr<Nested> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_53: Value<std_unique_ptr_Nested__std_default_delete_Nested__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (*temporary!(
-                                __tmp_53 = Rc::new(RefCell::new(UniquePtr::<Nested>::make(())))
+                        let __args = ({
+                            std_unique_ptr_Nested__std_default_delete_Nested__::operator_arrow(
+                                LvalueRef::bind(temporary!(
+                                    __tmp_53,
+                                    ({ make_unique_1(__tmp_53.as_pointer(),) })
+                                )),
                             )
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .with(|__s| __s.inner.n)
-                        };
+                        })
+                        .with(|__s| __s.inner.n);
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(1) as usize] }),
@@ -1841,22 +2228,9 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_54: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_54: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (array_elem!(
-                                (*temporary!(
-                                    __tmp_54 =
-                                        Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
-                                )
-                                .upgrade()
-                                .deref())
-                                .get(),
-                                data,
-                                index.postfix_inc()
-                            )
-                            .read())
-                        };
+                        let __args = ( array_elem!(( { std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_54, ( { make_unique_0 ( __tmp_54.as_pointer() , ) } ) )) , ) } ) , data, index . postfix_inc () ) .read() ) ;
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(2) as usize] }),
@@ -1879,17 +2253,17 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_55: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_55: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (*temporary!(
-                                __tmp_55 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
+                        let __args = ({
+                            std_unique_ptr_Temporary__std_default_delete_Temporary__::get(
+                                LvalueRef::bind(temporary!(
+                                    __tmp_55,
+                                    ({ make_unique_0(__tmp_55.as_pointer(),) })
+                                )),
                             )
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .with(|__s| __s.n)
-                        };
+                        })
+                        .with(|__s| __s.n);
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(3) as usize] }),
@@ -1912,17 +2286,9 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_56: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_56: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (*temporary!(
-                                __tmp_56 = Rc::new(RefCell::new(UniquePtr::<Temporary>::make(())))
-                            )
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .with(|__s| (__s).n)
-                        };
+                        let __args = (( { std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_56, ( { make_unique_0 ( __tmp_56.as_pointer() , ) } ) )) , ) } ) ).as_pointer().with(|__s| ( __s ) . n ) ;
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(4) as usize] }),
@@ -1945,28 +2311,10 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_58: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    temporary!(__tmp_57: Value<UniquePtr<UniquePtr<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_58: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_57: Value<std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __args = {
-                            (*(*temporary!(
-                                __tmp_57 =
-                                    Rc::new(RefCell::new(UniquePtr::<UniquePtr<Temporary>>::make(
-                                        (<RvalueRef<UniquePtr<Temporary>>>::bind(temporary!(
-                                            __tmp_58 = Rc::new(RefCell::new(
-                                                UniquePtr::<Temporary>::make(())
-                                            ))
-                                        )),)
-                                    )))
-                            )
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .upgrade()
-                            .deref())
-                            .get()
-                            .with(|__s| (__s).n)
-                        };
+                        let __args = (( { std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_deref ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_57, ( { temporary!(__tmp_58, ( { make_unique_0 ( __tmp_58.as_pointer() , ) } ) ); make_unique_2 ( __tmp_57.as_pointer() , RvalueRef ::bind ( __tmp_58.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer() ) , ) } ) ).as_pointer().with(|__s| ( __s ) . n ) ;
                         let (__it, __inserted) = Map::try_emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
                             ({ (*keys.borrow())[(5) as usize] }),
@@ -1986,7 +2334,7 @@ fn main_0() -> i32 {
                     }
                 }));
                 assert!(
-                    ((temporary_calls_4.with(|rc| *rc.borrow()) == (before + 6)) && (index == 1))
+                    ((temporary_calls_8.with(|rc| *rc.borrow()) == (before + 6)) && (index == 1))
                 );
                 assert!(
                     ({
@@ -2048,47 +2396,23 @@ fn main_0() -> i32 {
                                     )
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = temporary_calls_8.with(|rc| *rc.borrow());
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_59: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_60: Value<UniquePtr<Temporary> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_59: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_60: Value<std_unique_ptr_Temporary__std_default_delete_Temporary__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     {
-                                        let __args = (<LvalueRef<i32>>::bind({
-                                            if (choose != 0) {
-                                                (field_ptr!(
-                                                    (*temporary!(
-                                                        __tmp_59 =
-                                                            Rc::new(RefCell::new(UniquePtr::<
-                                                                Temporary,
-                                                            >::make(
-                                                                ()
-                                                            )))
-                                                    )
-                                                    .upgrade()
-                                                    .deref())
-                                                    .get(),
-                                                    n
-                                                ))
-                                            } else {
-                                                (array_field_ptr!(
-                                                    (*temporary!(
-                                                        __tmp_60 =
-                                                            Rc::new(RefCell::new(UniquePtr::<
-                                                                Temporary,
-                                                            >::make(
-                                                                ()
-                                                            )))
-                                                    )
-                                                    .upgrade()
-                                                    .deref())
-                                                    .get(),
-                                                    data
-                                                )
-                                                .offset((index.postfix_inc()) as isize))
-                                            }
+                                        let __args = (<LvalueRef<i32>>::bind(if (choose != 0) {
+                                            (field_ptr!(
+                                                ({
+                                                    std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_59, ( { make_unique_0 ( __tmp_59.as_pointer() , ) } ) )) , )
+                                                }),
+                                                n
+                                            ))
+                                        } else {
+                                            ( array_field_ptr!(( { std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_60, ( { make_unique_0 ( __tmp_60.as_pointer() , ) } ) )) , ) } ) , data) . offset ( ( index . postfix_inc () ) as isize ) )
                                         }),);
                                         let (__it, __inserted) = Map::try_emplace(
                                             (references.as_pointer()).bind_lvalue().as_pointer(),
@@ -2118,7 +2442,7 @@ fn main_0() -> i32 {
                                 }
                             };
                             assert!(
-                                ((temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
+                                ((temporary_calls_8.with(|rc| *rc.borrow()) == (before + 1))
                                     && (index == (if (choose != 0) { 0 } else { 1 })))
                             );
                             assert!(
@@ -2181,20 +2505,38 @@ fn main_0() -> i32 {
             hit.prefix_inc();
         }
     }
-    let move_only: Value<Map<i32, (Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>> =
-        Rc::new(RefCell::new(Map::new()));
+    let move_only: Value<
+        Map<
+            i32,
+            (
+                Value<i32>,
+                Value<(
+                    Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                    Value<i32>,
+                )>,
+            ),
+        >,
+    > = Rc::new(RefCell::new(Map::new()));
     let _dtor_move_only = DestroyGuard::new(&move_only);
     let move_new: Value<(
-        Value<BidirectionalIterator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
+        Value<
+            BidirectionalIterator<(
+                Value<i32>,
+                Value<(
+                    Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                    Value<i32>,
+                )>,
+            )>,
+        >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_62: Value<UniquePtr<Noncopy> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_62: Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_63: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __args = (
-                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
-                    __tmp_62 = Rc::new(RefCell::new(UniquePtr::<Noncopy>::make(())))
-                )),
+                <RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>>::bind(
+                    temporary!(__tmp_62, ({ make_unique_3(__tmp_62.as_pointer(),) })),
+                ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_63 = Rc::new(RefCell::new(7)))),
             );
             let (__it, __inserted) = Map::try_emplace(
@@ -2202,8 +2544,17 @@ fn main_0() -> i32 {
                 (key),
                 || {
                     map_emplace_constructed::<
-                        (Value<UniquePtr<Noncopy>>, Value<i32>),
-                        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
+                        (
+                            Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                            Value<i32>,
+                        ),
+                        CxxAllocator<(
+                            Value<i32>,
+                            Value<(
+                                Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                                Value<i32>,
+                            )>,
+                        )>,
                         _,
                         _,
                     >(__args)
@@ -2216,16 +2567,24 @@ fn main_0() -> i32 {
         }
     }));
     let move_hit: Value<(
-        Value<BidirectionalIterator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
+        Value<
+            BidirectionalIterator<(
+                Value<i32>,
+                Value<(
+                    Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                    Value<i32>,
+                )>,
+            )>,
+        >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_64: Value<UniquePtr<Noncopy> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_64: Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_65: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __args = (
-                <RvalueRef<UniquePtr<Noncopy>>>::bind(temporary!(
-                    __tmp_64 = Rc::new(RefCell::new(UniquePtr::<Noncopy>::make(())))
-                )),
+                <RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>>::bind(
+                    temporary!(__tmp_64, ({ make_unique_3(__tmp_64.as_pointer(),) })),
+                ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(9)))),
             );
             let (__it, __inserted) = Map::try_emplace(
@@ -2233,8 +2592,17 @@ fn main_0() -> i32 {
                 (key),
                 || {
                     map_emplace_constructed::<
-                        (Value<UniquePtr<Noncopy>>, Value<i32>),
-                        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
+                        (
+                            Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                            Value<i32>,
+                        ),
+                        CxxAllocator<(
+                            Value<i32>,
+                            Value<(
+                                Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                                Value<i32>,
+                            )>,
+                        )>,
                         _,
                         _,
                     >(__args)
@@ -2250,17 +2618,20 @@ fn main_0() -> i32 {
     assert!(
         ({
             (({
-                (*(*(*Indirection::indirection(
-                    ({ (*move_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                std_unique_ptr_Noncopy__std_default_delete_Noncopy__::operator_arrow(
+                    LvalueRef::bind({
+                        (*(*Indirection::indirection(
+                            ({ (*move_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                        .1
+                        .borrow())
+                        .0
+                        .as_pointer()
+                    }),
                 )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                .0
-                .borrow())
-                .get()
             })
             .with(|__s| __s.n)
                 == 5)
@@ -2307,7 +2678,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __args = (<RvalueRef<Vec<i8>>>::bind({
             {
-                (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+                (*visits_5.with(Value::clone).borrow_mut()).prefix_inc();
                 text.as_pointer()
             }
         }),);
@@ -2327,7 +2698,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
+            ((visits_5.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
                 && ((Ptr::<i8>::from_string_literal(b"value")).with_c_str(|__s| {
                     (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
                 }))
@@ -2340,7 +2711,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __args = (<RvalueRef<Vec<i8>>>::bind({
             {
-                (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+                (*visits_5.with(Value::clone).borrow_mut()).prefix_inc();
                 text.as_pointer()
             }
         }),);
@@ -2360,7 +2731,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ((visits_1.with(|rc| *rc.borrow()) == 4) && (*(*string_new.borrow()).1.borrow()))
+            ((visits_5.with(|rc| *rc.borrow()) == 4) && (*(*string_new.borrow()).1.borrow()))
                 && (match ((*Indirection::indirection(
                     ({ (*string_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
                 )
@@ -2381,16 +2752,6 @@ fn main_0() -> i32 {
     return 0;
 }
 pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(), OrphanRuleMarker> for Temporary {
-    fn construct_from(p: Ptr<Self>, __args: ()) {
-        let () = __args;
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            Temporary::constructor_1(__p.clone());
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
@@ -2484,29 +2845,6 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
-    fn construct_from(p: Ptr<Self>, __args: ()) {
-        let () = __args;
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            Nested::constructor_1(__p.clone());
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<UniquePtr<Temporary>>,), OrphanRuleMarker>
-    for UniquePtr<Temporary>
-{
-    fn construct_from(p: Ptr<UniquePtr<Temporary>>, __args: (RvalueRef<UniquePtr<Temporary>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<UniquePtr<Temporary>>();
-            (__p.clone()).write(args.with_mut(|__v: &mut UniquePtr<Temporary>| __v.take()));
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
@@ -2531,38 +2869,66 @@ impl
 }
 impl
     Cpp17EmplaceConstructible<
-        CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>,
-        (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
+        CxxAllocator<(
+            Value<i32>,
+            Value<(
+                Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                Value<i32>,
+            )>,
+        )>,
+        (
+            RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+            RvalueRef<i32>,
+        ),
         OrphanRuleMarker,
-    > for (Value<UniquePtr<Noncopy>>, Value<i32>)
+    >
+    for (
+        Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+        Value<i32>,
+    )
 {
     fn emplace_construct(
-        a: LvalueRef<CxxAllocator<(Value<i32>, Value<(Value<UniquePtr<Noncopy>>, Value<i32>)>)>>,
-        p: Ptr<(Value<UniquePtr<Noncopy>>, Value<i32>)>,
-        __args: (RvalueRef<UniquePtr<Noncopy>>, RvalueRef<i32>),
+        a: LvalueRef<
+            CxxAllocator<(
+                Value<i32>,
+                Value<(
+                    Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                    Value<i32>,
+                )>,
+            )>,
+        >,
+        p: Ptr<(
+            Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+            Value<i32>,
+        )>,
+        __args: (
+            RvalueRef<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+            RvalueRef<i32>,
+        ),
     ) {
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
         let args_2 = args_2.as_pointer();
         let args_3 = args_3.as_pointer();
         &({
-            let __p = ((p).to_any()).reinterpret_cast::<(Value<UniquePtr<Noncopy>>, Value<i32>)>();
+            let __p = ((p).to_any()).reinterpret_cast::<(
+                Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__>,
+                Value<i32>,
+            )>();
             (__p.clone()).write((
                 Rc::new(RefCell::new(
-                    (args_2.with_mut(|__v: &mut UniquePtr<Noncopy>| __v.take())),
+                    ({
+                        let __v: Value<std_unique_ptr_Noncopy__std_default_delete_Noncopy__> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        std_unique_ptr_Noncopy__std_default_delete_Noncopy__::constructor_6(
+                            __v.as_pointer(),
+                            RvalueRef::bind((args_2).clone()),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }),
                 )),
                 Rc::new(RefCell::new((args_3.read()))),
             ));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(), OrphanRuleMarker> for Noncopy {
-    fn construct_from(p: Ptr<Self>, __args: ()) {
-        let () = __args;
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            (__p.clone()).write(<Self>::default());
             __p
         });
     }
@@ -2626,18 +2992,40 @@ impl Constructor<()> for Held {
         __return.write(<Self>::default());
     }
 }
+impl MoveAssignable for std_unique_ptr_Nested__std_default_delete_Nested__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Nested__std_default_delete_Nested__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_Noncopy__std_default_delete_Noncopy__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Noncopy__std_default_delete_Noncopy__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_Temporary__std_default_delete_Temporary__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Temporary__std_default_delete_Temporary__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_unique_ptr_Temporary__std_default_delete_Temporary____std_default_delete_std_unique_ptr_Temporary__std_default_delete_Temporary____::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {
-    let _ = made_0.with(|_| ());
-    let _ = visits_1.with(|_| ());
-    let _ = temporary_calls_4.with(|_| ());
-    let _ = global_values_7.with(|_| ());
-    let _ = global_key_8.with(|_| ());
-    let _ = conditional_key_9.with(|_| ());
-    let _ = owned_key_10.with(|_| ());
-    let _ = global_a_11.with(|_| ());
-    let _ = global_b_12.with(|_| ());
-    let _ = global_choose_13.with(|_| ());
-    let _ = global_temporary_14.with(|_| ());
-    let _ = global_conditional_15.with(|_| ());
-    let _ = global_owned_16.with(|_| ());
+    let _ = made_4.with(|_| ());
+    let _ = visits_5.with(|_| ());
+    let _ = temporary_calls_8.with(|_| ());
+    let _ = global_values_11.with(|_| ());
+    let _ = global_key_12.with(|_| ());
+    let _ = conditional_key_13.with(|_| ());
+    let _ = owned_key_14.with(|_| ());
+    let _ = global_a_15.with(|_| ());
+    let _ = global_b_16.with(|_| ());
+    let _ = global_choose_17.with(|_| ());
+    let _ = global_temporary_18.with(|_| ());
+    let _ = global_conditional_19.with(|_| ());
+    let _ = global_owned_20.with(|_| ());
 }

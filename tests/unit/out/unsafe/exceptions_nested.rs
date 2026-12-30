@@ -1185,10 +1185,149 @@ impl std_runtime_error {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_default_delete_Resource_ {
+    __empty: u8,
+}
+impl std_default_delete_Resource_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Resource) {
+        let this = (this.as_ptr() as *const std_default_delete_Resource_);
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!(
+            ((::std::mem::size_of::<Resource>()) > (0_usize)),
+            "sizeof(T) > 0"
+        );;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+    }
+}
+impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    pub unsafe fn constructor_4_1(
+        this: *mut Self,
+        mut p: *mut Resource,
+        _a1: LvalueRef<std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_>,
+        mut _a2: TrueType,
+    ) {
+        let _a1 = (_a1.as_ptr()
+            as *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_);
+        (&raw mut (*this).pointer_).write(p);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    pub pointer_: *mut Resource,
+}
+impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Resource) {
+        (&raw mut (*this).pointer_).write(p);
+    }
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Resource) {
+        let this = (this.as_ptr()
+            as *mut std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_);
+        let mut deleter: std_default_delete_Resource_ = <std_default_delete_Resource_>::default();
+        std_default_delete_Resource_::operator_call(LvalueRef::bind(&raw const deleter), p);
+    }
+}
+impl std_unique_ptr_Resource__std_default_delete_Resource__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, mut p: *mut Resource) {
+        std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::constructor_2(
+            &raw mut (*this).data_,
+            p,
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+pub struct std_unique_ptr_Resource__std_default_delete_Resource__ {
+    data_: std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_,
+}
+impl std_unique_ptr_Resource__std_default_delete_Resource__ {
+    pub unsafe fn constructor_6(
+        this: *mut Self,
+        other: RvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__>,
+    ) {
+        let other = (other.as_ptr() as *mut std_unique_ptr_Resource__std_default_delete_Resource__);
+        std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::constructor_4_1(
+            &raw mut (*this).data_,
+            std_unique_ptr_Resource__std_default_delete_Resource__::release(LvalueRef::bind(
+                &raw mut (*other),
+            )),
+            LvalueRef::bind(&mut (*other).data_),
+            TrueType,
+        );
+    }
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Resource {
+        let this = (this.as_ptr() as *const std_unique_ptr_Resource__std_default_delete_Resource__);
+        return (*this).data_.pointer_;
+    }
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Resource {
+        let this = (this.as_ptr() as *mut std_unique_ptr_Resource__std_default_delete_Resource__);
+        let mut p: *mut Resource = (*this).data_.pointer_;
+        (*this).data_.pointer_ = std::ptr::null_mut();
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = (this.as_ptr() as *mut std_unique_ptr_Resource__std_default_delete_Resource__);
+        if !(((*this).data_.pointer_).is_null()) {
+            ({
+                let _p: *mut Resource = (*this).data_.pointer_;
+                std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__destroy(
+                    LvalueRef::bind(&raw mut (*this).data_),
+                    _p,
+                )
+            });
+        }
+        (*this).data_.pointer_ = std::ptr::null_mut();
+    }
+}
+pub unsafe fn make_unique_6(
+    __return: *mut std_unique_ptr_Resource__std_default_delete_Resource__,
+    args: *const [libc::c_char; 6],
+) {
+    std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return, {
+        let __p: *mut Resource = Box::leak(Box::new(<Resource>::zero_init()));
+        {
+            temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            Resource::constructor_1(
+                __p,
+                ParameterObject::bind(temporary!(
+                    __tmp_1 = {
+                        let mut __tmp_2 = { (*args).as_ptr() };
+                        std::slice::from_raw_parts(
+                            (__tmp_2),
+                            (0..).take_while(|&i| *(__tmp_2).add(i) != 0).count() + 1,
+                        )
+                        .to_vec()
+                    }
+                )),
+            )
+        };
+        __p
+    });
+    return;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Plain {
     pub code: i32,
 }
-pub unsafe fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
+pub unsafe fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
     let e = (e.as_ptr() as *const std_exception);
     libc::printf(
         c"%*s%s\n".as_ptr() as *const libc::c_char,
@@ -1204,7 +1343,7 @@ pub unsafe fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
                 let n: *const std_exception = __thrown;
-                print_6(LvalueRef::bind(n), ((level) + (1)));
+                print_7(LvalueRef::bind(n), ((level) + (1)));
             } else {
                 libc::printf(c"other\n".as_ptr() as *const libc::c_char);
             }
@@ -1212,7 +1351,7 @@ pub unsafe fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn open_7(name: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn open_8(name: LvalueRef<Const<Vec<libc::c_char>>>) {
     let name = (name.as_ptr() as *const Vec<libc::c_char>);
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -1220,11 +1359,11 @@ pub unsafe fn open_7(name: LvalueRef<Const<Vec<libc::c_char>>>) {
                 let __p: *mut std_runtime_error =
                     Box::leak(Box::new(<std_runtime_error>::zero_init()));
                 {
-                    temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     std_runtime_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_1 = {
+                            __tmp_3 = {
                                 let mut __s = ::std::slice::from_raw_parts(
                                     (c"cannot open ".as_ptr()),
                                     libc::strlen((c"cannot open ".as_ptr())),
@@ -1251,13 +1390,13 @@ pub unsafe fn open_7(name: LvalueRef<Const<Vec<libc::c_char>>>) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             {
-                temporary!(__tmp_2: std_logic_error = ZeroInitialization::zero_init());
+                temporary!(__tmp_4: std_logic_error = ZeroInitialization::zero_init());
                 ({
                     temporary!(
-                        __tmp_2,
-                        std_logic_error::constructor_2(&raw mut __tmp_2, c"open failed".as_ptr())
+                        __tmp_4,
+                        std_logic_error::constructor_2(&raw mut __tmp_4, c"open failed".as_ptr())
                     );
-                    throw_with_nested_2(RvalueRef::bind(&mut __tmp_2))
+                    throw_with_nested_2(RvalueRef::bind(&mut __tmp_4))
                 })
             };
         }
@@ -1338,17 +1477,17 @@ impl Destructible for Resource {
 #[memberwise(move_assign)]
 pub struct Holder {
     pub a: Resource,
-    pub b: UniquePtr<Resource>,
+    pub b: std_unique_ptr_Resource__std_default_delete_Resource__,
     pub v: CxxVector<Resource>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
         {
-            temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
             Resource::constructor_1(
                 &raw mut (*this).a,
                 ParameterObject::bind(temporary!(
-                    __tmp_3 = std::slice::from_raw_parts(
+                    __tmp_5 = std::slice::from_raw_parts(
                         (c"a".as_ptr()),
                         (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                     )
@@ -1362,15 +1501,16 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).a));
             }
         });
-        (&raw mut (*this).b).write(UniquePtr::new(
-            ({
+        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
+            &raw mut (*this).b,
+            {
                 let __p: *mut Resource = Box::leak(Box::new(<Resource>::zero_init()));
                 {
-                    temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     Resource::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
-                            __tmp_4 = std::slice::from_raw_parts(
+                            __tmp_6 = std::slice::from_raw_parts(
                                 (c"b".as_ptr()),
                                 (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                             )
@@ -1379,8 +1519,8 @@ impl Holder {
                     )
                 };
                 __p
-            }),
-        ));
+            },
+        );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1394,7 +1534,7 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).v));
             }
         });
-        throwing_vector_reserve_8(LvalueRef::bind(&mut (*this).v), 2_usize);
+        throwing_vector_reserve_9(LvalueRef::bind(&mut (*this).v), 2_usize);
         &mut *CxxVector::emplace_back(
             (&mut (*this).v).bind_lvalue(),
             ((c"v0".as_ptr().cast::<[libc::c_char; 3]>() as *const [libc::c_char; 3]),),
@@ -1414,7 +1554,10 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).a));
             }
         });
-        (&raw mut (*this).b).write(((*_a0).b).take());
+        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+            &raw mut (*this).b,
+            RvalueRef::bind(&mut (*_a0).b),
+        );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1430,7 +1573,7 @@ impl Holder {
         });
     }
 }
-pub unsafe fn checked_div_9(mut a: i32, mut b: i32) -> i32 {
+pub unsafe fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
     if ((b) == (0)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1453,7 +1596,7 @@ pub unsafe fn checked_div_9(mut a: i32, mut b: i32) -> i32 {
     }
     return ((a) / (b));
 }
-pub unsafe fn checked_div_10(mut a: f64, mut b: f64) -> f64 {
+pub unsafe fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
     if ((b) == (0_f64)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1476,14 +1619,14 @@ pub unsafe fn checked_div_10(mut a: f64, mut b: f64) -> f64 {
     }
     return ((a) / (b));
 }
-pub unsafe fn depth_11(mut n: i32) -> i32 {
+pub unsafe fn depth_12(mut n: i32) -> i32 {
     object!(r, (Resource), |r| {
-        temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Resource::constructor_1(
             r,
             ParameterObject::bind(temporary!(
-                __tmp_5 = {
+                __tmp_7 = {
                     let mut __s = ::std::slice::from_raw_parts(
                         (c"r".as_ptr()),
                         libc::strlen((c"r".as_ptr())),
@@ -1491,7 +1634,7 @@ pub unsafe fn depth_11(mut n: i32) -> i32 {
                     .to_vec();
                     __s.extend_from_slice(
                         (&(*temporary!(
-                            __tmp_6 = (n)
+                            __tmp_8 = (n)
                                 .format_into(&mut std::fmt::NumBuffer::new())
                                 .bytes()
                                 .map(|__b| __b as libc::c_char)
@@ -1512,7 +1655,7 @@ pub unsafe fn depth_11(mut n: i32) -> i32 {
         );
     }
     match ::libcc2rs::catch::<i32>(&["i"], || unsafe {
-        return ::libcc2rs::Flow::Return(depth_11(((n) - (1))));
+        return ::libcc2rs::Flow::Return(depth_12(((n) - (1))));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1530,7 +1673,7 @@ pub unsafe fn depth_11(mut n: i32) -> i32 {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn seven_12() -> i32 {
+pub unsafe fn seven_13() -> i32 {
     return 7;
 }
 pub fn main() {
@@ -1542,10 +1685,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
         {
-            temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ({
                 temporary!(
-                    __tmp_7 = std::slice::from_raw_parts(
+                    __tmp_9 = std::slice::from_raw_parts(
                         (c"file".as_ptr()),
                         (0..)
                             .take_while(|&i| *(c"file".as_ptr()).add(i) != 0)
@@ -1554,7 +1697,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                open_7(LvalueRef::bind(&mut __tmp_7))
+                open_8(LvalueRef::bind(&mut __tmp_9))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1563,7 +1706,7 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
                 let e: *const std_exception = __thrown;
-                print_6(LvalueRef::bind(e), 0);
+                print_7(LvalueRef::bind(e), 0);
             } else {
                 unreachable!()
             }
@@ -1572,10 +1715,10 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["5Plain"], || unsafe {
         {
-            temporary!(__tmp_8: Plain = ZeroInitialization::zero_init());
+            temporary!(__tmp_10: Plain = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_8 = Plain { code: 1 });
-                throw_with_nested_3(RvalueRef::bind(&mut __tmp_8))
+                temporary!(__tmp_10 = Plain { code: 1 });
+                throw_with_nested_3(RvalueRef::bind(&mut __tmp_10))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1632,11 +1775,11 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St11logic_error"], || unsafe {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
-            (checked_div_9(7, 2)),
+            (checked_div_10(7, 2)),
         );
         libc::printf(
             c"%g\n".as_ptr() as *const libc::c_char,
-            (checked_div_10(1_f64, 0_f64)),
+            (checked_div_11(1_f64, 0_f64)),
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -1655,7 +1798,7 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        depth_11(3);
+        depth_12(3);
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1670,24 +1813,24 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     let mut a: ExceptionPtr = {
-        temporary!(__tmp_9: std_runtime_error = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: std_runtime_error = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_9,
-                std_runtime_error::constructor_2(&raw mut __tmp_9, c"x".as_ptr())
+                __tmp_11,
+                std_runtime_error::constructor_2(&raw mut __tmp_11, c"x".as_ptr())
             );
-            make_exception_ptr_13(ParameterObject::bind(&mut __tmp_9))
+            make_exception_ptr_14(ParameterObject::bind(&mut __tmp_11))
         })
     };
     let _dtor_a = DestroyGuard::new(&raw mut a);
     let mut b: ExceptionPtr = a.clone();
     let _dtor_b = DestroyGuard::new(&raw mut b);
     {
-        temporary!(__tmp_10: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: ExceptionPtr = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
             (((a) == (b)) as i32),
-            (((a) != (*temporary!(__tmp_10 = ExceptionPtr::default()))) as i32),
+            (((a) != (*temporary!(__tmp_12 = ExceptionPtr::default()))) as i32),
         )
     };
     b = ExceptionPtr::default();
@@ -1794,7 +1937,7 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["PFivE"], || unsafe {
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(Some(seven_12 as unsafe fn() -> i32)))
+            (Box::leak(Box::new(Some(seven_13 as unsafe fn() -> i32)))
                 as *mut Option<unsafe fn() -> i32>),
             "int (*)()",
             [("PFivE", |__p| Box::new(__p))],
@@ -1807,7 +1950,7 @@ unsafe fn main_0() -> i32 {
                 let mut f: Option<unsafe fn() -> i32> = (*__thrown);
                 libc::printf(
                     c"%d\n".as_ptr() as *const libc::c_char,
-                    (((f) == (Some(seven_12 as unsafe fn() -> i32))) as i32),
+                    (((f) == (Some(seven_13 as unsafe fn() -> i32))) as i32),
                 );
             } else {
                 unreachable!()
@@ -1840,12 +1983,12 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["Z4mainE5Base1"], || unsafe {
         match ::libcc2rs::catch::<()>(&["Z4mainE5Base2"], || unsafe {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::<Both_16>::new(<Both_16>::default())) as *mut Both_16),
+                (Box::leak(Box::<Both_17>::new(<Both_17>::default())) as *mut Both_17),
                 "Both",
                 [
                     ("Z4mainE4Both", |__p| Box::new(__p)),
                     ("Z4mainE5Base1", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut Base1_14))
+                        Box::new((base_ptr!(__p, __base) as *mut Base1_15))
                     }),
                 ],
             );
@@ -1853,7 +1996,7 @@ unsafe fn main_0() -> i32 {
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
-                if let Some(__thrown) = __caught.get::<*mut Base2_15>("Z4mainE5Base2") {
+                if let Some(__thrown) = __caught.get::<*mut Base2_16>("Z4mainE5Base2") {
                     libc::printf(c"private\n".as_ptr() as *const libc::c_char);
                 } else {
                     unreachable!()
@@ -1865,8 +2008,8 @@ unsafe fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<*mut Base1_14>("Z4mainE5Base1") {
-                let x: *mut Base1_14 = __thrown;
+            if let Some(__thrown) = __caught.get::<*mut Base1_15>("Z4mainE5Base1") {
+                let x: *mut Base1_15 = __thrown;
                 libc::printf(c"base1 %d\n".as_ptr() as *const libc::c_char, ((*x).a));
             } else {
                 unreachable!()
@@ -1876,7 +2019,7 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i", "Z4mainE1E"], || unsafe {
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(E_17_A)) as *mut E_17),
+            (Box::leak(Box::new(E_18_A)) as *mut E_18),
             "E",
             [("Z4mainE1E", |__p| Box::new(__p))],
         );
@@ -1886,8 +2029,8 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                 libc::printf(c"int\n".as_ptr() as *const libc::c_char);
-            } else if let Some(__thrown) = __caught.get::<*mut E_17>("Z4mainE1E") {
-                let mut e: E_17 = (*__thrown);
+            } else if let Some(__thrown) = __caught.get::<*mut E_18>("Z4mainE1E") {
+                let mut e: E_18 = (*__thrown);
                 libc::printf(c"enum %d\n".as_ptr() as *const libc::c_char, (e as i32));
             } else {
                 unreachable!()
@@ -1895,23 +2038,46 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    let mut f: FnPtr<fn(*mut UniquePtr<Resource>)> = FnPtr::<fn(*mut UniquePtr<Resource>)>::new(
-        |__return: *mut UniquePtr<Resource>| unsafe {
-            let mut p: UniquePtr<Resource> =
-                UniquePtr::<Resource>::make((
-                    (c"moved".as_ptr().cast::<[libc::c_char; 6]>() as *const [libc::c_char; 6]),
-                ));
-            let _dtor_p = DestroyGuard::new(&raw mut p);
-            if ((((*(p).get()).name).len() - 1) > (3_usize)) {
+    let mut f: FnPtr<fn(*mut std_unique_ptr_Resource__std_default_delete_Resource__)> = FnPtr::<
+        fn(*mut std_unique_ptr_Resource__std_default_delete_Resource__),
+    >::new(
+        |__return: *mut std_unique_ptr_Resource__std_default_delete_Resource__| unsafe {
+            object!(
+                p,
+                (std_unique_ptr_Resource__std_default_delete_Resource__),
+                |p| make_unique_6(p, &std::mem::transmute(*b"moved\0"),)
+            );
+            if ((((*std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
+                LvalueRef::bind(&raw const p),
+            ))
+            .name)
+                .len()
+                - 1)
+                > (3_usize))
+            {
                 ::libcc2rs::throw_unsafe(
-                    (Box::leak(Box::new((p).take())) as *mut UniquePtr<Resource>),
+                    {
+                        let __p: *mut std_unique_ptr_Resource__std_default_delete_Resource__ =
+                            Box::leak(Box::new(
+                                <std_unique_ptr_Resource__std_default_delete_Resource__>::zero_init(
+                                ),
+                            ));
+                        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+                            __p,
+                            RvalueRef::bind(&mut p),
+                        );
+                        __p
+                    },
                     "typename std::remove_reference<std::unique_ptr<Resource, std::default_delete<Resource>> &>::type",
                     [("St10unique_ptrI8ResourceSt14default_deleteIS0_EE", |__p| {
                         Box::new(__p)
                     })],
                 );
             }
-            __return.write((p).take());
+            std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+                __return,
+                RvalueRef::bind(&mut p),
+            );
             return;
         },
     );
@@ -1919,9 +2085,9 @@ unsafe fn main_0() -> i32 {
         &["St10unique_ptrI8ResourceSt14default_deleteIS0_EE"],
         || unsafe {
             {
-                temporary!(__tmp_11: UniquePtr<Resource> = ZeroInitialization::zero_init());
+                temporary!(__tmp_13: std_unique_ptr_Resource__std_default_delete_Resource__ = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_11, f.call(&raw mut __tmp_11,));
+                    temporary!(__tmp_13, f.call(&raw mut __tmp_13,));
                 }
             };
             ::libcc2rs::Flow::Next
@@ -1930,12 +2096,17 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught
-                .get::<*mut UniquePtr<Resource>>("St10unique_ptrI8ResourceSt14default_deleteIS0_EE")
-            {
-                let p: *mut UniquePtr<Resource> = __thrown;
+                .get::<*mut std_unique_ptr_Resource__std_default_delete_Resource__>(
+                "St10unique_ptrI8ResourceSt14default_deleteIS0_EE",
+            ) {
+                let p: *mut std_unique_ptr_Resource__std_default_delete_Resource__ = __thrown;
                 libc::printf(
                     c"got %s\n".as_ptr() as *const libc::c_char,
-                    (((*(*p).get()).name).as_ptr()),
+                    (((*std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
+                        LvalueRef::bind(&raw const (*p)),
+                    ))
+                    .name)
+                        .as_ptr()),
                 );
             } else {
                 unreachable!()
@@ -1996,17 +2167,17 @@ unsafe fn main_0() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Base1_14 {
+pub struct Base1_15 {
     pub a: i32,
 }
-impl Base1_14 {
+impl Base1_15 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base1_14 {
+impl Default for Base1_15 {
     fn default() -> Self {
-        unsafe { Base1_14 { a: 1 } }
+        unsafe { Base1_15 { a: 1 } }
     }
 }
 #[repr(C)]
@@ -2014,17 +2185,17 @@ impl Default for Base1_14 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Base2_15 {
+pub struct Base2_16 {
     pub b: i32,
 }
-impl Base2_15 {
+impl Base2_16 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base2_15 {
+impl Default for Base2_16 {
     fn default() -> Self {
-        unsafe { Base2_15 { b: 2 } }
+        unsafe { Base2_16 { b: 2 } }
     }
 }
 #[repr(C)]
@@ -2032,48 +2203,48 @@ impl Default for Base2_15 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Both_16 {
-    pub __base: Base1_14,
-    pub __base_1: Base2_15,
+pub struct Both_17 {
+    pub __base: Base1_15,
+    pub __base_1: Base2_16,
 }
-impl Upcast<Base1_14> for Both_16 {
-    unsafe fn upcast(__p: *mut Both_16) -> *mut Base1_14 {
-        (base_ptr!(__p, __base) as *mut Base1_14)
+impl Upcast<Base1_15> for Both_17 {
+    unsafe fn upcast(__p: *mut Both_17) -> *mut Base1_15 {
+        (base_ptr!(__p, __base) as *mut Base1_15)
     }
 }
-impl Downcast<Both_16> for Base1_14 {
-    unsafe fn downcast(__p: *mut Base1_14) -> *mut Both_16 {
-        (derived_ptr!(__p, Both_16, __base) as *mut Both_16)
+impl Downcast<Both_17> for Base1_15 {
+    unsafe fn downcast(__p: *mut Base1_15) -> *mut Both_17 {
+        (derived_ptr!(__p, Both_17, __base) as *mut Both_17)
     }
 }
-impl Upcast<Base2_15> for Both_16 {
-    unsafe fn upcast(__p: *mut Both_16) -> *mut Base2_15 {
-        (base_ptr!(__p, __base_1) as *mut Base2_15)
+impl Upcast<Base2_16> for Both_17 {
+    unsafe fn upcast(__p: *mut Both_17) -> *mut Base2_16 {
+        (base_ptr!(__p, __base_1) as *mut Base2_16)
     }
 }
-impl Downcast<Both_16> for Base2_15 {
-    unsafe fn downcast(__p: *mut Base2_15) -> *mut Both_16 {
-        (derived_ptr!(__p, Both_16, __base_1) as *mut Both_16)
+impl Downcast<Both_17> for Base2_16 {
+    unsafe fn downcast(__p: *mut Base2_16) -> *mut Both_17 {
+        (derived_ptr!(__p, Both_17, __base_1) as *mut Both_17)
     }
 }
-impl Both_16 {
+impl Both_17 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Both_16 {
+impl Default for Both_17 {
     fn default() -> Self {
         unsafe {
-            Both_16 {
-                __base: <Base1_14>::default(),
-                __base_1: <Base2_15>::default(),
+            Both_17 {
+                __base: <Base1_15>::default(),
+                __base_1: <Base2_16>::default(),
             }
         }
     }
 }
-pub type E_17 = i32;
-pub const E_17_A: E_17 = 4;
-pub unsafe fn make_exception_ptr_13(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
+pub type E_18 = i32;
+pub const E_18_A: E_18 = 4;
+pub unsafe fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
     let object = (object.as_ptr() as *mut std_runtime_error);
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -2101,7 +2272,7 @@ pub unsafe fn make_exception_ptr_13(object: ParameterObject<std_runtime_error>) 
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn throwing___throw_length_error_18(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_19(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -2120,10 +2291,10 @@ pub unsafe fn throwing___throw_length_error_18(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing_vector_reserve_8(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
+pub unsafe fn throwing_vector_reserve_9(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
     let self_ = (self_.as_ptr() as *mut CxxVector<Resource>);
     if ((n) > ((*self_).max_size())) {
-        throwing___throw_length_error_18(c"vector::reserve".as_ptr());
+        throwing___throw_length_error_19(c"vector::reserve".as_ptr());
     }
     CxxVector::reserve((self_).bind_lvalue(), (n));
 }
@@ -2138,31 +2309,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 3],), 
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<Self>);
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            {
-                temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                Resource::constructor_1(
-                    __p,
-                    ParameterObject::bind(temporary!(
-                        __tmp_12 = {
-                            let mut __tmp_13 = { (*args).as_ptr() };
-                            std::slice::from_raw_parts(
-                                (__tmp_13),
-                                (0..).take_while(|&i| *(__tmp_13).add(i) != 0).count() + 1,
-                            )
-                            .to_vec()
-                        }
-                    )),
-                )
-            };
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(*const [libc::c_char; 6],), OrphanRuleMarker> for Resource {
-    unsafe fn construct_from(p: *mut Self, __args: (*const [libc::c_char; 6],)) {
-        let (args,) = __args;
         &({
             let __p: *mut Self = (p as *mut ::libc::c_void).cast();
             {
@@ -2197,6 +2343,13 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Resource {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args).clone());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Resource__std_default_delete_Resource__::move_assign is never defined"
+        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

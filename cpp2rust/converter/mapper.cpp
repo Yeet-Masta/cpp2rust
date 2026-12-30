@@ -4,6 +4,7 @@
 #include "converter/mapper.h"
 
 #include <clang/AST/ExprCXX.h>
+#include <llvm/ADT/StringSet.h>
 
 #include <cstdlib>
 #include <format>
@@ -32,12 +33,19 @@ bool IsRefExpr(clang::ASTContext &ctx, const clang::Expr *expr) {
   return rule && rule->refExprOperand();
 }
 
+bool HasFunctionOfRuntime(const clang::FunctionDecl *decl) {
+  static const llvm::StringSet<> names = {
+      "calloc", "fread", "free", "fwrite", "malloc", "realloc", "strdup"};
+  return !IsUserDefinedDecl(decl) && decl->getIdentifier() &&
+         names.contains(decl->getName());
+}
+
 std::string MapFunctionName(clang::ASTContext &ctx,
                             const clang::FunctionDecl *decl) {
   assert(decl);
   // The function of libcc2rs that a pointer to a library function points to,
   // which both models name alike.
-  if (!IsUserDefinedDecl(decl) && RuleRegistry::HasExprRule(decl)) {
+  if (HasFunctionOfRuntime(decl)) {
     return std::format("c_{}", decl->getNameAsString());
   }
   return GetNamedDeclAsString(decl->getCanonicalDecl());

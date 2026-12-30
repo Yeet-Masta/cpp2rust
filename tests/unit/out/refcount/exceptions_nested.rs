@@ -1336,12 +1336,151 @@ impl std_runtime_error {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_Resource_ {}
+impl std_default_delete_Resource_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Resource>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((32usize > 0_usize), "sizeof(T) > 0");;
+        {
+            let __p = p;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+}
+impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<Resource>,
+        _a1: LvalueRef<std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<Resource>,
+}
+impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Resource>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Resource>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_Resource_> =
+            Rc::new(RefCell::new(<std_default_delete_Resource_>::default()));
+        std_default_delete_Resource_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+impl std_unique_ptr_Resource__std_default_delete_Resource__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<Resource>) {
+        std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_Resource__std_default_delete_Resource__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_,
+}
+impl std_unique_ptr_Resource__std_default_delete_Resource__ {
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_Resource__std_default_delete_Resource__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_Resource__std_default_delete_Resource__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Resource> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<Resource> {
+        let this = this.as_pointer();
+        let mut p: Ptr<Resource> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<Resource>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<Resource>::null());
+    }
+}
+pub fn make_unique_6(
+    __return: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>,
+    args: Ptr<i8>,
+) {
+    std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<Resource>::zero_init());
+        {
+            temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Resource::constructor_1(
+                __p.clone(),
+                ParameterObject::bind(temporary!(
+                    __tmp_1 = Rc::new(RefCell::new({
+                        let mut __bytes = (args).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+            )
+        };
+        __p
+    });
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Plain {
     #[offset(0)]
     pub code: i32,
 }
-pub fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
+pub fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
     let e = e.const_cast();
     printf!(
         b"%*s%s\n",
@@ -1357,7 +1496,7 @@ pub fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let n: Ptr<std_exception> = (__thrown).clone();
-                ({ print_6(LvalueRef::bind((n).clone()), (level + 1)) });
+                ({ print_7(LvalueRef::bind((n).clone()), (level + 1)) });
             } else {
                 printf!(b"other\n");
             }
@@ -1365,18 +1504,18 @@ pub fn print_6(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         _ => unreachable!(),
     };
 }
-pub fn open_7(name: LvalueRef<Const<Vec<i8>>>) {
+pub fn open_8(name: LvalueRef<Const<Vec<i8>>>) {
     let name = name.const_cast();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
             {
                 let __p = Ptr::alloc(<std_runtime_error>::zero_init());
                 {
-                    temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     std_runtime_error::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
-                            __tmp_1 = Rc::new(RefCell::new({
+                            __tmp_2 = Rc::new(RefCell::new({
                                 let mut __s =
                                     (Ptr::<i8>::from_string_literal(b"cannot open ")).to_c_bytes();
                                 __s.extend_from_slice((&(*name.upgrade().deref())));
@@ -1400,16 +1539,16 @@ pub fn open_7(name: LvalueRef<Const<Vec<i8>>>) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             {
-                temporary!(__tmp_2: Value<std_logic_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_3: Value<std_logic_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_2,
+                        __tmp_3,
                         std_logic_error::constructor_2(
-                            __tmp_2.as_pointer(),
+                            __tmp_3.as_pointer(),
                             Ptr::<i8>::from_string_literal(b"open failed")
                         )
                     );
-                    throw_with_nested_2(RvalueRef::bind(__tmp_2.as_pointer()))
+                    throw_with_nested_2(RvalueRef::bind(__tmp_3.as_pointer()))
                 })
             };
         }
@@ -1495,7 +1634,7 @@ pub struct Holder {
     pub a: Resource,
     #[offset(32)]
     #[byte_size(8)]
-    pub b: UniquePtr<Resource>,
+    pub b: std_unique_ptr_Resource__std_default_delete_Resource__,
     #[offset(40)]
     #[byte_size(24)]
     pub v: CxxVector<Resource>,
@@ -1503,11 +1642,11 @@ pub struct Holder {
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Resource::constructor_1(
                 field_ptr!(this, a),
                 ParameterObject::bind(temporary!(
-                    __tmp_3 = Rc::new(RefCell::new({
+                    __tmp_4 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
@@ -1521,8 +1660,27 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, a)));
             }
         });
-        field!(this, b).write(UniquePtr::new(({ let __p = Ptr::alloc(<Resource >::zero_init()); { temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Resource::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_4 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"b" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
-__p } )) );
+        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
+            field_ptr!(this, b),
+            {
+                let __p = Ptr::alloc(<Resource>::zero_init());
+                {
+                    temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    Resource::constructor_1(
+                        __p.clone(),
+                        ParameterObject::bind(temporary!(
+                            __tmp_5 = Rc::new(RefCell::new({
+                                let mut __bytes =
+                                    (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            }))
+                        )),
+                    )
+                };
+                __p
+            },
+        );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1536,7 +1694,7 @@ __p } )) );
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, v)));
             }
         });
-        ({ throwing_vector_reserve_8(LvalueRef::bind(field_ptr!(this, v)), 2_usize) });
+        ({ throwing_vector_reserve_9(LvalueRef::bind(field_ptr!(this, v)), 2_usize) });
         CxxVector::emplace_back(
             (field_ptr!(this, v)).bind_lvalue(),
             (Ptr::<i8>::from_string_literal(b"v0"),),
@@ -1556,7 +1714,10 @@ __p } )) );
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, a)));
             }
         });
-        field!(this, b).write(field!(_a0, b).with_mut(|__v: &mut UniquePtr<Resource>| __v.take()));
+        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+            field_ptr!(this, b),
+            RvalueRef::bind(field_ptr!(_a0, b)),
+        );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1572,7 +1733,7 @@ __p } )) );
         });
     }
 }
-pub fn checked_div_9(mut a: i32, mut b: i32) -> i32 {
+pub fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
     if (b == 0) {
         ::libcc2rs::throw(
             {
@@ -1597,7 +1758,7 @@ pub fn checked_div_9(mut a: i32, mut b: i32) -> i32 {
     }
     return (a / b);
 }
-pub fn checked_div_10(mut a: f64, mut b: f64) -> f64 {
+pub fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
     if (b == 0_f64) {
         ::libcc2rs::throw(
             {
@@ -1622,18 +1783,18 @@ pub fn checked_div_10(mut a: f64, mut b: f64) -> f64 {
     }
     return (a / b);
 }
-pub fn depth_11(mut n: i32) -> i32 {
+pub fn depth_12(mut n: i32) -> i32 {
     object!(r, (Resource), |r| {
+        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Resource::constructor_1(
             r.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_5 = Rc::new(RefCell::new({
+                __tmp_6 = Rc::new(RefCell::new({
                     let mut __s = (Ptr::<i8>::from_string_literal(b"r")).to_c_bytes();
                     __s.extend_from_slice(
                         (&(*temporary!(
-                            __tmp_6 = Rc::new(RefCell::new(
+                            __tmp_7 = Rc::new(RefCell::new(
                                 (n).format_into(&mut std::fmt::NumBuffer::new())
                                     .bytes()
                                     .map(|__b| __b as i8)
@@ -1653,7 +1814,7 @@ pub fn depth_11(mut n: i32) -> i32 {
         ::libcc2rs::throw(Ptr::alloc(n), "int", [("i", |__p| Box::new(__p))]);
     }
     match ::libcc2rs::catch::<i32>(&["i"], || {
-        return ::libcc2rs::Flow::Return(({ depth_11((n - 1)) }));
+        return ::libcc2rs::Flow::Return(({ depth_12((n - 1)) }));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1673,7 +1834,7 @@ pub fn depth_11(mut n: i32) -> i32 {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn seven_12() -> i32 {
+pub fn seven_13() -> i32 {
     return 7;
 }
 pub fn main() {
@@ -1683,16 +1844,16 @@ pub fn main() {
 fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St9exception"], || {
         {
-            temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_7 = Rc::new(RefCell::new({
+                    __tmp_8 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"file")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
-                open_7(LvalueRef::bind(__tmp_7.as_pointer()))
+                open_8(LvalueRef::bind(__tmp_8.as_pointer()))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1701,7 +1862,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                ({ print_6(LvalueRef::bind((e).clone()), 0) });
+                ({ print_7(LvalueRef::bind((e).clone()), 0) });
             } else {
                 unreachable!()
             }
@@ -1710,10 +1871,10 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["5Plain"], || {
         {
-            temporary!(__tmp_8: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_9: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                temporary!(__tmp_8 = Rc::new(RefCell::new(Plain { code: 1 })));
-                throw_with_nested_3(RvalueRef::bind(__tmp_8.as_pointer()))
+                temporary!(__tmp_9 = Rc::new(RefCell::new(Plain { code: 1 })));
+                throw_with_nested_3(RvalueRef::bind(__tmp_9.as_pointer()))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1764,8 +1925,8 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["St11logic_error"], || {
-        printf!(b"%d\n", ({ checked_div_9(7, 2,) }));
-        printf!(b"%g\n", ({ checked_div_10(1_f64, 0_f64,) }));
+        printf!(b"%d\n", ({ checked_div_10(7, 2,) }));
+        printf!(b"%g\n", ({ checked_div_11(1_f64, 0_f64,) }));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1783,7 +1944,7 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["i"], || {
-        ({ depth_11(3) });
+        ({ depth_12(3) });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1798,28 +1959,28 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     let a: Value<ExceptionPtr> = Rc::new(RefCell::new({
-        temporary!(__tmp_9: Value<std_runtime_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<std_runtime_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_9,
+                __tmp_10,
                 std_runtime_error::constructor_2(
-                    __tmp_9.as_pointer(),
+                    __tmp_10.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"x")
                 )
             );
-            make_exception_ptr_13(ParameterObject::bind(__tmp_9.as_pointer()))
+            make_exception_ptr_14(ParameterObject::bind(__tmp_10.as_pointer()))
         })
     }));
     let _dtor_a = DestroyGuard::new(&a);
     let b: Value<ExceptionPtr> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_b = DestroyGuard::new(&b);
     {
-        temporary!(__tmp_10: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
             { (((*a.borrow()) == (*b.borrow())) as i32) },
             (((*a.borrow())
-                != (*temporary!(__tmp_10 = Rc::new(RefCell::new(ExceptionPtr::default())))
+                != (*temporary!(__tmp_11 = Rc::new(RefCell::new(ExceptionPtr::default())))
                     .upgrade()
                     .deref())) as i32)
         )
@@ -1907,7 +2068,7 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["PFivE"], || {
         ::libcc2rs::throw(
-            Ptr::alloc(FnPtr::<fn() -> i32>::new(seven_12)),
+            Ptr::alloc(FnPtr::<fn() -> i32>::new(seven_13)),
             "int (*)()",
             [("PFivE", |__p| Box::new(__p))],
         );
@@ -1919,7 +2080,7 @@ fn main_0() -> i32 {
                 let mut f: FnPtr<fn() -> i32> = (__thrown.read());
                 printf!(
                     b"%d\n",
-                    (({ (f).clone() } == { FnPtr::<fn() -> i32>::new(seven_12) }) as i32)
+                    (({ (f).clone() } == { FnPtr::<fn() -> i32>::new(seven_13) }) as i32)
                 );
             } else {
                 unreachable!()
@@ -1949,7 +2110,7 @@ fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["Z4mainE5Base1"], || {
         match ::libcc2rs::catch::<()>(&["Z4mainE5Base2"], || {
             ::libcc2rs::throw(
-                Ptr::alloc(<Both_16>::default()),
+                Ptr::alloc(<Both_17>::default()),
                 "Both",
                 [
                     ("Z4mainE4Both", |__p| Box::new(__p)),
@@ -1962,7 +2123,7 @@ fn main_0() -> i32 {
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
-                if let Some(__thrown) = __caught.get::<Ptr<Base2_15>>("Z4mainE5Base2") {
+                if let Some(__thrown) = __caught.get::<Ptr<Base2_16>>("Z4mainE5Base2") {
                     printf!(b"private\n");
                 } else {
                     unreachable!()
@@ -1974,8 +2135,8 @@ fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<Base1_14>>("Z4mainE5Base1") {
-                let x: Ptr<Base1_14> = (__thrown).clone();
+            if let Some(__thrown) = __caught.get::<Ptr<Base1_15>>("Z4mainE5Base1") {
+                let x: Ptr<Base1_15> = (__thrown).clone();
                 printf!(b"base1 %d\n", x.with(|__s| __s.a));
             } else {
                 unreachable!()
@@ -1985,7 +2146,7 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i", "Z4mainE1E"], || {
         ::libcc2rs::throw(
-            Ptr::alloc(E_17_A),
+            Ptr::alloc(E_18_A),
             "E",
             [("Z4mainE1E", |__p| Box::new(__p))],
         );
@@ -1995,8 +2156,8 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 printf!(b"int\n");
-            } else if let Some(__thrown) = __caught.get::<Ptr<E_17>>("Z4mainE1E") {
-                let mut e: E_17 = (__thrown.read());
+            } else if let Some(__thrown) = __caught.get::<Ptr<E_18>>("Z4mainE1E") {
+                let mut e: E_18 = (__thrown.read());
                 printf!(b"enum %d\n", (e as i32));
             } else {
                 unreachable!()
@@ -2004,34 +2165,61 @@ fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    let f: Value<FnPtr<fn(Ptr<UniquePtr<Resource>>)>> = Rc::new(RefCell::new(FnPtr::<
-        fn(Ptr<UniquePtr<Resource>>),
-    >::new(
-        |__return: Ptr<UniquePtr<Resource>>| {
-            let p: Value<UniquePtr<Resource>> = Rc::new(RefCell::new(UniquePtr::<Resource>::make(
-                (Ptr::<i8>::from_string_literal(b"moved"),),
-            )));
-            let _dtor_p = DestroyGuard::new(&p);
-            if ((((*({ (*p.borrow()).get() }).upgrade().deref()).name).len() - 1) > 3_usize) {
-                ::libcc2rs::throw(
-                    Ptr::alloc((*p.borrow_mut()).take()),
-                    "typename std::remove_reference<std::unique_ptr<Resource, std::default_delete<Resource>> &>::type",
-                    [("St10unique_ptrI8ResourceSt14default_deleteIS0_EE", |__p| {
-                        Box::new(__p)
-                    })],
+    let f: Value<FnPtr<fn(Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>)>> = Rc::new(
+        RefCell::new(FnPtr::<
+            fn(Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>),
+        >::new(
+            |__return: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>| {
+                object!(
+                    p,
+                    (std_unique_ptr_Resource__std_default_delete_Resource__),
+                    |p| ({ make_unique_6(p.clone(), Ptr::<i8>::from_string_literal(b"moved"),) })
                 );
-            }
-            __return.write((*p.borrow_mut()).take());
-            return;
-        },
-    )));
+                if ((((*({
+                    std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
+                        LvalueRef::bind(p.as_pointer()),
+                    )
+                })
+                .upgrade()
+                .deref())
+                .name)
+                    .len()
+                    - 1)
+                    > 3_usize)
+                {
+                    ::libcc2rs::throw(
+                        {
+                            let __p = Ptr::alloc(
+                                <std_unique_ptr_Resource__std_default_delete_Resource__>::zero_init(
+                                ),
+                            );
+                            std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+                                __p.clone(),
+                                RvalueRef::bind(p.as_pointer()),
+                            );
+                            __p
+                        },
+                        "typename std::remove_reference<std::unique_ptr<Resource, std::default_delete<Resource>> &>::type",
+                        [("St10unique_ptrI8ResourceSt14default_deleteIS0_EE", |__p| {
+                            Box::new(__p)
+                        })],
+                    );
+                }
+                std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
+                    __return.clone(),
+                    RvalueRef::bind(p.as_pointer()),
+                );
+                return;
+            },
+        )),
+    );
     match ::libcc2rs::catch::<()>(
         &["St10unique_ptrI8ResourceSt14default_deleteIS0_EE"],
         || {
             {
-                temporary!(__tmp_11: Value<UniquePtr<Resource> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_12: Value<std_unique_ptr_Resource__std_default_delete_Resource__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    temporary!(__tmp_11, ({ (*f.borrow()).call(__tmp_11.as_pointer(),) }));
+                    temporary!(__tmp_12, ({ (*f.borrow()).call(__tmp_12.as_pointer(),) }));
                 }
             };
             ::libcc2rs::Flow::Next
@@ -2039,13 +2227,24 @@ fn main_0() -> i32 {
     ) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) = __caught
-                .get::<Ptr<UniquePtr<Resource>>>("St10unique_ptrI8ResourceSt14default_deleteIS0_EE")
+            if let Some(__thrown) =
+                __caught.get::<Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>>(
+                    "St10unique_ptrI8ResourceSt14default_deleteIS0_EE",
+                )
             {
-                let p: Ptr<UniquePtr<Resource>> = (__thrown).clone();
+                let p: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__> =
+                    (__thrown).clone();
                 printf!(
                     b"got %s\n",
-                    (field_ref!(({ (*p.upgrade().deref()).get() }), name).decay())
+                    (field_ref!(
+                        ({
+                            std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
+                                LvalueRef::bind((p).clone()),
+                            )
+                        }),
+                        name
+                    )
+                    .decay())
                 );
             } else {
                 unreachable!()
@@ -2102,18 +2301,18 @@ fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
-pub struct Base1_14 {
+pub struct Base1_15 {
     #[offset(0)]
     pub a: i32,
 }
-impl Base1_14 {
+impl Base1_15 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base1_14 {
+impl Default for Base1_15 {
     fn default() -> Self {
-        { Base1_14 { a: 1 } }
+        { Base1_15 { a: 1 } }
     }
 }
 #[derive(TypeTraits)]
@@ -2121,18 +2320,18 @@ impl Default for Base1_14 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
-pub struct Base2_15 {
+pub struct Base2_16 {
     #[offset(0)]
     pub b: i32,
 }
-impl Base2_15 {
+impl Base2_16 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base2_15 {
+impl Default for Base2_16 {
     fn default() -> Self {
-        { Base2_15 { b: 2 } }
+        { Base2_16 { b: 2 } }
     }
 }
 #[derive(TypeTraits)]
@@ -2140,52 +2339,52 @@ impl Default for Base2_15 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct Both_16 {
+pub struct Both_17 {
     #[offset(0)]
     #[byte_size(4)]
-    pub __base: Base1_14,
+    pub __base: Base1_15,
     #[offset(4)]
     #[byte_size(4)]
-    pub __base_1: Base2_15,
+    pub __base_1: Base2_16,
 }
-impl Upcast<Base1_14> for Both_16 {
-    fn upcast(__p: Ptr<Both_16>) -> Ptr<Base1_14> {
+impl Upcast<Base1_15> for Both_17 {
+    fn upcast(__p: Ptr<Both_17>) -> Ptr<Base1_15> {
         (__p).map_non_null(|__p| field_ptr!(__p, __base))
     }
 }
-impl Downcast<Both_16> for Base1_14 {
-    fn downcast(__p: Ptr<Base1_14>) -> Ptr<Both_16> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both_16>(offset_of_field!(Both_16, __base)))
+impl Downcast<Both_17> for Base1_15 {
+    fn downcast(__p: Ptr<Base1_15>) -> Ptr<Both_17> {
+        (__p).map_non_null(|__p| __p.derived_ptr::<Both_17>(offset_of_field!(Both_17, __base)))
     }
 }
-impl Upcast<Base2_15> for Both_16 {
-    fn upcast(__p: Ptr<Both_16>) -> Ptr<Base2_15> {
+impl Upcast<Base2_16> for Both_17 {
+    fn upcast(__p: Ptr<Both_17>) -> Ptr<Base2_16> {
         (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
     }
 }
-impl Downcast<Both_16> for Base2_15 {
-    fn downcast(__p: Ptr<Base2_15>) -> Ptr<Both_16> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both_16>(offset_of_field!(Both_16, __base_1)))
+impl Downcast<Both_17> for Base2_16 {
+    fn downcast(__p: Ptr<Base2_16>) -> Ptr<Both_17> {
+        (__p).map_non_null(|__p| __p.derived_ptr::<Both_17>(offset_of_field!(Both_17, __base_1)))
     }
 }
-impl Both_16 {
+impl Both_17 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Both_16 {
+impl Default for Both_17 {
     fn default() -> Self {
         {
-            Both_16 {
-                __base: <Base1_14>::default(),
-                __base_1: <Base2_15>::default(),
+            Both_17 {
+                __base: <Base1_15>::default(),
+                __base_1: <Base2_16>::default(),
             }
         }
     }
 }
-pub type E_17 = i32;
-pub const E_17_A: E_17 = 4;
-pub fn make_exception_ptr_13(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
+pub type E_18 = i32;
+pub const E_18_A: E_18 = 4;
+pub fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
     let object = object.as_pointer();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
@@ -2212,7 +2411,7 @@ pub fn make_exception_ptr_13(object: ParameterObject<std_runtime_error>) -> Exce
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_length_error_18(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_19(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error>::zero_init());
@@ -2231,10 +2430,10 @@ pub fn throwing___throw_length_error_18(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing_vector_reserve_8(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
+pub fn throwing_vector_reserve_9(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
-        ({ throwing___throw_length_error_18(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
+        ({ throwing___throw_length_error_19(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
     }
     CxxVector::reserve(((self_).clone()).bind_lvalue(), (n));
 }
@@ -2243,28 +2442,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
     fn emplace_construct(a: LvalueRef<CxxAllocator<Self>>, p: Ptr<Self>, __args: (Ptr<i8>,)) {
         let (args,) = __args;
         let a = a.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            {
-                temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                Resource::constructor_1(
-                    __p.clone(),
-                    ParameterObject::bind(temporary!(
-                        __tmp_12 = Rc::new(RefCell::new({
-                            let mut __bytes = (args).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        }))
-                    )),
-                )
-            };
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(Ptr<i8>,), OrphanRuleMarker> for Resource {
-    fn construct_from(p: Ptr<Self>, __args: (Ptr<i8>,)) {
-        let (args,) = __args;
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Self>();
             {
@@ -2296,6 +2473,13 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Resource {
         let (args,) = __args;
         let args = args.const_cast();
         __return.write((*args.upgrade().deref()).clone());
+    }
+}
+impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_Resource__std_default_delete_Resource__::move_assign is never defined"
+        )
     }
 }
 pub fn __cpp2rust_init_globals() {}

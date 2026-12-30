@@ -76,7 +76,7 @@ pub fn test_3() {
         __p
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
-    Destructible::destroy(((p).clone()).bind_lvalue());
+    Destructible::destroy(ReferenceBinding::bind_lvalue((p).clone()));
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 4));
     libcc2rs::c_free(((p).to_any()));
 }

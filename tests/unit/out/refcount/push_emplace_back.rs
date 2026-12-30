@@ -771,6 +771,240 @@ impl Default for std_deque_int__std_allocator_int__ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_int_ {}
+impl std_default_delete_int_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_default_delete_FromArray_ {}
+impl std_default_delete_FromArray_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<FromArray>) {
+        let this = this.const_cast();
+        const _: () = assert!(true, "!is_void<T>::value");;
+        const _: () = assert!((4usize > 0_usize), "sizeof(T) > 0");;
+        p.delete();
+    }
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub fn constructor_4_1(
+        this: Ptr<Self>,
+        mut p: Ptr<i32>,
+        _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
+        _a2: TrueType,
+    ) {
+        let _a1 = _a1.as_pointer();
+        let _a2: Value<TrueType> = Rc::new(RefCell::new(_a2));
+        field!(this, pointer_).write((p).clone());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<i32>,
+}
+impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<i32>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<i32>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_int_> =
+            Rc::new(RefCell::new(<std_default_delete_int_>::default()));
+        std_default_delete_int_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
+    }
+}
+impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+    fn default() -> Self {
+        {
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
+                pointer_: Ptr::<i32>::null(),
+            }
+        }
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std___unique_ptr_data_FromArray_ptr__std_default_delete_FromArray___true_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub pointer_: Ptr<FromArray>,
+}
+impl std___unique_ptr_data_FromArray_ptr__std_default_delete_FromArray___true_ {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<FromArray>) {
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<FromArray>) {
+        let this = this.as_pointer();
+        let deleter: Value<std_default_delete_FromArray_> =
+            Rc::new(RefCell::new(<std_default_delete_FromArray_>::default()));
+        std_default_delete_FromArray_::operator_call(
+            LvalueRef::bind(deleter.as_pointer()),
+            (p).clone(),
+        );
+    }
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub fn constructor_1_1(this: Ptr<Self>) {
+        field!(this, data_)
+            .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
+    }
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub fn constructor_3_2(this: Ptr<Self>, mut p: Ptr<i32>) {
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_int__std_default_delete_int__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_int_ptr__std_default_delete_int___true_,
+}
+impl std_unique_ptr_int__std_default_delete_int__ {
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
+    ) {
+        let other = other.as_pointer();
+        std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
+            field_ptr!(this, data_),
+            ({
+                std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }),
+            LvalueRef::bind(field_ptr!(other, data_)),
+            TrueType,
+        );
+    }
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let this = this.const_cast();
+        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
+    }
+    pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
+        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+        return p;
+    }
+}
+impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
+    }
+}
+impl std_unique_ptr_FromArray__std_default_delete_FromArray__ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<FromArray>) {
+        std___unique_ptr_data_FromArray_ptr__std_default_delete_FromArray___true_::constructor_2(
+            field_ptr!(this, data_),
+            (p).clone(),
+        );
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_unique_ptr_FromArray__std_default_delete_FromArray__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: std___unique_ptr_data_FromArray_ptr__std_default_delete_FromArray___true_,
+}
+impl std_unique_ptr_FromArray__std_default_delete_FromArray__ {
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<FromArray> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.pointer_.clone());
+    }
+}
+impl Destructible for std_unique_ptr_FromArray__std_default_delete_FromArray__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+            ({
+                std___unique_ptr_data_FromArray_ptr__std_default_delete_FromArray___true_::__destroy(
+                    LvalueRef::bind(field_ptr!(this, data_)),
+                    this.with(|__s| __s.data_.pointer_.clone()),
+                )
+            });
+        }
+        field!(field!(this, data_), pointer_).write(Ptr::<FromArray>::null());
+    }
+}
+pub fn operator_eq_0(
+    p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
+    mut _a1: AnyPtr,
+) -> bool {
+    let p = p.const_cast();
+    return !({
+        std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
+    });
+}
+pub fn make_unique_1(
+    __return: Ptr<std_unique_ptr_FromArray__std_default_delete_FromArray__>,
+    args: Ptr<i32>,
+) {
+    std_unique_ptr_FromArray__std_default_delete_FromArray__::constructor_3_1(__return.clone(), {
+        let __p = Ptr::alloc(<FromArray>::zero_init());
+        FromArray::constructor_1(__p.clone(), (args).clone());
+        __p
+    });
+    return;
+}
+pub fn make_unique_2(
+    __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
+    args: RvalueRef<i32>,
+) {
+    let args = args.as_pointer();
+    std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
+        __return.clone(),
+        Ptr::alloc((args.read())),
+    );
+    return;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
@@ -820,7 +1054,7 @@ impl JPEGData {
         CxxVector::construct((field_ptr!(this, app_data)), ());
     }
 }
-pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
+pub fn push_param_3(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
     {
         temporary!(__tmp_0: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
@@ -829,7 +1063,7 @@ pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
         )
     };
 }
-pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
+pub fn push_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     let head: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8])));
     let mut dest: Ptr<CxxVector<CxxVector<u8>>> = Ptr::<CxxVector<CxxVector<u8>>>::null();
     if cond {
@@ -855,16 +1089,16 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         )
     };
 }
-pub fn shrink_through_ptr_2(mut comps: Ptr<CxxVector<Chunk>>) {
+pub fn shrink_through_ptr_5(mut comps: Ptr<CxxVector<Chunk>>) {
     CxxVector::shrink_to_fit(((comps).clone()).bind_lvalue());
 }
-pub fn nested_push_move_3(mut bw: Ptr<Writer>) {
+pub fn nested_push_move_6(mut bw: Ptr<Writer>) {
     CxxVector::push_back(
         (bw.with(|__s| __s.output.clone())).bind_lvalue(),
         (bw.with(|__s| __s.chunk)),
     );
 }
-pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
+pub fn emplace_local_from_field_7(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     let head: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8])));
     let mut dest: Ptr<CxxVector<CxxVector<u8>>> = Ptr::<CxxVector<CxxVector<u8>>>::null();
     if cond {
@@ -882,13 +1116,13 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         ),
     );
 }
-pub fn nested_emplace_move_5(mut bw: Ptr<Writer>) {
+pub fn nested_emplace_move_8(mut bw: Ptr<Writer>) {
     CxxVector::emplace_back(
         (bw.with(|__s| __s.output.clone())).bind_lvalue(),
         bw.with(|__s| __s.chunk),
     );
 }
-pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
+pub fn self_ref_push_9(mut comps: Ptr<CxxVector<Chunk>>) {
     CxxVector::push_back(
         ((comps).clone()).bind_lvalue(),
         ({ (*({ (*comps.upgrade().deref()).front() }).upgrade().deref()) }),
@@ -928,7 +1162,7 @@ impl Default for Pair {
         }
     }
 }
-pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
+pub fn emplace_ctor_args_10(mut pairs: Ptr<CxxVector<Pair>>) {
     CxxVector::emplace_back(((pairs).clone()).bind_lvalue(), <Pair>::default());
     CxxVector::emplace_back(((pairs).clone()).bind_lvalue(), {
         let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -943,7 +1177,7 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
         ),
     );
 }
-pub fn emplace_reads_last_8(mut pairs: Ptr<CxxVector<Pair>>) {
+pub fn emplace_reads_last_11(mut pairs: Ptr<CxxVector<Pair>>) {
     let k: Value<i32> = Rc::new(RefCell::new(5));
     CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
@@ -955,7 +1189,7 @@ pub fn emplace_reads_last_8(mut pairs: Ptr<CxxVector<Pair>>) {
         ),
     );
 }
-pub fn emplace_deque_9(mut queue: Ptr<std_deque_Pair__std_allocator_Pair__>) {
+pub fn emplace_deque_12(mut queue: Ptr<std_deque_Pair__std_allocator_Pair__>) {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -971,7 +1205,7 @@ pub fn emplace_deque_9(mut queue: Ptr<std_deque_Pair__std_allocator_Pair__>) {
     };
     ({ std_deque_Pair__std_allocator_Pair__::emplace_back_44(LvalueRef::bind((queue).clone())) });
 }
-pub fn emplace_deque_self_read_10(queue: LvalueRef<std_deque_Pair__std_allocator_Pair__>) {
+pub fn emplace_deque_self_read_13(queue: LvalueRef<std_deque_Pair__std_allocator_Pair__>) {
     let queue = queue.as_pointer();
     ({
         std_deque_Pair__std_allocator_Pair__::emplace_back_44_struct_Pair_ref(
@@ -993,19 +1227,21 @@ pub fn emplace_deque_self_read_10(queue: LvalueRef<std_deque_Pair__std_allocator
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    pub value: UniquePtr<i32>,
+    pub value: std_unique_ptr_int__std_default_delete_int__,
 }
 impl Owner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, value)
-            .write(field!(_a0, value).with_mut(|__v: &mut UniquePtr<i32>| __v.take()));
+        std_unique_ptr_int__std_default_delete_int__::constructor_6(
+            field_ptr!(this, value),
+            RvalueRef::bind(field_ptr!(_a0, value)),
+        );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(UniquePtr::default());
+        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(field_ptr!(this, value));
     }
 }
-pub fn emplace_deque_self_move_11(queue: LvalueRef<std_deque_Owner__std_allocator_Owner__>) {
+pub fn emplace_deque_self_move_14(queue: LvalueRef<std_deque_Owner__std_allocator_Owner__>) {
     let queue = queue.as_pointer();
     ({
         std_deque_Owner__std_allocator_Owner__::emplace_back_44_struct_Owner(
@@ -1021,11 +1257,11 @@ pub fn emplace_deque_self_move_11(queue: LvalueRef<std_deque_Owner__std_allocato
         )
     });
 }
-pub fn emplace_scalar_12(mut values: Ptr<CxxVector<i64>>, mut x: i32) {
+pub fn emplace_scalar_15(mut values: Ptr<CxxVector<i64>>, mut x: i32) {
     CxxVector::emplace_back(((values).clone()).bind_lvalue(), 0_i64);
     CxxVector::emplace_back(((values).clone()).bind_lvalue(), (x as i64));
 }
-pub fn emplace_ref_through_ptr_13(mut pairs: Ptr<CxxVector<Pair>>) {
+pub fn emplace_ref_through_ptr_16(mut pairs: Ptr<CxxVector<Pair>>) {
     let p: Ptr<Pair> = CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (
@@ -1046,11 +1282,11 @@ pub fn emplace_ref_through_ptr_13(mut pairs: Ptr<CxxVector<Pair>>) {
         .with_mut(|__v| *__v = *__v + 1)
     };
 }
-pub fn emplace_addr_14(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
+pub fn emplace_addr_17(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
     let values = values.as_pointer();
     return (CxxVector::emplace_back(((values).clone()).bind_lvalue(), 9));
 }
-pub fn emplace_self_reads_15(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<CxxVector<Pair>>) {
+pub fn emplace_self_reads_18(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<CxxVector<Pair>>) {
     CxxVector::emplace_back(((values).clone()).bind_lvalue(), {
         (((*values.upgrade().deref()).size()) as i64)
     });
@@ -1070,7 +1306,7 @@ pub fn emplace_self_reads_15(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
         ),
     );
 }
-pub fn emplace_ref_self_read_16(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
+pub fn emplace_ref_self_read_19(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
     let values = values.as_pointer();
     return LvalueRef::bind(CxxVector::emplace_back(
         ((values).clone()).bind_lvalue(),
@@ -1105,7 +1341,7 @@ impl Bytes {
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
-pub fn emplace_from_element_17(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
+pub fn emplace_from_element_20(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(
         ({
             (*({ (*v.upgrade().deref()).element((0_usize)) })
@@ -1137,7 +1373,7 @@ pub struct Plain {
     #[array_len(2)]
     pub b: Box<[f64]>,
 }
-pub fn emplace_plain_18(mut v: Ptr<CxxVector<Plain>>) {
+pub fn emplace_plain_21(mut v: Ptr<CxxVector<Plain>>) {
     let mut p: Plain = Plain {
         a: 1,
         b: Box::<[_]>::from([2_f64, 3_f64]),
@@ -1175,7 +1411,7 @@ impl FromArray {
         elem!(a, 0).write(0);
     }
 }
-pub fn emplace_from_arrays_19() {
+pub fn emplace_from_arrays_22() {
     let constant: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])));
     let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([7, 8])));
     object!(mut v, (CxxVector<FromArray>), |v| CxxVector::construct(
@@ -1192,16 +1428,16 @@ pub fn emplace_from_arrays_19() {
         })
     );
     {
-        temporary!(__tmp_4: Value<UniquePtr<FromArray> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<std_unique_ptr_FromArray__std_default_delete_FromArray__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((*temporary!(
-                __tmp_4 = Rc::new(RefCell::new(UniquePtr::<FromArray>::make((
-                    constant.decay(),
-                ))))
-            )
-            .upgrade()
-            .deref())
-            .get()
+            (({
+                std_unique_ptr_FromArray__std_default_delete_FromArray__::operator_arrow(
+                    LvalueRef::bind(temporary!(
+                        __tmp_4,
+                        ({ make_unique_1(__tmp_4.as_pointer(), constant.decay(),) })
+                    )),
+                )
+            })
             .with(|__s| __s.n)
                 == 15)
         )
@@ -1223,7 +1459,7 @@ pub fn emplace_from_arrays_19() {
     );
 }
 thread_local!(
-    pub static all_counted_20: Value<Ptr<CxxVector<Counted>>> =
+    pub static all_counted_23: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
 #[derive(TypeTraits)]
@@ -1238,7 +1474,7 @@ pub struct Counted {
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {
         field!(this, seen).write(
-            (*(*all_counted_20.with(Value::clone).borrow())
+            (*(*all_counted_23.with(Value::clone).borrow())
                 .upgrade()
                 .deref())
             .size(),
@@ -1246,7 +1482,7 @@ impl Counted {
     }
 }
 impl Counted {}
-pub fn emplace_counted_21(mut v: Ptr<CxxVector<Counted>>) {
+pub fn emplace_counted_24(mut v: Ptr<CxxVector<Counted>>) {
     CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
@@ -1254,7 +1490,7 @@ pub fn emplace_counted_21(mut v: Ptr<CxxVector<Counted>>) {
         ),),
     );
 }
-pub fn emplace_from_sibling_22(mut s: Ptr<Bytes>) {
+pub fn emplace_from_sibling_25(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<CxxVector<CxxVector<u8>>> = (field_ptr!(s, v));
     CxxVector::emplace_back(
@@ -1267,7 +1503,7 @@ pub fn emplace_from_sibling_22(mut s: Ptr<Bytes>) {
         ),
     );
 }
-pub fn push_addresses_23(
+pub fn push_addresses_26(
     mut dest: Ptr<CxxVector<Ptr<Chunk>>>,
     chunks: LvalueRef<CxxVector<Chunk>>,
 ) {
@@ -1288,7 +1524,7 @@ pub fn push_addresses_23(
         }
     }
 }
-pub fn push_values_24(v: LvalueRef<CxxVector<i32>>) {
+pub fn push_values_27(v: LvalueRef<CxxVector<i32>>) {
     let v = v.as_pointer();
     let mut x: i32 = 3;
     CxxVector::push_back(((v).clone()).bind_lvalue(), (x));
@@ -1351,7 +1587,7 @@ pub fn push_values_24(v: LvalueRef<CxxVector<i32>>) {
             && ((chunks).element((1_usize)).with(|__s| __s.data) == 4))
     );
 }
-pub fn push_self_reads_25(mut v: Ptr<CxxVector<i32>>) {
+pub fn push_self_reads_28(mut v: Ptr<CxxVector<i32>>) {
     CxxVector::push_back(
         ((v).clone()).bind_lvalue(),
         ({ (((*v.upgrade().deref()).size()) as i32) }),
@@ -1406,7 +1642,7 @@ impl Copied {
         field!(this, n).write((o.with(|__s| __s.n) + 10));
     }
 }
-pub fn push_copied_26() {
+pub fn push_copied_29() {
     object!(mut v, (CxxVector<Copied>), |v| CxxVector::construct(
         (v),
         ()
@@ -1428,7 +1664,7 @@ pub fn push_copied_26() {
             && ((v).element((2_usize)).with(|__s| __s.n) == 11))
     );
 }
-pub fn fill_scalars_27() {
+pub fn fill_scalars_30() {
     let mut x: i32 = 4;
     object!(v, (CxxVector<i32>), |v| CxxVector::construct(
         (v.clone()),
@@ -1486,7 +1722,7 @@ pub fn fill_scalars_27() {
         })
     );
 }
-pub fn sum_const_parameter_28(v: ParameterObject<CxxVector<i32>>) -> i32 {
+pub fn sum_const_parameter_31(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.const_cast();
     let mut sum: i32 = 0;
     {
@@ -1508,11 +1744,11 @@ fn main_0() -> i32 {
     object!(vecs, (CxxVector<CxxVector<u8>>), |vecs| {
         CxxVector::construct((vecs.clone()), ())
     });
-    ({ push_param_0((vecs.as_pointer())) });
+    ({ push_param_3((vecs.as_pointer())) });
     assert!(({ ((*vecs.borrow()).size() == 1_usize) }));
     assert!(({ (*({ (*vecs.borrow()).element((0_usize)) }).upgrade().deref()).empty() }));
     object!(jpg, JPEGData::constructor_1());
-    ({ push_local_from_field_1((jpg.as_pointer()), true) });
+    ({ push_local_from_field_4((jpg.as_pointer()), true) });
     assert!(({ (((*jpg.borrow()).com_data).size() == 1_usize) }));
     assert!(
         ({
@@ -1558,15 +1794,15 @@ fn main_0() -> i32 {
         (chunks.clone()),
         ()
     ));
-    ({ shrink_through_ptr_2((chunks.as_pointer())) });
+    ({ shrink_through_ptr_5((chunks.as_pointer())) });
     assert!(({ (*chunks.borrow()).empty() }));
     let w: Value<Writer> = Rc::new(RefCell::new(<Writer>::default()));
     (*w.borrow_mut()).chunk.data = 42;
     (*w.borrow_mut()).output = (chunks.as_pointer());
-    ({ nested_push_move_3((w.as_pointer())) });
+    ({ nested_push_move_6((w.as_pointer())) });
     assert!(({ ((*chunks.borrow()).size() == 1_usize) }));
     assert!((({ (*chunks.borrow()).element((0_usize)) }).with(|__s| __s.data) == 42));
-    ({ emplace_local_from_field_4((jpg.as_pointer()), false) });
+    ({ emplace_local_from_field_7((jpg.as_pointer()), false) });
     assert!(({ (((*jpg.borrow()).app_data).size() == 1_usize) }));
     assert!(
         ({
@@ -1600,10 +1836,10 @@ fn main_0() -> i32 {
     assert!(({ (((*jpg.borrow()).com_data).size() == 1_usize) }));
     (*w.borrow_mut()).chunk.data = 99;
     (*w.borrow_mut()).output = (chunks.as_pointer());
-    ({ nested_emplace_move_5((w.as_pointer())) });
+    ({ nested_emplace_move_8((w.as_pointer())) });
     assert!(({ ((*chunks.borrow()).size() == 2_usize) }));
     assert!((({ (*chunks.borrow()).element((1_usize)) }).with(|__s| __s.data) == 99));
-    ({ self_ref_push_6((chunks.as_pointer())) });
+    ({ self_ref_push_9((chunks.as_pointer())) });
     assert!(({ ((*chunks.borrow()).size() == 3_usize) }));
     assert!((({ (*chunks.borrow()).element((2_usize)) }).with(|__s| __s.data) == 42));
     object!(reserved, (CxxVector<Chunk>), |reserved| {
@@ -1618,7 +1854,7 @@ fn main_0() -> i32 {
                 .deref())
         }),
     );
-    ({ self_ref_push_6((reserved.as_pointer())) });
+    ({ self_ref_push_9((reserved.as_pointer())) });
     assert!(({ ((*reserved.borrow()).size() == 2_usize) }));
     assert!(
         ((({ (*reserved.borrow()).element((0_usize)) }).with(|__s| __s.data) == 99)
@@ -1628,7 +1864,7 @@ fn main_0() -> i32 {
         (pairs.clone()),
         ()
     ));
-    ({ emplace_ctor_args_7((pairs.as_pointer())) });
+    ({ emplace_ctor_args_10((pairs.as_pointer())) });
     assert!(({ ((*pairs.borrow()).size() == 3_usize) }));
     assert!(
         ((({ (*pairs.borrow()).element((0_usize)) }).with(|__s| __s.first) == -1_i32)
@@ -1642,7 +1878,7 @@ fn main_0() -> i32 {
         ((({ (*pairs.borrow()).element((2_usize)) }).with(|__s| __s.first) == 4)
             && (({ (*pairs.borrow()).element((2_usize)) }).with(|__s| __s.second) == 10))
     );
-    ({ emplace_reads_last_8((pairs.as_pointer())) });
+    ({ emplace_reads_last_11((pairs.as_pointer())) });
     assert!(
         ((({ (*pairs.borrow()).element((3_usize)) }).with(|__s| __s.first) == 6)
             && (({ (*pairs.borrow()).element((3_usize)) }).with(|__s| __s.second) == 10))
@@ -1651,7 +1887,7 @@ fn main_0() -> i32 {
         <std_deque_Pair__std_allocator_Pair__>::default(),
     ));
     let _dtor_queue = DestroyGuard::new(&queue);
-    ({ emplace_deque_9((queue.as_pointer())) });
+    ({ emplace_deque_12((queue.as_pointer())) });
     assert!(
         ((({
             std_deque_Pair__std_allocator_Pair__::front_38(LvalueRef::bind(queue.as_pointer()))
@@ -1680,7 +1916,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.second)
                 == -1_i32))
     );
-    ({ emplace_deque_self_read_10(LvalueRef::bind(queue.as_pointer())) });
+    ({ emplace_deque_self_read_13(LvalueRef::bind(queue.as_pointer())) });
     assert!(
         ((({
             std_deque_Pair__std_allocator_Pair__::back_40(LvalueRef::bind(queue.as_pointer()))
@@ -1700,53 +1936,61 @@ fn main_0() -> i32 {
     ));
     let _dtor_owners = DestroyGuard::new(&owners);
     {
+        temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(
-                __tmp_15 = Rc::new(RefCell::new(Owner {
-                    value: UniquePtr::<i32>::make(3),
-                }))
-            );
+            temporary!(__tmp_15, {
+                ({
+                    temporary!(__tmp_16 = Rc::new(RefCell::new(3)));
+                    make_unique_2(
+                        field_ptr!(__tmp_15.as_pointer(), value),
+                        RvalueRef::bind(__tmp_16.as_pointer()),
+                    )
+                });
+            });
             std_deque_Owner__std_allocator_Owner__::emplace_back_44_struct_Owner(
                 LvalueRef::bind(owners.as_pointer()),
                 RvalueRef::bind(__tmp_15.as_pointer()),
             )
         })
     };
-    ({ emplace_deque_self_move_11(LvalueRef::bind(owners.as_pointer())) });
+    ({ emplace_deque_self_move_14(LvalueRef::bind(owners.as_pointer())) });
     assert!(
-        ({
-            (((*({
-                std_deque_Owner__std_allocator_Owner__::front_38(LvalueRef::bind(
-                    owners.as_pointer(),
-                ))
-            })
-            .as_pointer()
-            .upgrade()
-            .deref())
-            .value)
-                .is_null())
-                && ((({
-                    ((*({
+        (({
+            operator_eq_0(
+                LvalueRef::bind(field_ptr!(
+                    ({
+                        std_deque_Owner__std_allocator_Owner__::front_38(LvalueRef::bind(
+                            owners.as_pointer(),
+                        ))
+                    })
+                    .as_pointer(),
+                    value
+                )),
+                Ptr::<()>::null().to_any(),
+            )
+        }) && ((({
+            std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+                field_ptr!(
+                    ({
                         std_deque_Owner__std_allocator_Owner__::back_40(LvalueRef::bind(
                             owners.as_pointer(),
                         ))
                     })
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-                    .value)
-                        .get()
-                })
-                .read())
-                    == 3)
+                    .as_pointer(),
+                    value
+                ),
+            ))
         })
+        .as_pointer()
+        .read())
+            == 3))
     );
     object!(values, (CxxVector<i64>), |values| CxxVector::construct(
         (values.clone()),
         ()
     ));
-    ({ emplace_scalar_12((values.as_pointer()), 7) });
+    ({ emplace_scalar_15((values.as_pointer()), 7) });
     assert!(({ ((*values.borrow()).size() == 2_usize) }));
     assert!(((({ (*values.borrow()).element((0_usize)) }).read()) == 0_i64));
     assert!(((({ (*values.borrow()).element((1_usize)) }).read()) == 7_i64));
@@ -1757,7 +2001,7 @@ fn main_0() -> i32 {
     CxxVector::emplace_back((ints.as_pointer()).bind_lvalue(), 0);
     let r: Ptr<i32> = CxxVector::emplace_back((ints.as_pointer()).bind_lvalue(), 1);
     r.write(5);
-    let mut q: Ptr<i32> = ({ emplace_addr_14(LvalueRef::bind(ints.as_pointer())) });
+    let mut q: Ptr<i32> = ({ emplace_addr_17(LvalueRef::bind(ints.as_pointer())) });
     {
         q.with_mut(|__v| *__v = *__v + 1)
     };
@@ -1772,13 +2016,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(<std_deque_int__std_allocator_int__>::default()));
     let _dtor_ints_queue = DestroyGuard::new(&ints_queue);
     {
-        temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             ({
-                temporary!(__tmp_16 = Rc::new(RefCell::new(2)));
+                temporary!(__tmp_17 = Rc::new(RefCell::new(2)));
                 std_deque_int__std_allocator_int__::emplace_back_44_int(
                     LvalueRef::bind(ints_queue.as_pointer()),
-                    RvalueRef::bind(__tmp_16.as_pointer()),
+                    RvalueRef::bind(__tmp_17.as_pointer()),
                 )
             })
             .as_pointer()
@@ -1796,7 +2040,7 @@ fn main_0() -> i32 {
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
         CxxVector::construct((more_pairs.clone()), ())
     });
-    ({ emplace_ref_through_ptr_13((more_pairs.as_pointer())) });
+    ({ emplace_ref_through_ptr_16((more_pairs.as_pointer())) });
     assert!(
         ((({ (*more_pairs.borrow()).element((0_usize)) }).with(|__s| __s.first) == 1)
             && (({ (*more_pairs.borrow()).element((0_usize)) }).with(|__s| __s.second) == 3))
@@ -1826,9 +2070,9 @@ fn main_0() -> i32 {
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(2))).as_pointer()),
         ),
     );
-    ({ emplace_self_reads_15((self_values.as_pointer()), (self_pairs.as_pointer())) });
+    ({ emplace_self_reads_18((self_values.as_pointer()), (self_pairs.as_pointer())) });
     {
-        ({ emplace_ref_self_read_16(LvalueRef::bind(self_values.as_pointer())) })
+        ({ emplace_ref_self_read_19(LvalueRef::bind(self_values.as_pointer())) })
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1_i64)
     };
@@ -1848,13 +2092,13 @@ fn main_0() -> i32 {
             && (({ (*self_pairs.borrow()).element((2_usize)) }).with(|__s| __s.second) == 4))
     );
     object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
-        temporary!(__tmp_17: Value<Box<[ CxxVector<u8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_18: Value<Box<[ CxxVector<u8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
             (rows.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_17, {
+                (temporary!(__tmp_18, {
                     CxxVector::construct(
-                        (__tmp_17.as_pointer().decay().offset(0)),
+                        (__tmp_18.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8])))).decay()),
                             3,
@@ -1870,7 +2114,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    ({ emplace_from_element_17((rows.as_pointer())) });
+    ({ emplace_from_element_20((rows.as_pointer())) });
     assert!(
         ({
             ((*rows.borrow()).size() == 2_usize)
@@ -1886,7 +2130,7 @@ fn main_0() -> i32 {
         CxxVector::construct((field_ptr!(bytes.clone(), v)), ());
         (field_ptr!(bytes.clone(), b)).write(Box::<[_]>::from([4_u8, 5_u8, 6_u8]));
     });
-    ({ emplace_from_sibling_22((bytes.as_pointer())) });
+    ({ emplace_from_sibling_25((bytes.as_pointer())) });
     assert!(
         ({
             (((*bytes.borrow()).v).size() == 1_usize)
@@ -1904,18 +2148,18 @@ fn main_0() -> i32 {
         (plains.clone()),
         ()
     ));
-    ({ emplace_plain_18((plains.as_pointer())) });
+    ({ emplace_plain_21((plains.as_pointer())) });
     assert!(
         ((({ (*plains.borrow()).element((0_usize)) }).with(|__s| __s.a) == 1)
             && ((array_elem!(({ (*plains.borrow()).element((0_usize)) }), b, 1).read()) == 3_f64))
     );
-    ({ emplace_from_arrays_19() });
+    ({ emplace_from_arrays_22() });
     object!(counted, (CxxVector<Counted>), |counted| {
         CxxVector::construct((counted.clone()), ())
     });
-    all_counted_20.with(|rc| *rc.borrow_mut() = (counted.as_pointer()));
-    ({ emplace_counted_21((counted.as_pointer())) });
-    ({ emplace_counted_21((counted.as_pointer())) });
+    all_counted_23.with(|rc| *rc.borrow_mut() = (counted.as_pointer()));
+    ({ emplace_counted_24((counted.as_pointer())) });
+    ({ emplace_counted_24((counted.as_pointer())) });
     assert!(
         ((({ (*counted.borrow()).element((0_usize)) }).with(|__s| __s.seen) == 0_usize)
             && (({ (*counted.borrow()).element((1_usize)) }).with(|__s| __s.seen) == 1_usize))
@@ -1924,7 +2168,7 @@ fn main_0() -> i32 {
         CxxVector::construct((pointers.clone()), ())
     });
     ({
-        push_addresses_23(
+        push_addresses_26(
             (pointers.as_pointer()),
             LvalueRef::bind(chunks.as_pointer()),
         )
@@ -1942,7 +2186,7 @@ fn main_0() -> i32 {
         (pushed.clone()),
         ()
     ));
-    ({ push_values_24(LvalueRef::bind(pushed.as_pointer())) });
+    ({ push_values_27(LvalueRef::bind(pushed.as_pointer())) });
     assert!(
         ({
             (((*pushed.borrow()).size() == 5_usize)
@@ -1955,7 +2199,7 @@ fn main_0() -> i32 {
             && ((({ (*pushed.borrow()).element((3_usize)) }).read()) == 3))
             && ((({ (*pushed.borrow()).element((4_usize)) }).read()) == 5))
     );
-    ({ push_self_reads_25((pushed.as_pointer())) });
+    ({ push_self_reads_28((pushed.as_pointer())) });
     assert!(
         ({
             ((*pushed.borrow()).size() == 9_usize)
@@ -1967,16 +2211,16 @@ fn main_0() -> i32 {
             && ((({ (*pushed.borrow()).element((7_usize)) }).read()) == 2))
             && ((({ (*pushed.borrow()).element((8_usize)) }).read()) == 2))
     );
-    ({ push_copied_26() });
-    ({ fill_scalars_27() });
+    ({ push_copied_29() });
+    ({ fill_scalars_30() });
     {
-        temporary!(__tmp_18: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
-                    __tmp_18,
+                    __tmp_19,
                     CxxVector::construct(
-                        (__tmp_18.as_pointer()),
+                        (__tmp_19.as_pointer()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
                             3
@@ -1985,7 +2229,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),)
                     )
                 );
-                sum_const_parameter_28(ParameterObject::bind(__tmp_18.as_pointer()))
+                sum_const_parameter_31(ParameterObject::bind(__tmp_19.as_pointer()))
             }) == 6)
         )
     };
@@ -2121,16 +2365,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i32>, OverloadMarker<1>)
         });
     }
 }
-impl ConstructibleFrom<(Ptr<i32>,), OrphanRuleMarker> for FromArray {
-    fn construct_from(p: Ptr<Self>, __args: (Ptr<i32>,)) {
-        let (args,) = __args;
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            FromArray::constructor_1(__p.clone(), (args).clone());
-            __p
-        });
-    }
-}
 impl Cpp17EmplaceConstructible<CxxAllocator<Vec<i8>>, (Ptr<i8>,), OrphanRuleMarker> for Vec<i8> {
     fn emplace_construct(a: LvalueRef<CxxAllocator<Vec<i8>>>, p: Ptr<Vec<i8>>, __args: (Ptr<i8>,)) {
         let (args,) = __args;
@@ -2250,6 +2484,18 @@ impl MoveAssignable for std_deque_int__std_allocator_int__ {
         unreachable!("std_deque_int__std_allocator_int__::move_assign is never defined")
     }
 }
+impl MoveAssignable for std_unique_ptr_FromArray__std_default_delete_FromArray__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_unique_ptr_FromArray__std_default_delete_FromArray__::move_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
+    }
+}
 pub fn __cpp2rust_init_globals() {
-    let _ = all_counted_20.with(|_| ());
+    let _ = all_counted_23.with(|_| ());
 }
