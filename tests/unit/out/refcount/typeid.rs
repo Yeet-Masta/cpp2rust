@@ -2973,33 +2973,37 @@ fn main_0() -> i32 {
     object!(cd, D::constructor_1());
     printf!(
         b"%d %d\n",
-        (std_type_info::operator_eq(
-            LvalueRef::bind(
-                ({
-                    type_info_of_0({
-                        let __p: Ptr<B> = (b).clone();
-                        if __p.is_null() {
-                            Ptr::<i8>::null()
-                        } else {
-                            let __p = __p.clone();
-                            __p.with(|__s| __s.__vptr).get().__type.name()
-                        }
+        (({
+            std_type_info::operator_eq(
+                LvalueRef::bind(
+                    ({
+                        type_info_of_0({
+                            let __p: Ptr<B> = (b).clone();
+                            if __p.is_null() {
+                                Ptr::<i8>::null()
+                            } else {
+                                let __p = __p.clone();
+                                __p.with(|__s| __s.__vptr).get().__type.name()
+                            }
+                        })
                     })
-                })
-                .const_cast()
-            ),
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"1D"),) }).const_cast()
-            ),
-        ) as i32),
-        (std_type_info::operator_eq(
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"i"),) }).const_cast()
-            ),
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"l"),) }).const_cast()
-            ),
-        ) as i32)
+                    .const_cast(),
+                ),
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"1D")) }).const_cast(),
+                ),
+            )
+        }) as i32),
+        (({
+            std_type_info::operator_eq(
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+                ),
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"l")) }).const_cast(),
+                ),
+            )
+        }) as i32)
     );
     printf!(
         b"%s %s %s %s\n",
@@ -3108,14 +3112,16 @@ fn main_0() -> i32 {
     printf!(b"%d\n", calls_16.with(|rc| *rc.borrow()));
     printf!(
         b"%d %d\n",
-        (std_type_info::operator_ne(
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"i"),) }).const_cast()
-            ),
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"c"),) }).const_cast()
-            ),
-        ) as i32),
+        (({
+            std_type_info::operator_ne(
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+                ),
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"c")) }).const_cast(),
+                ),
+            )
+        }) as i32),
         (({
             std_type_info::before(
                 LvalueRef::bind(
@@ -3182,12 +3188,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new(({let
                 ({ std_any::type_(LvalueRef::bind(a.as_pointer())) }).const_cast(),
             ))
         }),
-        (std_type_info::operator_eq(
-            LvalueRef::bind(({ std_any::type_(LvalueRef::bind(a.as_pointer()),) }).const_cast()),
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"d"),) }).const_cast()
-            ),
-        ) as i32)
+        (({
+            std_type_info::operator_eq(
+                LvalueRef::bind(({ std_any::type_(LvalueRef::bind(a.as_pointer())) }).const_cast()),
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"d")) }).const_cast(),
+                ),
+            )
+        }) as i32)
     );
     ({ std_any::reset(LvalueRef::bind(a.as_pointer())) });
     printf!(
@@ -3247,30 +3255,32 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new(({let
     });
     printf!(
         b"%d\n",
-        (std_type_info::operator_eq(
-            LvalueRef::bind(
-                ({
-                    type_info_of_0({
-                        let __p: Ptr<B> = ({
-                            std_unique_ptr_B__std_default_delete_B__::operator_deref(
-                                LvalueRef::bind(up.as_pointer()),
-                            )
+        (({
+            std_type_info::operator_eq(
+                LvalueRef::bind(
+                    ({
+                        type_info_of_0({
+                            let __p: Ptr<B> = ({
+                                std_unique_ptr_B__std_default_delete_B__::operator_deref(
+                                    LvalueRef::bind(up.as_pointer()),
+                                )
+                            })
+                            .as_pointer();
+                            if __p.is_null() {
+                                Ptr::<i8>::null()
+                            } else {
+                                let __p = __p.clone();
+                                __p.with(|__s| __s.__vptr).get().__type.name()
+                            }
                         })
-                        .as_pointer();
-                        if __p.is_null() {
-                            Ptr::<i8>::null()
-                        } else {
-                            let __p = __p.clone();
-                            __p.with(|__s| __s.__vptr).get().__type.name()
-                        }
                     })
-                })
-                .const_cast()
-            ),
-            LvalueRef::bind(
-                ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"1M"),) }).const_cast()
-            ),
-        ) as i32)
+                    .const_cast(),
+                ),
+                LvalueRef::bind(
+                    ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"1M")) }).const_cast(),
+                ),
+            )
+        }) as i32)
     );
     0
 }

@@ -4138,10 +4138,12 @@ fn main_0() -> i32 {
     object!(u2, std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::constructor_3(LvalueRef::bind(u .as_pointer() )));
     printf!(
         b"%d ",
-        ((operator_eq_12(
-            LvalueRef::bind(u2.as_pointer()),
-            LvalueRef::bind(u.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_12(
+                LvalueRef::bind(u2.as_pointer()),
+                LvalueRef::bind(u.as_pointer()),
+            )
+        }) as i32)
     );
     {
         temporary!(__tmp_48: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4149,10 +4151,12 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d\n",
-        ((operator_eq_12(
-            LvalueRef::bind(u2.as_pointer()),
-            LvalueRef::bind(u.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_12(
+                LvalueRef::bind(u2.as_pointer()),
+                LvalueRef::bind(u.as_pointer()),
+            )
+        }) as i32)
     );
     object!(
         res,

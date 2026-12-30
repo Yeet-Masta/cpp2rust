@@ -978,7 +978,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
     };
     printf!(
         b"%d\n",
-        (operator_eq_0(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) as i32)
+        (({ operator_eq_0(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) }) as i32)
     );
     object!(b, (std_unique_ptr_B__std_default_delete_B__), |b| ({
         make_unique_4(b.clone(), Ptr::<i8>::from_string_literal(b"z"))

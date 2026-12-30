@@ -182,13 +182,29 @@ public:
 
   virtual void ConvertFunctionBody(clang::FunctionDecl *decl);
 
-  void ConvertGotoBlock(clang::CompoundStmt *body);
+  // Translates the block, or a statement on its own that a jump enters.
+  void ConvertGotoBlock(clang::Stmt *body);
+
+  // Starts the next block of the goto_block.
+  void StartBlock(std::string_view label);
+  // Translates stmt to blocks of the goto_block, if a jump enters it.
+  void ConvertFlat(clang::Stmt *stmt);
+  void ConvertFlatIf(clang::IfStmt *stmt);
+  void ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
+                       clang::Expr *cond, clang::Expr *inc, clang::Stmt *body,
+                       bool tests_first);
+  void ConvertFlatSwitch(clang::SwitchStmt *stmt);
+  // Jumps to the label if cond is false.
+  void EmitJumpUnless(clang::Expr *cond, std::string_view label);
+  std::string NewLabel() { return std::format("__l{}", num_labels_++); }
+
+  void ConvertGoto(const clang::LabelDecl *label);
 
   void ConvertBody(clang::Stmt *body);
 
   void ConvertBodyStmts(clang::Stmt *body);
 
-  void EmitHoistedDecls(clang::CompoundStmt *body);
+  void EmitHoistedDecls(clang::Stmt *body);
 
   // Declares decl ahead of its initialization, with a default value.
   void EmitHoistedDecl(clang::VarDecl *decl);
@@ -872,6 +888,27 @@ public:
                                          std::string_view lhs_value = {},
                                          std::string_view rhs_value = {});
 
+  // Finds the object lhs once, after it evaluates value, which is bound to
+  // right. The body, of the object, updates it and has the value of the block.
+  void
+  EmitUpdateOnce(clang::Expr *lhs, std::string_view value,
+                 std::string_view right,
+                 llvm::function_ref<std::string(const std::string &)> get_body);
+
+  const clang::FieldDecl *GetTruncatedBitField(const clang::Expr *expr) const {
+    auto *field = expr->getSourceBitField();
+    return field && IsTruncatedBitField(ctx_, field) ? field : nullptr;
+  }
+
+  // The value that is stored in the bit-field, which is value, except that it
+  // has only the bits of the field. Any value that is not of one is returned.
+  std::string TruncateToBitField(const clang::Expr *lhs,
+                                 std::string value) const;
+  std::string TruncateToBitField(const clang::FieldDecl *field,
+                                 std::string value) const;
+
+  bool ConvertBitFieldIncAndDec(clang::UnaryOperator *expr);
+
   virtual bool ConvertIncAndDec(clang::UnaryOperator *expr);
 
   virtual bool VisitUnaryOperator(clang::UnaryOperator *expr);
@@ -982,6 +1019,8 @@ public:
 
   void EmitSwitchArm(const SwitchArm &arm, bool is_default);
 
+  // Whether __v is the value of the case.
+  void ConvertCaseTest(clang::CaseStmt *stmt);
   bool ConvertSwitchCaseCondition(clang::SwitchCase *stmt);
 
   virtual bool VisitVAArgExpr(clang::VAArgExpr *expr);
@@ -1422,11 +1461,20 @@ protected:
     bool returns = false;
     bool breaks = false;
     bool continues = false;
+    const clang::CXXTryStmt *stmt;
+    std::vector<const clang::LabelDecl *> gotos;
   };
   TryBody *try_body_ = nullptr;
   // Those that a break and a continue leave, if any.
   TryBody *break_try_ = nullptr;
   TryBody *continue_try_ = nullptr;
+
+  // The labels that a break and a continue of a flattened statement jump to.
+  std::string break_goto_;
+  std::string continue_goto_;
+  unsigned num_labels_ = 0;
+  // The labels of the cases of the flattened switches.
+  std::unordered_map<const clang::SwitchCase *, std::string> case_labels_;
 
   // Local variables hoisted outside a goto_block so that all labels can see and
   // use the variables.

@@ -137,7 +137,7 @@ fn main_0() -> i32 {
     .write(7);
     printf!(
         b"%d\n",
-        C::operator_call(LvalueRef::bind(field_ptr!(hc.as_pointer(), f)), 1,)
+        ({ C::operator_call(LvalueRef::bind(field_ptr!(hc.as_pointer(), f)), 1,) })
     );
     let mut len: FnPtr<fn(Ptr<i8>) -> usize> = FnPtr::<fn(Ptr<i8>) -> usize>::new(strlen_pointer_4);
     printf!(

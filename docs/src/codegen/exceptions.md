@@ -36,8 +36,8 @@ model:
 
 A `try` block becomes a closure passed to `catch`, with the types that its
 handlers accept. The closure returns how it was left, a `Flow`: `Next` at its
-end, `Return` with a value for a `return` in it, or a `break` or `continue` of a
-loop around it.
+end, `Return` with a value for a `return` in it, `Break` or `Continue` of a loop
+around it, or `Goto` with the number of a label outside it.
 
 ```rust
 match ::libcc2rs::catch::<i32>(&["St9exception"], || {
@@ -65,7 +65,3 @@ An exception that no handler accepts calls `std::terminate`, and so does one
 that leaves a `noexcept` function. The functions of the library only throw if
 the program has a handler, and panic otherwise; see
 [The Library in C++](../rules/library.md).
-
-> [!WARNING]
->
-> A `goto` can't leave a `try` block.

@@ -556,10 +556,12 @@ fn main_0() -> i32 {
                     LvalueRef::bind(__tmp_9.as_pointer()),
                 )
             }) as i32),
-            ((operator_eq_2(
-                LvalueRef::bind(b.as_pointer()),
-                nullopt_0.with(|rc| *rc.borrow()),
-            )) as i32)
+            (({
+                operator_eq_2(
+                    LvalueRef::bind(b.as_pointer()),
+                    nullopt_0.with(|rc| *rc.borrow()),
+                )
+            }) as i32)
         )
     };
     std_optional_int_::operator_assign_9(
@@ -568,10 +570,12 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        ((operator_eq_1(
-            LvalueRef::bind(a.as_pointer()),
-            LvalueRef::bind(b.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_1(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        }) as i32)
     );
     return 0;
 }

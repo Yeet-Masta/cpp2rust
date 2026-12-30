@@ -1534,11 +1534,13 @@ fn main_0() -> i32 {
     let k: Value<std_bitset_10_> = Rc::new(RefCell::new((*c.borrow()).clone()));
     printf!(
         b"%d %d\n",
-        (std_bitset_10_::operator_index_19(LvalueRef::bind(k.as_pointer()), 0_usize,) as i32),
-        (std_bitset_10_::operator_ne(
-            LvalueRef::bind(k.as_pointer()),
-            LvalueRef::bind(c.as_pointer()),
-        ) as i32)
+        (({ std_bitset_10_::operator_index_19(LvalueRef::bind(k.as_pointer()), 0_usize,) }) as i32),
+        (({
+            std_bitset_10_::operator_ne(
+                LvalueRef::bind(k.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        }) as i32)
     );
     object!(ce, std_bitset_8_::constructor_2(3_u64));
     const _: () = assert!(true, "ce[0]");;

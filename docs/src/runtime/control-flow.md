@@ -85,19 +85,53 @@ still refer to the loop enclosing the `goto_block!`: the macro records them in a
 flag, leaves the state machine loop, and re-issues them after it. `goto!`
 outside a `goto_block!` is a compile error.
 
-Supported `goto` patterns:
+A `goto` out of a `try` block, whose body is a closure, leaves it with
+`Flow::Goto`, and the jump is made after it (see
+[Exceptions](../codegen/exceptions.md)).
 
-- labels at the top level of a block: a function body, a loop body, or a
-  compound statement;
-- a `goto` anywhere inside that block, including in nested `if`s, loops, and
-  `switch` cases;
-- forward and backward jumps.
+### Jumps into statements
 
-Not supported yet:
+The innermost block that has both a `goto` and its label becomes the
+`goto_block!`. If the label is inside another statement of the block, such as a
+loop or a branch of an `if`, that statement is flattened: its parts become
+blocks of the same `goto_block!`, with generated labels, and a test at the start
+or the end of a loop is a conditional `goto!`. `CollectJumps` in
+`cpp2rust/converter/jumps.cpp` finds these statements; all others are translated
+as usual.
 
-- a jump to a label that is not at the top level of a block enclosing the
-  `goto`, such as from outside a loop to a label in its body;
-- a jump to a label inside an `if` branch.
+```c
+if (n > 5)
+  goto mid;
+while (i < n) {
+  s += 1;
+mid:
+  i += 1;
+}
+```
+
+```rust
+goto_block!({
+    '__entry: {
+        if ((n) > (5)) {
+            goto!('mid);
+        }
+    }
+    '__l0: {
+        if !((i) < (n)) {
+            goto!('__l1);
+        }
+        s += 1;
+    }
+    'mid: {
+        i += 1;
+        goto!('__l0);
+    }
+    '__l1: {}
+});
+```
+
+The variables of a flattened statement are declared before the `goto_block!`,
+and renamed if another variable has the same name.
 
 ## switch
 
@@ -143,8 +177,11 @@ leaves the whole `switch!`. A `continue` in a case is not captured by the
 `switch!`: as in C, it continues the loop enclosing the `switch`, and is a
 compile error when there is none. `goto` and `switch` mix freely: a `switch!`
 can be nested in a `goto_block!`, a `goto!` inside a case can target a label of
-the enclosing block, and a label attached to a `case` is supported. Statements
-between the `switch` and its first `case` are not supported yet.
+the enclosing block, and a label attached to a `case` is supported.
+
+A `switch` that has a `case` inside another statement, as in Duff's device, or
+statements before its first `case`, is flattened to a `goto_block!` as described
+above.
 
 ## Hoisted declarations
 

@@ -27,6 +27,8 @@ pub enum Flow<R> {
     Return(R),
     Break,
     Continue,
+    // To one of the labels that the body has a goto to.
+    Goto(u32),
 }
 
 // The type of handler that matches any exception.

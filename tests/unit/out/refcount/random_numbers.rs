@@ -5894,7 +5894,12 @@ pub fn show_85(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -5913,7 +5918,12 @@ pub fn show_86(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -5932,7 +5942,12 @@ pub fn show_87(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -5951,7 +5966,12 @@ pub fn show_88(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -5970,7 +5990,12 @@ pub fn show_89(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -5989,7 +6014,12 @@ pub fn show_90(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6008,7 +6038,12 @@ pub fn show_91(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6027,7 +6062,12 @@ pub fn show_92(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6046,7 +6086,12 @@ pub fn show_93(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6065,7 +6110,12 @@ pub fn show_94(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6084,7 +6134,12 @@ pub fn show_95(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6103,7 +6158,12 @@ pub fn show_96(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6122,7 +6182,12 @@ pub fn show_97(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6141,7 +6206,12 @@ pub fn show_98(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6160,7 +6230,12 @@ pub fn show_99(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6179,7 +6254,12 @@ pub fn show_100(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6198,7 +6278,12 @@ pub fn show_101(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6217,7 +6302,12 @@ pub fn show_102(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6236,7 +6326,12 @@ pub fn show_103(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6255,7 +6350,12 @@ pub fn show_104(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6274,7 +6374,12 @@ pub fn show_105(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6293,7 +6398,12 @@ pub fn show_106(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6312,7 +6422,12 @@ pub fn show_107(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as u8 as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as u8 as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6331,7 +6446,12 @@ pub fn show_108(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6350,7 +6470,12 @@ pub fn show_109(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6369,7 +6494,12 @@ pub fn show_110(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6388,7 +6518,12 @@ pub fn show_111(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6407,7 +6542,12 @@ pub fn show_112(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6426,7 +6566,12 @@ pub fn show_113(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6445,7 +6590,12 @@ pub fn show_114(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6464,7 +6614,12 @@ pub fn show_115(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6483,7 +6638,12 @@ pub fn show_116(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6502,7 +6662,12 @@ pub fn show_117(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6521,7 +6686,12 @@ pub fn show_118(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6540,7 +6710,12 @@ pub fn show_119(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6559,7 +6734,12 @@ pub fn show_120(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6578,7 +6758,12 @@ pub fn show_121(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6597,7 +6782,12 @@ pub fn show_122(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6616,7 +6806,12 @@ pub fn show_123(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6635,7 +6830,12 @@ pub fn show_124(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6654,7 +6854,12 @@ pub fn show_125(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6673,7 +6878,12 @@ pub fn show_126(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6692,7 +6902,12 @@ pub fn show_127(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6711,7 +6926,12 @@ pub fn show_128(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6730,7 +6950,12 @@ pub fn show_129(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6749,7 +6974,12 @@ pub fn show_130(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as u8 as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as u8 as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6768,7 +6998,12 @@ pub fn show_131(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6787,7 +7022,12 @@ pub fn show_132(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_short_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6806,7 +7046,12 @@ pub fn show_133(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_long_long_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6825,7 +7070,12 @@ pub fn show_134(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_int_distribution_unsigned_long_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6844,7 +7094,12 @@ pub fn show_135(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6863,7 +7118,12 @@ pub fn show_136(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_uniform_real_distribution_float_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_uniform_real_distribution_float_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6882,7 +7142,12 @@ pub fn show_137(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_exponential_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_exponential_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6901,7 +7166,12 @@ pub fn show_138(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6920,7 +7190,12 @@ pub fn show_139(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_normal_distribution_float_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_normal_distribution_float_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6939,7 +7214,12 @@ pub fn show_140(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_lognormal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_lognormal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6958,7 +7238,12 @@ pub fn show_141(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_gamma_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_gamma_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6977,7 +7262,12 @@ pub fn show_142(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_chi_squared_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_chi_squared_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -6996,7 +7286,12 @@ pub fn show_143(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_cauchy_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_cauchy_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7015,7 +7310,12 @@ pub fn show_144(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_fisher_f_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_fisher_f_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7034,7 +7334,12 @@ pub fn show_145(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_student_t_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_student_t_distribution_double_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7053,7 +7358,12 @@ pub fn show_146(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_weibull_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_weibull_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7072,7 +7382,12 @@ pub fn show_147(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_extreme_value_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_extreme_value_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7091,7 +7406,12 @@ pub fn show_148(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_geometric_distribution_int_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_geometric_distribution_int_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7110,7 +7430,12 @@ pub fn show_149(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_poisson_distribution_int_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_poisson_distribution_int_ :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7129,7 +7454,12 @@ pub fn show_150(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_binomial_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_binomial_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7148,7 +7478,12 @@ pub fn show_151(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_negative_binomial_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_negative_binomial_distribution_int_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7167,7 +7502,12 @@ pub fn show_152(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_discrete_distribution_int_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , ) as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_discrete_distribution_int_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7186,7 +7526,12 @@ pub fn show_153(
         let mut i: i32 = 0;
         'loop_: while (i < 6) {
             'for_body: {
-                printf!( b" %.9g" , ( std_bernoulli_distribution :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , ) as u8 as f64 ) );
+                printf!(
+                    b" %.9g",
+                    (({
+                        std_bernoulli_distribution :: operator_call_10_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( (g ).clone() ) , )
+                    }) as u8 as f64)
+                );
             }
             i.prefix_inc();
         }
@@ -7200,7 +7545,22 @@ pub fn engines_154(mut name: Ptr<i8>) {
     ({
         std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
-    printf!( b"%s %llu %llu %llu %llu\n" , (name ).clone() , std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) , std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , ) , ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) , ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::max ( ) } ) );
+    printf!(
+        b"%s %llu %llu %llu %llu\n",
+        (name).clone(),
+        ({
+            std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::max ( )
+        })
+    );
 }
 pub fn engines_155(mut name: Ptr<i8>) {
     object!(g, std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::constructor_1());
@@ -7209,7 +7569,22 @@ pub fn engines_155(mut name: Ptr<i8>) {
     ({
         std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
-    printf!( b"%s %llu %llu %llu %llu\n" , (name ).clone() , std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) , std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , ) , ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( ) } ) , ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::max ( ) } ) );
+    printf!(
+        b"%s %llu %llu %llu %llu\n",
+        (name).clone(),
+        ({
+            std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( )
+        }),
+        ({
+            std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::max ( )
+        })
+    );
 }
 pub fn engines_156(mut name: Ptr<i8>) {
     object!(
@@ -7232,12 +7607,16 @@ pub fn engines_156(mut name: Ptr<i8>) {
     printf!(
         b"%s %llu %llu %llu %llu\n",
         (name).clone(),
-        std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::operator_call(
-            LvalueRef::bind(g.as_pointer()),
-        ),
-        std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::operator_call(
-            LvalueRef::bind(h.as_pointer()),
-        ),
+        ({
+            std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::operator_call(
+                LvalueRef::bind(g.as_pointer()),
+            )
+        }),
+        ({
+            std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::operator_call(
+                LvalueRef::bind(h.as_pointer()),
+            )
+        }),
         ({ std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::min() }),
         ({ std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::max() })
     );
@@ -7263,12 +7642,16 @@ pub fn engines_157(mut name: Ptr<i8>) {
     printf!(
         b"%s %llu %llu %llu %llu\n",
         (name).clone(),
-        std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::operator_call(
-            LvalueRef::bind(g.as_pointer()),
-        ),
-        std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::operator_call(
-            LvalueRef::bind(h.as_pointer()),
-        ),
+        ({
+            std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::operator_call(
+                LvalueRef::bind(g.as_pointer()),
+            )
+        }),
+        ({
+            std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::operator_call(
+                LvalueRef::bind(h.as_pointer()),
+            )
+        }),
         ({ std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::min() }),
         ({ std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::max() })
     );
@@ -7294,12 +7677,16 @@ pub fn engines_158(mut name: Ptr<i8>) {
     printf!(
         b"%s %llu %llu %llu %llu\n",
         (name).clone(),
-        std_subtract_with_carry_engine_unsigned_long__24__10__24_::operator_call(LvalueRef::bind(
-            g.as_pointer()
-        ),),
-        std_subtract_with_carry_engine_unsigned_long__24__10__24_::operator_call(LvalueRef::bind(
-            h.as_pointer()
-        ),),
+        ({
+            std_subtract_with_carry_engine_unsigned_long__24__10__24_::operator_call(
+                LvalueRef::bind(g.as_pointer()),
+            )
+        }),
+        ({
+            std_subtract_with_carry_engine_unsigned_long__24__10__24_::operator_call(
+                LvalueRef::bind(h.as_pointer()),
+            )
+        }),
         ({ std_subtract_with_carry_engine_unsigned_long__24__10__24_::min() }),
         ({ std_subtract_with_carry_engine_unsigned_long__24__10__24_::max() })
     );
@@ -7311,7 +7698,22 @@ pub fn engines_159(mut name: Ptr<i8>) {
     ({
         std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
-    printf!( b"%s %llu %llu %llu %llu\n" , (name ).clone() , std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) , std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , ) , ( { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::min ( ) } ) , ( { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::max ( ) } ) );
+    printf!(
+        b"%s %llu %llu %llu %llu\n",
+        (name).clone(),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::min ( )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::max ( )
+        })
+    );
 }
 pub fn engines_160(mut name: Ptr<i8>) {
     object!(g, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::constructor_1());
@@ -7320,7 +7722,22 @@ pub fn engines_160(mut name: Ptr<i8>) {
     ({
         std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
-    printf!( b"%s %llu %llu %llu %llu\n" , (name ).clone() , std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) , std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , ) , ( { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::min ( ) } ) , ( { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::max ( ) } ) );
+    printf!(
+        b"%s %llu %llu %llu %llu\n",
+        (name).clone(),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::min ( )
+        }),
+        ({
+            std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::max ( )
+        })
+    );
 }
 pub fn engines_161(mut name: Ptr<i8>) {
     object!(g, std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::constructor_1());
@@ -7329,7 +7746,22 @@ pub fn engines_161(mut name: Ptr<i8>) {
     ({
         std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
-    printf!( b"%s %llu %llu %llu %llu\n" , (name ).clone() , std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) , std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , ) , ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) , ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::max ( ) } ) );
+    printf!(
+        b"%s %llu %llu %llu %llu\n",
+        (name).clone(),
+        ({
+            std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , )
+        }),
+        ({
+            std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(h .as_pointer() ) , )
+        }),
+        ({
+            std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( )
+        }),
+        ({
+            std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::max ( )
+        })
+    );
 }
 pub fn all_162(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -8404,7 +8836,12 @@ fn main_0() -> i32 {
         )
     });
     object!(s, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_3_1(LvalueRef::bind(seq .as_pointer() )));
-    printf!( b"%u\n" , ( std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(s .as_pointer() ) , ) as u32 ) );
+    printf!(
+        b"%u\n",
+        (({
+            std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(s .as_pointer() ) , )
+        }) as u32)
+    );
     object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
         (v),
         ((101_usize),)
@@ -8501,29 +8938,46 @@ fn main_0() -> i32 {
     }
     printf!(b"%ld\n", h);
     let dice : Value<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new({ temporary!(__tmp_42: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_42, std_uniform_int_distribution_int_::constructor_2(__tmp_42.as_pointer(), 1 , 6 ) ); temporary!(__tmp_43 = Rc::new(RefCell::new(( { ref_169 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))); bind_15 ( RvalueRef ::bind ( __tmp_42.as_pointer() ) , RvalueRef ::bind ( __tmp_43.as_pointer() ) , ) } ) } )) ;
-    printf!( b"%d %d\n" , std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , ) , std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , ) );
+    printf!(
+        b"%d %d\n",
+        ({
+            std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
+        }),
+        ({
+            std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
+        })
+    );
     let rd: Value<std_random_device> = Rc::new(RefCell::new(<std_random_device>::default()));
     object!(r, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(( ( { std_random_device :: operator_call ( LvalueRef::bind(rd .as_pointer() ) , ) } ) as u64 ) ));
     {
         temporary!(__tmp_44: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" , ( ( ( std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(temporary!(__tmp_44, std_uniform_int_distribution_int_::constructor_2(__tmp_44.as_pointer(), 0 , 9 ) )) , LvalueRef ::bind ( r .as_pointer() ) , ) < 10 ) ) as i32 ) )
+        printf!(
+            b"%d\n",
+            ((({
+                std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(temporary!(__tmp_44, std_uniform_int_distribution_int_::constructor_2(__tmp_44.as_pointer(), 0 , 9 ) )) , LvalueRef ::bind ( r .as_pointer() ) , )
+            }) < 10) as i32)
+        )
     };
     object!(c1, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(5_u64 ));
     object!(c2, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(5_u64 ));
     printf!(
         b"%d",
-        (operator_eq_42(
-            LvalueRef::bind(c1.as_pointer()),
-            LvalueRef::bind(c2.as_pointer()),
-        ) as i32)
+        (({
+            operator_eq_42(
+                LvalueRef::bind(c1.as_pointer()),
+                LvalueRef::bind(c2.as_pointer()),
+            )
+        }) as i32)
     );
     std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(c1 .as_pointer() ) , ) ;
     printf!(
         b"%d\n",
-        (operator_eq_42(
-            LvalueRef::bind(c1.as_pointer()),
-            LvalueRef::bind(c2.as_pointer()),
-        ) as i32)
+        (({
+            operator_eq_42(
+                LvalueRef::bind(c1.as_pointer()),
+                LvalueRef::bind(c2.as_pointer()),
+            )
+        }) as i32)
     );
     0
 }

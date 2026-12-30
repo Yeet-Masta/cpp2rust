@@ -1138,10 +1138,12 @@ fn main_0() -> i32 {
         b"%ld %d\n",
         (({ std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(s.as_pointer()),) })
             as i64),
-        (operator_gt_14(
-            LvalueRef::bind(ms.as_pointer()),
-            LvalueRef::bind(s.as_pointer()),
-        ) as i32)
+        (({
+            operator_gt_14(
+                LvalueRef::bind(ms.as_pointer()),
+                LvalueRef::bind(s.as_pointer()),
+            )
+        }) as i32)
     );
     object!(
         f,

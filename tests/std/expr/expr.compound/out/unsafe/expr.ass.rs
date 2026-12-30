@@ -67,14 +67,14 @@ pub unsafe fn test_1() {
     match (
         { 1 },
         &mut (*(match ({ 1 }, (&mut p as *mut *mut i32)) {
-            (__tmp_13, __tmp_12) => {
-                __tmp_12.write((*__tmp_12).offset((__tmp_13 as isize)));
-                __tmp_12
+            (__tmp_14, __tmp_13) => {
+                __tmp_13.write((*__tmp_13).offset((__tmp_14 as isize)));
+                __tmp_13
             }
         })),
     ) {
-        (__tmp_14, __tmp_15) => {
-            (*__tmp_15) = (*__tmp_15).offset((__tmp_14 as isize));
+        (__tmp_12, __tmp_15) => {
+            (*__tmp_15) = (*__tmp_15).offset((__tmp_12 as isize));
         }
     };
     assert!(((p) == (arr.as_mut_ptr().offset((2) as isize))));

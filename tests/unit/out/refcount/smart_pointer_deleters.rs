@@ -2655,10 +2655,12 @@ fn main_0() -> i32 {
     printf!(
         b"%ld %d\n",
         ({ std_shared_ptr_Node_::use_count(LvalueRef::bind(n.as_pointer()),) }),
-        (operator_eq_8(
-            LvalueRef::bind(m.as_pointer()),
-            LvalueRef::bind(n.as_pointer()),
-        ) as i32)
+        (({
+            operator_eq_8(
+                LvalueRef::bind(m.as_pointer()),
+                LvalueRef::bind(n.as_pointer()),
+            )
+        }) as i32)
     );
     {
         object!(

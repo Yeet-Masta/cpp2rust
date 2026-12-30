@@ -1139,6 +1139,26 @@ const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {
   return member;
 }
 
+bool IsTruncatedBitField(const clang::ASTContext &ctx,
+                         const clang::FieldDecl *field) {
+  return field->isBitField() && field->getType()->isIntegerType() &&
+         !field->getType()->isBooleanType() &&
+         !field->getType()->isEnumeralType() &&
+         field->getBitWidthValue() < ctx.getTypeSize(field->getType());
+}
+
+bool FitsBitField(const clang::ASTContext &ctx, const clang::FieldDecl *field,
+                  const clang::Expr *value) {
+  clang::Expr::EvalResult result;
+  if (value->isValueDependent() || !value->EvaluateAsInt(result, ctx)) {
+    return clang::isa<clang::ImplicitValueInitExpr>(value);
+  }
+  auto constant = result.Val.getInt();
+  auto stored = constant.trunc(field->getBitWidthValue());
+  stored.setIsSigned(field->getType()->isSignedIntegerType());
+  return llvm::APSInt::isSameValue(stored, constant);
+}
+
 llvm::APSInt GetIntegerLiteralValue(const clang::ASTContext &ctx,
                                     const clang::IntegerLiteral *expr,
                                     const clang::QualType *type,
@@ -4330,15 +4350,6 @@ const clang::SwitchCase *FindNestedSwitchCase(const clang::SwitchStmt *stmt) {
     }
   }
   return nullptr;
-}
-
-bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound) {
-  for (const auto *child : compound->body()) {
-    if (clang::isa<clang::LabelStmt>(child)) {
-      return true;
-    }
-  }
-  return false;
 }
 
 std::string_view Trim(std::string_view s) {

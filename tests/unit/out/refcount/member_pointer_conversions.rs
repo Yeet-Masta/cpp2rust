@@ -1388,11 +1388,13 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d\n",
-        std_function_int__Base_ref__int__::operator_call(
-            LvalueRef::bind(g.as_pointer()),
-            LvalueRef::bind((all).element((1_usize))),
-            1,
-        )
+        ({
+            std_function_int__Base_ref__int__::operator_call(
+                LvalueRef::bind(g.as_pointer()),
+                LvalueRef::bind((all).element((1_usize))),
+                1,
+            )
+        })
     );
     let h: Value<
         std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__,

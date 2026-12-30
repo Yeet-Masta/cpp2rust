@@ -77,14 +77,14 @@ pub fn test_1() {
     {
         match ({ 1 }, {
             (match ({ 1 }, p.as_pointer()) {
-                (__tmp_13, __tmp_12) => {
-                    __tmp_12.with_mut(|__v| *__v = (*__v).offset((__tmp_13 as isize)));
-                    __tmp_12
+                (__tmp_14, __tmp_13) => {
+                    __tmp_13.with_mut(|__v| *__v = (*__v).offset((__tmp_14 as isize)));
+                    __tmp_13
                 }
             })
         }) {
-            (__tmp_14, __tmp_15) => __tmp_15.with_mut(|__tmp_15| {
-                (*__tmp_15) = (*__tmp_15).offset((__tmp_14 as isize));
+            (__tmp_12, __tmp_15) => __tmp_15.with_mut(|__tmp_15| {
+                (*__tmp_15) = (*__tmp_15).offset((__tmp_12 as isize));
             }),
         }
     };

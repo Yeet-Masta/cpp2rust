@@ -892,13 +892,14 @@ pub fn test_42() {
 }
 pub fn test_43() {
     let round: Value<i32> = Rc::new(RefCell::new(0_i32));
+    let alive: Value<bool> = Rc::new(RefCell::new(false));
     goto_block!({
         '__entry: {
             ({ reset_3() });
             *round.borrow_mut() = 0;
         }
         'again: {
-            let mut alive: bool = {
+            *alive.borrow_mut() = {
                 temporary!(__tmp_43: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 (({
                     temporary!(
@@ -909,7 +910,7 @@ pub fn test_43() {
                 }) == (*round.borrow()))
                     && (({ count_4() }) == (*round.borrow()))
             };
-            assert!((alive));
+            assert!(({ (*alive.borrow()) }));
             if ((*(*round.borrow_mut()).prefix_inc()) < 2) {
                 goto!('again);
             }

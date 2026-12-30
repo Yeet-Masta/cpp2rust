@@ -191,6 +191,15 @@ const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr);
 
 bool IsUnsignedArithOp(const clang::BinaryOperator *expr);
 
+// Whether field is a bit-field with fewer bits than its type, whose translation
+// is a field of the type.
+bool IsTruncatedBitField(const clang::ASTContext &ctx,
+                         const clang::FieldDecl *field);
+
+// Whether value is a constant that the bit-field can represent.
+bool FitsBitField(const clang::ASTContext &ctx, const clang::FieldDecl *field,
+                  const clang::Expr *value);
+
 llvm::APSInt GetIntegerLiteralValue(const clang::ASTContext &ctx,
                                     const clang::IntegerLiteral *expr,
                                     const clang::QualType *type,
@@ -733,8 +742,6 @@ std::vector<SwitchArm> AnalyzeSwitchArms(clang::CompoundStmt *body);
 
 // A case label that is not directly in the body of the switch, if any.
 const clang::SwitchCase *FindNestedSwitchCase(const clang::SwitchStmt *stmt);
-
-bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound);
 
 std::string_view Trim(std::string_view s);
 

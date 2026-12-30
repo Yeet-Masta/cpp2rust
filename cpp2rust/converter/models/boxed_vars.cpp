@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "converter/converter_lib.h"
+#include "converter/jumps.h"
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
@@ -243,17 +244,13 @@ public:
   }
 
   bool VisitCompoundStmt(clang::CompoundStmt *stmt) {
-    bool hoists_decls = CompoundHasTopLevelLabel(stmt);
     for (auto *child : stmt->body()) {
       AddDiscardedUse(child);
-      // Objects declared before others are constructed are assigned later.
-      if (auto *decls = clang::dyn_cast<clang::DeclStmt>(child);
-          decls && hoists_decls) {
-        for (auto *decl : decls->decls()) {
-          if (auto *var = clang::dyn_cast<clang::VarDecl>(decl)) {
-            AddressTaken(var);
-          }
-        }
+    }
+    // Objects declared before others are constructed are assigned later.
+    if (IsGotoBlock(stmt)) {
+      for (auto *var : GetHoistedVars(stmt)) {
+        AddressTaken(var);
       }
     }
     return true;
@@ -279,6 +276,15 @@ public:
   bool VisitIfStmt(clang::IfStmt *stmt) {
     AddDiscardedUse(stmt->getThen());
     AddDiscardedUse(stmt->getElse());
+    return true;
+  }
+
+  bool VisitSwitchStmt(clang::SwitchStmt *stmt) {
+    if (IsFlattened(stmt)) {
+      for (auto *var : GetHoistedVars(stmt)) {
+        AddressTaken(var);
+      }
+    }
     return true;
   }
 

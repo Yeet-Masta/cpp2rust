@@ -1046,6 +1046,9 @@ std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
+  if (ConvertBitFieldIncAndDec(expr)) {
+    return true;
+  }
   auto *sub_expr = expr->getSubExpr();
   const char *method = GetIncDecMethod(expr->getOpcode());
   if (!method) {
@@ -2419,6 +2422,7 @@ void ConverterRefCount::ConvertVariadicArg(clang::Expr *arg) {
     StrCat(ConvertFreshPointer(arg));
     return;
   }
+  PushExprKind push(*this, ExprKind::RValue);
   Convert(arg);
 }
 

@@ -1998,14 +1998,18 @@ fn main_0() -> i32 {
     ({ std_deque_int__std_allocator_int__::pop_front(LvalueRef::bind(e.as_pointer())) });
     printf!(
         b"%d%d\n",
-        ((operator_eq_13(
-            LvalueRef::bind(e.as_pointer()),
-            LvalueRef::bind(d.as_pointer()),
-        )) as i32),
-        ((operator_lt_14(
-            LvalueRef::bind(e.as_pointer()),
-            LvalueRef::bind(d.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_13(
+                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(d.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_lt_14(
+                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(d.as_pointer()),
+            )
+        }) as i32)
     );
     object!(mut v, (CxxVector<i32>), |v| CxxVector::construct_range(
         (v),

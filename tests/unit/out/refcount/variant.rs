@@ -3124,14 +3124,18 @@ fn main_0() -> i32 {
         ({
             std_variant_int__std_basic_string_char___double_::index(LvalueRef::bind(w.as_pointer()))
         }),
-        ((operator_eq_61(
-            LvalueRef::bind(v.as_pointer()),
-            LvalueRef::bind(w.as_pointer()),
-        )) as i32),
-        ((operator_lt_62(
-            LvalueRef::bind(w.as_pointer()),
-            LvalueRef::bind(v.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_61(
+                LvalueRef::bind(v.as_pointer()),
+                LvalueRef::bind(w.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_lt_62(
+                LvalueRef::bind(w.as_pointer()),
+                LvalueRef::bind(v.as_pointer()),
+            )
+        }) as i32)
     );
     object!(mut s, (CxxVector<std_variant_Circle__Sq_>), |s| {
         CxxVector::construct((s), ())

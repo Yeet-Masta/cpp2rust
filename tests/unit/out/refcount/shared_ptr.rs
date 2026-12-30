@@ -2461,7 +2461,8 @@ fn main_0() -> i32 {
         printf!(
             b"%ld %d ",
             ({ std_shared_ptr_A_::use_count(LvalueRef::bind(p.as_pointer()),) }),
-            (operator_eq_9(LvalueRef::bind(q.as_pointer()), Ptr::<()>::null().to_any(),) as i32)
+            (({ operator_eq_9(LvalueRef::bind(q.as_pointer()), Ptr::<()>::null().to_any(),) })
+                as i32)
         );
         {
             temporary!(__tmp_11: Value<std_shared_ptr_A_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2753,10 +2754,12 @@ fn main_0() -> i32 {
         });
         printf!(
             b"%d ",
-            (operator_eq_8(
-                LvalueRef::bind(s.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            ) as i32)
+            (({
+                operator_eq_8(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(t.as_pointer()),
+                )
+            }) as i32)
         );
         object!(
             c,

@@ -3843,14 +3843,18 @@ fn main_0() -> i32 {
     ({ std_list_int__std_allocator_int__::resize_31(LvalueRef::bind(n.as_pointer()), 2_usize) });
     printf!(
         b"%d%d %d %d\n",
-        ((operator_eq_10(
-            LvalueRef::bind(n.as_pointer()),
-            LvalueRef::bind(m.as_pointer()),
-        )) as i32),
-        ((operator_lt_11(
-            LvalueRef::bind(n.as_pointer()),
-            LvalueRef::bind(m.as_pointer()),
-        )) as i32),
+        (({
+            operator_eq_10(
+                LvalueRef::bind(n.as_pointer()),
+                LvalueRef::bind(m.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_lt_11(
+                LvalueRef::bind(n.as_pointer()),
+                LvalueRef::bind(m.as_pointer()),
+            )
+        }) as i32),
         (({ std_list_int__std_allocator_int__::front_33(LvalueRef::bind(n.as_pointer()),) })
             .as_pointer()
             .read()),

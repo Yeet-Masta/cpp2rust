@@ -4992,18 +4992,24 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d %d %d\n",
-        ((operator_eq_16(
-            LvalueRef::bind(t.as_pointer()),
-            LvalueRef::bind(s.as_pointer()),
-        )) as i32),
-        ((operator_lt_18(
-            LvalueRef::bind(s.as_pointer()),
-            LvalueRef::bind(t.as_pointer()),
-        )) as i32),
-        ((operator_ne_17(
-            LvalueRef::bind(t.as_pointer()),
-            LvalueRef::bind(s.as_pointer()),
-        )) as i32)
+        (({
+            operator_eq_16(
+                LvalueRef::bind(t.as_pointer()),
+                LvalueRef::bind(s.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_lt_18(
+                LvalueRef::bind(s.as_pointer()),
+                LvalueRef::bind(t.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_ne_17(
+                LvalueRef::bind(t.as_pointer()),
+                LvalueRef::bind(s.as_pointer()),
+            )
+        }) as i32)
     );
     assign!(t = RvalueRef(s));
     printf!(

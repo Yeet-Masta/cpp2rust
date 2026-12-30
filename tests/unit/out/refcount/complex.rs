@@ -731,14 +731,18 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d\n",
-        (operator_eq_3(
-            LvalueRef::bind(a.as_pointer()),
-            LvalueRef::bind(b.as_pointer()),
-        ) as i32),
-        (operator_ne_5(
-            LvalueRef::bind(a.as_pointer()),
-            LvalueRef::bind(b.as_pointer()),
-        ) as i32)
+        (({
+            operator_eq_3(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_ne_5(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        }) as i32)
     );
     object!(f, (std_complex_float_), |f| {
         temporary!(__tmp_45: Value<f32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

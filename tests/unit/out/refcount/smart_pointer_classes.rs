@@ -5529,17 +5529,19 @@ fn main_0() -> i32 {
         );
         printf!(
             b"%d %d\n",
-            (operator_eq_9(
-                LvalueRef::bind(field_ptr!(
-                    ({
-                        std_unique_ptr_Tree__std_default_delete_Tree__::operator_arrow(
-                            LvalueRef::bind(t.as_pointer()),
-                        )
-                    }),
-                    l
-                )),
-                Ptr::<()>::null().to_any(),
-            ) as i32),
+            (({
+                operator_eq_9(
+                    LvalueRef::bind(field_ptr!(
+                        ({
+                            std_unique_ptr_Tree__std_default_delete_Tree__::operator_arrow(
+                                LvalueRef::bind(t.as_pointer()),
+                            )
+                        }),
+                        l
+                    )),
+                    Ptr::<()>::null().to_any(),
+                )
+            }) as i32),
             ({
                 std_unique_ptr_Tree__std_default_delete_Tree__::operator_arrow(LvalueRef::bind(
                     field_ptr!(

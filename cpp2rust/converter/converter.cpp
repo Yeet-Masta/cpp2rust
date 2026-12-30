@@ -27,6 +27,7 @@
 #include "compiler.h"
 #include "converter/converter_lib.h"
 #include "converter/exceptions.h"
+#include "converter/jumps.h"
 #include "converter/lex.h"
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
@@ -918,16 +919,47 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   return false;
 }
 
-void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
-  for (auto *child : body->body()) {
-    if (auto *decl_stmt = clang::dyn_cast<clang::DeclStmt>(child)) {
-      for (auto *decl : decl_stmt->decls()) {
-        if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
-            var && var->isLocalVarDecl() && !IsGlobalVar(var)) {
-          EmitHoistedDecl(var);
-        }
-      }
+namespace {
+// The names of the declarations that a statement refers to, except var.
+class NameCollector : public clang::RecursiveASTVisitor<NameCollector> {
+public:
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    Add(expr->getDecl());
+    return true;
+  }
+  bool VisitVarDecl(clang::VarDecl *var) {
+    Add(var);
+    return true;
+  }
+
+  // Whether the name is that of another declaration.
+  bool IsAmbiguous(const clang::VarDecl *var) const {
+    auto it = names_.find(var->getName());
+    return it != names_.end() && it->second.size() > 1;
+  }
+
+private:
+  void Add(const clang::ValueDecl *decl) {
+    if (decl->getDeclName().isIdentifier()) {
+      names_[decl->getName()].insert(decl->getCanonicalDecl());
     }
+  }
+
+  llvm::StringMap<llvm::SmallPtrSet<const clang::Decl *, 2>> names_;
+};
+} // namespace
+
+void Converter::EmitHoistedDecls(clang::Stmt *body) {
+  auto vars = GetHoistedVars(body);
+  // The variables have the same scope, which is larger than in C++.
+  NameCollector names;
+  names.TraverseStmt(body);
+  for (auto *var : vars) {
+    if (var->getDeclName().isIdentifier() && names.IsAmbiguous(var)) {
+      var->setDeclName(&ctx_.Idents.get(
+          std::format("{}_{}", var->getName().str(), num_labels_++)));
+    }
+    EmitHoistedDecl(var);
   }
 }
 
@@ -944,7 +976,7 @@ void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
   }
 }
 
-void Converter::ConvertGotoBlock(clang::CompoundStmt *body) {
+void Converter::ConvertGotoBlock(clang::Stmt *body) {
   HoistMaterializedTempBindings hoist_temps(*this);
   ScopedValue push(hoisted_decls_, {});
   EmitHoistedDecls(body);
@@ -953,21 +985,149 @@ void Converter::ConvertGotoBlock(clang::CompoundStmt *body) {
   {
     PushParen paren(*this);
     PushBrace outer(*this);
-    StrCat("'__entry: ");
-    std::optional<PushBrace> arm;
-    arm.emplace(*this);
-    for (auto *child : body->body()) {
-      if (auto *label = clang::dyn_cast<clang::LabelStmt>(child)) {
-        arm.reset();
-        StrCat(std::format("'{}: ", label->getDecl()->getName().str()));
-        arm.emplace(*this);
-        Convert(label->getSubStmt());
-      } else {
-        Convert(child);
+    StrCat("'__entry: {");
+    if (auto *compound = clang::dyn_cast<clang::CompoundStmt>(body)) {
+      for (auto *child : compound->body()) {
+        ConvertFlat(child);
       }
+    } else {
+      ConvertFlat(body);
     }
+    StrCat('}');
   }
   StrCat(token::kSemiColon);
+}
+
+void Converter::StartBlock(std::string_view label) {
+  StrCat(std::format("}} '{}: {{", label));
+}
+
+void Converter::ConvertFlat(clang::Stmt *stmt) {
+  if (auto *label = clang::dyn_cast<clang::LabelStmt>(stmt)) {
+    if (IsJumpTarget(label->getDecl())) {
+      StartBlock(label->getDecl()->getName().str());
+    }
+    ConvertFlat(label->getSubStmt());
+  } else if (auto *sc = clang::dyn_cast<clang::SwitchCase>(stmt)) {
+    StartBlock(case_labels_.at(sc));
+    ConvertFlat(sc->getSubStmt());
+  } else if (!IsFlattened(stmt)) {
+    Convert(stmt);
+  } else if (auto *attributed = clang::dyn_cast<clang::AttributedStmt>(stmt)) {
+    ConvertFlat(attributed->getSubStmt());
+  } else if (auto *compound = clang::dyn_cast<clang::CompoundStmt>(stmt)) {
+    for (auto *child : compound->body()) {
+      ConvertFlat(child);
+    }
+  } else if (auto *branch = clang::dyn_cast<clang::IfStmt>(stmt)) {
+    ConvertFlatIf(branch);
+  } else if (auto *loop = clang::dyn_cast<clang::WhileStmt>(stmt)) {
+    ConvertFlatLoop(nullptr, loop->getConditionVariableDeclStmt(),
+                    loop->getCond(), nullptr, loop->getBody(),
+                    /*tests_first=*/true);
+  } else if (auto *loop = clang::dyn_cast<clang::DoStmt>(stmt)) {
+    ConvertFlatLoop(nullptr, nullptr, loop->getCond(), nullptr, loop->getBody(),
+                    /*tests_first=*/false);
+  } else if (auto *loop = clang::dyn_cast<clang::ForStmt>(stmt)) {
+    ConvertFlatLoop(loop->getInit(), loop->getConditionVariableDeclStmt(),
+                    loop->getCond(), loop->getInc(), loop->getBody(),
+                    /*tests_first=*/true);
+  } else if (auto *sw = clang::dyn_cast<clang::SwitchStmt>(stmt)) {
+    ConvertFlatSwitch(sw);
+  } else {
+    curr_loc_ = stmt->getBeginLoc();
+    ReportUnsupported("a jump into this statement");
+  }
+}
+
+void Converter::EmitJumpUnless(clang::Expr *cond, std::string_view label) {
+  StrCat(keyword::kIf, token::kNot);
+  {
+    PushParen paren(*this);
+    ConvertCondition(cond);
+  }
+  StrCat(std::format("{{ goto!('{}); }}", label));
+}
+
+void Converter::ConvertFlatIf(clang::IfStmt *stmt) {
+  Convert(stmt->getInit());
+  Convert(stmt->getConditionVariableDeclStmt());
+  auto else_label = NewLabel();
+  EmitJumpUnless(stmt->getCond(), else_label);
+  ConvertFlat(stmt->getThen());
+  if (auto *branch = stmt->getElse()) {
+    auto end = NewLabel();
+    StrCat(std::format("goto!('{});", end));
+    StartBlock(else_label);
+    ConvertFlat(branch);
+    StartBlock(end);
+  } else {
+    StartBlock(else_label);
+  }
+}
+
+void Converter::ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
+                                clang::Expr *cond, clang::Expr *inc,
+                                clang::Stmt *body, bool tests_first) {
+  ScopedValue break_try(break_try_, nullptr);
+  ScopedValue continue_try(continue_try_, nullptr);
+  auto begin = NewLabel();
+  auto next = inc || !tests_first ? NewLabel() : begin;
+  auto end = NewLabel();
+  Convert(init);
+  StartBlock(begin);
+  if (tests_first) {
+    Convert(cond_var);
+    if (cond) {
+      EmitJumpUnless(cond, end);
+    }
+  }
+  {
+    ScopedValue break_goto(break_goto_, end);
+    ScopedValue continue_goto(continue_goto_, next);
+    ConvertFlat(body);
+  }
+  if (next != begin) {
+    StartBlock(next);
+    Convert(inc);
+    StrCat(token::kSemiColon);
+  }
+  if (!tests_first) {
+    EmitJumpUnless(cond, end);
+  }
+  StrCat(std::format("goto!('{});", begin));
+  StartBlock(end);
+}
+
+void Converter::ConvertFlatSwitch(clang::SwitchStmt *stmt) {
+  Convert(stmt->getInit());
+  Convert(stmt->getConditionVariableDeclStmt());
+  auto end = NewLabel();
+  auto otherwise = end;
+  // The cases are listed from the last to the first.
+  std::vector<clang::SwitchCase *> cases;
+  for (auto *sc = stmt->getSwitchCaseList(); sc; sc = sc->getNextSwitchCase()) {
+    cases.push_back(sc);
+  }
+  StrCat(std::format("match {{ {} }}", ConvertRValue(stmt->getCond())));
+  {
+    PushBrace arms(*this);
+    for (auto *sc : llvm::reverse(cases)) {
+      auto label = case_labels_[sc] = NewLabel();
+      if (auto *case_stmt = clang::dyn_cast<clang::CaseStmt>(sc)) {
+        StrCat("__v if ");
+        ConvertCaseTest(case_stmt);
+        StrCat(std::format("=> {{ goto!('{}); }}", label));
+      } else {
+        otherwise = label;
+      }
+    }
+    StrCat(std::format("_ => {{ goto!('{}); }}", otherwise));
+  }
+  ScopedValue break_try(break_try_, nullptr);
+  ScopedValue break_goto(break_goto_, end);
+  ConvertFlat(stmt->getBody());
+  StartBlock(end);
 }
 
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
@@ -998,7 +1158,7 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   if (!compound || compound->body_empty()) {
     return;
   }
-  if (CompoundHasTopLevelLabel(compound) ||
+  if (IsGotoBlock(compound) ||
       !clang::isa<clang::ReturnStmt>(compound->body_back())) {
     StrCat(R"(panic!("ub: non-void function does not return a value"))");
   }
@@ -2210,7 +2370,7 @@ void Converter::ConvertBodyStmts(clang::Stmt *body) {
     Convert(body);
     return;
   }
-  if (CompoundHasTopLevelLabel(compound)) {
+  if (IsGotoBlock(compound)) {
     ConvertGotoBlock(compound);
     return;
   }
@@ -2311,7 +2471,7 @@ bool Converter::VisitCXXTryStmt(clang::CXXTryStmt *stmt) {
 
 void Converter::ConvertTry(clang::CXXTryStmt *stmt,
                            clang::FunctionDecl *function) {
-  TryBody body{.function = curr_function_};
+  TryBody body{.function = curr_function_, .stmt = stmt};
   std::string body_as_string;
   {
     ScopedValue in_try(try_body_, &body);
@@ -2356,6 +2516,11 @@ void Converter::ConvertTry(clang::CXXTryStmt *stmt,
     StrCat("Ok(::libcc2rs::Flow::Continue) => {");
     VisitContinueStmt(nullptr);
     StrCat('}');
+  }
+  for (size_t i = 0; i < body.gotos.size(); ++i) {
+    StrCat(std::format("Ok(::libcc2rs::Flow::Goto({})) => {{", i));
+    ConvertGoto(body.gotos[i]);
+    StrCat(";}");
   }
   StrCat("Err(__caught) => {");
   bool any = false;
@@ -2503,8 +2668,24 @@ void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
 }
 
 bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
-  StrCat(std::format("goto!('{})", stmt->getLabel()->getName().str()));
+  ConvertGoto(stmt->getLabel());
   return false;
+}
+
+void Converter::ConvertGoto(const clang::LabelDecl *label) {
+  // The body of a try block is a closure.
+  if (try_body_ && try_body_->function == curr_function_ &&
+      !IsInTryBlock(label, try_body_->stmt)) {
+    auto &gotos = try_body_->gotos;
+    auto it = llvm::find(gotos, label);
+    auto index = it - gotos.begin();
+    if (it == gotos.end()) {
+      gotos.push_back(label);
+    }
+    StrCat(std::format("return ::libcc2rs::Flow::Goto({})", index));
+    return;
+  }
+  StrCat(std::format("goto!('{})", label->getName().str()));
 }
 
 void Converter::ConvertCondition(clang::Expr *cond) {
@@ -2589,6 +2770,8 @@ bool Converter::VisitAttributedStmt(clang::AttributedStmt *stmt) {
 bool Converter::VisitWhileStmt(clang::WhileStmt *stmt) {
   ScopedValue break_try(break_try_, nullptr);
   ScopedValue continue_try(continue_try_, nullptr);
+  ScopedValue break_goto(break_goto_, "");
+  ScopedValue continue_goto(continue_goto_, "");
   ScopedValue break_loop(break_label_, "");
   StrCat("'loop_:");
   ScopedValue no_inc(continue_for_, false);
@@ -2620,6 +2803,8 @@ void Converter::ConvertConditionVariableTest(clang::DeclStmt *cond_var,
 bool Converter::VisitDoStmt(clang::DoStmt *stmt) {
   ScopedValue break_try(break_try_, nullptr);
   ScopedValue continue_try(continue_try_, nullptr);
+  ScopedValue break_goto(break_goto_, "");
+  ScopedValue continue_goto(continue_goto_, "");
   ScopedValue break_loop(break_label_, "");
   const char *control_var = "__do_while";
   StrCat(keyword::kLet, "mut", control_var, token::kAssign, keyword::kTrue,
@@ -2641,6 +2826,8 @@ bool Converter::VisitDoStmt(clang::DoStmt *stmt) {
 bool Converter::VisitForStmt(clang::ForStmt *stmt) {
   ScopedValue break_try(break_try_, nullptr);
   ScopedValue continue_try(continue_try_, nullptr);
+  ScopedValue break_goto(break_goto_, "");
+  ScopedValue continue_goto(continue_goto_, "");
   ScopedValue break_loop(break_label_, stmt->getInc() ? "'loop_" : "");
   // The variables of the init statement are only visible in the for.
   PushBrace scope(*this, stmt->getInit() &&
@@ -2683,6 +2870,8 @@ bool Converter::VisitForStmt(clang::ForStmt *stmt) {
 bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   ScopedValue break_try(break_try_, nullptr);
   ScopedValue continue_try(continue_try_, nullptr);
+  ScopedValue break_goto(break_goto_, "");
+  ScopedValue continue_goto(continue_goto_, "");
   // The operators of the iterators of the program are called directly.
   bool calls_operators = ExprHasUserDefinedDecl(stmt->getCond()) ||
                          ExprHasUserDefinedDecl(stmt->getInc());
@@ -2733,6 +2922,10 @@ bool Converter::VisitBreakStmt([[maybe_unused]] clang::BreakStmt *stmt) {
     StrCat("return ::libcc2rs::Flow::Break");
     return false;
   }
+  if (!break_goto_.empty()) {
+    StrCat(std::format("goto!('{})", break_goto_));
+    return false;
+  }
   StrCat(keyword::kBreak, break_label_);
   return false;
 }
@@ -2741,6 +2934,10 @@ bool Converter::VisitContinueStmt([[maybe_unused]] clang::ContinueStmt *stmt) {
   if (continue_try_) {
     continue_try_->continues = true;
     StrCat("return ::libcc2rs::Flow::Continue");
+    return false;
+  }
+  if (!continue_goto_.empty()) {
+    StrCat(std::format("goto!('{})", continue_goto_));
     return false;
   }
   if (continue_for_) {
@@ -4465,11 +4662,13 @@ void Converter::ConvertAssignmentRef(clang::BinaryOperator *expr) {
   }
   auto left = NewTempName();
   auto right = NewTempName();
-  auto assignment = std::format("{}.write({})", left, right);
+  auto assignment =
+      std::format("{}.write({})", left, TruncateToBitField(lhs, right));
   if (auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr)) {
     assignment =
         AssignPtrExpr(left, lhs->getType(), [&](std::string_view read) {
-          return ConvertCompoundAssignValue(compound, read, right);
+          return TruncateToBitField(
+              lhs, ConvertCompoundAssignValue(compound, read, right));
         });
   }
   // Evaluate the right operand before finding the place to write. Keep both
@@ -4484,6 +4683,10 @@ Converter::AssignmentOrder
 Converter::GetAssignmentOrder(clang::BinaryOperator *expr) {
   auto *lhs = expr->getLHS();
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
+  if (auto *field = GetTruncatedBitField(lhs);
+      field && (compound || !FitsBitField(ctx_, field, expr->getRHS()))) {
+    return AssignmentOrder::Once;
+  }
   // Translated to `lhs = lhs op rhs`, which reads lhs before rhs.
   bool reads_lhs_first =
       compound && (IsUnsignedArithOp(expr) || lhs->getType()->isPointerType() ||
@@ -4533,7 +4736,25 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
   auto value = compound ? ConvertFreshRValue(rhs)
                         : ConvertFreshRValue(rhs, lhs->getType());
+  auto right = NewTempName();
+  EmitUpdateOnce(lhs, value, right, [&](const std::string &object) {
+    auto body = std::format(
+        "{} = {};", object,
+        TruncateToBitField(
+            lhs, compound ? ConvertCompoundAssignValue(compound, object, right)
+                          : right));
+    if (!isVoid() && TypeIsCopyable(lhs->getType())) {
+      body += object;
+    } else if (!isVoid()) {
+      body += std::format("{}.clone()", object);
+    }
+    return body;
+  });
+}
 
+void Converter::EmitUpdateOnce(
+    clang::Expr *lhs, std::string_view value, std::string_view right,
+    llvm::function_ref<std::string(const std::string &)> get_body) {
   bool borrow = CanBorrowPlace(lhs);
   std::string place;
   if (borrow) {
@@ -4550,18 +4771,8 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
     }
   }
 
-  auto right = NewTempName();
   auto left = NewTempName();
-  auto object = std::format("(*{})", left);
-  auto body = std::format(
-      "{} = {};", object,
-      compound ? ConvertCompoundAssignValue(compound, object, right) : right);
-  if (!isVoid() && TypeIsCopyable(lhs->getType())) {
-    body += object;
-  } else if (!isVoid()) {
-    body += std::format("{}.clone()", object);
-  }
-
+  auto body = get_body(std::format("(*{})", left));
   if (borrow) {
     StrCat(std::format("match ({{ {} }}, {}) {{ ({}, {}) => {{ {} }} }}", value,
                        place, right, left, body));
@@ -4572,6 +4783,47 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
   }
 
   MarkFresh();
+}
+
+std::string Converter::TruncateToBitField(const clang::Expr *lhs,
+                                          std::string value) const {
+  auto *field = GetTruncatedBitField(lhs);
+  return field ? TruncateToBitField(field, std::move(value)) : value;
+}
+
+std::string Converter::TruncateToBitField(const clang::FieldDecl *field,
+                                          std::string value) const {
+  auto width = field->getBitWidthValue();
+  auto unused = ctx_.getTypeSize(field->getType()) - width;
+  if (field->getType()->isUnsignedIntegerType()) {
+    return std::format("(({}) & {:#x})", value,
+                       llvm::maskTrailingOnes<uint64_t>(width));
+  }
+  // The highest bit of the field is its sign.
+  return std::format("((({0}) << {1}) >> {1})", value, unused);
+}
+
+bool Converter::ConvertBitFieldIncAndDec(clang::UnaryOperator *expr) {
+  auto *lhs = expr->getSubExpr();
+  if (!expr->isIncrementDecrementOp() || !GetTruncatedBitField(lhs)) {
+    return false;
+  }
+  bool block = !*keyword_unsafe_;
+  PushBrace brace(*this, block);
+  EmitUpdateOnce(lhs, "", "_", [&](const std::string &object) {
+    auto update = std::format(
+        "{} = {};", object,
+        TruncateToBitField(lhs,
+                           std::format("{}.wrapping_{}(1)", object,
+                                       expr->isIncrementOp() ? "add" : "sub")));
+    if (isVoid()) {
+      return update;
+    }
+    return expr->isPrefix()
+               ? update + object
+               : std::format("let __old = {}; {} __old", object, update);
+  });
+  return true;
 }
 
 bool Converter::MayBePointedTo(const clang::VarDecl *var) {
@@ -4850,6 +5102,9 @@ bool Converter::IsReferenceType(const clang::Expr *expr) const {
 }
 
 bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
+  if (ConvertBitFieldIncAndDec(expr)) {
+    return true;
+  }
   const char *method = GetIncDecMethod(expr->getOpcode());
   if (!method) {
     return false;
@@ -6613,6 +6868,17 @@ bool Converter::VisitCXXScalarValueInitExpr(
   return false;
 }
 
+void Converter::ConvertCaseTest(clang::CaseStmt *stmt) {
+  // GNU C has ranges.
+  auto *last = stmt->getRHS();
+  StrCat(last ? "__v >= " : "__v == ");
+  Convert(stmt->getLHS());
+  if (last) {
+    StrCat("&& __v <= ");
+    Convert(last);
+  }
+}
+
 bool Converter::ConvertSwitchCaseCondition(clang::SwitchCase *stmt) {
   clang::Stmt *cur = stmt;
   clang::SwitchCase *last = nullptr;
@@ -6621,9 +6887,9 @@ bool Converter::ConvertSwitchCaseCondition(clang::SwitchCase *stmt) {
   while (auto *sc = clang::dyn_cast<clang::SwitchCase>(cur)) {
     if (auto *case_stmt = clang::dyn_cast<clang::CaseStmt>(sc)) {
       if (!first) {
-        StrCat("|| __v == ");
+        StrCat("||");
       }
-      Convert(case_stmt->getLHS());
+      ConvertCaseTest(case_stmt);
     }
     last = sc;
     first = false;
@@ -6642,7 +6908,7 @@ void Converter::EmitSwitchArm(const SwitchArm &arm, bool is_default) {
   if (is_default) {
     StrCat("_ => ");
   } else {
-    StrCat("__v if __v == ");
+    StrCat("__v if ");
     ConvertSwitchCaseCondition(arm.head);
   }
   if (!arm.label.empty()) {
@@ -6659,14 +6925,12 @@ void Converter::EmitSwitchArm(const SwitchArm &arm, bool is_default) {
 }
 
 bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
-  auto *body = clang::dyn_cast<clang::CompoundStmt>(stmt->getBody());
-  assert(body);
-  auto arms = AnalyzeSwitchArms(body);
-  if (auto *nested = FindNestedSwitchCase(stmt)) {
-    curr_loc_ = nested->getBeginLoc();
-    ReportUnsupported("a case label inside a nested statement of its switch, "
-                      "as in Duff's device");
+  if (IsFlattened(stmt)) {
+    ConvertGotoBlock(stmt);
+    return false;
   }
+  auto *body = clang::cast<clang::CompoundStmt>(stmt->getBody());
+  auto arms = AnalyzeSwitchArms(body);
 
   bool needs_switch_macro = std::ranges::any_of(arms, [](const SwitchArm &arm) {
     return !arm.label.empty() || arm.has_fallthrough;
@@ -6674,6 +6938,7 @@ bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
 
   ScopedValue break_switch(break_label_, needs_switch_macro ? "" : "'switch");
   ScopedValue break_try(break_try_, nullptr);
+  ScopedValue break_goto(break_goto_, "");
 
   // The variables of the init statement and of the condition are only
   // visible in the switch.
@@ -7993,10 +8258,19 @@ Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
 
 void Converter::ConvertFieldInit(const clang::FieldDecl *field,
                                  clang::Expr *init) {
-  if (init) {
-    ConvertVarInit(field->getType(), init);
-  } else {
+  if (!init) {
     StrCat(GetDefaultAsString(field->getType()));
+  } else if (IsTruncatedBitField(ctx_, field) &&
+             !FitsBitField(ctx_, field, init)) {
+    std::string value;
+    {
+      Buffer buf(*this);
+      ConvertVarInit(field->getType(), init);
+      value = std::move(buf).str();
+    }
+    StrCat(TruncateToBitField(field, std::move(value)));
+  } else {
+    ConvertVarInit(field->getType(), init);
   }
 }
 

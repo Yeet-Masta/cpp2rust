@@ -167,10 +167,12 @@ return ;
                 })
             )
             .decay()),
-            Plain::operator_call(
-                LvalueRef::bind(field_ptr!(o.as_pointer(), __base_2)),
-                ('a' as i8),
-            )
+            ({
+                Plain::operator_call(
+                    LvalueRef::bind(field_ptr!(o.as_pointer(), __base_2)),
+                    ('a' as i8),
+                )
+            })
         )
     };
     printf!(

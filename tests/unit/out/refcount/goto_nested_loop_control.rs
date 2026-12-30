@@ -17,23 +17,13 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                goto_block!({
-                    '__entry: {}
-                    'outer: {
-                        visits.postfix_inc();
-                        {
-                            goto_block!({
-                                '__entry: {}
-                                'inner: {
-                                    if (i == 0) {
-                                        break 'loop_;
-                                    }
-                                }
-                            });
-                        }
-                        tail.postfix_inc();
-                    }
-                });
+                visits.postfix_inc();
+                {
+                    if (i == 0) {
+                        break 'loop_;
+                    };
+                }
+                tail.postfix_inc();
             }
             i.postfix_inc();
         }
@@ -49,23 +39,13 @@ fn main_0() -> i32 {
                 switch!(match i {
                     __v if __v == 0 => {
                         {
-                            goto_block!({
-                                '__entry: {}
-                                'switch_outer: {
-                                    visits.postfix_inc();
-                                    {
-                                        goto_block!({
-                                            '__entry: {}
-                                            'switch_inner: {
-                                                if (i == 0) {
-                                                    break;
-                                                }
-                                            }
-                                        });
-                                    }
-                                    tail.postfix_inc();
-                                }
-                            });
+                            visits.postfix_inc();
+                            {
+                                if (i == 0) {
+                                    break;
+                                };
+                            }
+                            tail.postfix_inc();
                         }
                     }
                     __v if __v == 1 => {

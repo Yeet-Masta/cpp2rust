@@ -1720,7 +1720,7 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d\n",
-        std_function_int__int__::operator_call(LvalueRef::bind(fact.as_pointer()), 6,)
+        ({ std_function_int__int__::operator_call(LvalueRef::bind(fact.as_pointer()), 6,) })
     );
     object!(mut v, (CxxVector<std_function_int__int__>), |v| {
         temporary!(__tmp_5: Value<Add > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1776,7 +1776,7 @@ fn main_0() -> i32 {
                     .as_pointer();
             printf!(
                 b"%d ",
-                std_function_int__int__::operator_call(LvalueRef::bind((f).clone()), 2,)
+                ({ std_function_int__int__::operator_call(LvalueRef::bind((f).clone()), 2,) })
             );
         }
     }
@@ -1817,10 +1817,12 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         { (*n.borrow()) },
-        ((operator_eq_0(
-            LvalueRef::bind(field_ptr!(b.as_pointer(), cb)),
-            Ptr::<()>::null().to_any(),
-        )) as i32)
+        (({
+            operator_eq_0(
+                LvalueRef::bind(field_ptr!(b.as_pointer(), cb)),
+                Ptr::<()>::null().to_any(),
+            )
+        }) as i32)
     );
     object!(mut a, (CxxVector<i32>), |a| CxxVector::construct(
         (a),

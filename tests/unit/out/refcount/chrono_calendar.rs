@@ -3349,16 +3349,18 @@ fn main_0() -> i32 {
                     )
                 })
             ) as i32),
-            (std_chrono_weekday::operator_eq(
-                LvalueRef::bind(temporary!(
-                    __tmp_149,
-                    std_chrono_weekday::constructor_3(
-                        __tmp_149.as_pointer(),
-                        LvalueRef::bind(s.as_pointer())
-                    )
-                )),
-                LvalueRef::bind(Thursday_56.with(|v| v.as_pointer())),
-            ) as i32)
+            (({
+                std_chrono_weekday::operator_eq(
+                    LvalueRef::bind(temporary!(
+                        __tmp_149,
+                        std_chrono_weekday::constructor_3(
+                            __tmp_149.as_pointer(),
+                            LvalueRef::bind(s.as_pointer())
+                        )
+                    )),
+                    LvalueRef::bind(Thursday_56.with(|v| v.as_pointer())),
+                )
+            }) as i32)
         )
     };
     object!(

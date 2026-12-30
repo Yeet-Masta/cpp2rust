@@ -839,13 +839,14 @@ pub unsafe fn test_42() {
 }
 pub unsafe fn test_43() {
     let mut round: i32 = 0_i32;
+    let mut alive: bool = false;
     goto_block!({
         '__entry: {
             reset_3();
             round = 0;
         }
         'again: {
-            let mut alive: bool = {
+            alive = {
                 temporary!(__tmp_45: Tracked = ZeroInitialization::zero_init());
                 (({
                     temporary!(__tmp_45, Tracked::constructor_1(&raw mut __tmp_45, round));

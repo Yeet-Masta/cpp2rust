@@ -5391,18 +5391,24 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d%d%d %zu\n",
-        ((operator_lt_1(
-            LvalueRef::bind(u.as_pointer()),
-            LvalueRef::bind(v.as_pointer()),
-        )) as i32),
-        ((operator_eq_93(
-            LvalueRef::bind(u.as_pointer()),
-            LvalueRef::bind(v.as_pointer()),
-        )) as i32),
-        ((operator_ne_94(
-            LvalueRef::bind(u.as_pointer()),
-            LvalueRef::bind(v.as_pointer()),
-        )) as i32),
+        (({
+            operator_lt_1(
+                LvalueRef::bind(u.as_pointer()),
+                LvalueRef::bind(v.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_eq_93(
+                LvalueRef::bind(u.as_pointer()),
+                LvalueRef::bind(v.as_pointer()),
+            )
+        }) as i32),
+        (({
+            operator_ne_94(
+                LvalueRef::bind(u.as_pointer()),
+                LvalueRef::bind(v.as_pointer()),
+            )
+        }) as i32),
         (2 as usize)
     );
     let w: Value<std_tuple_int__int__long__int__int_> = Rc::new(RefCell::new({
@@ -5494,10 +5500,12 @@ fn main_0() -> i32 {
         })
         .as_pointer()
         .read()),
-        ((operator_eq_104(
-            LvalueRef::bind(({ get_51(LvalueRef::bind(up.as_pointer()),) }).as_pointer()),
-            Ptr::<()>::null().to_any(),
-        )) as i32)
+        (({
+            operator_eq_104(
+                LvalueRef::bind(({ get_51(LvalueRef::bind(up.as_pointer())) }).as_pointer()),
+                Ptr::<()>::null().to_any(),
+            )
+        }) as i32)
     );
     printf!(
         b"%d\n",

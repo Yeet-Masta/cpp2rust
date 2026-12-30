@@ -2176,7 +2176,12 @@ fn main_0() -> i32 {
     printf!(b"%d %d\n", { (*p.borrow()).age }, { (*q.borrow()).age });
     {
         temporary!(__tmp_8: Value<std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" , ( std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ :: operator_call_2_struct_P_ref_struct_P_ref ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(( { mem_fn_16 ( MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,LvalueRef<Const<P >>,) -> bool >::new(P::older) ) , ) } ) )))) , LvalueRef ::bind ( p .as_pointer() ) , LvalueRef ::bind ( q .as_pointer() ) , ) as i32 ) )
+        printf!(
+            b"%d\n",
+            (({
+                std___cpp2rust_mem_fn_bool__P_ptr__const_P_ref__const_ :: operator_call_2_struct_P_ref_struct_P_ref ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(( { mem_fn_16 ( MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<Const<P >>,LvalueRef<Const<P >>,) -> bool >::new(P::older) ) , ) } ) )))) , LvalueRef ::bind ( p .as_pointer() ) , LvalueRef ::bind ( q .as_pointer() ) , )
+            }) as i32)
+        )
     };
     let mut s: MemberFunctionPointer<FnPtr<fn(LvalueRef<P>) -> LvalueRef<P>>> =
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<P>) -> LvalueRef<P>>::new(P::self_));
