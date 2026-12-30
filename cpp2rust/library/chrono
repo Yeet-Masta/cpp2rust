@@ -1,0 +1,360 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [time.cal]: the dates of the calendar. Formats and time zones are missing.
+#ifndef CPP2RUST_LIBRARY_CHRONO
+#define CPP2RUST_LIBRARY_CHRONO
+
+#include <bits/chrono.h>
+
+// Not a system header, even if one includes it.
+# 13 "chrono"
+namespace std {
+#if __cplusplus >= 202002L
+namespace chrono {
+class day {
+public:
+  day() = default;
+  explicit constexpr day(unsigned value) noexcept
+      : value_(static_cast<unsigned char>(value)) {}
+  explicit constexpr operator unsigned() const noexcept { return value_; }
+  constexpr bool ok() const noexcept { return value_ >= 1 && value_ <= 31; }
+  constexpr day &operator++() noexcept { return *this += days(1); }
+  constexpr day &operator--() noexcept { return *this -= days(1); }
+  constexpr day &operator+=(const days &n) noexcept {
+    value_ = __add(value_, n.count());
+    return *this;
+  }
+  constexpr day &operator-=(const days &n) noexcept {
+    value_ = __add(value_, -n.count());
+    return *this;
+  }
+  constexpr bool operator==(const day &other) const noexcept {
+    return value_ == other.value_;
+  }
+  constexpr strong_ordering operator<=>(const day &other) const noexcept {
+    return value_ <=> other.value_;
+  }
+
+private:
+  static constexpr unsigned char __add(unsigned value, int64_t n) noexcept {
+    return static_cast<unsigned char>(value + n);
+  }
+  unsigned char value_;
+};
+constexpr day operator+(const day &a, const days &n) noexcept {
+  day result = a;
+  result += n;
+  return result;
+}
+constexpr day operator-(const day &a, const days &n) noexcept {
+  day result = a;
+  result -= n;
+  return result;
+}
+class month {
+public:
+  month() = default;
+  explicit constexpr month(unsigned value) noexcept
+      : value_(static_cast<unsigned char>(value)) {}
+  explicit constexpr operator unsigned() const noexcept { return value_; }
+  constexpr bool ok() const noexcept { return value_ >= 1 && value_ <= 12; }
+  constexpr month &operator++() noexcept { return *this += months(1); }
+  constexpr month &operator--() noexcept { return *this -= months(1); }
+  constexpr month &operator+=(const months &n) noexcept {
+    value_ = __add(value_, n.count());
+    return *this;
+  }
+  constexpr month &operator-=(const months &n) noexcept {
+    value_ = __add(value_, -n.count());
+    return *this;
+  }
+  constexpr bool operator==(const month &other) const noexcept {
+    return value_ == other.value_;
+  }
+  constexpr strong_ordering operator<=>(const month &other) const noexcept {
+    return value_ <=> other.value_;
+  }
+
+private:
+  static constexpr unsigned char __add(unsigned value, int64_t n) noexcept {
+    int64_t month = (static_cast<int64_t>(value) + n - 1) % 12;
+    return static_cast<unsigned char>((month < 0 ? month + 12 : month) + 1);
+  }
+  unsigned char value_;
+};
+constexpr month operator+(const month &a, const months &n) noexcept {
+  month result = a;
+  result += n;
+  return result;
+}
+constexpr month operator-(const month &a, const months &n) noexcept {
+  month result = a;
+  result -= n;
+  return result;
+}
+constexpr days operator-(const day &a, const day &b) noexcept {
+  return days(static_cast<int>(unsigned(a)) - static_cast<int>(unsigned(b)));
+}
+constexpr months operator-(const month &a, const month &b) noexcept {
+  const int n = static_cast<int>(unsigned(a)) - static_cast<int>(unsigned(b));
+  return months(n < 0 ? n + 12 : n);
+}
+
+class year {
+public:
+  year() = default;
+  explicit constexpr year(int value) noexcept
+      : value_(static_cast<short>(value)) {}
+  explicit constexpr operator int() const noexcept { return value_; }
+  constexpr bool ok() const noexcept { return value_ != -32768; }
+  constexpr bool is_leap() const noexcept {
+    return value_ % 4 == 0 && (value_ % 100 != 0 || value_ % 400 == 0);
+  }
+  static constexpr year min() noexcept { return year(-32767); }
+  static constexpr year max() noexcept { return year(32767); }
+  constexpr year &operator++() noexcept { return *this += years(1); }
+  constexpr year &operator--() noexcept { return *this -= years(1); }
+  constexpr year &operator+=(const years &n) noexcept {
+    value_ = static_cast<short>(value_ + n.count());
+    return *this;
+  }
+  constexpr year &operator-=(const years &n) noexcept {
+    value_ = static_cast<short>(value_ - n.count());
+    return *this;
+  }
+  constexpr bool operator==(const year &other) const noexcept {
+    return value_ == other.value_;
+  }
+  constexpr strong_ordering operator<=>(const year &other) const noexcept {
+    return value_ <=> other.value_;
+  }
+
+private:
+  short value_;
+};
+constexpr year operator+(const year &a, const years &n) noexcept {
+  return year(static_cast<int>(int(a) + n.count()));
+}
+constexpr year operator-(const year &a, const years &n) noexcept {
+  return year(static_cast<int>(int(a) - n.count()));
+}
+constexpr years operator-(const year &a, const year &b) noexcept {
+  return years(int(a) - int(b));
+}
+
+class weekday {
+public:
+  weekday() = default;
+  explicit constexpr weekday(unsigned value) noexcept
+      : value_(static_cast<unsigned char>(value == 7 ? 0 : value)) {}
+  constexpr weekday(const sys_days &date) noexcept
+      : value_(__of(date.time_since_epoch().count())) {}
+  constexpr bool ok() const noexcept { return value_ <= 6; }
+  constexpr unsigned c_encoding() const noexcept { return value_; }
+  constexpr unsigned iso_encoding() const noexcept {
+    return value_ == 0 ? 7 : value_;
+  }
+  constexpr bool operator==(const weekday &other) const noexcept {
+    return value_ == other.value_;
+  }
+
+private:
+  static constexpr unsigned char __of(int64_t n) noexcept {
+    const int64_t day = (n + 4) % 7;
+    return static_cast<unsigned char>(day < 0 ? day + 7 : day);
+  }
+  unsigned char value_;
+};
+constexpr weekday operator+(const weekday &a, const days &n) noexcept {
+  const int64_t day = (static_cast<int64_t>(a.c_encoding()) + n.count()) % 7;
+  return weekday(static_cast<unsigned>(day < 0 ? day + 7 : day));
+}
+constexpr weekday operator-(const weekday &a, const days &n) noexcept {
+  return a + days(-n.count());
+}
+constexpr days operator-(const weekday &a, const weekday &b) noexcept {
+  return days((a.c_encoding() + 7 - b.c_encoding()) % 7);
+}
+
+struct last_spec {
+  explicit last_spec() = default;
+};
+inline constexpr last_spec last{};
+
+class year_month {
+public:
+  year_month() = default;
+  constexpr year_month(const chrono::year &y, const chrono::month &m) noexcept
+      : year_(y), month_(m) {}
+  constexpr chrono::year year() const noexcept { return year_; }
+  constexpr chrono::month month() const noexcept { return month_; }
+  constexpr bool ok() const noexcept { return year_.ok() && month_.ok(); }
+  constexpr bool operator==(const year_month &) const noexcept = default;
+
+private:
+  chrono::year year_;
+  chrono::month month_;
+};
+constexpr year_month operator+(const year_month &a, const months &n) noexcept {
+  const int64_t m = static_cast<int64_t>(unsigned(a.month())) - 1 + n.count();
+  const int64_t y = m >= 0 ? m / 12 : -((11 - m) / 12);
+  return year_month(year(static_cast<int>(int(a.year()) + y)),
+                    month(static_cast<unsigned>(m - y * 12 + 1)));
+}
+constexpr year_month operator-(const year_month &a, const months &n) noexcept {
+  return a + months(-n.count());
+}
+
+class year_month_day {
+public:
+  year_month_day() = default;
+  constexpr year_month_day(const chrono::year &y, const chrono::month &m,
+                           const chrono::day &d) noexcept
+      : year_(y), month_(m), day_(d) {}
+  constexpr year_month_day(const sys_days &date) noexcept
+      : year_month_day(__of(date.time_since_epoch().count())) {}
+  constexpr chrono::year year() const noexcept { return year_; }
+  constexpr chrono::month month() const noexcept { return month_; }
+  constexpr chrono::day day() const noexcept { return day_; }
+  constexpr bool ok() const noexcept {
+    return year_.ok() && month_.ok() && day_.ok() &&
+           unsigned(day_) <= __last(year_, month_);
+  }
+  constexpr operator sys_days() const noexcept {
+    const int64_t m = unsigned(month_);
+    const int64_t y = int64_t(int(year_)) - (m <= 2 ? 1 : 0);
+    const int64_t era = (y >= 0 ? y : y - 399) / 400;
+    const int64_t of_era = y - era * 400;
+    const int64_t of_year =
+        (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + unsigned(day_) - 1;
+    const int64_t n = of_era * 365 + of_era / 4 - of_era / 100 + of_year;
+    return sys_days(days(era * 146097 + n - 719468));
+  }
+  constexpr bool operator==(const year_month_day &) const noexcept = default;
+  constexpr strong_ordering
+  operator<=>(const year_month_day &other) const noexcept {
+    if (year_ != other.year_) {
+      return year_ <=> other.year_;
+    }
+    if (month_ != other.month_) {
+      return month_ <=> other.month_;
+    }
+    return day_ <=> other.day_;
+  }
+
+  static constexpr unsigned __last(const chrono::year &y,
+                                   const chrono::month &m) noexcept {
+    const unsigned n = unsigned(m);
+    if (n == 2) {
+      return y.is_leap() ? 29 : 28;
+    }
+    return n == 4 || n == 6 || n == 9 || n == 11 ? 30 : 31;
+  }
+
+private:
+  static constexpr year_month_day __of(int64_t n) noexcept {
+    n += 719468;
+    const int64_t era = (n >= 0 ? n : n - 146096) / 146097;
+    const int64_t of_era = n - era * 146097;
+    const int64_t y =
+        (of_era - of_era / 1460 + of_era / 36524 - of_era / 146096) / 365;
+    const int64_t of_year = of_era - (365 * y + y / 4 - y / 100);
+    const int64_t m = (5 * of_year + 2) / 153;
+    const int64_t d = of_year - (153 * m + 2) / 5 + 1;
+    return year_month_day(
+        chrono::year(static_cast<int>(y + era * 400 + (m >= 10 ? 1 : 0))),
+        chrono::month(static_cast<unsigned>(m < 10 ? m + 3 : m - 9)),
+        chrono::day(static_cast<unsigned>(d)));
+  }
+  chrono::year year_;
+  chrono::month month_;
+  chrono::day day_;
+};
+constexpr year_month_day operator+(const year_month_day &a,
+                                   const months &n) noexcept {
+  const year_month m = year_month(a.year(), a.month()) + n;
+  return year_month_day(m.year(), m.month(), a.day());
+}
+constexpr year_month_day operator+(const year_month_day &a,
+                                   const years &n) noexcept {
+  return year_month_day(a.year() + n, a.month(), a.day());
+}
+
+constexpr year_month operator/(const year &y, const month &m) noexcept {
+  return year_month(y, m);
+}
+constexpr year_month operator/(const year &y, int m) noexcept {
+  return year_month(y, month(static_cast<unsigned>(m)));
+}
+constexpr year_month_day operator/(const year_month &m, const day &d) noexcept {
+  return year_month_day(m.year(), m.month(), d);
+}
+constexpr year_month_day operator/(const year_month &m, int d) noexcept {
+  return year_month_day(m.year(), m.month(), day(static_cast<unsigned>(d)));
+}
+constexpr year_month_day operator/(const year_month &m, last_spec) noexcept {
+  return year_month_day(m.year(), m.month(),
+                        day(year_month_day::__last(m.year(), m.month())));
+}
+
+template <class Duration> class hh_mm_ss {
+public:
+  typedef typename common_type<Duration, chrono::seconds>::type precision;
+  constexpr explicit hh_mm_ss(Duration d)
+      : negative_(d < Duration::zero()),
+        hours_(chrono::duration_cast<chrono::hours>(chrono::abs(d))),
+        minutes_(
+            chrono::duration_cast<chrono::minutes>(chrono::abs(d) - hours_)),
+        seconds_(chrono::duration_cast<chrono::seconds>(chrono::abs(d) -
+                                                        hours_ - minutes_)),
+        subseconds_(chrono::abs(d) - hours_ - minutes_ - seconds_) {}
+  constexpr bool is_negative() const noexcept { return negative_; }
+  constexpr chrono::hours hours() const noexcept { return hours_; }
+  constexpr chrono::minutes minutes() const noexcept { return minutes_; }
+  constexpr chrono::seconds seconds() const noexcept { return seconds_; }
+  constexpr precision subseconds() const noexcept { return subseconds_; }
+
+private:
+  bool negative_;
+  chrono::hours hours_;
+  chrono::minutes minutes_;
+  chrono::seconds seconds_;
+  precision subseconds_;
+};
+
+inline constexpr month January{1};
+inline constexpr month February{2};
+inline constexpr month March{3};
+inline constexpr month April{4};
+inline constexpr month May{5};
+inline constexpr month June{6};
+inline constexpr month July{7};
+inline constexpr month August{8};
+inline constexpr month September{9};
+inline constexpr month October{10};
+inline constexpr month November{11};
+inline constexpr month December{12};
+inline constexpr weekday Sunday{0u};
+inline constexpr weekday Monday{1u};
+inline constexpr weekday Tuesday{2u};
+inline constexpr weekday Wednesday{3u};
+inline constexpr weekday Thursday{4u};
+inline constexpr weekday Friday{5u};
+inline constexpr weekday Saturday{6u};
+} // namespace chrono
+
+inline namespace literals {
+inline namespace chrono_literals {
+constexpr chrono::day operator""d(unsigned long long n) noexcept {
+  return chrono::day(static_cast<unsigned>(n));
+}
+constexpr chrono::year operator""y(unsigned long long n) noexcept {
+  return chrono::year(static_cast<int>(n));
+}
+} // namespace chrono_literals
+} // namespace literals
+#endif
+} // namespace std
+#endif

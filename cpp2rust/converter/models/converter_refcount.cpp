@@ -2831,9 +2831,12 @@ bool ConverterRefCount::ConvertCXXOperatorCallExpr(
     bool is_unboxed = IsUnboxedPlace(base);
     if ((isLValue() || isRValue()) && !is_inner_boxed &&
         (is_unboxed || IsElemOfBorrowedValue(expr))) {
-      // The index is a size_t, i.e., a usize.
       bool outer_borrows = borrows_;
-      auto str = std::format("{}[{}]", ToString(base), ConvertRValue(idx));
+      auto str =
+          std::format("{}[{}]", ToString(base),
+                      Mapper::Map(*this, idx->getType()) == "usize"
+                          ? ConvertRValue(idx)
+                          : std::format("({}) as usize", ConvertRValue(idx)));
       // A copied element is read in a block, which ends the borrow.
       if (!is_unboxed && isRValue() && TypeIsCopyable(expr->getType())) {
         borrows_ = outer_borrows;

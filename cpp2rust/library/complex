@@ -1,0 +1,329 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [complex.numbers].
+#ifndef CPP2RUST_LIBRARY_COMPLEX
+#define CPP2RUST_LIBRARY_COMPLEX
+
+#include <cmath>
+#include <ostream>
+#include <sstream>
+
+// Not a system header, even if one includes it.
+# 15 "complex"
+namespace std {
+template <class T> class complex {
+public:
+  typedef T value_type;
+
+  constexpr complex(const T &re = T(), const T &im = T()) : re_(re), im_(im) {}
+  template <class U>
+  constexpr complex(const complex<U> &other)
+      : re_(static_cast<T>(other.real())), im_(static_cast<T>(other.imag())) {}
+
+  constexpr T real() const { return re_; }
+  constexpr T imag() const { return im_; }
+  constexpr void real(T re) { re_ = re; }
+  constexpr void imag(T im) { im_ = im; }
+
+  constexpr complex &operator=(const T &value) {
+    re_ = value;
+    im_ = T();
+    return *this;
+  }
+  constexpr complex &operator+=(const T &value) {
+    re_ += value;
+    return *this;
+  }
+  constexpr complex &operator-=(const T &value) {
+    re_ -= value;
+    return *this;
+  }
+  constexpr complex &operator*=(const T &value) {
+    re_ *= value;
+    im_ *= value;
+    return *this;
+  }
+  constexpr complex &operator/=(const T &value) {
+    re_ /= value;
+    im_ /= value;
+    return *this;
+  }
+  template <class U> constexpr complex &operator=(const complex<U> &other) {
+    re_ = static_cast<T>(other.real());
+    im_ = static_cast<T>(other.imag());
+    return *this;
+  }
+  template <class U> constexpr complex &operator+=(const complex<U> &other) {
+    re_ += static_cast<T>(other.real());
+    im_ += static_cast<T>(other.imag());
+    return *this;
+  }
+  template <class U> constexpr complex &operator-=(const complex<U> &other) {
+    re_ -= static_cast<T>(other.real());
+    im_ -= static_cast<T>(other.imag());
+    return *this;
+  }
+  template <class U> constexpr complex &operator*=(const complex<U> &other) {
+    const T c = static_cast<T>(other.real());
+    const T d = static_cast<T>(other.imag());
+    const T re = re_ * c - im_ * d;
+    im_ = re_ * d + im_ * c;
+    re_ = re;
+    return *this;
+  }
+  // Scaled by the exponent of the divisor, like __divdc3.
+  template <class U> constexpr complex &operator/=(const complex<U> &other) {
+    T c = static_cast<T>(other.real());
+    T d = static_cast<T>(other.imag());
+    int scale = 0;
+    const T exponent = std::logb(std::fmax(std::fabs(c), std::fabs(d)));
+    if (std::isfinite(exponent)) {
+      scale = static_cast<int>(exponent);
+      c = std::scalbn(c, -scale);
+      d = std::scalbn(d, -scale);
+    }
+    const T norm = c * c + d * d;
+    const T re = std::scalbn((re_ * c + im_ * d) / norm, -scale);
+    im_ = std::scalbn((im_ * c - re_ * d) / norm, -scale);
+    re_ = re;
+    return *this;
+  }
+
+private:
+  T re_;
+  T im_;
+};
+
+template <class T> constexpr complex<T> operator+(const complex<T> &a) {
+  return a;
+}
+template <class T> constexpr complex<T> operator-(const complex<T> &a) {
+  return complex<T>(-a.real(), -a.imag());
+}
+template <class T>
+constexpr complex<T> operator+(const complex<T> &a, const complex<T> &b) {
+  complex<T> result = a;
+  result += b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator+(const complex<T> &a, const T &b) {
+  complex<T> result = a;
+  result += b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator+(const T &a, const complex<T> &b) {
+  complex<T> result(a);
+  result += b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator-(const complex<T> &a, const complex<T> &b) {
+  complex<T> result = a;
+  result -= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator-(const complex<T> &a, const T &b) {
+  complex<T> result = a;
+  result -= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator-(const T &a, const complex<T> &b) {
+  complex<T> result(a);
+  result -= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator*(const complex<T> &a, const complex<T> &b) {
+  complex<T> result = a;
+  result *= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator*(const complex<T> &a, const T &b) {
+  complex<T> result = a;
+  result *= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator*(const T &a, const complex<T> &b) {
+  complex<T> result(a);
+  result *= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator/(const complex<T> &a, const complex<T> &b) {
+  complex<T> result = a;
+  result /= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator/(const complex<T> &a, const T &b) {
+  complex<T> result = a;
+  result /= b;
+  return result;
+}
+template <class T>
+constexpr complex<T> operator/(const T &a, const complex<T> &b) {
+  complex<T> result(a);
+  result /= b;
+  return result;
+}
+template <class T>
+constexpr bool operator==(const complex<T> &a, const complex<T> &b) {
+  return a.real() == b.real() && a.imag() == b.imag();
+}
+template <class T> constexpr bool operator==(const complex<T> &a, const T &b) {
+  return a.real() == b && a.imag() == T();
+}
+#if __cplusplus < 202002L
+template <class T> constexpr bool operator==(const T &a, const complex<T> &b) {
+  return b == a;
+}
+template <class T>
+constexpr bool operator!=(const complex<T> &a, const complex<T> &b) {
+  return !(a == b);
+}
+template <class T> constexpr bool operator!=(const complex<T> &a, const T &b) {
+  return !(a == b);
+}
+template <class T> constexpr bool operator!=(const T &a, const complex<T> &b) {
+  return !(b == a);
+}
+#endif
+
+template <class T> ostream &operator<<(ostream &os, const complex<T> &value) {
+  ostringstream str;
+  str.flags(os.flags());
+  str.precision(os.precision());
+  str << '(' << value.real() << ',' << value.imag() << ')';
+  return os << str.str();
+}
+
+template <class T> constexpr T real(const complex<T> &value) {
+  return value.real();
+}
+template <class T> constexpr T imag(const complex<T> &value) {
+  return value.imag();
+}
+template <class T> T abs(const complex<T> &value) {
+  return std::hypot(value.real(), value.imag());
+}
+template <class T> T arg(const complex<T> &value) {
+  return std::atan2(value.imag(), value.real());
+}
+template <class T> constexpr T norm(const complex<T> &value) {
+  return value.real() * value.real() + value.imag() * value.imag();
+}
+template <class T> constexpr complex<T> conj(const complex<T> &value) {
+  return complex<T>(value.real(), -value.imag());
+}
+template <class T> complex<T> polar(const T &rho, const T &theta = T()) {
+  return complex<T>(rho * std::cos(theta), rho * std::sin(theta));
+}
+template <class T> complex<T> exp(const complex<T> &value) {
+  return std::polar<T>(std::exp(value.real()), value.imag());
+}
+template <class T> complex<T> log(const complex<T> &value) {
+  return complex<T>(std::log(std::abs(value)), std::arg(value));
+}
+template <class T> complex<T> log10(const complex<T> &value) {
+  return std::log(value) / std::log(T(10));
+}
+template <class T> complex<T> sqrt(const complex<T> &value) {
+  const T x = value.real();
+  const T y = value.imag();
+  if (x == T()) {
+    const T t = std::sqrt(std::fabs(y) / 2);
+    return complex<T>(t, y < T() ? -t : t);
+  }
+  const T t = std::sqrt(2 * (std::abs(value) + std::fabs(x)));
+  const T u = t / 2;
+  if (x > T()) {
+    return complex<T>(u, y / t);
+  }
+  return complex<T>(std::fabs(y) / t, y < T() ? -u : u);
+}
+template <class T> complex<T> sinh(const complex<T> &value) {
+  const T x = value.real();
+  const T y = value.imag();
+  return complex<T>(std::sinh(x) * std::cos(y), std::cosh(x) * std::sin(y));
+}
+template <class T> complex<T> cosh(const complex<T> &value) {
+  const T x = value.real();
+  const T y = value.imag();
+  return complex<T>(std::cosh(x) * std::cos(y), std::sinh(x) * std::sin(y));
+}
+template <class T> complex<T> tanh(const complex<T> &value) {
+  return std::sinh(value) / std::cosh(value);
+}
+template <class T> complex<T> sin(const complex<T> &value) {
+  const T x = value.real();
+  const T y = value.imag();
+  return complex<T>(std::sin(x) * std::cosh(y), std::cos(x) * std::sinh(y));
+}
+template <class T> complex<T> cos(const complex<T> &value) {
+  const T x = value.real();
+  const T y = value.imag();
+  return complex<T>(std::cos(x) * std::cosh(y), -std::sin(x) * std::sinh(y));
+}
+template <class T> complex<T> tan(const complex<T> &value) {
+  return std::sin(value) / std::cos(value);
+}
+template <class T> complex<T> pow(const complex<T> &x, const complex<T> &y) {
+  if (x == T()) {
+    return y == T() ? complex<T>(T(1)) : complex<T>();
+  }
+  return std::exp(y * std::log(x));
+}
+template <class T, class U,
+          class = typename enable_if<is_arithmetic<U>::value>::type>
+complex<T> pow(const complex<T> &x, const U &y) {
+  if (x == T()) {
+    return y == U() ? complex<T>(T(1)) : complex<T>();
+  }
+  if (x.imag() == T() && x.real() > T()) {
+    return complex<T>(std::pow(x.real(), static_cast<T>(y)));
+  }
+  const complex<T> t = std::log(x);
+  return std::polar<T>(std::exp(static_cast<T>(y) * t.real()),
+                       static_cast<T>(y) * t.imag());
+}
+template <class T> complex<T> pow(const T &x, const complex<T> &y) {
+  if (x > T()) {
+    return std::polar<T>(std::pow(x, y.real()), y.imag() * std::log(x));
+  }
+  return std::pow(complex<T>(x), y);
+}
+
+#if __cplusplus >= 201402L
+inline namespace literals {
+inline namespace complex_literals {
+constexpr complex<float> operator""if(long double value) {
+  return complex<float>(0.0F, static_cast<float>(value));
+}
+constexpr complex<float> operator""if(unsigned long long value) {
+  return complex<float>(0.0F, static_cast<float>(value));
+}
+constexpr complex<double> operator""i(long double value) {
+  return complex<double>(0.0, static_cast<double>(value));
+}
+constexpr complex<double> operator""i(unsigned long long value) {
+  return complex<double>(0.0, static_cast<double>(value));
+}
+constexpr complex<long double> operator""il(long double value) {
+  return complex<long double>(0.0L, value);
+}
+constexpr complex<long double> operator""il(unsigned long long value) {
+  return complex<long double>(0.0L, static_cast<long double>(value));
+}
+} // namespace complex_literals
+} // namespace literals
+#endif
+} // namespace std
+#endif

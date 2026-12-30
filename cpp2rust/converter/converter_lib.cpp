@@ -921,28 +921,43 @@ bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
   return decl && IsUserDefinedDecl(decl);
 }
 
-std::optional<llvm::APSInt> GetLibraryConstant(clang::ASTContext &ctx,
-                                               const clang::Expr *expr) {
-  auto *ref = expr->IgnoreParens();
+std::optional<clang::APValue> GetLibraryConstant(clang::ASTContext &ctx,
+                                                 const clang::Expr *expr) {
+  auto is_constant = [](const clang::APValue &value) {
+    return value.isInt() || value.isFloat();
+  };
+  expr = expr->IgnoreParens();
+  if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+    auto *callee = call->getDirectCallee();
+    clang::Expr::EvalResult result;
+    if (!callee || !callee->isConstexpr() || callee->getNumParams() != 0 ||
+        !(callee->isStatic() || !callee->isCXXClassMember()) ||
+        IsUserDefinedDecl(callee) || !callee->getReturnType()->isScalarType() ||
+        Mapper::Contains(ctx, call) || !call->EvaluateAsRValue(result, ctx) ||
+        result.HasSideEffects || !is_constant(result.Val)) {
+      return std::nullopt;
+    }
+    return result.Val;
+  }
   const clang::ValueDecl *decl = nullptr;
-  if (auto *decl_ref = llvm::dyn_cast<clang::DeclRefExpr>(ref)) {
+  if (auto *decl_ref = llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
     decl = decl_ref->getDecl();
-  } else if (auto *member = llvm::dyn_cast<clang::MemberExpr>(ref);
+  } else if (auto *member = llvm::dyn_cast<clang::MemberExpr>(expr);
              member && !member->getBase()->HasSideEffects(ctx)) {
     decl = member->getMemberDecl();
   }
   auto *var = llvm::dyn_cast_or_null<clang::VarDecl>(decl);
   if (!var || !var->isFileVarDecl() || var->isExternC() ||
-      !var->getType()->isIntegralOrEnumerationType() ||
+      !var->getType()->isArithmeticType() ||
       (IsUserDefinedDecl(var) && !IsInLibraryHeader(var)) ||
-      Mapper::Contains(ctx, ref) || !var->isUsableInConstantExpressions(ctx)) {
+      Mapper::Contains(ctx, expr) || !var->isUsableInConstantExpressions(ctx)) {
     return std::nullopt;
   }
   auto *value = var->evaluateValue();
-  if (!value || !value->isInt()) {
+  if (!value || !is_constant(*value)) {
     return std::nullopt;
   }
-  return value->getInt();
+  return *value;
 }
 
 const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {

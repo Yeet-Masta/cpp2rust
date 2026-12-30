@@ -1,0 +1,322 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [template.bitset].
+#ifndef CPP2RUST_LIBRARY_BITSET
+#define CPP2RUST_LIBRARY_BITSET
+
+#include <bits/functional_hash.h>
+#include <iosfwd>
+#include <istream>
+#include <ostream>
+#include <stdexcept>
+#include <string>
+
+// Not a system header, even if one includes it.
+# 18 "bitset"
+namespace std {
+template <size_t N> class bitset {
+  // An array has at least one element.
+  static constexpr size_t kWords = N == 0 ? 1 : (N + 63) / 64;
+
+public:
+  class reference {
+  public:
+    reference &operator=(bool value) noexcept {
+      set_->__assign(pos_, value);
+      return *this;
+    }
+    reference &operator=(const reference &other) noexcept {
+      set_->__assign(pos_, static_cast<bool>(other));
+      return *this;
+    }
+    reference(const reference &) = default;
+    operator bool() const noexcept { return set_->__get(pos_); }
+    bool operator~() const noexcept { return !set_->__get(pos_); }
+    reference &flip() noexcept {
+      set_->__assign(pos_, !set_->__get(pos_));
+      return *this;
+    }
+
+  private:
+    friend class bitset;
+    reference(bitset *set, size_t pos) noexcept : set_(set), pos_(pos) {}
+    bitset *set_;
+    size_t pos_;
+  };
+
+  constexpr bitset() noexcept : words_{} {}
+  constexpr bitset(unsigned long long value) noexcept
+      : words_{N < 64 ? value & ((1ull << (N % 64)) - 1) : value} {}
+  explicit bitset(const string &str, size_t pos = 0, size_t n = string::npos,
+                  char zero = '0', char one = '1')
+      : words_{} {
+    if (pos > str.size()) {
+      __throw_out_of_range("bitset::bitset: __position > this->size()");
+    }
+    size_t rest = str.size() - pos;
+    __set(str.data() + pos, n < rest ? n : rest, zero, one);
+  }
+  explicit bitset(const char *str, size_t n = string::npos, char zero = '0',
+                  char one = '1')
+      : words_{} {
+    size_t size = 0;
+    while (size < n && (n != string::npos || str[size] != 0)) {
+      ++size;
+    }
+    __set(str, size, zero, one);
+  }
+
+  bitset &operator&=(const bitset &other) noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] &= other.words_[i];
+    }
+    return *this;
+  }
+  bitset &operator|=(const bitset &other) noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] |= other.words_[i];
+    }
+    return *this;
+  }
+  bitset &operator^=(const bitset &other) noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] ^= other.words_[i];
+    }
+    return *this;
+  }
+  bitset &operator<<=(size_t n) noexcept {
+    if (n >= N) {
+      return reset();
+    }
+    size_t words = n / 64;
+    size_t bits = n % 64;
+    for (size_t i = kWords; i-- > 0;) {
+      unsigned long long word = i >= words ? words_[i - words] << bits : 0;
+      if (bits != 0 && i > words) {
+        word |= words_[i - words - 1] >> (64 - bits);
+      }
+      words_[i] = word;
+    }
+    __trim();
+    return *this;
+  }
+  bitset &operator>>=(size_t n) noexcept {
+    if (n >= N) {
+      return reset();
+    }
+    size_t words = n / 64;
+    size_t bits = n % 64;
+    for (size_t i = 0; i < kWords; ++i) {
+      unsigned long long word =
+          i + words < kWords ? words_[i + words] >> bits : 0;
+      if (bits != 0 && i + words + 1 < kWords) {
+        word |= words_[i + words + 1] << (64 - bits);
+      }
+      words_[i] = word;
+    }
+    return *this;
+  }
+  bitset operator<<(size_t n) const noexcept {
+    bitset result = *this;
+    result <<= n;
+    return result;
+  }
+  bitset operator>>(size_t n) const noexcept {
+    bitset result = *this;
+    result >>= n;
+    return result;
+  }
+  bitset operator~() const noexcept {
+    bitset result = *this;
+    result.flip();
+    return result;
+  }
+
+  bitset &set() noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] = ~0ull;
+    }
+    __trim();
+    return *this;
+  }
+  bitset &set(size_t pos, bool value = true) {
+    __check(pos, "bitset::set: __position (which is ");
+    __assign(pos, value);
+    return *this;
+  }
+  bitset &reset() noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] = 0;
+    }
+    return *this;
+  }
+  bitset &reset(size_t pos) {
+    __check(pos, "bitset::reset: __position (which is ");
+    __assign(pos, false);
+    return *this;
+  }
+  bitset &flip() noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      words_[i] = ~words_[i];
+    }
+    __trim();
+    return *this;
+  }
+  bitset &flip(size_t pos) {
+    __check(pos, "bitset::flip: __position (which is ");
+    __assign(pos, !__get(pos));
+    return *this;
+  }
+
+  constexpr bool operator[](size_t pos) const { return __get(pos); }
+  reference operator[](size_t pos) { return reference(this, pos); }
+  bool test(size_t pos) const {
+    __check(pos, "bitset::test: __position (which is ");
+    return __get(pos);
+  }
+  size_t count() const noexcept {
+    size_t count = 0;
+    for (size_t i = 0; i < kWords; ++i) {
+      count += __builtin_popcountll(words_[i]);
+    }
+    return count;
+  }
+  constexpr size_t size() const noexcept { return N; }
+  bool any() const noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      if (words_[i] != 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+  bool none() const noexcept { return !any(); }
+  bool all() const noexcept { return count() == N; }
+
+  bool operator==(const bitset &other) const noexcept {
+    for (size_t i = 0; i < kWords; ++i) {
+      if (words_[i] != other.words_[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+#if __cplusplus < 202002L
+  bool operator!=(const bitset &other) const noexcept {
+    return !(*this == other);
+  }
+#endif
+
+  constexpr unsigned long long to_ullong() const {
+    for (size_t i = 1; i < kWords; ++i) {
+      if (words_[i] != 0) {
+        __throw_overflow_error("_Base_bitset::_M_do_to_ullong");
+      }
+    }
+    return words_[0];
+  }
+  constexpr unsigned long to_ulong() const {
+    for (size_t i = 1; i < kWords; ++i) {
+      if (words_[i] != 0) {
+        __throw_overflow_error("_Base_bitset::_M_do_to_ulong");
+      }
+    }
+    return words_[0];
+  }
+  string to_string(char zero = '0', char one = '1') const {
+    string str(N, zero);
+    for (size_t i = 0; i < N; ++i) {
+      if (__get(i)) {
+        str[N - 1 - i] = one;
+      }
+    }
+    return str;
+  }
+
+  constexpr bool __get(size_t pos) const noexcept {
+    return (words_[pos / 64] >> (pos % 64) & 1) != 0;
+  }
+  void __assign(size_t pos, bool value) noexcept {
+    unsigned long long mask = 1ull << (pos % 64);
+    if (value) {
+      words_[pos / 64] |= mask;
+    } else {
+      words_[pos / 64] &= ~mask;
+    }
+  }
+  size_t __hash() const noexcept {
+    size_t hash = 14695981039346656037u;
+    for (size_t i = 0; i < kWords; ++i) {
+      hash = (hash ^ words_[i]) * 1099511628211u;
+    }
+    return hash;
+  }
+
+private:
+  void __trim() noexcept {
+    if (N % 64 != 0) {
+      words_[kWords - 1] &= (1ull << (N % 64)) - 1;
+    } else if (N == 0) {
+      words_[0] = 0;
+    }
+  }
+  void __check(size_t pos, const char *what) const {
+    if (pos >= N) {
+      string message = what;
+      message += std::to_string(pos);
+      message += ") >= _Nb (which is ";
+      message += std::to_string(N);
+      message += ")";
+      __throw_out_of_range(message.c_str());
+    }
+  }
+  void __set(const char *str, size_t size, char zero, char one) {
+    size_t used = size < N ? size : N;
+    for (size_t i = 0; i < size; ++i) {
+      if (str[i] == one) {
+        if (i < used) {
+          __assign(used - 1 - i, true);
+        }
+      } else if (str[i] != zero) {
+        __throw_invalid_argument("bitset::_M_copy_from_ptr");
+      }
+    }
+  }
+
+  unsigned long long words_[kWords];
+};
+
+template <size_t N>
+bitset<N> operator&(const bitset<N> &a, const bitset<N> &b) noexcept {
+  bitset<N> result = a;
+  result &= b;
+  return result;
+}
+template <size_t N>
+bitset<N> operator|(const bitset<N> &a, const bitset<N> &b) noexcept {
+  bitset<N> result = a;
+  result |= b;
+  return result;
+}
+template <size_t N>
+bitset<N> operator^(const bitset<N> &a, const bitset<N> &b) noexcept {
+  bitset<N> result = a;
+  result ^= b;
+  return result;
+}
+
+template <size_t N> ostream &operator<<(ostream &os, const bitset<N> &set) {
+  return os << set.to_string();
+}
+
+template <size_t N> struct hash<bitset<N>> {
+  typedef size_t result_type;
+  typedef bitset<N> argument_type;
+  size_t operator()(const bitset<N> &set) const noexcept {
+    return set.__hash();
+  }
+};
+} // namespace std
+#endif

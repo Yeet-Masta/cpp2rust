@@ -154,10 +154,11 @@ bool IsLibraryOnlySpecialization(
 
 bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl);
 
-// The value of a constant of the library, such as a static member of a class,
-// if expr is one that has no translation rule.
-std::optional<llvm::APSInt> GetLibraryConstant(clang::ASTContext &ctx,
-                                               const clang::Expr *expr);
+// The value of a constant of the library, such as a static member of a class or
+// a call of a constexpr function like std::numeric_limits<T>::epsilon(), if
+// expr is one that has no translation rule.
+std::optional<clang::APValue> GetLibraryConstant(clang::ASTContext &ctx,
+                                                 const clang::Expr *expr);
 
 bool ExprHasUserDefinedDecl(const clang::Expr *expr);
 

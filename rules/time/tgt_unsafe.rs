@@ -72,3 +72,7 @@ fn f10() -> libc::clockid_t {
 fn f11() -> libc::clockid_t {
     libc::CLOCK_MONOTONIC_RAW
 }
+
+unsafe fn f20(a0: *const ::libc::timespec, a1: *mut ::libc::timespec) -> i32 {
+    libc::nanosleep(a0, a1)
+}

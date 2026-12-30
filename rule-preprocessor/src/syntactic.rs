@@ -907,15 +907,19 @@ impl<'a> FnIrBuilder<'a> {
                                 Some(Access::Borrow)
                             }
                         },
-                        ast::MethodCallExpr(call) => {
-                            if let Some(receiver) = call.receiver() &&
-                                !receiver
+                        // What is done with the result of a call, or with an
+                        // element, isn't done with an argument or an index.
+                        ast::ArgList(_) => Some(Access::Unknown),
+                        ast::IndexExpr(expr) => {
+                            let is_index = expr.index().is_some_and(|index| {
+                                index
                                     .syntax()
                                     .text_range()
                                     .contains_range(name_ref.syntax().text_range())
-                                {
-                                    return None;
-                                }
+                            });
+                            is_index.then_some(Access::Unknown)
+                        },
+                        ast::MethodCallExpr(_) => {
                             // Every Ptr method takes &self.
                             Some(if is_ptr { Access::Borrow } else { Access::Unknown })
                         },

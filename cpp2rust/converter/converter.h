@@ -623,6 +623,8 @@ public:
 
   // Converts the calls that are converted to something other than a call,
   // and returns whether expr is one.
+  void EmitConstant(const clang::APValue &value, clang::QualType type);
+
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
   bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;

@@ -1526,3 +1526,37 @@ typename std::common_type<M, N>::type lcm(M m, N n) {
   T b = n < 0 ? -static_cast<T>(n) : static_cast<T>(n);
   return a / cpp2rust_library::gcd(a, b) * b;
 }
+
+// Swaps the elements of libstdc++, for the numbers of g.
+template <class Iterator, class Generator>
+void shuffle(Iterator first, Iterator last, Generator &&g) {
+  typedef typename std::remove_reference<Generator>::type G;
+  typedef typename std::common_type<typename G::result_type, std::size_t>::type
+      Uint;
+  if (first == last) {
+    return;
+  }
+  const Uint size = static_cast<Uint>(last - first);
+  const Uint generated =
+      static_cast<Uint>(G::max()) - static_cast<Uint>(G::min());
+  Uint i = 1;
+  if (generated / size >= size) {
+    if (size % 2 == 0) {
+      const Uint j = std::__random_up_to<Uint>(g, 1);
+      std::iter_swap(first + i, first + j);
+      ++i;
+    }
+    // Two numbers are made of a generated one.
+    while (i < size) {
+      const Uint x = std::__random_up_to<Uint>(g, (i + 1) * (i + 2) - 1);
+      std::iter_swap(first + i, first + x / (i + 2));
+      ++i;
+      std::iter_swap(first + i, first + x % (i + 1));
+      ++i;
+    }
+    return;
+  }
+  for (; i < size; ++i) {
+    std::iter_swap(first + i, first + std::__random_up_to<Uint>(g, i));
+  }
+}

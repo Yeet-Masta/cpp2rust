@@ -1307,6 +1307,18 @@ impl std_bad_alloc {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
+pub struct std_hash_int_ {}
+impl std_hash_int_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
+        let this = this.const_cast();
+        return (value as usize);
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
 pub struct std_equal_to_int_ {}
 impl std_equal_to_int_ {
     pub fn operator_call(
@@ -1323,13 +1335,634 @@ impl std_equal_to_int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_hash_int_ {}
-impl std_hash_int_ {
-    pub fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_logic_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_logic_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
+        __cast: |__this, __type| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_logic_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std_exception> for std_logic_error {
+    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_logic_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_logic_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_logic_error {
+    fn delete_virtual(__p: Ptr<std_logic_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (value as usize);
+        return (field_ref!(this, __what).decay());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_invalid_argument {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_logic_error,
+}
+impl std_invalid_argument {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_invalid_argument>(c"St16invalid_argument"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_invalid_argument>(offset_of_field!(
+                    std_invalid_argument,
+                    __base
+                ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_invalid_argument>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+                        .clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_invalid_argument>(offset_of_field!(
+                    std_invalid_argument,
+                    __base
+                ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+}
+impl Upcast<std_logic_error> for std_invalid_argument {
+    fn upcast(__p: Ptr<std_invalid_argument>) -> Ptr<std_logic_error> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_invalid_argument> for std_logic_error {
+    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_invalid_argument> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_invalid_argument>(offset_of_field!(std_invalid_argument, __base))
+        })
+    }
+}
+impl Upcast<std_exception> for std_invalid_argument {
+    fn upcast(__p: Ptr<std_invalid_argument>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std_invalid_argument> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_invalid_argument> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_invalid_argument>(offset_of_field!(std_invalid_argument, __base))
+        })
+    }
+}
+impl Polymorphic for std_invalid_argument {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_invalid_argument>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_invalid_argument {
+    fn delete_virtual(__p: Ptr<std_invalid_argument>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_invalid_argument {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_invalid_argument>>) {
+        let _a0 = _a0.const_cast();
+        std_logic_error::constructor_4(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_invalid_argument>) {
+        let _a0 = _a0.as_pointer();
+        std_logic_error::constructor_5(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_length_error {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_logic_error,
+}
+impl std_length_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_length_error>(c"St12length_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_length_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+                        .clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+}
+impl Upcast<std_logic_error> for std_length_error {
+    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_logic_error> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_length_error> for std_logic_error {
+    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_length_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
+        })
+    }
+}
+impl Upcast<std_exception> for std_length_error {
+    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std_length_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_length_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_length_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_length_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_length_error {
+    fn delete_virtual(__p: Ptr<std_length_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_length_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
+        let _a0 = _a0.const_cast();
+        std_logic_error::constructor_4(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
+        let _a0 = _a0.as_pointer();
+        std_logic_error::constructor_5(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_out_of_range {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_logic_error,
+}
+impl std_out_of_range {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_out_of_range>(c"St12out_of_range"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_out_of_range>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+                        .clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+}
+impl Upcast<std_logic_error> for std_out_of_range {
+    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_logic_error> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_out_of_range> for std_logic_error {
+    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_out_of_range> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
+        })
+    }
+}
+impl Upcast<std_exception> for std_out_of_range {
+    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+    }
+}
+impl Downcast<std_out_of_range> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_out_of_range> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
+        })
+    }
+}
+impl Polymorphic for std_out_of_range {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_out_of_range>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_out_of_range {
+    fn delete_virtual(__p: Ptr<std_out_of_range>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_out_of_range {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
+        let _a0 = _a0.const_cast();
+        std_logic_error::constructor_4(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
+        let _a0 = _a0.as_pointer();
+        std_logic_error::constructor_5(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
 #[derive(TypeTraits)]
@@ -2353,639 +2986,6 @@ impl Default for std_optional_int_ {
                 value_: Ptr::<i32>::null(),
             }
         }
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_logic_error {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-    #[offset(8)]
-    #[byte_size(32)]
-    __what: Vec<i8>,
-}
-impl std_logic_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
-        __cast: |__this, __type| {
-            let __p =
-                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_logic_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p =
-                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_logic_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_logic_error>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_logic_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_logic_error {
-    fn delete_virtual(__p: Ptr<std_logic_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_logic_error {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write((*what.upgrade().deref()).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write({
-            let mut __bytes = (what).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
-        field!(this, __what)
-            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_invalid_argument {
-    #[offset(0)]
-    #[byte_size(40)]
-    pub __base: std_logic_error,
-}
-impl std_invalid_argument {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_invalid_argument>(c"St16invalid_argument"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_invalid_argument>(offset_of_field!(
-                    std_invalid_argument,
-                    __base
-                ));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_invalid_argument>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_logic_error>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_invalid_argument>(offset_of_field!(
-                    std_invalid_argument,
-                    __base
-                ));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_logic_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
-            ))
-        },
-    };
-}
-impl Upcast<std_logic_error> for std_invalid_argument {
-    fn upcast(__p: Ptr<std_invalid_argument>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_invalid_argument> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_invalid_argument> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_invalid_argument>(offset_of_field!(std_invalid_argument, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_invalid_argument {
-    fn upcast(__p: Ptr<std_invalid_argument>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_invalid_argument> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_invalid_argument> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_invalid_argument>(offset_of_field!(std_invalid_argument, __base))
-        })
-    }
-}
-impl Polymorphic for std_invalid_argument {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_invalid_argument>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_invalid_argument {
-    fn delete_virtual(__p: Ptr<std_invalid_argument>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_invalid_argument {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_invalid_argument>>) {
-        let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_invalid_argument>) {
-        let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
-            field_ptr!(this, __base),
-            RvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_invalid_argument::__VTABLE_0));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_length_error {
-    #[offset(0)]
-    #[byte_size(40)]
-    pub __base: std_logic_error,
-}
-impl std_length_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_length_error>(c"St12length_error"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_length_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_logic_error>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_logic_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
-            ))
-        },
-    };
-}
-impl Upcast<std_logic_error> for std_length_error {
-    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_length_error> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_length_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_length_error {
-    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_length_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_length_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_length_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_length_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_length_error {
-    fn delete_virtual(__p: Ptr<std_length_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_length_error {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_length_error::__VTABLE_0));
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_length_error::__VTABLE_0));
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
-        let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_length_error::__VTABLE_0));
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
-        let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
-            field_ptr!(this, __base),
-            RvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_length_error::__VTABLE_0));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_out_of_range {
-    #[offset(0)]
-    #[byte_size(40)]
-    pub __base: std_logic_error,
-}
-impl std_out_of_range {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_out_of_range>(c"St12out_of_range"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_out_of_range>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_logic_error>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        what: |__this| {
-            std_logic_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
-            ))
-        },
-    };
-}
-impl Upcast<std_logic_error> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Polymorphic for std_out_of_range {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_out_of_range>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_out_of_range {
-    fn delete_virtual(__p: Ptr<std_out_of_range>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_out_of_range {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
-        let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
-        let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
-            field_ptr!(this, __base),
-            RvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(field!(this, __base), __base), __vptr)
-            .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
 #[derive(TypeTraits)]

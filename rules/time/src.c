@@ -66,3 +66,7 @@ clockid_t f10(void) { return CLOCK_MONOTONIC; }
 #ifdef __linux__
 clockid_t f11(void) { return CLOCK_MONOTONIC_RAW; }
 #endif
+
+int f20(const struct timespec *req, struct timespec *rem) {
+  return nanosleep(req, rem);
+}

@@ -2824,9 +2824,34 @@ bool Converter::CallReturnsReferenceMarker(const clang::CallExpr *expr) const {
          IsReferenceToObject(GetReturnTypeOfFunction(expr));
 }
 
+// Emits a constant that has no translation, like std::is_same<T, U>::value.
+void Converter::EmitConstant(const clang::APValue &value,
+                             clang::QualType type) {
+  if (type->isBooleanType()) {
+    return EmitBoolLiteral(!value.getInt().isZero());
+  }
+  type = type.getUnqualifiedType();
+  auto name = GetUnboxedTypeAsString(type);
+  if (value.isInt()) {
+    return EmitFresh(
+        std::format("({} as {})", llvm::toString(value.getInt(), 10), name));
+  }
+  const auto &number = value.getFloat();
+  if (number.isFinite()) {
+    return EmitFresh(
+        std::format("({} as {})", std::string(GetNumAsString(number)), name));
+  }
+  EmitFresh(std::format("({}{}::{})", number.isNegative() ? "-" : "", name,
+                        number.isNaN() ? "NAN" : "INFINITY"));
+}
+
 bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   if (IsConstantEvaluatedQuery(expr)) {
     EmitBoolLiteral(constant_evaluated_);
+    return true;
+  }
+  if (auto value = GetLibraryConstant(ctx_, expr)) {
+    EmitConstant(*value, expr->getType());
     return true;
   }
 
@@ -3849,14 +3874,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   case clang::CastKind::CK_LValueToRValue: {
     PushExprKind push(*this, ExprKind::RValue);
     if (auto value = GetLibraryConstant(ctx_, sub_expr)) {
-      // Such as std::is_same<T, U>::value, which has no translation.
-      if (type->isBooleanType()) {
-        EmitFresh(value->isZero() ? keyword::kFalse : keyword::kTrue);
-      } else {
-        EmitFresh(
-            std::format("({} as {})", std::string(GetNumAsString(*value)),
-                        GetUnboxedTypeAsString(type.getUnqualifiedType())));
-      }
+      EmitConstant(*value, type);
       break;
     }
     Convert(sub_expr);
@@ -8155,7 +8173,9 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.access == TranslationRule::Access::kTake) {
     if (clang::isa<clang::MaterializeTemporaryExpr>(arg) ||
         arg->getType().isTriviallyCopyableType(ctx_)) {
-      return ConvertFreshRValue(arg);
+      return ConvertFreshRValue(arg, arg->getType()->isIntegerType()
+                                         ? ph_ctx.implicit_convert_to
+                                         : std::nullopt);
     }
     return ConvertTake(arg);
   }

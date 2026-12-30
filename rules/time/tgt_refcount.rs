@@ -31,8 +31,8 @@ fn f1(a0: Ptr<::libc::time_t>) -> ::libc::time_t {
     }
 }
 
-fn f2(a0: nix::time::ClockId, a1: Ptr<Timespec>) -> i32 {
-    match nix::time::clock_gettime(a0) {
+fn f2(a0: i32, a1: Ptr<Timespec>) -> i32 {
+    match nix::time::clock_gettime(nix::time::ClockId::from_raw(a0)) {
         Ok(__ts) => {
             a1.with_mut(|__t| {
                 __t.tv_sec = __ts.tv_sec() as i64;
@@ -169,15 +169,13 @@ fn f8(a0: Ptr<Timeval>, a1: AnyPtr) -> i32 {
     }
 }
 
-fn f9() -> nix::time::ClockId {
-    nix::time::ClockId::CLOCK_REALTIME
-}
-
-fn f10() -> nix::time::ClockId {
-    nix::time::ClockId::CLOCK_MONOTONIC
-}
-
-#[cfg(target_os = "linux")]
-fn f11() -> nix::time::ClockId {
-    nix::time::ClockId::CLOCK_MONOTONIC_RAW
+fn f20(a0: Ptr<Timespec>, a1: Ptr<Timespec>) -> i32 {
+    let __time = a0.with(|__t| (__t.tv_sec, __t.tv_nsec));
+    if __time.0 < 0 || !(0..1_000_000_000).contains(&__time.1) {
+        libcc2rs::cpp2rust_errno().write(libc::EINVAL);
+        -1
+    } else {
+        std::thread::sleep(std::time::Duration::new(__time.0 as u64, __time.1 as u32));
+        0
+    }
 }

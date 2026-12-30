@@ -764,7 +764,7 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
             }
             rustc_hir::ExprKind::Index(base, idx, _) => {
                 self.visit_expr_as_index_base(base, context);
-                self.visit_expr(idx, context);
+                self.visit_expr(idx, Access::Borrow);
             }
             rustc_hir::ExprKind::Binary(_, a, b) => {
                 self.visit_expr(a, context);

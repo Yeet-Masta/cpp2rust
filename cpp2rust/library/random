@@ -1,0 +1,1490 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [rand]. The engines and most distributions generate the numbers of
+// libstdc++. Streams of engines and distributions are missing.
+#ifndef CPP2RUST_LIBRARY_RANDOM
+#define CPP2RUST_LIBRARY_RANDOM
+
+#if __cplusplus >= 201103L
+#include <bits/uniform_int_dist.h>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <initializer_list>
+#include <limits>
+#include <string>
+#include <type_traits>
+#include <vector>
+
+// Not a system header, even if one includes it.
+# 23 "random"
+namespace std {
+// [rand.util.seedseq]
+class seed_seq {
+public:
+  typedef uint_least32_t result_type;
+
+  seed_seq() noexcept {}
+  template <class T, class = __enable_if_t<is_integral<T>::value>>
+  seed_seq(initializer_list<T> values)
+      : seed_seq(values.begin(), values.end()) {}
+  template <class Iterator> seed_seq(Iterator first, Iterator last) {
+    for (; first != last; ++first) {
+      values_.push_back(static_cast<uint_least32_t>(*first));
+    }
+  }
+  seed_seq(const seed_seq &) = delete;
+  seed_seq &operator=(const seed_seq &) = delete;
+
+  size_t size() const noexcept { return values_.size(); }
+  template <class Iterator> void param(Iterator to) const {
+    for (size_t i = 0; i < values_.size(); ++i) {
+      *to = values_[i];
+      ++to;
+    }
+  }
+  template <class Iterator> void generate(Iterator first, Iterator last) {
+    if (first == last) {
+      return;
+    }
+    const size_t n = static_cast<size_t>(last - first);
+    const size_t s = values_.size();
+    vector<uint32_t> x(n, 0x8b8b8b8bu);
+    const size_t t = n >= 623  ? 11
+                     : n >= 68 ? 7
+                     : n >= 39 ? 5
+                     : n >= 7  ? 3
+                               : (n - 1) / 2;
+    const size_t p = (n - t) / 2;
+    const size_t q = p + t;
+    const size_t m = s + 1 > n ? s + 1 : n;
+    for (size_t k = 0; k < m; ++k) {
+      const uint32_t old = x[k % n] ^ x[(k + p) % n] ^ x[(k + n - 1) % n];
+      const uint32_t r1 = 1664525u * (old ^ (old >> 27));
+      uint32_t r2 = r1 + static_cast<uint32_t>(k % n);
+      if (k == 0) {
+        r2 = r1 + static_cast<uint32_t>(s);
+      } else if (k <= s) {
+        r2 += values_[k - 1];
+      }
+      x[(k + p) % n] += r1;
+      x[(k + q) % n] += r2;
+      x[k % n] = r2;
+    }
+    for (size_t k = m; k < m + n; ++k) {
+      const uint32_t old = x[k % n] + x[(k + p) % n] + x[(k + n - 1) % n];
+      const uint32_t r3 = 1566083941u * (old ^ (old >> 27));
+      const uint32_t r4 = r3 - static_cast<uint32_t>(k % n);
+      x[(k + p) % n] ^= r3;
+      x[(k + q) % n] ^= r4;
+      x[k % n] = r4;
+    }
+    for (size_t k = 0; k < n; ++k) {
+      *first = x[k];
+      ++first;
+    }
+  }
+
+private:
+  vector<uint32_t> values_;
+};
+
+template <class Seq, class Engine>
+using __is_seed_seq =
+    __enable_if_t<is_class<Seq>::value && !is_same<Seq, Engine>::value &&
+                  !is_convertible<Seq, uint64_t>::value>;
+
+// [rand.eng.lcong]
+template <class Uint, Uint A, Uint C, Uint M> class linear_congruential_engine {
+public:
+  typedef Uint result_type;
+  static constexpr Uint multiplier = A;
+  static constexpr Uint increment = C;
+  static constexpr Uint modulus = M;
+  static constexpr Uint default_seed = 1u;
+  static constexpr Uint min() { return C == 0 ? 1 : 0; }
+  static constexpr Uint max() { return M - 1; }
+
+  linear_congruential_engine() { seed(); }
+  explicit linear_congruential_engine(Uint value) { seed(value); }
+  template <class Seq, class = __is_seed_seq<Seq, linear_congruential_engine>>
+  explicit linear_congruential_engine(Seq &seq) {
+    seed(seq);
+  }
+  void seed(Uint value = default_seed) {
+    x_ = __mod(C) == 0 && __mod(value) == 0 ? 1 : __mod(value);
+  }
+  template <class Seq, class = __is_seed_seq<Seq, linear_congruential_engine>>
+  void seed(Seq &seq) {
+    size_t words = 0;
+    for (Uint m = M - 1; m != 0; m = static_cast<Uint>(m >> 16 >> 16)) {
+      ++words;
+    }
+    if (words == 0) {
+      words = 2;
+    }
+    vector<uint_least32_t> values(words + 3);
+    seq.generate(values.begin(), values.end());
+    Uint sum = 0;
+    for (size_t i = words; i-- > 0;) {
+      sum =
+          static_cast<Uint>(sum << 16 << 16) + static_cast<Uint>(values[i + 3]);
+    }
+    seed(sum);
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  Uint operator()() {
+    if (M == 0) {
+      x_ = static_cast<Uint>(A * x_ + C);
+    } else {
+      x_ = static_cast<Uint>((static_cast<unsigned __int128>(A) * x_ + C) %
+                             (M == 0 ? 1 : M));
+    }
+    return x_;
+  }
+  friend bool operator==(const linear_congruential_engine &a,
+                         const linear_congruential_engine &b) {
+    return a.x_ == b.x_;
+  }
+
+private:
+  static Uint __mod(Uint value) {
+    return M == 0 ? value : value % (M == 0 ? 1 : M);
+  }
+  Uint x_;
+};
+
+// [rand.eng.mers]
+template <class Uint, size_t W, size_t N, size_t M, size_t R, Uint A, size_t U,
+          Uint D, size_t S, Uint B, size_t T, Uint C, size_t L, Uint F>
+class mersenne_twister_engine {
+public:
+  typedef Uint result_type;
+  static constexpr size_t word_size = W;
+  static constexpr size_t state_size = N;
+  static constexpr size_t shift_size = M;
+  static constexpr size_t mask_bits = R;
+  static constexpr Uint xor_mask = A;
+  static constexpr size_t tempering_u = U;
+  static constexpr Uint tempering_d = D;
+  static constexpr size_t tempering_s = S;
+  static constexpr Uint tempering_b = B;
+  static constexpr size_t tempering_t = T;
+  static constexpr Uint tempering_c = C;
+  static constexpr size_t tempering_l = L;
+  static constexpr Uint initialization_multiplier = F;
+  static constexpr Uint default_seed = 5489u;
+  static constexpr Uint min() { return 0; }
+  static constexpr Uint max() {
+    return ~Uint(0) >> (numeric_limits<Uint>::digits - W);
+  }
+
+  mersenne_twister_engine() { seed(); }
+  explicit mersenne_twister_engine(Uint value) { seed(value); }
+  template <class Seq, class = __is_seed_seq<Seq, mersenne_twister_engine>>
+  explicit mersenne_twister_engine(Seq &seq) {
+    seed(seq);
+  }
+  void seed(Uint value = default_seed) {
+    x_[0] = value & max();
+    for (size_t i = 1; i < N; ++i) {
+      const Uint x = x_[i - 1];
+      x_[i] = (F * (x ^ (x >> (W - 2))) + static_cast<Uint>(i)) & max();
+    }
+    next_ = N;
+  }
+  template <class Seq, class = __is_seed_seq<Seq, mersenne_twister_engine>>
+  void seed(Seq &seq) {
+    const size_t words = (W + 31) / 32;
+    vector<uint_least32_t> values(N * words);
+    seq.generate(values.begin(), values.end());
+    bool zero = true;
+    for (size_t i = 0; i < N; ++i) {
+      Uint sum = 0;
+      for (size_t j = words; j-- > 0;) {
+        sum = static_cast<Uint>(sum << 16 << 16) +
+              static_cast<Uint>(values[i * words + j]);
+      }
+      x_[i] = sum & max();
+      if (i == 0 ? (x_[0] >> R) != 0 : x_[i] != 0) {
+        zero = false;
+      }
+    }
+    if (zero) {
+      x_[0] = Uint(1) << (W - 1);
+    }
+    next_ = N;
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  Uint operator()() {
+    if (next_ >= N) {
+      __generate();
+    }
+    Uint z = x_[next_];
+    ++next_;
+    z ^= (z >> U) & D;
+    z ^= (z << S) & B;
+    z ^= (z << T) & C;
+    z ^= z >> L;
+    return z;
+  }
+  friend bool operator==(const mersenne_twister_engine &a,
+                         const mersenne_twister_engine &b) {
+    for (size_t i = 0; i < N; ++i) {
+      if (a.x_[i] != b.x_[i]) {
+        return false;
+      }
+    }
+    return a.next_ == b.next_;
+  }
+
+private:
+  void __generate() {
+    const Uint lower = (Uint(1) << R) - 1;
+    for (size_t i = 0; i < N; ++i) {
+      const Uint y = (x_[i] & ~lower) | (x_[(i + 1) % N] & lower);
+      x_[i] = x_[(i + M) % N] ^ (y >> 1) ^ ((y & 1) != 0 ? A : 0);
+    }
+    next_ = 0;
+  }
+  Uint x_[N];
+  size_t next_;
+};
+
+typedef linear_congruential_engine<uint_fast32_t, 16807, 0, 2147483647>
+    minstd_rand0;
+typedef linear_congruential_engine<uint_fast32_t, 48271, 0, 2147483647>
+    minstd_rand;
+typedef minstd_rand0 default_random_engine;
+typedef mersenne_twister_engine<uint_fast32_t, 32, 624, 397, 31, 0x9908b0df, 11,
+                                0xffffffff, 7, 0x9d2c5680, 15, 0xefc60000, 18,
+                                1812433253>
+    mt19937;
+typedef mersenne_twister_engine<
+    uint_fast64_t, 64, 312, 156, 31, 0xb5026f5aa96619e9, 29, 0x5555555555555555,
+    17, 0x71d67fffeda60000, 37, 0xfff7eee000000000, 43, 6364136223846793005>
+    mt19937_64;
+
+// [rand.eng.sub]
+template <class Uint, size_t W, size_t S, size_t R>
+class subtract_with_carry_engine {
+public:
+  typedef Uint result_type;
+  static constexpr size_t word_size = W;
+  static constexpr size_t short_lag = S;
+  static constexpr size_t long_lag = R;
+  static constexpr uint_least32_t default_seed = 19780503u;
+  static constexpr Uint min() { return 0; }
+  static constexpr Uint max() { return (Uint(1) << W) - 1; }
+
+  subtract_with_carry_engine() { seed(); }
+  explicit subtract_with_carry_engine(Uint value) { seed(value); }
+  void seed(Uint value = 0u) {
+    linear_congruential_engine<uint_least32_t, 40014u, 0u, 2147483563u> values(
+        value == 0u ? default_seed
+                    : static_cast<uint_least32_t>(value % 2147483563u));
+    for (size_t i = 0; i < R; ++i) {
+      Uint sum = 0;
+      for (size_t j = 0; j < (W + 31) / 32; ++j) {
+        sum += static_cast<Uint>(values()) << (32 * j);
+      }
+      x_[i] = sum & max();
+    }
+    carry_ = x_[R - 1] == 0 ? 1 : 0;
+    next_ = 0;
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  Uint operator()() {
+    const Uint a = x_[next_ >= S ? next_ - S : next_ + R - S];
+    const Uint b = x_[next_] + carry_;
+    carry_ = a >= b ? 0 : 1;
+    const Uint result = (a - b) & max();
+    x_[next_] = result;
+    next_ = next_ + 1 == R ? 0 : next_ + 1;
+    return result;
+  }
+
+private:
+  Uint x_[R];
+  Uint carry_;
+  size_t next_;
+};
+
+// [rand.adapt]
+template <class Engine, size_t P, size_t R> class discard_block_engine {
+public:
+  typedef typename Engine::result_type result_type;
+  static constexpr size_t block_size = P;
+  static constexpr size_t used_block = R;
+  static constexpr result_type min() { return Engine::min(); }
+  static constexpr result_type max() { return Engine::max(); }
+
+  discard_block_engine() : used_(0) {}
+  explicit discard_block_engine(const Engine &engine)
+      : engine_(engine), used_(0) {}
+  explicit discard_block_engine(result_type value) : engine_(value), used_(0) {}
+  void seed() {
+    engine_.seed();
+    used_ = 0;
+  }
+  void seed(result_type value) {
+    engine_.seed(value);
+    used_ = 0;
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  const Engine &base() const noexcept { return engine_; }
+  result_type operator()() {
+    if (used_ >= R) {
+      engine_.discard(P - used_);
+      used_ = 0;
+    }
+    ++used_;
+    return engine_();
+  }
+
+private:
+  Engine engine_;
+  size_t used_;
+};
+
+template <class Engine, size_t K> class shuffle_order_engine {
+public:
+  typedef typename Engine::result_type result_type;
+  static constexpr size_t table_size = K;
+  static constexpr result_type min() { return Engine::min(); }
+  static constexpr result_type max() { return Engine::max(); }
+
+  shuffle_order_engine() { __initialize(); }
+  explicit shuffle_order_engine(const Engine &engine) : engine_(engine) {
+    __initialize();
+  }
+  explicit shuffle_order_engine(result_type value) : engine_(value) {
+    __initialize();
+  }
+  void seed() {
+    engine_.seed();
+    __initialize();
+  }
+  void seed(result_type value) {
+    engine_.seed(value);
+    __initialize();
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  const Engine &base() const noexcept { return engine_; }
+  result_type operator()() {
+    const size_t j = static_cast<size_t>(
+        K * ((y_ - min()) / (static_cast<long double>(max() - min()) + 1.0L)));
+    y_ = values_[j];
+    values_[j] = engine_();
+    return y_;
+  }
+
+private:
+  void __initialize() {
+    for (size_t i = 0; i < K; ++i) {
+      values_[i] = engine_();
+    }
+    y_ = engine_();
+  }
+  Engine engine_;
+  result_type values_[K];
+  result_type y_;
+};
+
+typedef subtract_with_carry_engine<uint_fast32_t, 24, 10, 24> ranlux24_base;
+typedef subtract_with_carry_engine<uint_fast64_t, 48, 5, 12> ranlux48_base;
+typedef discard_block_engine<ranlux24_base, 223, 23> ranlux24;
+typedef discard_block_engine<ranlux48_base, 389, 11> ranlux48;
+typedef shuffle_order_engine<minstd_rand0, 256> knuth_b;
+
+// [rand.device]
+class random_device {
+public:
+  typedef unsigned int result_type;
+  random_device() {}
+  explicit random_device(const string &) {}
+  random_device(const random_device &) = delete;
+  random_device &operator=(const random_device &) = delete;
+  static constexpr result_type min() { return 0; }
+  static constexpr result_type max() { return 0xffffffffu; }
+  double entropy() const noexcept { return 32; }
+  result_type operator()() {
+    unsigned int value = 0;
+    FILE *file = fopen("/dev/urandom", "rb");
+    if (file != nullptr) {
+      for (int i = 0; i < 4; ++i) {
+        value = value << 8 | static_cast<unsigned int>(getc(file) & 0xff);
+      }
+      fclose(file);
+    }
+    return value;
+  }
+};
+
+// [rand.util.canonical]
+template <class Real, size_t Bits, class Generator>
+Real generate_canonical(Generator &g) {
+  const size_t digits = static_cast<size_t>(numeric_limits<Real>::digits);
+  const size_t bits = digits < Bits ? digits : Bits;
+  const Real range =
+      static_cast<Real>(static_cast<double>(Generator::max()) -
+                        static_cast<double>(Generator::min()) + 1.0);
+  const size_t range_bits = static_cast<size_t>(
+      std::log2(static_cast<double>(Generator::max()) -
+                static_cast<double>(Generator::min()) + 1.0));
+  size_t count = (bits + range_bits - 1) / range_bits;
+  count = count < 1 ? 1 : count;
+  Real sum = Real(0);
+  Real scale = Real(1);
+  for (size_t i = 0; i < count; ++i) {
+    sum += static_cast<Real>(g() - Generator::min()) * scale;
+    scale *= range;
+  }
+  const Real result = sum / scale;
+  if (result >= Real(1)) {
+    return std::nextafter(Real(1), Real(0));
+  }
+  return result;
+}
+
+template <class Real, class Generator> Real __canonical(Generator &g) {
+  return std::generate_canonical<Real, numeric_limits<Real>::digits>(g);
+}
+
+// [rand.dist]
+template <class Real = double> class uniform_real_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef uniform_real_distribution distribution_type;
+    param_type() : param_type(Real(0)) {}
+    explicit param_type(Real a, Real b = Real(1)) : a_(a), b_(b) {}
+    Real a() const { return a_; }
+    Real b() const { return b_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.a_ == y.a_ && x.b_ == y.b_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real a_;
+    Real b_;
+  };
+
+  uniform_real_distribution() : uniform_real_distribution(Real(0)) {}
+  explicit uniform_real_distribution(Real a, Real b = Real(1)) : param_(a, b) {}
+  explicit uniform_real_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  Real a() const { return param_.a(); }
+  Real b() const { return param_.b(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return a(); }
+  Real max() const { return b(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    return std::__canonical<Real>(g) * (param.b() - param.a()) + param.a();
+  }
+  friend bool operator==(const uniform_real_distribution &x,
+                         const uniform_real_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+class bernoulli_distribution {
+public:
+  typedef bool result_type;
+  class param_type {
+  public:
+    typedef bernoulli_distribution distribution_type;
+    param_type() : param_type(0.5) {}
+    explicit param_type(double p) : p_(p) {}
+    double p() const { return p_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.p_ == y.p_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    double p_;
+  };
+
+  bernoulli_distribution() : bernoulli_distribution(0.5) {}
+  explicit bernoulli_distribution(double p) : param_(p) {}
+  explicit bernoulli_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  double p() const { return param_.p(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  bool min() const { return false; }
+  bool max() const { return true; }
+  template <class Generator> bool operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  bool operator()(Generator &g, const param_type &param) {
+    return std::__canonical<double>(g) < param.p();
+  }
+  friend bool operator==(const bernoulli_distribution &x,
+                         const bernoulli_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Real = double> class exponential_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef exponential_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real lambda) : lambda_(lambda) {}
+    Real lambda() const { return lambda_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.lambda_ == y.lambda_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real lambda_;
+  };
+
+  exponential_distribution() : exponential_distribution(Real(1)) {}
+  explicit exponential_distribution(Real lambda) : param_(lambda) {}
+  explicit exponential_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  Real lambda() const { return param_.lambda(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    return -std::log(Real(1) - std::__canonical<Real>(g)) / param.lambda();
+  }
+  friend bool operator==(const exponential_distribution &x,
+                         const exponential_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Real = double> class normal_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef normal_distribution distribution_type;
+    param_type() : param_type(Real(0)) {}
+    explicit param_type(Real mean, Real stddev = Real(1))
+        : mean_(mean), stddev_(stddev) {}
+    Real mean() const { return mean_; }
+    Real stddev() const { return stddev_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.mean_ == y.mean_ && x.stddev_ == y.stddev_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real mean_;
+    Real stddev_;
+  };
+
+  normal_distribution() : normal_distribution(Real(0)) {}
+  explicit normal_distribution(Real mean, Real stddev = Real(1))
+      : param_(mean, stddev) {}
+  explicit normal_distribution(const param_type &param) : param_(param) {}
+  void reset() { has_saved_ = false; }
+  Real mean() const { return param_.mean(); }
+  Real stddev() const { return param_.stddev(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return numeric_limits<Real>::lowest(); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    Real result = saved_;
+    if (has_saved_) {
+      has_saved_ = false;
+    } else {
+      Real x = Real(0);
+      Real y = Real(0);
+      Real r2 = Real(0);
+      do {
+        x = Real(2) * std::__canonical<Real>(g) - Real(1);
+        y = Real(2) * std::__canonical<Real>(g) - Real(1);
+        r2 = x * x + y * y;
+      } while (r2 > Real(1) || r2 == Real(0));
+      const Real scale = std::sqrt(Real(-2) * std::log(r2) / r2);
+      saved_ = x * scale;
+      has_saved_ = true;
+      result = y * scale;
+    }
+    return result * param.stddev() + param.mean();
+  }
+  friend bool operator==(const normal_distribution &x,
+                         const normal_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  Real saved_ = Real(0);
+  bool has_saved_ = false;
+};
+
+template <class Real = double> class lognormal_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef lognormal_distribution distribution_type;
+    param_type() : param_type(Real(0)) {}
+    explicit param_type(Real m, Real s = Real(1)) : m_(m), s_(s) {}
+    Real m() const { return m_; }
+    Real s() const { return s_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.m_ == y.m_ && x.s_ == y.s_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real m_;
+    Real s_;
+  };
+
+  lognormal_distribution() : lognormal_distribution(Real(0)) {}
+  explicit lognormal_distribution(Real m, Real s = Real(1)) : param_(m, s) {}
+  explicit lognormal_distribution(const param_type &param) : param_(param) {}
+  void reset() { normal_.reset(); }
+  Real m() const { return param_.m(); }
+  Real s() const { return param_.s(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    return std::exp(param.s() * normal_(g) + param.m());
+  }
+  friend bool operator==(const lognormal_distribution &x,
+                         const lognormal_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  normal_distribution<Real> normal_;
+};
+
+template <class Real = double> class gamma_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef gamma_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real alpha, Real beta = Real(1))
+        : alpha_(alpha), beta_(beta) {}
+    Real alpha() const { return alpha_; }
+    Real beta() const { return beta_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.alpha_ == y.alpha_ && x.beta_ == y.beta_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real alpha_;
+    Real beta_;
+  };
+
+  gamma_distribution() : gamma_distribution(Real(1)) {}
+  explicit gamma_distribution(Real alpha, Real beta = Real(1))
+      : param_(alpha, beta) {}
+  explicit gamma_distribution(const param_type &param) : param_(param) {}
+  void reset() { normal_.reset(); }
+  Real alpha() const { return param_.alpha(); }
+  Real beta() const { return param_.beta(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    const Real alpha =
+        param.alpha() < Real(1) ? param.alpha() + Real(1) : param.alpha();
+    const Real a1 = alpha - Real(1) / Real(3);
+    const Real a2 = Real(1) / std::sqrt(Real(9) * a1);
+    Real u = Real(0);
+    Real v = Real(0);
+    Real n = Real(0);
+    do {
+      do {
+        n = normal_(g);
+        v = Real(1) + a2 * n;
+      } while (v <= Real(0));
+      v = v * v * v;
+      u = std::__canonical<Real>(g);
+    } while (u > Real(1) - Real(0.0331) * n * n * n * n &&
+             std::log(u) >
+                 Real(0.5) * n * n + a1 * (Real(1) - v + std::log(v)));
+    if (alpha == param.alpha()) {
+      return a1 * v * param.beta();
+    }
+    do {
+      u = std::__canonical<Real>(g);
+    } while (u == Real(0));
+    return std::pow(u, Real(1) / param.alpha()) * a1 * v * param.beta();
+  }
+  friend bool operator==(const gamma_distribution &x,
+                         const gamma_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  normal_distribution<Real> normal_;
+};
+
+template <class Real = double> class chi_squared_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef chi_squared_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real n) : n_(n) {}
+    Real n() const { return n_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.n_ == y.n_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real n_;
+  };
+
+  chi_squared_distribution() : chi_squared_distribution(Real(1)) {}
+  explicit chi_squared_distribution(Real n) : param_(n) {}
+  explicit chi_squared_distribution(const param_type &param) : param_(param) {}
+  void reset() { gamma_.reset(); }
+  Real n() const { return param_.n(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    typedef typename gamma_distribution<Real>::param_type gamma_param;
+    return Real(2) * gamma_(g, gamma_param(param.n() / Real(2)));
+  }
+  friend bool operator==(const chi_squared_distribution &x,
+                         const chi_squared_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  gamma_distribution<Real> gamma_;
+};
+
+template <class Real = double> class cauchy_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef cauchy_distribution distribution_type;
+    param_type() : param_type(Real(0)) {}
+    explicit param_type(Real a, Real b = Real(1)) : a_(a), b_(b) {}
+    Real a() const { return a_; }
+    Real b() const { return b_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.a_ == y.a_ && x.b_ == y.b_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real a_;
+    Real b_;
+  };
+
+  cauchy_distribution() : cauchy_distribution(Real(0)) {}
+  explicit cauchy_distribution(Real a, Real b = Real(1)) : param_(a, b) {}
+  explicit cauchy_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  Real a() const { return param_.a(); }
+  Real b() const { return param_.b(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return numeric_limits<Real>::lowest(); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    Real u = std::__canonical<Real>(g);
+    while (u == Real(0.5)) {
+      u = std::__canonical<Real>(g);
+    }
+    return param.a() +
+           param.b() *
+               std::tan(Real(3.1415926535897932384626433832795029L) * u);
+  }
+  friend bool operator==(const cauchy_distribution &x,
+                         const cauchy_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Real = double> class fisher_f_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef fisher_f_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real m, Real n = Real(1)) : m_(m), n_(n) {}
+    Real m() const { return m_; }
+    Real n() const { return n_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.m_ == y.m_ && x.n_ == y.n_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real m_;
+    Real n_;
+  };
+
+  fisher_f_distribution() : fisher_f_distribution(Real(1)) {}
+  explicit fisher_f_distribution(Real m, Real n = Real(1)) : param_(m, n) {}
+  explicit fisher_f_distribution(const param_type &param) : param_(param) {}
+  void reset() {
+    x_.reset();
+    y_.reset();
+  }
+  Real m() const { return param_.m(); }
+  Real n() const { return param_.n(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    typedef typename gamma_distribution<Real>::param_type gamma_param;
+    const Real x = x_(g, gamma_param(param.m() / Real(2)));
+    const Real y = y_(g, gamma_param(param.n() / Real(2)));
+    return x * param.n() / (y * param.m());
+  }
+  friend bool operator==(const fisher_f_distribution &x,
+                         const fisher_f_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  gamma_distribution<Real> x_;
+  gamma_distribution<Real> y_;
+};
+
+template <class Real = double> class student_t_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef student_t_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real n) : n_(n) {}
+    Real n() const { return n_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.n_ == y.n_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real n_;
+  };
+
+  student_t_distribution() : student_t_distribution(Real(1)) {}
+  explicit student_t_distribution(Real n) : param_(n) {}
+  explicit student_t_distribution(const param_type &param) : param_(param) {}
+  void reset() {
+    normal_.reset();
+    gamma_.reset();
+  }
+  Real n() const { return param_.n(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return numeric_limits<Real>::lowest(); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    typedef typename gamma_distribution<Real>::param_type gamma_param;
+    const Real x = normal_(g);
+    const Real y = gamma_(g, gamma_param(param.n() / Real(2), Real(2)));
+    return x * std::sqrt(param.n() / y);
+  }
+  friend bool operator==(const student_t_distribution &x,
+                         const student_t_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  normal_distribution<Real> normal_;
+  gamma_distribution<Real> gamma_;
+};
+
+template <class Real = double> class weibull_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef weibull_distribution distribution_type;
+    param_type() : param_type(Real(1)) {}
+    explicit param_type(Real a, Real b = Real(1)) : a_(a), b_(b) {}
+    Real a() const { return a_; }
+    Real b() const { return b_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.a_ == y.a_ && x.b_ == y.b_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real a_;
+    Real b_;
+  };
+
+  weibull_distribution() : weibull_distribution(Real(1)) {}
+  explicit weibull_distribution(Real a, Real b = Real(1)) : param_(a, b) {}
+  explicit weibull_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  Real a() const { return param_.a(); }
+  Real b() const { return param_.b(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return Real(0); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    return param.b() * std::pow(-std::log(Real(1) - std::__canonical<Real>(g)),
+                                Real(1) / param.a());
+  }
+  friend bool operator==(const weibull_distribution &x,
+                         const weibull_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Real = double> class extreme_value_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef extreme_value_distribution distribution_type;
+    param_type() : param_type(Real(0)) {}
+    explicit param_type(Real a, Real b = Real(1)) : a_(a), b_(b) {}
+    Real a() const { return a_; }
+    Real b() const { return b_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.a_ == y.a_ && x.b_ == y.b_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Real a_;
+    Real b_;
+  };
+
+  extreme_value_distribution() : extreme_value_distribution(Real(0)) {}
+  explicit extreme_value_distribution(Real a, Real b = Real(1))
+      : param_(a, b) {}
+  explicit extreme_value_distribution(const param_type &param)
+      : param_(param) {}
+  void reset() {}
+  Real a() const { return param_.a(); }
+  Real b() const { return param_.b(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const { return numeric_limits<Real>::lowest(); }
+  Real max() const { return numeric_limits<Real>::max(); }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    return param.a() -
+           param.b() * std::log(-std::log(Real(1) - std::__canonical<Real>(g)));
+  }
+  friend bool operator==(const extreme_value_distribution &x,
+                         const extreme_value_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Int = int> class geometric_distribution {
+public:
+  typedef Int result_type;
+  class param_type {
+  public:
+    typedef geometric_distribution distribution_type;
+    param_type() : param_type(0.5) {}
+    explicit param_type(double p) : p_(p) {}
+    double p() const { return p_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.p_ == y.p_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    double p_;
+  };
+
+  geometric_distribution() : geometric_distribution(0.5) {}
+  explicit geometric_distribution(double p) : param_(p) {}
+  explicit geometric_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  double p() const { return param_.p(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Int min() const { return 0; }
+  Int max() const { return numeric_limits<Int>::max(); }
+  template <class Generator> Int operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Int operator()(Generator &g, const param_type &param) {
+    const double naf = (1 - numeric_limits<double>::epsilon()) / 2;
+    const double end = static_cast<double>(numeric_limits<Int>::max()) + naf;
+    double result = 0;
+    do {
+      result = std::floor(std::log(1.0 - std::__canonical<double>(g)) /
+                          std::log(1.0 - param.p()));
+    } while (result >= end);
+    return static_cast<Int>(result + naf);
+  }
+  friend bool operator==(const geometric_distribution &x,
+                         const geometric_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Int = int> class poisson_distribution {
+public:
+  typedef Int result_type;
+  class param_type {
+  public:
+    typedef poisson_distribution distribution_type;
+    param_type() : param_type(1.0) {}
+    explicit param_type(double mean) : mean_(mean) {}
+    double mean() const { return mean_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.mean_ == y.mean_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    double mean_;
+  };
+
+  poisson_distribution() : poisson_distribution(1.0) {}
+  explicit poisson_distribution(double mean) : param_(mean) {}
+  explicit poisson_distribution(const param_type &param) : param_(param) {}
+  void reset() { normal_.reset(); }
+  double mean() const { return param_.mean(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Int min() const { return 0; }
+  Int max() const { return numeric_limits<Int>::max(); }
+  template <class Generator> Int operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Int operator()(Generator &g, const param_type &param) {
+    const double mean = param.mean();
+    if (mean < 12) {
+      const double end = std::exp(-mean);
+      Int count = 0;
+      double product = std::__canonical<double>(g);
+      while (product > end) {
+        product *= std::__canonical<double>(g);
+        ++count;
+      }
+      return count;
+    }
+    const double m = std::floor(mean);
+    const double pi_4 = 0.7853981633974483096156608458198757;
+    const double sm = std::sqrt(m);
+    const double dx = std::sqrt(2 * m * std::log(32 * m / pi_4));
+    const double d = std::round(std::fmax(6.0, std::fmin(m, dx)));
+    const double cx = 2 * m + d;
+    const double scx = std::sqrt(cx / 2);
+    const double inverse_cx = 1 / cx;
+    const double c1 = sm * 1.2533141373155002512078826424055226;
+    const double c2 = std::sqrt(pi_4 * cx) * std::exp(inverse_cx) + c1;
+    const double c3 = c2 + 1;
+    const double c4 = c3 + 1;
+    const double inverse_78 = 0.0128205128205128205128205128205128;
+    const double c5 = c4 + std::exp(inverse_78);
+    const double c = 2 * cx * std::exp(-d * inverse_cx * (1 + d / 2)) / d + c5;
+    const double naf = (1 - numeric_limits<double>::epsilon()) / 2;
+    const double end = static_cast<double>(numeric_limits<Int>::max()) + naf;
+    while (true) {
+      const double u = c * std::__canonical<double>(g);
+      const double e = -std::log(1.0 - std::__canonical<double>(g));
+      double w = 0;
+      double x = 0;
+      if (u <= c1) {
+        const double n = normal_(g);
+        x = std::floor(-std::fabs(n) * sm - 1);
+        w = -n * n / 2;
+        if (x < -m) {
+          continue;
+        }
+      } else if (u <= c2) {
+        const double y = 1 + std::fabs(normal_(g)) * scx;
+        x = std::ceil(y);
+        w = y * (2 - y) * inverse_cx;
+        if (x > d) {
+          continue;
+        }
+      } else if (u <= c3) {
+        x = -1;
+      } else if (u <= c4) {
+        x = 0;
+      } else if (u <= c5) {
+        x = 1;
+        w = inverse_78;
+      } else {
+        const double v = -std::log(1.0 - std::__canonical<double>(g));
+        const double y = d + v * 2 * cx / d;
+        x = std::ceil(y);
+        w = -d * inverse_cx * (1 + y / 2);
+      }
+      if (w - e - x * std::log(mean) <=
+              std::lgamma(m + 1) - std::lgamma(x + m + 1) &&
+          x + m < end) {
+        return static_cast<Int>(x + m + naf);
+      }
+    }
+  }
+  friend bool operator==(const poisson_distribution &x,
+                         const poisson_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  normal_distribution<double> normal_;
+};
+
+// Generates other numbers than libstdc++ for large means.
+template <class Int = int> class binomial_distribution {
+public:
+  typedef Int result_type;
+  class param_type {
+  public:
+    typedef binomial_distribution distribution_type;
+    param_type() : param_type(Int(1)) {}
+    explicit param_type(Int t, double p = 0.5) : t_(t), p_(p) {}
+    Int t() const { return t_; }
+    double p() const { return p_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.t_ == y.t_ && x.p_ == y.p_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Int t_;
+    double p_;
+  };
+
+  binomial_distribution() : binomial_distribution(Int(1)) {}
+  explicit binomial_distribution(Int t, double p = 0.5) : param_(t, p) {}
+  explicit binomial_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  Int t() const { return param_.t(); }
+  double p() const { return param_.p(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Int min() const { return 0; }
+  Int max() const { return t(); }
+  template <class Generator> Int operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Int operator()(Generator &g, const param_type &param) {
+    const double p = param.p() <= 0.5 ? param.p() : 1.0 - param.p();
+    const double end = -std::log(1.0 - p);
+    Int count = 0;
+    double sum = 0;
+    while (count != param.t()) {
+      sum += -std::log(1.0 - std::__canonical<double>(g)) /
+             static_cast<double>(param.t() - count);
+      if (sum > end) {
+        break;
+      }
+      ++count;
+    }
+    return p == param.p() ? count : param.t() - count;
+  }
+  friend bool operator==(const binomial_distribution &x,
+                         const binomial_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Int = int> class negative_binomial_distribution {
+public:
+  typedef Int result_type;
+  class param_type {
+  public:
+    typedef negative_binomial_distribution distribution_type;
+    param_type() : param_type(Int(1)) {}
+    explicit param_type(Int k, double p = 0.5) : k_(k), p_(p) {}
+    Int k() const { return k_; }
+    double p() const { return p_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.k_ == y.k_ && x.p_ == y.p_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    Int k_;
+    double p_;
+  };
+
+  negative_binomial_distribution() : negative_binomial_distribution(Int(1)) {}
+  explicit negative_binomial_distribution(Int k, double p = 0.5)
+      : param_(k, p) {}
+  explicit negative_binomial_distribution(const param_type &param)
+      : param_(param) {}
+  void reset() { gamma_.reset(); }
+  Int k() const { return param_.k(); }
+  double p() const { return param_.p(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Int min() const { return 0; }
+  Int max() const { return numeric_limits<Int>::max(); }
+  template <class Generator> Int operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Int operator()(Generator &g, const param_type &param) {
+    typedef gamma_distribution<double>::param_type gamma_param;
+    const double mean = gamma_(g, gamma_param(static_cast<double>(param.k()),
+                                              (1.0 - param.p()) / param.p()));
+    poisson_distribution<Int> poisson(mean);
+    return poisson(g);
+  }
+  friend bool operator==(const negative_binomial_distribution &x,
+                         const negative_binomial_distribution &y) {
+    return x.param_ == y.param_;
+  }
+
+private:
+  param_type param_;
+  gamma_distribution<double> gamma_;
+};
+
+template <class Int = int> class discrete_distribution {
+public:
+  typedef Int result_type;
+  class param_type {
+  public:
+    typedef discrete_distribution distribution_type;
+    param_type() {}
+    template <class Iterator> param_type(Iterator first, Iterator last) {
+      for (; first != last; ++first) {
+        weights_.push_back(static_cast<double>(*first));
+      }
+      __initialize();
+    }
+    param_type(initializer_list<double> weights)
+        : param_type(weights.begin(), weights.end()) {}
+    template <class Function>
+    param_type(size_t n, double from, double to, Function f) {
+      const size_t count = n == 0 ? 1 : n;
+      const double delta = (to - from) / static_cast<double>(count);
+      for (size_t i = 0; i < count; ++i) {
+        weights_.push_back(
+            f(from + static_cast<double>(i) * delta + delta / 2));
+      }
+      __initialize();
+    }
+    vector<double> probabilities() const {
+      return weights_.empty() ? vector<double>(1, 1.0) : weights_;
+    }
+    const vector<double> &__sums() const { return sums_; }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.weights_ == y.weights_;
+    }
+
+  private:
+    void __initialize() {
+      if (weights_.size() < 2) {
+        weights_.clear();
+        return;
+      }
+      double total = 0;
+      for (size_t i = 0; i < weights_.size(); ++i) {
+        total += weights_[i];
+      }
+      double sum = 0;
+      for (size_t i = 0; i < weights_.size(); ++i) {
+        weights_[i] /= total;
+        sum += weights_[i];
+        sums_.push_back(sum);
+      }
+      sums_[sums_.size() - 1] = 1.0;
+    }
+    vector<double> weights_;
+    vector<double> sums_;
+  };
+
+  discrete_distribution() {}
+  template <class Iterator>
+  discrete_distribution(Iterator first, Iterator last) : param_(first, last) {}
+  discrete_distribution(initializer_list<double> weights) : param_(weights) {}
+  template <class Function>
+  discrete_distribution(size_t n, double from, double to, Function f)
+      : param_(n, from, to, f) {}
+  explicit discrete_distribution(const param_type &param) : param_(param) {}
+  void reset() {}
+  vector<double> probabilities() const { return param_.probabilities(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Int min() const { return 0; }
+  Int max() const {
+    const size_t n = param_.__sums().size();
+    return n == 0 ? 0 : static_cast<Int>(n - 1);
+  }
+  template <class Generator> Int operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Int operator()(Generator &g, const param_type &param) {
+    const vector<double> &sums = param.__sums();
+    if (sums.empty()) {
+      return 0;
+    }
+    const double p = std::__canonical<double>(g);
+    size_t i = 0;
+    while (sums[i] < p) {
+      ++i;
+    }
+    return static_cast<Int>(i);
+  }
+
+private:
+  param_type param_;
+};
+} // namespace std
+#endif
+#endif

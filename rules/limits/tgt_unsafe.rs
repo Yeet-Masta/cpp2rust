@@ -28,3 +28,23 @@ fn f1<T1: HasMinMax>() -> T1 {
 fn f2<T1: HasMinMax>() -> T1 {
     <T1>::MIN
 }
+
+fn f3() -> bool {
+    true
+}
+
+fn f4() -> bool {
+    false
+}
+
+fn f5() -> f32 {
+    f32::MIN_POSITIVE
+}
+
+fn f6() -> f64 {
+    f64::MIN_POSITIVE
+}
+
+fn f7() -> f64 {
+    f64::MIN_POSITIVE
+}

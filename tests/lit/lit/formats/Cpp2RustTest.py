@@ -213,6 +213,7 @@ class TestContext:
             '-D__FILE__="' + os.path.basename(self.cc_input) + '"',
         ]
         cmd.extend(self.extra_cxxflags)
+        cmd.append("-lm")
         _, _, rc = lit.util.executeCommand(cmd)
         if rc != 0:
             return (exp.fail_code, f"{cc} failed")

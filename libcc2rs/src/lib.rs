@@ -27,6 +27,8 @@ pub use hierarchy::{
     Downcast, DowncastUnsafe, Polymorphic, PolymorphicUnsafe, Upcast, UpcastUnsafe,
 };
 
+pub mod math;
+
 mod member_ptr;
 pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 
