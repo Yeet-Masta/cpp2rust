@@ -149,3 +149,201 @@ pub fn c_wcstod(string: Ptr<i32>, end: Ptr<Ptr<i32>>) -> f64 {
         crate::c_api::wcstod(s, end)
     })
 }
+
+pub fn c_wcstof(string: Ptr<i32>, end: Ptr<Ptr<i32>>) -> f32 {
+    parse_wide(string, end, |s, end| unsafe {
+        crate::c_api::wcstof(s, end)
+    })
+}
+
+pub fn c_wcstoul(string: Ptr<i32>, end: Ptr<Ptr<i32>>, base: i32) -> u64 {
+    parse_wide(string, end, |s, end| unsafe {
+        crate::c_api::wcstoul(s, end, base)
+    })
+}
+
+pub fn c_wcsspn(string: Ptr<i32>, set: Ptr<i32>) -> usize {
+    let set = wide(&set);
+    let string = wide(&string);
+    string.iter().take_while(|c| set.contains(c)).count()
+}
+
+pub fn c_wcscspn(string: Ptr<i32>, set: Ptr<i32>) -> usize {
+    let set = wide(&set);
+    let string = wide(&string);
+    string.iter().take_while(|c| !set.contains(c)).count()
+}
+
+pub fn c_wcspbrk(string: Ptr<i32>, set: Ptr<i32>) -> Ptr<i32> {
+    let at = string.offset(c_wcscspn(string.clone(), set));
+    if at.read() == 0 { Ptr::null() } else { at }
+}
+
+pub fn c_wcsdup(string: Ptr<i32>) -> Ptr<i32> {
+    let mut characters = wide(&string);
+    characters.push(0);
+    Ptr::alloc_array(characters.into_boxed_slice())
+}
+
+// The conversions depend on the locale of the C library.
+
+/// The bytes of a wide string, or None if a character has none.
+fn multibyte(mut characters: Vec<i32>) -> Option<Vec<u8>> {
+    characters.push(0);
+    let mut bytes = vec![0u8; characters.len() * 6];
+    // SAFETY: a character takes at most six bytes.
+    let len = unsafe {
+        crate::c_api::wcstombs(bytes.as_mut_ptr().cast(), characters.as_ptr(), bytes.len())
+    };
+    if len == usize::MAX {
+        crate::cpp2rust_errno().write(libc::EILSEQ);
+        return None;
+    }
+    bytes.truncate(len);
+    Some(bytes)
+}
+
+/// The characters of a multibyte string, or None if it is invalid.
+fn characters(mut bytes: Vec<u8>) -> Option<Vec<i32>> {
+    bytes.push(0);
+    let mut characters = vec![0; bytes.len()];
+    // SAFETY: a character takes at least one byte.
+    let len = unsafe {
+        crate::c_api::mbstowcs(
+            characters.as_mut_ptr(),
+            bytes.as_ptr().cast(),
+            characters.len(),
+        )
+    };
+    if len == usize::MAX {
+        crate::cpp2rust_errno().write(libc::EILSEQ);
+        return None;
+    }
+    characters.truncate(len);
+    Some(characters)
+}
+
+pub fn c_mbstowcs(to: Ptr<i32>, from: Ptr<i8>, size: usize) -> usize {
+    let Some(mut characters) = characters(from.to_c_u8_bytes()) else {
+        return usize::MAX;
+    };
+    let len = characters.len();
+    if to.is_null() {
+        return len;
+    }
+    characters.push(0);
+    write_wide(&to, &characters[..size.min(len + 1)]);
+    size.min(len)
+}
+
+pub fn c_wcstombs(to: Ptr<i8>, from: Ptr<i32>, size: usize) -> usize {
+    let characters = wide(&from);
+    if to.is_null() {
+        return multibyte(characters).map_or(usize::MAX, |bytes| bytes.len());
+    }
+    // A character is written whole, or not at all.
+    let mut bytes = Vec::new();
+    for c in characters {
+        let Some(encoded) = multibyte(vec![c]) else {
+            return usize::MAX;
+        };
+        if bytes.len() + encoded.len() > size {
+            to.write_c_bytes(&bytes);
+            return bytes.len();
+        }
+        bytes.extend(encoded);
+    }
+    let len = bytes.len();
+    if len < size {
+        bytes.push(0);
+    }
+    to.write_c_bytes(&bytes);
+    len
+}
+
+pub fn c_mbtowc(to: Ptr<i32>, from: Ptr<i8>, size: usize) -> i32 {
+    // The encodings have no states.
+    if from.is_null() {
+        return 0;
+    }
+    let mut bytes = Vec::new();
+    for i in 0..size.min(6) {
+        bytes.push(from.offset(i).read() as u8);
+        let mut c = 0;
+        // SAFETY: it reads at most the bytes that there are.
+        let len = unsafe { crate::c_api::mbtowc(&mut c, bytes.as_ptr().cast(), bytes.len()) };
+        if len >= 0 {
+            if !to.is_null() {
+                to.write(c);
+            }
+            return len;
+        }
+        // SAFETY: it only resets the state.
+        unsafe { crate::c_api::mbtowc(&mut c, std::ptr::null(), 0) };
+    }
+    crate::cpp2rust_errno().write(libc::EILSEQ);
+    -1
+}
+
+pub fn c_mblen(string: Ptr<i8>, size: usize) -> i32 {
+    c_mbtowc(Ptr::null(), string, size)
+}
+
+pub fn c_wctomb(to: Ptr<i8>, c: i32) -> i32 {
+    if to.is_null() {
+        return 0;
+    }
+    if c == 0 {
+        to.write(0);
+        return 1;
+    }
+    match multibyte(vec![c]) {
+        Some(bytes) => {
+            to.write_c_bytes(&bytes);
+            bytes.len() as i32
+        }
+        None => -1,
+    }
+}
+
+pub fn c_fputwc(c: i32, file: Ptr<crate::CFile>) -> u32 {
+    match multibyte(vec![c]) {
+        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => c as u32,
+        _ => u32::MAX,
+    }
+}
+
+pub fn c_fputws(string: Ptr<i32>, file: Ptr<crate::CFile>) -> i32 {
+    match multibyte(wide(&string)) {
+        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => 1,
+        _ => -1,
+    }
+}
+
+// The conversions of a wide format mean the same as those of a multibyte one.
+fn format_wide(format: Ptr<i32>, va: &[crate::VaArg]) -> Option<Vec<i32>> {
+    characters(crate::format_c(&multibyte(wide(&format))?, va))
+}
+
+pub fn c_fwprintf(file: Ptr<crate::CFile>, format: Ptr<i32>, va: &[crate::VaArg]) -> i32 {
+    let Some(text) = format_wide(format, va) else {
+        return -1;
+    };
+    let len = text.len() as i32;
+    match multibyte(text) {
+        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => len,
+        _ => -1,
+    }
+}
+
+pub fn c_swprintf(to: Ptr<i32>, size: usize, format: Ptr<i32>, va: &[crate::VaArg]) -> i32 {
+    match format_wide(format, va) {
+        Some(mut text) if text.len() < size => {
+            let len = text.len() as i32;
+            text.push(0);
+            write_wide(&to, &text);
+            len
+        }
+        _ => -1,
+    }
+}

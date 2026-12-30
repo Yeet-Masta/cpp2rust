@@ -292,7 +292,7 @@ impl std_function_void__int__ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn(i32)>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32)>);
         (&raw mut (*this).callable_).write(
-            std_function_void__int__::make_14_class__lambda_at_exceptions_std_cpp_109_32_(
+            std_function_void__int__::make_16_class__lambda_at_exceptions_std_cpp_109_32_(
                 RvalueRef::bind(f),
             ),
         );
@@ -318,7 +318,7 @@ impl std_function_void__int__ {
         );
         return;
     }
-    unsafe fn make_14_class__lambda_at_exceptions_std_cpp_109_32_(
+    unsafe fn make_16_class__lambda_at_exceptions_std_cpp_109_32_(
         f: RvalueRef<FnPtr<fn(i32)>>,
     ) -> *mut std___cpp2rust_callable_base_void__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32)>);

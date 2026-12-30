@@ -409,8 +409,8 @@ int f1(int a0, int a1, Args... args) {
 fn f1(a0: i32, a1: i32, va: Box<[VaArg]>) -> i32 { ... }
 ```
 
-Bodies read the arguments through the va-args API in `libcc2rs` (`VaArg`,
-`VaList`, the `VaArgGet` accessors, `format_c`).
+Bodies read the arguments through the va-args API in `libcc2rs` (`VaArg`, the
+`VaArgs` and `VaArgGet` accessors, `format_c`).
 
 ## Constructing from forwarded arguments
 

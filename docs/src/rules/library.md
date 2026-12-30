@@ -97,6 +97,12 @@ libstdc++.
 `<coroutine>` calls the functions of the runtime, for which there are rules; see
 [Coroutines](../codegen/coroutines.md). `<generator>` is written with it.
 
+`<iomanip>` declares the manipulators that have rules, such as `std::setw`, and
+defines the others. `std::istreambuf_iterator` calls the members of
+`std::streambuf`, which have rules. A stream buffer is the `Stream` that owns it
+in Rust, and `rdbuf` makes a stream use the buffer of another. A class that
+inherits from `std::streambuf` isn't supported.
+
 ## Headers of libstdc++
 
 `<ranges>`, the parts of `<bits/ranges_*.h>` and some iterator adaptors are

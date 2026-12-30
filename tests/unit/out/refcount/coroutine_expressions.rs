@@ -344,7 +344,7 @@ impl std_function_int__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_int__int__::make_14_class__lambda_at_coroutine_expressions_cpp_91_32_(
+                std_function_int__int__::make_16_class__lambda_at_coroutine_expressions_cpp_91_32_(
                     RvalueRef::bind((f).clone()),
                 )
             }),
@@ -374,7 +374,7 @@ impl std_function_int__int__ {
             )
         });
     }
-    fn make_14_class__lambda_at_coroutine_expressions_cpp_91_32_(
+    fn make_16_class__lambda_at_coroutine_expressions_cpp_91_32_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();

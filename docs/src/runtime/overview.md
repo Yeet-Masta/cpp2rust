@@ -46,7 +46,7 @@ Language-feature emulation, used by both models:
   strings up to the null terminator.
 - [`fn_ptr`](./fn-ptr.md): `FnPtr`, function pointers with C-style address
   identity.
-- [`va_args`](./va-args.md): `VaArg` and `VaList`, the representation of
+- [`va_args`](./va-args.md): `VaArg` and `VaArgs`, the representation of
   variadic calls.
 - The [`goto`, `goto_block`, and `switch`](./control-flow.md) proc macros,
   re-exported from `libcc2rs-macros`, which rewrite unstructured control flow

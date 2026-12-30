@@ -83,11 +83,7 @@ fn main_0() -> i32 {
                 i.prefix_inc();
             }
         }
-        {
-            let __r = (stream).with(|__f| __f.close());
-            (stream).delete();
-            __r
-        };
+        libcc2rs::c_fclose(((stream).clone()));
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
@@ -131,11 +127,7 @@ fn main_0() -> i32 {
                 i.prefix_inc();
             }
         }
-        {
-            let __r = (stream).with(|__f| __f.close());
-            (stream).delete();
-            __r
-        };
+        libcc2rs::c_fclose(((stream).clone()));
     }
     let mut gn1: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
         FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fwrite);
@@ -182,11 +174,7 @@ fn main_0() -> i32 {
             ((stream).clone()),
         );
         assert!((n == 10_usize));
-        {
-            let __r = (stream).with(|__f| __f.close());
-            (stream).delete();
-            __r
-        };
+        libcc2rs::c_fclose(((stream).clone()));
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
@@ -212,11 +200,7 @@ fn main_0() -> i32 {
         let mut n: usize =
             ({ (gn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
         assert!((n == 10_usize));
-        {
-            let __r = (stream).with(|__f| __f.close());
-            (stream).delete();
-            __r
-        };
+        libcc2rs::c_fclose(((stream).clone()));
     }
     return 0;
 }

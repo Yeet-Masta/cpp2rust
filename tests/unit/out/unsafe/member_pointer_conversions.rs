@@ -146,7 +146,7 @@ impl std_function_int__Base_ref__int__ {
         let f = (f.as_ptr()
             as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>);
         (&raw mut (*this).callable_).write(
-            std_function_int__Base_ref__int__::make_14_int__Base_ptr__int_(RvalueRef::bind(f)),
+            std_function_int__Base_ref__int__::make_16_int__Base_ptr__int_(RvalueRef::bind(f)),
         );
     }
 }
@@ -175,7 +175,7 @@ impl std_function_int__Base_ref__int__ {
             args_1,
         );
     }
-    unsafe fn make_14_int__Base_ptr__int_(
+    unsafe fn make_16_int__Base_ptr__int_(
         f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>>,
     ) -> *mut std___cpp2rust_callable_base_int__Base_ref__int_ {
         let f = (f.as_ptr()

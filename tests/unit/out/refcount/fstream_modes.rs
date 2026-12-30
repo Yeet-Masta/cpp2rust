@@ -11,6 +11,109 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
+pub struct std_istreambuf_iterator_char____proxy {
+    #[offset(0)]
+    value_: i8,
+    #[offset(8)]
+    #[byte_size(8)]
+    buffer_: Ptr<Stream>,
+}
+impl std_istreambuf_iterator_char____proxy {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_istreambuf_iterator_char__std_char_traits_char__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    buffer_: Ptr<Stream>,
+}
+impl std_istreambuf_iterator_char__std_char_traits_char__ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(this: Ptr<Self>, stream: LvalueRef<Stream>) {
+        let stream = stream.as_pointer();
+        field!(this, buffer_).write(BufferPointer::buffer(&(stream)));
+    }
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> i8 {
+        let this = this.const_cast();
+        return ((this
+            .with(|__s| __s.buffer_.clone())
+            .with_mut(|__v: &mut Stream| __v.buffer_peek())) as i8);
+    }
+    pub fn operator_inc_6(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std_istreambuf_iterator_char__std_char_traits_char__> {
+        let this = this.as_pointer();
+        this.with(|__s| __s.buffer_.clone())
+            .with_mut(|__v: &mut Stream| __v.buffer_next());
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn equal(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return ({
+            (({
+                std_istreambuf_iterator_char__std_char_traits_char__::__at_end(LvalueRef::bind(
+                    this.clone(),
+                ))
+            }) as i32)
+        } == {
+            (({
+                std_istreambuf_iterator_char__std_char_traits_char__::__at_end(LvalueRef::bind(
+                    (other).clone(),
+                ))
+            }) as i32)
+        });
+    }
+    pub fn __at_end(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return ((this.with(|__s| __s.buffer_.clone())).is_null())
+            || (this
+                .with(|__s| __s.buffer_.clone())
+                .with_mut(|__v: &mut Stream| __v.buffer_peek())
+                == (-1_i32 as i32));
+    }
+}
+impl IteratorTraits for std_istreambuf_iterator_char__std_char_traits_char__ {
+    type DifferenceType = i64;
+    type ValueType = i8;
+    type Pointer = Ptr<i8>;
+    type Reference = i8;
+    type IteratorCategory = InputIteratorTag;
+}
+impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
+    fn default() -> Self {
+        {
+            std_istreambuf_iterator_char__std_char_traits_char__ {
+                buffer_: Ptr::<Stream>::null(),
+            }
+        }
+    }
+}
+pub fn operator_ne_0(
+    a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+    b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return !({
+        std_istreambuf_iterator_char__std_char_traits_char__::equal(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    });
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
 pub struct std_ostream_iterator_int__char__std_char_traits_char__ {
     #[offset(0)]
     #[byte_size(8)]
@@ -247,14 +350,30 @@ fn main_0() -> i32 {
                 Stream::from_file(__path, (Stream::IN) | Stream::IN)
             })));
         let _dtor_f = DestroyGuard::new(&f);
-        let all: Value<Vec<i8>> = Rc::new(RefCell::new(bytes_to_string(
-            ((f.as_pointer()).bind_lvalue().as_pointer()).with_mut(Stream::read_to_end),
-        )));
-        let _dtor_all = DestroyGuard::new(&all);
+        object!(all, (Vec<i8>), |all| {
+            temporary!(__tmp_9: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(__tmp_9 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                basic_string_construct_1(
+                    all.clone(),
+                    ({
+                        let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
+                            __v.as_pointer(),
+                            LvalueRef::bind(f.as_pointer()),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }),
+                    <std_istreambuf_iterator_char__std_char_traits_char__>::default(),
+                    LvalueRef::bind(__tmp_9.as_pointer()),
+                )
+            })
+        });
         {
             {
-                let mut __tmp_9 = { (((*all.borrow()).len() - 1) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+                let mut __tmp_10 = { (((*all.borrow()).len() - 1) as u64) };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
             };
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
@@ -263,8 +382,8 @@ fn main_0() -> i32 {
     }
     {
         let f: Value<Stream> = Rc::new(RefCell::new({
-            let mut __tmp_10 = { (Stream::BINARY) | (Stream::ATE) };
-            (fn_).with_c_bytes(|__path| Stream::from_file(__path, (__tmp_10) | Stream::IN))
+            let mut __tmp_11 = { (Stream::BINARY) | (Stream::ATE) };
+            (fn_).with_c_bytes(|__path| Stream::from_file(__path, (__tmp_11) | Stream::IN))
         }));
         let _dtor_f = DestroyGuard::new(&f);
         let sz: Value<i64> = Rc::new(RefCell::new((*f.borrow_mut()).read_position()));
@@ -276,11 +395,11 @@ fn main_0() -> i32 {
             ((({ (*sz.borrow()) }) as usize),)
         ));
         {
-            let mut __tmp_11 = { (b).data() };
-            let mut __tmp_12 = { ({ (*sz.borrow()) }) };
-            let __bytes = (*f.borrow_mut()).read_bytes((__tmp_12) as usize);
+            let mut __tmp_12 = { (b).data() };
+            let mut __tmp_13 = { ({ (*sz.borrow()) }) };
+            let __bytes = (*f.borrow_mut()).read_bytes((__tmp_13) as usize);
             for __i in 0..__bytes.len() {
-                (__tmp_11).offset(__i).write(__bytes[__i] as i8);
+                (__tmp_12).offset(__i).write(__bytes[__i] as i8);
             }
         };
         {
@@ -288,8 +407,8 @@ fn main_0() -> i32 {
                 match (
                     {
                         {
-                            let mut __tmp_15 = { ({ (*sz.borrow()) }) };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_15)));
+                            let mut __tmp_16 = { ({ (*sz.borrow()) }) };
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_16)));
                         };
                         {
                             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
@@ -298,15 +417,15 @@ fn main_0() -> i32 {
                     },
                     { (*f.borrow()).count() },
                 ) {
-                    (__tmp_14, mut __tmp_16) => {
-                        __tmp_14.with_mut(|__v: &mut Stream| __v.put((__tmp_16)));
-                        (__tmp_14).clone()
+                    (__tmp_15, mut __tmp_17) => {
+                        __tmp_15.with_mut(|__v: &mut Stream| __v.put((__tmp_17)));
+                        (__tmp_15).clone()
                     }
                 },
                 { ((b).element((1_usize)).read()) },
             ) {
-                (__tmp_13, mut __tmp_17) => {
-                    __tmp_13.with_mut(|__v: &mut Stream| __v.put((__tmp_17)));
+                (__tmp_14, mut __tmp_18) => {
+                    __tmp_14.with_mut(|__v: &mut Stream| __v.put((__tmp_18)));
                 }
             };
             {
@@ -324,21 +443,21 @@ fn main_0() -> i32 {
             match (
                 match (
                     {
-                        let mut __tmp_20 = { (*f.borrow()).is_open() };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_20)));
+                        let mut __tmp_21 = { (*f.borrow()).is_open() };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_21)));
                         libcc2rs::cout()
                     },
                     { (*f.borrow()).is_failed() },
                 ) {
-                    (__tmp_19, mut __tmp_21) => {
-                        __tmp_19.with_mut(|__v: &mut Stream| __v.put((__tmp_21)));
-                        (__tmp_19).clone()
+                    (__tmp_20, mut __tmp_22) => {
+                        __tmp_20.with_mut(|__v: &mut Stream| __v.put((__tmp_22)));
+                        (__tmp_20).clone()
                     }
                 },
                 { (*f.borrow()).is_good() },
             ) {
-                (__tmp_18, mut __tmp_22) => {
-                    __tmp_18.with_mut(|__v: &mut Stream| __v.put((__tmp_22)));
+                (__tmp_19, mut __tmp_23) => {
+                    __tmp_19.with_mut(|__v: &mut Stream| __v.put((__tmp_23)));
                 }
             };
             {
@@ -348,21 +467,21 @@ fn main_0() -> i32 {
     }
     {
         let f: Value<Stream> = Rc::new(RefCell::new({
-            let mut __tmp_23 = { (Stream::IN) | (Stream::OUT) };
-            (fn_).with_c_bytes(|__path| Stream::from_file(__path, (__tmp_23)))
+            let mut __tmp_24 = { (Stream::IN) | (Stream::OUT) };
+            (fn_).with_c_bytes(|__path| Stream::from_file(__path, (__tmp_24)))
         }));
         let _dtor_f = DestroyGuard::new(&f);
         {
-            let mut __tmp_24 = { (0_i64) };
-            (*f.borrow_mut()).seek_write((__tmp_24), 0);
+            let mut __tmp_25 = { (0_i64) };
+            (*f.borrow_mut()).seek_write((__tmp_25), 0);
         };
         {
             let __bytes = (Ptr::<i8>::from_string_literal(b"J")).to_c_u8_bytes();
             (*f.borrow_mut()).put_str(&__bytes);
         };
         {
-            let mut __tmp_25 = { (0_i64) };
-            (*f.borrow_mut()).seek_read((__tmp_25), 0);
+            let mut __tmp_26 = { (0_i64) };
+            (*f.borrow_mut()).seek_read((__tmp_26), 0);
         };
         let mut c: i8 = 0_i8;
         let mut k: i32 = 0;
@@ -384,8 +503,8 @@ fn main_0() -> i32 {
                 },
                 { (*f.borrow()).is_eof() },
             ) {
-                (__tmp_26, mut __tmp_27) => {
-                    __tmp_26.with_mut(|__v: &mut Stream| __v.put((__tmp_27)));
+                (__tmp_27, mut __tmp_28) => {
+                    __tmp_27.with_mut(|__v: &mut Stream| __v.put((__tmp_28)));
                 }
             };
             {
@@ -403,14 +522,14 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     {
-        temporary!(__tmp_28: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_29: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_30: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_28 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_29 = Rc::new(RefCell::new((v).end())));
-            copy_0(
-                ParameterObject::bind(__tmp_28.as_pointer()),
+            temporary!(__tmp_29 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_30 = Rc::new(RefCell::new((v).end())));
+            copy_2(
                 ParameterObject::bind(__tmp_29.as_pointer()),
+                ParameterObject::bind(__tmp_30.as_pointer()),
                 {
                     let __v: Value<std_ostream_iterator_int__char__std_char_traits_char__> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -438,7 +557,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn copy_0(
+pub fn copy_2(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     out: std_ostream_iterator_int__char__std_char_traits_char__,
@@ -472,5 +591,47 @@ pub fn copy_0(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
     return (*out.borrow()).clone();
+}
+pub fn basic_string_construct_1(
+    __return: Ptr<Vec<i8>>,
+    first: std_istreambuf_iterator_char__std_char_traits_char__,
+    last: std_istreambuf_iterator_char__std_char_traits_char__,
+    _a2: LvalueRef<Const<CxxAllocator<i8>>>,
+) {
+    let _a2 = _a2.const_cast();
+    let first: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
+        Rc::new(RefCell::new(first));
+    let last: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
+        Rc::new(RefCell::new(last));
+    let string: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_string = DestroyGuard::new(&string);
+    'loop_: while ({
+        operator_ne_0(
+            LvalueRef::bind(first.as_pointer()),
+            LvalueRef::bind(last.as_pointer()),
+        )
+    }) {
+        'for_body: {
+            {
+                let mut __tmp_31 = {
+                    ({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(first.as_pointer()),
+                        )
+                    })
+                };
+                string.with_mut(|__b0| {
+                    (*__b0).pop();
+                    (*__b0).push((__tmp_31));
+                    (*__b0).push(0)
+                })
+            };
+        }
+        std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
+            first.as_pointer(),
+        ));
+    }
+    __return.write((*string.borrow_mut()).take_chars());
+    return;
 }
 pub fn __cpp2rust_init_globals() {}

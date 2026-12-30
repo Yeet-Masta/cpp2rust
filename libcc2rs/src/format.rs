@@ -261,9 +261,13 @@ fn number(rest: &mut &[u8]) -> usize {
 // Formats like C's printf. The format, the strings and the result are bytes,
 // which need not be UTF-8.
 pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
+    format_va(fmt, va.iter())
+}
+
+// Formats like vprintf.
+pub fn format_va(fmt: &[u8], mut va: impl crate::VaArgs) -> Vec<u8> {
     let mut out = Vec::with_capacity(fmt.len());
-    let mut va = va.iter();
-    let mut next = || va.next().expect("format_c: missing argument");
+    let mut next = || crate::VaArgs::next_arg(&mut va);
     let mut rest = fmt;
     while let Some(start) = rest.iter().position(|&b| b == b'%') {
         out.extend_from_slice(&rest[..start]);
@@ -282,7 +286,7 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
         }
         if rest.starts_with(b"*") {
             rest = &rest[1..];
-            let width = i32::get(next());
+            let width = i32::get(&next());
             spec.left |= width < 0;
             spec.width = width.unsigned_abs() as usize;
         } else {
@@ -292,7 +296,7 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
             rest = &rest[1..];
             spec.precision = if rest.starts_with(b"*") {
                 rest = &rest[1..];
-                usize::try_from(i32::get(next())).ok()
+                usize::try_from(i32::get(&next())).ok()
             } else {
                 Some(number(&mut rest))
             };
@@ -323,17 +327,14 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
             b'%' => out.push(b'%'),
             b'c' if length != Length::Long => {
                 spec.precision = None;
-                format_bytes(&mut out, &spec, &[i32::get(next()) as u8]);
+                format_bytes(&mut out, &spec, &[i32::get(&next()) as u8]);
             }
             b'c' => {
                 spec.precision = None;
-                format_bytes(&mut out, &spec, &wide_to_bytes(&[i32::get(next())]));
+                format_bytes(&mut out, &spec, &wide_to_bytes(&[i32::get(&next())]));
             }
             b's' if length == Length::Long => {
-                let VaArg::Ptr(p) = next() else {
-                    panic!("format_c: %ls expects a string argument")
-                };
-                let p = p.reinterpret_cast::<i32>();
+                let string = next();
                 let limit = spec.precision.unwrap_or(usize::MAX);
                 let mut bytes = Vec::new();
                 for i in 0.. {
@@ -341,7 +342,7 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
                     if bytes.len() >= limit {
                         break;
                     }
-                    let c = p.offset(i).read();
+                    let c = string.wide_char(i);
                     let encoded = wide_to_bytes(&[c]);
                     if c == 0 || bytes.len() + encoded.len() > limit {
                         break;
@@ -351,14 +352,11 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
                 format_bytes(&mut out, &spec, &bytes);
             }
             b's' => {
-                let VaArg::Ptr(p) = next() else {
-                    panic!("format_c: %s expects a string argument")
-                };
-                p.reinterpret_cast::<i8>()
-                    .with_c_bytes(|s| format_bytes(&mut out, &spec, s));
+                let string = next().c_bytes(spec.precision.unwrap_or(usize::MAX));
+                format_bytes(&mut out, &spec, &string);
             }
             b'p' => {
-                let (_, address) = integer_arg(next(), Length::Other, false);
+                let (_, address) = integer_arg(&next(), Length::Other, false);
                 if address == 0 {
                     spec.precision = None;
                     format_bytes(&mut out, &spec, b"(nil)");
@@ -369,12 +367,18 @@ pub fn format_c(fmt: &[u8], va: &[VaArg]) -> Vec<u8> {
             }
             b'd' | b'i' | b'u' | b'o' | b'x' | b'X' => {
                 let signed = matches!(conversion, b'd' | b'i');
-                let (negative, magnitude) = integer_arg(next(), length, signed);
+                let (negative, magnitude) = integer_arg(&next(), length, signed);
                 format_integer(&mut out, &spec, conversion, negative, magnitude);
             }
             b'a' | b'A' | b'e' | b'E' | b'f' | b'F' | b'g' | b'G' => {
-                format_float(&mut out, &spec, conversion, f64::get(next()));
+                format_float(&mut out, &spec, conversion, f64::get(&next()));
             }
+            b'n' => match length {
+                Length::Char => next().store(out.len() as i8),
+                Length::Short => next().store(out.len() as i16),
+                Length::Long => next().store(out.len() as i64),
+                Length::Other => next().store(out.len() as i32),
+            },
             _ => panic!(
                 "format_c: conversion %{} is not supported",
                 conversion as char

@@ -33,13 +33,7 @@ pub fn test_fputc_fputs_0() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -84,13 +78,7 @@ pub fn test_fputc_fputs_0() {
             (3_usize)
         ) == 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
@@ -131,13 +119,7 @@ pub fn test_fgets_getc_2() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -335,13 +317,7 @@ pub fn test_fgets_getc_2() {
             }
         } == 255)
     );
-    assert!(
-        ({
-            let __r = (writer).with(|__f| __f.close());
-            (writer).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((writer).clone())) == 0));
     assert!(((fp).with_mut(|__f| __f.getc()) == (-1_i32)));
     (*buf.borrow_mut())[(0) as usize] = (('x' as i32) as i8);
     assert!(
@@ -363,13 +339,7 @@ pub fn test_fgets_getc_2() {
     );
     assert!((!((fp).with(|__f| __f.eof) as i32 != 0)));
     assert!(((fp).with_mut(|__f| __f.getc()) == 255));
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
@@ -398,13 +368,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -510,13 +474,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
         ) == 0)
     );
     assert!(((fp).with(|__f| __f.err) as i32 != 0));
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
@@ -580,13 +538,7 @@ pub fn test_freopen_4() {
             (5_usize)
         ) == 0)
     );
-    assert!(
-        ({
-            let __r = (fp2).with(|__f| __f.close());
-            (fp2).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp2).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
@@ -615,13 +567,7 @@ pub fn test_fseeko_5() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -665,13 +611,7 @@ pub fn test_fseeko_5() {
         } == 0)
     );
     assert!(((fp).with_mut(|__f| __f.getc()) == ('r' as i32)));
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
@@ -701,13 +641,7 @@ pub fn test_rename_6() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (from)
             .with_c_os_str(|__from| (to).with_c_os_str(|__to| ::std::fs::rename(__from, __to)))
@@ -737,13 +671,7 @@ pub fn test_rename_6() {
         None => Ptr::null(),
     };
     assert!((!((fp).is_null())));
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (from)
             .with_c_os_str(|__from| (to).with_c_os_str(|__to| ::std::fs::rename(__from, __to)))
@@ -784,13 +712,7 @@ pub fn test_setvbuf_7() {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,

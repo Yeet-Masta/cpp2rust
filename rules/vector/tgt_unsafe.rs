@@ -780,3 +780,15 @@ unsafe fn f157<
 {
     CxxVector::assign_iterators(a0, a1, a2)
 }
+
+unsafe fn f158(a0: *mut bool) {
+    *a0 = !*a0
+}
+
+unsafe fn f159(a0: *mut bool, a1: *mut bool) {
+    ::std::ptr::swap(a0, a1)
+}
+
+unsafe fn f160(a0: *mut bool, a1: *mut bool) {
+    ::std::ptr::swap(a0, a1)
+}

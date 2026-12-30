@@ -28,13 +28,7 @@ fn main_0() -> i32 {
             false => -1,
         } >= 0)
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     libcc2rs::cpp2rust_errno().write(0);
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp"))
@@ -56,13 +50,7 @@ fn main_0() -> i32 {
         None => Ptr::null(),
     };
     assert!((!((fp).is_null())));
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     fp = match CFile::open(
         &(Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"wb")).to_c_u8_bytes(),
@@ -72,13 +60,7 @@ fn main_0() -> i32 {
     };
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     if (!((fp).is_null())) {
-        assert!(
-            ({
-                let __r = (fp).with(|__f| __f.close());
-                (fp).delete();
-                __r
-            } == 0)
-        );
+        assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
         assert!(
             (({
                 let mut __tmp_0 = { (st.as_pointer()) };

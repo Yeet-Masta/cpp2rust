@@ -131,11 +131,7 @@ fn main_0() -> i32 {
         (::std::mem::size_of::<[i8; 32]>()),
         ((f).clone()),
     );
-    {
-        let __r = (f).with(|__f| __f.close());
-        (f).delete();
-        __r
-    };
+    libcc2rs::c_fclose(((f).clone()));
     assert!((n == 16_usize));
     assert!(
         ({

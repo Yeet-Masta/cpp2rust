@@ -412,3 +412,13 @@ template <typename T1, typename T2 = std::allocator<T1>, typename T3>
 void f157(std::vector<T1, T2> &a0, T3 a1, T3 a2) {
   return a0.assign(a1, a2);
 }
+
+void f158(std::vector<bool>::reference a0) { return a0.flip(); }
+
+void f159(std::vector<bool>::reference a0, std::vector<bool>::reference a1) {
+  return std::vector<bool>::swap(a0, a1);
+}
+
+void f160(std::vector<bool>::reference a0, std::vector<bool>::reference a1) {
+  return swap(a0, a1);
+}

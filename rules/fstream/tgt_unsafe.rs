@@ -15,10 +15,6 @@ fn t3() -> Stream {
     Stream::closed()
 }
 
-fn t4() -> *mut Stream {
-    ::std::ptr::null_mut()
-}
-
 fn t5() -> Stream {
     Stream::closed()
 }
@@ -139,18 +135,87 @@ fn f28(a0: *const Stream) -> *mut Stream {
     a0.cast_mut()
 }
 
-fn f29(a0: *mut Stream) -> *mut Stream {
+fn f29(a0: *const Stream) -> *mut Stream {
+    a0.cast_mut()
+}
+
+fn f30(a0: *const Stream) -> *mut Stream {
+    a0.cast_mut()
+}
+
+fn f31(a0: *const Stream) -> *mut Stream {
+    BufferPointer::buffer(&a0.cast_mut())
+}
+
+fn f32(a0: *mut Stream, a1: *mut Stream) -> *mut Stream {
+    BufferPointer::set_buffer(&a0, a1)
+}
+
+fn f33(a0: *mut Stream) -> Stream {
+    Stream::over(a0)
+}
+
+fn f34(a0: *mut Stream) -> Stream {
+    Stream::over(a0)
+}
+
+fn f35(a0: *mut Stream) -> Stream {
+    Stream::over(a0)
+}
+
+fn f36(a0: &mut Stream) -> i32 {
+    a0.buffer_peek()
+}
+
+fn f37(a0: &mut Stream) -> i32 {
+    a0.buffer_next()
+}
+
+fn f38(a0: &mut Stream) -> i32 {
+    a0.buffer_next();
+    a0.buffer_peek()
+}
+
+fn f39(a0: &mut Stream) -> i32 {
+    a0.buffer_back(None)
+}
+
+fn f40(a0: &mut Stream, a1: libc::c_char) -> i32 {
+    a0.buffer_back(Some(a1 as u8))
+}
+
+fn f41(a0: &mut Stream, a1: libc::c_char) -> i32 {
+    if a0.buffer_write(&[a1 as u8]) == 1 {
+        a1 as u8 as i32
+    } else {
+        -1
+    }
+}
+
+unsafe fn f42(a0: &mut Stream, a1: *const libc::c_char, a2: i64) -> i64 {
+    a0.buffer_write(::std::slice::from_raw_parts(a1.cast(), a2 as usize))
+}
+
+unsafe fn f43(a0: &mut Stream, a1: *mut libc::c_char, a2: i64) -> i64 {
+    let __bytes = a0.buffer_read(a2 as usize);
+    ::std::ptr::copy_nonoverlapping(__bytes.as_ptr().cast(), a1, __bytes.len());
+    __bytes.len() as i64
+}
+
+fn f44(a0: &mut Stream) -> i32 {
+    a0.buffer_sync()
+}
+
+fn f45(a0: &Stream) -> i64 {
+    a0.buffer_available()
+}
+
+fn f46(a0: &mut Stream, a1: *mut Stream) -> &mut Stream {
+    a0.put_buffer(&a1);
     a0
 }
 
-fn f30(a0: LvalueRef<Stream>) -> *mut Stream {
-    a0.as_ptr()
-}
-
-fn f31() -> *mut Stream {
-    ::std::ptr::null_mut()
-}
-
-fn f32(a0: &*mut Stream) -> *mut Stream {
-    *a0
+fn f47(a0: &mut Stream, a1: *mut Stream) -> &mut Stream {
+    a0.get_buffer(&a1);
+    a0
 }

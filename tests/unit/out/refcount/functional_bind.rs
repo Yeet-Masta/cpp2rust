@@ -202,7 +202,7 @@ impl std_function_int__int__ {
         f: RvalueRef<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__>,
     ) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_int__int__::make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(( { std_function_int__int__::make_16_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
     }
 }
 #[derive(TypeTraits)]
@@ -228,7 +228,7 @@ impl std_function_int__int__ {
             )
         });
     }
-    fn make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___(
+    fn make_16_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___(
         f: RvalueRef<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();

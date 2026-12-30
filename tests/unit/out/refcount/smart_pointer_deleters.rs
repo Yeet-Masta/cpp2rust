@@ -2617,11 +2617,7 @@ impl Closer {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut f: Ptr<CFile>) {
         let this = this.const_cast();
         printf!(b"close\n");
-        {
-            let __r = (f).with(|__f| __f.close());
-            (f).delete();
-            __r
-        };
+        libcc2rs::c_fclose(((f).clone()));
     }
 }
 pub fn main() {
@@ -2888,11 +2884,7 @@ fn main_0() -> i32 {
     0
 }
 pub fn fclose_pointer_11(mut arg0: Ptr<CFile>) -> i32 {
-    return {
-        let __r = (arg0).with(|__f| __f.close());
-        (arg0).delete();
-        __r
-    };
+    return libcc2rs::c_fclose(((arg0).clone()));
 }
 pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {

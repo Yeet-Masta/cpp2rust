@@ -110,11 +110,7 @@ pub fn test_fileno_3() {
     };
     assert!((!((fp).is_null())));
     assert!(((fp).with(|__f| __f.fd) > 2));
-    {
-        let __r = (fp).with(|__f| __f.close());
-        (fp).delete();
-        __r
-    };
+    libcc2rs::c_fclose(((fp).clone()));
     assert!(
         (match (file).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,

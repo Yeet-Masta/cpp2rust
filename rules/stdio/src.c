@@ -5,6 +5,7 @@
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
+#include <stdarg.h>
 #include <stdio.h>
 
 typedef FILE *t1;
@@ -129,6 +130,32 @@ int (*f50)(const char *, ...) = scanf;
 int (*f51)(FILE *, const char *, ...) = fscanf;
 
 int (*f52)(const char *, const char *, ...) = sscanf;
+
+int f53(const char *a0, va_list a1) { return (vprintf)(a0, a1); }
+
+int f54(FILE *a0, const char *a1, va_list a2) { return (vfprintf)(a0, a1, a2); }
+
+int f55(char *a0, const char *a1, va_list a2) { return (vsprintf)(a0, a1, a2); }
+
+int f56(char *a0, size_t a1, const char *a2, va_list a3) {
+  return (vsnprintf)(a0, a1, a2, a3);
+}
+
+int f57(int a0, const char *a1, va_list a2) { return (vdprintf)(a0, a1, a2); }
+
+int f58(char **a0, const char *a1, va_list a2) {
+  return (vasprintf)(a0, a1, a2);
+}
+
+int (*f59)(char **, const char *, ...) = asprintf;
+
+int f60(const char *a0, va_list a1) { return (vscanf)(a0, a1); }
+
+int f61(FILE *a0, const char *a1, va_list a2) { return (vfscanf)(a0, a1, a2); }
+
+int f62(const char *a0, const char *a1, va_list a2) {
+  return (vsscanf)(a0, a1, a2);
+}
 
 typedef fpos_t t3;
 

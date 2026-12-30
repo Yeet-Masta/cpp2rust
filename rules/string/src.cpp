@@ -28,11 +28,6 @@ const char *f5(const std::string &s) { return s.c_str(); }
 
 std::string f7(const char *s, std::size_t n) { return std::string(s, n); }
 
-std::string f8(std::istreambuf_iterator<char> first,
-               std::istreambuf_iterator<char> last) {
-  return std::string(first, last);
-}
-
 std::string f9(std::size_t n, char ch) { return std::string(n, ch); }
 
 std::string f10(const char *s) { return std::string(s); }

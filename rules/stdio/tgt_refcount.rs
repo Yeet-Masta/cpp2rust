@@ -19,9 +19,7 @@ fn f1(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<CFile> {
 }
 
 fn f2(a0: Ptr<CFile>) -> i32 {
-    let __r = a0.with(|__f| __f.close());
-    a0.delete();
-    __r
+    libcc2rs::c_fclose(a0)
 }
 
 fn f3(a0: Ptr<CFile>) -> i64 {
@@ -308,6 +306,50 @@ fn f51(a0: Ptr<CFile>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
 
 fn f52(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
     libcc2rs::c_sscanf(a0, a1, &va)
+}
+
+fn f53(a0: Ptr<i8>, a1: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vfprintf(libcc2rs::c_stdout(), a0, a1)
+}
+
+fn f54(a0: Ptr<CFile>, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vfprintf(a0, a1, a2)
+}
+
+fn f55(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vsnprintf(a0, usize::MAX, a1, a2)
+}
+
+fn f56(a0: Ptr<i8>, a1: usize, a2: Ptr<i8>, a3: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vsnprintf(a0, a1, a2, a3)
+}
+
+fn f57(a0: i32, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vdprintf(a0, a1, a2)
+}
+
+fn f58(a0: Ptr<Ptr<i8>>, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    let __text = a1.with_c_bytes(|__fmt| libcc2rs::format_va(__fmt, a2));
+    a0.write(libcc2rs::c_string(&__text));
+    __text.len() as i32
+}
+
+fn f59(a0: Ptr<Ptr<i8>>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    let __text = a1.with_c_bytes(|__fmt| libcc2rs::format_c(__fmt, &va));
+    a0.write(libcc2rs::c_string(&__text));
+    __text.len() as i32
+}
+
+fn f60(a0: Ptr<i8>, a1: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vfscanf(libcc2rs::c_stdin(), a0, a1)
+}
+
+fn f61(a0: Ptr<CFile>, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vfscanf(a0, a1, a2)
+}
+
+fn f62(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<VaArg>) -> i32 {
+    libcc2rs::c_vsscanf(a0, a1, a2)
 }
 
 fn t3() -> i64 {

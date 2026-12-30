@@ -67,6 +67,12 @@ pub fn c_strdup(a0: Ptr<i8>) -> Ptr<i8> {
     Ptr::alloc_array(bytes.into_boxed_slice())
 }
 
+/// Allocates a C string.
+pub fn c_string(bytes: &[u8]) -> Ptr<i8> {
+    let chars = bytes.iter().chain([&0]).map(|&byte| byte as i8);
+    Ptr::alloc_array(chars.collect())
+}
+
 /// # Safety
 ///
 /// Same contract as C's `malloc`.

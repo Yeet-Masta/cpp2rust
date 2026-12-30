@@ -316,7 +316,7 @@ impl std_function_int__int__ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
         (&raw mut (*this).callable_).write(
-            std_function_int__int__::make_14_class__lambda_at_coroutine_expressions_cpp_91_32_(
+            std_function_int__int__::make_16_class__lambda_at_coroutine_expressions_cpp_91_32_(
                 RvalueRef::bind(f),
             ),
         );
@@ -341,7 +341,7 @@ impl std_function_int__int__ {
             args,
         );
     }
-    unsafe fn make_14_class__lambda_at_coroutine_expressions_cpp_91_32_(
+    unsafe fn make_16_class__lambda_at_coroutine_expressions_cpp_91_32_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);

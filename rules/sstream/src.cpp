@@ -50,3 +50,33 @@ std::stringstream f13(std::stringstream &&a0) {
 std::string f14(const std::stringstream &a0) { return a0.str(); }
 
 void f15(std::stringstream &a0, const std::string &a1) { return a0.str(a1); }
+
+std::stringbuf *f22(const std::ostringstream &a0) { return a0.rdbuf(); }
+
+std::stringbuf *f23(const std::istringstream &a0) { return a0.rdbuf(); }
+
+std::stringbuf *f24(const std::stringstream &a0) { return a0.rdbuf(); }
+
+std::stringbuf f25() { return std::stringbuf(); }
+
+std::stringbuf f26(std::ios_base::openmode a0) { return std::stringbuf(a0); }
+
+std::stringbuf f27(const std::string &a0, std::ios_base::openmode a1) {
+  return std::stringbuf(a0, a1);
+}
+
+std::string f28(const std::stringbuf &a0) { return a0.str(); }
+
+void f29(std::stringbuf &a0, const std::string &a1) { return a0.str(a1); }
+
+std::ostringstream f30(std::ios_base::openmode a0) {
+  return std::ostringstream(a0);
+}
+
+std::istringstream f31(std::ios_base::openmode a0) {
+  return std::istringstream(a0);
+}
+
+std::stringstream f32(std::ios_base::openmode a0) {
+  return std::stringstream(a0);
+}

@@ -246,6 +246,12 @@ std::istream &f104(std::istream &a0, std::streamsize a1, int a2) {
   return a0.ignore(a1, a2);
 }
 
+std::istream &f189(std::istream &a0) { return a0.ignore(); }
+
+std::istream &f190(std::istream &a0, std::streamsize a1) {
+  return a0.ignore(a1);
+}
+
 std::istream &f105(std::istream &a0, char *a1, std::streamsize a2) {
   return a0.getline(a1, a2);
 }

@@ -91,7 +91,7 @@ impl std_function_int__int__ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: LvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
         (&raw mut (*this).callable_).write(
-            std_function_int__int__::make_14_class__lambda_at_std_function_cpp_21_14__ref(
+            std_function_int__int__::make_16_class__lambda_at_std_function_cpp_21_14__ref(
                 LvalueRef::bind(f),
             ),
         );
@@ -101,7 +101,7 @@ impl std_function_int__int__ {
     pub unsafe fn constructor_5_2(this: *mut Self, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
         (&raw mut (*this).callable_).write(
-            std_function_int__int__::make_14_class__lambda_at_std_function_cpp_23_34_(
+            std_function_int__int__::make_16_class__lambda_at_std_function_cpp_23_34_(
                 RvalueRef::bind(f),
             ),
         );
@@ -109,13 +109,13 @@ impl std_function_int__int__ {
 }
 impl std_function_int__int__ {
     pub unsafe fn constructor_5_3(this: *mut Self, f: Option<unsafe fn(i32) -> i32>) {
-        (&raw mut (*this).callable_).write(std_function_int__int__::make_14_int__ref__int_(f));
+        (&raw mut (*this).callable_).write(std_function_int__int__::make_16_int__ref__int_(f));
     }
 }
 impl std_function_int__int__ {
     pub unsafe fn constructor_5_4(this: *mut Self, f: RvalueRef<Add>) {
         let f = (f.as_ptr() as *mut Add);
-        (&raw mut (*this).callable_).write(std_function_int__int__::make_14_struct_Add(
+        (&raw mut (*this).callable_).write(std_function_int__int__::make_16_struct_Add(
             RvalueRef::bind(f),
         ));
     }
@@ -124,7 +124,7 @@ impl std_function_int__int__ {
     pub unsafe fn constructor_5_5(this: *mut Self, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
         (&raw mut (*this).callable_).write(
-            std_function_int__int__::make_14_class__lambda_at_std_function_cpp_28_42_(
+            std_function_int__int__::make_16_class__lambda_at_std_function_cpp_28_42_(
                 RvalueRef::bind(f),
             ),
         );
@@ -163,7 +163,7 @@ impl std_function_int__int__ {
             args,
         );
     }
-    unsafe fn make_14_class__lambda_at_std_function_cpp_21_14__ref(
+    unsafe fn make_16_class__lambda_at_std_function_cpp_21_14__ref(
         f: LvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
@@ -177,7 +177,7 @@ impl std_function_int__int__ {
             __base
         ) as *mut std___cpp2rust_callable_base_int__int_);
     }
-    unsafe fn make_14_class__lambda_at_std_function_cpp_23_34_(
+    unsafe fn make_16_class__lambda_at_std_function_cpp_23_34_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
@@ -191,7 +191,7 @@ impl std_function_int__int__ {
             __base
         ) as *mut std___cpp2rust_callable_base_int__int_);
     }
-    unsafe fn make_14_int__ref__int_(
+    unsafe fn make_16_int__ref__int_(
         f: Option<unsafe fn(i32) -> i32>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         {}
@@ -212,7 +212,7 @@ impl std_function_int__int__ {
             __base
         ) as *mut std___cpp2rust_callable_base_int__int_);
     }
-    unsafe fn make_14_struct_Add(f: RvalueRef<Add>) -> *mut std___cpp2rust_callable_base_int__int_ {
+    unsafe fn make_16_struct_Add(f: RvalueRef<Add>) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut Add);
         {}
         return (base_ptr!(
@@ -226,7 +226,7 @@ impl std_function_int__int__ {
             __base
         ) as *mut std___cpp2rust_callable_base_int__int_);
     }
-    unsafe fn make_14_class__lambda_at_std_function_cpp_28_42_(
+    unsafe fn make_16_class__lambda_at_std_function_cpp_28_42_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
@@ -330,7 +330,7 @@ impl std_function_void__const_std_basic_string_char__ref__ {
     ) -> LvalueRef<std_function_void__const_std_basic_string_char__ref__> {
         let this = (this.as_ptr() as *mut std_function_void__const_std_basic_string_char__ref__);
         let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<Vec<libc::c_char>>>)>);
-        let mut callable : *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ = std_function_void__const_std_basic_string_char__ref__::make_14_class__lambda_at_std_function_cpp_35_10_ ( RvalueRef ::bind ( f ) , ) ;
+        let mut callable : *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ = std_function_void__const_std_basic_string_char__ref__::make_16_class__lambda_at_std_function_cpp_35_10_ ( RvalueRef ::bind ( f ) , ) ;
         {
             let __p = (*this).callable_;
             if !__p.is_null() {
@@ -343,7 +343,7 @@ impl std_function_void__const_std_basic_string_char__ref__ {
         (*this).callable_ = callable;
         return LvalueRef::bind(&mut (*this));
     }
-    unsafe fn make_14_class__lambda_at_std_function_cpp_35_10_(
+    unsafe fn make_16_class__lambda_at_std_function_cpp_35_10_(
         f: RvalueRef<FnPtr<fn(LvalueRef<Const<Vec<libc::c_char>>>)>>,
     ) -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<Vec<libc::c_char>>>)>);

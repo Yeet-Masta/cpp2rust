@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{FdRegistry, Ptr, VaArg, VaArgGet, cpp2rust_errno};
+use crate::{FdRegistry, Ptr, VaArg, cpp2rust_errno};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::os::unix::process::ExitStatusExt;
@@ -403,11 +403,7 @@ fn scan_set(format: &[u8]) -> ([bool; 256], usize) {
     (set, at + 1)
 }
 
-fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
-    fn store<T: crate::ByteRepr + crate::TriviallyCopyable + 'static>(arg: &VaArg, value: T) {
-        Ptr::<T>::get(arg).write(value);
-    }
-    let mut va = va.iter();
+fn scan(input: &mut Input, format: &[u8], mut va: impl crate::VaArgs) -> i32 {
     let mut count = 0;
     let mut converted = false;
     let mut rest = format;
@@ -446,7 +442,7 @@ fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
         if conversion != b'n' && input.peek().is_none() {
             return if converted { count } else { -1 };
         }
-        let mut arg = || va.next().expect("scanf: missing argument");
+        let mut arg = || va.next_arg();
         match conversion {
             b'd' | b'i' | b'u' | b'o' | b'x' | b'X' | b'p' | b'n' => {
                 let value = if conversion == b'n' {
@@ -474,10 +470,10 @@ fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
                 };
                 if !suppressed {
                     match length {
-                        b"hh" => store(arg(), value as i8),
-                        b"h" => store(arg(), value as i16),
-                        b"" => store(arg(), value as i32),
-                        _ => store(arg(), value as i64),
+                        b"hh" => arg().store(value as i8),
+                        b"h" => arg().store(value as i16),
+                        b"" => arg().store(value as i32),
+                        _ => arg().store(value as i64),
                     }
                 }
             }
@@ -487,8 +483,8 @@ fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
                 };
                 if !suppressed {
                     match length {
-                        b"" => store(arg(), value as f32),
-                        _ => store(arg(), value),
+                        b"" => arg().store(value as f32),
+                        _ => arg().store(value),
                     }
                 }
             }
@@ -515,7 +511,7 @@ fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
                     if conversion != b'c' {
                         text.push(0);
                     }
-                    Ptr::<i8>::get(arg()).write_c_bytes(&text);
+                    arg().store_bytes(&text);
                 }
             }
             other => panic!("scanf: unsupported conversion %{}", other as char),
@@ -526,7 +522,16 @@ fn scan(input: &mut Input, format: &[u8], va: &[VaArg]) -> i32 {
     count
 }
 
-pub fn c_fscanf(file: Ptr<CFile>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+pub fn c_fclose(file: Ptr<CFile>) -> i32 {
+    let result = file.with(|file| file.close());
+    // The standard streams aren't allocated.
+    if ![crate::c_stdin(), crate::c_stdout(), crate::c_stderr()].contains(&file) {
+        file.delete();
+    }
+    result
+}
+
+pub fn c_vfscanf(file: Ptr<CFile>, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
     let mut get = || u8::try_from(file.with_mut(CFile::getc)).ok();
     let mut input = Input {
         get: &mut get,
@@ -540,12 +545,152 @@ pub fn c_fscanf(file: Ptr<CFile>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
     result
 }
 
-pub fn c_sscanf(string: Ptr<i8>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
-    let mut bytes = string.to_c_u8_bytes().into_iter();
+pub fn c_fscanf(file: Ptr<CFile>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+    c_vfscanf(file, format, va.iter())
+}
+
+fn scan_bytes(string: &[u8], format: &[u8], va: impl crate::VaArgs) -> i32 {
+    let mut bytes = string.iter().copied();
     let mut input = Input {
         get: &mut || bytes.next(),
         next: None,
         used: 0,
     };
-    scan(&mut input, &format.to_c_u8_bytes(), va)
+    scan(&mut input, format, va)
+}
+
+pub fn c_vsscanf(string: Ptr<i8>, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
+    scan_bytes(&string.to_c_u8_bytes(), &format.to_c_u8_bytes(), va)
+}
+
+pub fn c_sscanf(string: Ptr<i8>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
+    c_vsscanf(string, format, va.iter())
+}
+
+pub fn c_vfprintf(file: Ptr<CFile>, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
+    let text = format.with_c_bytes(|format| crate::format_va(format, va));
+    file.with_mut(|file| file.write(&text)) as i32
+}
+
+pub fn c_vdprintf(fd: i32, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
+    let text = format.with_c_bytes(|format| crate::format_va(format, va));
+    CFile::new(fd).write(&text) as i32
+}
+
+pub fn c_vsnprintf(buffer: Ptr<i8>, size: usize, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
+    let mut text = format.with_c_bytes(|format| crate::format_va(format, va));
+    let len = text.len() as i32;
+    if size > 0 {
+        text.truncate(size - 1);
+        text.push(0);
+        buffer.write_c_bytes(&text);
+    }
+    len
+}
+
+/// The functions with a `va_list` of the unsafe model.
+pub mod unsafe_va {
+    use super::{Input, scan, scan_bytes};
+    use crate::{VaArg, format_va};
+    use std::ffi::CStr;
+
+    unsafe fn format(format: *const libc::c_char, va: *const VaArg) -> Vec<u8> {
+        format_va(unsafe { CStr::from_ptr(format) }.to_bytes(), va)
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vfprintf(
+        file: *mut libc::FILE,
+        fmt: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe {
+            let text = format(fmt, va);
+            if libc::fwrite(text.as_ptr().cast(), 1, text.len(), file) < text.len() {
+                return -1;
+            }
+            text.len() as i32
+        }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vdprintf(fd: i32, fmt: *const libc::c_char, va: *const VaArg) -> i32 {
+        unsafe {
+            let text = format(fmt, va);
+            libc::write(fd, text.as_ptr().cast(), text.len()) as i32
+        }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vsnprintf(
+        buffer: *mut libc::c_char,
+        size: usize,
+        fmt: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe {
+            let mut text = format(fmt, va);
+            let len = text.len() as i32;
+            if size > 0 {
+                text.truncate(size - 1);
+                text.push(0);
+                std::ptr::copy_nonoverlapping(text.as_ptr().cast(), buffer, text.len());
+            }
+            len
+        }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vasprintf(
+        to: *mut *mut libc::c_char,
+        fmt: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe {
+            let mut text = format(fmt, va);
+            text.push(0);
+            *to = libc::malloc(text.len()).cast();
+            std::ptr::copy_nonoverlapping(text.as_ptr().cast(), *to, text.len());
+            text.len() as i32 - 1
+        }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vsscanf(
+        string: *const libc::c_char,
+        format: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe {
+            let string = CStr::from_ptr(string).to_bytes();
+            scan_bytes(string, CStr::from_ptr(format).to_bytes(), va)
+        }
+    }
+
+    /// # Safety
+    /// The same as for the C function.
+    pub unsafe fn vfscanf(
+        file: *mut libc::FILE,
+        format: *const libc::c_char,
+        va: *const VaArg,
+    ) -> i32 {
+        unsafe {
+            let mut get = || u8::try_from(libc::fgetc(file)).ok();
+            let mut input = Input {
+                get: &mut get,
+                next: None,
+                used: 0,
+            };
+            let result = scan(&mut input, CStr::from_ptr(format).to_bytes(), va);
+            if let Some(c) = input.next {
+                libc::ungetc(c as i32, file);
+            }
+            result
+        }
+    }
 }

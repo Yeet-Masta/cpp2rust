@@ -18,6 +18,7 @@
 
 #include <llvm/Support/CommandLine.h>
 #include <llvm/Support/PrettyStackTrace.h>
+#include <llvm/Support/Program.h>
 
 #include "cpp2rust_lib.h"
 #include "logging.h"
@@ -190,10 +191,23 @@ int main(int argc, char *argv[]) {
   file.close();
 
   // call rustfmt.
-  std::string rustfmt_command =
-      "rustfmt +" RUST_STABLE_VERSION " --edition 2024 " + RsFile;
-  if (std::system(rustfmt_command.c_str()) != 0) {
-    llvm::errs() << "ERROR: failed to run rustfmt\n";
+  auto rustfmt = llvm::sys::findProgramByName("rustfmt");
+  if (!rustfmt) {
+    llvm::errs() << "ERROR: failed to find rustfmt\n";
+    return EXIT_FAILURE;
+  }
+  // It may take a time that is exponential in the depth of an expression.
+  constexpr unsigned kSeconds = 300;
+  std::string error;
+  int status = llvm::sys::ExecuteAndWait(
+      *rustfmt,
+      {"rustfmt", "+" RUST_STABLE_VERSION, "--edition", "2024", RsFile},
+      std::nullopt, {}, kSeconds, 0, &error);
+  if (status == -2) {
+    llvm::errs() << "WARNING: rustfmt takes too long, so " << RsFile
+                 << " is not formatted\n";
+  } else if (status != 0) {
+    llvm::errs() << "ERROR: failed to run rustfmt " << error << '\n';
     return EXIT_FAILURE;
   }
 

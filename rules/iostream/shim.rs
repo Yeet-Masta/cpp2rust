@@ -22,10 +22,71 @@ enum Source {
     String,
 }
 
+type StreamCallback<'a> = &'a mut dyn FnMut(&mut Stream);
+
+/// The buffer of another stream, which `rdbuf` made a stream use.
+struct Redirect {
+    // The pointer to the other stream, which stands for its buffer too.
+    pointer: Box<dyn std::any::Any>,
+    access: Box<dyn Fn(StreamCallback)>,
+}
+
+/// The pointers to a std::streambuf, which are pointers to its stream.
+pub trait BufferPointer: Clone + PartialEq + 'static {
+    fn is_absent(&self) -> bool;
+    fn access(&self, f: StreamCallback);
+
+    /// The buffer that the stream at the pointer uses.
+    fn buffer(&self) -> Self {
+        let mut buffer = None;
+        self.access(&mut |stream| {
+            let redirect = stream.redirect.as_ref();
+            buffer = redirect.map(|other| other.pointer.downcast_ref::<Self>().unwrap().clone());
+        });
+        buffer.unwrap_or_else(|| self.clone())
+    }
+
+    /// Makes the stream at the pointer use the buffer, and returns the one
+    /// that it used.
+    fn set_buffer(&self, buffer: Self) -> Self {
+        let old = self.buffer();
+        let own = *self == buffer;
+        self.access(&mut |stream| {
+            stream.state = Stream::GOOD;
+            stream.redirect = None;
+            if !own {
+                stream.redirect_to(buffer.clone());
+            }
+        });
+        old
+    }
+}
+
+impl BufferPointer for *mut Stream {
+    fn is_absent(&self) -> bool {
+        self.is_null()
+    }
+
+    fn access(&self, f: StreamCallback) {
+        f(unsafe { &mut **self })
+    }
+}
+
+impl BufferPointer for crate::Ptr<Stream> {
+    fn is_absent(&self) -> bool {
+        self.is_null()
+    }
+
+    fn access(&self, f: StreamCallback) {
+        self.with_mut(|stream| f(stream))
+    }
+}
+
 /// The C++ streams: std::istream, std::ostream, and the classes that inherit
 /// from them.
 pub struct Stream {
     source: Source,
+    redirect: Option<Redirect>,
     mode: i32,
     // The contents of a string stream, or the bytes read from a file and not
     // consumed yet.
@@ -77,6 +138,7 @@ impl Stream {
     fn with_source(source: Source, mode: i32) -> Self {
         Self {
             source,
+            redirect: None,
             mode,
             buffer: Vec::new(),
             read_pos: 0,
@@ -93,6 +155,35 @@ impl Stream {
 
     pub fn standard(stream: StandardStream) -> Self {
         Self::with_source(Source::Standard(stream), Self::IN | Self::OUT)
+    }
+
+    /// A stream that uses the buffer of another one.
+    pub fn over(buffer: impl BufferPointer) -> Self {
+        let mut stream = Self::closed();
+        stream.redirect_to(buffer);
+        stream
+    }
+
+    fn redirect_to(&mut self, buffer: impl BufferPointer) {
+        if buffer.is_absent() {
+            self.state |= Self::BAD;
+            return;
+        }
+        self.redirect = Some(Redirect {
+            pointer: Box::new(buffer.clone()),
+            access: Box::new(move |f| buffer.access(f)),
+        });
+    }
+
+    // Calls f on the stream whose buffer this one uses.
+    fn with_buffer<R>(&mut self, f: impl FnOnce(&mut Self) -> R) -> R {
+        let Some(redirect) = &self.redirect else {
+            return f(self);
+        };
+        let mut f = Some(f);
+        let mut result = None;
+        (redirect.access)(&mut |stream| result = f.take().map(|f| f(stream)));
+        result.unwrap()
     }
 
     /// A file stream without a file.
@@ -153,7 +244,7 @@ impl Stream {
 
     pub fn close(&mut self) {
         if self.is_open() {
-            self.flush();
+            self.flush_own();
             self.source = Source::None;
         } else {
             self.state |= Self::FAIL;
@@ -248,12 +339,8 @@ impl Stream {
 
     // Output.
 
-    /// Writes the bytes as they are.
-    pub fn write_bytes(&mut self, bytes: &[u8]) {
-        if self.state != Self::GOOD {
-            self.state |= Self::FAIL;
-            return;
-        }
+    // Writes to the buffer of this stream.
+    fn write_own(&mut self, bytes: &[u8]) -> bool {
         let written = match &mut self.source {
             Source::None => false,
             Source::Standard(stream) => (stream.write)(bytes),
@@ -282,24 +369,43 @@ impl Stream {
                 true
             }
         };
+        if self.pending.len() >= 1 << 16 {
+            self.flush_own();
+        }
+        written
+    }
+
+    /// Writes the bytes as they are.
+    pub fn write_bytes(&mut self, bytes: &[u8]) {
+        if self.state != Self::GOOD {
+            self.state |= Self::FAIL;
+            return;
+        }
+        let written = self.with_buffer(|buffer| buffer.write_own(bytes));
         if !written {
             self.state |= Self::BAD;
-        } else if self.pending.len() >= 1 << 16 || self.flags & Self::UNITBUF != 0 {
+        } else if self.flags & Self::UNITBUF != 0 {
             self.flush();
         }
     }
 
     pub fn flush(&mut self) {
+        if !self.with_buffer(Self::flush_own) {
+            self.state |= Self::BAD;
+        }
+    }
+
+    fn flush_own(&mut self) -> bool {
         match &mut self.source {
             Source::Standard(stream) => (stream.flush)(),
             Source::File(file) if !self.pending.is_empty() => {
-                if file.write_all(&self.pending).is_err() {
-                    self.state |= Self::BAD;
-                }
+                let written = file.write_all(&self.pending).is_ok();
                 self.pending.clear();
+                return written;
             }
             _ => {}
         }
+        true
     }
 
     pub fn endl(&mut self) {
@@ -402,6 +508,10 @@ impl Stream {
 
     /// The next byte, which stays in the stream.
     fn peek_byte(&mut self) -> Option<u8> {
+        self.with_buffer(Self::peek_own)
+    }
+
+    fn peek_own(&mut self) -> Option<u8> {
         if self.read_pos < self.buffer.len() {
             return Some(self.buffer[self.read_pos]);
         }
@@ -414,7 +524,7 @@ impl Stream {
             }
             Source::File(_) if self.mode & Self::IN == 0 => return None,
             Source::File(_) => {
-                self.flush();
+                self.flush_own();
                 let Source::File(file) = &mut self.source else {
                     unreachable!()
                 };
@@ -434,9 +544,29 @@ impl Stream {
     }
 
     fn next_byte(&mut self) -> Option<u8> {
-        let byte = self.peek_byte()?;
-        self.read_pos += 1;
-        Some(byte)
+        self.with_buffer(|buffer| {
+            let byte = buffer.peek_own()?;
+            buffer.read_pos += 1;
+            Some(byte)
+        })
+    }
+
+    // Consumes the byte that peek_byte returned.
+    fn skip_byte(&mut self) {
+        self.with_buffer(|buffer| buffer.read_pos += 1);
+    }
+
+    // Puts the last byte back, or another one in its place.
+    fn back_own(&mut self, byte: Option<u8>) -> Option<u8> {
+        let at = self.read_pos.checked_sub(1)?;
+        if let Some(byte) = byte.filter(|&byte| byte != self.buffer[at]) {
+            if self.mode & Self::OUT == 0 {
+                return None;
+            }
+            self.buffer[at] = byte;
+        }
+        self.read_pos = at;
+        Some(self.buffer[at])
     }
 
     // Prepares the input, and returns whether to read it.
@@ -458,7 +588,7 @@ impl Stream {
     pub fn skip_whitespace(&mut self) {
         loop {
             match self.peek_byte() {
-                Some(byte) if is_space(byte) => self.read_pos += 1,
+                Some(byte) if is_space(byte) => self.skip_byte(),
                 Some(_) => break,
                 None => {
                     self.state |= Self::EOF;
@@ -492,7 +622,7 @@ impl Stream {
                 Some(byte) if is_space(byte) => break,
                 Some(byte) => {
                     word.push(byte);
-                    self.read_pos += 1;
+                    self.skip_byte();
                 }
                 None => {
                     self.state |= Self::EOF;
@@ -519,7 +649,7 @@ impl Stream {
             match self.peek_byte() {
                 Some(byte) if is_part(&text, byte) => {
                     text.push(byte);
-                    self.read_pos += 1;
+                    self.skip_byte();
                 }
                 Some(_) => break,
                 None => {
@@ -632,24 +762,95 @@ impl Stream {
     }
 
     pub fn unget(&mut self) {
-        self.count = 0;
-        self.state &= !Self::EOF;
-        if self.begin_input(false) {
-            if self.read_pos > 0 {
-                self.read_pos -= 1;
-            } else {
-                self.state |= Self::BAD;
-            }
-        }
+        self.put_back(None);
     }
 
     pub fn putback(&mut self, byte: u8) {
-        self.unget();
-        if self.state == Self::GOOD && self.mode & Self::OUT != 0 {
-            self.buffer[self.read_pos] = byte;
-        } else if self.state == Self::GOOD && self.buffer[self.read_pos] != byte {
-            self.read_pos += 1;
+        self.put_back(Some(byte));
+    }
+
+    fn put_back(&mut self, byte: Option<u8>) {
+        self.count = 0;
+        self.state &= !Self::EOF;
+        if self.begin_input(false) && self.with_buffer(|buffer| buffer.back_own(byte)).is_none() {
             self.state |= Self::BAD;
+        }
+    }
+
+    // The members of std::streambuf.
+
+    /// `sgetc`
+    pub fn buffer_peek(&mut self) -> i32 {
+        self.peek_own().map_or(-1, i32::from)
+    }
+
+    /// `sbumpc`
+    pub fn buffer_next(&mut self) -> i32 {
+        let byte = self.buffer_peek();
+        self.read_pos += usize::from(byte >= 0);
+        byte
+    }
+
+    /// `sungetc` and `sputbackc`
+    pub fn buffer_back(&mut self, byte: Option<u8>) -> i32 {
+        self.back_own(byte).map_or(-1, i32::from)
+    }
+
+    /// `sgetn`
+    pub fn buffer_read(&mut self, size: usize) -> Vec<u8> {
+        std::iter::from_fn(|| u8::try_from(self.buffer_next()).ok())
+            .take(size)
+            .collect()
+    }
+
+    /// `sputn`
+    pub fn buffer_write(&mut self, bytes: &[u8]) -> i64 {
+        if self.write_own(bytes) {
+            bytes.len() as i64
+        } else {
+            0
+        }
+    }
+
+    /// `pubsync`
+    pub fn buffer_sync(&mut self) -> i32 {
+        if self.flush_own() { 0 } else { -1 }
+    }
+
+    /// `in_avail`
+    pub fn buffer_available(&self) -> i64 {
+        (self.buffer.len() - self.read_pos) as i64
+    }
+
+    /// `operator<<` with a buffer, which is read until its end.
+    pub fn put_buffer(&mut self, from: &impl BufferPointer) {
+        if from.is_absent() {
+            self.state |= Self::BAD;
+        }
+        let mut bytes = Vec::new();
+        if self.state == Self::GOOD {
+            from.access(&mut |from| bytes = from.buffer_read(usize::MAX));
+        }
+        if bytes.is_empty() {
+            self.state |= Self::FAIL;
+        } else {
+            self.write_bytes(&bytes);
+        }
+    }
+
+    /// `operator>>` with a buffer, to which the rest of the stream goes.
+    pub fn get_buffer(&mut self, to: &impl BufferPointer) {
+        self.count = 0;
+        if !self.begin_input(false) {
+            return;
+        }
+        let bytes: Vec<u8> = std::iter::from_fn(|| self.next_byte()).collect();
+        self.state |= Self::EOF;
+        if !bytes.is_empty() && !to.is_absent() {
+            to.access(&mut |to| self.count = to.buffer_write(&bytes));
+        }
+        if self.count == 0 {
+            self.state |= Self::FAIL;
         }
     }
 
@@ -698,7 +899,7 @@ impl Stream {
                 }
                 Some(byte) if byte == delimiter => {
                     if consumes {
-                        self.read_pos += 1;
+                        self.skip_byte();
                         self.count += 1;
                     }
                     break;
@@ -711,7 +912,7 @@ impl Stream {
                 }
                 Some(byte) => {
                     line.push(byte);
-                    self.read_pos += 1;
+                    self.skip_byte();
                     self.count += 1;
                 }
             }
@@ -752,17 +953,16 @@ impl Stream {
         bytes
     }
 
-    /// Reads all of the bytes, for std::istreambuf_iterator.
-    pub fn read_to_end(&mut self) -> Vec<u8> {
-        std::iter::from_fn(|| self.next_byte()).collect()
-    }
-
     // The positions. A file has only one for both reading and writing.
 
     pub fn read_position(&mut self) -> i64 {
         if self.is_failed() {
             return -1;
         }
+        self.with_buffer(Self::own_read_position)
+    }
+
+    fn own_read_position(&mut self) -> i64 {
         match &mut self.source {
             Source::String => self.read_pos as i64,
             Source::File(file) => {
@@ -776,10 +976,13 @@ impl Stream {
     }
 
     pub fn write_position(&mut self) -> i64 {
-        match self.source {
-            Source::String if !self.is_failed() => self.write_pos as i64,
-            _ => self.read_position(),
+        if self.is_failed() {
+            return -1;
         }
+        self.with_buffer(|buffer| match buffer.source {
+            Source::String => buffer.write_pos as i64,
+            _ => buffer.own_read_position(),
+        })
     }
 
     fn seek(&mut self, offset: i64, whence: i32, current: usize) -> Option<usize> {
@@ -794,7 +997,7 @@ impl Stream {
                 (to <= self.buffer.len()).then_some(to)
             }
             Source::File(_) => {
-                self.flush();
+                self.flush_own();
                 let Source::File(file) = &mut self.source else {
                     unreachable!()
                 };
@@ -816,18 +1019,24 @@ impl Stream {
     pub fn seek_read(&mut self, offset: i64, whence: i32) {
         self.state &= !Self::EOF;
         if !self.is_failed() {
-            match self.seek(offset, whence, self.read_pos) {
-                Some(to) => self.read_pos = to,
-                None => self.state |= Self::FAIL,
+            let sought = self.with_buffer(|buffer| {
+                buffer.read_pos = buffer.seek(offset, whence, buffer.read_pos)?;
+                Some(())
+            });
+            if sought.is_none() {
+                self.state |= Self::FAIL;
             }
         }
     }
 
     pub fn seek_write(&mut self, offset: i64, whence: i32) {
         if !self.is_failed() {
-            match self.seek(offset, whence, self.write_pos) {
-                Some(to) => self.write_pos = to,
-                None => self.state |= Self::FAIL,
+            let sought = self.with_buffer(|buffer| {
+                buffer.write_pos = buffer.seek(offset, whence, buffer.write_pos)?;
+                Some(())
+            });
+            if sought.is_none() {
+                self.state |= Self::FAIL;
             }
         }
     }
@@ -840,7 +1049,7 @@ impl Stream {
 impl Drop for Stream {
     fn drop(&mut self) {
         if self.is_open() {
-            self.flush();
+            self.flush_own();
         }
     }
 }
@@ -959,7 +1168,7 @@ impl StreamGet for bool {
             match stream.peek_byte() {
                 Some(byte) if is_part(&text, byte) => {
                     text.push(byte);
-                    stream.read_pos += 1;
+                    stream.skip_byte();
                 }
                 byte => {
                     if byte.is_none() {
@@ -1172,7 +1381,7 @@ mod stream_tests {
         assert_eq!(stream.read_position(), 3);
         stream.seek_read(1, 0);
         assert_eq!(stream.get(), b'1' as i32);
-        assert_eq!(stream.read_to_end(), b"\nz");
+        assert_eq!(stream.buffer_read(9), b"\nz");
         std::fs::remove_file(path).unwrap();
         assert!(Stream::from_file(&name, Stream::IN).is_failed());
     }

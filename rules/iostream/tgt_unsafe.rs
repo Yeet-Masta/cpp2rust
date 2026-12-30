@@ -602,6 +602,16 @@ fn f104(a0: &mut Stream, a1: i64, a2: i32) -> &mut Stream {
     a0
 }
 
+fn f189(a0: &mut Stream) -> &mut Stream {
+    a0.ignore(1, -1);
+    a0
+}
+
+fn f190(a0: &mut Stream, a1: i64) -> &mut Stream {
+    a0.ignore(a1, -1);
+    a0
+}
+
 unsafe fn f105(a0: &mut Stream, a1: *mut libc::c_char, a2: i64) -> &mut Stream {
     let __line = a0.bounded_line(a2, b'\n', true);
     ::std::ptr::copy_nonoverlapping(__line.as_ptr() as *const libc::c_char, a1, __line.len());

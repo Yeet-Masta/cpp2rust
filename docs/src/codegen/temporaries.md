@@ -11,3 +11,13 @@ long as the enclosing block, or the program. `NameCompoundLiterals`, in
 `cpp2rust/converter/compound_literals.cpp`, rewrites the AST before the
 translation: a literal whose object is used, rather than only its value, becomes
 a variable that each evaluation assigns, `*(__literal0 = {1}, &__literal0)`.
+
+## Long chains of calls
+
+The calls of a chain, such as `out << a << b << c`, nest in Rust where a call
+has no translation rule: the block that evaluates a call is the first argument
+of the next one. A statement with five or more such calls becomes a block that
+names the results of some of them, `__chain0`, `__chain1`, and so on; see
+`SplitCallChain` in `cpp2rust/converter/call_chains.cpp`. The chain stays as it
+is if it has temporaries whose destruction the program can observe, such as the
+object in `Logger() << a << b`.

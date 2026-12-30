@@ -741,3 +741,19 @@ fn f157<
 {
     CxxVector::assign_iterators(a0, a1, a2)
 }
+
+fn f158(a0: Ptr<bool>) {
+    a0.write(!a0.read())
+}
+
+fn f159(a0: Ptr<bool>, a1: Ptr<bool>) {
+    let __value = a0.read();
+    a0.write(a1.read());
+    a1.write(__value);
+}
+
+fn f160(a0: Ptr<bool>, a1: Ptr<bool>) {
+    let __value = a0.read();
+    a0.write(a1.read());
+    a1.write(__value);
+}

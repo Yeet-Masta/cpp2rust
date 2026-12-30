@@ -10,7 +10,6 @@ using t1 = std::basic_ifstream<char>;
 using t2 = std::basic_ofstream<char>;
 using t3 = std::basic_fstream<char>;
 
-using t4 = std::istreambuf_iterator<char>;
 using t5 = std::basic_streambuf<char>;
 using t6 = std::basic_filebuf<char>;
 std::ifstream f1() { return std::ifstream(); }
@@ -93,18 +92,38 @@ bool f27(std::fstream &a0) { return a0.is_open(); }
 
 std::filebuf *f28(const std::ifstream &a0) { return a0.rdbuf(); }
 
-std::istreambuf_iterator<char> f29(std::streambuf *a0) {
-  return std::istreambuf_iterator<char>(a0);
+std::filebuf *f29(const std::ofstream &a0) { return a0.rdbuf(); }
+
+std::filebuf *f30(const std::fstream &a0) { return a0.rdbuf(); }
+
+std::streambuf *f31(const std::ios &a0) { return a0.rdbuf(); }
+
+std::streambuf *f32(std::ios &a0, std::streambuf *a1) { return a0.rdbuf(a1); }
+
+int f36(std::streambuf &a0) { return a0.sgetc(); }
+
+int f37(std::streambuf &a0) { return a0.sbumpc(); }
+
+int f38(std::streambuf &a0) { return a0.snextc(); }
+
+int f39(std::streambuf &a0) { return a0.sungetc(); }
+
+int f40(std::streambuf &a0, char a1) { return a0.sputbackc(a1); }
+
+int f41(std::streambuf &a0, char a1) { return a0.sputc(a1); }
+
+std::streamsize f42(std::streambuf &a0, const char *a1, std::streamsize a2) {
+  return a0.sputn(a1, a2);
 }
 
-std::istreambuf_iterator<char> f30(std::istream &a0) {
-  return std::istreambuf_iterator<char>(a0);
+std::streamsize f43(std::streambuf &a0, char *a1, std::streamsize a2) {
+  return a0.sgetn(a1, a2);
 }
 
-std::istreambuf_iterator<char> f31() {
-  return std::istreambuf_iterator<char>();
-}
+int f44(std::streambuf &a0) { return a0.pubsync(); }
 
-std::istreambuf_iterator<char> f32(const std::istreambuf_iterator<char> &a0) {
-  return std::istreambuf_iterator<char>(a0);
-}
+std::streamsize f45(std::streambuf &a0) { return a0.in_avail(); }
+
+std::ostream &f46(std::ostream &a0, std::streambuf *a1) { return a0 << a1; }
+
+std::istream &f47(std::istream &a0, std::streambuf *a1) { return a0 >> a1; }

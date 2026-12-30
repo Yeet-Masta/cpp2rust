@@ -315,7 +315,7 @@ impl std_function_void__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_void__int__::make_14_class__lambda_at_exceptions_std_cpp_109_32_(
+                std_function_void__int__::make_16_class__lambda_at_exceptions_std_cpp_109_32_(
                     RvalueRef::bind((f).clone()),
                 )
             }),
@@ -346,7 +346,7 @@ impl std_function_void__int__ {
         });
         return;
     }
-    fn make_14_class__lambda_at_exceptions_std_cpp_109_32_(
+    fn make_16_class__lambda_at_exceptions_std_cpp_109_32_(
         f: RvalueRef<FnPtr<fn(i32)>>,
     ) -> Ptr<std___cpp2rust_callable_base_void__int_> {
         let f = f.as_pointer();

@@ -2175,11 +2175,7 @@ impl std_random_device {
                     i.prefix_inc();
                 }
             }
-            {
-                let __r = (file).with(|__f| __f.close());
-                (file).delete();
-                __r
-            };
+            libcc2rs::c_fclose(((file).clone()));
         }
         return value;
     }

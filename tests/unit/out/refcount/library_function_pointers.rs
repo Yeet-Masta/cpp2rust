@@ -185,11 +185,7 @@ pub fn strlen_pointer_4(mut arg0: Ptr<i8>) -> usize {
     return (arg0).to_c_string_iterator().count();
 }
 pub fn fclose_pointer_5(mut arg0: Ptr<CFile>) -> i32 {
-    return {
-        let __r = (arg0).with(|__f| __f.close());
-        (arg0).delete();
-        __r
-    };
+    return libcc2rs::c_fclose(((arg0).clone()));
 }
 pub fn puts_pointer_6(mut arg0: Ptr<i8>) -> i32 {
     return {

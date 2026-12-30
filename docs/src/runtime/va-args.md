@@ -19,10 +19,10 @@ pub enum VaArg {
 At a call site every extra argument is converted with `.into()`, which performs
 the promotions (`char` and `short` to `int`, `float` to `double`) and erases
 pointers to `AnyPtr` in the refcount model or `*mut c_void` in the unsafe model.
-Inside the function, `va_list` is a `VaList`, a cursor over the slice:
-`va_start` becomes `VaList::new(__args)`, `va_arg(ap, T)` becomes
-`ap.arg::<T>()`, `va_copy` is a plain copy of the cursor, and `va_end` is a
-no-op:
+Inside the function, `va_list` is a pointer to the next argument, `Ptr<VaArg>`
+in the refcount model and `*const VaArg` in the unsafe model: `va_start` points
+it to the first argument, `va_arg(ap, T)` becomes `ap.arg::<T>()`, `va_copy` is
+a plain copy of the pointer, and `va_end` is a no-op:
 
 ```c
 int sum(int count, ...) {
@@ -40,8 +40,9 @@ sum(3, 10, 20, 30);
 
 ```rust
 pub fn sum_0(count: i32, __args: Box<[VaArg]>) -> i32 {
-    let ap: Value<VaList> = Rc::new(RefCell::new(VaList::default()));
-    (*ap.borrow_mut()) = VaList::new(__args);
+    let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args));
+    let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
+    (*ap.borrow_mut()) = __args.decay();
     let total: Value<i32> = Rc::new(RefCell::new(0));
     // ...
     (*total.borrow_mut()) += (*ap.borrow_mut()).arg::<i32>();
@@ -61,3 +62,8 @@ Variadic libc functions such as `printf` and `fcntl` are handled by
 [variadic rules](../rules/writing-rules.md#variadic-functions), whose bodies
 receive the same `Box<[VaArg]>`; `format_c` in the
 [format module](./io.md#formatting) consumes one to evaluate a format string.
+
+The functions that take a `va_list`, such as `vprintf`, `vsnprintf` and
+`vsscanf`, are implemented in Rust in both models, by `format_va` and the
+scanner of the [rules for `<stdio.h>`](../rules/library.md): the C library can't
+read a list of `VaArg`.

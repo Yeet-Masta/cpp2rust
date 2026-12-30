@@ -205,6 +205,7 @@ public:
   void ConvertBody(clang::Stmt *body);
 
   void ConvertBodyStmts(clang::Stmt *body);
+  void ConvertBodyStmt(clang::Stmt *stmt);
 
   void EmitHoistedDecls(clang::Stmt *body);
 

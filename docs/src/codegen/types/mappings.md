@@ -17,7 +17,7 @@ refcount boxing. `T` stands for the translated inner type.
 | `Abstract *`                   | `*mut dyn Abstract`                                          | [`PtrDyn<dyn Abstract>`](../../runtime/ptr-dyn.md)  |
 | `void *`                       | `*mut ::libc::c_void`                                        | [`AnyPtr`](../../runtime/void.md)                   |
 | `R (*)(A)`                     | `Option<unsafe fn(A) -> R>`                                  | [`FnPtr<fn(A) -> R>`](../../runtime/fn-ptr.md)      |
-| `va_list`                      | [`VaList`](../../runtime/va-args.md)                         | [`VaList`](../../runtime/va-args.md)                |
+| `va_list`                      | [`Ptr<VaArg>`](../../runtime/va-args.md)                     | [`*const VaArg`](../../runtime/va-args.md)          |
 | lambda closure                 | `impl Fn(A) -> R` as a parameter, `_` elsewhere              | same                                                |
 | `std::unique_ptr<T>`, ...      | a struct per type ([library in C++](../../rules/library.md)) | same                                                |
 | `std::pair<T, U>`              | `(T, U)`                                                     | `(Value<T>, Value<U>)`                              |

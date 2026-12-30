@@ -85,7 +85,7 @@ impl std_function_int__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_int__int__::make_14_class__lambda_at_std_function_cpp_21_14__ref(
+                std_function_int__int__::make_16_class__lambda_at_std_function_cpp_21_14__ref(
                     LvalueRef::bind((f).clone()),
                 )
             }),
@@ -97,7 +97,7 @@ impl std_function_int__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_int__int__::make_14_class__lambda_at_std_function_cpp_23_34_(
+                std_function_int__int__::make_16_class__lambda_at_std_function_cpp_23_34_(
                     RvalueRef::bind((f).clone()),
                 )
             }),
@@ -107,14 +107,14 @@ impl std_function_int__int__ {
 impl std_function_int__int__ {
     pub fn constructor_5_3(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
         field!(this, callable_)
-            .write(({ std_function_int__int__::make_14_int__ref__int_((f).clone()) }));
+            .write(({ std_function_int__int__::make_16_int__ref__int_((f).clone()) }));
     }
 }
 impl std_function_int__int__ {
     pub fn constructor_5_4(this: Ptr<Self>, f: RvalueRef<Add>) {
         let f = f.as_pointer();
         field!(this, callable_)
-            .write(({ std_function_int__int__::make_14_struct_Add(RvalueRef::bind((f).clone())) }));
+            .write(({ std_function_int__int__::make_16_struct_Add(RvalueRef::bind((f).clone())) }));
     }
 }
 impl std_function_int__int__ {
@@ -122,7 +122,7 @@ impl std_function_int__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_int__int__::make_14_class__lambda_at_std_function_cpp_28_42_(
+                std_function_int__int__::make_16_class__lambda_at_std_function_cpp_28_42_(
                     RvalueRef::bind((f).clone()),
                 )
             }),
@@ -169,7 +169,7 @@ impl std_function_int__int__ {
             )
         });
     }
-    fn make_14_class__lambda_at_std_function_cpp_21_14__ref(
+    fn make_16_class__lambda_at_std_function_cpp_21_14__ref(
         f: LvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();
@@ -177,7 +177,7 @@ impl std_function_int__int__ {
         return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_::constructor_1(__p.clone(), LvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
-    fn make_14_class__lambda_at_std_function_cpp_23_34_(
+    fn make_16_class__lambda_at_std_function_cpp_23_34_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();
@@ -185,14 +185,14 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         return ({ let __p = Ptr::alloc(<std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_::constructor_2(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
-    fn make_14_int__ref__int_(
+    fn make_16_int__ref__int_(
         f: FnPtr<fn(i32) -> i32>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         {}
         return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__int___int__int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_0: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
-    fn make_14_struct_Add(f: RvalueRef<Add>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+    fn make_16_struct_Add(f: RvalueRef<Add>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();
         {}
         return ({
@@ -207,7 +207,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         })
         .map_non_null(|__p| field_ptr!(__p, __base));
     }
-    fn make_14_class__lambda_at_std_function_cpp_28_42_(
+    fn make_16_class__lambda_at_std_function_cpp_28_42_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();
@@ -315,7 +315,7 @@ impl std_function_void__const_std_basic_string_char__ref__ {
         let mut callable: Ptr<
             std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
         > = ({
-            std_function_void__const_std_basic_string_char__ref__::make_14_class__lambda_at_std_function_cpp_35_10_ ( RvalueRef ::bind ( (f ).clone() ) , )
+            std_function_void__const_std_basic_string_char__ref__::make_16_class__lambda_at_std_function_cpp_35_10_ ( RvalueRef ::bind ( (f ).clone() ) , )
         });
         {
             let __p = this.with(|__s| __s.callable_.clone());
@@ -328,7 +328,7 @@ impl std_function_void__const_std_basic_string_char__ref__ {
         field!(this, callable_).write((callable).clone());
         return LvalueRef::bind((this).clone());
     }
-    fn make_14_class__lambda_at_std_function_cpp_35_10_(
+    fn make_16_class__lambda_at_std_function_cpp_35_10_(
         f: RvalueRef<FnPtr<fn(LvalueRef<Const<Vec<i8>>>)>>,
     ) -> Ptr<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_> {
         let f = f.as_pointer();

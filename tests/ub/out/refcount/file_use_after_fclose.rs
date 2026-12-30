@@ -19,11 +19,7 @@ fn main_0() -> i32 {
         None => Ptr::null(),
     };
     assert!((!(fp).is_null()));
-    {
-        let __r = (fp).with(|__f| __f.close());
-        (fp).delete();
-        __r
-    };
+    libcc2rs::c_fclose(((fp).clone()));
     return if ({
         let __c = ('x' as i32) as u8;
         match (fp).with_mut(|__f| __f.write(&[__c])) {

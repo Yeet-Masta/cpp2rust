@@ -73,10 +73,6 @@ unsafe fn f7(a0: *const libc::c_char, a1: usize) -> Vec<libc::c_char> {
         .collect()
 }
 // TODO: this does not care for a1
-unsafe fn f8(a0: *mut Stream, a1: *mut Stream) -> Vec<libc::c_char> {
-    bytes_to_string((*a0).read_to_end())
-}
-
 fn f9(a0: usize, a1: libc::c_char) -> Vec<libc::c_char> {
     vec![a1; (a0) as usize]
         .iter()

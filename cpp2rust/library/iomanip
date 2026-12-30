@@ -1,0 +1,380 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [iomanip.syn]
+#ifndef _GLIBCXX_IOMANIP
+#define _GLIBCXX_IOMANIP 1
+
+#include <bits/version.h>
+#include <ctime>
+#include <istream>
+#include <ostream>
+#include <string>
+#if __cplusplus >= 201703L
+#include <string_view>
+#endif
+
+// These have rules.
+#pragma GCC system_header
+namespace std _GLIBCXX_VISIBILITY(default) {
+struct _Setw {
+  int _M_n;
+};
+inline _Setw setw(int n) { return {n}; }
+template <class CharT, class Traits>
+basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
+                                         _Setw width);
+template <class CharT, class Traits>
+basic_istream<CharT, Traits> &operator>>(basic_istream<CharT, Traits> &stream,
+                                         _Setw width);
+
+struct _Setprecision {
+  int _M_n;
+};
+inline _Setprecision setprecision(int n) { return {n}; }
+template <class CharT, class Traits>
+basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
+                                         _Setprecision precision);
+
+template <class CharT> struct _Setfill {
+  CharT _M_c;
+};
+template <class CharT> inline _Setfill<CharT> setfill(CharT c) { return {c}; }
+template <class CharT, class Traits>
+basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
+                                         _Setfill<CharT> fill);
+} // namespace std _GLIBCXX_VISIBILITY(default)
+
+// Not a system header, even if one includes it.
+# 51 "iomanip"
+namespace std {
+struct __cpp2rust_change_flags {
+  ios_base::fmtflags flags;
+  ios_base::fmtflags mask;
+};
+template <class CharT, class Traits>
+basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
+                                         __cpp2rust_change_flags change) {
+  stream.setf(change.flags, change.mask);
+  return stream;
+}
+template <class CharT, class Traits>
+basic_istream<CharT, Traits> &operator>>(basic_istream<CharT, Traits> &stream,
+                                         __cpp2rust_change_flags change) {
+  stream.setf(change.flags, change.mask);
+  return stream;
+}
+inline __cpp2rust_change_flags setiosflags(ios_base::fmtflags mask) {
+  return {mask, mask};
+}
+inline __cpp2rust_change_flags resetiosflags(ios_base::fmtflags mask) {
+  return {ios_base::fmtflags(0), mask};
+}
+inline __cpp2rust_change_flags setbase(int base) {
+  return {base == 8    ? ios_base::oct
+          : base == 10 ? ios_base::dec
+          : base == 16 ? ios_base::hex
+                       : ios_base::fmtflags(0),
+          ios_base::oct | ios_base::dec | ios_base::hex};
+}
+
+struct __cpp2rust_put_time {
+  const tm *time;
+  const char *format;
+};
+inline __cpp2rust_put_time put_time(const tm *time, const char *format) {
+  return {time, format};
+}
+inline ostream &operator<<(ostream &stream, const __cpp2rust_put_time &put) {
+  // An empty result can't be told from one that doesn't fit.
+  string format = put.format;
+  format.push_back(' ');
+  string text(128, '\0');
+  size_t size = strftime(&text[0], text.size(), format.c_str(), put.time);
+  while (size == 0) {
+    text.resize(2 * text.size());
+    size = strftime(&text[0], text.size(), format.c_str(), put.time);
+  }
+  stream.write(text.data(), size - 1);
+  return stream;
+}
+
+struct __cpp2rust_get_time {
+  tm *time;
+  const char *format;
+};
+inline __cpp2rust_get_time get_time(tm *time, const char *format) {
+  return {time, format};
+}
+
+inline void __cpp2rust_skip_spaces(istream &stream) {
+  while (stream.good() && isspace(stream.peek())) {
+    stream.get();
+  }
+}
+inline bool __cpp2rust_get_number(istream &stream, int digits, int min, int max,
+                                  int &value) {
+  int number = 0;
+  int read = 0;
+  while (read < digits && stream.good() && isdigit(stream.peek())) {
+    number = 10 * number + (stream.get() - '0');
+    ++read;
+  }
+  if (read == 0 || number < min || number > max) {
+    return false;
+  }
+  value = number;
+  return true;
+}
+// Reads one of the names, which may be cut after three letters.
+inline bool __cpp2rust_get_name(istream &stream, const char *const *names,
+                                int count, int &value) {
+  string name;
+  while (stream.good() && isalpha(stream.peek())) {
+    name.push_back(static_cast<char>(tolower(stream.get())));
+  }
+  for (int i = 0; i < count; ++i) {
+    string candidate = names[i];
+    if (name == candidate || (count != 2 && name == candidate.substr(0, 3))) {
+      value = i;
+      return true;
+    }
+  }
+  return false;
+}
+
+struct __cpp2rust_time_reader {
+  istream &stream;
+  tm &time;
+  bool afternoon = false;
+  bool half_day = false;
+
+  bool read(const char *format) {
+    static const char *const months[] = {
+        "january", "february", "march",     "april",   "may",      "june",
+        "july",    "august",   "september", "october", "november", "december"};
+    static const char *const days[] = {"sunday",    "monday",   "tuesday",
+                                       "wednesday", "thursday", "friday",
+                                       "saturday"};
+    static const char *const halves[] = {"am", "pm"};
+    int value = 0;
+    for (; *format != '\0'; ++format) {
+      if (isspace(static_cast<unsigned char>(*format))) {
+        __cpp2rust_skip_spaces(stream);
+        continue;
+      }
+      if (*format != '%') {
+        if (tolower(stream.peek()) !=
+            tolower(static_cast<unsigned char>(*format))) {
+          return false;
+        }
+        stream.get();
+        continue;
+      }
+      ++format;
+      if (*format == 'E' || *format == 'O') {
+        ++format;
+      }
+      bool good = true;
+      switch (*format) {
+      case 'a':
+      case 'A':
+        good = __cpp2rust_get_name(stream, days, 7, time.tm_wday);
+        break;
+      case 'b':
+      case 'B':
+      case 'h':
+        good = __cpp2rust_get_name(stream, months, 12, time.tm_mon);
+        break;
+      case 'c':
+        good = read("%a %b %e %T %Y");
+        break;
+      case 'd':
+      case 'e':
+        __cpp2rust_skip_spaces(stream);
+        good = __cpp2rust_get_number(stream, 2, 1, 31, time.tm_mday);
+        break;
+      case 'D':
+      case 'x':
+        good = read("%m/%d/%y");
+        break;
+      case 'F':
+        good = read("%Y-%m-%d");
+        break;
+      case 'H':
+        good = __cpp2rust_get_number(stream, 2, 0, 23, time.tm_hour);
+        half_day = false;
+        break;
+      case 'I':
+        good = __cpp2rust_get_number(stream, 2, 1, 12, value);
+        time.tm_hour = value % 12;
+        half_day = true;
+        break;
+      case 'j':
+        good = __cpp2rust_get_number(stream, 3, 1, 366, value);
+        time.tm_yday = value - 1;
+        break;
+      case 'm':
+        good = __cpp2rust_get_number(stream, 2, 1, 12, value);
+        time.tm_mon = value - 1;
+        break;
+      case 'M':
+        good = __cpp2rust_get_number(stream, 2, 0, 59, time.tm_min);
+        break;
+      case 'n':
+      case 't':
+        __cpp2rust_skip_spaces(stream);
+        break;
+      case 'p':
+        good = __cpp2rust_get_name(stream, halves, 2, value);
+        afternoon = value == 1;
+        break;
+      case 'r':
+        good = read("%I:%M:%S %p");
+        break;
+      case 'R':
+        good = read("%H:%M");
+        break;
+      case 'S':
+        good = __cpp2rust_get_number(stream, 2, 0, 60, time.tm_sec);
+        break;
+      case 'T':
+      case 'X':
+        good = read("%H:%M:%S");
+        break;
+      case 'w':
+        good = __cpp2rust_get_number(stream, 1, 0, 6, time.tm_wday);
+        break;
+      case 'y':
+        good = __cpp2rust_get_number(stream, 2, 0, 99, value);
+        time.tm_year = value < 69 ? value + 100 : value;
+        break;
+      case 'Y':
+        good = __cpp2rust_get_number(stream, 4, 0, 9999, value);
+        time.tm_year = value - 1900;
+        break;
+      case '%':
+        good = stream.peek() == '%';
+        stream.get();
+        break;
+      default:
+        good = false;
+      }
+      if (!good) {
+        return false;
+      }
+    }
+    return true;
+  }
+};
+
+inline istream &operator>>(istream &stream, const __cpp2rust_get_time &get) {
+  if (stream.good()) {
+    __cpp2rust_skip_spaces(stream);
+  }
+  if (!stream.good()) {
+    stream.setstate(ios_base::failbit);
+    return stream;
+  }
+  __cpp2rust_time_reader reader{stream, *get.time};
+  bool good = reader.read(get.format);
+  if (reader.half_day && reader.afternoon) {
+    get.time->tm_hour += 12;
+  }
+  if (!good) {
+    stream.setstate(ios_base::failbit);
+  }
+  return stream;
+}
+
+#if __cplusplus >= 201402L
+template <class String> struct __cpp2rust_quoted {
+  String string;
+  char delimiter;
+  char escape;
+};
+template <class String>
+void __cpp2rust_put_quoted(ostream &stream, const String &text, char delimiter,
+                           char escape) {
+  string quoted(1, delimiter);
+  for (char c : text) {
+    if (c == delimiter || c == escape) {
+      quoted.push_back(escape);
+    }
+    quoted.push_back(c);
+  }
+  quoted.push_back(delimiter);
+  stream << quoted;
+}
+template <class String>
+ostream &operator<<(ostream &stream, const __cpp2rust_quoted<String> &quoted) {
+  __cpp2rust_put_quoted(stream, *quoted.string, quoted.delimiter,
+                        quoted.escape);
+  return stream;
+}
+inline istream &operator>>(istream &stream,
+                           const __cpp2rust_quoted<string *> &quoted) {
+  if ((stream.flags() & ios_base::skipws) != 0) {
+    __cpp2rust_skip_spaces(stream);
+  }
+  if (!stream.good() || stream.peek() != quoted.delimiter) {
+    stream >> *quoted.string;
+    return stream;
+  }
+  stream.get();
+  quoted.string->clear();
+  char c;
+  while (stream.get(c) && c != quoted.delimiter) {
+    if (c == quoted.escape && !stream.get(c)) {
+      break;
+    }
+    quoted.string->push_back(c);
+  }
+  return stream;
+}
+
+struct __cpp2rust_quoted_chars {
+  const char *string;
+  char delimiter;
+  char escape;
+};
+inline ostream &operator<<(ostream &stream,
+                           const __cpp2rust_quoted_chars &quoted) {
+  __cpp2rust_put_quoted(stream, string(quoted.string), quoted.delimiter,
+                        quoted.escape);
+  return stream;
+}
+
+inline __cpp2rust_quoted_chars quoted(const char *text, char delimiter = '"',
+                                      char escape = '\\') {
+  return {text, delimiter, escape};
+}
+inline __cpp2rust_quoted<const string *>
+quoted(const string &text, char delimiter = '"', char escape = '\\') {
+  return {&text, delimiter, escape};
+}
+inline __cpp2rust_quoted<string *> quoted(string &text, char delimiter = '"',
+                                          char escape = '\\') {
+  return {&text, delimiter, escape};
+}
+#if __cplusplus >= 201703L
+struct __cpp2rust_quoted_view {
+  string_view string;
+  char delimiter;
+  char escape;
+};
+inline ostream &operator<<(ostream &stream,
+                           const __cpp2rust_quoted_view &quoted) {
+  __cpp2rust_put_quoted(stream, quoted.string, quoted.delimiter, quoted.escape);
+  return stream;
+}
+inline __cpp2rust_quoted_view quoted(string_view text, char delimiter = '"',
+                                     char escape = '\\') {
+  return {text, delimiter, escape};
+}
+#endif
+#endif
+} // namespace std
+
+#endif

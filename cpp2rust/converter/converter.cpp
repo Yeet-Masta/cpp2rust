@@ -25,6 +25,7 @@
 #include <utility>
 
 #include "compiler.h"
+#include "converter/call_chains.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
@@ -2429,7 +2430,7 @@ void Converter::ConvertBody(clang::Stmt *body) {
 void Converter::ConvertBodyStmts(clang::Stmt *body) {
   auto *compound = clang::dyn_cast_or_null<clang::CompoundStmt>(body);
   if (!compound) {
-    Convert(body);
+    ConvertBodyStmt(body);
     return;
   }
   if (IsGotoBlock(compound)) {
@@ -2437,8 +2438,21 @@ void Converter::ConvertBodyStmts(clang::Stmt *body) {
     return;
   }
   for (auto *child : compound->body()) {
-    Convert(child);
+    ConvertBodyStmt(child);
   }
+}
+
+void Converter::ConvertBodyStmt(clang::Stmt *stmt) {
+  auto *split = SplitCallChain(ctx_, curr_function_, stmt);
+  if (split != stmt) {
+    // Whose last statement is this one.
+    PushBrace brace(*this);
+    for (auto *child : clang::cast<clang::CompoundStmt>(split)->body()) {
+      Convert(child);
+    }
+    return;
+  }
+  Convert(stmt);
 }
 
 bool Converter::VisitCompoundStmt(clang::CompoundStmt *stmt) {
@@ -3807,10 +3821,13 @@ void Converter::EmitCall(CallInfo &&info) {
   } else if (info.is_libc_passthrough) {
     auto *direct_callee = info.expr->getDirectCallee();
     assert(direct_callee);
-    // The crate libc does not declare dprintf.
-    StrCat(direct_callee->getName() == "dprintf" ? "libcc2rs::c_api::"
-                                                 : "libc::",
-           direct_callee->getName());
+    // The crate libc does not declare these.
+    static constexpr llvm::StringLiteral kDeclaredHere[] = {
+        "asprintf", "dprintf", "fwprintf", "swprintf", "wprintf"};
+    auto name = direct_callee->getName();
+    StrCat(llvm::is_contained(kDeclaredHere, name) ? "libcc2rs::c_api::"
+                                                   : "libc::",
+           name);
   } else {
     PushExprKind push(*this, ExprKind::Callee);
     Convert(GetCallee(info.expr));

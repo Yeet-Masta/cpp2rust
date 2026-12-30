@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 unsafe fn f1(a0: *const i32) -> usize {
     libc::wcslen(a0)
 }
@@ -98,4 +100,100 @@ unsafe fn f23(a0: *const i32, a1: i32, a2: usize) -> *const i32 {
 
 unsafe fn f24(a0: *mut i32, a1: i32, a2: usize) -> *mut i32 {
     libc::wmemchr(a0.cast_const(), a1, a2)
+}
+
+unsafe fn f25(a0: *mut i32, a1: *const libc::c_char, a2: usize) -> usize {
+    libcc2rs::c_api::mbstowcs(a0, a1, a2)
+}
+
+unsafe fn f26(a0: *mut libc::c_char, a1: *const i32, a2: usize) -> usize {
+    libcc2rs::c_api::wcstombs(a0, a1, a2)
+}
+
+unsafe fn f27(a0: *mut i32, a1: *const libc::c_char, a2: usize) -> i32 {
+    libcc2rs::c_api::mbtowc(a0, a1, a2)
+}
+
+unsafe fn f28(a0: *mut libc::c_char, a1: i32) -> i32 {
+    libcc2rs::c_api::wctomb(a0, a1)
+}
+
+unsafe fn f29(a0: *const libc::c_char, a1: usize) -> i32 {
+    libcc2rs::c_api::mblen(a0, a1)
+}
+
+fn f30(a0: i32) -> u32 {
+    libcc2rs::c_api::btowc(a0)
+}
+
+fn f31(a0: u32) -> i32 {
+    libcc2rs::c_api::wctob(a0)
+}
+
+unsafe fn f32(a0: *const i32, a1: *mut *mut i32, a2: i32) -> u64 {
+    libcc2rs::c_api::wcstoul(a0, a1, a2)
+}
+
+unsafe fn f33(a0: *const i32, a1: *mut *mut i32, a2: i32) -> i64 {
+    libcc2rs::c_api::wcstol(a0, a1, a2)
+}
+
+unsafe fn f34(a0: *const i32, a1: *mut *mut i32, a2: i32) -> u64 {
+    libcc2rs::c_api::wcstoul(a0, a1, a2)
+}
+
+unsafe fn f35(a0: *const i32, a1: *mut *mut i32) -> f32 {
+    libcc2rs::c_api::wcstof(a0, a1)
+}
+
+unsafe fn f36(a0: *const i32, a1: *const i32) -> usize {
+    libcc2rs::c_api::wcsspn(a0, a1)
+}
+
+unsafe fn f37(a0: *const i32, a1: *const i32) -> usize {
+    libcc2rs::c_api::wcscspn(a0, a1)
+}
+
+unsafe fn f38(a0: *const i32) -> *mut i32 {
+    libcc2rs::c_api::wcsdup(a0)
+}
+
+unsafe fn f39(a0: i32, a1: *mut ::libc::FILE) -> u32 {
+    libcc2rs::c_api::fputwc(a0, a1)
+}
+
+unsafe fn f40(a0: i32, a1: *mut ::libc::FILE) -> u32 {
+    libcc2rs::c_api::fputwc(a0, a1)
+}
+
+unsafe fn f41(a0: i32) -> u32 {
+    libcc2rs::c_api::fputwc(a0, c_stdout())
+}
+
+unsafe fn f42(a0: *const i32, a1: *mut ::libc::FILE) -> i32 {
+    libcc2rs::c_api::fputws(a0, a1)
+}
+
+unsafe extern "C" {
+    fn f43(a0: *const i32, ...) -> i32;
+}
+
+unsafe extern "C" {
+    fn f44(a0: *mut ::libc::FILE, a1: *const i32, ...) -> i32;
+}
+
+unsafe extern "C" {
+    fn f45(a0: *mut i32, a1: usize, a2: *const i32, ...) -> i32;
+}
+
+unsafe fn f46(a0: *const i32, a1: *const i32) -> *mut i32 {
+    libcc2rs::c_api::wcspbrk(a0, a1)
+}
+
+unsafe fn f47(a0: *const i32, a1: *const i32) -> *const i32 {
+    libcc2rs::c_api::wcspbrk(a0, a1).cast_const()
+}
+
+unsafe fn f48(a0: *mut i32, a1: *const i32) -> *mut i32 {
+    libcc2rs::c_api::wcspbrk(a0.cast_const(), a1)
 }

@@ -12,6 +12,90 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_istreambuf_iterator_char____proxy {
+    value_: libc::c_char,
+    buffer_: *mut Stream,
+}
+impl std_istreambuf_iterator_char____proxy {}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_istreambuf_iterator_char__std_char_traits_char__ {
+    buffer_: *mut Stream,
+}
+impl std_istreambuf_iterator_char__std_char_traits_char__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+    pub unsafe fn constructor_2(this: *mut Self, stream: LvalueRef<Stream>) {
+        let stream = (stream.as_ptr() as *mut Stream);
+        (&raw mut (*this).buffer_)
+            .write(BufferPointer::buffer(&(stream as *const Stream).cast_mut()));
+    }
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> libc::c_char {
+        let this = (this.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+        return (((*(*this).buffer_).buffer_peek()) as libc::c_char);
+    }
+    pub unsafe fn operator_inc_6(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std_istreambuf_iterator_char__std_char_traits_char__> {
+        let this = (this.as_ptr() as *mut std_istreambuf_iterator_char__std_char_traits_char__);
+        (*(*this).buffer_).buffer_next();
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn equal(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+        let other = (other.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+        return ((std_istreambuf_iterator_char__std_char_traits_char__::__at_end(LvalueRef::bind(
+            this,
+        )) as i32)
+            == (std_istreambuf_iterator_char__std_char_traits_char__::__at_end(LvalueRef::bind(
+                &raw const (*other),
+            )) as i32));
+    }
+    pub unsafe fn __at_end(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+        return (((*this).buffer_).is_null())
+            || (((*(*this).buffer_).buffer_peek()) == (-1_i32 as i32));
+    }
+}
+impl IteratorTraits for std_istreambuf_iterator_char__std_char_traits_char__ {
+    type DifferenceType = i64;
+    type ValueType = libc::c_char;
+    type Pointer = *mut libc::c_char;
+    type Reference = libc::c_char;
+    type IteratorCategory = InputIteratorTag;
+}
+impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
+    fn default() -> Self {
+        unsafe {
+            std_istreambuf_iterator_char__std_char_traits_char__ {
+                buffer_: std::ptr::null_mut(),
+            }
+        }
+    }
+}
+pub unsafe fn operator_ne_0(
+    a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+    b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
+) -> bool {
+    let a = (a.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+    let b = (b.as_ptr() as *const std_istreambuf_iterator_char__std_char_traits_char__);
+    return !(std_istreambuf_iterator_char__std_char_traits_char__::equal(
+        LvalueRef::bind(&raw const (*a)),
+        LvalueRef::bind(b),
+    ));
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ostream_iterator_int__char__std_char_traits_char__ {
     stream_: *mut Stream,
     delimiter_: *const libc::c_char,
@@ -242,9 +326,26 @@ unsafe fn main_0() -> i32 {
             (Stream::IN) | Stream::IN,
         );
         let _dtor_f = DestroyGuard::new(&raw mut f);
-        let mut all: Vec<libc::c_char> =
-            bytes_to_string((*((&mut f).bind_lvalue().as_ptr())).read_to_end());
-        let _dtor_all = DestroyGuard::new(&raw mut all);
+        object!(all, (Vec<libc::c_char>), |all| {
+            temporary!(__tmp_5: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_5 = CxxAllocator::zero_init());
+                basic_string_construct_1(
+                    all,
+                    ({
+                        let mut __v: std_istreambuf_iterator_char__std_char_traits_char__ =
+                            ZeroInitialization::zero_init();
+                        std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
+                            &raw mut __v,
+                            LvalueRef::bind(&mut f),
+                        );
+                        __v
+                    }),
+                    <std_istreambuf_iterator_char__std_char_traits_char__>::default(),
+                    LvalueRef::bind(&mut __tmp_5),
+                )
+            })
+        });
         {
             {
                 (*libcc2rs::cout_unsafe()).put((((all).len() - 1) as u64));
@@ -269,11 +370,11 @@ unsafe fn main_0() -> i32 {
             (((sz) as usize),)
         ));
         {
-            let mut __tmp_5 = { (b).data() };
+            let mut __tmp_6 = { (b).data() };
             let __bytes = (f).read_bytes((sz) as usize);
             ::std::ptr::copy_nonoverlapping(
                 __bytes.as_ptr() as *const libc::c_char,
-                (__tmp_5),
+                (__tmp_6),
                 __bytes.len(),
             );
         };
@@ -288,14 +389,14 @@ unsafe fn main_0() -> i32 {
                 }
             } as *mut Stream),)
             {
-                (__tmp_7,) => {
-                    (*__tmp_7).put(((f).count()));
-                    &raw mut (*__tmp_7)
+                (__tmp_8,) => {
+                    (*__tmp_8).put(((f).count()));
+                    &raw mut (*__tmp_8)
                 }
             } as *mut Stream),)
             {
-                (__tmp_6,) => {
-                    (*__tmp_6).put((*(b).element((1_usize))));
+                (__tmp_7,) => {
+                    (*__tmp_7).put((*(b).element((1_usize))));
                 }
             };
             {
@@ -311,21 +412,21 @@ unsafe fn main_0() -> i32 {
         let _dtor_f = DestroyGuard::new(&raw mut f);
         {
             match ((match (({
-                let mut __tmp_10 = { (f).is_open() };
+                let mut __tmp_11 = { (f).is_open() };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_10));
+                    (*libcc2rs::cout_unsafe()).put((__tmp_11));
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream),)
             {
-                (__tmp_9,) => {
-                    (*__tmp_9).put(((f).is_failed()));
-                    &raw mut (*__tmp_9)
+                (__tmp_10,) => {
+                    (*__tmp_10).put(((f).is_failed()));
+                    &raw mut (*__tmp_10)
                 }
             } as *mut Stream),)
             {
-                (__tmp_8,) => {
-                    (*__tmp_8).put(((f).is_good()));
+                (__tmp_9,) => {
+                    (*__tmp_9).put(((f).is_good()));
                 }
             };
             {
@@ -366,8 +467,8 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*libcc2rs::cout_unsafe())
             } as *mut Stream),)
             {
-                (__tmp_11,) => {
-                    (*__tmp_11).put(((f).is_eof()));
+                (__tmp_12,) => {
+                    (*__tmp_12).put(((f).is_eof()));
                 }
             };
             {
@@ -383,14 +484,14 @@ unsafe fn main_0() -> i32 {
         )
     ));
     {
-        temporary!(__tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_12 = (v).begin());
-            temporary!(__tmp_13 = (v).end());
-            copy_0(
-                ParameterObject::bind(&mut __tmp_12),
+            temporary!(__tmp_13 = (v).begin());
+            temporary!(__tmp_14 = (v).end());
+            copy_2(
                 ParameterObject::bind(&mut __tmp_13),
+                ParameterObject::bind(&mut __tmp_14),
                 {
                     let mut __v: std_ostream_iterator_int__char__std_char_traits_char__ =
                         ZeroInitialization::zero_init();
@@ -410,7 +511,7 @@ unsafe fn main_0() -> i32 {
     libc::remove((fn_));
     0
 }
-pub unsafe fn copy_0(
+pub unsafe fn copy_2(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut out: std_ostream_iterator_int__char__std_char_traits_char__,
@@ -430,5 +531,37 @@ pub unsafe fn copy_0(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
     return out;
+}
+pub unsafe fn basic_string_construct_1(
+    __return: *mut Vec<libc::c_char>,
+    mut first: std_istreambuf_iterator_char__std_char_traits_char__,
+    mut last: std_istreambuf_iterator_char__std_char_traits_char__,
+    _a2: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
+) {
+    let _a2 = (_a2.as_ptr() as *const CxxAllocator<libc::c_char>);
+    let mut string: Vec<libc::c_char> = vec![0];
+    let _dtor_string = DestroyGuard::new(&raw mut string);
+    'loop_: while ({
+        let _a: *const std_istreambuf_iterator_char__std_char_traits_char__ = &first;
+        operator_ne_0(LvalueRef::bind(_a), LvalueRef::bind(&last))
+    }) {
+        'for_body: {
+            {
+                let mut __tmp_15 = {
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(&raw const first),
+                    )
+                };
+                (string).pop();
+                (string).push((__tmp_15));
+                (string).push(0)
+            };
+        }
+        std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
+            &raw mut first,
+        ));
+    }
+    __return.write(std::mem::replace((&mut string), vec![0]));
+    return;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

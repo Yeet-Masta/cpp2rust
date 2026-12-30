@@ -455,11 +455,7 @@ pub fn files_6() {
         1 => ('!' as i32) as u8 as i32,
         _ => -1,
     };
-    {
-        let __r = (f).with(|__f| __f.close());
-        (f).delete();
-        __r
-    };
+    libcc2rs::c_fclose(((f).clone()));
     let mut p: Ptr<CFile> = libcc2rs::c_popen(
         (Ptr::<i8>::from_string_literal(b"echo from shell; exit 3")),
         (Ptr::<i8>::from_string_literal(b"r")),

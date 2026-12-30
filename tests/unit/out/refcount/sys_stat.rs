@@ -22,13 +22,7 @@ pub fn test_stat_0() {
         true => 0,
         false => -1,
     };
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     assert!(
         ({
@@ -97,13 +91,7 @@ pub fn test_fstat_1() {
         ((field_ptr!(field_ptr!((st.as_pointer()), st_mtim), tv_sec).read())
             > (0 as ::libc::time_t))
     );
-    assert!(
-        ({
-            let __r = (fp).with(|__f| __f.close());
-            (fp).delete();
-            __r
-        } == 0)
-    );
+    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {

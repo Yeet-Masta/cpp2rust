@@ -46,6 +46,7 @@ public:
   __cpp2rust_callable_base<R, Args...> *clone() const override {
     return new __cpp2rust_callable(f_);
   }
+  F *object() noexcept { return &f_; }
 
 private:
   F f_;
@@ -127,6 +128,17 @@ public:
       __throw_bad_function_call();
     }
     return callable_->call(std::forward<Args>(args)...);
+  }
+
+  template <class F> F *target() noexcept {
+    typedef __cpp2rust_callable<F, R, Args...> callable;
+    if (auto *found = dynamic_cast<callable *>(callable_)) {
+      return found->object();
+    }
+    return nullptr;
+  }
+  template <class F> const F *target() const noexcept {
+    return const_cast<function *>(this)->template target<F>();
   }
 
 private:

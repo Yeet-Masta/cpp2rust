@@ -55,24 +55,93 @@ impl<T: crate::reinterpret::ByteRepr + 'static> From<crate::rc::Ptr<T>> for VaAr
 
 impl crate::reinterpret::ByteRepr for VaArg {}
 
+/// The `va_list`, which points to its next argument.
 pub trait VaArgs {
-    fn arg<T: VaArgGet>(&mut self) -> T;
+    fn next_arg(&mut self) -> VaArg;
+
+    fn arg<T: VaArgGet>(&mut self) -> T {
+        T::get(&self.next_arg())
+    }
+}
+
+impl VaArgs for std::slice::Iter<'_, VaArg> {
+    fn next_arg(&mut self) -> VaArg {
+        self.next().expect("va_arg: missing argument").clone()
+    }
 }
 
 impl VaArgs for Ptr<VaArg> {
-    fn arg<T: VaArgGet>(&mut self) -> T {
-        let val = self.with(T::get);
+    fn next_arg(&mut self) -> VaArg {
+        let val = self.with(VaArg::clone);
         *self = self.offset(1);
         val
     }
 }
 
 impl VaArgs for *const VaArg {
-    fn arg<T: VaArgGet>(&mut self) -> T {
+    fn next_arg(&mut self) -> VaArg {
         unsafe {
-            let val = T::get(&**self);
+            let val = (**self).clone();
             *self = self.add(1);
             val
+        }
+    }
+}
+
+impl VaArg {
+    /// The C string at a pointer argument, or its first `limit` bytes.
+    pub(crate) fn c_bytes(&self, limit: usize) -> Vec<u8> {
+        match self {
+            VaArg::Ptr(p) if p.to_int() == 0 => b"(null)".to_vec(),
+            VaArg::Ptr(p) => {
+                let p = p.reinterpret_cast::<i8>();
+                if limit == usize::MAX {
+                    return p.with_c_bytes(<[u8]>::to_vec);
+                }
+                (0..limit as isize)
+                    .map(|i| p.offset(i).read() as u8)
+                    .take_while(|&c| c != 0)
+                    .collect()
+            }
+            VaArg::RawPtr(p) if p.is_null() => b"(null)".to_vec(),
+            VaArg::RawPtr(p) => {
+                let p = *p as *const u8;
+                (0..limit)
+                    .map(|i| unsafe { *p.add(i) })
+                    .take_while(|&c| c != 0)
+                    .collect()
+            }
+            _ => panic!("expected a string argument"),
+        }
+    }
+
+    /// The wide character `index` of the string at a pointer argument.
+    pub(crate) fn wide_char(&self, index: isize) -> i32 {
+        match self {
+            VaArg::Ptr(p) => p.reinterpret_cast::<i32>().offset(index).read(),
+            VaArg::RawPtr(p) => unsafe { *(*p as *const i32).offset(index) },
+            _ => panic!("expected a string argument"),
+        }
+    }
+
+    /// Writes to the object at a pointer argument.
+    pub(crate) fn store<T>(&self, value: T)
+    where
+        T: crate::ByteRepr + crate::TriviallyCopyable + 'static,
+    {
+        match self {
+            VaArg::RawPtr(p) => unsafe { (*p as *mut T).write_unaligned(value) },
+            _ => Ptr::<T>::get(self).write(value),
+        }
+    }
+
+    /// Writes the bytes to the array at a pointer argument.
+    pub(crate) fn store_bytes(&self, bytes: &[u8]) {
+        match self {
+            VaArg::RawPtr(p) => unsafe {
+                std::ptr::copy_nonoverlapping(bytes.as_ptr(), *p as *mut u8, bytes.len());
+            },
+            _ => Ptr::<i8>::get(self).write_c_bytes(bytes),
         }
     }
 }

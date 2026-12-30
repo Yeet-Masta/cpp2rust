@@ -126,10 +126,6 @@ fn f2(a0: &Vec<i8>) -> usize {
     (a0.len() - 1)
 }
 
-fn f8(a0: Ptr<Stream>, a1: Ptr<Stream>) -> Vec<i8> {
-    bytes_to_string(a0.with_mut(Stream::read_to_end))
-}
-
 fn f9(a0: usize, a1: i8) -> Vec<i8> {
     vec![a1; (a0) as usize]
         .iter()

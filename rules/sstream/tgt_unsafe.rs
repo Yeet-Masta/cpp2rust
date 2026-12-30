@@ -16,7 +16,7 @@ fn t3() -> Stream {
 }
 
 fn t4() -> Stream {
-    Stream::closed()
+    Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT)
 }
 
 fn f1() -> Stream {
@@ -107,4 +107,48 @@ fn f18(a0: &mut Vec<libc::c_char>, a1: i32) -> Stream {
 
 fn f21(a0: &mut Stream, a1: &mut Vec<libc::c_char>) {
     a0.set_contents(string_bytes(&std::mem::replace(a1, vec![0])))
+}
+
+fn f22(a0: *const Stream) -> *mut Stream {
+    a0.cast_mut()
+}
+
+fn f23(a0: *const Stream) -> *mut Stream {
+    a0.cast_mut()
+}
+
+fn f24(a0: *const Stream) -> *mut Stream {
+    a0.cast_mut()
+}
+
+fn f25() -> Stream {
+    Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT)
+}
+
+fn f26(a0: i32) -> Stream {
+    Stream::from_bytes(Vec::new(), a0)
+}
+
+fn f30(a0: i32) -> Stream {
+    Stream::from_bytes(Vec::new(), a0 | Stream::OUT)
+}
+
+fn f31(a0: i32) -> Stream {
+    Stream::from_bytes(Vec::new(), a0 | Stream::IN)
+}
+
+fn f32(a0: i32) -> Stream {
+    Stream::from_bytes(Vec::new(), a0)
+}
+
+fn f27(a0: &Vec<libc::c_char>, a1: i32) -> Stream {
+    Stream::from_bytes(string_bytes(a0), a1)
+}
+
+fn f28(a0: &Stream) -> Vec<libc::c_char> {
+    bytes_to_string(a0.contents().to_vec())
+}
+
+fn f29(a0: &mut Stream, a1: &Vec<libc::c_char>) {
+    a0.set_contents(string_bytes(a1))
 }

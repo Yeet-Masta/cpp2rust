@@ -1,0 +1,2582 @@
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::io::prelude::*;
+use std::io::{Read, Seek, Write};
+use std::os::fd::AsFd;
+use std::rc::{Rc, Weak};
+impl std_function_int__int__ {
+    pub fn constructor_5_1(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
+        field!(this, callable_)
+            .write(({ std_function_int__int__::make_16_int__ref__int_((f).clone()) }));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+#[byte_size(8)]
+pub struct std_function_int__int__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    callable_: Ptr<std___cpp2rust_callable_base_int__int_>,
+}
+impl std_function_int__int__ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut args: i32) -> i32 {
+        let this = this.const_cast();
+        if (this.with(|__s| __s.callable_.clone())).is_null() {
+            std::process::abort();
+        }
+        return ({
+            std___cpp2rust_callable_base_int__int_::call_virtual(
+                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                args,
+            )
+        });
+    }
+    pub fn operator_assign_10_struct_Tag_0(
+        this: LvalueRef<Self>,
+        f: RvalueRef<Tag_>,
+    ) -> LvalueRef<std_function_int__int__> {
+        let this = this.as_pointer();
+        let f = f.as_pointer();
+        let mut callable: Ptr<std___cpp2rust_callable_base_int__int_> =
+            ({ std_function_int__int__::make_16_struct_Tag(RvalueRef::bind((f).clone())) });
+        {
+            let __p = this.with(|__s| __s.callable_.clone());
+            if !__p.is_null() {
+                let __p = __p.clone();
+                let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                __f(__p);
+            }
+        };
+        field!(this, callable_).write((callable).clone());
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn target_14_int__ptr__int_(this: LvalueRef<Self>) -> Ptr<FnPtr<fn(i32) -> i32>> {
+        let this = this.as_pointer();
+        {
+            let mut found: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_> = {
+                let __p = this.with(|__s| __s.callable_.clone());
+                if __p.is_null() {
+                    Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null()
+                } else {
+                    let __p = __p.clone();
+                    let __f = __p.with(|__s| __s.__vptr).get().__cast;
+                    __f(
+                        __p.clone(),
+                        ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                        ),
+                    )
+                    .map_or(
+                        Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null(),
+                        |__r| *__r.downcast().unwrap(),
+                    )
+                }
+            };
+            if !(found).is_null() {
+                return ({
+                    std___cpp2rust_callable_int__ptr__int___int__int_::object(LvalueRef::bind(
+                        found,
+                    ))
+                });
+            }
+        }
+        return Ptr::<FnPtr<fn(i32) -> i32>>::null();
+    }
+    pub fn target_14_struct_Tag(this: LvalueRef<Self>) -> Ptr<Tag_> {
+        let this = this.as_pointer();
+        {
+            let mut found: Ptr<std___cpp2rust_callable_Tag__int__int_> = {
+                let __p = this.with(|__s| __s.callable_.clone());
+                if __p.is_null() {
+                    Ptr::<std___cpp2rust_callable_Tag__int__int_>::null()
+                } else {
+                    let __p = __p.clone();
+                    let __f = __p.with(|__s| __s.__vptr).get().__cast;
+                    __f(
+                        __p.clone(),
+                        ::std::any::TypeId::of::<std___cpp2rust_callable_Tag__int__int_>(),
+                    )
+                    .map_or(
+                        Ptr::<std___cpp2rust_callable_Tag__int__int_>::null(),
+                        |__r| *__r.downcast().unwrap(),
+                    )
+                }
+            };
+            if !(found).is_null() {
+                return ({
+                    std___cpp2rust_callable_Tag__int__int_::object(LvalueRef::bind(found))
+                });
+            }
+        }
+        return Ptr::<Tag_>::null();
+    }
+    pub fn target_15_struct_Tag(this: LvalueRef<Const<Self>>) -> Ptr<Tag_> {
+        let this = this.const_cast();
+        return ({
+            std_function_int__int__::target_14_struct_Tag(LvalueRef::bind((this).clone()))
+        });
+    }
+    fn make_16_int__ref__int_(
+        f: FnPtr<fn(i32) -> i32>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        {}
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__int___int__int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_0: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) } ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+    }
+    fn make_16_struct_Tag(f: RvalueRef<Tag_>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        let f = f.as_pointer();
+        {}
+        return ({
+            let __p = Ptr::alloc(
+                <std___cpp2rust_callable_Tag__int__int_ as ZeroInitialization>::zero_init(),
+            );
+            std___cpp2rust_callable_Tag__int__int_::constructor_2(
+                __p.clone(),
+                RvalueRef::bind((f).clone()),
+            );
+            __p
+        })
+        .map_non_null(|__p| field_ptr!(__p, __base));
+    }
+}
+impl Destructible for std_function_int__int__ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            let __p = this.with(|__s| __s.callable_.clone());
+            if !__p.is_null() {
+                let __p = __p.clone();
+                let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                __f(__p);
+            }
+        };
+    }
+}
+#[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(8)]
+pub struct std___cpp2rust_callable_base_int__int_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std___cpp2rust_callable_base_int__int__VTable>,
+}
+pub struct std___cpp2rust_callable_base_int__int__VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(
+        Ptr<std___cpp2rust_callable_base_int__int_>,
+        ::std::any::TypeId,
+    ) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std___cpp2rust_callable_base_int__int_>),
+    pub call: fn(LvalueRef<std___cpp2rust_callable_base_int__int_>, i32) -> i32,
+    pub clone: fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_>,
+}
+impl std___cpp2rust_callable_base_int__int_ {
+    const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
+        std___cpp2rust_callable_base_int__int__VTable {
+            __type: TypeInfo::of::<std___cpp2rust_callable_base_int__int_>(
+                c"St24__cpp2rust_callable_baseIiJiEE",
+            ),
+            __cast: |__this, __type| {
+                let __p = __this;
+                if __type == ::std::any::TypeId::of::<()>() {
+                    return Some(Box::new(__p.to_any().clone()));
+                }
+                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
+                    return Some(Box::new(__p.clone()));
+                }
+                None
+            },
+            __delete: |_| pure_virtual_call(),
+            call: |__this, __a0| pure_virtual_call(),
+            clone: |__this| pure_virtual_call(),
+        };
+    pub fn call_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__int_>, __a0: i32) -> i32 {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().call;
+        __f(this, __a0)
+    }
+    pub fn clone_virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().clone;
+        __f(this)
+    }
+}
+impl Polymorphic for std___cpp2rust_callable_base_int__int_ {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_base_int__int_>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___cpp2rust_callable_base_int__int_ {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_int__int_>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_base_int__int_ {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
+    ) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_base_int__int_::__VTABLE_0,
+        ));
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_base_int__int_::__VTABLE_0,
+        ));
+    }
+}
+impl Destructible for std___cpp2rust_callable_base_int__int_ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_base_int__int_::__VTABLE_0,
+        ));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(16)]
+pub struct std___cpp2rust_callable_int__ptr__int___int__int_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std___cpp2rust_callable_base_int__int_,
+    #[offset(8)]
+    #[byte_size(8)]
+    f_: FnPtr<fn(i32) -> i32>,
+}
+impl std___cpp2rust_callable_int__ptr__int___int__int_ {
+    const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
+        std___cpp2rust_callable_base_int__int__VTable {
+            __type: TypeInfo::of::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                c"St19__cpp2rust_callableIPFiiEiJiEE",
+            ),
+            __cast: |__this, __type| {
+                let __p = (__this)
+                    .derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                        offset_of_field!(std___cpp2rust_callable_int__ptr__int___int__int_, __base),
+                    );
+                if __type == ::std::any::TypeId::of::<()>() {
+                    return Some(Box::new(__p.to_any().clone()));
+                }
+                if __type
+                    == ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>()
+                {
+                    return Some(Box::new(__p.clone()));
+                }
+                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
+                    return Some(Box::new(
+                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                    ));
+                }
+                None
+            },
+            __delete: |__this| {
+                let __p = (__this)
+                    .derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                        offset_of_field!(std___cpp2rust_callable_int__ptr__int___int__int_, __base),
+                    );
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            },
+            call: |__this, __a0| {
+                std___cpp2rust_callable_int__ptr__int___int__int_::call(
+                    LvalueRef::bind(
+                        (__this.as_pointer())
+                            .derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                                offset_of_field!(
+                                    std___cpp2rust_callable_int__ptr__int___int__int_,
+                                    __base
+                                ),
+                            ),
+                    ),
+                    __a0,
+                )
+            },
+            clone: |__this| {
+                std___cpp2rust_callable_int__ptr__int___int__int_::clone(LvalueRef::bind(
+                    (__this.const_cast())
+                        .derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                            offset_of_field!(
+                                std___cpp2rust_callable_int__ptr__int___int__int_,
+                                __base
+                            ),
+                        ),
+                ))
+            },
+        };
+    pub fn call_virtual(
+        this: LvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>,
+        __a0: i32,
+    ) -> i32 {
+        std___cpp2rust_callable_base_int__int_::call_virtual(
+            LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+        )
+    }
+    pub fn clone_virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_int__ptr__int___int__int_>>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std___cpp2rust_callable_base_int__int_>
+    for std___cpp2rust_callable_int__ptr__int___int__int_
+{
+    fn upcast(
+        __p: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_callable_int__ptr__int___int__int_>
+    for std___cpp2rust_callable_base_int__int_
+{
+    fn downcast(
+        __p: Ptr<std___cpp2rust_callable_base_int__int_>,
+    ) -> Ptr<std___cpp2rust_callable_int__ptr__int___int__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(offset_of_field!(
+                std___cpp2rust_callable_int__ptr__int___int__int_,
+                __base
+            ))
+        })
+    }
+}
+impl Polymorphic for std___cpp2rust_callable_int__ptr__int___int__int_ {
+    fn dynamic_cast<__D: 'static>(
+        __p: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_>,
+    ) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___cpp2rust_callable_int__ptr__int___int__int_ {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_int__ptr__int___int__int_ {
+    pub fn constructor_1(this: Ptr<Self>, f: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>) {
+        let f = f.const_cast();
+        std___cpp2rust_callable_base_int__int_::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write((f.read()));
+    }
+    pub fn constructor_2(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
+        let f = f.as_pointer();
+        std___cpp2rust_callable_base_int__int_::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write((f.read()));
+    }
+    pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
+        let this = this.as_pointer();
+        {
+            return ({ this.with(|__s| __s.f_.clone()).call(args) });
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        let this = this.const_cast();
+        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__int___int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable_int__ptr__int___int__int_::constructor_1(__p.clone(), LvalueRef::bind(field_ptr!(this , f_) )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+    }
+    pub fn object(this: LvalueRef<Self>) -> Ptr<FnPtr<fn(i32) -> i32>> {
+        let this = this.as_pointer();
+        return (field_ptr!(this, f_));
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<std___cpp2rust_callable_int__ptr__int___int__int_>>,
+    ) {
+        let _a0 = _a0.const_cast();
+        std___cpp2rust_callable_base_int__int_::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write(_a0.with(|__s| __s.f_.clone()));
+    }
+    pub fn constructor_5(
+        this: Ptr<Self>,
+        _a0: RvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        std___cpp2rust_callable_base_int__int_::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write({ (*_a0.upgrade().deref()).f_.clone() });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(16)]
+pub struct std___cpp2rust_callable_Tag__int__int_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std___cpp2rust_callable_base_int__int_,
+    #[offset(8)]
+    #[byte_size(4)]
+    f_: Tag_,
+}
+impl std___cpp2rust_callable_Tag__int__int_ {
+    const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
+        std___cpp2rust_callable_base_int__int__VTable {
+            __type: TypeInfo::of::<std___cpp2rust_callable_Tag__int__int_>(
+                c"St19__cpp2rust_callableI3TagiJiEE",
+            ),
+            __cast: |__this, __type| {
+                let __p = (__this).derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(
+                    offset_of_field!(std___cpp2rust_callable_Tag__int__int_, __base),
+                );
+                if __type == ::std::any::TypeId::of::<()>() {
+                    return Some(Box::new(__p.to_any().clone()));
+                }
+                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_Tag__int__int_>() {
+                    return Some(Box::new(__p.clone()));
+                }
+                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
+                    return Some(Box::new(
+                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                    ));
+                }
+                None
+            },
+            __delete: |__this| {
+                let __p = (__this).derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(
+                    offset_of_field!(std___cpp2rust_callable_Tag__int__int_, __base),
+                );
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            },
+            call: |__this, __a0| {
+                std___cpp2rust_callable_Tag__int__int_::call(
+                    LvalueRef::bind(
+                        (__this.as_pointer())
+                            .derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(
+                                offset_of_field!(std___cpp2rust_callable_Tag__int__int_, __base),
+                            ),
+                    ),
+                    __a0,
+                )
+            },
+            clone: |__this| {
+                std___cpp2rust_callable_Tag__int__int_::clone(LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(
+                        offset_of_field!(std___cpp2rust_callable_Tag__int__int_, __base),
+                    ),
+                ))
+            },
+        };
+    pub fn call_virtual(this: LvalueRef<std___cpp2rust_callable_Tag__int__int_>, __a0: i32) -> i32 {
+        std___cpp2rust_callable_base_int__int_::call_virtual(
+            LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+        )
+    }
+    pub fn clone_virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_Tag__int__int_>>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std___cpp2rust_callable_base_int__int_> for std___cpp2rust_callable_Tag__int__int_ {
+    fn upcast(
+        __p: Ptr<std___cpp2rust_callable_Tag__int__int_>,
+    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std___cpp2rust_callable_Tag__int__int_> for std___cpp2rust_callable_base_int__int_ {
+    fn downcast(
+        __p: Ptr<std___cpp2rust_callable_base_int__int_>,
+    ) -> Ptr<std___cpp2rust_callable_Tag__int__int_> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(offset_of_field!(
+                std___cpp2rust_callable_Tag__int__int_,
+                __base
+            ))
+        })
+    }
+}
+impl Polymorphic for std___cpp2rust_callable_Tag__int__int_ {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_Tag__int__int_>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std___cpp2rust_callable_Tag__int__int_ {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_callable_Tag__int__int_>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_Tag__int__int_ {
+    pub fn constructor_1(this: Ptr<Self>, f: LvalueRef<Const<Tag_>>) {
+        let f = f.const_cast();
+        std___cpp2rust_callable_base_int__int_::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write(f.read());
+    }
+    pub fn constructor_2(this: Ptr<Self>, f: RvalueRef<Tag_>) {
+        let f = f.as_pointer();
+        std___cpp2rust_callable_base_int__int_::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write((*f.upgrade().deref()));
+    }
+    pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
+        let this = this.as_pointer();
+        {
+            return ({ Tag_::operator_call(LvalueRef::bind(field_ptr!(this, f_)), args) });
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    pub fn clone(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
+        let this = this.const_cast();
+        return ({
+            let __p = Ptr::alloc(
+                <std___cpp2rust_callable_Tag__int__int_ as ZeroInitialization>::zero_init(),
+            );
+            std___cpp2rust_callable_Tag__int__int_::constructor_1(
+                __p.clone(),
+                LvalueRef::bind(field_ptr!(this, f_)),
+            );
+            __p
+        })
+        .map_non_null(|__p| field_ptr!(__p, __base));
+    }
+    pub fn object(this: LvalueRef<Self>) -> Ptr<Tag_> {
+        let this = this.as_pointer();
+        return (field_ptr!(this, f_));
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<std___cpp2rust_callable_Tag__int__int_>>,
+    ) {
+        let _a0 = _a0.const_cast();
+        std___cpp2rust_callable_base_int__int_::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write(_a0.with(|__s| __s.f_));
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_callable_Tag__int__int_>) {
+        let _a0 = _a0.as_pointer();
+        std___cpp2rust_callable_base_int__int_::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
+        ));
+        field!(this, f_).write({ (*_a0.upgrade().deref()).f_ });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_reverse_iterator_const_char_ptr_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: Ptr<i8>,
+}
+impl std_reverse_iterator_const_char_ptr_ {}
+impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
+    type DifferenceType = isize;
+    type ValueType = i8;
+    type Pointer = Ptr<i8>;
+    type Reference = LvalueRef<Const<i8>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_basic_string_view_char__std_char_traits_char__ {
+    #[offset(0)]
+    #[byte_size(8)]
+    data_: Ptr<i8>,
+    #[offset(8)]
+    size_: usize,
+}
+impl std_basic_string_view_char__std_char_traits_char__ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_3(this: Ptr<Self>, mut chars: Ptr<i8>, mut n: usize) {
+        field!(this, data_).write((chars).clone());
+        field!(this, size_).write(n);
+    }
+    pub fn constructor_4(this: Ptr<Self>, mut chars: Ptr<i8>) {
+        field!(this, data_).write((chars).clone());
+        field!(this, size_).write(
+            ({ std_basic_string_view_char__std_char_traits_char__::__length((chars).clone()) }),
+        );
+    }
+    pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.clone());
+    }
+    pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return this
+            .with(|__s| __s.data_.clone())
+            .offset((this.with(|__s| __s.size_)) as isize);
+    }
+    pub fn size(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.const_cast();
+        return this.with(|__s| __s.size_);
+    }
+    pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return this.with(|__s| __s.data_.clone());
+    }
+    fn __length(mut chars: Ptr<i8>) -> usize {
+        let mut n: usize = 0_usize;
+        'loop_: while {
+            temporary!(__tmp_1: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            !({
+                temporary!(__tmp_1 = Rc::new(RefCell::new(0_i8)));
+                char_traits_eq_1(
+                    LvalueRef::bind(chars.offset((n) as isize)),
+                    LvalueRef::bind(__tmp_1.as_pointer()),
+                )
+            })
+        } {
+            n.prefix_inc();
+        }
+        return n;
+    }
+}
+impl Default for std_basic_string_view_char__std_char_traits_char__ {
+    fn default() -> Self {
+        {
+            std_basic_string_view_char__std_char_traits_char__ {
+                data_: Ptr::<i8>::null(),
+                size_: 0_usize,
+            }
+        }
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(8)]
+pub struct std___cpp2rust_change_flags {
+    #[offset(0)]
+    pub flags: i32,
+    #[offset(4)]
+    pub mask: i32,
+}
+pub fn operator_shl_2(
+    stream: LvalueRef<Stream>,
+    mut change: std___cpp2rust_change_flags,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    {
+        let mut __tmp_2 = { change.flags };
+        let mut __tmp_3 = { change.mask };
+        stream.with_mut(|__v: &mut Stream| __v.set_flags((__tmp_2), (__tmp_3)))
+    };
+    return LvalueRef::bind((stream).clone());
+}
+pub fn setiosflags_3(mut mask: i32) -> std___cpp2rust_change_flags {
+    return std___cpp2rust_change_flags {
+        flags: mask,
+        mask: mask,
+    };
+}
+pub fn resetiosflags_4(mut mask: i32) -> std___cpp2rust_change_flags {
+    return std___cpp2rust_change_flags {
+        flags: ((0) as i32),
+        mask: mask,
+    };
+}
+pub fn setbase_5(mut base: i32) -> std___cpp2rust_change_flags {
+    return std___cpp2rust_change_flags {
+        flags: if (base == 8) {
+            Stream::OCT
+        } else {
+            if (base == 10) {
+                Stream::DEC
+            } else {
+                if (base == 16) {
+                    Stream::HEX
+                } else {
+                    ((0) as i32)
+                }
+            }
+        },
+        mask: ((Stream::OCT) | (Stream::DEC)) | (Stream::HEX),
+    };
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct std___cpp2rust_put_time {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub time: Ptr<libcc2rs::Tm>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub format: Ptr<i8>,
+}
+pub fn put_time_6(mut time: Ptr<libcc2rs::Tm>, mut format: Ptr<i8>) -> std___cpp2rust_put_time {
+    return std___cpp2rust_put_time {
+        time: (time).clone(),
+        format: (format).clone(),
+    };
+}
+pub fn operator_shl_7(
+    stream: LvalueRef<Stream>,
+    put: LvalueRef<Const<std___cpp2rust_put_time>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let put = put.const_cast();
+    let format: Value<Vec<i8>> = Rc::new(RefCell::new({
+        let mut __bytes = (put.with(|__s| __s.format.clone())).to_c_bytes();
+        __bytes.push(0);
+        __bytes
+    }));
+    let _dtor_format = DestroyGuard::new(&format);
+    format.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push((' ' as i8));
+        (*__b0).push(0)
+    });
+    let text: Value<Vec<i8>> = Rc::new(RefCell::new(
+        vec![('\0' as i8); (128_usize) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect(),
+    ));
+    let _dtor_text = DestroyGuard::new(&text);
+    let mut size: usize = {
+        let mut __tmp_4 = { (text.decay().offset(0_usize)) };
+        let mut __tmp_5 = { ((*text.borrow()).len() - 1) };
+        let mut __tmp_6 = { (format.decay()) };
+        let __dt = (put.with(|__s| __s.time.clone())).with(|__tm| __tm.to_civil());
+        let __text = match __dt {
+            Ok(__d) => (__tmp_6).with_c_bytes(|__fmt| {
+                __fmt
+                    .utf8_chunks()
+                    .map(|__c| {
+                        jiff::fmt::strtime::format(__c.valid(), __d)
+                            .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                    })
+                    .collect::<Result<Vec<_>, _>>()
+                    .map_or(Vec::new(), |__v| __v.concat())
+            }),
+            Err(_) => Vec::new(),
+        };
+        if __text.is_empty() || __text.len() + 1 > (__tmp_5) {
+            0
+        } else {
+            (__tmp_4).write_c_bytes(&__text);
+            elem!((__tmp_4), __text.len()).write(0);
+            __text.len()
+        }
+    };
+    'loop_: while (size == 0_usize) {
+        {
+            let mut __tmp_7 = { (2_usize).wrapping_mul(((*text.borrow()).len() - 1)) };
+            text.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).resize((__tmp_7) as usize, 0);
+                (*__b0).push(0)
+            })
+        };
+        size = {
+            let mut __tmp_8 = { (text.decay().offset(0_usize)) };
+            let mut __tmp_9 = { ((*text.borrow()).len() - 1) };
+            let mut __tmp_10 = { (format.decay()) };
+            let __dt = (put.with(|__s| __s.time.clone())).with(|__tm| __tm.to_civil());
+            let __text = match __dt {
+                Ok(__d) => (__tmp_10).with_c_bytes(|__fmt| {
+                    __fmt
+                        .utf8_chunks()
+                        .map(|__c| {
+                            jiff::fmt::strtime::format(__c.valid(), __d)
+                                .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                        })
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_or(Vec::new(), |__v| __v.concat())
+                }),
+                Err(_) => Vec::new(),
+            };
+            if __text.is_empty() || __text.len() + 1 > (__tmp_9) {
+                0
+            } else {
+                (__tmp_8).write_c_bytes(&__text);
+                elem!((__tmp_8), __text.len()).write(0);
+                __text.len()
+            }
+        };
+    }
+    {
+        let mut __tmp_11 = { (text.decay()) };
+        let __bytes: Vec<u8> = (0..(((size).wrapping_sub(1_usize)) as i64) as usize)
+            .map(|__i| (__tmp_11).offset(__i).read() as u8)
+            .collect();
+        stream.with_mut(|__v: &mut Stream| __v.write_bytes(&__bytes));
+    };
+    return LvalueRef::bind((stream).clone());
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct std___cpp2rust_get_time {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub time: Ptr<libcc2rs::Tm>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub format: Ptr<i8>,
+}
+pub fn get_time_8(mut time: Ptr<libcc2rs::Tm>, mut format: Ptr<i8>) -> std___cpp2rust_get_time {
+    return std___cpp2rust_get_time {
+        time: (time).clone(),
+        format: (format).clone(),
+    };
+}
+pub fn __cpp2rust_skip_spaces_9(stream: LvalueRef<Stream>) {
+    let stream = stream.as_pointer();
+    'loop_: while ((*stream.upgrade().deref()).is_good())
+        && (libcc2rs::ctype::isspace((stream.with_mut(|__v: &mut Stream| __v.peek()))) != 0)
+    {
+        stream.with_mut(|__v: &mut Stream| __v.get());
+    }
+}
+pub fn __cpp2rust_get_number_10(
+    stream: LvalueRef<Stream>,
+    mut digits: i32,
+    mut min: i32,
+    mut max: i32,
+    value: LvalueRef<i32>,
+) -> bool {
+    let stream = stream.as_pointer();
+    let value = value.as_pointer();
+    let mut number: i32 = 0;
+    let mut read: i32 = 0;
+    'loop_: while (read < digits)
+        && ((*stream.upgrade().deref()).is_good())
+        && (libcc2rs::ctype::isdigit((stream.with_mut(|__v: &mut Stream| __v.peek()))) != 0)
+    {
+        number = ({ (10 * number) } + {
+            (stream.with_mut(|__v: &mut Stream| __v.get()) - (('0' as i8) as i32))
+        });
+        read.prefix_inc();
+    }
+    if (read == 0) || (number < min) || (number > max) {
+        return false;
+    }
+    value.write(number);
+    return true;
+}
+pub fn __cpp2rust_get_name_11(
+    stream: LvalueRef<Stream>,
+    mut names: Ptr<Ptr<i8>>,
+    mut count: i32,
+    value: LvalueRef<i32>,
+) -> bool {
+    let stream = stream.as_pointer();
+    let value = value.as_pointer();
+    let name: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_name = DestroyGuard::new(&name);
+    'loop_: while ((*stream.upgrade().deref()).is_good())
+        && (libcc2rs::ctype::isalpha((stream.with_mut(|__v: &mut Stream| __v.peek()))) != 0)
+    {
+        {
+            let mut __tmp_12 = {
+                ((libcc2rs::ctype::tolower((stream.with_mut(|__v: &mut Stream| __v.get())))) as i8)
+            };
+            name.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push((__tmp_12));
+                (*__b0).push(0)
+            })
+        };
+    }
+    {
+        let mut i: i32 = 0;
+        'loop_: while (i < count) {
+            'for_body: {
+                let candidate: Value<Vec<i8>> = Rc::new(RefCell::new({
+                    let mut __bytes = (elem!(names, i).read()).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }));
+                let _dtor_candidate = DestroyGuard::new(&candidate);
+                if {
+                    temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    ((&(*name.borrow())) == (&(*candidate.borrow())))
+                        || ((count != 2)
+                            && ((&(*name.borrow()))
+                                == (&(*temporary!(
+                                    __tmp_13 = Rc::new(RefCell::new({
+                                        let mut __tmp1 = (*candidate.borrow())[(0_usize)
+                                            ..::std::cmp::min(
+                                                (0_usize).saturating_add((3_usize)),
+                                                (*candidate.borrow()).len().saturating_sub(1),
+                                            )]
+                                            .to_vec();
+                                        __tmp1.push(0);
+                                        __tmp1
+                                    }))
+                                )
+                                .upgrade()
+                                .deref()))))
+                } {
+                    value.write(i);
+                    return true;
+                }
+            }
+            i.prefix_inc();
+        }
+    }
+    return false;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std___cpp2rust_time_reader {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub stream: Ptr<Stream>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub time: Ptr<libcc2rs::Tm>,
+    #[offset(16)]
+    pub afternoon: bool,
+    #[offset(17)]
+    pub half_day: bool,
+}
+impl std___cpp2rust_time_reader {
+    pub fn read(this: LvalueRef<Self>, mut format: Ptr<i8>) -> bool {
+        let this = this.as_pointer();
+        let value: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while (((format.read()) as i32) != (('\0' as i8) as i32)) {
+            'for_body: {
+                if (libcc2rs::ctype::isspace((((format.read()) as u8) as i32)) != 0) {
+                    ({
+                        __cpp2rust_skip_spaces_9(LvalueRef::bind(
+                            (this.with(|__s| __s.stream.clone())).clone(),
+                        ))
+                    });
+                    break 'for_body;
+                }
+                if (((format.read()) as i32) != (('%' as i8) as i32)) {
+                    if ({
+                        libcc2rs::ctype::tolower(
+                            (this
+                                .with(|__s| __s.stream.clone())
+                                .with_mut(|__v: &mut Stream| __v.peek())),
+                        )
+                    } != { libcc2rs::ctype::tolower((((format.read()) as u8) as i32)) })
+                    {
+                        return false;
+                    }
+                    this.with(|__s| __s.stream.clone())
+                        .with_mut(|__v: &mut Stream| __v.get());
+                    break 'for_body;
+                }
+                format.prefix_inc();
+                if (((format.read()) as i32) == (('E' as i8) as i32))
+                    || (((format.read()) as i32) == (('O' as i8) as i32))
+                {
+                    format.prefix_inc();
+                }
+                let mut good: bool = true;
+                switch!(match ((format.read()) as i32) {
+                    __v if __v == (('a' as i8) as i32) || __v == (('A' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_name_11(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                days_13.with(|v| v.decay()),
+                                7,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_wday
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('b' as i8) as i32)
+                        || __v == (('B' as i8) as i32)
+                        || __v == (('h' as i8) as i32) =>
+                    {
+                        good = ({
+                            __cpp2rust_get_name_11(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                months_12.with(|v| v.decay()),
+                                12,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_mon
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('c' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%a %b %e %T %Y"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('d' as i8) as i32) || __v == (('e' as i8) as i32) => {
+                        ({
+                            __cpp2rust_skip_spaces_9(LvalueRef::bind(
+                                (this.with(|__s| __s.stream.clone())).clone(),
+                            ))
+                        });
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                1,
+                                31,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_mday
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('D' as i8) as i32) || __v == (('x' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%m/%d/%y"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('F' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%Y-%m-%d"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('H' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                0,
+                                23,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_hour
+                                )),
+                            )
+                        });
+                        field!(this, half_day).write(false);
+                        break;
+                    }
+                    __v if __v == (('I' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                1,
+                                12,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this.with(|__s| __s.time.clone()), tm_hour)
+                            .write({ ((*value.borrow()) % 12) });
+                        field!(this, half_day).write(true);
+                        break;
+                    }
+                    __v if __v == (('j' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                3,
+                                1,
+                                366,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this.with(|__s| __s.time.clone()), tm_yday)
+                            .write({ ((*value.borrow()) - 1) });
+                        break;
+                    }
+                    __v if __v == (('m' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                1,
+                                12,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this.with(|__s| __s.time.clone()), tm_mon)
+                            .write({ ((*value.borrow()) - 1) });
+                        break;
+                    }
+                    __v if __v == (('M' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                0,
+                                59,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_min
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('n' as i8) as i32) || __v == (('t' as i8) as i32) => {
+                        ({
+                            __cpp2rust_skip_spaces_9(LvalueRef::bind(
+                                (this.with(|__s| __s.stream.clone())).clone(),
+                            ))
+                        });
+                        break;
+                    }
+                    __v if __v == (('p' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_name_11(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                halves_14.with(|v| v.decay()),
+                                2,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this, afternoon).write({ ((*value.borrow()) == 1) });
+                        break;
+                    }
+                    __v if __v == (('r' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%I:%M:%S %p"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('R' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%H:%M"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('S' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                0,
+                                60,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_sec
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('T' as i8) as i32) || __v == (('X' as i8) as i32) => {
+                        good = ({
+                            std___cpp2rust_time_reader::read(
+                                LvalueRef::bind(this.clone()),
+                                Ptr::<i8>::from_string_literal(b"%H:%M:%S"),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('w' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                1,
+                                0,
+                                6,
+                                LvalueRef::bind(field_ptr!(
+                                    this.with(|__s| __s.time.clone()),
+                                    tm_wday
+                                )),
+                            )
+                        });
+                        break;
+                    }
+                    __v if __v == (('y' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                2,
+                                0,
+                                99,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this.with(|__s| __s.time.clone()), tm_year).write({
+                            if ((*value.borrow()) < 69) {
+                                ((*value.borrow()) + 100)
+                            } else {
+                                (*value.borrow())
+                            }
+                        });
+                        break;
+                    }
+                    __v if __v == (('Y' as i8) as i32) => {
+                        good = ({
+                            __cpp2rust_get_number_10(
+                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                4,
+                                0,
+                                9999,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        });
+                        field!(this.with(|__s| __s.time.clone()), tm_year)
+                            .write({ ((*value.borrow()) - 1900) });
+                        break;
+                    }
+                    __v if __v == (('%' as i8) as i32) => {
+                        good = (this
+                            .with(|__s| __s.stream.clone())
+                            .with_mut(|__v: &mut Stream| __v.peek())
+                            == (('%' as i8) as i32));
+                        this.with(|__s| __s.stream.clone())
+                            .with_mut(|__v: &mut Stream| __v.get());
+                        break;
+                    }
+                    _ => {
+                        good = false;
+                    }
+                });
+                if !(good) {
+                    return false;
+                }
+            }
+            format.prefix_inc();
+        }
+        return true;
+    }
+}
+pub fn operator_shr_15(
+    stream: LvalueRef<Stream>,
+    get: LvalueRef<Const<std___cpp2rust_get_time>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let get = get.const_cast();
+    if (*stream.upgrade().deref()).is_good() {
+        ({ __cpp2rust_skip_spaces_9(LvalueRef::bind((stream).clone())) });
+    }
+    if !((*stream.upgrade().deref()).is_good()) {
+        stream.with_mut(|__v: &mut Stream| __v.set_state((Stream::FAIL)));
+        return LvalueRef::bind((stream).clone());
+    }
+    let reader: Value<std___cpp2rust_time_reader> =
+        Rc::new(RefCell::new(std___cpp2rust_time_reader {
+            stream: (stream).clone(),
+            time: get.with(|__s| __s.time.clone()),
+            afternoon: false,
+            half_day: false,
+        }));
+    let mut good: bool = ({
+        std___cpp2rust_time_reader::read(
+            LvalueRef::bind(reader.as_pointer()),
+            get.with(|__s| __s.format.clone()),
+        )
+    });
+    if ({ (*reader.borrow()).half_day }) && ({ (*reader.borrow()).afternoon }) {
+        {
+            field!(get.with(|__s| __s.time.clone()), tm_hour).with_mut(|__v| *__v = *__v + 12)
+        };
+    }
+    if !(good) {
+        stream.with_mut(|__v: &mut Stream| __v.set_state((Stream::FAIL)));
+    }
+    return LvalueRef::bind((stream).clone());
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct std___cpp2rust_quoted_std_basic_string_char__ptr_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub string: Ptr<Vec<i8>>,
+    #[offset(8)]
+    pub delimiter: i8,
+    #[offset(9)]
+    pub escape: i8,
+}
+pub fn __cpp2rust_put_quoted_16(
+    stream: LvalueRef<Stream>,
+    text: LvalueRef<Const<Vec<i8>>>,
+    mut delimiter: i8,
+    mut escape: i8,
+) {
+    let stream = stream.as_pointer();
+    let text = text.const_cast();
+    let quoted: Value<Vec<i8>> = Rc::new(RefCell::new(
+        vec![(delimiter); (1_usize) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect(),
+    ));
+    let _dtor_quoted = DestroyGuard::new(&quoted);
+    {
+        let __begin0: Value<RandomAccessIterator<i8>> =
+            Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))));
+        let __end0: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
+            RandomAccessIterator::Vec((text.decay()).to_last()),
+        ));
+        'loop_: for _ in Iterator::new(
+            (__begin0.as_pointer()).bind_lvalue(),
+            (__end0.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut c: i8 =
+                ((Indirection::indirection((__begin0.as_pointer()).bind_lvalue_const()))
+                    .const_cast()
+                    .read());
+            if ((c as i32) == (delimiter as i32)) || ((c as i32) == (escape as i32)) {
+                quoted.with_mut(|__b0| {
+                    (*__b0).pop();
+                    (*__b0).push((escape));
+                    (*__b0).push(0)
+                });
+            }
+            quoted.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push((c));
+                (*__b0).push(0)
+            });
+        }
+    }
+    quoted.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push((delimiter));
+        (*__b0).push(0)
+    });
+    {
+        stream.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*quoted.borrow())))));
+    };
+}
+pub fn __cpp2rust_put_quoted_17(
+    stream: LvalueRef<Stream>,
+    text: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
+    mut delimiter: i8,
+    mut escape: i8,
+) {
+    let stream = stream.as_pointer();
+    let text = text.const_cast();
+    let quoted: Value<Vec<i8>> = Rc::new(RefCell::new(
+        vec![(delimiter); (1_usize) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect(),
+    ));
+    let _dtor_quoted = DestroyGuard::new(&quoted);
+    {
+        let __begin0: Value<Ptr<i8>> = Rc::new(RefCell::new(
+            ({
+                std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
+                    (text).clone(),
+                ))
+            }),
+        ));
+        let __end0: Value<Ptr<i8>> = Rc::new(RefCell::new(
+            ({
+                std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
+                    (text).clone(),
+                ))
+            }),
+        ));
+        'loop_: for _ in Iterator::new(
+            (__begin0.as_pointer()).bind_lvalue(),
+            (__end0.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut c: i8 = ((*__begin0.borrow()).read());
+            if ((c as i32) == (delimiter as i32)) || ((c as i32) == (escape as i32)) {
+                quoted.with_mut(|__b0| {
+                    (*__b0).pop();
+                    (*__b0).push((escape));
+                    (*__b0).push(0)
+                });
+            }
+            quoted.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push((c));
+                (*__b0).push(0)
+            });
+        }
+    }
+    quoted.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push((delimiter));
+        (*__b0).push(0)
+    });
+    {
+        stream.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*quoted.borrow())))));
+    };
+}
+pub fn operator_shl_18(
+    stream: LvalueRef<Stream>,
+    quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let quoted = quoted.const_cast();
+    ({
+        __cpp2rust_put_quoted_16(
+            LvalueRef::bind((stream).clone()),
+            LvalueRef::bind(quoted.with(|__s| __s.string.clone())),
+            quoted.with(|__s| __s.delimiter),
+            quoted.with(|__s| __s.escape),
+        )
+    });
+    return LvalueRef::bind((stream).clone());
+}
+pub fn operator_shr_19(
+    stream: LvalueRef<Stream>,
+    quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let quoted = quoted.const_cast();
+    if ((({ (*stream.upgrade().deref()).flags() }) & (Stream::SKIPWS)) != 0) {
+        ({ __cpp2rust_skip_spaces_9(LvalueRef::bind((stream).clone())) });
+    }
+    if (!((*stream.upgrade().deref()).is_good()))
+        || ({ stream.with_mut(|__v: &mut Stream| __v.peek()) } != {
+            (quoted.with(|__s| __s.delimiter) as i32)
+        })
+    {
+        quoted.with(|__s| __s.string.clone()).with_mut(|__b0| {
+            stream.with_mut(|__v: &mut Stream| __v.extract_string(__b0));
+        });
+        return LvalueRef::bind((stream).clone());
+    }
+    stream.with_mut(|__v: &mut Stream| __v.get());
+    {
+        let mut __tmp_14 = { quoted.with(|__s| __s.string.clone()) };
+        __tmp_14.with_mut(|__b0| {
+            (*__b0).clear();
+            (*__b0).push(0)
+        })
+    };
+    let mut c: i8 = 0_i8;
+    'loop_: while (!(*{
+        stream.with_mut(|__v: &mut Stream| __v.get_char((&mut c)));
+        (stream).clone()
+    }
+    .upgrade()
+    .deref())
+    .is_failed())
+        && ({ (c as i32) } != { (quoted.with(|__s| __s.delimiter) as i32) })
+    {
+        if ({ (c as i32) } == { (quoted.with(|__s| __s.escape) as i32) })
+            && ((*{
+                stream.with_mut(|__v: &mut Stream| __v.get_char((&mut c)));
+                (stream).clone()
+            }
+            .upgrade()
+            .deref())
+            .is_failed())
+        {
+            break;
+        }
+        {
+            let mut __tmp_15 = { quoted.with(|__s| __s.string.clone()) };
+            let mut __tmp_16 = { c };
+            __tmp_15.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push((__tmp_16));
+                (*__b0).push(0)
+            })
+        };
+    }
+    return LvalueRef::bind((stream).clone());
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct std___cpp2rust_quoted_chars {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub string: Ptr<i8>,
+    #[offset(8)]
+    pub delimiter: i8,
+    #[offset(9)]
+    pub escape: i8,
+}
+pub fn operator_shl_20(
+    stream: LvalueRef<Stream>,
+    quoted: LvalueRef<Const<std___cpp2rust_quoted_chars>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let quoted = quoted.const_cast();
+    {
+        temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_17 = Rc::new(RefCell::new({
+                    let mut __bytes = (quoted.with(|__s| __s.string.clone())).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }))
+            );
+            __cpp2rust_put_quoted_16(
+                LvalueRef::bind((stream).clone()),
+                LvalueRef::bind(__tmp_17.as_pointer()),
+                quoted.with(|__s| __s.delimiter),
+                quoted.with(|__s| __s.escape),
+            )
+        })
+    };
+    return LvalueRef::bind((stream).clone());
+}
+pub fn quoted_21(
+    mut text: Ptr<i8>,
+    mut delimiter: i8,
+    mut escape: i8,
+) -> std___cpp2rust_quoted_chars {
+    return std___cpp2rust_quoted_chars {
+        string: (text).clone(),
+        delimiter: delimiter,
+        escape: escape,
+    };
+}
+pub fn quoted_22(
+    text: LvalueRef<Vec<i8>>,
+    mut delimiter: i8,
+    mut escape: i8,
+) -> std___cpp2rust_quoted_std_basic_string_char__ptr_ {
+    let text = text.as_pointer();
+    return std___cpp2rust_quoted_std_basic_string_char__ptr_ {
+        string: (text).clone(),
+        delimiter: delimiter,
+        escape: escape,
+    };
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std___cpp2rust_quoted_view {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub string: std_basic_string_view_char__std_char_traits_char__,
+    #[offset(16)]
+    pub delimiter: i8,
+    #[offset(17)]
+    pub escape: i8,
+}
+impl std___cpp2rust_quoted_view {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_quoted_view {
+    fn default() -> Self {
+        {
+            std___cpp2rust_quoted_view {
+                string: <std_basic_string_view_char__std_char_traits_char__>::default(),
+                delimiter: 0_i8,
+                escape: 0_i8,
+            }
+        }
+    }
+}
+pub fn operator_shl_23(
+    stream: LvalueRef<Stream>,
+    quoted: LvalueRef<Const<std___cpp2rust_quoted_view>>,
+) -> LvalueRef<Stream> {
+    let stream = stream.as_pointer();
+    let quoted = quoted.const_cast();
+    ({
+        __cpp2rust_put_quoted_17(
+            LvalueRef::bind((stream).clone()),
+            LvalueRef::bind(field_ptr!(quoted, string)),
+            quoted.with(|__s| __s.delimiter),
+            quoted.with(|__s| __s.escape),
+        )
+    });
+    return LvalueRef::bind((stream).clone());
+}
+pub fn quoted_24(
+    mut text: std_basic_string_view_char__std_char_traits_char__,
+    mut delimiter: i8,
+    mut escape: i8,
+) -> std___cpp2rust_quoted_view {
+    return std___cpp2rust_quoted_view {
+        string: (text).clone(),
+        delimiter: delimiter,
+        escape: escape,
+    };
+}
+thread_local!(
+    static months_12: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Ptr::<i8>::from_string_literal(b"january"),
+        Ptr::<i8>::from_string_literal(b"february"),
+        Ptr::<i8>::from_string_literal(b"march"),
+        Ptr::<i8>::from_string_literal(b"april"),
+        Ptr::<i8>::from_string_literal(b"may"),
+        Ptr::<i8>::from_string_literal(b"june"),
+        Ptr::<i8>::from_string_literal(b"july"),
+        Ptr::<i8>::from_string_literal(b"august"),
+        Ptr::<i8>::from_string_literal(b"september"),
+        Ptr::<i8>::from_string_literal(b"october"),
+        Ptr::<i8>::from_string_literal(b"november"),
+        Ptr::<i8>::from_string_literal(b"december"),
+    ])));
+);
+thread_local!(
+    static days_13: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Ptr::<i8>::from_string_literal(b"sunday"),
+        Ptr::<i8>::from_string_literal(b"monday"),
+        Ptr::<i8>::from_string_literal(b"tuesday"),
+        Ptr::<i8>::from_string_literal(b"wednesday"),
+        Ptr::<i8>::from_string_literal(b"thursday"),
+        Ptr::<i8>::from_string_literal(b"friday"),
+        Ptr::<i8>::from_string_literal(b"saturday"),
+    ])));
+);
+thread_local!(
+    static halves_14: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Ptr::<i8>::from_string_literal(b"am"),
+        Ptr::<i8>::from_string_literal(b"pm"),
+    ])));
+);
+pub fn twice_25(mut x: i32) -> i32 {
+    return (2 * x);
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(4)]
+pub struct Tag_ {
+    #[offset(0)]
+    pub v: i32,
+}
+impl Tag_ {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
+        let this = this.const_cast();
+        return (x + this.with(|__s| __s.v));
+    }
+}
+pub fn main() {
+    __cpp2rust_init_globals();
+    libcc2rs::cpp2rust_exit(main_0());
+}
+fn main_0() -> i32 {
+    let ss: Value<Stream> = Rc::new(RefCell::new(Stream::from_bytes(
+        Vec::new(),
+        Stream::IN | Stream::OUT,
+    )));
+    let _dtor_ss = DestroyGuard::new(&ss);
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a \"q\" \\ b")).to_c_bytes();
+        __bytes.push(0);
+        __bytes
+    }));
+    let _dtor_s = DestroyGuard::new(&s);
+    let t: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_t = DestroyGuard::new(&t);
+    {
+        temporary!(__tmp_19: Value<std___cpp2rust_quoted_std_basic_string_char__ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<std___cpp2rust_quoted_chars > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<std___cpp2rust_quoted_view > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            let _stream: Ptr<Stream> = ({
+                let _stream: Ptr<Stream> = match (({
+                    temporary!(
+                        __tmp_19 = Rc::new(RefCell::new(
+                            ({
+                                quoted_22(
+                                    LvalueRef::bind(s.as_pointer()),
+                                    ('\"' as i8),
+                                    ('\\' as i8),
+                                )
+                            })
+                        ))
+                    );
+                    operator_shl_18(
+                        LvalueRef::bind(ss.as_pointer()),
+                        LvalueRef::bind(__tmp_19.as_pointer()),
+                    )
+                })
+                .as_pointer(),)
+                {
+                    (__tmp_18,) => {
+                        __tmp_18.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        (__tmp_18).clone()
+                    }
+                };
+                temporary!(
+                    __tmp_20 = Rc::new(RefCell::new(
+                        ({
+                            quoted_21(
+                                Ptr::<i8>::from_string_literal(b"lit"),
+                                ('\"' as i8),
+                                ('\\' as i8),
+                            )
+                        })
+                    ))
+                );
+                operator_shl_20(
+                    LvalueRef::bind(_stream),
+                    LvalueRef::bind(__tmp_20.as_pointer()),
+                )
+            })
+            .as_pointer();
+            temporary!(
+                __tmp_21 = Rc::new(RefCell::new(
+                    ({
+                        quoted_24(
+                            {
+                                let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                std_basic_string_view_char__std_char_traits_char__::constructor_4(
+                                    __v.as_pointer(),
+                                    Ptr::<i8>::from_string_literal(b"v\'w"),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            },
+                            ('\'' as i8),
+                            ('\\' as i8),
+                        )
+                    })
+                ))
+            );
+            operator_shl_23(
+                LvalueRef::bind(_stream),
+                LvalueRef::bind(__tmp_21.as_pointer()),
+            )
+        })
+    };
+    {
+        temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            {
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_str(&string_bytes(
+                        (&(*temporary!(
+                            __tmp_22 = Rc::new(RefCell::new(bytes_to_string(
+                                (*ss.borrow()).contents().to_vec()
+                            )))
+                        )
+                        .upgrade()
+                        .deref())),
+                    ))
+                });
+            };
+            {
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            }
+        }
+    };
+    {
+        temporary!(__tmp_23: Value<std___cpp2rust_quoted_std_basic_string_char__ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_23 = Rc::new(RefCell::new(
+                    ({ quoted_22(LvalueRef::bind(t.as_pointer()), ('\"' as i8), ('\\' as i8),) })
+                ))
+            );
+            operator_shr_19(
+                LvalueRef::bind(ss.as_pointer()),
+                LvalueRef::bind(__tmp_23.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            let mut __tmp_24 = { ((&(*s.borrow())) == (&(*t.borrow()))) };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_24)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    let word: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_word = DestroyGuard::new(&word);
+    let in_: Value<Stream> = Rc::new(RefCell::new({
+        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Stream::from_bytes(
+            string_bytes(
+                (&(*temporary!(
+                    __tmp_25 = Rc::new(RefCell::new({
+                        let mut __bytes =
+                            (Ptr::<i8>::from_string_literal(b"  plain \"two words\" \"open"))
+                                .to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )
+                .upgrade()
+                .deref())),
+            ),
+            (Stream::IN) | Stream::IN,
+        )
+    }));
+    let _dtor_in_ = DestroyGuard::new(&in_);
+    {
+        temporary!(__tmp_26: Value<std___cpp2rust_quoted_std_basic_string_char__ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_26 = Rc::new(RefCell::new(
+                    ({
+                        quoted_22(
+                            LvalueRef::bind(word.as_pointer()),
+                            ('\"' as i8),
+                            ('\\' as i8),
+                        )
+                    })
+                ))
+            );
+            operator_shr_19(
+                LvalueRef::bind(in_.as_pointer()),
+                LvalueRef::bind(__tmp_26.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            libcc2rs::cout()
+                .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*word.borrow())))));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('|' as i8)));
+        }
+    };
+    {
+        temporary!(__tmp_27: Value<std___cpp2rust_quoted_std_basic_string_char__ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_27 = Rc::new(RefCell::new(
+                    ({
+                        quoted_22(
+                            LvalueRef::bind(word.as_pointer()),
+                            ('\"' as i8),
+                            ('\\' as i8),
+                        )
+                    })
+                ))
+            );
+            operator_shr_19(
+                LvalueRef::bind(in_.as_pointer()),
+                LvalueRef::bind(__tmp_27.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            libcc2rs::cout()
+                .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*word.borrow())))));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('|' as i8)));
+        }
+    };
+    {
+        temporary!(__tmp_28: Value<std___cpp2rust_quoted_std_basic_string_char__ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_28 = Rc::new(RefCell::new(
+                    ({
+                        quoted_22(
+                            LvalueRef::bind(word.as_pointer()),
+                            ('\"' as i8),
+                            ('\\' as i8),
+                        )
+                    })
+                ))
+            );
+            operator_shr_19(
+                LvalueRef::bind(in_.as_pointer()),
+                LvalueRef::bind(__tmp_28.as_pointer()),
+            )
+        })
+    };
+    {
+        match (
+            {
+                {
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_str(&string_bytes((&(*word.borrow()))))
+                    });
+                };
+                {
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('|' as i8)));
+                    libcc2rs::cout()
+                }
+            },
+            { (*in_.borrow()).is_failed() },
+        ) {
+            (__tmp_29, mut __tmp_30) => {
+                __tmp_29.with_mut(|__v: &mut Stream| __v.put((__tmp_30)));
+            }
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        let __chain0: Ptr<Stream> = ({
+            operator_shl_2(
+                LvalueRef::bind(
+                    match (({
+                        operator_shl_2(
+                            LvalueRef::bind(
+                                ({
+                                    operator_shl_2(
+                                        LvalueRef::bind(libcc2rs::cout()),
+                                        ({
+                                            setiosflags_3((Stream::SHOWBASE) | (Stream::UPPERCASE))
+                                        }),
+                                    )
+                                })
+                                .as_pointer(),
+                            ),
+                            ({ setbase_5(16) }),
+                        )
+                    })
+                    .as_pointer(),)
+                    {
+                        (__tmp_31,) => {
+                            __tmp_31.with_mut(|__v: &mut Stream| __v.put((255)));
+                            (__tmp_31).clone()
+                        }
+                    },
+                ),
+                ({ resetiosflags_4(Stream::SHOWBASE) }),
+            )
+        })
+        .as_pointer();
+        match (
+            match (
+                match (
+                    match (
+                        match (
+                            match (
+                                match (
+                                    match (
+                                        match (({
+                                            operator_shl_2(
+                                                LvalueRef::bind(
+                                                    match (
+                                                        match (({
+                                                            operator_shl_2(
+                                                                LvalueRef::bind({
+                                                                    {
+                                                                        __chain0.with_mut(
+                                                                            |__v: &mut Stream| {
+                                                                                __v.put((' ' as i8))
+                                                                            },
+                                                                        );
+                                                                    };
+                                                                    {
+                                                                        __chain0.with_mut(
+                                                                            |__v: &mut Stream| {
+                                                                                __v.put((255))
+                                                                            },
+                                                                        );
+                                                                        (__chain0).clone()
+                                                                    }
+                                                                }),
+                                                                ({ setbase_5(8) }),
+                                                            )
+                                                        })
+                                                        .as_pointer(),)
+                                                        {
+                                                            (__tmp_42,) => {
+                                                                __tmp_42.with_mut(
+                                                                    |__v: &mut Stream| {
+                                                                        __v.put((' ' as i8))
+                                                                    },
+                                                                );
+                                                                (__tmp_42).clone()
+                                                            }
+                                                        },
+                                                    ) {
+                                                        (__tmp_41,) => {
+                                                            __tmp_41.with_mut(
+                                                                |__v: &mut Stream| __v.put((8)),
+                                                            );
+                                                            (__tmp_41).clone()
+                                                        }
+                                                    },
+                                                ),
+                                                ({ setbase_5(10) }),
+                                            )
+                                        })
+                                        .as_pointer(),)
+                                        {
+                                            (__tmp_40,) => {
+                                                __tmp_40.with_mut(|__v: &mut Stream| {
+                                                    __v.put((' ' as i8))
+                                                });
+                                                (__tmp_40).clone()
+                                            }
+                                        },
+                                    ) {
+                                        (__tmp_39,) => {
+                                            __tmp_39.with_mut(|__v: &mut Stream| __v.put((8)));
+                                            (__tmp_39).clone()
+                                        }
+                                    },
+                                    { SetWidth((6)) },
+                                ) {
+                                    (__tmp_38, mut __tmp_43) => {
+                                        __tmp_38.with_mut(|__v: &mut Stream| __v.put((__tmp_43)));
+                                        (__tmp_38).clone()
+                                    }
+                                },
+                                { SetFill(('*' as i8)) },
+                            ) {
+                                (__tmp_37, mut __tmp_44) => {
+                                    __tmp_37.with_mut(|__v: &mut Stream| __v.put((__tmp_44)));
+                                    (__tmp_37).clone()
+                                }
+                            },
+                        ) {
+                            (__tmp_36,) => {
+                                __tmp_36.with_mut(|__v: &mut Stream| __v.put((42)));
+                                (__tmp_36).clone()
+                            }
+                        },
+                        { SetPrecision((3)) },
+                    ) {
+                        (__tmp_35, mut __tmp_45) => {
+                            __tmp_35.with_mut(|__v: &mut Stream| __v.put((__tmp_45)));
+                            (__tmp_35).clone()
+                        }
+                    },
+                ) {
+                    (__tmp_34,) => {
+                        __tmp_34.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        (__tmp_34).clone()
+                    }
+                },
+            ) {
+                (__tmp_33,) => {
+                    __tmp_33.with_mut(|__v: &mut Stream| __v.put((3.14159_f64)));
+                    (__tmp_33).clone()
+                }
+            },
+        ) {
+            (__tmp_32,) => {
+                __tmp_32.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            }
+        };
+    }
+    let tm: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
+    let date: Value<Stream> = Rc::new(RefCell::new({
+        temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Stream::from_bytes(
+            string_bytes(
+                (&(*temporary!(
+                    __tmp_46 = Rc::new(RefCell::new({
+                        let mut __bytes =
+                            (Ptr::<i8>::from_string_literal(b"2024-03-05 17:08:09 Mar"))
+                                .to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )
+                .upgrade()
+                .deref())),
+            ),
+            (Stream::IN) | Stream::IN,
+        )
+    }));
+    let _dtor_date = DestroyGuard::new(&date);
+    {
+        temporary!(__tmp_47: Value<std___cpp2rust_get_time > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_47 = Rc::new(RefCell::new(
+                    ({
+                        get_time_8(
+                            (tm.as_pointer()),
+                            Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S %b"),
+                        )
+                    })
+                ))
+            );
+            operator_shr_15(
+                LvalueRef::bind(date.as_pointer()),
+                LvalueRef::bind(__tmp_47.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            {
+                                {
+                                    {
+                                        {
+                                            let mut __tmp_48 = { (*date.borrow()).is_failed() };
+                                            libcc2rs::cout()
+                                                .with_mut(|__v: &mut Stream| __v.put((__tmp_48)));
+                                        };
+                                        {
+                                            libcc2rs::cout()
+                                                .with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                        }
+                                    };
+                                    {
+                                        let mut __tmp_49 = { { (*tm.borrow()).tm_year } };
+                                        libcc2rs::cout()
+                                            .with_mut(|__v: &mut Stream| __v.put((__tmp_49)));
+                                    }
+                                };
+                                {
+                                    libcc2rs::cout()
+                                        .with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                }
+                            };
+                            {
+                                let mut __tmp_50 = { { (*tm.borrow()).tm_mon } };
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_50)));
+                            }
+                        };
+                        {
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        }
+                    };
+                    {
+                        let mut __tmp_51 = { { (*tm.borrow()).tm_mday } };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_51)));
+                    }
+                };
+                {
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                }
+            };
+            {
+                let mut __tmp_52 = { { (*tm.borrow()).tm_hour } };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_52)));
+            }
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    {
+        temporary!(__tmp_54: Value<std___cpp2rust_put_time > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (({
+            temporary!(
+                __tmp_54 = Rc::new(RefCell::new(
+                    ({
+                        put_time_6(
+                            (tm.as_pointer()),
+                            Ptr::<i8>::from_string_literal(b"%d/%m/%Y %H.%M"),
+                        )
+                    })
+                ))
+            );
+            operator_shl_7(
+                LvalueRef::bind(libcc2rs::cout()),
+                LvalueRef::bind(__tmp_54.as_pointer()),
+            )
+        })
+        .as_pointer(),)
+        {
+            (__tmp_53,) => {
+                __tmp_53.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            }
+        }
+    };
+    let bad: Value<Stream> = Rc::new(RefCell::new({
+        temporary!(__tmp_55: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Stream::from_bytes(
+            string_bytes(
+                (&(*temporary!(
+                    __tmp_55 = Rc::new(RefCell::new({
+                        let mut __bytes =
+                            (Ptr::<i8>::from_string_literal(b"not a date")).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )
+                .upgrade()
+                .deref())),
+            ),
+            (Stream::IN) | Stream::IN,
+        )
+    }));
+    let _dtor_bad = DestroyGuard::new(&bad);
+    {
+        temporary!(__tmp_56: Value<std___cpp2rust_get_time > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_56 = Rc::new(RefCell::new(
+                    ({ get_time_8((tm.as_pointer()), Ptr::<i8>::from_string_literal(b"%Y"),) })
+                ))
+            );
+            operator_shr_15(
+                LvalueRef::bind(bad.as_pointer()),
+                LvalueRef::bind(__tmp_56.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            let mut __tmp_57 = { (*bad.borrow()).is_failed() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_57)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    let half: Value<Stream> = Rc::new(RefCell::new({
+        temporary!(__tmp_58: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Stream::from_bytes(
+            string_bytes(
+                (&(*temporary!(
+                    __tmp_58 = Rc::new(RefCell::new({
+                        let mut __bytes =
+                            (Ptr::<i8>::from_string_literal(b"Tue, 05:30 PM")).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )
+                .upgrade()
+                .deref())),
+            ),
+            (Stream::IN) | Stream::IN,
+        )
+    }));
+    let _dtor_half = DestroyGuard::new(&half);
+    {
+        temporary!(__tmp_59: Value<std___cpp2rust_get_time > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_59 = Rc::new(RefCell::new(
+                    ({
+                        get_time_8(
+                            (tm.as_pointer()),
+                            Ptr::<i8>::from_string_literal(b"%a, %I:%M %p"),
+                        )
+                    })
+                ))
+            );
+            operator_shr_15(
+                LvalueRef::bind(half.as_pointer()),
+                LvalueRef::bind(__tmp_59.as_pointer()),
+            )
+        })
+    };
+    {
+        {
+            {
+                {
+                    {
+                        {
+                            let mut __tmp_60 = { { (*tm.borrow()).tm_wday } };
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_60)));
+                        };
+                        {
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        }
+                    };
+                    {
+                        let mut __tmp_61 = { { (*tm.borrow()).tm_hour } };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_61)));
+                    }
+                };
+                {
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                }
+            };
+            {
+                let mut __tmp_62 = { { (*tm.borrow()).tm_min } };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_62)));
+            }
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    object!(
+        f,
+        std_function_int__int__::constructor_5_1(FnPtr::<fn(i32) -> i32>::new(twice_25))
+    );
+    let mut p: Ptr<FnPtr<fn(i32) -> i32>> =
+        ({ std_function_int__int__::target_14_int__ptr__int_(LvalueRef::bind(f.as_pointer())) });
+    match (
+        {
+            let mut __tmp_64 = {
+                ((!(p).is_null()) && ({ (p.read()) } == { FnPtr::<fn(i32) -> i32>::new(twice_25) }))
+            };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_64)));
+            libcc2rs::cout()
+        },
+        {
+            (({ std_function_int__int__::target_14_struct_Tag(LvalueRef::bind(f.as_pointer())) })
+                .is_null())
+        },
+    ) {
+        (__tmp_63, mut __tmp_65) => {
+            __tmp_63.with_mut(|__v: &mut Stream| __v.put((__tmp_65)));
+        }
+    };
+    {
+        temporary!(__tmp_66: Value<Tag_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_66 = Rc::new(RefCell::new(Tag_ { v: 5 })));
+            std_function_int__int__::operator_assign_10_struct_Tag_0(
+                LvalueRef::bind(f.as_pointer()),
+                RvalueRef::bind(__tmp_66.as_pointer()),
+            )
+        })
+    };
+    field!(
+        ({ std_function_int__int__::target_14_struct_Tag(LvalueRef::bind(f.as_pointer()),) }),
+        v
+    )
+    .write(7);
+    let cf: Ptr<std_function_int__int__> = f.as_pointer();
+    {
+        match (
+            {
+                let mut __tmp_68 = {
+                    ({ std_function_int__int__::operator_call(LvalueRef::bind(f.as_pointer()), 1) })
+                };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_68)));
+                libcc2rs::cout()
+            },
+            {
+                ({ std_function_int__int__::target_15_struct_Tag(LvalueRef::bind((cf).clone())) })
+                    .with(|__s| __s.v)
+            },
+        ) {
+            (__tmp_67, mut __tmp_69) => {
+                __tmp_67.with_mut(|__v: &mut Stream| __v.put((__tmp_69)));
+            }
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    object!(v, (CxxVector<bool>), |v| CxxVector::construct(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            ((Rc::new(RefCell::new(Box::<[_]>::from([true, false, true,])))).decay()),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    ({ vector_flip_26(LvalueRef::bind(v.as_pointer())) });
+    match (
+        match (
+            {
+                let mut __tmp_72 = { ({ (*v.borrow()).element((0_usize)) }).read() };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_72)));
+                libcc2rs::cout()
+            },
+            { ({ (*v.borrow()).element((1_usize)) }).read() },
+        ) {
+            (__tmp_71, mut __tmp_73) => {
+                __tmp_71.with_mut(|__v: &mut Stream| __v.put((__tmp_73)));
+                (__tmp_71).clone()
+            }
+        },
+        { ({ (*v.borrow()).element((2_usize)) }).read() },
+    ) {
+        (__tmp_70, mut __tmp_74) => {
+            __tmp_70.with_mut(|__v: &mut Stream| __v.put((__tmp_74)));
+        }
+    };
+    {
+        temporary!(__tmp_76: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_76 = Rc::new(RefCell::new(({ (*v.borrow()).element((0_usize)) })))
+        ),)
+        {
+            (__tmp_75,) => {
+                (*__tmp_75.upgrade().deref()).write(!(*__tmp_75.upgrade().deref()).read())
+            }
+        }
+    };
+    {
+        let mut __tmp_77 = { ({ (*v.borrow()).element((0_usize)) }).read() };
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_77)));
+    };
+    {
+        let mut __tmp_78 = { ({ (*v.borrow()).element((0_usize)) }) };
+        let mut __tmp_79 = { ({ (*v.borrow()).element((2_usize)) }) };
+        let __value = (__tmp_78).read();
+        (__tmp_78).write((__tmp_79).read());
+        (__tmp_79).write(__value);
+    };
+    match (
+        {
+            let mut __tmp_81 = { ({ (*v.borrow()).element((0_usize)) }).read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_81)));
+            libcc2rs::cout()
+        },
+        { ({ (*v.borrow()).element((2_usize)) }).read() },
+    ) {
+        (__tmp_80, mut __tmp_82) => {
+            __tmp_80.with_mut(|__v: &mut Stream| __v.put((__tmp_82)));
+        }
+    };
+    {
+        let mut __tmp_83 = { ({ (*v.borrow()).element((0_usize)) }) };
+        let mut __tmp_84 = { ({ (*v.borrow()).element((2_usize)) }) };
+        let __value = (__tmp_83).read();
+        (__tmp_83).write((__tmp_84).read());
+        (__tmp_84).write(__value);
+    };
+    {
+        {
+            let mut __tmp_85 = { ({ (*v.borrow()).element((0_usize)) }).read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_85)));
+        };
+        {
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        }
+    };
+    0
+}
+pub fn char_traits_eq_1(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({ ((a.read()) as i32) } == { ((b.read()) as i32) });
+}
+pub fn vector_flip_26(self_: LvalueRef<CxxVector<bool>>) {
+    let self_ = self_.as_pointer();
+    {
+        let mut i: usize = 0_usize;
+        'loop_: while ({ i } < { (*self_.upgrade().deref()).size() }) {
+            'for_body: {
+                {
+                    temporary!(__tmp_87: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    match (
+                        temporary!(
+                            __tmp_87 = Rc::new(RefCell::new(
+                                ({ (*self_.upgrade().deref()).element((i)) })
+                            ))
+                        ),
+                        { !(({ (*self_.upgrade().deref()).element((i)) }).read()) },
+                    ) {
+                        (__tmp_86, mut __tmp_88) => {
+                            ({
+                                {
+                                    (*__tmp_86.upgrade().deref()).write((__tmp_88));
+                                    ({ (*__tmp_86.upgrade().deref()).clone() })
+                                }
+                            })
+                        }
+                    }
+                };
+            }
+            i.prefix_inc();
+        }
+    }
+}
+impl CopyAssignable for std_function_int__int__ {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        unreachable!("std_function_int__int__::copy_assign is never defined")
+    }
+}
+impl MoveAssignable for std_function_int__int__ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_function_int__int__::move_assign is never defined")
+    }
+}
+pub fn __cpp2rust_init_globals() {}

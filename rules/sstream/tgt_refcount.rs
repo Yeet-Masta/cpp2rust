@@ -68,3 +68,27 @@ fn f18(a0: &mut Vec<i8>, a1: i32) -> Stream {
 fn f21(a0: &mut Stream, a1: &mut Vec<i8>) {
     a0.set_contents(string_bytes(&std::mem::replace(a1, vec![0])))
 }
+
+fn f22(a0: Ptr<Stream>) -> Ptr<Stream> {
+    a0
+}
+
+fn f23(a0: Ptr<Stream>) -> Ptr<Stream> {
+    a0
+}
+
+fn f24(a0: Ptr<Stream>) -> Ptr<Stream> {
+    a0
+}
+
+fn f27(a0: &Vec<i8>, a1: i32) -> Stream {
+    Stream::from_bytes(string_bytes(a0), a1)
+}
+
+fn f28(a0: &Stream) -> Vec<i8> {
+    bytes_to_string(a0.contents().to_vec())
+}
+
+fn f29(a0: &mut Stream, a1: &Vec<i8>) {
+    a0.set_contents(string_bytes(a1))
+}

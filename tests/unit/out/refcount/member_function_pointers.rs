@@ -246,7 +246,7 @@ impl std_function_void__P_ptr__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_void__P_ptr__int__::make_14_void__P_ptr__int_(RvalueRef::bind(
+                std_function_void__P_ptr__int__::make_16_void__P_ptr__int_(RvalueRef::bind(
                     (f).clone(),
                 ))
             }),
@@ -278,7 +278,7 @@ impl std_function_void__P_ptr__int__ {
         });
         return;
     }
-    fn make_14_void__P_ptr__int_(
+    fn make_16_void__P_ptr__int_(
         f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<P>, i32)>>>,
     ) -> Ptr<std___cpp2rust_callable_base_void__P_ptr__int_> {
         let f = f.as_pointer();
@@ -312,7 +312,7 @@ impl std_function_void__P_ref__int__ {
         let f = f.as_pointer();
         field!(this, callable_).write(
             ({
-                std_function_void__P_ref__int__::make_14_void__P_ptrref__int_(LvalueRef::bind(
+                std_function_void__P_ref__int__::make_16_void__P_ptrref__int_(LvalueRef::bind(
                     (f).clone(),
                 ))
             }),
@@ -334,7 +334,7 @@ impl std_function_void__P_ref__int__ {
         let this = this.const_cast();
         return !((this.with(|__s| __s.callable_.clone())).is_null());
     }
-    fn make_14_void__P_ptrref__int_(
+    fn make_16_void__P_ptrref__int_(
         f: LvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<P>, i32)>>>,
     ) -> Ptr<std___cpp2rust_callable_base_void__P_ref__int_> {
         let f = f.as_pointer();

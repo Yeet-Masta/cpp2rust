@@ -223,6 +223,46 @@ unsafe extern "C" {
     fn f52(a0: *const libc::c_char, a1: *const libc::c_char, ...) -> i32;
 }
 
+unsafe fn f53(a0: *const libc::c_char, a1: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vfprintf(c_stdout(), a0, a1)
+}
+
+unsafe fn f54(a0: *mut ::libc::FILE, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vfprintf(a0, a1, a2)
+}
+
+unsafe fn f55(a0: *mut libc::c_char, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vsnprintf(a0, usize::MAX, a1, a2)
+}
+
+unsafe fn f56(a0: *mut libc::c_char, a1: usize, a2: *const libc::c_char, a3: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vsnprintf(a0, a1, a2, a3)
+}
+
+unsafe fn f57(a0: i32, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vdprintf(a0, a1, a2)
+}
+
+unsafe fn f58(a0: *mut *mut libc::c_char, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vasprintf(a0, a1, a2)
+}
+
+unsafe extern "C" {
+    fn f59(a0: *mut *mut libc::c_char, a1: *const libc::c_char, ...) -> i32;
+}
+
+unsafe fn f60(a0: *const libc::c_char, a1: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vfscanf(c_stdin(), a0, a1)
+}
+
+unsafe fn f61(a0: *mut ::libc::FILE, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vfscanf(a0, a1, a2)
+}
+
+unsafe fn f62(a0: *const libc::c_char, a1: *const libc::c_char, a2: *const VaArg) -> i32 {
+    libcc2rs::unsafe_va::vsscanf(a0, a1, a2)
+}
+
 unsafe fn t3() -> ::libc::fpos_t {
     std::mem::zeroed()
 }

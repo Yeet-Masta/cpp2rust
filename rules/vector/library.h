@@ -38,6 +38,12 @@ vector_crend(const std::vector<T, A> &self) {
   return typename std::vector<T, A>::const_reverse_iterator(self.begin());
 }
 
+template <class A> void vector_flip(std::vector<bool, A> &self) {
+  for (size_t i = 0; i < self.size(); ++i) {
+    self[i] = !self[i];
+  }
+}
+
 template <class T, class A>
 typename std::vector<T, A>::reference
 throwing_vector_at(std::vector<T, A> &self, size_t n) {

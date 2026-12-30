@@ -257,7 +257,7 @@ impl std_function_void__P_ptr__int__ {
     ) {
         let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>);
         (&raw mut (*this).callable_).write(
-            std_function_void__P_ptr__int__::make_14_void__P_ptr__int_(RvalueRef::bind(f)),
+            std_function_void__P_ptr__int__::make_16_void__P_ptr__int_(RvalueRef::bind(f)),
         );
     }
 }
@@ -282,7 +282,7 @@ impl std_function_void__P_ptr__int__ {
         );
         return;
     }
-    unsafe fn make_14_void__P_ptr__int_(
+    unsafe fn make_16_void__P_ptr__int_(
         f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>>,
     ) -> *mut std___cpp2rust_callable_base_void__P_ptr__int_ {
         let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>);
@@ -327,7 +327,7 @@ impl std_function_void__P_ref__int__ {
     ) {
         let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>);
         (&raw mut (*this).callable_).write(
-            std_function_void__P_ref__int__::make_14_void__P_ptrref__int_(LvalueRef::bind(f)),
+            std_function_void__P_ref__int__::make_16_void__P_ptrref__int_(LvalueRef::bind(f)),
         );
     }
 }
@@ -344,7 +344,7 @@ impl std_function_void__P_ref__int__ {
         let this = (this.as_ptr() as *const std_function_void__P_ref__int__);
         return !(((*this).callable_).is_null());
     }
-    unsafe fn make_14_void__P_ptrref__int_(
+    unsafe fn make_16_void__P_ptrref__int_(
         f: LvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>>,
     ) -> *mut std___cpp2rust_callable_base_void__P_ref__int_ {
         let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<P>, i32)>>);

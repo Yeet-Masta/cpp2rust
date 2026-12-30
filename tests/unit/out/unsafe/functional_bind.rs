@@ -224,7 +224,7 @@ impl std_function_int__int__ {
     ) {
         let f = (f.as_ptr()
             as *mut std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__);
-        (&raw mut (*this).callable_).write(std_function_int__int__::make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___ ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_int__int__::make_16_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___ ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -246,7 +246,7 @@ impl std_function_int__int__ {
             args,
         );
     }
-    unsafe fn make_14_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___(
+    unsafe fn make_16_class_std___cpp2rust_bind_int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1___(
         f: RvalueRef<std___cpp2rust_bind_int__ptr__int__int___int__std___cpp2rust_placeholder_1__>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr()
