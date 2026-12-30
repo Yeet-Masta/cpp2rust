@@ -234,3 +234,21 @@ template <class K, class T, class C, class A>
 C map_key_comp(const std::map<K, T, C, A> &) {
   return C();
 }
+
+template <class K, class T, class L, class A>
+T &throwing_map_at(std::map<K, T, L, A> &self, const K &key) {
+  auto it = self.find(key);
+  if (it == self.end()) {
+    std::__throw_out_of_range("map::at");
+  }
+  return it->second;
+}
+
+template <class K, class T, class L, class A>
+const T &throwing_map_at(const std::map<K, T, L, A> &self, const K &key) {
+  auto it = self.find(key);
+  if (it == self.end()) {
+    std::__throw_out_of_range("map::at");
+  }
+  return it->second;
+}

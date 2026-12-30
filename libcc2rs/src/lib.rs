@@ -30,6 +30,16 @@ pub use hierarchy::{
 mod member_ptr;
 pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 
+mod exception;
+pub use exception::{
+    Caught, Conversion, ExceptionPtr, Flow, NoExcept, TerminateFunction, UnwindGuard, catch,
+    current_exception, get_terminate, rethrow, rethrow_exception, set_terminate, terminate, throw,
+    throw_unsafe, uncaught_exceptions,
+};
+
+mod tag;
+pub use tag::Tag;
+
 mod vtable;
 pub use vtable::{TypeInfo, VPtr, pure_virtual_call};
 
@@ -339,5 +349,6 @@ pub mod unsafe_model {
     pub use crate::stable_sort_unsafe as stable_sort;
     pub use crate::swap_unsafe as swap;
     pub use crate::temporary_unsafe as temporary;
+    pub use crate::throw_unsafe as throw;
     pub use crate::*;
 }

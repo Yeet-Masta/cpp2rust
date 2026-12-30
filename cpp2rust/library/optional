@@ -7,15 +7,27 @@
 #ifndef CPP2RUST_LIBRARY_OPTIONAL
 #define CPP2RUST_LIBRARY_OPTIONAL
 
+#if __cplusplus >= 201703L
 #include <compare>
-#include <cstdlib>
+#include <exception>
 #include <initializer_list>
 #include <type_traits>
 #include <utility>
 
+#pragma GCC system_header
+namespace std _GLIBCXX_VISIBILITY(default) {
+// Has a translation rule.
+[[noreturn]] void __throw_bad_optional_access();
+} // namespace std _GLIBCXX_VISIBILITY(default)
+
 // Not a system header, even if one includes it.
-# 18 "optional"
+# 25 "optional"
 namespace std {
+class bad_optional_access : public exception {
+public:
+  const char *what() const noexcept override { return "bad optional access"; }
+};
+
 struct nullopt_t {
   explicit constexpr nullopt_t(int) {}
 };
@@ -160,7 +172,7 @@ public:
 private:
   void check() const {
     if (value_ == nullptr) {
-      abort();
+      __throw_bad_optional_access();
     }
   }
 
@@ -200,4 +212,5 @@ template <class T, class... Args> optional<T> make_optional(Args &&...args) {
 }
 } // namespace std
 
+#endif
 #endif

@@ -7,15 +7,21 @@
 #ifndef _GLIBCXX_STD_FUNCTION_H
 #define _GLIBCXX_STD_FUNCTION_H 1
 
+#include <bits/functexcept.h>
 #include <bits/invoke.h>
 #include <bits/refwrap.h>
-#include <cstdlib>
+#include <exception>
 #include <new>
 #include <typeinfo>
 
 // Not a system header, even if one includes it.
-# 18 "bits/std_function.h"
+# 19 "bits/std_function.h"
 namespace std {
+class bad_function_call : public exception {
+public:
+  const char *what() const noexcept override { return "bad_function_call"; }
+};
+
 template <class Signature> class function;
 
 template <class R, class... Args> class __cpp2rust_callable_base {
@@ -118,7 +124,7 @@ public:
   explicit operator bool() const noexcept { return callable_ != nullptr; }
   R operator()(Args... args) const {
     if (callable_ == nullptr) {
-      abort();
+      __throw_bad_function_call();
     }
     return callable_->call(std::forward<Args>(args)...);
   }

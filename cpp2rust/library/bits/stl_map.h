@@ -7,8 +7,8 @@
 #define CPP2RUST_LIBRARY_STL_MAP_H 1
 
 #include <bits/cpp2rust_tree.h>
+#include <bits/functexcept.h>
 #include_next <bits/stl_map.h>
-#include <cstdlib>
 
 // Not a system header, even if one includes it.
 # 15 "bits/stl_map.h"
@@ -52,14 +52,14 @@ public:
   T &at(const Key &key) {
     typename Base::iterator position = this->find(key);
     if (position == this->end()) {
-      abort();
+      __throw_out_of_range("map::at");
     }
     return position->second;
   }
   const T &at(const Key &key) const {
     typename Base::const_iterator position = this->find(key);
     if (position == this->end()) {
-      abort();
+      __throw_out_of_range("map::at");
     }
     return position->second;
   }

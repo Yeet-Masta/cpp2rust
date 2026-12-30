@@ -445,7 +445,16 @@ private:
 
   const char *SelfName() const;
 
-  std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
+  std::string DestroyMember(const clang::FieldDecl *field) override;
+
+  std::string DestroyObject() override;
+
+  std::string ReadThrownPointer() override;
+
+  std::string ConvertThrownPointer(clang::QualType type,
+                                   const std::string &value) override;
+
+  const char *GetThrowFunction() const override { return "throw"; }
 
   std::string ConvertUpcast(std::string ptr, clang::QualType type,
                             llvm::ArrayRef<clang::FieldDecl *> path) override;

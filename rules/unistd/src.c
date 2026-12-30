@@ -28,3 +28,5 @@ ssize_t f10(int fd, const void *buf, size_t count) {
 }
 
 int f11(const char *pathname) { return rmdir(pathname); }
+
+void f12(int a0) { return _exit(a0); }

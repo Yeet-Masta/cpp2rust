@@ -355,11 +355,6 @@ impl<T: DestructibleUnsafe> DestructibleUnsafe for Option<Box<[T]>> {
     }
 }
 
-// TODO: destroy the owned object; this destructor does nothing.
-impl DestructibleUnsafe for Option<Box<dyn std::any::Any>> {
-    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
-}
-
 // Replaces the array that a std::unique_ptr<T[]> owns.
 pub fn reset_array<T: Destructible>(
     mut this: impl ObjectAccess<Option<Value<T>>>,

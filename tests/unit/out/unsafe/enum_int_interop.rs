@@ -16,10 +16,10 @@ pub const Option__OPT_NONE: Option_ = 0;
 pub const Option__OPT_A: Option_ = 10;
 pub const Option__OPT_B: Option_ = 20;
 pub const Option__OPT_C: Option_ = 30;
-pub type Tag = u32;
-pub const Tag_TAG_ZERO: Tag = 0;
-pub const Tag_TAG_ONE: Tag = 1;
-pub const Tag_TAG_TWO: Tag = 2;
+pub type Tag_ = u32;
+pub const Tag__TAG_ZERO: Tag_ = 0;
+pub const Tag__TAG_ONE: Tag_ = 1;
+pub const Tag__TAG_TWO: Tag_ = 2;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -34,8 +34,8 @@ pub static mut global_color_0: std::cell::LazyCell<Color> =
     std::cell::LazyCell::new(|| unsafe { Color_GREEN });
 pub static mut global_opt_1: std::cell::LazyCell<Option_> =
     std::cell::LazyCell::new(|| unsafe { Option__OPT_B });
-pub static mut global_tag_2: std::cell::LazyCell<Tag> =
-    std::cell::LazyCell::new(|| unsafe { Tag_TAG_TWO });
+pub static mut global_tag_2: std::cell::LazyCell<Tag_> =
+    std::cell::LazyCell::new(|| unsafe { Tag__TAG_TWO });
 pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell::new(|| unsafe {
     [
         Entry {
@@ -137,16 +137,16 @@ unsafe fn main_0() -> i32 {
     assert!(((rc) == (2)));
     rc = classify_option_5((Option__OPT_C as i32));
     assert!(((rc) == (3)));
-    let mut t: Tag = Tag_TAG_ONE;
+    let mut t: Tag_ = Tag__TAG_ONE;
     assert!(((t as i32) == (1)));
-    assert!(((t as i32) == (Tag_TAG_ONE as i32)));
+    assert!(((t as i32) == (Tag__TAG_ONE as i32)));
     let mut ti: i32 = (t as i32);
     assert!(((ti) == (1)));
-    t = ((2) as Tag);
-    assert!(((t as i32) == (Tag_TAG_TWO as i32)));
+    t = ((2) as Tag_);
+    assert!(((t as i32) == (Tag__TAG_TWO as i32)));
     'switch: {
         match { (t as i32) } {
-            __v if __v == (Tag_TAG_ZERO as i32) => {
+            __v if __v == (Tag__TAG_ZERO as i32) => {
                 return 90;
             }
             __v if __v == 1 => {
@@ -170,7 +170,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_tag_2)) as i32)
-            == (Tag_TAG_TWO as i32))
+            == (Tag__TAG_TWO as i32))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))[(0) as usize].color as i32)

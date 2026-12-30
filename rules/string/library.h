@@ -8,6 +8,7 @@
 // Those that take the characters of another string copy them first where they
 // may be those of the string that is modified.
 #include <algorithm>
+#include <cerrno>
 #include <cstdlib>
 #include <initializer_list>
 #include <string>
@@ -20,7 +21,7 @@ std::basic_string<C, T, A>
 basic_string_construct(const std::basic_string<C, T, A> &other, size_t pos,
                        const A & = A()) {
   if (pos > other.size()) {
-    abort();
+    std::__throw_out_of_range("basic_string::basic_string");
   }
   return std::basic_string<C, T, A>(other.data() + pos, other.size() - pos);
 }
@@ -29,7 +30,7 @@ std::basic_string<C, T, A>
 basic_string_construct(const std::basic_string<C, T, A> &other, size_t pos,
                        size_t n) {
   if (pos > other.size()) {
-    abort();
+    std::__throw_out_of_range("basic_string::basic_string");
   }
   return std::basic_string<C, T, A>(other.data() + pos,
                                     std::min(n, other.size() - pos));
@@ -107,7 +108,7 @@ basic_string_crend(const std::basic_string<C, T, A> &self) {
 template <class C, class T, class A>
 const C &basic_string_at(const std::basic_string<C, T, A> &self, size_t pos) {
   if (pos >= self.size()) {
-    abort();
+    std::__throw_out_of_range("basic_string::at");
   }
   return self[pos];
 }
@@ -387,7 +388,7 @@ template <class C, class T, class A>
 size_t basic_string_copy(const std::basic_string<C, T, A> &self, C *to,
                          size_t n, size_t pos = 0) {
   if (pos > self.size()) {
-    abort();
+    std::__throw_out_of_range("basic_string::copy");
   }
   n = std::min(n, self.size() - pos);
   for (size_t i = 0; i < n; ++i) {
@@ -616,10 +617,35 @@ template <class = void>
 double stod(const std::string &string, size_t *end = nullptr) {
   const char *begin = string.c_str();
   char *after = nullptr;
+  int saved = errno;
+  errno = 0;
   double value = strtod(begin, &after);
   if (after == begin) {
-    abort();
+    std::__throw_invalid_argument("stod");
   }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stod");
+  }
+  errno = saved;
+  if (end != nullptr) {
+    *end = after - begin;
+  }
+  return value;
+}
+template <class = void>
+float stof(const std::string &string, size_t *end = nullptr) {
+  const char *begin = string.c_str();
+  char *after = nullptr;
+  int saved = errno;
+  errno = 0;
+  float value = strtof(begin, &after);
+  if (after == begin) {
+    std::__throw_invalid_argument("stof");
+  }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stof");
+  }
+  errno = saved;
   if (end != nullptr) {
     *end = after - begin;
   }
@@ -629,10 +655,16 @@ template <class = void>
 long stol(const std::string &string, size_t *end = nullptr, int base = 10) {
   const char *begin = string.c_str();
   char *after = nullptr;
+  int saved = errno;
+  errno = 0;
   long value = strtol(begin, &after, base);
   if (after == begin) {
-    abort();
+    std::__throw_invalid_argument("stol");
   }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stol");
+  }
+  errno = saved;
   if (end != nullptr) {
     *end = after - begin;
   }
@@ -643,10 +675,16 @@ long long stoll(const std::string &string, size_t *end = nullptr,
                 int base = 10) {
   const char *begin = string.c_str();
   char *after = nullptr;
+  int saved = errno;
+  errno = 0;
   long long value = strtoll(begin, &after, base);
   if (after == begin) {
-    abort();
+    std::__throw_invalid_argument("stoll");
   }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stoll");
+  }
+  errno = saved;
   if (end != nullptr) {
     *end = after - begin;
   }
@@ -657,10 +695,16 @@ unsigned long stoul(const std::string &string, size_t *end = nullptr,
                     int base = 10) {
   const char *begin = string.c_str();
   char *after = nullptr;
+  int saved = errno;
+  errno = 0;
   unsigned long value = strtoul(begin, &after, base);
   if (after == begin) {
-    abort();
+    std::__throw_invalid_argument("stoul");
   }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stoul");
+  }
+  errno = saved;
   if (end != nullptr) {
     *end = after - begin;
   }
@@ -671,10 +715,16 @@ unsigned long long stoull(const std::string &string, size_t *end = nullptr,
                           int base = 10) {
   const char *begin = string.c_str();
   char *after = nullptr;
+  int saved = errno;
+  errno = 0;
   unsigned long long value = strtoull(begin, &after, base);
   if (after == begin) {
-    abort();
+    std::__throw_invalid_argument("stoull");
   }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stoull");
+  }
+  errno = saved;
   if (end != nullptr) {
     *end = after - begin;
   }
@@ -682,15 +732,22 @@ unsigned long long stoull(const std::string &string, size_t *end = nullptr,
 }
 template <class = void>
 int stoi(const std::string &string, size_t *end = nullptr, int base = 10) {
-  long value = std::stol(string, end, base);
-  if (value != static_cast<int>(value)) {
-    abort();
+  const char *begin = string.c_str();
+  char *after = nullptr;
+  int saved = errno;
+  errno = 0;
+  long value = strtol(begin, &after, base);
+  if (after == begin) {
+    std::__throw_invalid_argument("stoi");
+  }
+  if (errno == ERANGE || value != static_cast<int>(value)) {
+    std::__throw_out_of_range("stoi");
+  }
+  errno = saved;
+  if (end != nullptr) {
+    *end = after - begin;
   }
   return static_cast<int>(value);
-}
-template <class = void>
-float stof(const std::string &string, size_t *end = nullptr) {
-  return static_cast<float>(std::stod(string, end));
 }
 
 // [string.cmp], with an array of characters.
@@ -944,4 +1001,137 @@ template <class C> C *char_traits_assign(C *to, size_t n, C c) {
     to[i] = c;
   }
   return to;
+}
+
+// The members that have rules, in a program that catches exceptions.
+template <class C, class T, class A>
+C &throwing_basic_string_at(std::basic_string<C, T, A> &self, size_t pos) {
+  if (pos >= self.size()) {
+    std::__throw_out_of_range(
+        ("basic_string::at: __n (which is " + std::to_string(pos) +
+         ") >= this->size() (which is " + std::to_string(self.size()) + ")")
+            .c_str());
+  }
+  return self[pos];
+}
+template <class C, class T, class A>
+const C &throwing_basic_string_at(const std::basic_string<C, T, A> &self,
+                                  size_t pos) {
+  if (pos >= self.size()) {
+    std::__throw_out_of_range(
+        ("basic_string::at: __n (which is " + std::to_string(pos) +
+         ") >= this->size() (which is " + std::to_string(self.size()) + ")")
+            .c_str());
+  }
+  return self[pos];
+}
+template <class C, class T, class A>
+void check_position(const std::basic_string<C, T, A> &self, size_t pos,
+                    const char *name) {
+  if (pos > self.size()) {
+    std::__throw_out_of_range((std::string("basic_string::") + name +
+                               ": __pos (which is " + std::to_string(pos) +
+                               ") > this->size() (which is " +
+                               std::to_string(self.size()) + ")")
+                                  .c_str());
+  }
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A>
+throwing_basic_string_substr(const std::basic_string<C, T, A> &self,
+                             size_t pos = 0,
+                             size_t n = std::basic_string<C, T, A>::npos) {
+  cpp2rust_library::check_position(self, pos, "substr");
+  return self.substr(pos, n);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_erase(std::basic_string<C, T, A> &self, size_t pos = 0,
+                            size_t n = std::basic_string<C, T, A>::npos) {
+  cpp2rust_library::check_position(self, pos, "erase");
+  return self.erase(pos, n);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
+                             const std::basic_string<C, T, A> &other) {
+  cpp2rust_library::check_position(self, pos, "insert");
+  return self.insert(pos, other);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
+                             const C *other) {
+  cpp2rust_library::check_position(self, pos, "insert");
+  return self.insert(pos, other);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
+                             const C *other, size_t n) {
+  cpp2rust_library::check_position(self, pos, "insert");
+  return self.insert(pos, other, n);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
+                             size_t n, C c) {
+  cpp2rust_library::check_position(self, pos, "insert");
+  return self.insert(pos, n, c);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_replace(std::basic_string<C, T, A> &self, size_t pos,
+                              size_t n,
+                              const std::basic_string<C, T, A> &other) {
+  cpp2rust_library::check_position(self, pos, "replace");
+  return self.replace(pos, n, other);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_replace(std::basic_string<C, T, A> &self, size_t pos,
+                              size_t n, const C *other) {
+  cpp2rust_library::check_position(self, pos, "replace");
+  return self.replace(pos, n, other);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_replace(std::basic_string<C, T, A> &self, size_t pos,
+                              size_t n, const C *other, size_t count) {
+  cpp2rust_library::check_position(self, pos, "replace");
+  return self.replace(pos, n, other, count);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+throwing_basic_string_replace(std::basic_string<C, T, A> &self, size_t pos,
+                              size_t n, size_t count, C c) {
+  cpp2rust_library::check_position(self, pos, "replace");
+  return self.replace(pos, n, count, c);
+}
+template <class C, class T, class A>
+int throwing_basic_string_compare(const std::basic_string<C, T, A> &self,
+                                  size_t pos, size_t n,
+                                  const std::basic_string<C, T, A> &other) {
+  cpp2rust_library::check_position(self, pos, "compare");
+  return self.compare(pos, n, other);
+}
+template <class C, class T, class A>
+int throwing_basic_string_compare(const std::basic_string<C, T, A> &self,
+                                  size_t pos, size_t n, const C *other) {
+  cpp2rust_library::check_position(self, pos, "compare");
+  return self.compare(pos, n, other);
+}
+template <class C, class T, class A>
+int throwing_basic_string_compare(const std::basic_string<C, T, A> &self,
+                                  size_t pos, size_t n, const C *other,
+                                  size_t count) {
+  cpp2rust_library::check_position(self, pos, "compare");
+  return self.compare(pos, n, other, count);
+}
+template <class C, class T, class A>
+void throwing_basic_string_reserve(std::basic_string<C, T, A> &self, size_t n) {
+  if (n > self.max_size()) {
+    std::__throw_length_error("basic_string::_M_create");
+  }
+  self.reserve(n);
 }

@@ -1230,10 +1230,35 @@ pub fn stod_31(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
+    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    libcc2rs::cpp2rust_errno().write(0);
     let mut value: f64 = libcc2rs::c_strtod(((begin).clone()), (after.as_pointer()));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
         std::process::abort();
     }
+    if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
+        std::process::abort();
+    }
+    libcc2rs::cpp2rust_errno().write(saved);
+    if !((end).is_null()) {
+        end.write({ ((((*after.borrow()).clone() - (begin).clone()) as i64) as usize) });
+    }
+    return value;
+}
+pub fn stof_32(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
+    let string = string.const_cast();
+    let mut begin: Ptr<i8> = (string.decay());
+    let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
+    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    libcc2rs::cpp2rust_errno().write(0);
+    let mut value: f32 = libcc2rs::c_strtod(((begin).clone()), (after.as_pointer())) as f32;
+    if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
+        std::process::abort();
+    }
+    if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
+        std::process::abort();
+    }
+    libcc2rs::cpp2rust_errno().write(saved);
     if !((end).is_null()) {
         end.write({ ((((*after.borrow()).clone() - (begin).clone()) as i64) as usize) });
     }
@@ -1243,10 +1268,16 @@ pub fn stol_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
+    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    libcc2rs::cpp2rust_errno().write(0);
     let mut value: i64 = libcc2rs::c_strtol(((begin).clone()), (after.as_pointer()), (base));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
         std::process::abort();
     }
+    if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
+        std::process::abort();
+    }
+    libcc2rs::cpp2rust_errno().write(saved);
     if !((end).is_null()) {
         end.write({ ((((*after.borrow()).clone() - (begin).clone()) as i64) as usize) });
     }
@@ -1256,10 +1287,16 @@ pub fn stoull_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
+    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    libcc2rs::cpp2rust_errno().write(0);
     let mut value: u64 = libcc2rs::c_strtoul(((begin).clone()), (after.as_pointer()), (base));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
         std::process::abort();
     }
+    if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
+        std::process::abort();
+    }
+    libcc2rs::cpp2rust_errno().write(saved);
     if !((end).is_null()) {
         end.write({ ((((*after.borrow()).clone() - (begin).clone()) as i64) as usize) });
     }
@@ -1267,14 +1304,21 @@ pub fn stoull_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
 }
 pub fn stoi_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
     let string = string.const_cast();
-    let mut value: i64 = ({ stol_29(LvalueRef::bind((string).clone()), (end).clone(), base) });
-    if (value != ((value as i32) as i64)) {
+    let mut begin: Ptr<i8> = (string.decay());
+    let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
+    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    libcc2rs::cpp2rust_errno().write(0);
+    let mut value: i64 = libcc2rs::c_strtol(((begin).clone()), (after.as_pointer()), (base));
+    if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
         std::process::abort();
     }
+    if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
+        std::process::abort();
+    }
+    libcc2rs::cpp2rust_errno().write(saved);
+    if !((end).is_null()) {
+        end.write({ ((((*after.borrow()).clone() - (begin).clone()) as i64) as usize) });
+    }
     return (value as i32);
-}
-pub fn stof_32(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
-    let string = string.const_cast();
-    return (({ stod_31(LvalueRef::bind((string).clone()), end) }) as f32);
 }
 pub fn __cpp2rust_init_globals() {}

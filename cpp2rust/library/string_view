@@ -11,6 +11,7 @@
 #define __glibcxx_want_starts_ends_with
 #define __glibcxx_want_string_view
 #define __glibcxx_want_string_contains
+#include <bits/functexcept.h>
 #include <bits/version.h>
 
 #if __cplusplus >= 201703L
@@ -19,7 +20,6 @@
 #include <bits/range_access.h>
 #include <bits/stl_algobase.h>
 #include <bits/stl_iterator.h>
-#include <cstdlib>
 #include <ext/numeric_traits.h>
 #include <iosfwd>
 #if __cplusplus >= 202002L
@@ -33,7 +33,7 @@ namespace std {
 // Those that std::basic_string calls.
 constexpr size_t __sv_check(size_t size, size_t pos, const char *) {
   if (pos > size) {
-    abort();
+    __throw_out_of_range("basic_string_view");
   }
   return pos;
 }
@@ -104,7 +104,7 @@ public:
   }
   constexpr const C &at(size_type pos) const {
     if (pos >= size_) {
-      abort();
+      __throw_out_of_range("basic_string_view::at");
     }
     return data_[pos];
   }
@@ -133,7 +133,7 @@ public:
   constexpr basic_string_view substr(size_type pos = 0,
                                      size_type n = npos) const {
     if (pos > size_) {
-      abort();
+      __throw_out_of_range("basic_string_view::substr");
     }
     return basic_string_view(data_ + pos, n < size_ - pos ? n : size_ - pos);
   }

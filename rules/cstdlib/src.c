@@ -52,3 +52,5 @@ unsigned long long f17(const char *a0, char **a1, int a2) {
 double f18(const char *a0, char **a1) { return strtod(a0, a1); }
 
 float f19(const char *a0, char **a1) { return strtof(a0, a1); }
+
+void f20(int a0) { return _Exit(a0); }

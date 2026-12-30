@@ -1,0 +1,98 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// Functions of <exception> that have no translation rule; see
+// rules/algorithm/library.h. The throwing_ ones replace those that have a rule
+// in a program that catches exceptions.
+#include <any>
+#include <exception>
+#include <functional>
+#include <new>
+#include <optional>
+#include <stdexcept>
+#include <typeinfo>
+#include <variant>
+
+template <class E> std::exception_ptr make_exception_ptr(E object) noexcept {
+  try {
+    throw object;
+  } catch (...) {
+    return std::current_exception();
+  }
+}
+
+template <class T, class U> T dynamic_cast_or_throw(U &object) {
+  if (auto *p = dynamic_cast<std::remove_reference_t<T> *>(&object)) {
+    return static_cast<T>(*p);
+  }
+  std::__throw_bad_cast();
+}
+
+template <class = void>
+[[noreturn]] void throwing___throw_logic_error(const char *what) {
+  throw std::logic_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_domain_error(const char *what) {
+  throw std::domain_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_invalid_argument(const char *what) {
+  throw std::invalid_argument(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_length_error(const char *what) {
+  throw std::length_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_out_of_range(const char *what) {
+  throw std::out_of_range(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_runtime_error(const char *what) {
+  throw std::runtime_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_range_error(const char *what) {
+  throw std::range_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_overflow_error(const char *what) {
+  throw std::overflow_error(what);
+}
+template <class = void>
+[[noreturn]] void throwing___throw_underflow_error(const char *what) {
+  throw std::underflow_error(what);
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_exception() {
+  throw std::bad_exception();
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_alloc() {
+  throw std::bad_alloc();
+}
+template <class = void>
+[[noreturn]] void throwing___throw_bad_array_new_length() {
+  throw std::bad_array_new_length();
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_cast() {
+  throw std::bad_cast();
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_typeid() {
+  throw std::bad_typeid();
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_function_call() {
+  throw std::bad_function_call();
+}
+#if __cplusplus >= 201703L
+template <class = void>
+[[noreturn]] void throwing___throw_bad_optional_access() {
+  throw std::bad_optional_access();
+}
+template <class = void>
+[[noreturn]] void throwing___throw_bad_variant_access() {
+  throw std::bad_variant_access();
+}
+template <class = void> [[noreturn]] void throwing___throw_bad_any_cast() {
+  throw std::bad_any_cast();
+}
+#endif

@@ -3772,15 +3772,22 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
   borrows_ = outer_borrows;
 }
 
-std::string
-ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
-  std::string out;
-  for (auto *field : FieldsToDestroy(decl)) {
-    out += std::format("Destructible::destroy(ReferenceBinding::bind_lvalue("
-                       "field_ptr!(this, {})));\n",
-                       GetNamedDeclAsString(field));
-  }
-  return out;
+std::string ConverterRefCount::DestroyMember(const clang::FieldDecl *field) {
+  return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue("
+                     "field_ptr!(this, {})));\n",
+                     GetNamedDeclAsString(field));
+}
+
+std::string ConverterRefCount::DestroyObject() {
+  return "Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));";
+}
+
+std::string ConverterRefCount::ReadThrownPointer() { return "__p.read()"; }
+
+std::string ConverterRefCount::ConvertThrownPointer(clang::QualType type,
+                                                    const std::string &value) {
+  return std::format("Ptr::alloc({}{})", value,
+                     type->isVoidPointerType() ? ".to_any()" : "");
 }
 
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {

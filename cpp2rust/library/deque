@@ -8,7 +8,7 @@
 #define CPP2RUST_LIBRARY_DEQUE
 
 #include <bits/cpp2rust_container.h>
-#include <cstdlib>
+#include <bits/functexcept.h>
 
 // Not a system header, even if one includes it.
 # 15 "deque"
@@ -267,13 +267,13 @@ public:
   }
   T &at(size_type i) {
     if (i >= size_) {
-      abort();
+      __throw_out_of_range("deque::at");
     }
     return (*this)[i];
   }
   const T &at(size_type i) const {
     if (i >= size_) {
-      abort();
+      __throw_out_of_range("deque::at");
     }
     return (*this)[i];
   }

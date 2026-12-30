@@ -1004,15 +1004,7 @@ impl_move_construct_by_clone!(unsafe: <T: ByteRepr> Ptr<T>);
 impl_copy_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
 impl_move_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
 
-impl_trivial_copy_move!(
-    (),
-    i128,
-    u128,
-    AnyPtr,
-    DataMemberPointer,
-    crate::VaArg,
-    std::rc::Rc<dyn std::any::Any>,
-);
+impl_trivial_copy_move!((), i128, u128, AnyPtr, DataMemberPointer, crate::VaArg,);
 
 impl_trivial_copy_move!(<F: FunctionValue> MemberFunctionPointer<F>);
 

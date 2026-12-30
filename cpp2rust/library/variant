@@ -6,17 +6,31 @@
 #ifndef CPP2RUST_LIBRARY_VARIANT
 #define CPP2RUST_LIBRARY_VARIANT
 
+#if __cplusplus >= 201703L
 #include <bits/functional_hash.h>
 #include <bits/invoke.h>
 #include <compare>
-#include <cstdlib>
+#include <exception>
 #include <initializer_list>
 #include <type_traits>
 #include <utility>
 
+#pragma GCC system_header
+namespace std _GLIBCXX_VISIBILITY(default) {
+// Has a translation rule.
+[[noreturn]] void __throw_bad_variant_access();
+} // namespace std _GLIBCXX_VISIBILITY(default)
+
 // Not a system header, even if one includes it.
-# 19 "variant"
+# 26 "variant"
 namespace std {
+class bad_variant_access : public exception {
+public:
+  const char *what() const noexcept override {
+    return "std::get: wrong index for variant";
+  }
+};
+
 inline constexpr size_t variant_npos = -1;
 
 struct monostate {};
@@ -313,14 +327,14 @@ bool holds_alternative(const variant<Ts...> &v) noexcept {
 template <size_t I, class... Ts>
 typename __cpp2rust_nth<I, Ts...>::type &get(variant<Ts...> &v) {
   if (v.index() != I) {
-    abort();
+    __throw_bad_variant_access();
   }
   return *std::__cpp2rust_alternative<I>(v.__all);
 }
 template <size_t I, class... Ts>
 const typename __cpp2rust_nth<I, Ts...>::type &get(const variant<Ts...> &v) {
   if (v.index() != I) {
-    abort();
+    __throw_bad_variant_access();
   }
   return *std::__cpp2rust_alternative<I>(v.__all);
 }
@@ -464,4 +478,5 @@ template <class... Ts> void swap(variant<Ts...> &a, variant<Ts...> &b) {
 }
 } // namespace std
 
+#endif
 #endif

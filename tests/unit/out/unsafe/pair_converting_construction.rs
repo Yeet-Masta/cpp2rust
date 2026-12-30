@@ -146,7 +146,7 @@ impl Observer {
         (*c).hits.postfix_inc();
     }
 }
-impl Tag {
+impl Tag_ {
     pub unsafe fn constructor_1_1(this: *mut Self, u: LvalueRef<Const<Celsius>>) {
         let u = (u.as_ptr() as *const Celsius);
         (&raw mut (*this).code).write((((*u).degrees) + (100)));
@@ -157,7 +157,7 @@ impl Tag {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Tag {
+pub struct Tag_ {
     pub code: i32,
 }
 #[repr(C)]
@@ -345,7 +345,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!((((forwarded_mutable_ref).0.seen) == (3)));
     assert!(((counter.hits) == (4)));
-    object!(from_template_ctor, ((Tag, Tag)), |from_template_ctor| {
+    object!(from_template_ctor, ((Tag_, Tag_)), |from_template_ctor| {
         Constructor::construct((from_template_ctor), ((&mut celsius).bind_lvalue_const(),))
     });
     assert!((((from_template_ctor).0.code) == (110)));
@@ -466,11 +466,11 @@ impl AssignableFrom<RvalueRef<i32>> for Gauge {
         )
     }
 }
-impl Constructor<(LvalueRef<Const<Celsius>>,)> for Tag {
+impl Constructor<(LvalueRef<Const<Celsius>>,)> for Tag_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Celsius);
-        Tag::constructor_1_1(__return, LvalueRef::bind(args));
+        Tag_::constructor_1_1(__return, LvalueRef::bind(args));
     }
 }
 impl ConversionFunction<i32> for Meters {

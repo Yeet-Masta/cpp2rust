@@ -257,7 +257,7 @@ public:
 
   virtual void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
 
-  virtual std::string DestroyMembers(const clang::CXXRecordDecl *decl);
+  std::string DestroyMembers(const clang::CXXRecordDecl *decl);
 
   // Conversions of pointers and references between the classes of a
   // hierarchy, through the fields that hold the bases (see GetAllFields).
@@ -460,6 +460,39 @@ public:
   virtual bool VisitForStmt(clang::ForStmt *stmt);
 
   virtual bool VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt);
+
+  bool VisitCXXTryStmt(clang::CXXTryStmt *stmt);
+
+  bool VisitCXXThrowExpr(clang::CXXThrowExpr *expr);
+
+  // A return statement, of the function from the body of a try block.
+  void ConvertReturn(llvm::function_ref<void()> value);
+
+  // Those that an exception thrown for an object of the type converts to, the
+  // elements of the array that libcc2rs::throw takes.
+  std::string GetExceptionConversions(clang::QualType type);
+
+  // The value of the pointer that __p points to, and a pointer to a copy of it
+  // that is converted to type.
+  virtual std::string ReadThrownPointer();
+  virtual std::string ConvertThrownPointer(clang::QualType type,
+                                           const std::string &value);
+
+  virtual const char *GetThrowFunction() const { return "throw_unsafe"; }
+
+  // Translates a try block, which is that of function if there is one.
+  void ConvertTry(clang::CXXTryStmt *stmt, clang::FunctionDecl *function);
+
+  bool EndsExceptions(const clang::FunctionDecl *decl);
+
+  void EmitUnwindGuard(const std::string &destroy);
+
+  virtual std::string DestroyMember(const clang::FieldDecl *field);
+
+  // Destroys the object that this points to.
+  virtual std::string DestroyObject();
+
+  std::string GetFunctionResultAsString(clang::QualType type);
 
   virtual bool VisitBreakStmt(clang::BreakStmt *stmt);
 
@@ -1356,6 +1389,18 @@ protected:
   // Breaks in a for body must leave the loop, not just the labeled body.
   // A switch! macro owns plain breaks; a plain match uses 'switch.
   const char *break_label_ = "";
+
+  // The body of a try block, which is a closure that returns how it is left.
+  struct TryBody {
+    const clang::FunctionDecl *function;
+    bool returns = false;
+    bool breaks = false;
+    bool continues = false;
+  };
+  TryBody *try_body_ = nullptr;
+  // Those that a break and a continue leave, if any.
+  TryBody *break_try_ = nullptr;
+  TryBody *continue_try_ = nullptr;
 
   // Local variables hoisted outside a goto_block so that all labels can see and
   // use the variables.

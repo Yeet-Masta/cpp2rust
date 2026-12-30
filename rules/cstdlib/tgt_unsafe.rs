@@ -106,3 +106,7 @@ unsafe fn f18(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f64 {
 unsafe fn f19(a0: *const libc::c_char, a1: *mut *mut libc::c_char) -> f32 {
     libc::strtof(a0, a1)
 }
+
+fn f20(a0: i32) {
+    libcc2rs::cpp2rust_quick_exit(a0);
+}

@@ -1,0 +1,28 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The exceptions of <typeinfo>, whose others are those of the standard library.
+#ifndef _CPP2RUST_TYPEINFO
+#define _CPP2RUST_TYPEINFO 1
+
+#define bad_cast __libstdcxx_bad_cast
+#define bad_typeid __libstdcxx_bad_typeid
+#include_next <typeinfo>
+#undef bad_cast
+#undef bad_typeid
+#include <bits/exception.h>
+
+// Not a system header, even if one includes it.
+# 18 "typeinfo"
+namespace std {
+class bad_cast : public exception {
+public:
+  const char *what() const noexcept override { return "std::bad_cast"; }
+};
+class bad_typeid : public exception {
+public:
+  const char *what() const noexcept override { return "std::bad_typeid"; }
+};
+} // namespace std
+#endif

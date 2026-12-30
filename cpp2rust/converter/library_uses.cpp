@@ -15,7 +15,7 @@ namespace cpp2rust {
 bool IsInLibraryHeader(const clang::Decl *decl) {
   const auto &src_mgr = decl->getASTContext().getSourceManager();
   auto loc = decl->getLocation();
-  if (loc.isInvalid()) {
+  if (loc.isInvalid() || src_mgr.isInSystemHeader(loc)) {
     return false;
   }
   auto file = src_mgr.getFilename(src_mgr.getExpansionLoc(loc));

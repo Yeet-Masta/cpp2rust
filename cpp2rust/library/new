@@ -1,0 +1,30 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The exceptions of <new>, whose others are those of the standard library.
+#ifndef _CPP2RUST_NEW
+#define _CPP2RUST_NEW 1
+
+#define bad_alloc __libstdcxx_bad_alloc
+#define bad_array_new_length __libstdcxx_bad_array_new_length
+#include_next <new>
+#undef bad_alloc
+#undef bad_array_new_length
+#include <bits/exception.h>
+
+// Not a system header, even if one includes it.
+# 18 "new"
+namespace std {
+class bad_alloc : public exception {
+public:
+  const char *what() const noexcept override { return "std::bad_alloc"; }
+};
+class bad_array_new_length : public bad_alloc {
+public:
+  const char *what() const noexcept override {
+    return "std::bad_array_new_length";
+  }
+};
+} // namespace std
+#endif

@@ -1,0 +1,169 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [any].
+#ifndef CPP2RUST_LIBRARY_ANY
+#define CPP2RUST_LIBRARY_ANY
+
+#if __cplusplus >= 201703L
+#include <initializer_list>
+#include <type_traits>
+#include <typeinfo>
+#include <utility>
+
+#pragma GCC system_header
+namespace std _GLIBCXX_VISIBILITY(default) {
+// Has a translation rule.
+[[noreturn]] void __throw_bad_any_cast();
+} // namespace std _GLIBCXX_VISIBILITY(default)
+
+// Not a system header, even if one includes it.
+# 23 "any"
+namespace std {
+class bad_any_cast : public bad_cast {
+public:
+  const char *what() const noexcept override { return "bad any_cast"; }
+};
+
+struct __any_construct {};
+struct __any_value {
+  virtual ~__any_value() {}
+  virtual __any_value *clone() const = 0;
+};
+template <class T> struct __any_holder : __any_value {
+  template <class... Args>
+  explicit __any_holder(__any_construct, Args &&...args)
+      : value(std::forward<Args>(args)...) {}
+  __any_value *clone() const override {
+    return new __any_holder(__any_construct(), value);
+  }
+  T value;
+};
+template <class T> struct __is_in_place : false_type {};
+template <class T> struct __is_in_place<in_place_type_t<T>> : true_type {};
+
+class any {
+  template <class T>
+  using __if_value = enable_if_t<!is_same_v<decay_t<T>, any> &&
+                                 !__is_in_place<decay_t<T>>::value &&
+                                 is_copy_constructible_v<decay_t<T>>>;
+
+public:
+  constexpr any() noexcept : value_(nullptr) {}
+  any(const any &other)
+      : value_(other.value_ == nullptr ? nullptr : other.value_->clone()) {}
+  any(any &&other) noexcept : value_(other.value_) { other.value_ = nullptr; }
+  template <class T, class = __if_value<T>>
+  any(T &&value)
+      : value_(new __any_holder<decay_t<T>>(__any_construct(),
+                                            std::forward<T>(value))) {}
+  template <class T, class... Args,
+            class = enable_if_t<is_constructible_v<decay_t<T>, Args...>>>
+  explicit any(in_place_type_t<T>, Args &&...args)
+      : value_(new __any_holder<decay_t<T>>(__any_construct(),
+                                            std::forward<Args>(args)...)) {}
+  template <class T, class U, class... Args,
+            class = enable_if_t<
+                is_constructible_v<decay_t<T>, initializer_list<U> &, Args...>>>
+  explicit any(in_place_type_t<T>, initializer_list<U> list, Args &&...args)
+      : value_(new __any_holder<decay_t<T>>(__any_construct(), list,
+                                            std::forward<Args>(args)...)) {}
+  ~any() { reset(); }
+
+  any &operator=(const any &other) {
+    any copy(other);
+    swap(copy);
+    return *this;
+  }
+  any &operator=(any &&other) noexcept {
+    any moved(std::move(other));
+    swap(moved);
+    return *this;
+  }
+  template <class T, class = __if_value<T>> any &operator=(T &&value) {
+    any copy(std::forward<T>(value));
+    swap(copy);
+    return *this;
+  }
+
+  template <class T, class... Args,
+            class = enable_if_t<is_constructible_v<decay_t<T>, Args...>>>
+  decay_t<T> &emplace(Args &&...args) {
+    reset();
+    __any_holder<decay_t<T>> *holder = new __any_holder<decay_t<T>>(
+        __any_construct(), std::forward<Args>(args)...);
+    value_ = holder;
+    return holder->value;
+  }
+  template <class T, class U, class... Args,
+            class = enable_if_t<
+                is_constructible_v<decay_t<T>, initializer_list<U> &, Args...>>>
+  decay_t<T> &emplace(initializer_list<U> list, Args &&...args) {
+    reset();
+    __any_holder<decay_t<T>> *holder = new __any_holder<decay_t<T>>(
+        __any_construct(), list, std::forward<Args>(args)...);
+    value_ = holder;
+    return holder->value;
+  }
+
+  void reset() noexcept {
+    delete value_;
+    value_ = nullptr;
+  }
+  void swap(any &other) noexcept {
+    __any_value *value = value_;
+    value_ = other.value_;
+    other.value_ = value;
+  }
+  bool has_value() const noexcept { return value_ != nullptr; }
+
+  template <class T> T *__get() const noexcept {
+    __any_holder<T> *holder = dynamic_cast<__any_holder<T> *>(value_);
+    return holder == nullptr ? nullptr : &holder->value;
+  }
+
+private:
+  __any_value *value_;
+};
+
+inline void swap(any &a, any &b) noexcept { a.swap(b); }
+
+template <class T, class... Args> any make_any(Args &&...args) {
+  return any(in_place_type<T>, std::forward<Args>(args)...);
+}
+template <class T, class U, class... Args>
+any make_any(initializer_list<U> list, Args &&...args) {
+  return any(in_place_type<T>, list, std::forward<Args>(args)...);
+}
+
+template <class T> T *any_cast(any *any) noexcept {
+  return any == nullptr ? nullptr : any->template __get<remove_cv_t<T>>();
+}
+template <class T> const T *any_cast(const any *any) noexcept {
+  return any == nullptr ? nullptr : any->template __get<remove_cv_t<T>>();
+}
+template <class T> T any_cast(const any &any) {
+  const __remove_cvref_t<T> *value = any_cast<__remove_cvref_t<T>>(&any);
+  if (value == nullptr) {
+    __throw_bad_any_cast();
+  }
+  return static_cast<T>(*value);
+}
+template <class T> T any_cast(any &any) {
+  __remove_cvref_t<T> *value = any_cast<__remove_cvref_t<T>>(&any);
+  if (value == nullptr) {
+    __throw_bad_any_cast();
+  }
+  return static_cast<T>(*value);
+}
+template <class T> T any_cast(any &&any) {
+  __remove_cvref_t<T> *value = any_cast<__remove_cvref_t<T>>(&any);
+  if (value == nullptr) {
+    __throw_bad_any_cast();
+  }
+  return static_cast<T>(std::move(*value));
+}
+} // namespace std
+#endif
+#endif

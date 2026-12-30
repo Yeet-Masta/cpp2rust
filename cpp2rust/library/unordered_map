@@ -7,9 +7,10 @@
 #define CPP2RUST_LIBRARY_UNORDERED_MAP
 
 #include <bits/cpp2rust_hash_table.h>
+#include <bits/functexcept.h>
 
 // Not a system header, even if one includes it.
-# 13 "unordered_map"
+# 14 "unordered_map"
 namespace std {
 template <class Key, class T, class Hash = hash<Key>,
           class Equal = equal_to<Key>,
@@ -51,7 +52,7 @@ public:
     __cpp2rust_hash_node<pair<const Key, T>> *node =
         this->__find(key, this->hash_(key));
     if (node == nullptr) {
-      abort();
+      __throw_out_of_range("unordered_map::at");
     }
     return node->value.second;
   }
@@ -59,7 +60,7 @@ public:
     __cpp2rust_hash_node<pair<const Key, T>> *node =
         this->__find(key, this->hash_(key));
     if (node == nullptr) {
-      abort();
+      __throw_out_of_range("unordered_map::at");
     }
     return node->value.second;
   }

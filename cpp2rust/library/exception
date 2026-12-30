@@ -1,0 +1,22 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The exceptions of <exception>, whose others are those of the standard
+// library.
+#ifndef _CPP2RUST_EXCEPTION
+#define _CPP2RUST_EXCEPTION 1
+
+#define bad_exception __libstdcxx_bad_exception
+#include_next <exception>
+#undef bad_exception
+
+// Not a system header, even if one includes it.
+# 16 "exception"
+namespace std {
+class bad_exception : public exception {
+public:
+  const char *what() const noexcept override { return "std::bad_exception"; }
+};
+} // namespace std
+#endif

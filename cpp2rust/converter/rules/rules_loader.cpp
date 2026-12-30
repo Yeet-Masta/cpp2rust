@@ -33,7 +33,9 @@
 #include <variant>
 #include <vector>
 
+#include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/exceptions.h"
 #include "converter/library_uses.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
@@ -1052,6 +1054,10 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path) {
 namespace {
 constexpr const char *kLibraryNamespace = "cpp2rust_library";
 
+// The prefix of the functions of the library that throw exceptions, and replace
+// the rules of those of the same name in a program that catches exceptions.
+constexpr const char *kThrowing = "throwing_";
+
 // The definitions in rules/<dir>/library.h.
 struct LibraryFile {
   // The #include lines, which can't be in the namespace of the definitions.
@@ -1118,6 +1124,7 @@ class LibraryRedirector : public clang::RecursiveASTVisitor<LibraryRedirector> {
 public:
   explicit LibraryRedirector(clang::Sema &sema)
       : sema_(sema), ctx_(sema.Context) {
+    CollectCatches(ctx_);
     clang::LookupResult result(sema, &ctx_.Idents.get(kLibraryNamespace),
                                clang::SourceLocation(),
                                clang::Sema::LookupNamespaceName);
@@ -1150,6 +1157,13 @@ public:
   }
 
   bool TraverseDecl(clang::Decl *decl) {
+    // A throwing function calls the one that it replaces.
+    auto *function = llvm::dyn_cast_or_null<clang::FunctionDecl>(decl);
+    ScopedValue throwing(throwing_,
+                         function && function->getIdentifier() &&
+                                 function->getName().starts_with(kThrowing)
+                             ? function->getName()
+                             : throwing_);
     if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
         !decl->getParentFunctionOrMethod() &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
@@ -1166,12 +1180,17 @@ public:
     auto *callee = call->getDirectCallee();
     if (rules_loaded_ || !callee || call->isTypeDependent() ||
         call->isValueDependent() || !callee->isInStdNamespace() ||
-        !callee->getIdentifier() || !callee->getPrimaryTemplate() ||
-        !IsLoaded(callee->getName()) ||
-        (callee->getName() == "make_pair" && !NeedsLibraryPair(call))) {
+        !callee->getIdentifier() || !callee->getPrimaryTemplate()) {
       return true;
     }
-    if (auto *definition = GetDefinition(callee, call->getBeginLoc())) {
+    auto name = callee->getName().str();
+    if (auto throwing = GetThrowing(name)) {
+      name = *throwing;
+    } else if (!IsLoaded(name) ||
+               (name == "make_pair" && !NeedsLibraryPair(call))) {
+      return true;
+    }
+    if (auto *definition = GetDefinition(name, callee, call->getBeginLoc())) {
       auto *ref = sema_.BuildDeclRefExpr(definition, definition->getType(),
                                          clang::VK_LValue,
                                          call->getCallee()->getBeginLoc());
@@ -1359,9 +1378,51 @@ private:
     }
   }
 
+  // The name of the function that throws in place of the one with a name, if
+  // the library defines it and the program needs it.
+  std::optional<std::string> GetThrowing(const std::string &name) {
+    if (!CatchesExceptions() || name.empty()) {
+      return std::nullopt;
+    }
+    auto throwing = kThrowing + name;
+    return throwing != throwing_ && IsLoaded(throwing) ? std::optional(throwing)
+                                                       : std::nullopt;
+  }
+
+  // A dynamic_cast to a reference, which throws if it fails.
+  clang::Expr *RedirectDynamicCast(clang::CXXDynamicCastExpr *cast) {
+    constexpr const char *kName = "dynamic_cast_or_throw";
+    if (!CatchesExceptions() || !cast->isGLValue() ||
+        cast->getCastKind() != clang::CK_Dynamic || !IsLoaded(kName)) {
+      return nullptr;
+    }
+    auto loc = cast->getExprLoc();
+    clang::TemplateArgumentListInfo template_args(loc, loc);
+    template_args.addArgument(sema_.getTrivialTemplateArgumentLoc(
+        cast->getTypeAsWritten(), clang::QualType(), loc));
+    clang::LookupResult result(sema_, &ctx_.Idents.get(kName), loc,
+                               clang::Sema::LookupOrdinaryName);
+    for (auto *found : library_->lookup(&ctx_.Idents.get(kName))) {
+      result.addDecl(found);
+    }
+    result.resolveKind();
+    auto ref = sema_.BuildTemplateIdExpr(clang::CXXScopeSpec(), loc, result,
+                                         /*RequiresADL=*/false, &template_args);
+    clang::Expr *arg = cast->getSubExpr();
+    auto call = sema_.BuildCallExpr(/*S=*/nullptr, ref.get(), loc, arg, loc);
+    if (call.isInvalid()) {
+      return nullptr;
+    }
+    redirected_ = true;
+    return call.get();
+  }
+
   clang::Expr *Redirect(clang::Expr *expr) {
     if (expr->isInstantiationDependent() || kept_.contains(expr)) {
       return nullptr;
+    }
+    if (auto *cast = llvm::dyn_cast<clang::CXXDynamicCastExpr>(expr)) {
+      return RedirectDynamicCast(cast);
     }
     const clang::FunctionDecl *callee = nullptr;
     const clang::CXXRecordDecl *record = nullptr;
@@ -1419,6 +1480,14 @@ private:
                  : callee->isInStdNamespace()) ||
         !ctx_.getSourceManager().isInSystemHeader(callee->getLocation())) {
       return nullptr;
+    }
+    for (const auto &name :
+         {GetLibraryName(record, callee), GetLibraryName(nullptr, callee)}) {
+      if (auto throwing = GetThrowing(name)) {
+        if (auto *call = BuildCall(*throwing, expr, callee, args)) {
+          return call;
+        }
+      }
     }
     if (HasRule(expr)) {
       return nullptr;
@@ -1561,10 +1630,11 @@ private:
 
   // The function of the library with the template arguments and the type of a
   // specialization of a standard algorithm.
-  clang::FunctionDecl *GetDefinition(const clang::FunctionDecl *callee,
+  clang::FunctionDecl *GetDefinition(llvm::StringRef name,
+                                     const clang::FunctionDecl *callee,
                                      clang::SourceLocation loc) {
     auto *args = callee->getTemplateSpecializationArgs();
-    for (auto *found : library_->lookup(callee->getDeclName())) {
+    for (auto *found : library_->lookup(&ctx_.Idents.get(name))) {
       auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(found);
       if (!tmpl || tmpl->getTemplateParameters()->size() != args->size()) {
         continue;
@@ -1593,6 +1663,8 @@ private:
   clang::NamespaceDecl *library_ = nullptr;
   std::set<size_t> needed_files_;
   bool redirected_ = false;
+  // The name of the function of kThrowing that is traversed, if any.
+  llvm::StringRef throwing_;
   bool rules_loaded_ = false;
   // The operators of the rewritten expressions that have a rule.
   llvm::DenseSet<const clang::Expr *> kept_;

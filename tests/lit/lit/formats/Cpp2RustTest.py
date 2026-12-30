@@ -221,6 +221,9 @@ class TestContext:
     def build_rust(self):
         exp = self.expectations
 
+        # Exceptions that the program catches unwind.
+        catches = "::libcc2rs::catch" in (self.tmp_dir / "main.rs").read_text()
+        panic = "unwind" if catches else "abort"
         libs = read_cargo_artifacts()
         cmd = [
             "rustc",
@@ -237,7 +240,7 @@ class TestContext:
             "-C",
             "strip=symbols",
             "-C",
-            "panic=abort",
+            f"panic={panic}",
             "--out-dir",
             str(self.tmp_dir),
         ]

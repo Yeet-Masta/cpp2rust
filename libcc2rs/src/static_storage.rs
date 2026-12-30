@@ -19,6 +19,11 @@ pub fn run_static_destructors() {
     }
 }
 
+// Ends the program without destroying the static objects.
+pub fn cpp2rust_quick_exit(code: i32) -> ! {
+    unsafe { libc::_exit(code) }
+}
+
 pub fn cpp2rust_exit(code: i32) -> ! {
     run_static_destructors();
     std::process::exit(code)

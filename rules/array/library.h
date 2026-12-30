@@ -66,14 +66,14 @@ array_cend(const std::array<T, N> &self) {
 }
 template <class T, size_t N> T &array_at(std::array<T, N> &self, size_t n) {
   if (n >= N) {
-    abort();
+    std::__throw_out_of_range("array::at");
   }
   return self[n];
 }
 template <class T, size_t N>
 const T &array_at(const std::array<T, N> &self, size_t n) {
   if (n >= N) {
-    abort();
+    std::__throw_out_of_range("array::at");
   }
   return self[n];
 }

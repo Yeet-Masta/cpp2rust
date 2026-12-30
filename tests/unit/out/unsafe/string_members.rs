@@ -1225,10 +1225,37 @@ pub unsafe fn stod_31(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut
     let string = (string.as_ptr() as *const Vec<libc::c_char>);
     let mut begin: *const libc::c_char = (*string).as_ptr();
     let mut after: *mut libc::c_char = std::ptr::null_mut();
+    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut value: f64 = libc::strtod((begin), (&mut after as *mut *mut libc::c_char));
     if (((after).cast_const()) == (begin)) {
         std::process::abort();
     }
+    if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE)) {
+        std::process::abort();
+    }
+    (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
+    if !((end).is_null()) {
+        (*end) = ((((after as usize).wrapping_sub(begin as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
+            as usize);
+    }
+    return value;
+}
+pub unsafe fn stof_32(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut usize) -> f32 {
+    let string = (string.as_ptr() as *const Vec<libc::c_char>);
+    let mut begin: *const libc::c_char = (*string).as_ptr();
+    let mut after: *mut libc::c_char = std::ptr::null_mut();
+    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
+    let mut value: f32 = libc::strtof((begin), (&mut after as *mut *mut libc::c_char));
+    if (((after).cast_const()) == (begin)) {
+        std::process::abort();
+    }
+    if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE)) {
+        std::process::abort();
+    }
+    (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
     if !((end).is_null()) {
         (*end) = ((((after as usize).wrapping_sub(begin as usize).cast_signed()
             / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
@@ -1244,10 +1271,16 @@ pub unsafe fn stol_29(
     let string = (string.as_ptr() as *const Vec<libc::c_char>);
     let mut begin: *const libc::c_char = (*string).as_ptr();
     let mut after: *mut libc::c_char = std::ptr::null_mut();
+    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut value: i64 = libc::strtol((begin), (&mut after as *mut *mut libc::c_char), (base));
     if (((after).cast_const()) == (begin)) {
         std::process::abort();
     }
+    if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE)) {
+        std::process::abort();
+    }
+    (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
     if !((end).is_null()) {
         (*end) = ((((after as usize).wrapping_sub(begin as usize).cast_signed()
             / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
@@ -1263,10 +1296,16 @@ pub unsafe fn stoull_30(
     let string = (string.as_ptr() as *const Vec<libc::c_char>);
     let mut begin: *const libc::c_char = (*string).as_ptr();
     let mut after: *mut libc::c_char = std::ptr::null_mut();
+    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut value: u64 = libc::strtoull((begin), (&mut after as *mut *mut libc::c_char), (base));
     if (((after).cast_const()) == (begin)) {
         std::process::abort();
     }
+    if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE)) {
+        std::process::abort();
+    }
+    (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
     if !((end).is_null()) {
         (*end) = ((((after as usize).wrapping_sub(begin as usize).cast_signed()
             / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
@@ -1280,14 +1319,25 @@ pub unsafe fn stoi_28(
     mut base: i32,
 ) -> i32 {
     let string = (string.as_ptr() as *const Vec<libc::c_char>);
-    let mut value: i64 = stol_29(LvalueRef::bind(string), end, base);
-    if ((value) != ((value as i32) as i64)) {
+    let mut begin: *const libc::c_char = (*string).as_ptr();
+    let mut after: *mut libc::c_char = std::ptr::null_mut();
+    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
+    let mut value: i64 = libc::strtol((begin), (&mut after as *mut *mut libc::c_char), (base));
+    if (((after).cast_const()) == (begin)) {
         std::process::abort();
     }
+    if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE))
+        || ((value) != ((value as i32) as i64))
+    {
+        std::process::abort();
+    }
+    (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
+    if !((end).is_null()) {
+        (*end) = ((((after as usize).wrapping_sub(begin as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
+            as usize);
+    }
     return (value as i32);
-}
-pub unsafe fn stof_32(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut usize) -> f32 {
-    let string = (string.as_ptr() as *const Vec<libc::c_char>);
-    return (stod_31(LvalueRef::bind(string), end) as f32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}
