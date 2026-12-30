@@ -1,0 +1,227 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [coro.generator]. The frames of the coroutines don't use the allocator.
+#ifndef _GLIBCXX_GENERATOR
+#define _GLIBCXX_GENERATOR 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_generator
+#include <bits/version.h>
+
+#ifdef __cpp_lib_generator
+#include <bits/elements_of.h>
+#include <concepts>
+#include <coroutine>
+#include <cstddef>
+#include <exception>
+#include <iterator>
+#include <memory>
+#include <ranges>
+#include <type_traits>
+#include <utility>
+
+// Not a system header, even if one includes it.
+# 27 "generator"
+namespace std {
+template <class Ref, class V = void, class Allocator = void> class generator;
+
+template <class Yielded> struct __generator_promise {
+public:
+  suspend_always initial_suspend() const noexcept { return {}; }
+
+  struct Final {
+    bool await_ready() const noexcept { return false; }
+    template <class Promise>
+    coroutine_handle<>
+    await_suspend(coroutine_handle<Promise> handle) const noexcept {
+      __generator_promise &promise = handle.promise();
+      if (!promise.parent_) {
+        return noop_coroutine();
+      }
+      promise.root_->top_ = promise.parent_;
+      return promise.parent_;
+    }
+    void await_resume() const noexcept {}
+  };
+  Final final_suspend() const noexcept { return {}; }
+
+  void return_void() const noexcept {}
+  void unhandled_exception() {
+    if (!parent_) {
+      throw;
+    }
+    exception_ = current_exception();
+  }
+
+  // The root is the generator that the iterator resumes. Its elements are those
+  // of the generator at the top of the stack.
+  void start(coroutine_handle<> handle) { top_ = handle; }
+  void resume() const { top_.resume(); }
+  add_pointer_t<Yielded> value() const { return value_; }
+
+  void nest(coroutine_handle<> parent, coroutine_handle<> handle,
+            __generator_promise *root) {
+    parent_ = parent;
+    root_ = root;
+    root->top_ = handle;
+  }
+  void rethrow() const {
+    if (exception_) {
+      rethrow_exception(exception_);
+    }
+  }
+
+  __generator_promise *root() { return root_ ? root_ : this; }
+  void set_value(add_pointer_t<Yielded> value) { root()->value_ = value; }
+
+private:
+  add_pointer_t<Yielded> value_ = nullptr;
+  __generator_promise *root_ = nullptr;
+  coroutine_handle<> top_;
+  coroutine_handle<> parent_;
+  exception_ptr exception_;
+};
+
+template <class Ref, class V, class Allocator>
+class generator : public ranges::view_interface<generator<Ref, V, Allocator>> {
+  using Value = conditional_t<is_void_v<V>, remove_cvref_t<Ref>, V>;
+  using Reference = conditional_t<is_void_v<V>, Ref &&, Ref>;
+  class Iterator;
+
+public:
+  using yielded =
+      conditional_t<is_reference_v<Reference>, Reference, const Reference &>;
+
+  struct promise_type : __generator_promise<yielded> {
+    generator get_return_object() noexcept {
+      auto handle = coroutine_handle<promise_type>::from_promise(*this);
+      this->start(handle);
+      return generator(handle);
+    }
+
+    suspend_always yield_value(yielded value) noexcept {
+      this->set_value(std::addressof(value));
+      return {};
+    }
+
+    struct Copy {
+      remove_cvref_t<yielded> value;
+      bool await_ready() const noexcept { return false; }
+      void await_suspend(coroutine_handle<promise_type> handle) noexcept {
+        handle.promise().set_value(std::addressof(value));
+      }
+      void await_resume() const noexcept {}
+    };
+    Copy yield_value(const remove_reference_t<yielded> &value)
+      requires is_rvalue_reference_v<yielded> &&
+               constructible_from<remove_cvref_t<yielded>,
+                                  const remove_reference_t<yielded> &>
+    {
+      return Copy{value};
+    }
+
+    template <class Generator> struct Nested {
+      Generator generator;
+      bool await_ready() const noexcept { return false; }
+      coroutine_handle<> await_suspend(coroutine_handle<promise_type> handle) {
+        auto nested = generator.handle();
+        nested.promise().nest(handle, nested, handle.promise().root());
+        return nested;
+      }
+      void await_resume() { generator.handle().promise().rethrow(); }
+    };
+    template <class R2, class V2, class A2, class Unused>
+      requires same_as<typename generator<R2, V2, A2>::yielded, yielded>
+    Nested<generator<R2, V2, A2>>
+    yield_value(ranges::elements_of<generator<R2, V2, A2> &&, Unused> g) {
+      return Nested<generator<R2, V2, A2>>{std::move(g.range)};
+    }
+    template <class R2, class V2, class A2, class Unused>
+      requires same_as<typename generator<R2, V2, A2>::yielded, yielded>
+    Nested<generator<R2, V2, A2>>
+    yield_value(ranges::elements_of<generator<R2, V2, A2>, Unused> g) {
+      return Nested<generator<R2, V2, A2>>{std::move(g.range)};
+    }
+
+    template <ranges::input_range R, class A>
+      requires convertible_to<ranges::range_reference_t<R>, yielded>
+    auto yield_value(ranges::elements_of<R, A> r) {
+      using Elements = generator<yielded, ranges::range_value_t<R>>;
+      return Nested<Elements>{
+          elements(ranges::begin(r.range), ranges::end(r.range))};
+    }
+
+    void await_transform() = delete;
+
+  private:
+    template <class I, class S>
+    static generator<yielded, iter_value_t<I>> elements(I i, S s) {
+      for (; i != s; ++i) {
+        co_yield static_cast<yielded>(*i);
+      }
+    }
+  };
+
+  generator(const generator &) = delete;
+  generator(generator &&other) noexcept
+      : handle_(std::exchange(other.handle_, {})) {}
+  ~generator() {
+    if (handle_) {
+      handle_.destroy();
+    }
+  }
+  generator &operator=(generator other) noexcept {
+    std::swap(handle_, other.handle_);
+    return *this;
+  }
+
+  Iterator begin() {
+    handle_.resume();
+    return Iterator(handle_);
+  }
+  default_sentinel_t end() const noexcept { return default_sentinel; }
+
+  coroutine_handle<promise_type> handle() const { return handle_; }
+
+private:
+  explicit generator(coroutine_handle<promise_type> handle) noexcept
+      : handle_(handle) {}
+
+  class Iterator {
+  public:
+    using value_type = Value;
+    using difference_type = ptrdiff_t;
+
+    explicit Iterator(coroutine_handle<promise_type> handle)
+        : handle_(handle) {}
+    Iterator(Iterator &&other) noexcept
+        : handle_(std::exchange(other.handle_, {})) {}
+    Iterator &operator=(Iterator &&other) noexcept {
+      handle_ = std::exchange(other.handle_, {});
+      return *this;
+    }
+
+    Reference operator*() const {
+      return static_cast<Reference>(*handle_.promise().value());
+    }
+    Iterator &operator++() {
+      handle_.promise().resume();
+      return *this;
+    }
+    void operator++(int) { ++*this; }
+    friend bool operator==(const Iterator &i, default_sentinel_t) {
+      return i.handle_.done();
+    }
+
+  private:
+    coroutine_handle<promise_type> handle_;
+  };
+
+  coroutine_handle<promise_type> handle_;
+};
+} // namespace std
+#endif // __cpp_lib_generator
+
+#endif // _GLIBCXX_GENERATOR

@@ -4,6 +4,7 @@
 #include <exception>
 #include <functional>
 #include <stdexcept>
+#include <utility>
 
 using t1 = std::exception_ptr;
 
@@ -62,3 +63,7 @@ void f24() { return std::__throw_bad_cast(); }
 void f25() { return std::__throw_bad_typeid(); }
 
 void f26() { return std::__throw_bad_function_call(); }
+
+std::exception_ptr f41(std::exception_ptr &&a0) {
+  return std::exception_ptr(std::move(a0));
+}

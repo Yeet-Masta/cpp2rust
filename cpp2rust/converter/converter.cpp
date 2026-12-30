@@ -26,6 +26,7 @@
 
 #include "compiler.h"
 #include "converter/converter_lib.h"
+#include "converter/coroutines.h"
 #include "converter/exceptions.h"
 #include "converter/jumps.h"
 #include "converter/lex.h"
@@ -1161,6 +1162,10 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   if (CallsAlloca(decl->getBody())) {
     StrCat("let __frame = ::libcc2rs::Frame::default();");
   }
+  if (auto *coroutine = GetCoroutineBody(decl)) {
+    ConvertCoroutine(decl, coroutine);
+    return;
+  }
   ConvertBodyStmts(decl->getBody());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     StrCat(DestroyMembers(dtor->getParent()));
@@ -1703,7 +1708,8 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
   auto record_name = GetRecordName(decl);
   auto param_type = method->getParamDecl(0)->getType();
   for (const auto *trait : {&kCopyAssignable, &kMoveAssignable}) {
-    if (trait == &kMoveAssignable && !WrapsMoveAssignment(decl)) {
+    if (trait == &kMoveAssignable ? !WrapsMoveAssignment(decl)
+                                  : !WrapsCopyAssignment(decl)) {
       continue;
     }
     converted_record_traits_.emplace(record_name, trait->name);
@@ -2553,12 +2559,18 @@ void Converter::ConvertTry(clang::CXXTryStmt *stmt,
         type.isNull() ? "..."
                       : GetExceptionTypeName(ctx_, type.getNonReferenceType()));
   }
-  auto return_type = curr_function_->getReturnType();
-  StrCat(
-      std::format("match ::libcc2rs::catch::<{}>(&[{}], || {} {{ {}; "
-                  "::libcc2rs::Flow::Next }})",
-                  body.returns ? GetFunctionResultAsString(return_type) : "()",
-                  names, keyword_unsafe_, body_as_string));
+  if (GetCoroutineBody(curr_function_)) {
+    StrCat(std::format("match ::libcc2rs::coroutine::catch::<()>(&[{}], async "
+                       "{{ {} {{ {}; ::libcc2rs::Flow::Next }} }}).await",
+                       names, keyword_unsafe_, body_as_string));
+  } else {
+    StrCat(std::format("match ::libcc2rs::catch::<{}>(&[{}], || {} {{ {}; "
+                       "::libcc2rs::Flow::Next }})",
+                       body.returns ? GetFunctionResultAsString(
+                                          curr_function_->getReturnType())
+                                    : "()",
+                       names, keyword_unsafe_, body_as_string));
+  }
   PushBrace arms(*this);
   StrCat("Ok(::libcc2rs::Flow::Next) => {}");
   if (body.returns) {
@@ -2733,7 +2745,7 @@ bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
 
 void Converter::ConvertGoto(const clang::LabelDecl *label) {
   // The body of a try block is a closure.
-  if (try_body_ && try_body_->function == curr_function_ &&
+  if (try_body_ && try_body_->function == curr_function_ && try_body_->stmt &&
       !IsInTryBlock(label, try_body_->stmt)) {
     auto &gotos = try_body_->gotos;
     auto it = llvm::find(gotos, label);
@@ -3204,6 +3216,10 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
     return false;
   }
   auto name = callee->getName();
+  if (name == "__builtin_coro_frame") {
+    EmitFresh(CloneCapture("__frame").empty() ? "__frame" : "__frame.clone()");
+    return true;
+  }
   if (name == "__builtin_assume" || name == "__assume") {
     // Its operand isn't evaluated.
     StrCat("()");
@@ -5961,6 +5977,10 @@ bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
 }
 
 bool Converter::VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr) {
+  if (auto awaiter = awaiters_.find(expr); awaiter != awaiters_.end()) {
+    Convert(awaiter->second);
+    return false;
+  }
   // The common expression of an array init loop uses the indices of the
   // loops outside it.
   auto outer = array_init_outer_depth_.find(expr);
@@ -9170,6 +9190,12 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     bind[base->n] = true;
   }
   BindPlacesBeforeBorrows(expr, *tgt_ir, all_args, bind);
+  // A coroutine isn't suspended in a closure that borrows an object.
+  bool suspends = false;
+  for (auto i = all_args.size(); i-- > 0;) {
+    suspends |= MaySuspend(all_args[i]);
+    bind[i] = bind[i] || (suspends && all_args[i]->HasSideEffects(ctx_));
+  }
   auto first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, bind);
   std::vector<std::string> values, names;
   bool all_by_value = true;

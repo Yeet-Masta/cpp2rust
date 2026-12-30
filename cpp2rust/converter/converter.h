@@ -968,6 +968,12 @@ public:
   virtual void ConvertArrayInitList(clang::InitListExpr *expr);
   bool IsBroadcastArrayInitList(clang::InitListExpr *expr);
   bool VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr);
+
+  bool VisitCoawaitExpr(clang::CoawaitExpr *expr);
+
+  bool VisitCoyieldExpr(clang::CoyieldExpr *expr);
+
+  bool VisitCoreturnStmt(clang::CoreturnStmt *stmt);
   bool VisitArrayInitIndexExpr(clang::ArrayInitIndexExpr *expr);
   virtual bool VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr);
 
@@ -1504,6 +1510,7 @@ protected:
     bool returns = false;
     bool breaks = false;
     bool continues = false;
+    // None for the body of a coroutine.
     const clang::CXXTryStmt *stmt;
     std::vector<const clang::LabelDecl *> gotos;
   };
@@ -1539,6 +1546,23 @@ protected:
                         const TempMaterializationCtx *temps);
   bool IsCopiedInBlock(const clang::CallExpr *expr,
                        const TempMaterializationCtx *temps);
+
+  void ConvertCoroutine(clang::FunctionDecl *decl,
+                        const clang::CoroutineBodyStmt *body);
+
+  // A guard that deletes the object that a coroutine allocated.
+  std::string ConvertOwnedObject(std::string_view name,
+                                 clang::Expr *allocation);
+
+  bool ConvertSuspension(clang::CoroutineSuspendExpr *expr);
+
+  // Clones a pointer that a closure takes, unless it is copied.
+  virtual std::string CloneCapture(std::string_view name) const;
+
+  // The variables that refer to the awaiters of suspensions.
+  std::unordered_map<const clang::OpaqueValueExpr *, clang::Expr *> awaiters_;
+  unsigned num_awaiters_ = 0;
+  bool in_final_suspend_ = false;
 
   // The indices of the array init loops being converted, which copy arrays
   // element by element, e.g., in implicit copy constructors, and the number

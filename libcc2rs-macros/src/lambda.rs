@@ -2,7 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use proc_macro::TokenStream;
-use proc_macro2::{Group, Ident, Punct, Spacing, TokenTree};
+use proc_macro2::{Delimiter, Group, Ident, Punct, Spacing, TokenTree};
 use quote::{format_ident, quote};
 use std::collections::HashSet;
 use syn::parse::{Parse, ParseStream};
@@ -147,6 +147,33 @@ fn rewrite_captures(
         }
     }
     Ok(out.into_iter().collect())
+}
+
+// The body of a coroutine refers to the captures after the call.
+fn is_coroutine(tokens: proc_macro2::TokenStream) -> bool {
+    let tokens: Vec<TokenTree> = tokens.into_iter().collect();
+    tokens
+        .windows(2)
+        .any(|pair| is_ident(Some(&pair[0]), "async") && is_ident(Some(&pair[1]), "move"))
+        || tokens
+            .iter()
+            .any(|token| matches!(token, TokenTree::Group(group) if is_coroutine(group.stream())))
+}
+
+fn replace_self(tokens: proc_macro2::TokenStream, this: &TokenTree) -> proc_macro2::TokenStream {
+    tokens
+        .into_iter()
+        .map(|token| match token {
+            TokenTree::Ident(ident) if ident == "self" => this.clone(),
+            TokenTree::Group(group) => {
+                let mut replaced =
+                    Group::new(group.delimiter(), replace_self(group.stream(), this));
+                replaced.set_span(group.span());
+                TokenTree::Group(replaced)
+            }
+            token => token,
+        })
+        .collect()
 }
 
 struct CaptureConstructor {
@@ -306,6 +333,20 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
         let output = &closure.output;
         let body = &closure.body;
         let body = rewrite_captures(quote! { #body }, &captured, false)?;
+        let body = if !is_coroutine(body.clone()) {
+            body
+        } else if is_unsafe {
+            let this = TokenTree::Group(Group::new(Delimiter::Parenthesis, quote! { *__this }));
+            let body = replace_self(body, &this);
+            quote! { { let __this = &raw mut *self; #body } }
+        } else {
+            let this = TokenTree::Ident(format_ident!("__this"));
+            let body = replace_self(body, &this);
+            quote! { {
+                let __this = __Lambda { #(#names: ::std::clone::Clone::clone(&self.#names),)* };
+                #body
+            } }
+        };
         let (receiver, body) = if is_unsafe {
             (quote! { &mut self }, quote! { unsafe { #body } })
         } else {

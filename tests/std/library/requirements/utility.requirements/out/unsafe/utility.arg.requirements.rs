@@ -1880,13 +1880,13 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version 
 impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
     unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_bool(LvalueRef::bind(&raw const (*from))));
     }
 }
 impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
     unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_bool(LvalueRef::bind(&raw const (*from))));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>

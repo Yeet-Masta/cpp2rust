@@ -224,7 +224,14 @@ class TestContext:
 
         # Exceptions that the program catches unwind, and so does pthread_exit.
         code = (self.tmp_dir / "main.rs").read_text()
-        unwinds = "::libcc2rs::catch" in code or "::c_pthread_exit" in code
+        unwinds = any(
+            name in code
+            for name in (
+                "::libcc2rs::catch",
+                "::libcc2rs::coroutine::catch",
+                "::c_pthread_exit",
+            )
+        )
         panic = "unwind" if unwinds else "abort"
         libs = read_cargo_artifacts()
         cmd = [

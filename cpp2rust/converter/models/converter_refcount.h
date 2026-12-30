@@ -142,6 +142,8 @@ public:
 
   bool ConvertLValueConditional(clang::ConditionalOperator *expr) override;
 
+  std::string CloneCapture(std::string_view name) const override;
+
   void ConvertConditionalBranch(clang::Expr *expr,
                                 clang::QualType type) override;
 

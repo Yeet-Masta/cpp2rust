@@ -1113,6 +1113,10 @@ bool ConverterRefCount::ConvertLValueConditional(
   return Converter::ConvertLValueConditional(expr);
 }
 
+std::string ConverterRefCount::CloneCapture(std::string_view name) const {
+  return std::format("let {0} = {0}.clone();", name);
+}
+
 void ConverterRefCount::ConvertConditionalBranch(clang::Expr *expr,
                                                  clang::QualType type) {
   StrCat(ConvertFresh(expr, type));

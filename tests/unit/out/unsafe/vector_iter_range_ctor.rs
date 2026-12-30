@@ -1159,7 +1159,7 @@ impl Constructor<(RvalueRef<Self>,)> for Degrees {
 impl ConversionFunction<i64> for Reading {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i64(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_i64(LvalueRef::bind(&raw const (*from))));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Observer {

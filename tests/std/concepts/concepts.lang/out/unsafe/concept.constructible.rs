@@ -114,7 +114,7 @@ impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_i32(LvalueRef::bind(&raw const (*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

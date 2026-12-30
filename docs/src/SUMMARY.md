@@ -44,6 +44,7 @@
 - [Overview](./codegen/overview.md)
 - [The Translation Pipeline](./codegen/pipeline.md)
 - [Exceptions](./codegen/exceptions.md)
+- [Coroutines](./codegen/coroutines.md)
 - [Types](./codegen/types.md)
   - [Type Mappings](./codegen/types/mappings.md)
   - [Boxing](./codegen/types/boxing.md)

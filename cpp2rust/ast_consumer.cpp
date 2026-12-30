@@ -10,6 +10,7 @@
 #include "converter/compound_literals.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/coroutines.h"
 #include "converter/exceptions.h"
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
@@ -42,6 +43,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   RewriteMemberPointerCalls(ctx);
   NameCompoundLiterals(ctx);
   PrepareExceptions(ctx);
+  PrepareCoroutines(ctx);
   CollectJumps(ctx);
   CollectThreads(ctx);
   ResetBaseFields();

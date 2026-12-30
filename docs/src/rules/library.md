@@ -94,6 +94,9 @@ its own, and `<filesystem>` calls the functions of POSIX, for which there are
 [rules](./writing-rules.md). The messages of their exceptions are those of
 libstdc++.
 
+`<coroutine>` calls the functions of the runtime, for which there are rules; see
+[Coroutines](../codegen/coroutines.md). `<generator>` is written with it.
+
 ## Headers of libstdc++
 
 `<ranges>`, the parts of `<bits/ranges_*.h>` and some iterator adaptors are

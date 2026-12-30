@@ -563,6 +563,7 @@ bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
 const clang::CXXMethodDecl *
 GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl);
 
+bool WrapsCopyAssignment(const clang::CXXRecordDecl *decl);
 bool WrapsMoveAssignment(const clang::CXXRecordDecl *decl);
 
 bool ImplementsRecordTrait(const clang::RecordDecl *decl,
@@ -585,6 +586,10 @@ clang::ConditionalOperator *
 MakeConditionalAddrOf(clang::ASTContext &ctx, clang::ConditionalOperator *expr);
 
 // `*ptr`
+/// `new type(init)`.
+clang::Expr *MakeNew(clang::ASTContext &ctx, clang::QualType type,
+                     clang::Expr *init);
+
 clang::Expr *MakeDeref(clang::ASTContext &ctx, clang::Expr *ptr);
 
 clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,

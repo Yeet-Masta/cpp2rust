@@ -2005,6 +2005,10 @@ public:
     return Visit(expr->getRHS());
   }
 
+  bool VisitCoroutineSuspendExpr(const clang::CoroutineSuspendExpr *expr) {
+    return Visit(expr->getResumeExpr());
+  }
+
   bool VisitConditionalOperator(const clang::ConditionalOperator *expr) {
     return expr->isPRValue() && expr->getType()->isRecordType() &&
            (Visit(expr->getTrueExpr()) || Visit(expr->getFalseExpr()));
@@ -2732,6 +2736,8 @@ const char *GetOverloadedOperator(const clang::FunctionDecl *decl) {
     return "operator_new_arr";
   case clang::OO_Array_Delete:
     return "operator_delete_arr";
+  case clang::OO_Coawait:
+    return "operator_co_await";
   default:
     assert(0 && "unsupported overloaded operator");
     return "";
@@ -2998,12 +3004,30 @@ GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl) {
     if (method->isCopyAssignmentOperator() && IsUserWrittenMember(method) &&
         !method->isDeleted() && !method->isVirtual() &&
         !GetRecordTrait(method) &&
+        // A template that isn't instantiated isn't used.
+        (method->hasBody() || !method->isTemplateInstantiation()) &&
         (!method->getParamDecl(0)->getType()->isReferenceType() ||
          !method->getReturnType()->isLValueReferenceType())) {
       return method;
     }
   }
   return nullptr;
+}
+
+bool WrapsCopyAssignment(const clang::CXXRecordDecl *decl) {
+  auto *method = GetWrappedCopyAssignment(decl);
+  if (!method) {
+    return false;
+  }
+  if (method->getParamDecl(0)->getType()->isReferenceType()) {
+    return true;
+  }
+  // The parameter can only be moved to otherwise.
+  return decl->needsImplicitCopyConstructor()
+             ? !decl->defaultedCopyConstructorIsDeleted()
+             : llvm::any_of(decl->ctors(), [](const auto *ctor) {
+                 return ctor->isCopyConstructor() && !ctor->isDeleted();
+               });
 }
 
 bool WrapsMoveAssignment(const clang::CXXRecordDecl *decl) {
@@ -3017,7 +3041,7 @@ bool ImplementsRecordTrait(const clang::RecordDecl *decl,
   if (!cxx) {
     return false;
   }
-  if ((&trait == &kCopyAssignable && GetWrappedCopyAssignment(cxx)) ||
+  if ((&trait == &kCopyAssignable && WrapsCopyAssignment(cxx)) ||
       (&trait == &kMoveAssignable && WrapsMoveAssignment(cxx))) {
     return true;
   }
@@ -3493,6 +3517,29 @@ MakeConditionalAddrOf(clang::ASTContext &ctx,
       expr->getColonLoc(), addr_of(expr->getFalseExpr()),
       ctx.getPointerType(expr->getType()), clang::VK_PRValue,
       clang::OK_Ordinary);
+}
+
+clang::Expr *MakeNew(clang::ASTContext &ctx, clang::QualType type,
+                     clang::Expr *init) {
+  // The evaluator of clang requires a function, if there is one.
+  clang::FunctionDecl *operator_new = nullptr;
+  for (auto *decl : ctx.getTranslationUnitDecl()->lookup(
+           ctx.DeclarationNames.getCXXOperatorName(clang::OO_New))) {
+    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
+        function && function->getNumParams() == 1) {
+      operator_new = function;
+    }
+  }
+  auto range = init ? init->getSourceRange() : clang::SourceRange();
+  return clang::CXXNewExpr::Create(
+      ctx, /*IsGlobalNew=*/false, operator_new, /*OperatorDelete=*/nullptr,
+      clang::ImplicitAllocationParameters(clang::AlignedAllocationMode::No),
+      /*UsualArrayDeleteWantsSize=*/false, /*PlacementArgs=*/{},
+      /*TypeIdParens=*/clang::SourceRange(), /*ArraySize=*/std::nullopt,
+      init ? clang::CXXNewInitializationStyle::Parens
+           : clang::CXXNewInitializationStyle::None,
+      init, ctx.getPointerType(type), ctx.getTrivialTypeSourceInfo(type), range,
+      range);
 }
 
 bool IsMutableLvalueReference(clang::QualType type) {
@@ -4302,6 +4349,11 @@ bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {
   }
   if (clang::isa<clang::MaterializeTemporaryExpr>(expr->IgnoreImpCasts())) {
     return true;
+  }
+  // An object that is only treated as an rvalue, e.g., one that is returned.
+  if (auto *cast = clang::dyn_cast<clang::CastExpr>(expr->IgnoreParens());
+      cast && cast->isXValue() && cast->getCastKind() == clang::CK_NoOp) {
+    return IsTemporaryObject(ctx, cast->getSubExpr());
   }
   return !expr->isLValue();
 }

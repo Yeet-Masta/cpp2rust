@@ -54,6 +54,8 @@ pub use exception::{
     throw_unsafe, uncaught_exceptions,
 };
 
+pub mod coroutine;
+
 mod tag;
 pub use tag::Tag;
 

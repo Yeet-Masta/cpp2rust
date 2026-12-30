@@ -126,3 +126,7 @@ fn f29() {
 fn f40(a0: &ExceptionPtr, a1: &ExceptionPtr) -> bool {
     *a0 != *a1
 }
+
+fn f41(a0: &mut ExceptionPtr) -> ExceptionPtr {
+    ::std::mem::take(a0)
+}

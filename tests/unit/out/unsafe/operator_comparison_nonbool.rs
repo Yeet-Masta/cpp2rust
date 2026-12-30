@@ -524,13 +524,13 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
 impl ConvertibleTo<bool> for MyBool {
     unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_bool(LvalueRef::bind(&raw const (*from))));
     }
 }
 impl ConvertibleTo<bool> for RefBool {
     unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+        __return.write(Self::to_bool(LvalueRef::bind(&raw const (*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

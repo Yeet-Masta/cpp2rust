@@ -347,22 +347,38 @@ pub fn catch<R>(
     handlers: &'static [&'static str],
     body: impl FnOnce() -> Flow<R>,
 ) -> Result<Flow<R>, Caught> {
+    poll_try(handlers, body)
+}
+
+// Executes the body of a try block, or polls that of one of a coroutine.
+pub(crate) fn poll_try<T>(
+    handlers: &'static [&'static str],
+    poll: impl FnOnce() -> T,
+) -> Result<T, Caught> {
     let result = {
         let _frame = FrameGuard::new(Frame::Try(handlers));
-        catch_unwind(AssertUnwindSafe(body))
+        catch_unwind(AssertUnwindSafe(poll))
     };
-    result.map_err(|payload| {
-        // Other panics aren't exceptions, but report undefined behavior.
-        let Payload(exception) = *payload
-            .downcast::<Payload>()
-            .unwrap_or_else(|payload| resume_unwind(payload));
-        if !handlers.iter().any(|handler| exception.matches(handler)) {
-            resume_unwind(Box::new(Payload(exception)));
-        }
-        UNCAUGHT.set(UNCAUGHT.get() - 1);
-        HANDLED.with_borrow_mut(|handled| handled.push(exception.clone()));
-        Caught(exception)
-    })
+    result.map_err(|payload| begin_handler(handlers, payload))
+}
+
+// Catches what a coroutine throws later. It has a handler for every exception.
+pub(crate) fn catch_payload<T>(body: impl FnOnce() -> T) -> Result<T, Box<dyn Any + Send>> {
+    let _frame = FrameGuard::new(Frame::Try(&["..."]));
+    catch_unwind(AssertUnwindSafe(body))
+}
+
+fn begin_handler(handlers: &'static [&'static str], payload: Box<dyn Any + Send>) -> Caught {
+    // Other panics aren't exceptions, but report undefined behavior.
+    let Payload(exception) = *payload
+        .downcast::<Payload>()
+        .unwrap_or_else(|payload| resume_unwind(payload));
+    if !handlers.iter().any(|handler| exception.matches(handler)) {
+        resume_unwind(Box::new(Payload(exception)));
+    }
+    UNCAUGHT.set(UNCAUGHT.get() - 1);
+    HANDLED.with_borrow_mut(|handled| handled.push(exception.clone()));
+    Caught(exception)
 }
 
 // Destroys an object if its scope is left by an exception, like the members of

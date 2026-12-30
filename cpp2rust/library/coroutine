@@ -1,0 +1,172 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [support.coroutine]. A coroutine_handle has the address of the coroutine of
+// the runtime, libcc2rs::coroutine.
+#ifndef _GLIBCXX_COROUTINE
+#define _GLIBCXX_COROUTINE 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_coroutine
+#include <bits/version.h>
+
+#if __cpp_lib_coroutine
+#include <compare>
+#include <cstddef>
+#include <functional>
+#include <type_traits>
+
+// The functions of the runtime, for which there are rules.
+#pragma GCC system_header
+namespace std _GLIBCXX_VISIBILITY(default) {
+void *__cpp2rust_coroutine_from_promise(void *promise) noexcept;
+void *__cpp2rust_coroutine_promise(void *coroutine) noexcept;
+bool __cpp2rust_coroutine_done(void *coroutine) noexcept;
+void __cpp2rust_coroutine_resume(void *coroutine);
+void __cpp2rust_coroutine_destroy(void *coroutine);
+void *__cpp2rust_noop_coroutine() noexcept;
+} // namespace std _GLIBCXX_VISIBILITY(default)
+
+// Not a system header, even if one includes it.
+# 33 "coroutine"
+namespace std {
+template <class Result, class = void> struct __coroutine_traits {};
+template <class Result>
+struct __coroutine_traits<Result, void_t<typename Result::promise_type>> {
+  using promise_type = typename Result::promise_type;
+};
+
+template <class Result, class... Args>
+struct coroutine_traits : __coroutine_traits<Result> {};
+
+template <class Promise = void> struct coroutine_handle;
+
+template <> struct coroutine_handle<void> {
+public:
+  constexpr coroutine_handle() noexcept : address_(nullptr) {}
+  constexpr coroutine_handle(nullptr_t) noexcept : address_(nullptr) {}
+  coroutine_handle &operator=(nullptr_t) noexcept {
+    address_ = nullptr;
+    return *this;
+  }
+
+  constexpr void *address() const noexcept { return address_; }
+  static constexpr coroutine_handle from_address(void *address) noexcept {
+    coroutine_handle result;
+    result.address_ = address;
+    return result;
+  }
+
+  constexpr explicit operator bool() const noexcept {
+    return address_ != nullptr;
+  }
+  bool done() const { return __cpp2rust_coroutine_done(address_); }
+
+  void operator()() const { __cpp2rust_coroutine_resume(address_); }
+  void resume() const { __cpp2rust_coroutine_resume(address_); }
+  void destroy() const { __cpp2rust_coroutine_destroy(address_); }
+
+private:
+  void *address_;
+};
+
+template <class Promise> struct coroutine_handle {
+public:
+  constexpr coroutine_handle() noexcept : address_(nullptr) {}
+  constexpr coroutine_handle(nullptr_t) noexcept : address_(nullptr) {}
+  static coroutine_handle from_promise(Promise &promise) {
+    return from_address(__cpp2rust_coroutine_from_promise(
+        const_cast<remove_cv_t<Promise> *>(std::addressof(promise))));
+  }
+  coroutine_handle &operator=(nullptr_t) noexcept {
+    address_ = nullptr;
+    return *this;
+  }
+
+  constexpr void *address() const noexcept { return address_; }
+  static constexpr coroutine_handle from_address(void *address) noexcept {
+    coroutine_handle result;
+    result.address_ = address;
+    return result;
+  }
+  constexpr operator coroutine_handle<>() const noexcept {
+    return coroutine_handle<>::from_address(address_);
+  }
+
+  constexpr explicit operator bool() const noexcept {
+    return address_ != nullptr;
+  }
+  bool done() const { return __cpp2rust_coroutine_done(address_); }
+
+  void operator()() const { __cpp2rust_coroutine_resume(address_); }
+  void resume() const { __cpp2rust_coroutine_resume(address_); }
+  void destroy() const { __cpp2rust_coroutine_destroy(address_); }
+
+  Promise &promise() const {
+    return *static_cast<Promise *>(__cpp2rust_coroutine_promise(address_));
+  }
+
+private:
+  void *address_;
+};
+
+inline constexpr bool operator==(coroutine_handle<> a,
+                                 coroutine_handle<> b) noexcept {
+  return a.address() == b.address();
+}
+inline constexpr strong_ordering operator<=>(coroutine_handle<> a,
+                                             coroutine_handle<> b) noexcept {
+  return a.address() <=> b.address();
+}
+
+struct noop_coroutine_promise {};
+
+inline noop_coroutine_promise __cpp2rust_noop_promise;
+
+template <> struct coroutine_handle<noop_coroutine_promise> {
+public:
+  coroutine_handle() noexcept : address_(__cpp2rust_noop_coroutine()) {}
+
+  constexpr operator coroutine_handle<>() const noexcept {
+    return coroutine_handle<>::from_address(address_);
+  }
+  constexpr explicit operator bool() const noexcept { return true; }
+  constexpr bool done() const noexcept { return false; }
+  constexpr void operator()() const noexcept {}
+  constexpr void resume() const noexcept {}
+  constexpr void destroy() const noexcept {}
+  noop_coroutine_promise &promise() const noexcept {
+    return __cpp2rust_noop_promise;
+  }
+  constexpr void *address() const noexcept { return address_; }
+
+private:
+  void *address_;
+};
+using noop_coroutine_handle = coroutine_handle<noop_coroutine_promise>;
+
+inline noop_coroutine_handle noop_coroutine() noexcept {
+  return noop_coroutine_handle();
+}
+
+struct suspend_always {
+  constexpr bool await_ready() const noexcept { return false; }
+  constexpr void await_suspend(coroutine_handle<>) const noexcept {}
+  constexpr void await_resume() const noexcept {}
+};
+struct suspend_never {
+  constexpr bool await_ready() const noexcept { return true; }
+  constexpr void await_suspend(coroutine_handle<>) const noexcept {}
+  constexpr void await_resume() const noexcept {}
+};
+
+template <class Promise> struct hash<coroutine_handle<Promise>> {
+  size_t operator()(const coroutine_handle<Promise> &h) const noexcept {
+    return hash<void *>()(h.address());
+  }
+};
+} // namespace std
+#endif // __cpp_lib_coroutine
+
+#endif // _GLIBCXX_COROUTINE

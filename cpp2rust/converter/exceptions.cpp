@@ -100,15 +100,7 @@ private:
     if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(object)) {
       object = bind->getSubExpr();
     }
-    return clang::CXXNewExpr::Create(
-        ctx_, /*IsGlobalNew=*/false, /*OperatorNew=*/nullptr,
-        /*OperatorDelete=*/nullptr,
-        clang::ImplicitAllocationParameters(clang::AlignedAllocationMode::No),
-        /*UsualArrayDeleteWantsSize=*/false, /*PlacementArgs=*/{},
-        /*TypeIdParens=*/clang::SourceRange(), /*ArraySize=*/std::nullopt,
-        clang::CXXNewInitializationStyle::Parens, object,
-        ctx_.getPointerType(type), ctx_.getTrivialTypeSourceInfo(type),
-        object->getSourceRange(), object->getSourceRange());
+    return MakeNew(ctx_, type, object);
   }
 
   // The copy of the object of an exception is of an opaque value.
@@ -140,6 +132,12 @@ public:
   }
 
   bool VisitCXXTryStmt(clang::CXXTryStmt *) {
+    found_ = true;
+    return false;
+  }
+
+  // Its exceptions are caught for the promise.
+  bool VisitCoroutineBodyStmt(clang::CoroutineBodyStmt *) {
     found_ = true;
     return false;
   }

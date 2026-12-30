@@ -916,13 +916,13 @@ pub unsafe fn pair_construct_5(
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+        __return.write((Self::to_i32(LvalueRef::bind(&raw const (*from))) as i64));
     }
 }
 impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+        __return.write((Self::to_i16(LvalueRef::bind(&raw const (*from))) as i32));
     }
 }
 impl Swappable for p63_assign_input_iterators_Input {
