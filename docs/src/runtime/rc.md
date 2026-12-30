@@ -227,21 +227,7 @@ recovers the leaked reference the same way `delete` does, but returns it to the
 caller as an owning `Option<Value<T>>` (or `Option<Value<Box<[T]>>>` for an
 array), with `None` for the null pointer; from then on the allocation lives
 exactly as long as that binding. It panics for stack, `Vec`, and reinterpreted
-pointers. This is how `std::unique_ptr<T>` is translated: the smart pointer is
-an `Option<Value<T>>`, its constructor and `reset` adopt a raw pointer with
-`to_owned_opt`, and `as_pointer`, which is also implemented for
-`Option<Value<T>>` and yields null for `None`, stands in for `get()`:
-
-```cpp
-std::unique_ptr<int> u(new int(1));
-int *raw = u.get();
-```
-
-```rust
-let u: Value<Option<Value<i32>>> =
-    Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt()));
-let raw: Value<Ptr<i32>> = Rc::new(RefCell::new((*u.borrow()).as_pointer()));
-```
+pointers.
 
 ## Dereferences
 

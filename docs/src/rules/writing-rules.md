@@ -426,18 +426,20 @@ side forwards a pack, and the Rust side takes it as a single value of a generic
 type, which a trait constructs the object from:
 
 ```cpp
-// rules/unique_ptr/src_cxx14.cpp
-template <typename T1, typename... T2> std::unique_ptr<T1> f8(T2 &&...a0) {
-  return std::make_unique<T1>(std::forward<T2>(a0)...);
+// rules/vector/src_until_cxx17.cpp
+template <typename T1, typename T2 = std::allocator<T1>, typename... T3>
+void f122(std::vector<T1, T2> &o, T3 &&...a1) {
+  return o.emplace_back(std::forward<T3>(a1)...);
 }
 ```
 
 ```rust
-// rules/unique_ptr/tgt_unsafe.rs
-unsafe fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
-    a0: T2,
-) -> Option<Box<T1>> {
-    Some(new_object::<T1, _, _>(a0))
+// rules/vector/tgt_unsafe.rs, without some of the bounds
+unsafe fn f122<T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>, T2, T3>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: T3,
+) {
+    CxxVector::emplace_back(a0, a1);
 }
 ```
 
@@ -445,8 +447,8 @@ The pack is a tuple of references to the arguments, and the converter implements
 the trait for their types, with the constructor that Sema selects. If C++ code
 can't tell the difference, the pack is the constructed object instead, which
 needs no implementation: `libcc2rs` implements these traits for `T` from `T`.
-For example, `std::make_unique<int>(8)` is `Some(new_object::<i32, _, _>(8))`.
-That is the case when:
+For example, `v.emplace_back(8)`, of a `std::vector<int>`, passes `8`. That is
+the case when:
 
 - the trait's requirement does nothing but construct the object in place;
 - the constructor does nothing but set fields to its parameters and constants;

@@ -41,6 +41,10 @@ result type and the parameter types of the function that is called, so an
 overload that is missing is reported as a missing rule. A rule always wins: add
 one if the use has a natural translation, and a function if it doesn't.
 
+If the program catches exceptions, a function whose name starts with
+`throwing_`, e.g., `throwing_stoi`, is preferred to the one without, and to a
+rule. It throws the exceptions that C++ does, where the others panic.
+
 The function templates that no rule is written for, such as most of
 `<algorithm>`, are redirected by name before the rules are loaded.
 

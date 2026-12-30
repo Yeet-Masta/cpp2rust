@@ -1,5 +1,9 @@
 # Virtual Classes
 
+This page is about the classes that are translated as traits. Most classes with
+virtual functions have a vtable instead, and ordinary pointers; see
+[Inheritance](../codegen/types/classes.md#inheritance) for which.
+
 A pointer to a virtual class cannot be a `Ptr<T>`. `Ptr<T>` requires `T: Sized`,
 the implicit bound on every generic parameter, and a virtual class is translated
 as a Rust trait, whose trait object `dyn T` is unsized and cannot satisfy that

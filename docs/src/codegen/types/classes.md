@@ -15,24 +15,32 @@ public:
 };
 ```
 
-the unsafe model produces
+the unsafe model produces (without the trait markers, `is_...`)
 
 ```rust
 #[repr(C)]
-#[derive(Copy, Clone, Default)]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
 pub struct Counter {
     count_: i32,
 }
 impl Counter {
-    pub unsafe fn Counter(mut start: i32) -> Self {
-        let mut this = Self { count_: start };
-        this
+    pub unsafe fn constructor_1(this: *mut Self, mut start: i32) {
+        (&raw mut (*this).count_).write(start);
     }
-    pub unsafe fn get(&self) -> i32 {
-        return self.count_;
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const Counter);
+        return (*this).count_;
     }
-    pub unsafe fn set(&mut self, mut v: i32) {
-        self.count_ = v;
+    pub unsafe fn set(this: LvalueRef<Self>, mut v: i32) {
+        let this = (this.as_ptr() as *mut Counter);
+        (*this).count_ = v;
+    }
+}
+impl Destructible for Counter {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Counter);
+        (*this).count_ = 0;
     }
 }
 ```
@@ -40,45 +48,36 @@ impl Counter {
 and the refcount model produces
 
 ```rust
-#[derive(Default)]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(4)]
 pub struct Counter {
-    count_: Value<i32>,
+    #[offset(0)]
+    count_: i32,
 }
 impl Counter {
-    pub fn Counter(start: i32) -> Self {
-        let start: Value<i32> = Rc::new(RefCell::new(start));
-        let mut this = Self {
-            count_: Rc::new(RefCell::new(*start.borrow())),
-        };
-        this
+    pub fn constructor_1(this: Ptr<Self>, mut start: i32) {
+        field!(this, count_).write(start);
     }
-    pub fn get(&self) -> i32 {
-        return *self.count_.borrow();
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
+        return this.with(|__s| __s.count_);
     }
-    pub fn set(&self, v: i32) {
-        let v: Value<i32> = Rc::new(RefCell::new(v));
-        *self.count_.borrow_mut() = *v.borrow();
+    pub fn set(this: LvalueRef<Self>, mut v: i32) {
+        let this = this.as_pointer();
+        field!(this, count_).write(v);
     }
 }
-impl Drop for Counter {
-    fn drop(&mut self) {
-        *self.count_.borrow_mut() = 0;
+impl Destructible for Counter {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, count_).write(0);
     }
 }
-impl Clone for Counter {
-    fn clone(&self) -> Self {
-        let mut this = Self {
-            count_: Rc::new(RefCell::new(*self.count_.borrow())),
-        };
-        this
-    }
-}
-impl ByteRepr for Counter { /* byte_size, to_bytes, from_bytes */ }
 ```
 
-The unsafe model adds `#[repr(C)]` and derives what it can; the refcount model
-writes most impls by hand. Which traits are emitted, and when they are derived
-rather than written, is on the [Traits](./traits.md) page.
+Which traits are emitted, and when they are derived rather than written, is on
+the [Traits](./traits.md) page.
 
 Fields keep their C++ access: `pub` for public members, nothing for private
 ones. A class nested in another class is emitted as its own top-level struct,
@@ -88,75 +87,69 @@ forward-declared, or whose definition is never converted because it is only used
 behind pointers, is emitted at the end of the file as an empty
 `pub struct Name;` (see [The Translation Pipeline](../pipeline.md)).
 
-A constructor becomes an associated function named after the class. It opens
-with `let mut this = Self { ... }`, one field per member initializer, then runs
-the C++ body and returns `this`. Copy and move constructors become `copy_from`
-and `move_from` (see [Naming](./naming.md)); the `Clone` impl calls `copy_from`
-when the copy constructor is user-defined.
-
-Methods take `&self` when `const` and `&mut self` otherwise in the unsafe model.
-In the refcount model they always take `&self`, since mutation goes through the
-fields' `RefCell`s. Inside a method, `this` is `self`.
-
-A destructor with a body becomes `impl Drop` in the refcount model.
-
-> [!WARNING]
->
-> The unsafe model does not emit destructors at all; a user-defined destructor
-> is silently dropped ([#310](https://github.com/Cpp2Rust/cpp2rust/issues/310)).
+A constructor is a function that constructs the object in place, at the address
+`this`, as in C++: the object never moves, so its address may be stored. Methods
+are associated functions that take a reference to the object. A variable of a
+class that isn't trivial is declared by `object!`, which runs the constructor on
+its storage, and the destructor when it goes out of scope, also if an exception
+does so. `temporary!` does the same until the end of the statement.
 
 ## Inheritance
 
-An abstract class becomes a trait with one method per pure virtual function, and
-a class deriving from it implements the trait with its overrides. Given
+The bases of a class are its first fields, `__base`, `__base_1`, and so on, and
+a conversion to a base is the pointer to the field (`base_ptr!`, `field_ptr!`).
+The conversion back subtracts its offset (`derived_ptr`). `Upcast` and
+`Downcast` do so in code that is generic in the class.
+
+A class with virtual functions has a vtable, a struct of function pointers, and
+its objects point to it from the field `__vptr`. Given
 
 ```cpp
-class Animal {
-public:
-  virtual bool bark() const = 0;
+struct Shape {
+  virtual ~Shape() {}
+  virtual int area() const { return 0; }
 };
-
-class Dog : public Animal {
-  bool bark() const override { return true; }
+struct Square : Shape {
+  int side;
+  int area() const override { return side * side; }
 };
 ```
 
-the unsafe model produces (attributes omitted)
+both models produce, in outline:
 
 ```rust
-pub unsafe trait Animal {
-    unsafe fn bark(&self) -> bool;
+pub struct Shape {
+    pub __vptr: VPtr<Shape_VTable>,
 }
-pub struct Dog {}
-unsafe impl Animal for Dog {
-    unsafe fn bark(&self) -> bool {
-        return true;
-    }
+pub struct Shape_VTable {
+    pub __type: TypeInfo,
+    pub __cast: /* the pointer to a type that dynamic_cast asks for */,
+    pub __delete: /* destroys and frees the whole object */,
+    pub area: unsafe fn(LvalueRef<Const<Shape>>) -> i32,
 }
-```
-
-and the refcount model produces (attributes and the `Clone` and `ByteRepr` impls
-omitted)
-
-```rust
-pub trait Animal {
-    fn bark(&self) -> bool;
-}
-pub struct Dog {}
-impl Animal for Dog {
-    fn bark(&self) -> bool {
-        return true;
-    }
+pub struct Square {
+    pub __base: Shape,
+    pub side: i32,
 }
 ```
 
-Non-virtual methods of the derived class go into its own `impl Dog` block as
-usual. Because the base is a trait, pointers to it are `*mut dyn Animal` in the
-unsafe model and [`PtrDyn<dyn Animal>`](../../runtime/ptr-dyn.md) in the
-refcount model, and a `Dog *` is upcast at the call site. Only the first base
-class is considered, and only virtual methods go through the trait; bases with
-data members or non-virtual methods, and multiple inheritance, are outside the
-supported subset.
+`Square::area` is the function that the class defines, and
+`Square::area_virtual` calls the one in the vtable. Constructors and destructors
+set the pointer to the vtable of their own class, so that virtual calls in them
+don't reach a derived class.
+
+An abstract class without data members, bases, or non-virtual methods becomes a
+trait instead, if its derived classes only implement its methods, and pointers
+to it are simple: `*mut dyn Animal` in the unsafe model and
+[`PtrDyn<dyn Animal>`](../../runtime/ptr-dyn.md) in the refcount model.
+`CollectHierarchies` in `converter_lib` decides this for a whole hierarchy. A
+pointer that may be null, that is a part of a class, a template argument, the
+operand of `delete`, `dynamic_cast` or `typeid`, or that is cast to a derived
+class, requires a vtable.
+
+> [!WARNING]
+>
+> Virtual base classes are not supported.
 
 ## Templates
 

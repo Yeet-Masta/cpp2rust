@@ -42,6 +42,7 @@
 
 - [Overview](./codegen/overview.md)
 - [The Translation Pipeline](./codegen/pipeline.md)
+- [Exceptions](./codegen/exceptions.md)
 - [Types](./codegen/types.md)
   - [Type Mappings](./codegen/types/mappings.md)
   - [Boxing](./codegen/types/boxing.md)
@@ -55,4 +56,4 @@
   - [Casts](./codegen/types/casts.md)
   - [Function Pointers](./codegen/types/fn-pointers.md)
   - [Lambdas](./codegen/types/lambdas.md)
-  - [Special-cased Library Types](./codegen/types/special-types.md)
+  - [Library Types](./codegen/types/special-types.md)

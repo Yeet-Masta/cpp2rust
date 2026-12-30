@@ -94,10 +94,9 @@ of the dereference:
   closure that borrows the record for its duration: `p->x` is
   `p.with(|__s| __s.x)`, and `p->a.b` is `p.with(|__s| __s.a.b)`; `ReadField`
   converts the record with `record_ptr_` set, so that its dereference is emitted
-  as `__s`. A `std::unique_ptr` field is copied out as well, i.e., its `Rc`.
-  When the record is not reached through a pointer, the copy is in a block,
-  `{ (*s.borrow()).x }`. In all cases the record doesn't stay borrowed for the
-  rest of the statement, which may write to it.
+  as `__s`. When the record is not reached through a pointer, the copy is in a
+  block, `{ (*s.borrow()).x }`. In all cases the record doesn't stay borrowed
+  for the rest of the statement, which may write to it.
 - An address-of use prints `p` itself.
 - An lvalue use prints nothing at once. The converter records the pointer
   expression as a [pending dereference](../expressions/pending-deref.md), and
