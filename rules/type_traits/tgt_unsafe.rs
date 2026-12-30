@@ -22,3 +22,11 @@ fn t4() -> TrueType {
 fn t5() -> FalseType {
     FalseType
 }
+
+fn t6<const T1: usize>() -> Tag<()> {
+    Tag::new()
+}
+
+fn t7<const T1: i32>() -> Tag<()> {
+    Tag::new()
+}

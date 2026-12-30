@@ -2,20 +2,52 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// The exceptions of <typeinfo>, whose others are those of the standard library.
-#ifndef _CPP2RUST_TYPEINFO
-#define _CPP2RUST_TYPEINFO 1
+// [type.info]. The objects are those of type_info_of in
+// rules/exception/library.h.
+#ifndef CPP2RUST_LIBRARY_TYPEINFO
+#define CPP2RUST_LIBRARY_TYPEINFO
 
-#define bad_cast __libstdcxx_bad_cast
-#define bad_typeid __libstdcxx_bad_typeid
-#include_next <typeinfo>
-#undef bad_cast
-#undef bad_typeid
 #include <bits/exception.h>
 
 // Not a system header, even if one includes it.
-# 18 "typeinfo"
+# 14 "typeinfo"
 namespace std {
+class type_info {
+public:
+  explicit constexpr type_info(const char *name) : name_(name) {}
+  const char *name() const noexcept { return name_; }
+  bool before(const type_info &other) const noexcept {
+    return __compare(other) < 0;
+  }
+  size_t hash_code() const noexcept {
+    size_t hash = 14695981039346656037u;
+    for (const char *c = name_; *c != 0; ++c) {
+      hash = (hash ^ static_cast<unsigned char>(*c)) * 1099511628211u;
+    }
+    return hash;
+  }
+  bool operator==(const type_info &other) const noexcept {
+    return __compare(other) == 0;
+  }
+#if __cplusplus < 202002L
+  bool operator!=(const type_info &other) const noexcept {
+    return __compare(other) != 0;
+  }
+#endif
+
+private:
+  int __compare(const type_info &other) const noexcept {
+    const char *a = name_;
+    const char *b = other.name_;
+    while (*a != 0 && *a == *b) {
+      ++a;
+      ++b;
+    }
+    return static_cast<unsigned char>(*a) - static_cast<unsigned char>(*b);
+  }
+  const char *name_;
+};
+
 class bad_cast : public exception {
 public:
   const char *what() const noexcept override { return "std::bad_cast"; }

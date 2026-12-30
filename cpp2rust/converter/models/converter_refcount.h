@@ -454,6 +454,8 @@ private:
   std::string ConvertThrownPointer(clang::QualType type,
                                    const std::string &value) override;
 
+  const char *GetTypeNameFunction() const override { return "name"; }
+
   const char *GetThrowFunction() const override { return "throw"; }
 
   std::string ConvertUpcast(std::string ptr, clang::QualType type,

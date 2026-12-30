@@ -71,8 +71,18 @@ public:
       var->setInit(referred == object
                        ? ref
                        : cast(referred, clang::CK_NoOp, clang::VK_LValue));
-    } else if (object->isRecordType()) {
+    } else if (var->getInit()) {
       ReplaceOpaqueValue(var->getInit(), ref);
+    } else if (auto *record = object->getAsCXXRecordDecl()) {
+      // A trivial copy has no initializer.
+      for (auto *ctor : record->ctors()) {
+        if (ctor->isCopyConstructor()) {
+          var->setInit(MakeConstructExpr(
+              ctx_, object, ctor,
+              {cast(object.withConst(), clang::CK_NoOp, clang::VK_LValue)}));
+          break;
+        }
+      }
     } else {
       var->setInit(cast(object, clang::CK_LValueToRValue, clang::VK_PRValue));
     }

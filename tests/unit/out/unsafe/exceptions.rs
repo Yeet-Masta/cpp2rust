@@ -40,7 +40,7 @@ pub struct Base_VTable {
 }
 impl Base {
     const __VTABLE_0: Base_VTable = Base_VTable {
-        __type: TypeInfo::of::<Base>("Base"),
+        __type: TypeInfo::of::<Base>(c"4Base"),
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -119,7 +119,7 @@ pub struct Derived {
 }
 impl Derived {
     const __VTABLE_0: Base_VTable = Base_VTable {
-        __type: TypeInfo::of::<Derived>("Derived"),
+        __type: TypeInfo::of::<Derived>(c"7Derived"),
         __cast: |__this, __type| unsafe {
             let __p = (derived_ptr!(__this, Derived, __base) as *mut Derived);
             if __type == ::std::any::TypeId::of::<()>() {

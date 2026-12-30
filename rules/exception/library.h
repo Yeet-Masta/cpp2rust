@@ -5,6 +5,7 @@
 // rules/algorithm/library.h. The throwing_ ones replace those that have a rule
 // in a program that catches exceptions.
 #include <any>
+#include <cstring>
 #include <exception>
 #include <functional>
 #include <new>
@@ -19,6 +20,26 @@ template <class E> std::exception_ptr make_exception_ptr(E object) noexcept {
   } catch (...) {
     return std::current_exception();
   }
+}
+
+// The object that a typeid is translated to, for the name of a type. It is null
+// if the object whose type is asked for is that of a null pointer.
+template <class = void> const std::type_info &type_info_of(const char *name) {
+  struct Node {
+    std::type_info info;
+    Node *next;
+  };
+  static Node *first = nullptr;
+  if (name == nullptr) {
+    std::__throw_bad_typeid();
+  }
+  for (Node *node = first; node != nullptr; node = node->next) {
+    if (strcmp(node->info.name(), name) == 0) {
+      return node->info;
+    }
+  }
+  first = new Node{std::type_info(name), first};
+  return first->info;
 }
 
 template <class T, class U> T dynamic_cast_or_throw(U &object) {

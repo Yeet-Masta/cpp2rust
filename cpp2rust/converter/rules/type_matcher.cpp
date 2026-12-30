@@ -66,6 +66,10 @@ std::optional<TypeMatch> MatchType(clang::Sema &sema, clang::QualType use,
   auto alias = tmpl ? tmpl->getTemplatedDecl()
                     : llvm::cast<clang::TypedefNameDecl>(rule);
   auto pattern = alias->getUnderlyingType();
+  if (pattern->isNullPtrType()) {
+    // std::nullptr_t is the type of nullptr by any name.
+    return use->isNullPtrType() ? std::optional(TypeMatch{}) : std::nullopt;
+  }
   if (!tmpl) {
     if (auto sugar = RuleDecls::GetSugar(pattern)) {
       if (!isSameSugar(spelled.getTypePtr(), sugar)) {

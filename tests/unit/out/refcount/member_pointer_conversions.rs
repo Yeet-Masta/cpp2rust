@@ -243,7 +243,7 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__Base_ref__int__VTable =
         std___cpp2rust_callable_base_int__Base_ref__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_base_int__Base_ref__int_>(
-                "std___cpp2rust_callable_base_int__Base_ref__int_",
+                c"St24__cpp2rust_callable_baseIiJR4BaseiEE",
             ),
             __cast: |__this, __type| {
                 let __p = __this;
@@ -342,7 +342,7 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__Base_ref__int__VTable =
         std___cpp2rust_callable_base_int__Base_ref__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>(
-                "std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_",
+                c"St19__cpp2rust_callableIM4BaseFiiEiJRS0_iEE",
             ),
             __cast: |__this, __type| {
                 let __p = (__this).derived_ptr::<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>(offset_of_field!(std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_, __base));
@@ -977,7 +977,7 @@ pub struct Base_VTable {
 }
 impl Base {
     const __VTABLE_0: Base_VTable = Base_VTable {
-        __type: TypeInfo::of::<Base>("Base"),
+        __type: TypeInfo::of::<Base>(c"4Base"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -1065,7 +1065,7 @@ pub struct Derived {
 }
 impl Derived {
     const __VTABLE_0: Base_VTable = Base_VTable {
-        __type: TypeInfo::of::<Derived>("Derived"),
+        __type: TypeInfo::of::<Derived>(c"7Derived"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Derived>(offset_of_field!(Derived, __base_1));
             if __type == ::std::any::TypeId::of::<()>() {

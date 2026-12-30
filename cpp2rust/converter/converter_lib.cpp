@@ -923,8 +923,15 @@ bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
 
 std::optional<llvm::APSInt> GetLibraryConstant(clang::ASTContext &ctx,
                                                const clang::Expr *expr) {
-  auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(expr->IgnoreParens());
-  auto *var = ref ? llvm::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  auto *ref = expr->IgnoreParens();
+  const clang::ValueDecl *decl = nullptr;
+  if (auto *decl_ref = llvm::dyn_cast<clang::DeclRefExpr>(ref)) {
+    decl = decl_ref->getDecl();
+  } else if (auto *member = llvm::dyn_cast<clang::MemberExpr>(ref);
+             member && !member->getBase()->HasSideEffects(ctx)) {
+    decl = member->getMemberDecl();
+  }
+  auto *var = llvm::dyn_cast_or_null<clang::VarDecl>(decl);
   if (!var || !var->isFileVarDecl() || var->isExternC() ||
       !var->getType()->isIntegralOrEnumerationType() ||
       (IsUserDefinedDecl(var) && !IsInLibraryHeader(var)) ||
@@ -1002,7 +1009,7 @@ bool RustSizeDivergesFromC(clang::QualType qt) {
   if (auto *arr = qt->getAsArrayTypeUnsafe()) {
     return RustSizeDivergesFromC(arr->getElementType());
   }
-  if (qt->isPointerType()) {
+  if (qt->isPointerType() || qt->isNullPtrType()) {
     return true;
   }
   return false;

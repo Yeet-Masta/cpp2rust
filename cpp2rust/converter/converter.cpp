@@ -7249,7 +7249,9 @@ std::string Converter::ConvertVTable(const clang::CXXRecordDecl *decl,
           target, ConvertCastResult(ptr));
     }
   }
-  out += std::format("__type: TypeInfo::of::<{0}>(\"{0}\"),", name);
+  out +=
+      std::format("__type: TypeInfo::of::<{}>(c\"{}\"),", name,
+                  GetExceptionTypeName(ctx_, ctx_.getCanonicalTagType(decl)));
   out += std::format("__cast: |__this, __type| {} {{ let __p = {}; {} {} }},",
                      keyword_unsafe_, complete, casts, ConvertCastResult(""));
   if (IntroducesVirtualDestructor(base)) {
@@ -7396,6 +7398,25 @@ const char *Converter::GetNullPointer() const {
 std::string Converter::ConvertGenericCastResult(const std::string &result,
                                                 const std::string &type) const {
   return std::format("{} as *mut {}", result, type);
+}
+
+// The name of the type of an object, or null for the object at a null pointer.
+// The other uses of typeid don't depend on objects.
+bool Converter::VisitCXXTypeidExpr(clang::CXXTypeidExpr *expr) {
+  auto *object = expr->getExprOperand();
+  auto *record = object->getType()->getAsCXXRecordDecl();
+  if (!UsesVTable(record)) {
+    ReportUnsupported("typeid of an object of a library class");
+  }
+  EmitFresh(std::format(
+      "{{ let __p: {} = {}; if __p.is_null() {{ {} }} else {{ let __p = {}; "
+      "{}.__type.{}() }} }}",
+      GetUnboxedTypeAsString(
+          ctx_.getPointerType(object->getType().withConst())),
+      ConvertFreshPointer(object), GetDefaultAsString(expr->getType()),
+      ConvertToVPtrBase("__p", record, GetVPtrPaths(record).front()),
+      ReadVPtr("__p"), GetTypeNameFunction()));
+  return false;
 }
 
 void Converter::ConvertDynamicCast(clang::CXXDynamicCastExpr *expr) {

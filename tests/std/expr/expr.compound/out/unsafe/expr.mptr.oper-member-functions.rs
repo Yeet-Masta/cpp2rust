@@ -253,7 +253,7 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
     const __VTABLE_0: p6_pointer_to_virtual_member_function_DeclaresVirtual_VTable =
         p6_pointer_to_virtual_member_function_DeclaresVirtual_VTable {
             __type: TypeInfo::of::<p6_pointer_to_virtual_member_function_DeclaresVirtual>(
-                "p6_pointer_to_virtual_member_function_DeclaresVirtual",
+                c"N37p6_pointer_to_virtual_member_function15DeclaresVirtualE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = __this;
@@ -338,7 +338,7 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
     const __VTABLE_0: p6_pointer_to_virtual_member_function_DeclaresVirtual_VTable =
         p6_pointer_to_virtual_member_function_DeclaresVirtual_VTable {
             __type: TypeInfo::of::<p6_pointer_to_virtual_member_function_OverridesVirtual>(
-                "p6_pointer_to_virtual_member_function_OverridesVirtual",
+                c"N37p6_pointer_to_virtual_member_function16OverridesVirtualE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(

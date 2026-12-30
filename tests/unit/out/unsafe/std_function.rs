@@ -427,7 +427,7 @@ impl std___cpp2rust_callable_base_int__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_base_int__int_>(
-                "std___cpp2rust_callable_base_int__int_",
+                c"St24__cpp2rust_callable_baseIiJiEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = __this;
@@ -534,31 +534,7 @@ pub struct std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__
             -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
 }
 impl std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ {
-    const __VTABLE_0: std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable =
-        std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable {
-            __type: TypeInfo::of::<
-                std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
-            >(
-                "std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_"
-            ),
-            __cast: |__this, __type| unsafe {
-                let __p = __this;
-                if __type == ::std::any::TypeId::of::<()>() {
-                    return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
-                    >()
-                {
-                    return __p.cast();
-                }
-                ::core::ptr::null_mut()
-            },
-            __delete: |_| pure_virtual_call(),
-            call: |__this, __a0| pure_virtual_call(),
-            clone: |__this| pure_virtual_call(),
-        };
+    const __VTABLE_0: std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable = std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>(c"St24__cpp2rust_callable_baseIvJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE"),__cast: |__this, __type| unsafe { let __p = __this; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |_| pure_virtual_call(),call: |__this, __a0,| pure_virtual_call(),clone: |__this, | pure_virtual_call(),};
     pub unsafe fn call_virtual(
         this: LvalueRef<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>,
         __a0: LvalueRef<Const<Vec<libc::c_char>>>,
@@ -650,9 +626,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_ {
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<
                 std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_,
-            >(
-                "std___cpp2rust_callable__lambda_at_std_function_cpp_21_14___int__int_"
-            ),
+            >(c"St19__cpp2rust_callableIZ4mainE3$_0iJiEE"),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(
                     __this,
@@ -829,9 +803,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_ {
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<
                 std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_,
-            >(
-                "std___cpp2rust_callable__lambda_at_std_function_cpp_23_34___int__int_"
-            ),
+            >(c"St19__cpp2rust_callableIZ4mainE3$_0iJiEE"),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(
                     __this,
@@ -1016,7 +988,7 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_int__ptr__int___int__int_>(
-                "std___cpp2rust_callable_int__ptr__int___int__int_",
+                c"St19__cpp2rust_callableIPFiiEiJiEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(
@@ -1228,7 +1200,7 @@ impl std___cpp2rust_callable_Add__int__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_Add__int__int_>(
-                "std___cpp2rust_callable_Add__int__int_",
+                c"St19__cpp2rust_callableI3AddiJiEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(__this, std___cpp2rust_callable_Add__int__int_, __base)
@@ -1418,9 +1390,7 @@ impl std___cpp2rust_callable__lambda_at_std_function_cpp_28_42___int__int_ {
         std___cpp2rust_callable_base_int__int__VTable {
             __type: TypeInfo::of::<
                 std___cpp2rust_callable__lambda_at_std_function_cpp_28_42___int__int_,
-            >(
-                "std___cpp2rust_callable__lambda_at_std_function_cpp_28_42___int__int_"
-            ),
+            >(c"St19__cpp2rust_callableIZ4mainE3$_0iJiEE"),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(
                     __this,
@@ -1601,7 +1571,7 @@ pub struct std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__con
     pub __base: std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
     f_: FnPtr<fn(LvalueRef<Const<Vec<libc::c_char>>>)>,
 }
-impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { const __VTABLE_0: std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable = std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>("std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ), std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ), std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ )), ) },}; pub unsafe fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>, __a0: LvalueRef<Const<Vec<libc::c_char> >>,) { std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::call_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ), __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ )), __a0,) } pub unsafe fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>>, )  -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ { std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ), __base) as *const std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ )), ) } }
+impl std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { const __VTABLE_0: std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable = std___cpp2rust_callable_base_void__const_std_basic_string_char__ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>(c"St19__cpp2rust_callableIZ4mainE3$_0vJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ), std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ), std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ )), ) },}; pub unsafe fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>, __a0: LvalueRef<Const<Vec<libc::c_char> >>,) { std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::call_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ), __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ )), __a0,) } pub unsafe fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_>>, )  -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ { std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ), __base) as *const std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ )), ) } }
 impl Upcast<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_> for std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { unsafe fn upcast(__p: *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) -> *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ) } }
 impl Downcast<std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_> for std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ { unsafe fn downcast(__p: *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ) -> *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_  { (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_, __base) as *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) } }
 impl Polymorphic for std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ { unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_callable__lambda_at_std_function_cpp_35_10___void__const_std_basic_string_char__ref_ ) -> *mut __D { if __p.is_null() { return ::std::ptr::null_mut(); } let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ ); let __f = (*__p).__vptr.get().__cast; __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D } }

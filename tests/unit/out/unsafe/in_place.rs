@@ -11,6 +11,69 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_type_info {
+    name_: *const libc::c_char,
+}
+impl std_type_info {
+    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
+        (&raw mut (*this).name_).write(name);
+    }
+    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const std_type_info);
+        return (*this).name_;
+    }
+    pub unsafe fn before(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+    }
+    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const std_type_info);
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: *const libc::c_char = (*this).name_;
+            'loop_: while (((*c) as i32) != (0)) {
+                'for_body: {
+                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+    }
+    unsafe fn __compare(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> i32 {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        let mut a: *const libc::c_char = (*this).name_;
+        let mut b: *const libc::c_char = (*other).name_;
+        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___any_construct {
     __empty: u8,
@@ -26,10 +89,11 @@ pub struct std___any_value_VTable {
     pub __cast: unsafe fn(*mut std___any_value, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___any_value),
     pub clone: unsafe fn(LvalueRef<Const<std___any_value>>) -> *mut std___any_value,
+    pub type_: unsafe fn(LvalueRef<Const<std___any_value>>) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___any_value {
     const __VTABLE_0: std___any_value_VTable = std___any_value_VTable {
-        __type: TypeInfo::of::<std___any_value>("std___any_value"),
+        __type: TypeInfo::of::<std___any_value>(c"St11__any_value"),
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -42,12 +106,22 @@ impl std___any_value {
         },
         __delete: |_| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
+        type_: |__this| pure_virtual_call(),
     };
     pub unsafe fn clone_virtual(this: LvalueRef<Const<std___any_value>>) -> *mut std___any_value {
         let __f = (*(this.as_ptr() as *const std___any_value))
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___any_value>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___any_value))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -125,7 +199,7 @@ pub struct std___any_holder_P_ {
 }
 impl std___any_holder_P_ {
     const __VTABLE_0: std___any_value_VTable = std___any_value_VTable {
-        __type: TypeInfo::of::<std___any_holder_P_>("std___any_holder_P_"),
+        __type: TypeInfo::of::<std___any_holder_P_>(c"St12__any_holderI1PE"),
         __cast: |__this, __type| unsafe {
             let __p =
                 (derived_ptr!(__this, std___any_holder_P_, __base) as *mut std___any_holder_P_);
@@ -155,11 +229,28 @@ impl std___any_holder_P_ {
                 ) as *const std___any_holder_P_),
             ))
         },
+        type_: |__this| unsafe {
+            std___any_holder_P_::type_(LvalueRef::bind(
+                (derived_ptr!(
+                    (__this.as_ptr() as *const std___any_value),
+                    std___any_holder_P_,
+                    __base
+                ) as *const std___any_holder_P_),
+            ))
+        },
     };
     pub unsafe fn clone_virtual(
         this: LvalueRef<Const<std___any_holder_P_>>,
     ) -> *mut std___any_value {
         std___any_value::clone_virtual(LvalueRef::bind(
+            (base_ptr!((this.as_ptr() as *const std___any_holder_P_), __base)
+                as *const std___any_value),
+        ))
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___any_holder_P_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___any_value::type__virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std___any_holder_P_), __base)
                 as *const std___any_value),
         ))
@@ -208,6 +299,12 @@ impl std___any_holder_P_ {
             },
             __base
         ) as *mut std___any_value);
+    }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___any_holder_P_);
+        return LvalueRef::bind(
+            ((type_info_of_0(c"1P".as_ptr())).as_ptr() as *const std_type_info),
+        );
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___any_holder_P_>>) {
         let _a0 = (_a0.as_ptr() as *const std___any_holder_P_);
@@ -302,7 +399,18 @@ impl std_any {
         let this = (this.as_ptr() as *const std_any);
         return !(((*this).value_).is_null());
     }
-    pub unsafe fn __get_16_struct_P(this: LvalueRef<Const<Self>>) -> *mut P {
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std_any);
+        return LvalueRef::bind(if ((*this).value_).is_null() {
+            ((type_info_of_0(c"v".as_ptr())).as_ptr() as *const std_type_info)
+        } else {
+            ((std___any_value::type__virtual(LvalueRef::bind(
+                &raw const (*((*this).value_).cast_const()),
+            )))
+            .as_ptr() as *const std_type_info)
+        });
+    }
+    pub unsafe fn __get_17_struct_P(this: LvalueRef<Const<Self>>) -> *mut P {
         let this = (this.as_ptr() as *const std_any);
         let mut holder: *mut std___any_holder_P_ = {
             let __p = (*this).value_;
@@ -358,7 +466,7 @@ impl Default for std_any {
         }
     }
 }
-pub unsafe fn make_any_0(__return: *mut std_any, args_0: RvalueRef<i32>, args_1: RvalueRef<i32>) {
+pub unsafe fn make_any_1(__return: *mut std_any, args_0: RvalueRef<i32>, args_1: RvalueRef<i32>) {
     let args_0 = (args_0.as_ptr() as *mut i32);
     let args_1 = (args_1.as_ptr() as *mut i32);
     std_any::constructor_5_1(
@@ -369,16 +477,16 @@ pub unsafe fn make_any_0(__return: *mut std_any, args_0: RvalueRef<i32>, args_1:
     );
     return;
 }
-pub unsafe fn any_cast_1(mut any: *mut std_any) -> *mut P {
+pub unsafe fn any_cast_2(mut any: *mut std_any) -> *mut P {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
-        std_any::__get_16_struct_P(LvalueRef::bind(&raw const (*(any).cast_const())))
+        std_any::__get_17_struct_P(LvalueRef::bind(&raw const (*(any).cast_const())))
     };
 }
-pub unsafe fn any_cast_2(any: LvalueRef<std_any>) -> LvalueRef<P> {
+pub unsafe fn any_cast_3(any: LvalueRef<std_any>) -> LvalueRef<P> {
     let any = (any.as_ptr() as *mut std_any);
-    let mut value: *mut P = any_cast_1((any));
+    let mut value: *mut P = any_cast_2((any));
     if (value).is_null() {
         std::process::abort();
     }
@@ -448,8 +556,8 @@ impl std_variant_int__P_ {
         let args_1 = (args_1.as_ptr() as *mut i32);
         let args_2 = (args_2.as_ptr() as *mut i32);
         (&raw mut (*this).__all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
-        (&raw mut (*this).index_).write(__cpp2rust_index_among_3());
-        (*((__cpp2rust_alternative_4(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+        (&raw mut (*this).index_).write(__cpp2rust_index_among_4());
+        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
             as *mut *mut P)) = {
             let __p: *mut P = Box::leak(Box::new(<P>::zero_init()));
             P::constructor_1(__p, (*args_1), (*args_2));
@@ -468,7 +576,7 @@ impl std_variant_int__P_ {
         let args_2 = (args_2.as_ptr() as *mut i32);
         (&raw mut (*this).__all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
         (&raw mut (*this).index_).write((1_u64 as usize));
-        (*((__cpp2rust_alternative_4(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
             as *mut *mut P)) = {
             let __p: *mut P = Box::leak(Box::new(<P>::zero_init()));
             P::constructor_1(__p, (*args_1), (*args_2));
@@ -494,13 +602,13 @@ impl std_variant_int__P_ {
         {
             if (((*this).index_) == (0_u64 as usize)) {
                 {
-                    let __p = (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all)))
+                    let __p = (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all)))
                         .as_ptr() as *mut *mut i32));
                     if !__p.is_null() {
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
-                (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all))).as_ptr()
                     as *mut *mut i32)) = std::ptr::null_mut();
             } else {
                 std_variant_int__P_::__destroy_16_1(LvalueRef::bind(this));
@@ -513,13 +621,13 @@ impl std_variant_int__P_ {
             if (((*this).index_) == (1_u64 as usize)) {
                 {
                     let __p =
-                        (*((__cpp2rust_alternative_4(LvalueRef::bind(&mut (*this).__all.__base)))
+                        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base)))
                             .as_ptr() as *mut *mut P));
                     if !__p.is_null() {
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
-                (*((__cpp2rust_alternative_4(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+                (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
                     as *mut *mut P)) = std::ptr::null_mut();
             } else {
                 std_variant_int__P_::__destroy_16_2(LvalueRef::bind(this));
@@ -537,18 +645,18 @@ impl Destructible for std_variant_int__P_ {
         std_variant_int__P_::__destroy_16_0(LvalueRef::bind(this));
     }
 }
-pub static mut __cpp2rust_count_6: std::cell::LazyCell<usize> =
+pub static mut __cpp2rust_count_7: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe {
         ((false as usize) as usize)
             .wrapping_add((((true as usize) as usize).wrapping_add(0_usize) as usize))
     });
-pub unsafe fn __cpp2rust_index_among_3() -> usize {
+pub unsafe fn __cpp2rust_index_among_4() -> usize {
     {
-        return (1_usize).wrapping_add((__cpp2rust_index_among_7() as usize));
+        return (1_usize).wrapping_add((__cpp2rust_index_among_8() as usize));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_index_among_7() -> usize {
+pub unsafe fn __cpp2rust_index_among_8() -> usize {
     {
         return 0_usize;
     }
@@ -655,13 +763,13 @@ impl Default for std___cpp2rust_alternatives_1__P_ {
 pub struct std___cpp2rust_alternatives_2_ {
     __empty: u8,
 }
-pub unsafe fn __cpp2rust_alternative_4(
+pub unsafe fn __cpp2rust_alternative_5(
     all: LvalueRef<std___cpp2rust_alternatives_1__P_>,
 ) -> LvalueRef<*mut P> {
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_1__P_);
     return LvalueRef::bind(&mut (*all).value);
 }
-pub unsafe fn __cpp2rust_alternative_5(
+pub unsafe fn __cpp2rust_alternative_6(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__P_>,
 ) -> LvalueRef<*mut i32> {
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_0__int__P_);
@@ -669,19 +777,19 @@ pub unsafe fn __cpp2rust_alternative_5(
 }
 impl std_variant_int__P_ {}
 impl std_variant_int__P_ {}
-pub unsafe fn get_8(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_9(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
     if ((std_variant_int__P_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize)) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        &mut (*(*((__cpp2rust_alternative_4(LvalueRef::bind(&mut (*v).__all.__base))).as_ptr()
+        &mut (*(*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*v).__all.__base))).as_ptr()
             as *mut *mut P))),
     );
 }
-pub unsafe fn get_9(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_10(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
-    return LvalueRef::bind(((get_8(LvalueRef::bind(v))).as_ptr() as *mut P));
+    return LvalueRef::bind(((get_9(LvalueRef::bind(v))).as_ptr() as *mut P));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -751,7 +859,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_8 = 9);
             temporary!(__tmp_9 = 10);
-            make_any_0(
+            make_any_1(
                 b,
                 RvalueRef::bind(&mut __tmp_8),
                 RvalueRef::bind(&mut __tmp_9),
@@ -761,13 +869,54 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
         ((*std_optional_P_::operator_arrow_17(LvalueRef::bind(&raw mut o))).x),
-        ((*((get_9(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
-        ((*((get_8(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
-        ((*((any_cast_2(LvalueRef::bind(&mut a))).as_ptr() as *mut P)).y),
-        ((*any_cast_1((&mut b as *mut std_any))).x),
+        ((*((get_10(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
+        ((*((get_9(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
+        ((*((any_cast_3(LvalueRef::bind(&mut a))).as_ptr() as *mut P)).y),
+        ((*any_cast_2((&mut b as *mut std_any))).x),
     );
     0
 }
+pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+    if (name).is_null() {
+        std::process::abort();
+    }
+    {
+        let mut node: *mut Node_11 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
+        'loop_: while !((node).is_null()) {
+            'for_body: {
+                if ((libc::strcmp(
+                    (std_type_info::name(LvalueRef::bind(&raw const (*node).info))),
+                    (name),
+                )) == (0))
+                {
+                    return LvalueRef::bind(&(*node).info);
+                }
+            }
+            node = (*node).next;
+        }
+    }
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
+        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
+        {
+            std_type_info::constructor_1(&raw mut (*__p).info, name);
+            (&raw mut (*__p).next)
+                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)));
+        };
+        __p
+    };
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct Node_11 {
+    pub info: std_type_info,
+    pub next: *mut Node_11,
+}
+static mut first_12: std::cell::LazyCell<*mut Node_11> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_optional_P_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_optional_P_::copy_assign is never defined")
@@ -789,5 +938,5 @@ impl MoveAssignable for std_variant_int__P_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_6);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_7);
 }

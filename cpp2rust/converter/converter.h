@@ -465,6 +465,8 @@ public:
 
   bool VisitCXXThrowExpr(clang::CXXThrowExpr *expr);
 
+  bool VisitCXXTypeidExpr(clang::CXXTypeidExpr *expr);
+
   // A return statement, of the function from the body of a try block.
   void ConvertReturn(llvm::function_ref<void()> value);
 
@@ -477,6 +479,8 @@ public:
   virtual std::string ReadThrownPointer();
   virtual std::string ConvertThrownPointer(clang::QualType type,
                                            const std::string &value);
+
+  virtual const char *GetTypeNameFunction() const { return "name_unsafe"; }
 
   virtual const char *GetThrowFunction() const { return "throw_unsafe"; }
 

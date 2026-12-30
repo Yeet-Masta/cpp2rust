@@ -122,3 +122,7 @@ fn f28() {
 fn f29() {
     std::process::abort()
 }
+
+fn f40(a0: &ExceptionPtr, a1: &ExceptionPtr) -> bool {
+    *a0 != *a1
+}

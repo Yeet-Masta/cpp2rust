@@ -233,6 +233,9 @@ private:
       }
       return AddType(desugared);
     }
+    if (type->isNullPtrType()) {
+      return AddKey("std/nullptr_t");
+    }
     if (type->isBuiltinType() || type->isUndeducedType()) {
       return;
     }
@@ -1400,15 +1403,46 @@ private:
     clang::TemplateArgumentListInfo template_args(loc, loc);
     template_args.addArgument(sema_.getTrivialTemplateArgumentLoc(
         cast->getTypeAsWritten(), clang::QualType(), loc));
-    clang::LookupResult result(sema_, &ctx_.Idents.get(kName), loc,
+    return CallLibrary(kName, &template_args, cast->getSubExpr(), loc);
+  }
+
+  // A typeid, whose operand is translated to the name of a type.
+  clang::Expr *RedirectTypeid(clang::CXXTypeidExpr *expr) {
+    constexpr const char *kName = "type_info_of";
+    auto pointer = ctx_.getPointerType(ctx_.CharTy.withConst());
+    if (ctx_.hasSameType(expr->getType(), pointer) || !IsLoaded(kName)) {
+      return nullptr;
+    }
+    clang::Expr *name = nullptr;
+    if (!expr->isTypeOperand() && expr->isPotentiallyEvaluated()) {
+      name = new (ctx_) clang::CXXTypeidExpr(pointer, expr->getExprOperand(),
+                                             expr->getSourceRange());
+      name->setValueKind(clang::VK_PRValue);
+    } else {
+      auto type = expr->isTypeOperand() ? expr->getTypeOperand(ctx_)
+                                        : expr->getExprOperand()->getType();
+      auto text = GetExceptionTypeName(ctx_, type);
+      name = clang::StringLiteral::Create(
+          ctx_, text, clang::StringLiteralKind::Ordinary, /*Pascal=*/false,
+          ctx_.getStringLiteralArrayType(ctx_.CharTy, text.size()),
+          expr->getExprLoc());
+    }
+    return CallLibrary(kName, /*template_args=*/nullptr, name,
+                       expr->getExprLoc());
+  }
+
+  // A call of a function of the library that is loaded.
+  clang::Expr *CallLibrary(const char *name,
+                           clang::TemplateArgumentListInfo *template_args,
+                           clang::Expr *arg, clang::SourceLocation loc) {
+    clang::LookupResult result(sema_, &ctx_.Idents.get(name), loc,
                                clang::Sema::LookupOrdinaryName);
-    for (auto *found : library_->lookup(&ctx_.Idents.get(kName))) {
+    for (auto *found : library_->lookup(&ctx_.Idents.get(name))) {
       result.addDecl(found);
     }
     result.resolveKind();
     auto ref = sema_.BuildTemplateIdExpr(clang::CXXScopeSpec(), loc, result,
-                                         /*RequiresADL=*/false, &template_args);
-    clang::Expr *arg = cast->getSubExpr();
+                                         /*RequiresADL=*/false, template_args);
     auto call = sema_.BuildCallExpr(/*S=*/nullptr, ref.get(), loc, arg, loc);
     if (call.isInvalid()) {
       return nullptr;
@@ -1423,6 +1457,9 @@ private:
     }
     if (auto *cast = llvm::dyn_cast<clang::CXXDynamicCastExpr>(expr)) {
       return RedirectDynamicCast(cast);
+    }
+    if (auto *type_id = llvm::dyn_cast<clang::CXXTypeidExpr>(expr)) {
+      return RedirectTypeid(type_id);
     }
     const clang::FunctionDecl *callee = nullptr;
     const clang::CXXRecordDecl *record = nullptr;

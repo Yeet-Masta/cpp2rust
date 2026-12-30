@@ -388,7 +388,7 @@ impl std___cpp2rust_callable_base_void__P_ptr__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__P_ptr__int__VTable =
         std___cpp2rust_callable_base_void__P_ptr__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_base_void__P_ptr__int_>(
-                "std___cpp2rust_callable_base_void__P_ptr__int_",
+                c"St24__cpp2rust_callable_baseIvJP1PiEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = __this;
@@ -496,7 +496,7 @@ impl std___cpp2rust_callable_base_void__P_ref__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__P_ref__int__VTable =
         std___cpp2rust_callable_base_void__P_ref__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_base_void__P_ref__int_>(
-                "std___cpp2rust_callable_base_void__P_ref__int_",
+                c"St24__cpp2rust_callable_baseIvJR1PiEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = __this;
@@ -596,7 +596,7 @@ impl std___cpp2rust_callable_void__P_ptr__int___void__P_ptr__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__P_ptr__int__VTable =
         std___cpp2rust_callable_base_void__P_ptr__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_void__P_ptr__int___void__P_ptr__int_>(
-                "std___cpp2rust_callable_void__P_ptr__int___void__P_ptr__int_",
+                c"St19__cpp2rust_callableIM1PFviEvJPS0_iEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(
@@ -836,7 +836,7 @@ impl std___cpp2rust_callable_void__P_ptr__int___void__P_ref__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__P_ref__int__VTable =
         std___cpp2rust_callable_base_void__P_ref__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_void__P_ptr__int___void__P_ref__int_>(
-                "std___cpp2rust_callable_void__P_ptr__int___void__P_ref__int_",
+                c"St19__cpp2rust_callableIM1PFviEvJRS0_iEE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(

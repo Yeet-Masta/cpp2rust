@@ -23,7 +23,7 @@ pub struct DeclaresVirtual_VTable {
 }
 impl DeclaresVirtual {
     const __VTABLE_0: DeclaresVirtual_VTable = DeclaresVirtual_VTable {
-        __type: TypeInfo::of::<DeclaresVirtual>("DeclaresVirtual"),
+        __type: TypeInfo::of::<DeclaresVirtual>(c"15DeclaresVirtual"),
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {

@@ -158,7 +158,7 @@ pub struct Obs_VTable {
 }
 impl Obs {
     const __VTABLE_0: Obs_VTable = Obs_VTable {
-        __type: TypeInfo::of::<Obs>("Obs"),
+        __type: TypeInfo::of::<Obs>(c"3Obs"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -284,7 +284,7 @@ pub struct P {
 }
 impl P {
     const __VTABLE_0: Obs_VTable = Obs_VTable {
-        __type: TypeInfo::of::<P>("P"),
+        __type: TypeInfo::of::<P>(c"1P"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<P>(offset_of_field!(P, __base));
             if __type == ::std::any::TypeId::of::<()>() {

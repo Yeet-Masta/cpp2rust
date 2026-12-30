@@ -206,7 +206,7 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
             __type: TypeInfo::of::<
                 p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
             >(
-                "p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual"
+                c"N54p2_pointer_to_virtual_member_function_bytes_round_trip15DeclaresVirtualE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = __this;
@@ -304,7 +304,7 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
             __type: TypeInfo::of::<
                 p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual,
             >(
-                "p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual"
+                c"N54p2_pointer_to_virtual_member_function_bytes_round_trip16OverridesVirtualE",
             ),
             __cast: |__this, __type| unsafe {
                 let __p = (derived_ptr!(__this, p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual, __base) as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual );

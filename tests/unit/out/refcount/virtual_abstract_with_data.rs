@@ -24,7 +24,7 @@ pub struct S_VTable {
 }
 impl S {
     const __VTABLE_0: S_VTable = S_VTable {
-        __type: TypeInfo::of::<S>("S"),
+        __type: TypeInfo::of::<S>(c"1S"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -101,7 +101,7 @@ pub struct Q {
 }
 impl Q {
     const __VTABLE_0: S_VTable = S_VTable {
-        __type: TypeInfo::of::<Q>("Q"),
+        __type: TypeInfo::of::<Q>(c"1Q"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Q>(offset_of_field!(Q, __base));
             if __type == ::std::any::TypeId::of::<()>() {

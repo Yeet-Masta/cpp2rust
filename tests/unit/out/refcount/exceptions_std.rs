@@ -25,7 +25,7 @@ pub struct std_exception_VTable {
 }
 impl std_exception {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_exception>("std_exception"),
+        __type: TypeInfo::of::<std_exception>(c"St9exception"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -120,7 +120,7 @@ pub struct std_bad_function_call {
 }
 impl std_bad_function_call {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_bad_function_call>("std_bad_function_call"),
+        __type: TypeInfo::of::<std_bad_function_call>(c"St17bad_function_call"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<std_bad_function_call>(offset_of_field!(
                 std_bad_function_call,
@@ -321,7 +321,7 @@ impl std___cpp2rust_callable_base_void__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__int__VTable =
         std___cpp2rust_callable_base_void__int__VTable {
             __type: TypeInfo::of::<std___cpp2rust_callable_base_void__int_>(
-                "std___cpp2rust_callable_base_void__int_",
+                c"St24__cpp2rust_callable_baseIvJiEE",
             ),
             __cast: |__this, __type| {
                 let __p = __this;
@@ -413,9 +413,7 @@ impl std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
         std___cpp2rust_callable_base_void__int__VTable {
             __type: TypeInfo::of::<
                 std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_,
-            >(
-                "std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_"
-            ),
+            >(c"St19__cpp2rust_callableIZ4mainE3$_0vJiEE"),
             __cast: |__this, __type| {
                 let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_>(offset_of_field!(std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_, __base));
                 if __type == ::std::any::TypeId::of::<()>() {
@@ -607,7 +605,7 @@ pub struct std_logic_error {
 }
 impl std_logic_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_logic_error>("std_logic_error"),
+        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
         __cast: |__this, __type| {
             let __p =
                 (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
@@ -775,7 +773,7 @@ pub struct std_invalid_argument {
 }
 impl std_invalid_argument {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_invalid_argument>("std_invalid_argument"),
+        __type: TypeInfo::of::<std_invalid_argument>(c"St16invalid_argument"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
@@ -933,7 +931,7 @@ pub struct std_out_of_range {
 }
 impl std_out_of_range {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_out_of_range>("std_out_of_range"),
+        __type: TypeInfo::of::<std_out_of_range>(c"St12out_of_range"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
@@ -1088,7 +1086,7 @@ pub struct std_runtime_error {
 }
 impl std_runtime_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_runtime_error>("std_runtime_error"),
+        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
@@ -1256,7 +1254,7 @@ pub struct std_range_error {
 }
 impl std_range_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_range_error>("std_range_error"),
+        __type: TypeInfo::of::<std_range_error>(c"St11range_error"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
@@ -1408,7 +1406,7 @@ pub struct std_overflow_error {
 }
 impl std_overflow_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_overflow_error>("std_overflow_error"),
+        __type: TypeInfo::of::<std_overflow_error>(c"St14overflow_error"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
@@ -1699,7 +1697,7 @@ pub struct MyError {
 }
 impl MyError {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<MyError>("MyError"),
+        __type: TypeInfo::of::<MyError>(c"7MyError"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))

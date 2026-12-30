@@ -22,7 +22,7 @@ pub struct Shape_VTable {
 }
 impl Shape {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Shape>("Shape"),
+        __type: TypeInfo::of::<Shape>(c"5Shape"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -115,7 +115,7 @@ pub struct Square {
 }
 impl Square {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Square>("Square"),
+        __type: TypeInfo::of::<Square>(c"6Square"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Square>(offset_of_field!(Square, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -221,7 +221,7 @@ pub struct Circle {
 }
 impl Circle {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Circle>("Circle"),
+        __type: TypeInfo::of::<Circle>(c"6Circle"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Circle>(offset_of_field!(Circle, __base));
             if __type == ::std::any::TypeId::of::<()>() {

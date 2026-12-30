@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::constructor::impl_trivial_copy_move;
+use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
@@ -14,9 +16,32 @@ pub trait BoolConstant {
     fn conditional<X, Y>(x: impl FnOnce() -> X, y: impl FnOnce() -> Y) -> Self::Conditional<X, Y>;
 }
 
+#[derive(Clone, Copy, Default)]
 pub struct TrueType;
 
+#[derive(Clone, Copy, Default)]
 pub struct FalseType;
+
+macro_rules! impl_empty_class {
+    ($($ty:ty),*) => {$(
+        impl ByteRepr for $ty {}
+
+        impl ZeroInitialization for $ty {
+            fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+
+        impl ZeroInitializationUnsafe for $ty {
+            unsafe fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+    )*};
+}
+
+impl_empty_class!(TrueType, FalseType);
+impl_trivial_copy_move!(TrueType, FalseType);
 
 impl BoolConstant for TrueType {
     type Negation = FalseType;

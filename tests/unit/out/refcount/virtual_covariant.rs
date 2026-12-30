@@ -24,7 +24,7 @@ pub struct Node_VTable {
 }
 impl Node {
     const __VTABLE_0: Node_VTable = Node_VTable {
-        __type: TypeInfo::of::<Node>("Node"),
+        __type: TypeInfo::of::<Node>(c"4Node"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -124,7 +124,7 @@ pub struct Num {
 }
 impl Num {
     const __VTABLE_0: Node_VTable = Node_VTable {
-        __type: TypeInfo::of::<Num>("Num"),
+        __type: TypeInfo::of::<Num>(c"3Num"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Num>(offset_of_field!(Num, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -258,7 +258,7 @@ pub struct Bin {
 }
 impl Bin {
     const __VTABLE_0: Node_VTable = Node_VTable {
-        __type: TypeInfo::of::<Bin>("Bin"),
+        __type: TypeInfo::of::<Bin>(c"3Bin"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Bin>(offset_of_field!(Bin, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -513,7 +513,7 @@ pub struct Handler_int__VTable {
 }
 impl Handler_int_ {
     const __VTABLE_0: Handler_int__VTable = Handler_int__VTable {
-        __type: TypeInfo::of::<Handler_int_>("Handler_int_"),
+        __type: TypeInfo::of::<Handler_int_>(c"7HandlerIiE"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -597,7 +597,7 @@ impl Handler_std_basic_string_char__ {
     const __VTABLE_0: Handler_std_basic_string_char___VTable =
         Handler_std_basic_string_char___VTable {
             __type: TypeInfo::of::<Handler_std_basic_string_char__>(
-                "Handler_std_basic_string_char__",
+                c"7HandlerINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE",
             ),
             __cast: |__this, __type| {
                 let __p = __this;
@@ -684,7 +684,7 @@ pub struct Dbl {
 }
 impl Dbl {
     const __VTABLE_0: Handler_int__VTable = Handler_int__VTable {
-        __type: TypeInfo::of::<Dbl>("Dbl"),
+        __type: TypeInfo::of::<Dbl>(c"3Dbl"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Dbl>(offset_of_field!(Dbl, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -789,7 +789,7 @@ pub struct Cat {
 impl Cat {
     const __VTABLE_0: Handler_std_basic_string_char___VTable =
         Handler_std_basic_string_char___VTable {
-            __type: TypeInfo::of::<Cat>("Cat"),
+            __type: TypeInfo::of::<Cat>(c"3Cat"),
             __cast: |__this, __type| {
                 let __p = (__this).derived_ptr::<Cat>(offset_of_field!(Cat, __base));
                 if __type == ::std::any::TypeId::of::<()>() {
@@ -912,7 +912,7 @@ pub struct Cmp_VTable {
 }
 impl Cmp {
     const __VTABLE_0: Cmp_VTable = Cmp_VTable {
-        __type: TypeInfo::of::<Cmp>("Cmp"),
+        __type: TypeInfo::of::<Cmp>(c"3Cmp"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -991,7 +991,7 @@ pub struct Rev {
 }
 impl Rev {
     const __VTABLE_0: Cmp_VTable = Cmp_VTable {
-        __type: TypeInfo::of::<Rev>("Rev"),
+        __type: TypeInfo::of::<Rev>(c"3Rev"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Rev>(offset_of_field!(Rev, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -1110,7 +1110,7 @@ pub struct Acc_VTable {
 }
 impl Acc {
     const __VTABLE_0: Acc_VTable = Acc_VTable {
-        __type: TypeInfo::of::<Acc>("Acc"),
+        __type: TypeInfo::of::<Acc>(c"3Acc"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -1211,7 +1211,7 @@ pub struct Sav {
 }
 impl Sav {
     const __VTABLE_0: Acc_VTable = Acc_VTable {
-        __type: TypeInfo::of::<Sav>("Sav"),
+        __type: TypeInfo::of::<Sav>(c"3Sav"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Sav>(offset_of_field!(Sav, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -1340,7 +1340,7 @@ pub struct Log_VTable {
 }
 impl Log {
     const __VTABLE_0: Log_VTable = Log_VTable {
-        __type: TypeInfo::of::<Log>("Log"),
+        __type: TypeInfo::of::<Log>(c"3Log"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -1422,7 +1422,7 @@ pub struct Log2 {
 }
 impl Log2 {
     const __VTABLE_0: Log_VTable = Log_VTable {
-        __type: TypeInfo::of::<Log2>("Log2"),
+        __type: TypeInfo::of::<Log2>(c"4Log2"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Log2>(offset_of_field!(Log2, __base));
             if __type == ::std::any::TypeId::of::<()>() {

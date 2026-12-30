@@ -5,11 +5,12 @@
 // translated to.
 
 use std::any::TypeId;
+use std::ffi::CStr;
 
 use crate::{
     ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, Destructible, DestructibleUnsafe,
-    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, RvalueRef, RvalueRefUnsafe,
-    TriviallyDestructible, TriviallyDestructibleUnsafe, ZeroInitialization,
+    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef,
+    RvalueRefUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe, ZeroInitialization,
     ZeroInitializationUnsafe,
 };
 
@@ -120,23 +121,28 @@ impl<T> MoveAssignableUnsafe for VPtr<T> {
     }
 }
 
-// The C++ std::type_info.
+// The type of an object with virtual methods, whose name is that of its
+// std::type_info.
 #[derive(Clone, Copy, Debug)]
 pub struct TypeInfo {
     id: TypeId,
-    name: &'static str,
+    name: &'static CStr,
 }
 
 impl TypeInfo {
-    pub const fn of<T: 'static>(name: &'static str) -> Self {
+    pub const fn of<T: 'static>(name: &'static CStr) -> Self {
         TypeInfo {
             id: TypeId::of::<T>(),
             name,
         }
     }
 
-    pub fn name(&self) -> &'static str {
-        self.name
+    pub fn name(&self) -> Ptr<i8> {
+        Ptr::<i8>::from_string_literal(self.name.to_bytes())
+    }
+
+    pub fn name_unsafe(&self) -> *const libc::c_char {
+        self.name.as_ptr()
     }
 }
 
@@ -179,7 +185,7 @@ mod tests {
 
     #[test]
     fn type_info_compares_types() {
-        assert_eq!(TypeInfo::of::<i32>("int"), TypeInfo::of::<i32>("i32"));
-        assert_ne!(TypeInfo::of::<i32>("int"), TypeInfo::of::<u32>("int"));
+        assert_eq!(TypeInfo::of::<i32>(c"int"), TypeInfo::of::<i32>(c"i32"));
+        assert_ne!(TypeInfo::of::<i32>(c"int"), TypeInfo::of::<u32>(c"int"));
     }
 }

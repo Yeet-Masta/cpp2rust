@@ -30,6 +30,7 @@ struct __any_construct {};
 struct __any_value {
   virtual ~__any_value() {}
   virtual __any_value *clone() const = 0;
+  virtual const type_info &type() const noexcept = 0;
 };
 template <class T> struct __any_holder : __any_value {
   template <class... Args>
@@ -38,6 +39,7 @@ template <class T> struct __any_holder : __any_value {
   __any_value *clone() const override {
     return new __any_holder(__any_construct(), value);
   }
+  const type_info &type() const noexcept override { return typeid(T); }
   T value;
 };
 template <class T> struct __is_in_place : false_type {};
@@ -117,6 +119,9 @@ public:
     other.value_ = value;
   }
   bool has_value() const noexcept { return value_ != nullptr; }
+  const type_info &type() const noexcept {
+    return value_ == nullptr ? typeid(void) : value_->type();
+  }
 
   template <class T> T *__get() const noexcept {
     __any_holder<T> *holder = dynamic_cast<__any_holder<T> *>(value_);

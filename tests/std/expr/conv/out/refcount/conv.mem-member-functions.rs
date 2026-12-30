@@ -29,7 +29,7 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
     const __VTABLE_0: p1_null_distinct_from_member_function_HasVirtualAndNonVirtual_VTable =
         p1_null_distinct_from_member_function_HasVirtualAndNonVirtual_VTable {
             __type: TypeInfo::of::<p1_null_distinct_from_member_function_HasVirtualAndNonVirtual>(
-                "p1_null_distinct_from_member_function_HasVirtualAndNonVirtual",
+                c"N37p1_null_distinct_from_member_function23HasVirtualAndNonVirtualE",
             ),
             __cast: |__this, __type| {
                 let __p = __this;

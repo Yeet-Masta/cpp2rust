@@ -27,7 +27,7 @@ pub struct Shape_VTable {
 }
 impl Shape {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Shape>("Shape"),
+        __type: TypeInfo::of::<Shape>(c"5Shape"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -126,7 +126,7 @@ pub struct Sq {
 }
 impl Sq {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Sq>("Sq"),
+        __type: TypeInfo::of::<Sq>(c"2Sq"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Sq>(offset_of_field!(Sq, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -262,7 +262,7 @@ pub struct Cube {
 }
 impl Cube {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Cube>("Cube"),
+        __type: TypeInfo::of::<Cube>(c"4Cube"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<Sq>(offset_of_field!(Sq, __base))
@@ -446,7 +446,7 @@ pub struct Printer_VTable {
 }
 impl Printer {
     const __VTABLE_0: Printer_VTable = Printer_VTable {
-        __type: TypeInfo::of::<Printer>("Printer"),
+        __type: TypeInfo::of::<Printer>(c"7Printer"),
         __cast: |__this, __type| {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
@@ -521,7 +521,7 @@ pub struct Both {
 }
 impl Both {
     const __VTABLE_0: Printer_VTable = Printer_VTable {
-        __type: TypeInfo::of::<Both>("Both"),
+        __type: TypeInfo::of::<Both>(c"4Both"),
         __cast: |__this, __type| {
             let __p = (__this).derived_ptr::<Both>(offset_of_field!(Both, __base));
             if __type == ::std::any::TypeId::of::<()>() {
@@ -564,7 +564,7 @@ impl Both {
         },
     };
     const __VTABLE_1: Shape_VTable = Shape_VTable {
-        __type: TypeInfo::of::<Both>("Both"),
+        __type: TypeInfo::of::<Both>(c"4Both"),
         __cast: |__this, __type| {
             let __p = (__this)
                 .derived_ptr::<Sq>(offset_of_field!(Sq, __base))
