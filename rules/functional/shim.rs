@@ -37,13 +37,13 @@ impl StringHash {
 
         let chars = string.chars();
         let mut hash = 0xc70f6907 ^ (chars.len() as u64).wrapping_mul(MUL);
-        let mut words = chars.chunks_exact(8);
-        for chunk in &mut words {
+        let (words, rest) = chars.as_chunks::<8>();
+        for chunk in words {
             hash ^= mix(word(chunk).wrapping_mul(MUL)).wrapping_mul(MUL);
             hash = hash.wrapping_mul(MUL);
         }
-        if !words.remainder().is_empty() {
-            hash ^= word(words.remainder());
+        if !rest.is_empty() {
+            hash ^= word(rest);
             hash = hash.wrapping_mul(MUL);
         }
         mix(mix(hash).wrapping_mul(MUL)) as usize

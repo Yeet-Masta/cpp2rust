@@ -175,8 +175,8 @@ fn main_0() -> i32 {
                 });
                 printf!(
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
-                    (*a.borrow()),
-                    (*b.borrow()),
+                    { (*a.borrow()) },
+                    { (*b.borrow()) },
                     (({ (*v.borrow()).element((2_usize)) }).read()),
                     (({ (*inserted.upgrade().deref()).element((2_usize)) }).read())
                 );

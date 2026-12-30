@@ -1247,7 +1247,16 @@ ConverterRefCount::ConvertCallExpr(clang::CallExpr *expr) {
     StrCat('b' + GetEscapedStringLiteral(expr->getArg(is_fprintf)));
     for (unsigned i = is_fprintf + 1, e = expr->getNumArgs(); i < e; ++i) {
       StrCat(token::kComma);
-      ConvertVariadicArg(expr->getArg(i));
+      auto *arg = expr->getArg(i);
+      // The borrows of an argument end before the next ones modify objects.
+      auto next = llvm::drop_begin(expr->arguments(), i + 1);
+      if (llvm::any_of(next, [&](const clang::Expr *other) {
+            return MayHaveSideEffects(ctx_, other);
+          })) {
+        StrCat(ConvertArg(expr, [&] { ConvertVariadicArg(arg); }));
+      } else {
+        ConvertVariadicArg(arg);
+      }
     }
     StrCat(')');
     return std::nullopt;
@@ -3458,6 +3467,52 @@ bool ConverterRefCount::BorrowsNothing(
                return var->getType()->isScalarType() || IsUnboxedVar(var);
              })
       .Traverse(arg);
+}
+
+bool ConverterRefCount::PlaceReadsValue(const clang::Expr *place) const {
+  place = place->IgnoreParenCasts();
+  if (auto *member = clang::dyn_cast<clang::MemberExpr>(place)) {
+    if (member->getMemberDecl()->getType()->isReferenceType()) {
+      return true;
+    }
+    return member->isArrow() ? !BorrowsNothing(member->getBase(), {})
+                             : PlaceReadsValue(member->getBase());
+  }
+  if (auto *deref = clang::dyn_cast<clang::UnaryOperator>(place)) {
+    return deref->getOpcode() == clang::UO_Deref &&
+           !BorrowsNothing(deref->getSubExpr(), {});
+  }
+  if (auto *elem = clang::dyn_cast<clang::ArraySubscriptExpr>(place)) {
+    auto *base = elem->getBase()->IgnoreParenImpCasts();
+    return !BorrowsNothing(elem->getIdx(), {}) ||
+           (base->getType()->isArrayType() ? PlaceReadsValue(base)
+                                           : !BorrowsNothing(base, {}));
+  }
+  return false;
+}
+
+// An argument reached through a pointer is borrowed around the whole call, so
+// the places of the others are computed before, if that reads values.
+void ConverterRefCount::BindPlacesBeforeBorrows(
+    clang::Expr *expr, const TranslationRule::ExprRule &rule,
+    llvm::ArrayRef<clang::Expr *> args, std::vector<bool> &bind) {
+  auto uses = GetArgUses(rule, args.size(), DiscardsRef(expr, rule));
+  auto num_args = std::min(args.size(), rule.params.size());
+  auto borrowed_around = [&](unsigned i) {
+    return uses[i].borrow_mut && i >= HasReceiver(expr) &&
+           !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
+           args[i]->isLValue() && !GetReferencedVar(args[i]) &&
+           !IsUnboxedPlace(args[i]);
+  };
+  for (unsigned i = 0; i < num_args; ++i) {
+    if (bind[i] || !args[i]->isLValue() || !uses[i].borrow_mut ||
+        !PlaceReadsValue(args[i])) {
+      continue;
+    }
+    for (unsigned j = 0; j < num_args && !bind[i]; ++j) {
+      bind[i] = j != i && borrowed_around(j);
+    }
+  }
 }
 
 // The arguments that the rule reads, evaluated while it borrows another one

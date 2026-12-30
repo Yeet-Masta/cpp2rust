@@ -758,6 +758,10 @@ bool IsBaseWithoutState(const clang::CXXRecordDecl *base) {
   if (!base || !base->hasDefinition()) {
     return true;
   }
+  // A lambda without captures is a function value in Rust.
+  if (base->isLambda()) {
+    return false;
+  }
   if (IsUserDefinedDecl(base)) {
     return IsAbstractUserClass(base);
   }

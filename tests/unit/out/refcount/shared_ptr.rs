@@ -304,7 +304,7 @@ fn main_0() -> i32 {
         };
         printf!(
             b"%ld %d ",
-            (*p.borrow()).use_count(),
+            { (*p.borrow()).use_count() },
             (((*q.borrow()).is_null()) as i32)
         );
         {

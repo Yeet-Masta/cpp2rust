@@ -1247,6 +1247,13 @@ protected:
   virtual void ConvertConstructedValue(clang::QualType type,
                                        clang::CXXConstructExpr *ctor);
 
+  // Marks for binding the arguments whose places can't be computed while the
+  // rule borrows other arguments.
+  virtual void BindPlacesBeforeBorrows(clang::Expr *,
+                                       const TranslationRule::ExprRule &,
+                                       llvm::ArrayRef<clang::Expr *>,
+                                       std::vector<bool> &) {}
+
   // The arguments of a rule to evaluate before its body, besides those bound
   // by argsToBind, e.g., so that they are not evaluated while the body
   // borrows another argument.

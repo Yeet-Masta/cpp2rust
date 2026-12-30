@@ -78,8 +78,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",
-        (*calls.borrow()),
-        (*rows.borrow()).size(),
+        { (*calls.borrow()) },
+        { (*rows.borrow()).size() },
         (({ (*({ (*rows.borrow()).element((1_usize)) }).upgrade().deref()).element((2_usize)) })
             .read())
     );

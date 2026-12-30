@@ -404,6 +404,15 @@ public:
                          const TranslationRule::ExprRule &rule,
                          llvm::ArrayRef<clang::Expr *> args) override;
 
+  void BindPlacesBeforeBorrows(clang::Expr *expr,
+                               const TranslationRule::ExprRule &rule,
+                               llvm::ArrayRef<clang::Expr *> args,
+                               std::vector<bool> &bind) override;
+
+  // Whether computing the place of an lvalue reads values that may be
+  // borrowed, e.g., the pointer to it.
+  bool PlaceReadsValue(const clang::Expr *place) const;
+
   // Whether evaluating arg borrows no value that another expression may
   // borrow mutably: constants, and the values of local scalars and pointers,
   // other than those of vars.

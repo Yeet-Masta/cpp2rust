@@ -7863,6 +7863,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
       ReturnsPointerToArg(all_args[base->n])) {
     bind[base->n] = true;
   }
+  BindPlacesBeforeBorrows(expr, *tgt_ir, all_args, bind);
   auto first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, bind);
   std::vector<std::string> values, names;
   bool all_by_value = true;

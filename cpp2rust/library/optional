@@ -45,10 +45,10 @@ public:
   }
   template <class U,
             enable_if_t<is_constructible_v<T, U &&> &&
-                            !is_same_v<remove_cvref_t<U>, optional> &&
-                            !is_same_v<remove_cvref_t<U>, in_place_t> &&
-                            !is_same_v<remove_cvref_t<U>, nullopt_t> &&
-                            !cpp2rust_is_optional<remove_cvref_t<U>>::value,
+                            !is_same_v<__remove_cvref_t<U>, optional> &&
+                            !is_same_v<__remove_cvref_t<U>, in_place_t> &&
+                            !is_same_v<__remove_cvref_t<U>, nullopt_t> &&
+                            !cpp2rust_is_optional<__remove_cvref_t<U>>::value,
                         int> = 0>
   explicit(!is_convertible_v<U &&, T>) optional(U &&value)
       : value_(new T(std::forward<U>(value))) {}
@@ -97,8 +97,8 @@ public:
     return *this;
   }
   template <class U = T,
-            enable_if_t<!is_same_v<remove_cvref_t<U>, optional> &&
-                            !cpp2rust_is_optional<remove_cvref_t<U>>::value &&
+            enable_if_t<!is_same_v<__remove_cvref_t<U>, optional> &&
+                            !cpp2rust_is_optional<__remove_cvref_t<U>>::value &&
                             is_constructible_v<T, U> && is_assignable_v<T &, U>,
                         int> = 0>
   optional &operator=(U &&value) {

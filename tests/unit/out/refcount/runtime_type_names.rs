@@ -531,7 +531,7 @@ fn main_0() -> i32 {
             .decay()),
             { (*o.borrow()).v },
             ({ String_::c(LvalueRef::bind(s.as_pointer()),) }),
-            (*k.borrow()),
+            { (*k.borrow()) },
             ({ Value_::get_virtual(LvalueRef::bind(({ (*r.borrow()).get() })),) }),
             c,
             q.k,
