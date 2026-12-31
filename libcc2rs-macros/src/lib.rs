@@ -227,9 +227,13 @@ pub fn derive_record(input: TokenStream) -> TokenStream {
 //     pub struct S { ... }
 //
 // The derives of every translated C++ class: Record, ByteRepr,
-// ZeroInitialization and FnPtrArg, with their attributes.
+// ZeroInitialization and FnPtrArg, with their attributes. The unions that have
+// objects as members derive it too, with an object attribute for each of them.
 
-#[proc_macro_derive(CppRecord, attributes(offset, bits, byte_size, byte_align, array_len))]
+#[proc_macro_derive(
+    CppRecord,
+    attributes(offset, bits, object, byte_size, byte_align, array_len)
+)]
 pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
     let mut impls = record::expand(input.clone());
     impls.extend(byte_repr::expand(input.clone()));

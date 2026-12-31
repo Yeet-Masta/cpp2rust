@@ -1940,6 +1940,15 @@ void Converter::EmitRustUnion(clang::RecordDecl *decl) {
   }
 
   AddDefaultTrait(decl);
+  ConvertUnionMethods(decl);
+}
+
+void Converter::ConvertUnionMethods(clang::RecordDecl *decl) {
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
+    ConvertCXXRecordMethods(cxx);
+    DeclareRecordTraits(cxx);
+    AddAssignmentTraits(cxx);
+  }
 }
 
 bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
@@ -1955,13 +1964,11 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
     return false;
   }
 
-  if (!decl->isUnion()) {
-    ConvertTemplateInstantiatedCtors(decl);
-  }
+  ConvertTemplateInstantiatedCtors(decl);
 
   if (!record_decls_.MarkDefined(GetRecordName(decl))) {
     // Other translation units may instantiate members this one did not.
-    if (!decl->isUnion() && !IsAbstractUserClass(decl)) {
+    if (!IsAbstractUserClass(decl)) {
       ConvertLateInstantiatedMethods(decl);
     }
     return false;
@@ -1972,9 +1979,7 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
     return false;
   }
 
-  if (!decl->isUnion()) {
-    DefineImplicitMembers(*sema_, decl);
-  }
+  DefineImplicitMembers(*sema_, decl);
   EmitRustStructOrUnion(decl);
   return false;
 }
@@ -2222,12 +2227,27 @@ void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
   EmitConstructorFieldInits(decl);
 }
 
+// The list that gives a union its active member.
+static clang::InitListExpr *GetUnionInitList(clang::Expr *init) {
+  auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(
+      init ? init->IgnoreImplicit() : nullptr);
+  auto *record = list ? list->getType()->getAsRecordDecl() : nullptr;
+  return record && record->isUnion() && IsUserDefinedDecl(record) &&
+                 list->getInitializedFieldInUnion() && list->getNumInits() == 1
+             ? list
+             : nullptr;
+}
+
 void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   const auto *record_decl = decl->getParent();
   auto *definition_or_null = decl->getDefinition();
   assert(definition_or_null);
   auto *definition = clang::cast<clang::CXXConstructorDecl>(definition_or_null);
 
+  if (record_decl->isUnion()) {
+    EmitUnionConstructorInit(definition);
+    return;
+  }
   if (HasEmptyField(record_decl)) {
     StrCat(ConvertConstructorFieldWrite("__empty", "0"));
   }
@@ -2281,6 +2301,13 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
                     GetFieldPlacementReceiver(field_name));
     } else if (init && BuildsInStorage(init)) {
       ConstructInPlace(init, GetFieldPlacementReceiver(field_name));
+    } else if (auto *list = GetUnionInitList(init)) {
+      EmitUnionInit(field->getType(), list->getInitializedFieldInUnion(),
+                    list->getInit(0),
+                    std::format("({})", GetFieldPlacementReceiver(field_name)),
+                    [&](const std::string &value) {
+                      return ConvertConstructorFieldWrite(field_name, value);
+                    });
     } else {
       std::string value;
       std::string declarations;
@@ -2365,6 +2392,10 @@ bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
   StrCat(access_spec, std::move(field_name), token::kColon);
   if (GetVirtualBasePointer(decl)) {
     StrCat("VirtualBase<");
+    Convert(decl->getType());
+    StrCat('>');
+  } else if (EmitsReprCForRecords() && IsObjectInUnion(decl)) {
+    StrCat("::std::mem::ManuallyDrop<");
     Convert(decl->getType());
     StrCat('>');
   } else {
@@ -5867,6 +5898,12 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
   return false;
 }
 
+std::string Converter::GetObjectInUnion(const clang::FieldDecl *field,
+                                        std::string_view place) {
+  return std::format("(&raw const {}).cast_mut().cast::<{}>()", place,
+                     ToString(field->getType().getUnqualifiedType()));
+}
+
 bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   ResolveBaseObject(expr);
   auto *member = expr->getMemberDecl();
@@ -5895,6 +5932,11 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
     Buffer buf(*this);
     Converter::ConvertMemberExpr(expr);
     str = std::move(buf).str();
+  }
+
+  if (auto *field = clang::dyn_cast<clang::FieldDecl>(member);
+      field && IsObjectInUnion(field) && !Mapper::Contains(ctx_, expr)) {
+    str = std::format("(*{})", GetObjectInUnion(field, str));
   }
 
   if (auto *field = clang::dyn_cast<clang::FieldDecl>(member);
@@ -6228,7 +6270,11 @@ bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
 
   if (expr->isTransparent()) {
     ForwardsStorage(expr, expr->getInit(0));
-    Convert(expr->getInit(0));
+    if (expr->isPRValue() && expr->getType()->isScalarType()) {
+      Convert(expr->getInit(0), expr->getType());
+    } else {
+      Convert(expr->getInit(0));
+    }
     return false;
   }
 
@@ -6274,8 +6320,7 @@ bool Converter::VisitCXXParenListInitExpr(clang::CXXParenListInitExpr *expr) {
 void Converter::ConvertScalarInitList(clang::InitListExpr *expr) {
   assert(expr->getNumInits() < 2 && "Excess elements in scalar initializer");
   if (expr->getNumInits() > 0) {
-    auto init = expr->getInit(0);
-    ConvertVarInit(init->getType(), init);
+    ConvertVarInit(expr->getType(), expr->getInit(0));
   } else {
     StrCat(GetDefaultAsString(expr->getType()));
   }
@@ -6329,7 +6374,7 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
   if (record->isUnion()) {
     auto *field = expr->getInitializedFieldInUnion();
     assert(field && expr->getNumInits() == 1);
-    ConvertUnionInitList(expr, field);
+    ConvertUnionValue(qual_type, field, expr->getInit(0));
     return;
   }
   StrCat(GetUnsafeTypeAsString(qual_type));
@@ -6436,12 +6481,72 @@ void Converter::ConvertLibraryRecordInitList(clang::InitListExpr *expr) {
   StrCat("__record");
 }
 
-void Converter::ConvertUnionInitList(clang::InitListExpr *expr,
-                                     const clang::FieldDecl *field) {
-  StrCat(GetUnsafeTypeAsString(expr->getType()));
+void Converter::ConvertUnionValue(clang::QualType type,
+                                  const clang::FieldDecl *field,
+                                  clang::Expr *init) {
+  StrCat(GetUnsafeTypeAsString(type));
   PushBrace brace(*this);
   StrCat(GetNamedDeclAsString(field), token::kColon);
-  ConvertFieldInit(field, expr->getInit(0));
+  if (IsObjectInUnion(field)) {
+    StrCat("::std::mem::ManuallyDrop::new");
+    PushParen paren(*this);
+    ConvertFieldInit(field, init);
+  } else {
+    ConvertFieldInit(field, init);
+  }
+}
+
+std::string Converter::GetUnionMemberReceiver(const clang::FieldDecl *field,
+                                              std::string_view receiver) {
+  auto place = std::format("(*{}).{}", receiver, GetNamedDeclAsString(field));
+  return IsObjectInUnion(field) ? GetObjectInUnion(field, place)
+                                : std::format("&raw mut {}", place);
+}
+
+// Initializes the union at receiver, which is written by write, with init as
+// its active member.
+void Converter::EmitUnionInit(
+    clang::QualType type, const clang::FieldDecl *field, clang::Expr *init,
+    const std::string &receiver,
+    llvm::function_ref<std::string(const std::string &)> write) {
+  if (init && BuildsInStorage(init)) {
+    StrCat(write(GetZeroUnionAsString(type)));
+    ConstructInPlace(init, GetUnionMemberReceiver(field, receiver));
+    return;
+  }
+  std::string value;
+  std::string declarations;
+  {
+    ScopedValue scope(initializer_temporaries_, &declarations);
+    Buffer buf(*this);
+    ConvertUnionValue(type, field, init);
+    value = std::move(buf).str();
+  }
+  StrCat(declarations.empty()
+             ? write(value)
+             : std::format("{{ {}{} }}", declarations, write(value)));
+}
+
+void Converter::EmitUnionConstructorInit(
+    const clang::CXXConstructorDecl *decl) {
+  auto *record = decl->getParent();
+  auto type = clang::QualType(ctx_.getCanonicalTagType(record));
+  auto write = [](const std::string &value) {
+    return std::format("this.write({});", value);
+  };
+  for (auto *field : record->fields()) {
+    for (const auto *init : decl->inits()) {
+      if (init->getAnyMember() &&
+          (init->getMember() == field ||
+           (init->isIndirectMemberInitializer() &&
+            init->getIndirectMember()->chain().front() == field))) {
+        EmitUnionInit(type, field, GetFieldInitializer(decl, field),
+                      GetDelegatingReceiver(), write);
+        return;
+      }
+    }
+  }
+  StrCat(write(GetZeroUnionAsString(type)));
 }
 
 bool Converter::IsBroadcastArrayInitList(clang::InitListExpr *expr) {
@@ -6603,8 +6708,12 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
                         : GetDefaultAsString(*pointee),
                     ToString(ctx_.getPointerType(*pointee))));
   } else {
+    std::optional<clang::QualType> scalar;
+    if (expr->getAllocatedType()->isScalarType()) {
+      scalar = expr->getAllocatedType();
+    }
     auto initializer_as_string =
-        expr->getInitializer() ? ToString(expr->getInitializer())
+        expr->getInitializer() ? ToString(expr->getInitializer(), scalar)
                                : GetDefaultAsString(expr->getAllocatedType());
     // The value of a default string has no type of its own.
     auto *construct = clang::dyn_cast_or_null<clang::CXXConstructExpr>(
@@ -7518,7 +7627,11 @@ bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
 // placed in the Default trait impl.
 bool Converter::VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr) {
   ForwardsStorage(expr, expr->getExpr());
-  Convert(expr->getExpr());
+  if (expr->isPRValue() && expr->getType()->isScalarType()) {
+    Convert(expr->getExpr(), expr->getType());
+  } else {
+    Convert(expr->getExpr());
+  }
   return false;
 }
 
@@ -7691,7 +7804,9 @@ Converter::GetOverloadedFunctionName(const clang::CXXMethodDecl *decl) {
   }
 
   ToIdentifier(name);
-  return name;
+  return decl->getTemplateSpecializationArgs()
+             ? GetDistinctName(std::move(name), decl)
+             : name;
 }
 
 std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
@@ -7699,8 +7814,9 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
   if (auto it = inner_structs_.find(ID); it != inner_structs_.end()) {
     return it->second;
   }
-  return Printer::ToRustName(
-      Printer::ToString(ctx_, GetTypeForDecl(ctx_, decl)));
+  return GetDistinctName(
+      Printer::ToRustName(Printer::ToString(ctx_, GetTypeForDecl(ctx_, decl))),
+      decl);
 }
 
 std::string Converter::GetRecordSpelling(const clang::NamedDecl *decl) const {
@@ -7718,8 +7834,10 @@ std::string Converter::GetRecordSpelling(const clang::NamedDecl *decl) const {
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"Copy", "Clone", "VaArg",
-                                             "CppRecord"};
+    std::vector<const char *> union_attrs = {"CppRecord"};
+    if (!HasObjectInUnion(decl)) {
+      union_attrs = {"Copy", "Clone", "VaArg", "CppRecord"};
+    }
     AddSpecialMemberDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -8719,7 +8837,7 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
     return;
   }
   // The derived copy assignment copies with Clone.
-  bool copies = decl->isUnion() ||
+  bool copies = (decl->isUnion() && !HasObjectInUnion(decl)) ||
                 (RecordImplementsClone(decl) && !HasUserCopyConstructor(decl));
   bool writes_copy = implements(kCopyAssignable);
   if (copies && !writes_copy) {
@@ -8745,7 +8863,8 @@ Converter::GetMemberwiseMethods(const clang::RecordDecl *decl) {
 }
 
 bool Converter::RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl) {
-  return (decl->isUnion() || RecordImplementsClone(decl)) &&
+  return ((decl->isUnion() && !HasObjectInUnion(decl)) ||
+          RecordImplementsClone(decl)) &&
          IsTriviallyCopyable(decl);
 }
 
@@ -8754,7 +8873,35 @@ bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {
          GetUserDefinedCopyConstructor(decl) != nullptr;
 }
 
+void Converter::AddUnionDefaultTrait(const clang::RecordDecl *decl) {
+  if (IsTriviallyDefaultConstructible(decl) ||
+      !HasValueDefaultConstructor(decl)) {
+    return;
+  }
+  StrCat(keyword::kImpl, "Default for", GetRecordName(decl));
+  PushBrace impl_brace(*this);
+  StrCat("fn default() -> Self");
+  PushBrace fn_brace(*this);
+  for (auto *field : decl->fields()) {
+    if (auto *init = field->getInClassInitializer()) {
+      StrCat(keyword_unsafe_);
+      PushBrace unsafe_brace(*this);
+      ConvertUnionValue(ctx_.getCanonicalTagType(decl), field, init);
+      return;
+    }
+  }
+  StrCat(GetZeroUnionAsString(ctx_.getCanonicalTagType(decl)));
+}
+
+std::string Converter::GetZeroUnionAsString(clang::QualType type) {
+  return "unsafe { std::mem::zeroed() }";
+}
+
 void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
+  if (decl->isUnion()) {
+    AddUnionDefaultTrait(decl);
+    return;
+  }
   auto *default_ctor = GetConvertedDefaultConstructor(decl);
   if (default_ctor && !IsTriviallyDefaultConstructible(decl) &&
       HasValueDefaultConstructor(decl)) {
@@ -10009,10 +10156,11 @@ std::string Converter::ConvertIRFragment(
       };
       // A value is read in a block, which ends its borrows before the rule
       // accesses what they borrow, unless it may point to a temporary, which
-      // would end too.
+      // would end too. A block would copy the place that the rule modifies.
       auto outer_borrows = std::exchange(borrows_, false);
       auto value = ConvertPlaceholder(expr, arg, ph_ctx);
-      if (borrows_ && isFresh() && !CreatesTemporary(arg)) {
+      if (borrows_ && isFresh() && (passes_pointer || !ph_ctx.needs_lvalue()) &&
+          !CreatesTemporary(arg)) {
         value = std::format("{{ {} }}", value);
         borrows_ = false;
       }

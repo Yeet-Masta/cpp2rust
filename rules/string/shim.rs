@@ -4,8 +4,8 @@
 use std::cmp::Ordering;
 
 use crate::{
-    CChar, Const, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, Ptr, RvalueRef,
-    RvalueRefUnsafe,
+    AssignableFrom, AssignableFromUnsafe, CChar, Const, Constructor, ConstructorUnsafe, LvalueRef,
+    LvalueRefUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
 };
 
 // The operations of std::string, which ends with its terminator. Characters
@@ -147,7 +147,7 @@ mod tests {
 // The construction of a string from a C string, as an element of a pair or of
 // another object that is constructed from its parts.
 macro_rules! construct_from_c_string {
-    ($(<$reference:ty>, <$reference_unsafe:ty>, $as_ptr:ident;)*) => {$(
+    (safe: $($reference:ty),* $(,)?) => {$(
         impl Constructor<($reference,)> for Vec<i8> {
             fn construct(this: Ptr<Self>, (src,): ($reference,)) {
                 let mut chars = src.as_pointer().read().to_c_bytes();
@@ -156,8 +156,16 @@ macro_rules! construct_from_c_string {
             }
         }
 
-        impl ConstructorUnsafe<($reference_unsafe,)> for Vec<libc::c_char> {
-            unsafe fn construct(this: *mut Self, (src,): ($reference_unsafe,)) {
+        impl AssignableFrom<$reference> for Vec<i8> {
+            fn assign_from(this: LvalueRef<Self>, src: $reference) -> LvalueRef<Self> {
+                <Self as Constructor<($reference,)>>::construct(this.as_pointer(), (src,));
+                this
+            }
+        }
+    )*};
+    (unsafe: $($reference:ty, $as_ptr:ident;)*) => {$(
+        impl ConstructorUnsafe<($reference,)> for Vec<libc::c_char> {
+            unsafe fn construct(this: *mut Self, (src,): ($reference,)) {
                 unsafe {
                     let src: *const libc::c_char = *src.$as_ptr();
                     let len = std::ffi::CStr::from_ptr(src).count_bytes();
@@ -165,11 +173,38 @@ macro_rules! construct_from_c_string {
                 }
             }
         }
+
+        impl AssignableFromUnsafe<$reference> for Vec<libc::c_char> {
+            unsafe fn assign_from(
+                this: LvalueRefUnsafe<Self>,
+                src: $reference,
+            ) -> LvalueRefUnsafe<Self> {
+                unsafe {
+                    // The characters may be those of the string.
+                    let mut value = Vec::new();
+                    <Self as ConstructorUnsafe<($reference,)>>::construct(&raw mut value, (src,));
+                    *this.as_ptr() = value;
+                }
+                this
+            }
+        }
     )*};
 }
 construct_from_c_string! {
-    <RvalueRef<Ptr<i8>>>, <RvalueRefUnsafe<*const libc::c_char>>, as_ptr;
-    <RvalueRef<Const<Ptr<i8>>>>, <RvalueRefUnsafe<Const<*const libc::c_char>>>, as_const_ptr;
-    <LvalueRef<Ptr<i8>>>, <LvalueRefUnsafe<*const libc::c_char>>, as_ptr;
-    <LvalueRef<Const<Ptr<i8>>>>, <LvalueRefUnsafe<Const<*const libc::c_char>>>, as_const_ptr;
+    safe:
+    RvalueRef<Ptr<i8>>,
+    RvalueRef<Const<Ptr<i8>>>,
+    LvalueRef<Ptr<i8>>,
+    LvalueRef<Const<Ptr<i8>>>,
+}
+construct_from_c_string! {
+    unsafe:
+    RvalueRefUnsafe<*const libc::c_char>, as_ptr;
+    RvalueRefUnsafe<Const<*const libc::c_char>>, as_const_ptr;
+    LvalueRefUnsafe<*const libc::c_char>, as_ptr;
+    LvalueRefUnsafe<Const<*const libc::c_char>>, as_const_ptr;
+    RvalueRefUnsafe<*mut libc::c_char>, as_ptr;
+    RvalueRefUnsafe<Const<*mut libc::c_char>>, as_const_ptr;
+    LvalueRefUnsafe<*mut libc::c_char>, as_ptr;
+    LvalueRefUnsafe<Const<*mut libc::c_char>>, as_const_ptr;
 }

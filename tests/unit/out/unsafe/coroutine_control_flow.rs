@@ -1442,13 +1442,13 @@ pub static mut nullopt_8: std::cell::LazyCell<std_nullopt_t> =
         }
     });
 impl std_optional_int_ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: LvalueRef<i32>) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: LvalueRef<i32>) {
         let value = (value.as_ptr() as *mut i32);
         (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut i32));
     }
 }
 impl std_optional_int_ {
-    pub unsafe fn constructor_5_2(this: *mut Self, value: RvalueRef<i32>) {
+    pub unsafe fn constructor_6_2(this: *mut Self, value: RvalueRef<i32>) {
         let value = (value.as_ptr() as *mut i32);
         (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut i32));
     }
@@ -1469,14 +1469,14 @@ impl std_optional_int_ {
     pub unsafe fn constructor_2(this: *mut Self, mut _a0: std_nullopt_t) {
         (&raw mut (*this).value_).write(std::ptr::null_mut());
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: LvalueRef<Const<std_optional_int_>>) {
+    pub unsafe fn constructor_4(this: *mut Self, other: LvalueRef<Const<std_optional_int_>>) {
         let other = (other.as_ptr() as *const std_optional_int_);
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
             (*this).value_ = (Box::leak(Box::new((*(*other).value_))) as *mut i32);
         }
     }
-    pub unsafe fn constructor_4(this: *mut Self, other: RvalueRef<std_optional_int_>) {
+    pub unsafe fn constructor_5(this: *mut Self, other: RvalueRef<std_optional_int_>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let other = (other.as_ptr() as *mut std_optional_int_);
         (&raw mut (*this).value_).write(std::ptr::null_mut());
@@ -1494,7 +1494,7 @@ impl std_optional_int_ {
         };
         (*this).value_ = std::ptr::null_mut();
     }
-    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut std_optional_int_);
         return LvalueRef::bind(&mut (*(*this).value_));
     }
@@ -1502,7 +1502,7 @@ impl std_optional_int_ {
         let this = (this.as_ptr() as *const std_optional_int_);
         return !(((*this).value_).is_null());
     }
-    pub unsafe fn value_or_33_int(this: LvalueRef<Const<Self>>, other: RvalueRef<i32>) -> i32 {
+    pub unsafe fn value_or_35_int(this: LvalueRef<Const<Self>>, other: RvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *const std_optional_int_);
         let other = (other.as_ptr() as *mut i32);
         if !(((*this).value_).is_null()) {
@@ -1572,6 +1572,15 @@ impl Default for std_optional_int_ {
         }
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_cpp2rust_optional_unusable {
+    __empty: u8,
+}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_int_ {}
 impl std_optional_int_ {}
 #[repr(C)]
@@ -2553,7 +2562,7 @@ impl Opt_promise_type_Ret {
     }
     pub unsafe fn to_std_optional_int_(this: LvalueRef<Self>, __return: *mut std_optional_int_) {
         let this = (this.as_ptr() as *mut Opt_promise_type_Ret);
-        std_optional_int_::constructor_3(__return, LvalueRef::bind(&(*this).v));
+        std_optional_int_::constructor_4(__return, LvalueRef::bind(&(*this).v));
         return;
     }
 }
@@ -2593,7 +2602,7 @@ impl Opt_promise_type {
             ({
                 temporary!(
                     __tmp_51,
-                    std_optional_int_::constructor_5_1(&raw mut __tmp_51, LvalueRef::bind(&mut v))
+                    std_optional_int_::constructor_6_1(&raw mut __tmp_51, LvalueRef::bind(&mut v))
                 );
                 assign!((*(*this).ret) = RvalueRef(__tmp_51))
             })
@@ -2638,7 +2647,7 @@ impl Downcast<Opt> for std_optional_int_ {
 impl Opt {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Opt>>) {
         let _a0 = (_a0.as_ptr() as *const Opt);
-        std_optional_int_::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_optional_int_::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2648,7 +2657,7 @@ impl Opt {
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Opt>) {
         let _a0 = (_a0.as_ptr() as *mut Opt);
-        std_optional_int_::constructor_4(
+        std_optional_int_::constructor_5(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -2692,12 +2701,12 @@ impl OptAwait {
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut OptAwait);
-        return (*((std_optional_int_::operator_deref_24(LvalueRef::bind(&raw mut (*this).o)))
+        return (*((std_optional_int_::operator_deref_26(LvalueRef::bind(&raw mut (*this).o)))
             .as_ptr() as *mut i32));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<OptAwait>>) {
         let _a0 = (_a0.as_ptr() as *const OptAwait);
-        std_optional_int_::constructor_3(&raw mut (*this).o, LvalueRef::bind(&(*_a0).o));
+        std_optional_int_::constructor_4(&raw mut (*this).o, LvalueRef::bind(&(*_a0).o));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2707,7 +2716,7 @@ impl OptAwait {
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<OptAwait>) {
         let _a0 = (_a0.as_ptr() as *mut OptAwait);
-        std_optional_int_::constructor_4(&raw mut (*this).o, RvalueRef::bind(&mut (*_a0).o));
+        std_optional_int_::constructor_5(&raw mut (*this).o, RvalueRef::bind(&mut (*_a0).o));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2731,7 +2740,7 @@ impl Default for OptAwait {
 pub unsafe fn operator_co_await_14(__return: *mut OptAwait, o: ParameterObject<std_optional_int_>) {
     let o = (o.as_ptr() as *mut std_optional_int_);
     {
-        std_optional_int_::constructor_3(&raw mut (*__return).o, LvalueRef::bind(o));
+        std_optional_int_::constructor_4(&raw mut (*__return).o, LvalueRef::bind(o));
     };
     return;
 }
@@ -2744,12 +2753,12 @@ pub unsafe fn addopt_15(
     let b = (b.as_ptr() as *mut std_optional_int_);
     let a = {
         let __p: *mut std_optional_int_ = Box::leak(Box::new(<std_optional_int_>::zero_init()));
-        std_optional_int_::constructor_4(__p, RvalueRef::bind(a));
+        std_optional_int_::constructor_5(__p, RvalueRef::bind(a));
         __p
     };
     let b = {
         let __p: *mut std_optional_int_ = Box::leak(Box::new(<std_optional_int_>::zero_init()));
-        std_optional_int_::constructor_4(__p, RvalueRef::bind(b));
+        std_optional_int_::constructor_5(__p, RvalueRef::bind(b));
         __p
     };
     let __promise = (Box::leak(Box::<Opt_promise_type>::new(<Opt_promise_type>::default()))
@@ -2818,7 +2827,7 @@ pub unsafe fn addopt_15(
                         std_suspend_never::await_resume(LvalueRef::bind(&raw const (*__awaiter_23)))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_55: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_54: OptAwait = ZeroInitialization::zero_init());temporary!(__tmp_58: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_57: OptAwait = ZeroInitialization::zero_init());Opt_promise_type :: return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , ( ( { let __awaiter_24: *mut OptAwait  = temporary!(__tmp_54, ( { temporary!(__tmp_55, std_optional_int_::constructor_3(&raw mut __tmp_55, LvalueRef::bind(a )) ); operator_co_await_14 ( &raw mut __tmp_54 , ParameterObject::bind(& mut __tmp_55) , ) } ) ) ;if !(OptAwait :: await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_56: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait :: await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , std_coroutine_handle_Opt_promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_56 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait :: await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) } ) + ( { let __awaiter_25: *mut OptAwait  = temporary!(__tmp_57, ( { temporary!(__tmp_58, std_optional_int_::constructor_3(&raw mut __tmp_58, LvalueRef::bind(b )) ); operator_co_await_14 ( &raw mut __tmp_57 , ParameterObject::bind(& mut __tmp_58) , ) } ) ) ;if !(OptAwait :: await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_59: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait :: await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , std_coroutine_handle_Opt_promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_59 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait :: await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) } ) ) , ) } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_55: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_54: OptAwait = ZeroInitialization::zero_init());temporary!(__tmp_58: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_57: OptAwait = ZeroInitialization::zero_init());Opt_promise_type :: return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , ( ( { let __awaiter_24: *mut OptAwait  = temporary!(__tmp_54, ( { temporary!(__tmp_55, std_optional_int_::constructor_4(&raw mut __tmp_55, LvalueRef::bind(a )) ); operator_co_await_14 ( &raw mut __tmp_54 , ParameterObject::bind(& mut __tmp_55) , ) } ) ) ;if !(OptAwait :: await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_56: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait :: await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , std_coroutine_handle_Opt_promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_56 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait :: await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) } ) + ( { let __awaiter_25: *mut OptAwait  = temporary!(__tmp_57, ( { temporary!(__tmp_58, std_optional_int_::constructor_4(&raw mut __tmp_58, LvalueRef::bind(b )) ); operator_co_await_14 ( &raw mut __tmp_57 , ParameterObject::bind(& mut __tmp_58) , ) } ) ) ;if !(OptAwait :: await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_59: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait :: await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , std_coroutine_handle_Opt_promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_59 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait :: await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) } ) ) , ) } ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 } ; ::libcc2rs::Flow::Next } }).await;
@@ -2980,14 +2989,14 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_67,
-                std_optional_int_::constructor_5_2(
+                std_optional_int_::constructor_6_2(
                     &raw mut __tmp_67,
                     RvalueRef::bind(temporary!(__tmp_68 = 1))
                 )
             );
             temporary!(
                 __tmp_69,
-                std_optional_int_::constructor_5_2(
+                std_optional_int_::constructor_6_2(
                     &raw mut __tmp_69,
                     RvalueRef::bind(temporary!(__tmp_70 = 2))
                 )
@@ -3006,7 +3015,7 @@ unsafe fn main_0() -> i32 {
             (std_optional_int_::has_value(LvalueRef::bind(&raw const r)) as i32),
             ({
                 temporary!(__tmp_71 = -1_i32);
-                std_optional_int_::value_or_33_int(
+                std_optional_int_::value_or_35_int(
                     LvalueRef::bind(&raw const r),
                     RvalueRef::bind(&mut __tmp_71),
                 )
@@ -3024,7 +3033,7 @@ unsafe fn main_0() -> i32 {
                 ({
                     temporary!(
                         __tmp_73,
-                        std_optional_int_::constructor_5_2(
+                        std_optional_int_::constructor_6_2(
                             &raw mut __tmp_73,
                             RvalueRef::bind(temporary!(__tmp_74 = 1))
                         )

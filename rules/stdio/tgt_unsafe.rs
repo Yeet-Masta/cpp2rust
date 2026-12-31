@@ -270,3 +270,7 @@ unsafe fn t3() -> ::libc::fpos_t {
 fn t4() -> ::libc::FILE {
     unimplemented!()
 }
+
+unsafe extern "C" {
+    fn f63(a0: *mut libc::c_char, a1: *const libc::c_char, ...) -> i32;
+}

@@ -2556,6 +2556,31 @@ std::string GetID(const clang::Decl *decl) {
          GetParamSignature(decl);
 }
 
+std::string GetDistinctName(std::string name, const clang::NamedDecl *decl) {
+  if (!mangle_context || !decl->getASTContext().getLangOpts().CPlusPlus) {
+    return name;
+  }
+  std::string scope;
+  std::string key;
+  if (const auto *tag = clang::dyn_cast<clang::TagDecl>(decl)) {
+    llvm::raw_string_ostream os(key);
+    mangle_context->mangleCanonicalTypeName(
+        decl->getASTContext().getCanonicalTagType(tag), os);
+  } else {
+    scope = GetID(clang::cast<clang::Decl>(decl->getDeclContext()));
+    key = GetMangledName(decl);
+  }
+  // The names that are used, and the entities that each stands for.
+  static std::unordered_map<std::string, std::vector<std::string>> names;
+  auto &keys = names[scope + ' ' + name];
+  auto it = llvm::find(keys, key);
+  size_t index = it - keys.begin();
+  if (it == keys.end()) {
+    keys.push_back(std::move(key));
+  }
+  return index == 0 ? name : std::format("{}_{}", name, index + 1);
+}
+
 std::string GetMethodID(const clang::CXXMethodDecl *decl) {
   return decl->getQualifiedNameAsString() + GetID(decl);
 }
@@ -3232,6 +3257,10 @@ bool TypeNeedsDestruction(clang::QualType type) {
 std::vector<const clang::FieldDecl *>
 FieldsToDestroy(const clang::CXXRecordDecl *decl) {
   std::vector<const clang::FieldDecl *> fields;
+  // The active member of a union isn't known.
+  if (decl->isUnion()) {
+    return fields;
+  }
   for (auto *field : GetAllFields(decl)) {
     if (TypeNeedsDestruction(field->getType())) {
       fields.push_back(field);
@@ -4034,6 +4063,63 @@ bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
   return !cxx || cxx->hasTrivialDefaultConstructor();
 }
 
+bool IsObjectInUnion(const clang::FieldDecl *field) {
+  return field->getParent()->isUnion() && !GetBaseOfField(field) &&
+         !field->getType()->isReferenceType() &&
+         !field->getType().isTriviallyCopyableType(field->getASTContext());
+}
+
+bool HasObjectInUnion(const clang::RecordDecl *decl) {
+  return decl->isUnion() && llvm::any_of(decl->fields(), IsObjectInUnion);
+}
+
+// The list that initializes the anonymous struct or union that is the member at
+// depth - 1 of the chain of members of each initializer, or null without any.
+static clang::Expr *GetAnonymousMemberInitializer(
+    clang::ASTContext &ctx, const clang::FieldDecl *anonymous,
+    llvm::ArrayRef<const clang::CXXCtorInitializer *> inits, unsigned depth) {
+  if (inits.empty()) {
+    return nullptr;
+  }
+  auto *record = anonymous->getType()->getAsRecordDecl();
+  clang::FieldDecl *initialized = nullptr;
+  llvm::SmallVector<clang::Expr *> values;
+  for (auto *field : record->fields()) {
+    llvm::SmallVector<const clang::CXXCtorInitializer *> own;
+    clang::Expr *value = nullptr;
+    for (const auto *init : inits) {
+      auto chain = init->getIndirectMember()->chain();
+      if (chain[depth] != field) {
+        continue;
+      }
+      if (chain.size() == depth + 1) {
+        value = init->getInit();
+      } else {
+        own.push_back(init);
+      }
+    }
+    if (!value) {
+      value = GetAnonymousMemberInitializer(ctx, field, own, depth + 1);
+    }
+    if (value) {
+      initialized = field;
+    } else if (record->isUnion()) {
+      continue;
+    } else {
+      value = new (ctx) clang::ImplicitValueInitExpr(field->getType());
+    }
+    values.push_back(value);
+  }
+  auto loc = inits.front()->getSourceLocation();
+  auto *list = new (ctx)
+      clang::InitListExpr(ctx, loc, values, loc, /*isExplicit=*/false);
+  list->setType(anonymous->getType());
+  if (record->isUnion()) {
+    list->setInitializedFieldInUnion(initialized);
+  }
+  return list;
+}
+
 clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
                                  const clang::FieldDecl *field) {
   if (auto *base = GetBaseOfField(field)) {
@@ -4047,10 +4133,19 @@ clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
     }
     return nullptr;
   }
+  llvm::SmallVector<const clang::CXXCtorInitializer *> indirect;
   for (const auto *init : ctor->inits()) {
     if (init->isMemberInitializer() && init->getMember() == field) {
       return init->getInit();
     }
+    if (init->isIndirectMemberInitializer() &&
+        init->getIndirectMember()->chain().front() == field) {
+      indirect.push_back(init);
+    }
+  }
+  if (auto *list = GetAnonymousMemberInitializer(field->getASTContext(), field,
+                                                 indirect, 1)) {
+    return list;
   }
   return field->getInClassInitializer();
 }
@@ -4102,6 +4197,11 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
     return true;
   }
   auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
+  // The implicit constructor may be deleted, but the constructors of the class
+  // that has an anonymous union start with a union that has no active member.
+  if (cxx->isUnion() && !cxx->hasUserProvidedDefaultConstructor()) {
+    return true;
+  }
   auto *ctor = GetConvertedDefaultConstructor(cxx);
   if (!ctor || ctor->getNumParams() != 0 || cxx->isPolymorphic() ||
       cxx->getNumVBases() != 0 ||

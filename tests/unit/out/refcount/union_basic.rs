@@ -83,13 +83,13 @@ fn main_0() -> i32 {
     assert!(((pf.read()) == 1_f32));
     assert!(({ (((*buf.borrow())[(3) as usize] as i32) == 63) }));
     let braced: Value<basic> = Rc::new(RefCell::new({
-        let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
+        let __u: Value<basic> = Rc::new(RefCell::new(<basic as ZeroInitialization>::zero_init()));
         basic::i(__u.as_pointer()).write(5);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
     assert!(((basic::i(braced.as_pointer()).read()) == 5));
     let copied: Value<basic> = Rc::new(RefCell::new({
-        let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
+        let __u: Value<basic> = Rc::new(RefCell::new(<basic as ZeroInitialization>::zero_init()));
         basic::i(__u.as_pointer()).write(7);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));

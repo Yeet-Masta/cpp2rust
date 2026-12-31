@@ -21,7 +21,7 @@ impl std_nullopt_t {
     }
 }
 impl std_optional_int_ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: RvalueRef<i32>) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: RvalueRef<i32>) {
         let value = (value.as_ptr() as *mut i32);
         (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut i32));
     }
@@ -36,7 +36,7 @@ pub struct std_optional_int_ {
     value_: *mut i32,
 }
 impl std_optional_int_ {
-    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut std_optional_int_);
         return LvalueRef::bind(&mut (*(*this).value_));
     }
@@ -56,6 +56,15 @@ impl Destructible for std_optional_int_ {
         };
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_cpp2rust_optional_unusable {
+    __empty: u8,
+}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_int_ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -229,10 +238,10 @@ unsafe fn main_0() -> i32 {
     {
         object!(o, (std_optional_int_), |o| {
             temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-            std_optional_int_::constructor_5_1(o, RvalueRef::bind(temporary!(__tmp_0 = 4)))
+            std_optional_int_::constructor_6_1(o, RvalueRef::bind(temporary!(__tmp_0 = 4)))
         });
         if (std_optional_int_::to_bool(LvalueRef::bind(&raw const o)))
-            && ((*((std_optional_int_::operator_deref_24(LvalueRef::bind(&raw mut o))).as_ptr()
+            && ((*((std_optional_int_::operator_deref_26(LvalueRef::bind(&raw mut o))).as_ptr()
                 as *mut i32))
                 > (3))
         {

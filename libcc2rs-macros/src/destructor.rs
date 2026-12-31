@@ -15,7 +15,10 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
             data.fields
                 .members()
                 .zip(&data.fields)
-                .filter(|(_, field)| !crate::record::is_bit_field(field))
+                .filter(|(_, field)| {
+                    // A union doesn't destroy its members.
+                    !crate::record::is_bit_field(field) && !crate::record::is_object(field)
+                })
                 .map(|(member, _)| member),
         );
     }

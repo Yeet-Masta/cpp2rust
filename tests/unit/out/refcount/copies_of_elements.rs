@@ -3195,7 +3195,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    pub fn constructor_5_1(this: Ptr<Self>, value: LvalueRef<Vec<i8>>) {
+    pub fn constructor_6_1(this: Ptr<Self>, value: LvalueRef<Vec<i8>>) {
         let value = value.as_pointer();
         field!(this, value_).write(Ptr::alloc((*value.upgrade().deref()).clone()));
     }
@@ -3212,11 +3212,11 @@ pub struct std_optional_std_basic_string_char__std_char_traits_char___std_alloca
     value_: Ptr<Vec<i8>>,
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<Vec<i8>> {
+    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
-    pub fn operator_assign_14_class_std_basic_string_char__ref_0(
+    pub fn operator_assign_16_class_std_basic_string_char__ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<Vec<i8>>,
     ) -> LvalueRef<std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___>
@@ -3249,7 +3249,7 @@ impl Destructible
     }
 }
 impl std_optional_std_array_int__2__ {
-    pub fn constructor_5_1(this: Ptr<Self>, value: LvalueRef<Box<[i32]>>) {
+    pub fn constructor_6_1(this: Ptr<Self>, value: LvalueRef<Box<[i32]>>) {
         let value = value.as_pointer();
         field!(this, value_).write({
             let __p = Ptr::alloc(<Box<[i32]> as ZeroInitialization>::zero_init());
@@ -3279,11 +3279,11 @@ pub struct std_optional_std_array_int__2__ {
     value_: Ptr<Box<[i32]>>,
 }
 impl std_optional_std_array_int__2__ {
-    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<Box<[i32]>> {
+    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Box<[i32]>> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
-    pub fn operator_assign_14_struct_std_array_int__2__ref_0(
+    pub fn operator_assign_16_struct_std_array_int__2__ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<Box<[i32]>>,
     ) -> LvalueRef<std_optional_std_array_int__2__> {
@@ -3325,7 +3325,7 @@ impl Destructible for std_optional_std_array_int__2__ {
     }
 }
 impl std_optional_P_ {
-    pub fn constructor_5_1(this: Ptr<Self>, value: LvalueRef<P>) {
+    pub fn constructor_6_1(this: Ptr<Self>, value: LvalueRef<P>) {
         let value = value.as_pointer();
         field!(this, value_).write(Ptr::alloc((*value.upgrade().deref()).clone()));
     }
@@ -3341,11 +3341,11 @@ pub struct std_optional_P_ {
     value_: Ptr<P>,
 }
 impl std_optional_P_ {
-    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<P> {
+    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<P> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
-    pub fn operator_assign_14_struct_P_ref_0(
+    pub fn operator_assign_16_struct_P_ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<P>,
     ) -> LvalueRef<std_optional_P_> {
@@ -3371,6 +3371,13 @@ impl Destructible for std_optional_P_ {
         };
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 impl std_optional_std_array_int__2__ {}
 impl std_optional_P_ {}
@@ -3488,14 +3495,14 @@ pub fn copies_15(a: ParameterObject<Vec<i8>>, b: ParameterObject<Vec<i8>>) -> i3
         )),
     )));
     let _dtor_p = DestroyGuard::new(&p);
-    object!(o, std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_5_1(LvalueRef::bind({ ((*p.borrow()) ).0 .as_pointer()  })));
-    std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_14_class_std_basic_string_char__ref_0 ( LvalueRef::bind(o .as_pointer() ) , LvalueRef ::bind ( { ((*p.borrow()) ).1 .as_pointer()  } ) , ) ;
+    object!(o, std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(LvalueRef::bind({ ((*p.borrow()) ).0 .as_pointer()  })));
+    std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_16_class_std_basic_string_char__ref_0 ( LvalueRef::bind(o .as_pointer() ) , LvalueRef ::bind ( { ((*p.borrow()) ).1 .as_pointer()  } ) , ) ;
     object!(
         t,
         (std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_),
         |t| {
             temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_3_1(t.clone(), LvalueRef::bind((( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_24 ( LvalueRef::bind(o .as_pointer() ) , ) } ) ).as_pointer() ), RvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(1 ))) ))
+            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_3_1(t.clone(), LvalueRef::bind((( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(o .as_pointer() ) , ) } ) ).as_pointer() ), RvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(1 ))) ))
         }
     );
     object!(mut w, (CxxVector<(Value<Vec<i8>>, Value<i32>)>), |w| {
@@ -3813,11 +3820,11 @@ pub fn copies_16(a: ParameterObject<Box<[i32]>>, b: ParameterObject<Box<[i32]>>)
     )));
     object!(
         o,
-        std_optional_std_array_int__2__::constructor_5_1(LvalueRef::bind({
+        std_optional_std_array_int__2__::constructor_6_1(LvalueRef::bind({
             (*p.borrow()).0.as_pointer()
         }))
     );
-    std_optional_std_array_int__2__::operator_assign_14_struct_std_array_int__2__ref_0(
+    std_optional_std_array_int__2__::operator_assign_16_struct_std_array_int__2__ref_0(
         LvalueRef::bind(o.as_pointer()),
         LvalueRef::bind({ (*p.borrow()).1.as_pointer() }),
     );
@@ -3827,7 +3834,7 @@ pub fn copies_16(a: ParameterObject<Box<[i32]>>, b: ParameterObject<Box<[i32]>>)
             t.clone(),
             LvalueRef::bind(
                 ({
-                    std_optional_std_array_int__2__::operator_deref_24(LvalueRef::bind(
+                    std_optional_std_array_int__2__::operator_deref_26(LvalueRef::bind(
                         o.as_pointer(),
                     ))
                 })
@@ -4085,9 +4092,9 @@ pub fn copies_17(a: ParameterObject<P>, b: ParameterObject<P>) -> i32 {
     }));
     object!(
         o,
-        std_optional_P_::constructor_5_1(LvalueRef::bind({ (*p.borrow()).0.as_pointer() }))
+        std_optional_P_::constructor_6_1(LvalueRef::bind({ (*p.borrow()).0.as_pointer() }))
     );
-    std_optional_P_::operator_assign_14_struct_P_ref_0(
+    std_optional_P_::operator_assign_16_struct_P_ref_0(
         LvalueRef::bind(o.as_pointer()),
         LvalueRef::bind({ (*p.borrow()).1.as_pointer() }),
     );
@@ -4096,7 +4103,7 @@ pub fn copies_17(a: ParameterObject<P>, b: ParameterObject<P>) -> i32 {
         std_tuple_P__int_::constructor_3_1(
             t.clone(),
             LvalueRef::bind(
-                ({ std_optional_P_::operator_deref_24(LvalueRef::bind(o.as_pointer())) })
+                ({ std_optional_P_::operator_deref_26(LvalueRef::bind(o.as_pointer())) })
                     .as_pointer(),
             ),
             RvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(1)))),

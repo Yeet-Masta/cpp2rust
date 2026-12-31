@@ -100,6 +100,10 @@ A reinterpreted pointer counts its offset in bytes, so its arithmetic matches
 the C cast exactly. Casting a view again does not stack views: the new pointer
 keeps the handle to the original allocation.
 
+A cast to a type that doesn't fit in the field that the pointer points to, as
+that of the `container_of` macro, gives a pointer to the object that contains
+the field. It can be used and freed like the original pointer to that object.
+
 Deleting through a reinterpreted pointer frees the original allocation. That is
 how `free` works on a buffer that has been cast around: the pointer is
 reinterpreted to bytes and the original allocation is deleted.

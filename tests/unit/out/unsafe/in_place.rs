@@ -506,7 +506,7 @@ impl std_nullopt_t {
     }
 }
 impl std_optional_P_ {
-    pub unsafe fn constructor_8_1(
+    pub unsafe fn constructor_9_1(
         this: *mut Self,
         mut _a0: Tag<()>,
         args_1: RvalueRef<i32>,
@@ -530,7 +530,7 @@ pub struct std_optional_P_ {
     value_: *mut P,
 }
 impl std_optional_P_ {
-    pub unsafe fn operator_arrow_22(this: LvalueRef<Self>) -> *mut P {
+    pub unsafe fn operator_arrow_24(this: LvalueRef<Self>) -> *mut P {
         let this = (this.as_ptr() as *mut std_optional_P_);
         return (*this).value_;
     }
@@ -546,7 +546,18 @@ impl Destructible for std_optional_P_ {
         };
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_cpp2rust_optional_unusable {
+    __empty: u8,
+}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_P_ {}
+pub static mut variant_npos_4: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
 impl std_variant_int__P_ {
     pub unsafe fn constructor_5_1(
         this: *mut Self,
@@ -557,8 +568,8 @@ impl std_variant_int__P_ {
         let args_1 = (args_1.as_ptr() as *mut i32);
         let args_2 = (args_2.as_ptr() as *mut i32);
         (&raw mut (*this).__all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
-        (&raw mut (*this).index_).write(__cpp2rust_index_among_4());
-        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+        (&raw mut (*this).index_).write(__cpp2rust_index_among_5());
+        (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
             as *mut *mut P)) = {
             let __p: *mut P = Box::leak(Box::new(<P>::zero_init()));
             P::constructor_1(__p, (*args_1), (*args_2));
@@ -567,7 +578,7 @@ impl std_variant_int__P_ {
     }
 }
 impl std_variant_int__P_ {
-    pub unsafe fn constructor_6_2(
+    pub unsafe fn constructor_7_2(
         this: *mut Self,
         mut _a0: Tag<()>,
         args_1: RvalueRef<i32>,
@@ -577,7 +588,7 @@ impl std_variant_int__P_ {
         let args_2 = (args_2.as_ptr() as *mut i32);
         (&raw mut (*this).__all).write(<std___cpp2rust_alternatives_0__int__P_>::default());
         (&raw mut (*this).index_).write((1_u64 as usize));
-        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+        (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
             as *mut *mut P)) = {
             let __p: *mut P = Box::leak(Box::new(<P>::zero_init()));
             P::constructor_1(__p, (*args_1), (*args_2));
@@ -585,8 +596,17 @@ impl std_variant_int__P_ {
         };
     }
 }
+static mut __copies_7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __moves_8: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __copy_assigns_9: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __move_assigns_10: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct std_variant_int__P_ {
@@ -598,44 +618,46 @@ impl std_variant_int__P_ {
         let this = (this.as_ptr() as *const std_variant_int__P_);
         return (*this).index_;
     }
-    unsafe fn __destroy_16_0(this: LvalueRef<Self>) {
+    unsafe fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_variant_int__P_);
         {
             if (((*this).index_) == (0_u64 as usize)) {
+                (*this).index_ = (18446744073709551615 as usize);
                 {
-                    let __p = (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all)))
+                    let __p = (*((__cpp2rust_alternative_11(LvalueRef::bind(&mut (*this).__all)))
                         .as_ptr() as *mut *mut i32));
                     if !__p.is_null() {
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
-                (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                (*((__cpp2rust_alternative_11(LvalueRef::bind(&mut (*this).__all))).as_ptr()
                     as *mut *mut i32)) = std::ptr::null_mut();
             } else {
-                std_variant_int__P_::__destroy_16_1(LvalueRef::bind(this));
+                std_variant_int__P_::__destroy_20_1(LvalueRef::bind(this));
             }
         }
     }
-    unsafe fn __destroy_16_1(this: LvalueRef<Self>) {
+    unsafe fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_variant_int__P_);
         {
             if (((*this).index_) == (1_u64 as usize)) {
+                (*this).index_ = (18446744073709551615 as usize);
                 {
                     let __p =
-                        (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base)))
+                        (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all.__base)))
                             .as_ptr() as *mut *mut P));
                     if !__p.is_null() {
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
-                (*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
+                (*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
                     as *mut *mut P)) = std::ptr::null_mut();
             } else {
-                std_variant_int__P_::__destroy_16_2(LvalueRef::bind(this));
+                std_variant_int__P_::__destroy_20_2(LvalueRef::bind(this));
             }
         }
     }
-    unsafe fn __destroy_16_2(this: LvalueRef<Self>) {
+    unsafe fn __destroy_20_2(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_variant_int__P_);
         {}
     }
@@ -643,31 +665,28 @@ impl std_variant_int__P_ {
 impl Destructible for std_variant_int__P_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_variant_int__P_);
-        std_variant_int__P_::__destroy_16_0(LvalueRef::bind(this));
+        std_variant_int__P_::__destroy_20_0(LvalueRef::bind(this));
     }
 }
-pub static mut __cpp2rust_count_7: std::cell::LazyCell<usize> =
+pub static mut __cpp2rust_count_12: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe {
         ((false as usize) as usize)
             .wrapping_add((((true as usize) as usize).wrapping_add(0_usize) as usize))
     });
-pub unsafe fn __cpp2rust_index_among_4() -> usize {
+pub unsafe fn __cpp2rust_index_among_5() -> usize {
     {
-        return (1_usize).wrapping_add((__cpp2rust_index_among_8() as usize));
+        return (1_usize).wrapping_add((__cpp2rust_index_among_13() as usize));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_index_among_8() -> usize {
+pub unsafe fn __cpp2rust_index_among_13() -> usize {
     {
         return 0_usize;
     }
     panic!("ub: non-void function does not return a value")
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_0__int__P_ {
     pub __base: std___cpp2rust_alternatives_1__P_,
     pub value: *mut i32,
@@ -718,10 +737,7 @@ impl Default for std___cpp2rust_alternatives_0__int__P_ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_1__P_ {
     pub __base: std___cpp2rust_alternatives_2_,
     pub value: *mut P,
@@ -757,20 +773,27 @@ impl Default for std___cpp2rust_alternatives_1__P_ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_2_ {
     __empty: u8,
 }
-pub unsafe fn __cpp2rust_alternative_5(
+impl std___cpp2rust_alternatives_2_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_alternatives_2_ {
+    fn default() -> Self {
+        unsafe { std___cpp2rust_alternatives_2_ { __empty: 0 } }
+    }
+}
+pub unsafe fn __cpp2rust_alternative_6(
     all: LvalueRef<std___cpp2rust_alternatives_1__P_>,
 ) -> LvalueRef<*mut P> {
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_1__P_);
     return LvalueRef::bind(&mut (*all).value);
 }
-pub unsafe fn __cpp2rust_alternative_6(
+pub unsafe fn __cpp2rust_alternative_11(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__P_>,
 ) -> LvalueRef<*mut i32> {
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_0__int__P_);
@@ -778,19 +801,19 @@ pub unsafe fn __cpp2rust_alternative_6(
 }
 impl std_variant_int__P_ {}
 impl std_variant_int__P_ {}
-pub unsafe fn get_9(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_14(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
     if ((std_variant_int__P_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize)) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        &mut (*(*((__cpp2rust_alternative_5(LvalueRef::bind(&mut (*v).__all.__base))).as_ptr()
+        &mut (*(*((__cpp2rust_alternative_6(LvalueRef::bind(&mut (*v).__all.__base))).as_ptr()
             as *mut *mut P))),
     );
 }
-pub unsafe fn get_10(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_15(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
-    return LvalueRef::bind(((get_9(LvalueRef::bind(v))).as_ptr() as *mut P));
+    return LvalueRef::bind(((get_14(LvalueRef::bind(v))).as_ptr() as *mut P));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -817,7 +840,7 @@ unsafe fn main_0() -> i32 {
     object!(o, (std_optional_P_), |o| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        std_optional_P_::constructor_8_1(
+        std_optional_P_::constructor_9_1(
             o,
             Tag::new(),
             RvalueRef::bind(temporary!(__tmp_0 = 1)),
@@ -837,7 +860,7 @@ unsafe fn main_0() -> i32 {
     object!(w, (std_variant_int__P_), |w| {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        std_variant_int__P_::constructor_6_2(
+        std_variant_int__P_::constructor_7_2(
             w,
             Tag::new(),
             RvalueRef::bind(temporary!(__tmp_4 = 5)),
@@ -869,9 +892,9 @@ unsafe fn main_0() -> i32 {
     });
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        ((*std_optional_P_::operator_arrow_22(LvalueRef::bind(&raw mut o))).x),
-        ((*((get_10(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
-        ((*((get_9(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
+        ((*std_optional_P_::operator_arrow_24(LvalueRef::bind(&raw mut o))).x),
+        ((*((get_15(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
+        ((*((get_14(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
         ((*((any_cast_3(LvalueRef::bind(&mut a))).as_ptr() as *mut P)).y),
         ((*any_cast_2((&mut b as *mut std_any))).x),
     );
@@ -882,7 +905,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_11 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
+        let mut node: *mut Node_16 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -896,27 +919,27 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
-        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)) = {
+        let __p: *mut Node_16 = Box::leak(Box::new(<Node_16>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
             (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)));
+                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_11 {
+pub struct Node_16 {
     pub info: std_type_info,
-    pub next: *mut Node_11,
+    pub next: *mut Node_16,
 }
-static mut first_12: std::cell::LazyCell<*mut Node_11> =
+static mut first_17: std::cell::LazyCell<*mut Node_16> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_optional_P_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
@@ -939,5 +962,10 @@ impl MoveAssignable for std_variant_int__P_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_7);
+    std::cell::LazyCell::force(&*&raw const variant_npos_4);
+    std::cell::LazyCell::force(&*&raw const __copies_7);
+    std::cell::LazyCell::force(&*&raw const __moves_8);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_9);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_10);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_12);
 }

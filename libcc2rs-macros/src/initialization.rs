@@ -9,7 +9,7 @@ use syn::{Data, DeriveInput, Expr, Field, Fields, Index, Token, parse_macro_inpu
 
 // The zero-initialized value of `field`. An array, whose length is
 // not part of its type, has one array_len argument per dimension.
-fn zero_init(field: &Field) -> TokenStream2 {
+pub fn zero_init(field: &Field) -> TokenStream2 {
     let lens = field
         .attrs
         .iter()

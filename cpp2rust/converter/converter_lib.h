@@ -519,6 +519,11 @@ void SetMangleContext(clang::MangleContext *context);
 clang::MangleContext *GetMangleContext();
 
 std::string GetID(const clang::Decl *decl);
+
+// The Rust name of decl, a type or a method, given the one that it is spelled
+// as in C++. The types that are local to the instances of a function template,
+// such as its lambdas, are spelled alike, and so are the templates over them.
+std::string GetDistinctName(std::string name, const clang::NamedDecl *decl);
 std::string GetMethodID(const clang::CXXMethodDecl *decl);
 
 void EscapeRustKeyword(std::string &name);
@@ -690,6 +695,11 @@ bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type);
 
 bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
+
+// Whether field is a member of a union with a non-trivial copy or destructor,
+// which is constructed and destroyed as an object rather than by its bytes.
+bool IsObjectInUnion(const clang::FieldDecl *field);
+bool HasObjectInUnion(const clang::RecordDecl *decl);
 
 clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
                                  const clang::FieldDecl *field);

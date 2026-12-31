@@ -3790,7 +3790,7 @@ impl std_optional_int_ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn value_30(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub fn value_32(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         ({ std_optional_int_::check(LvalueRef::bind(this.clone())) });
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
@@ -3817,6 +3817,13 @@ impl Default for std_optional_int_ {
         }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -3950,17 +3957,35 @@ impl std_bad_variant_access {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_variant_access::__VTABLE_0));
     }
 }
+thread_local!(
+    pub static variant_npos_13: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+);
 impl std_variant_int__char_ {
     pub fn constructor_1_1(this: Ptr<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__char_>::default());
         field!(this, index_).write(0_usize);
-        ({ __cpp2rust_alternative_13(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc(0_i32));
     }
 }
+thread_local!(
+    static __copies_15: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+);
+thread_local!(
+    static __moves_16: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+);
+thread_local!(
+    static __copy_assigns_17: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+);
+thread_local!(
+    static __move_assigns_18: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+);
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(CppRecord)]
 #[byte_size(24)]
 pub struct std_variant_int__char_ {
@@ -3975,28 +4000,30 @@ impl std_variant_int__char_ {
         let this = this.const_cast();
         return this.with(|__s| __s.index_);
     }
-    fn __destroy_16_0(this: LvalueRef<Self>) {
+    fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
-                (({ __cpp2rust_alternative_13(LvalueRef::bind(field_ptr!(this, __all))) })
+                field!(this, index_).write((18446744073709551615 as usize));
+                (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .delete();
-                ({ __cpp2rust_alternative_13(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<i32>::null());
             } else {
-                ({ std_variant_int__char_::__destroy_16_1(LvalueRef::bind(this.clone())) });
+                ({ std_variant_int__char_::__destroy_20_1(LvalueRef::bind(this.clone())) });
             }
         }
     }
-    fn __destroy_16_1(this: LvalueRef<Self>) {
+    fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+                field!(this, index_).write((18446744073709551615 as usize));
                 (({
-                    __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_19(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -4005,7 +4032,7 @@ impl std_variant_int__char_ {
                 .read())
                 .delete();
                 ({
-                    __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_19(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -4013,11 +4040,11 @@ impl std_variant_int__char_ {
                 .as_pointer()
                 .write(Ptr::<i8>::null());
             } else {
-                ({ std_variant_int__char_::__destroy_16_2(LvalueRef::bind(this.clone())) });
+                ({ std_variant_int__char_::__destroy_20_2(LvalueRef::bind(this.clone())) });
             }
         }
     }
-    fn __destroy_16_2(this: LvalueRef<Self>) {
+    fn __destroy_20_2(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {}
     }
@@ -4026,25 +4053,22 @@ impl Destructible for std_variant_int__char_ {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        ({ std_variant_int__char_::__destroy_16_0(LvalueRef::bind(this.clone())) });
+        ({ std_variant_int__char_::__destroy_20_0(LvalueRef::bind(this.clone())) });
     }
 }
-pub fn __cpp2rust_index_among_15() -> usize {
+pub fn __cpp2rust_index_among_20() -> usize {
     {
-        return (1_usize).wrapping_add((({ __cpp2rust_index_among_16() }) as usize));
+        return (1_usize).wrapping_add((({ __cpp2rust_index_among_21() }) as usize));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_index_among_16() -> usize {
+pub fn __cpp2rust_index_among_21() -> usize {
     {
         return 0_usize;
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(16)]
 pub struct std___cpp2rust_alternatives_0__int__char_ {
     #[offset(0)]
@@ -4111,10 +4135,7 @@ impl Default for std___cpp2rust_alternatives_0__int__char_ {
         }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std___cpp2rust_alternatives_1__char_ {
     #[offset(0)]
@@ -4158,141 +4179,48 @@ impl Default for std___cpp2rust_alternatives_1__char_ {
         }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(1)]
 pub struct std___cpp2rust_alternatives_2_ {}
-pub fn __cpp2rust_alternative_13(
+impl std___cpp2rust_alternatives_2_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_alternatives_2_ {
+    fn default() -> Self {
+        { std___cpp2rust_alternatives_2_ {} }
+    }
+}
+pub fn __cpp2rust_alternative_14(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__char_>,
 ) -> LvalueRef<Ptr<i32>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_14(
+pub fn __cpp2rust_alternative_19(
     all: LvalueRef<std___cpp2rust_alternatives_1__char_>,
 ) -> LvalueRef<Ptr<i8>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
 impl std_variant_int__char_ {}
-pub fn get_17(v: LvalueRef<std_variant_int__char_>) -> LvalueRef<i8> {
+pub fn get_22(v: LvalueRef<std_variant_int__char_>) -> LvalueRef<i8> {
     let v = v.as_pointer();
     if (({ std_variant_int__char_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize)) {
-        ({ throwing___throw_bad_variant_access_18() });
+        ({ throwing___throw_bad_variant_access_23() });
     }
     return LvalueRef::bind(
         (({
-            __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
+            __cpp2rust_alternative_19(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
         })
         .as_pointer()
         .read()),
     );
 }
-pub fn get_19(v: LvalueRef<std_variant_int__char_>) -> LvalueRef<i8> {
+pub fn get_24(v: LvalueRef<std_variant_int__char_>) -> LvalueRef<i8> {
     let v = v.as_pointer();
-    return LvalueRef::bind(({ get_17(LvalueRef::bind((v).clone())) }).as_pointer());
-}
-pub fn expect_20(mut n: Ptr<i8>, f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
-        ({ (*f.borrow()).call() });
-        printf!(b"%s: none\n", (n).clone());
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
-                printf!(b"%s: ok\n", (n).clone());
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                printf!(b"%s: other\n", (n).clone());
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
-pub fn expect_21(mut n: Ptr<i8>, f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
-        ({ (*f.borrow()).call() });
-        printf!(b"%s: none\n", (n).clone());
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
-                printf!(b"%s: ok\n", (n).clone());
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                printf!(b"%s: other\n", (n).clone());
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
-pub fn expect_22(mut n: Ptr<i8>, f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
-        ({ (*f.borrow()).call() });
-        printf!(b"%s: none\n", (n).clone());
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
-                printf!(b"%s: ok\n", (n).clone());
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                printf!(b"%s: other\n", (n).clone());
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
-pub fn expect_23(mut n: Ptr<i8>, f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
-        ({ (*f.borrow()).call() });
-        printf!(b"%s: none\n", (n).clone());
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
-                printf!(b"%s: ok\n", (n).clone());
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                printf!(b"%s: other\n", (n).clone());
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
-pub fn expect_24(mut n: Ptr<i8>, f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
-        ({ (*f.borrow()).call() });
-        printf!(b"%s: none\n", (n).clone());
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
-                printf!(b"%s: ok\n", (n).clone());
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                printf!(b"%s: other\n", (n).clone());
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
+    return LvalueRef::bind(({ get_22(LvalueRef::bind((v).clone())) }).as_pointer());
 }
 pub fn expect_25(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
@@ -4416,16 +4344,14 @@ pub fn expect_30(mut n: Ptr<i8>, f: FnPtr<fn()>) {
 }
 pub fn expect_31(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
         ({ (*f.borrow()).call() });
         printf!(b"%s: none\n", (n).clone());
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) =
-                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
-            {
+            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
                 printf!(b"%s: ok\n", (n).clone());
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 printf!(b"%s: other\n", (n).clone());
@@ -4458,16 +4384,14 @@ pub fn expect_32(mut n: Ptr<i8>, f: FnPtr<fn()>) {
 }
 pub fn expect_33(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
         ({ (*f.borrow()).call() });
         printf!(b"%s: none\n", (n).clone());
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) =
-                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
-            {
+            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
                 printf!(b"%s: ok\n", (n).clone());
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 printf!(b"%s: other\n", (n).clone());
@@ -4480,16 +4404,14 @@ pub fn expect_33(mut n: Ptr<i8>, f: FnPtr<fn()>) {
 }
 pub fn expect_34(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
         ({ (*f.borrow()).call() });
         printf!(b"%s: none\n", (n).clone());
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) =
-                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
-            {
+            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
                 printf!(b"%s: ok\n", (n).clone());
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 printf!(b"%s: other\n", (n).clone());
@@ -4522,6 +4444,112 @@ pub fn expect_35(mut n: Ptr<i8>, f: FnPtr<fn()>) {
 }
 pub fn expect_36(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+        ({ (*f.borrow()).call() });
+        printf!(b"%s: none\n", (n).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) =
+                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
+            {
+                printf!(b"%s: ok\n", (n).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                printf!(b"%s: other\n", (n).clone());
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn expect_37(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
+        ({ (*f.borrow()).call() });
+        printf!(b"%s: none\n", (n).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
+                printf!(b"%s: ok\n", (n).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                printf!(b"%s: other\n", (n).clone());
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn expect_38(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+        ({ (*f.borrow()).call() });
+        printf!(b"%s: none\n", (n).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) =
+                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
+            {
+                printf!(b"%s: ok\n", (n).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                printf!(b"%s: other\n", (n).clone());
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn expect_39(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || {
+        ({ (*f.borrow()).call() });
+        printf!(b"%s: none\n", (n).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) =
+                __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")
+            {
+                printf!(b"%s: ok\n", (n).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                printf!(b"%s: other\n", (n).clone());
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn expect_40(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St12out_of_range", "St9exception"], || {
+        ({ (*f.borrow()).call() });
+        printf!(b"%s: none\n", (n).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
+                printf!(b"%s: ok\n", (n).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                printf!(b"%s: other\n", (n).clone());
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn expect_41(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St19bad_optional_access", "St9exception"], || {
         ({ (*f.borrow()).call() });
         printf!(b"%s: none\n", (n).clone());
@@ -4542,7 +4570,7 @@ pub fn expect_36(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_37(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_42(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St18bad_variant_access", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4564,7 +4592,7 @@ pub fn expect_37(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_38(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_43(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St12bad_any_cast", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4584,7 +4612,7 @@ pub fn expect_38(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_39(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_44(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St17bad_function_call", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4606,7 +4634,7 @@ pub fn expect_39(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_40(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_45(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St8bad_cast", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4626,7 +4654,7 @@ pub fn expect_40(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_41(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_46(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St12length_error", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4646,7 +4674,7 @@ pub fn expect_41(mut n: Ptr<i8>, f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn expect_42(mut n: Ptr<i8>, f: FnPtr<fn()>) {
+pub fn expect_47(mut n: Ptr<i8>, f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St9exception"], || {
         ({ (*f.borrow()).call() });
@@ -4875,14 +4903,14 @@ fn main_0() -> i32 {
     >(|_| 0_i32))));
     object!(um, std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::constructor_1());
     ({
-        expect_20(
+        expect_25(
             Ptr::<i8>::from_string_literal(b"vector::at"),
             lambda!(
                 {
                     let v: Ptr<CxxVector<i32>> = v.as_pointer();
                 },
                 || {
-                    ({ throwing_vector_at_43(LvalueRef::bind((v).clone()), 3_usize) })
+                    ({ throwing_vector_at_48(LvalueRef::bind((v).clone()), 3_usize) })
                         .as_pointer()
                         .write(1);
                 }
@@ -4890,14 +4918,14 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_21(
+        expect_26(
             Ptr::<i8>::from_string_literal(b"string::at"),
             lambda!(
                 {
                     let s: Ptr<Vec<i8>> = s.as_pointer();
                 },
                 || {
-                    ({ throwing_basic_string_at_44(LvalueRef::bind((s).clone()), 3_usize) })
+                    ({ throwing_basic_string_at_49(LvalueRef::bind((s).clone()), 3_usize) })
                         .as_pointer()
                         .write(('c' as i8));
                 }
@@ -4905,7 +4933,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_22(
+        expect_27(
             Ptr::<i8>::from_string_literal(b"map::at"),
             lambda!(
                 {
@@ -4923,7 +4951,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_23(
+        expect_28(
             Ptr::<i8>::from_string_literal(b"const map::at"),
             lambda!(
                 {
@@ -4939,7 +4967,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_24(
+        expect_29(
             Ptr::<i8>::from_string_literal(b"umap::at"),
             lambda!(
                 {
@@ -4958,14 +4986,14 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_25(
+        expect_30(
             Ptr::<i8>::from_string_literal(b"array::at"),
             lambda!(
                 {
                     let a: Ptr<Box<[i32]>> = a.as_pointer();
                 },
                 || {
-                    ({ array_at_45(LvalueRef::bind((a).clone()), 5_usize) })
+                    ({ array_at_50(LvalueRef::bind((a).clone()), 5_usize) })
                         .as_pointer()
                         .write(1);
                 }
@@ -4973,7 +5001,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_26(
+        expect_31(
             Ptr::<i8>::from_string_literal(b"substr"),
             lambda!(
                 {
@@ -4986,7 +5014,7 @@ fn main_0() -> i32 {
                             temporary!(
                                 __tmp_7,
                                 ({
-                                    throwing_basic_string_substr_46(
+                                    throwing_basic_string_substr_51(
                                         __tmp_7.as_pointer(),
                                         LvalueRef::bind((s).clone()),
                                         4_usize,
@@ -5001,7 +5029,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_27(
+        expect_32(
             Ptr::<i8>::from_string_literal(b"string::erase"),
             lambda!(
                 {
@@ -5009,7 +5037,7 @@ fn main_0() -> i32 {
                 },
                 || {
                     ({
-                        throwing_basic_string_erase_47(
+                        throwing_basic_string_erase_52(
                             LvalueRef::bind((s).clone()),
                             9_usize,
                             usize::MAX,
@@ -5020,7 +5048,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_28(
+        expect_33(
             Ptr::<i8>::from_string_literal(b"string::insert"),
             lambda!(
                 {
@@ -5028,7 +5056,7 @@ fn main_0() -> i32 {
                 },
                 || {
                     ({
-                        throwing_basic_string_insert_48(
+                        throwing_basic_string_insert_53(
                             LvalueRef::bind((s).clone()),
                             9_usize,
                             Ptr::<i8>::from_string_literal(b"x"),
@@ -5039,7 +5067,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_29(
+        expect_34(
             Ptr::<i8>::from_string_literal(b"string::replace"),
             lambda!(
                 {
@@ -5047,7 +5075,7 @@ fn main_0() -> i32 {
                 },
                 || {
                     ({
-                        throwing_basic_string_replace_49(
+                        throwing_basic_string_replace_54(
                             LvalueRef::bind((s).clone()),
                             9_usize,
                             1_usize,
@@ -5059,7 +5087,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_30(
+        expect_35(
             Ptr::<i8>::from_string_literal(b"string::compare"),
             lambda!(
                 {
@@ -5067,7 +5095,7 @@ fn main_0() -> i32 {
                 },
                 || {
                     ({
-                        throwing_basic_string_compare_50(
+                        throwing_basic_string_compare_55(
                             LvalueRef::bind((s).clone()),
                             9_usize,
                             1_usize,
@@ -5079,7 +5107,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_31(
+        expect_36(
             Ptr::<i8>::from_string_literal(b"stoi"),
             FnPtr::<fn()>::new(|| {
                 {
@@ -5093,7 +5121,7 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         );
-                        stoi_51(
+                        stoi_56(
                             LvalueRef::bind(__tmp_8.as_pointer()),
                             Ptr::<usize>::null(),
                             10,
@@ -5104,7 +5132,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_32(
+        expect_37(
             Ptr::<i8>::from_string_literal(b"stoi range"),
             FnPtr::<fn()>::new(|| {
                 {
@@ -5118,7 +5146,7 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         );
-                        stoi_51(
+                        stoi_56(
                             LvalueRef::bind(__tmp_9.as_pointer()),
                             Ptr::<usize>::null(),
                             10,
@@ -5129,7 +5157,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_33(
+        expect_38(
             Ptr::<i8>::from_string_literal(b"stod"),
             FnPtr::<fn()>::new(|| {
                 {
@@ -5143,14 +5171,14 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         );
-                        stod_52(LvalueRef::bind(__tmp_10.as_pointer()), Ptr::<usize>::null())
+                        stod_57(LvalueRef::bind(__tmp_10.as_pointer()), Ptr::<usize>::null())
                     })
                 };
             }),
         )
     });
     ({
-        expect_34(
+        expect_39(
             Ptr::<i8>::from_string_literal(b"stoul"),
             FnPtr::<fn()>::new(|| {
                 {
@@ -5164,7 +5192,7 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         );
-                        stoul_53(
+                        stoul_58(
                             LvalueRef::bind(__tmp_11.as_pointer()),
                             Ptr::<usize>::null(),
                             10,
@@ -5175,7 +5203,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_35(
+        expect_40(
             Ptr::<i8>::from_string_literal(b"stoull"),
             FnPtr::<fn()>::new(|| {
                 {
@@ -5190,7 +5218,7 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         );
-                        stoull_54(
+                        stoull_59(
                             LvalueRef::bind(__tmp_12.as_pointer()),
                             Ptr::<usize>::null(),
                             10,
@@ -5201,27 +5229,27 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_36(
+        expect_41(
             Ptr::<i8>::from_string_literal(b"optional"),
             FnPtr::<fn()>::new(|| {
                 let o: Value<std_optional_int_> =
                     Rc::new(RefCell::new(<std_optional_int_>::default()));
                 let _dtor_o = DestroyGuard::new(&o);
-                ({ std_optional_int_::value_30(LvalueRef::bind(o.as_pointer())) });
+                ({ std_optional_int_::value_32(LvalueRef::bind(o.as_pointer())) });
             }),
         )
     });
     ({
-        expect_37(
+        expect_42(
             Ptr::<i8>::from_string_literal(b"variant"),
             FnPtr::<fn()>::new(|| {
                 object!(x, std_variant_int__char_::constructor_1_1());
-                ({ get_19(LvalueRef::bind(x.as_pointer())) });
+                ({ get_24(LvalueRef::bind(x.as_pointer())) });
             }),
         )
     });
     ({
-        expect_38(
+        expect_43(
             Ptr::<i8>::from_string_literal(b"any"),
             FnPtr::<fn()>::new(|| {
                 object!(x, (std_any), |x| {
@@ -5236,7 +5264,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_39(
+        expect_44(
             Ptr::<i8>::from_string_literal(b"function"),
             FnPtr::<fn()>::new(|| {
                 let f: Value<std_function_void____> =
@@ -5247,17 +5275,17 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_40(
+        expect_45(
             Ptr::<i8>::from_string_literal(b"dynamic_cast"),
             FnPtr::<fn()>::new(|| {
                 object!(b, B::constructor_1());
                 let r: Ptr<B> = b.as_pointer();
-                ({ dynamic_cast_or_throw_55(LvalueRef::bind((r).clone())) });
+                ({ dynamic_cast_or_throw_60(LvalueRef::bind((r).clone())) });
             }),
         )
     });
     ({
-        expect_41(
+        expect_46(
             Ptr::<i8>::from_string_literal(b"reserve"),
             lambda!(
                 {
@@ -5265,7 +5293,7 @@ fn main_0() -> i32 {
                 },
                 || {
                     ({
-                        throwing_vector_reserve_56(LvalueRef::bind((v).clone()), {
+                        throwing_vector_reserve_61(LvalueRef::bind((v).clone()), {
                             ((*v.upgrade().deref()).max_size() as usize).wrapping_add(1_usize)
                         })
                     });
@@ -5274,7 +5302,7 @@ fn main_0() -> i32 {
         )
     });
     ({
-        expect_42(
+        expect_47(
             Ptr::<i8>::from_string_literal(b"bad_alloc"),
             FnPtr::<fn()>::new(|| {
                 ::libcc2rs::throw(
@@ -5306,19 +5334,19 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                stoi_51(
+                stoi_56(
                     LvalueRef::bind(__tmp_14.as_pointer()),
                     Ptr::<usize>::null(),
                     10,
                 )
             }),
-            (({ throwing_vector_at_43(LvalueRef::bind(v.as_pointer()), 0_usize,) })
+            (({ throwing_vector_at_48(LvalueRef::bind(v.as_pointer()), 0_usize,) })
                 .as_pointer()
                 .read())
         )
     };
     match ::libcc2rs::catch::<()>(&["St9exception"], || {
-        ({ throwing_vector_at_43(LvalueRef::bind(v.as_pointer()), 7_usize) });
+        ({ throwing_vector_at_48(LvalueRef::bind(v.as_pointer()), 7_usize) });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -5346,7 +5374,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                stoi_51(
+                stoi_56(
                     LvalueRef::bind(__tmp_15.as_pointer()),
                     Ptr::<usize>::null(),
                     10,
@@ -5371,7 +5399,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn array_at_45(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32> {
+pub fn array_at_50(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
     if (n >= (2_u64 as usize)) {
         ({ throwing___throw_out_of_range_8(Ptr::<i8>::from_string_literal(b"array::at")) });
@@ -5380,10 +5408,10 @@ pub fn array_at_45(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32>
 }
 pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        ({ throwing___throw_bad_typeid_59() });
+        ({ throwing___throw_bad_typeid_64() });
     }
     {
-        let mut node: Ptr<Node_57> = (*first_58.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_62> = (*first_63.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ({
@@ -5411,17 +5439,17 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_57 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_62 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_58.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_63.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_58.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_58.with(Value::clone).borrow()), info));
+    first_63.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!((*first_63.with(Value::clone).borrow()), info));
 }
-pub fn dynamic_cast_or_throw_55(object: LvalueRef<B>) -> LvalueRef<D> {
+pub fn dynamic_cast_or_throw_60(object: LvalueRef<B>) -> LvalueRef<D> {
     let object = object.as_pointer();
     {
         let mut p: Ptr<D> = {
@@ -5439,10 +5467,10 @@ pub fn dynamic_cast_or_throw_55(object: LvalueRef<B>) -> LvalueRef<D> {
             return LvalueRef::bind(p);
         }
     }
-    ({ throwing___throw_bad_cast_60() });
+    ({ throwing___throw_bad_cast_65() });
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_invalid_argument_61(mut what: Ptr<i8>) {
+pub fn throwing___throw_invalid_argument_66(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_invalid_argument as ZeroInitialization>::zero_init());
@@ -5461,7 +5489,7 @@ pub fn throwing___throw_invalid_argument_61(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_length_error_62(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_67(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -5499,7 +5527,7 @@ pub fn throwing___throw_out_of_range_8(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_cast_60() {
+pub fn throwing___throw_bad_cast_65() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_cast as ZeroInitialization>::zero_init());
@@ -5515,7 +5543,7 @@ pub fn throwing___throw_bad_cast_60() {
         ],
     );
 }
-pub fn throwing___throw_bad_typeid_59() {
+pub fn throwing___throw_bad_typeid_64() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_typeid as ZeroInitialization>::zero_init());
@@ -5563,7 +5591,7 @@ pub fn throwing___throw_bad_optional_access_12() {
         ],
     );
 }
-pub fn throwing___throw_bad_variant_access_18() {
+pub fn throwing___throw_bad_variant_access_23() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_variant_access as ZeroInitialization>::zero_init());
@@ -5598,7 +5626,7 @@ pub fn throwing___throw_bad_any_cast_3() {
         ],
     );
 }
-pub fn basic_string_replace_63(
+pub fn basic_string_replace_68(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut count: usize,
@@ -5613,7 +5641,7 @@ pub fn basic_string_replace_63(
     let _dtor_copy = DestroyGuard::new(&copy);
     return LvalueRef::bind(
         ({
-            throwing_basic_string_replace_64(
+            throwing_basic_string_replace_69(
                 LvalueRef::bind((self_).clone()),
                 pos,
                 count,
@@ -5624,7 +5652,7 @@ pub fn basic_string_replace_63(
         .as_pointer(),
     );
 }
-pub fn basic_string_compare_65(
+pub fn basic_string_compare_70(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
     mut count: usize,
@@ -5636,7 +5664,7 @@ pub fn basic_string_compare_65(
         (*temporary!(
             __tmp_16,
             ({
-                throwing_basic_string_substr_46(
+                throwing_basic_string_substr_51(
                     __tmp_16.as_pointer(),
                     LvalueRef::bind((self_).clone()),
                     pos,
@@ -5649,7 +5677,7 @@ pub fn basic_string_compare_65(
         .compare_chars(&(chars).to_c_bytes()) as i32
     };
 }
-pub fn stod_52(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
+pub fn stod_57(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -5657,7 +5685,7 @@ pub fn stod_52(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     libcc2rs::cpp2rust_errno().write(0);
     let mut value: f64 = libcc2rs::c_strtod(((begin).clone()), (after.as_pointer()));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
-        ({ throwing___throw_invalid_argument_61(Ptr::<i8>::from_string_literal(b"stod")) });
+        ({ throwing___throw_invalid_argument_66(Ptr::<i8>::from_string_literal(b"stod")) });
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
         ({ throwing___throw_out_of_range_8(Ptr::<i8>::from_string_literal(b"stod")) });
@@ -5668,7 +5696,7 @@ pub fn stod_52(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     }
     return value;
 }
-pub fn stoul_53(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
+pub fn stoul_58(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -5676,7 +5704,7 @@ pub fn stoul_53(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base
     libcc2rs::cpp2rust_errno().write(0);
     let mut value: u64 = libcc2rs::c_strtoul(((begin).clone()), (after.as_pointer()), (base));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
-        ({ throwing___throw_invalid_argument_61(Ptr::<i8>::from_string_literal(b"stoul")) });
+        ({ throwing___throw_invalid_argument_66(Ptr::<i8>::from_string_literal(b"stoul")) });
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
         ({ throwing___throw_out_of_range_8(Ptr::<i8>::from_string_literal(b"stoul")) });
@@ -5687,7 +5715,7 @@ pub fn stoul_53(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base
     }
     return value;
 }
-pub fn stoull_54(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
+pub fn stoull_59(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -5695,7 +5723,7 @@ pub fn stoull_54(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     libcc2rs::cpp2rust_errno().write(0);
     let mut value: u64 = libcc2rs::c_strtoul(((begin).clone()), (after.as_pointer()), (base));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
-        ({ throwing___throw_invalid_argument_61(Ptr::<i8>::from_string_literal(b"stoull")) });
+        ({ throwing___throw_invalid_argument_66(Ptr::<i8>::from_string_literal(b"stoull")) });
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
         ({ throwing___throw_out_of_range_8(Ptr::<i8>::from_string_literal(b"stoull")) });
@@ -5706,7 +5734,7 @@ pub fn stoull_54(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     }
     return value;
 }
-pub fn stoi_51(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
+pub fn stoi_56(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -5714,7 +5742,7 @@ pub fn stoi_51(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     libcc2rs::cpp2rust_errno().write(0);
     let mut value: i64 = libcc2rs::c_strtol(((begin).clone()), (after.as_pointer()), (base));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
-        ({ throwing___throw_invalid_argument_61(Ptr::<i8>::from_string_literal(b"stoi")) });
+        ({ throwing___throw_invalid_argument_66(Ptr::<i8>::from_string_literal(b"stoi")) });
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
         ({ throwing___throw_out_of_range_8(Ptr::<i8>::from_string_literal(b"stoi")) });
@@ -5725,7 +5753,7 @@ pub fn stoi_51(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     }
     return (value as i32);
 }
-pub fn throwing_basic_string_at_44(self_: LvalueRef<Vec<i8>>, mut pos: usize) -> LvalueRef<i8> {
+pub fn throwing_basic_string_at_49(self_: LvalueRef<Vec<i8>>, mut pos: usize) -> LvalueRef<i8> {
     let self_ = self_.as_pointer();
     if ({ pos } >= { ((*self_.upgrade().deref()).len() - 1) }) {
         {
@@ -5804,7 +5832,7 @@ pub fn throwing_basic_string_at_44(self_: LvalueRef<Vec<i8>>, mut pos: usize) ->
     }
     return LvalueRef::bind(self_.decay().offset(pos));
 }
-pub fn check_position_66(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut name: Ptr<i8>) {
+pub fn check_position_71(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut name: Ptr<i8>) {
     let self_ = self_.const_cast();
     if ({ pos } > { ((*self_.upgrade().deref()).len() - 1) }) {
         {
@@ -5905,7 +5933,7 @@ pub fn check_position_66(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut n
         };
     }
 }
-pub fn throwing_basic_string_substr_46(
+pub fn throwing_basic_string_substr_51(
     __return: Ptr<Vec<i8>>,
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -5913,7 +5941,7 @@ pub fn throwing_basic_string_substr_46(
 ) {
     let self_ = self_.const_cast();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"substr"),
@@ -5931,14 +5959,14 @@ pub fn throwing_basic_string_substr_46(
     });
     return;
 }
-pub fn throwing_basic_string_erase_47(
+pub fn throwing_basic_string_erase_52(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut n: usize,
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"erase"),
@@ -5949,14 +5977,14 @@ pub fn throwing_basic_string_erase_47(
         (self_).clone()
     });
 }
-pub fn throwing_basic_string_insert_48(
+pub fn throwing_basic_string_insert_53(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut other: Ptr<i8>,
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"insert"),
@@ -5968,7 +5996,7 @@ pub fn throwing_basic_string_insert_48(
         (self_).clone()
     });
 }
-pub fn throwing_basic_string_replace_49(
+pub fn throwing_basic_string_replace_54(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut n: usize,
@@ -5976,17 +6004,17 @@ pub fn throwing_basic_string_replace_49(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"replace"),
         )
     });
     return LvalueRef::bind(
-        ({ basic_string_replace_63(LvalueRef::bind((self_).clone()), pos, n, other) }).as_pointer(),
+        ({ basic_string_replace_68(LvalueRef::bind((self_).clone()), pos, n, other) }).as_pointer(),
     );
 }
-pub fn throwing_basic_string_replace_64(
+pub fn throwing_basic_string_replace_69(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut n: usize,
@@ -5995,7 +6023,7 @@ pub fn throwing_basic_string_replace_64(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"replace"),
@@ -6007,7 +6035,7 @@ pub fn throwing_basic_string_replace_64(
         (self_).clone()
     });
 }
-pub fn throwing_basic_string_compare_50(
+pub fn throwing_basic_string_compare_55(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
     mut n: usize,
@@ -6015,15 +6043,15 @@ pub fn throwing_basic_string_compare_50(
 ) -> i32 {
     let self_ = self_.const_cast();
     ({
-        check_position_66(
+        check_position_71(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"compare"),
         )
     });
-    return ({ basic_string_compare_65(LvalueRef::bind((self_).clone()), pos, n, other) });
+    return ({ basic_string_compare_70(LvalueRef::bind((self_).clone()), pos, n, other) });
 }
-pub fn throwing_vector_at_43(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> LvalueRef<i32> {
+pub fn throwing_vector_at_48(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
     if ({ n } >= { (*self_.upgrade().deref()).size() }) {
         {
@@ -6100,10 +6128,10 @@ pub fn throwing_vector_at_43(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> 
     }
     return LvalueRef::bind(({ (*self_.upgrade().deref()).element((n)) }));
 }
-pub fn throwing_vector_reserve_56(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
+pub fn throwing_vector_reserve_61(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
-        ({ throwing___throw_length_error_62(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
+        ({ throwing___throw_length_error_67(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
     }
     CxxVector::reserve(((self_).clone()).bind_lvalue(), (n));
 }
@@ -6112,16 +6140,16 @@ pub fn throwing_vector_reserve_56(self_: LvalueRef<CxxVector<i32>>, mut n: usize
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_57 {
+pub struct Node_62 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_57>,
+    pub next: Ptr<Node_62>,
 }
 thread_local!(
-    static first_58: Value<Ptr<Node_57>> = Rc::new(RefCell::new(Ptr::<Node_57>::null()));
+    static first_63: Value<Ptr<Node_62>> = Rc::new(RefCell::new(Ptr::<Node_62>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
@@ -6281,4 +6309,10 @@ impl MoveAssignable for std_variant_int__char_ {
         unreachable!("std_variant_int__char_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = variant_npos_13.with(|_| ());
+    let _ = __copies_15.with(|_| ());
+    let _ = __moves_16.with(|_| ());
+    let _ = __copy_assigns_17.with(|_| ());
+    let _ = __move_assigns_18.with(|_| ());
+}

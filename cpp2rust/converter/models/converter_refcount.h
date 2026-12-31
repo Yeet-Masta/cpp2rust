@@ -231,8 +231,11 @@ public:
 
   void ConvertScalarInitList(clang::InitListExpr *expr) override;
   void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty) override;
-  void ConvertUnionInitList(clang::InitListExpr *expr,
-                            const clang::FieldDecl *field) override;
+  void ConvertUnionValue(clang::QualType type, const clang::FieldDecl *field,
+                         clang::Expr *init) override;
+  std::string GetZeroUnionAsString(clang::QualType type) override;
+  std::string GetUnionMemberReceiver(const clang::FieldDecl *field,
+                                     std::string_view receiver) override;
   void ConvertArrayInitList(clang::InitListExpr *expr) override;
 
   bool VisitCXXStdInitializerListExpr(

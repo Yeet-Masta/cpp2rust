@@ -162,3 +162,5 @@ typedef fpos_t t3;
 #if defined(__GLIBC__)
 typedef struct _IO_FILE t4;
 #endif
+
+int (*f63)(char *, const char *, ...) = sprintf;

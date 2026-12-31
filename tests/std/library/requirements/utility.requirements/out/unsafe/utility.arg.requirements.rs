@@ -932,36 +932,25 @@ pub unsafe fn test_7() {
         )
     );
     {
-        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
-        temporary!(__tmp_25: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_21: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
                     __tmp_21,
-                    match ((temporary!(__tmp_23 = 2) as *const i32),) {
-                        (__tmp_22,) => {
-                            {
-                                let __it = (temporary!(__tmp_24 = (badges).begin()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                let __last = (temporary!(__tmp_25 = (badges).end()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.bind_lvalue_const(),
-                                    __last.bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const()),
-                                    (&(*__tmp_22)).bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                                }
-                                Constructor::construct((&raw mut __tmp_21), (__it.bind_rvalue(),));
-                            }
-                        }
-                    }
+                    ({
+                        temporary!(__tmp_22 = (badges).begin());
+                        temporary!(__tmp_23 = (badges).end());
+                        temporary!(__tmp_24 = 2);
+                        find_8(
+                            &raw mut __tmp_21,
+                            ParameterObject::bind(&mut __tmp_22),
+                            ParameterObject::bind(&mut __tmp_23),
+                            LvalueRef::bind(&mut __tmp_24),
+                        )
+                    })
                 ))
                 .bind_lvalue_const()
             )
@@ -970,35 +959,25 @@ pub unsafe fn test_7() {
         )
     };
     {
-        temporary!(__tmp_28: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
-        temporary!(__tmp_29: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         temporary!(__tmp_26: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_26,
-                    match ((&mut (8) as *const i32),) {
-                        (__tmp_27,) => {
-                            {
-                                let __it = (temporary!(__tmp_28 = (badges).begin()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                let __last = (temporary!(__tmp_29 = (badges).end()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.bind_lvalue_const(),
-                                    __last.bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const()),
-                                    (&(*__tmp_27)).bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                                }
-                                Constructor::construct((&raw mut __tmp_26), (__it.bind_rvalue(),));
-                            }
-                        }
-                    }
+                    __tmp_25,
+                    ({
+                        temporary!(__tmp_26 = (badges).begin());
+                        temporary!(__tmp_27 = (badges).end());
+                        temporary!(__tmp_28 = 8);
+                        find_8(
+                            &raw mut __tmp_25,
+                            ParameterObject::bind(&mut __tmp_26),
+                            ParameterObject::bind(&mut __tmp_27),
+                            LvalueRef::bind(&mut __tmp_28),
+                        )
+                    })
                 ))
                 .bind_lvalue_const(),
                 (&mut ((badges).end())).bind_lvalue_const()
@@ -1006,7 +985,7 @@ pub unsafe fn test_7() {
         )
     };
 }
-pub static mut less_calls_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut less_calls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1023,12 +1002,12 @@ impl table29_member_operator_Version {
     ) -> bool {
         let this = (this.as_ptr() as *const table29_member_operator_Version);
         let other = (other.as_ptr() as *const table29_member_operator_Version);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_8)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)).prefix_inc();
         return (((*this).major) < ((*other).major))
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
     }
 }
-pub unsafe fn test_9() {
+pub unsafe fn test_10() {
     let mut old_version: table29_member_operator_Version =
         table29_member_operator_Version { major: 1, minor: 4 };
     let mut new_version: table29_member_operator_Version =
@@ -1059,7 +1038,7 @@ pub unsafe fn test_9() {
         .major)
             == (1))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_8)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)) == (2)));
     object!(
         versions,
         (CxxVector<table29_member_operator_Version>),
@@ -1077,13 +1056,13 @@ pub unsafe fn test_9() {
         )
     );
     {
+        temporary!(__tmp_29: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         temporary!(__tmp_30: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_30 = (versions).begin()))
+            let __first = (temporary!(__tmp_29 = (versions).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_31 = (versions).end()))
+            let __last = (temporary!(__tmp_30 = (versions).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -1133,19 +1112,19 @@ pub unsafe fn test_9() {
             && (((*(versions).element((2_usize))).minor) == (1)))
     );
     {
-        temporary!(__tmp_33: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
-        temporary!(__tmp_34: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         temporary!(__tmp_32: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
-                (temporary!(__tmp_32, {
-                    let __it = (temporary!(__tmp_33 = (versions).begin()))
+                (temporary!(__tmp_31, {
+                    let __it = (temporary!(__tmp_32 = (versions).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_34 = (versions).end()))
+                    let __last = (temporary!(__tmp_33 = (versions).end()))
                         .bind_parameter_object()
                         .as_ptr();
-                    Constructor::construct((&raw mut __tmp_32), (__it.bind_lvalue_const(),));
+                    Constructor::construct((&raw mut __tmp_31), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
@@ -1156,11 +1135,11 @@ pub unsafe fn test_9() {
                             __last.bind_lvalue_const(),
                         ) {
                             if LessThanComparable::is_less(
-                                Indirection::indirection((&raw mut __tmp_32).bind_lvalue_const()),
+                                Indirection::indirection((&raw mut __tmp_31).bind_lvalue_const()),
                                 Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_32).bind_lvalue(),
+                                    (&raw mut __tmp_31).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -1181,8 +1160,8 @@ pub unsafe fn test_9() {
     ( * ((std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut downloads ) , LvalueRef ::bind ( & new_version ) , ) ).as_ptr() as *mut i32 ) ) += 1 ;
     assert!((( ( std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___true_ :: size ( LvalueRef::bind(&raw const downloads . __base ) , ) ) == ( 2_usize ) ) ));
     {
-        temporary!(__tmp_35: std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ = ZeroInitialization::zero_init());
-        assert!((( ( (( * std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_35 = std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___true_ :: begin_13 ( LvalueRef::bind(&raw mut downloads . __base ) , ) ) ) ) ) , ) ) ).1 ) == ( 3 ) ) ))
+        temporary!(__tmp_34: std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ = ZeroInitialization::zero_init());
+        assert!((( ( (( * std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_34 = std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___true_ :: begin_13 ( LvalueRef::bind(&raw mut downloads . __base ) , ) ) ) ) ) , ) ) ).1 ) == ( 3 ) ) ))
     };
     assert!((( ( ( * ((std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut downloads ) , LvalueRef ::bind ( & new_version ) , ) ).as_ptr() as *mut i32 ) ) ) == ( 8 ) ) ));
 }
@@ -1211,7 +1190,7 @@ impl table29_other_operator_shapes_Weight {
 pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
-pub unsafe fn operator_lt_10(
+pub unsafe fn operator_lt_11(
     lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
     rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
 ) -> bool {
@@ -1275,17 +1254,17 @@ impl table29_other_operator_shapes_Length {
         return (((*this).meters) == ((*_a0).meters));
     }
 }
-pub unsafe fn test_11() {
+pub unsafe fn test_12() {
     {
+        temporary!(__tmp_35: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
         temporary!(__tmp_36: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
-        temporary!(__tmp_37: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_36 = table29_other_operator_shapes_Weight { grams: 3 });
-                temporary!(__tmp_37 = table29_other_operator_shapes_Weight { grams: 5 });
+                temporary!(__tmp_35 = table29_other_operator_shapes_Weight { grams: 3 });
+                temporary!(__tmp_36 = table29_other_operator_shapes_Weight { grams: 5 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_36);
-                    let __b: *const _ = (&mut __tmp_37);
+                    let __a: *const _ = (&mut __tmp_35);
+                    let __b: *const _ = (&mut __tmp_36);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1298,15 +1277,15 @@ pub unsafe fn test_11() {
         )
     };
     {
+        temporary!(__tmp_37: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
         temporary!(__tmp_38: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
-        temporary!(__tmp_39: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_38 = table29_other_operator_shapes_Height { millimeters: 30 });
-                temporary!(__tmp_39 = table29_other_operator_shapes_Height { millimeters: 50 });
+                temporary!(__tmp_37 = table29_other_operator_shapes_Height { millimeters: 30 });
+                temporary!(__tmp_38 = table29_other_operator_shapes_Height { millimeters: 50 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_38);
-                    let __b: *const _ = (&mut __tmp_39);
+                    let __a: *const _ = (&mut __tmp_37);
+                    let __b: *const _ = (&mut __tmp_38);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1319,15 +1298,15 @@ pub unsafe fn test_11() {
         )
     };
     {
+        temporary!(__tmp_39: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
         temporary!(__tmp_40: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
-        temporary!(__tmp_41: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_40 = table29_other_operator_shapes_Depth { millimeters: 7 });
-                temporary!(__tmp_41 = table29_other_operator_shapes_Depth { millimeters: 4 });
+                temporary!(__tmp_39 = table29_other_operator_shapes_Depth { millimeters: 7 });
+                temporary!(__tmp_40 = table29_other_operator_shapes_Depth { millimeters: 4 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_40);
-                    let __b: *const _ = (&mut __tmp_41);
+                    let __a: *const _ = (&mut __tmp_39);
+                    let __b: *const _ = (&mut __tmp_40);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1340,15 +1319,15 @@ pub unsafe fn test_11() {
         )
     };
     {
+        temporary!(__tmp_41: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
         temporary!(__tmp_42: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
-        temporary!(__tmp_43: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_42 = table29_other_operator_shapes_Length { meters: 2 });
-                temporary!(__tmp_43 = table29_other_operator_shapes_Length { meters: 9 });
+                temporary!(__tmp_41 = table29_other_operator_shapes_Length { meters: 2 });
+                temporary!(__tmp_42 = table29_other_operator_shapes_Length { meters: 9 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_42);
-                    let __b: *const _ = (&mut __tmp_43);
+                    let __a: *const _ = (&mut __tmp_41);
+                    let __b: *const _ = (&mut __tmp_42);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1396,17 +1375,17 @@ impl table29_result_convertible_to_bool_Priority {
         };
     }
 }
-pub unsafe fn test_12() {
+pub unsafe fn test_13() {
     {
+        temporary!(__tmp_43: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         temporary!(__tmp_44: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
-        temporary!(__tmp_45: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_44 = table29_result_convertible_to_bool_Priority { level: 2 });
-                temporary!(__tmp_45 = table29_result_convertible_to_bool_Priority { level: 6 });
+                temporary!(__tmp_43 = table29_result_convertible_to_bool_Priority { level: 2 });
+                temporary!(__tmp_44 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_44);
-                    let __b: *const _ = (&mut __tmp_45);
+                    let __a: *const _ = (&mut __tmp_43);
+                    let __b: *const _ = (&mut __tmp_44);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1419,15 +1398,15 @@ pub unsafe fn test_12() {
         )
     };
     {
+        temporary!(__tmp_45: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         temporary!(__tmp_46: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
-        temporary!(__tmp_47: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_46 = table29_result_convertible_to_bool_Priority { level: 2 });
-                temporary!(__tmp_47 = table29_result_convertible_to_bool_Priority { level: 6 });
+                temporary!(__tmp_45 = table29_result_convertible_to_bool_Priority { level: 2 });
+                temporary!(__tmp_46 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_46);
-                    let __b: *const _ = (&mut __tmp_47);
+                    let __a: *const _ = (&mut __tmp_45);
+                    let __b: *const _ = (&mut __tmp_46);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1456,13 +1435,13 @@ pub unsafe fn test_12() {
         )
     );
     {
+        temporary!(__tmp_47: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_48: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        temporary!(__tmp_49: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_48 = (priorities).begin()))
+            let __first = (temporary!(__tmp_47 = (priorities).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_49 = (priorities).end()))
+            let __last = (temporary!(__tmp_48 = (priorities).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -1503,19 +1482,19 @@ pub unsafe fn test_12() {
     assert!((((*(priorities).element((1_usize))).level) == (3)));
     assert!((((*(priorities).element((2_usize))).level) == (5)));
     {
-        temporary!(__tmp_51: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        temporary!(__tmp_52: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_50: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
+        temporary!(__tmp_51: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
-                (temporary!(__tmp_50, {
-                    let __it = (temporary!(__tmp_51 = (priorities).begin()))
+                (temporary!(__tmp_49, {
+                    let __it = (temporary!(__tmp_50 = (priorities).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_52 = (priorities).end()))
+                    let __last = (temporary!(__tmp_51 = (priorities).end()))
                         .bind_parameter_object()
                         .as_ptr();
-                    Constructor::construct((&raw mut __tmp_50), (__it.bind_lvalue_const(),));
+                    Constructor::construct((&raw mut __tmp_49), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
@@ -1526,11 +1505,11 @@ pub unsafe fn test_12() {
                             __last.bind_lvalue_const(),
                         ) {
                             if LessThanComparable::is_less(
-                                Indirection::indirection((&raw mut __tmp_50).bind_lvalue_const()),
+                                Indirection::indirection((&raw mut __tmp_49).bind_lvalue_const()),
                                 Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_50).bind_lvalue(),
+                                    (&raw mut __tmp_49).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -1564,7 +1543,7 @@ impl pairs_spec_p3_members_order_pairs_Rank {
         return (((*this).value) < ((*other).value));
     }
 }
-pub unsafe fn test_13() {
+pub unsafe fn test_14() {
     let mut low: (pairs_spec_p3_members_order_pairs_Rank, i32) =
         ((pairs_spec_p3_members_order_pairs_Rank { value: 1 }), (9));
     let mut high: (pairs_spec_p3_members_order_pairs_Rank, i32) =
@@ -1629,11 +1608,43 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     test_6();
     test_7();
-    test_9();
-    test_11();
+    test_10();
     test_12();
     test_13();
+    test_14();
     return 0;
+}
+pub unsafe fn find_8(
+    __return: *mut RandomAccessIterator<table28_result_convertible_to_bool_Badge>,
+    first: ParameterObject<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>,
+    last: ParameterObject<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>,
+    value: LvalueRef<Const<i32>>,
+) {
+    let first =
+        (first.as_ptr() as *mut RandomAccessIterator<table28_result_convertible_to_bool_Badge>);
+    let last =
+        (last.as_ptr() as *mut RandomAccessIterator<table28_result_convertible_to_bool_Badge>);
+    let value = (value.as_ptr() as *const i32);
+    'loop_: while {
+        temporary!(__tmp_52: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+        (NotEqualComparable::is_not_equal((first).bind_lvalue_const(), (last).bind_lvalue_const()))
+            && (!(table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_52 = (table28_result_convertible_to_bool_Badge::operator_eq(
+                        LvalueRef::bind(
+                            &raw const (*((Indirection::indirection((first).bind_lvalue_const()))
+                                .as_ptr()
+                                as *mut table28_result_convertible_to_bool_Badge))
+                        ),
+                        LvalueRef::bind(value),
+                    ))
+                ))),
+            ))))
+    } {
+        PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
+    }
+    Constructor::construct((__return), ((first).bind_rvalue(),));
+    return;
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     for table28_equal_operator_Ticket
@@ -1688,23 +1699,6 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
         ));
     }
 }
-impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
-    for table28_result_convertible_to_bool_Badge
-{
-    type EqualResult = table28_result_convertible_to_bool_Truth;
-    unsafe fn equal(
-        __return: *mut table28_result_convertible_to_bool_Truth,
-        a: LvalueRef<Self>,
-        b: LvalueRef<Const<i32>>,
-    ) {
-        let a = (a.as_ptr() as *mut Self);
-        let b = (b.as_ptr() as *const i32);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
-    }
-}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     for table29_member_operator_Version
 {
@@ -1751,7 +1745,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         __return.write(
             ({
                 let _lhs: *const Self = a;
-                operator_lt_10(LvalueRef::bind(_lhs), LvalueRef::bind(b))
+                operator_lt_11(LvalueRef::bind(_lhs), LvalueRef::bind(b))
             }),
         );
     }
@@ -1971,5 +1965,5 @@ impl Constructor<(RvalueRef<Self>,)> for table29_result_convertible_to_bool_Prio
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const less_calls_8);
+    std::cell::LazyCell::force(&*&raw const less_calls_9);
 }

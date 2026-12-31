@@ -22,6 +22,15 @@ pub fn is_bit_field(field: &Field) -> bool {
     field.attrs.iter().any(|attr| attr.path().is_ident("bits"))
 }
 
+// The members of a union that are objects have a field each, whose value is not
+// in the bytes of the union.
+pub fn is_object(field: &Field) -> bool {
+    field
+        .attrs
+        .iter()
+        .any(|attr| attr.path().is_ident("object"))
+}
+
 pub fn expand(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;

@@ -533,7 +533,7 @@ impl std_nullopt_t {
     }
 }
 impl std_optional_std_basic_string_char__ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: *const [libc::c_char; 3]) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: *const [libc::c_char; 3]) {
         (&raw mut (*this).value_).write(
             (Box::leak(Box::new({
                 let mut __tmp_1 = { (*value).as_ptr() };
@@ -555,7 +555,7 @@ pub struct std_optional_std_basic_string_char__ {
     value_: *mut Vec<libc::c_char>,
 }
 impl std_optional_std_basic_string_char__ {
-    pub unsafe fn constructor_4(
+    pub unsafe fn constructor_5(
         this: *mut Self,
         other: RvalueRef<std_optional_std_basic_string_char__>,
     ) {
@@ -568,7 +568,7 @@ impl std_optional_std_basic_string_char__ {
             ))) as *mut Vec<libc::c_char>);
         }
     }
-    pub unsafe fn operator_arrow_22(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
+    pub unsafe fn operator_arrow_24(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
         let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__);
         return (*this).value_;
     }
@@ -585,6 +585,15 @@ impl Destructible for std_optional_std_basic_string_char__ {
         };
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_cpp2rust_optional_unusable {
+    __empty: u8,
+}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_std_basic_string_char__ {}
 pub unsafe fn take_6(__return: *mut Vec<libc::c_char>, x: LvalueRef<Vec<libc::c_char>>) {
     let x = (x.as_ptr() as *mut Vec<libc::c_char>);
@@ -801,16 +810,16 @@ unsafe fn main_0() -> i32 {
     };
     object!(
         o,
-        std_optional_std_basic_string_char__::constructor_5_1(&std::mem::transmute(*b"oo\0"))
+        std_optional_std_basic_string_char__::constructor_6_1(&std::mem::transmute(*b"oo\0"))
     );
     object!(
         r,
-        std_optional_std_basic_string_char__::constructor_4(RvalueRef::bind(&mut o))
+        std_optional_std_basic_string_char__::constructor_5(RvalueRef::bind(&mut o))
     );
     {
         {
             let mut __tmp_4 = {
-                (((*(std_optional_std_basic_string_char__::operator_arrow_22(LvalueRef::bind(
+                (((*(std_optional_std_basic_string_char__::operator_arrow_24(LvalueRef::bind(
                     &raw mut o,
                 )))
                 .cast_const())

@@ -72,13 +72,16 @@ struct cpp2rust_converts_optional
           disjunction<is_same<remove_cv_t<T>, bool>,
                       negation<cpp2rust_constructs_from_optional<T, U>>>> {};
 
-#if __cplusplus >= 202002L
-#define _CPP2RUST_REQUIRES(...) requires(__VA_ARGS__)
-#else
-#define _CPP2RUST_REQUIRES(...)
-#endif
+// What a special member function takes for its class if the value doesn't
+// support it, which makes it another function.
+struct cpp2rust_optional_unusable {
+  cpp2rust_optional_unusable(int, int, int);
+};
 
 template <class T> class optional {
+  template <bool Enabled>
+  using operand_ = conditional_t<Enabled, optional, cpp2rust_optional_unusable>;
+
   static_assert(!is_same_v<remove_cv_t<T>, nullopt_t> &&
                 !is_same_v<remove_cv_t<T>, in_place_t> && !is_reference_v<T> &&
                 !is_array_v<T>);
@@ -88,14 +91,15 @@ public:
 
   optional() noexcept : value_(nullptr) {}
   optional(nullopt_t) noexcept : value_(nullptr) {}
-  optional(const optional &other) _CPP2RUST_REQUIRES(is_copy_constructible_v<T>)
+  optional(const operand_<!is_copy_constructible_v<T>> &) = delete;
+  optional(const operand_<is_copy_constructible_v<T>> &other)
       : value_(nullptr) {
     if (other.value_ != nullptr) {
       value_ = new T(*other.value_);
     }
   }
-  optional(optional &&other) noexcept(is_nothrow_move_constructible_v<T>)
-      _CPP2RUST_REQUIRES(is_move_constructible_v<T>)
+  optional(operand_<is_move_constructible_v<T>> &&other) noexcept(
+      is_nothrow_move_constructible_v<T>)
       : value_(nullptr) {
     if (other.value_ != nullptr) {
       value_ = new T(std::move(*other.value_));
@@ -141,8 +145,10 @@ public:
     reset();
     return *this;
   }
-  optional &operator=(const optional &other)
-      _CPP2RUST_REQUIRES(is_copy_constructible_v<T> &&is_copy_assignable_v<T>) {
+  optional &operator=(const operand_<!(is_copy_constructible_v<T> &&
+                                       is_copy_assignable_v<T>)> &) = delete;
+  optional &operator=(const operand_<is_copy_constructible_v<T> &&
+                                     is_copy_assignable_v<T>> &other) {
     if (this == &other) {
       return *this;
     }
@@ -156,9 +162,9 @@ public:
     return *this;
   }
   optional &
-  operator=(optional &&other) noexcept(is_nothrow_move_constructible_v<T> &&
-                                       is_nothrow_move_assignable_v<T>)
-      _CPP2RUST_REQUIRES(is_move_constructible_v<T> &&is_move_assignable_v<T>) {
+  operator=(operand_<is_move_constructible_v<T> && is_move_assignable_v<T>>
+                &&other) noexcept(is_nothrow_move_constructible_v<T> &&
+                                  is_nothrow_move_assignable_v<T>) {
     if (this == &other) {
       return *this;
     }
@@ -628,7 +634,6 @@ struct cpp2rust_optional_hash<
 };
 template <class T>
 struct hash<optional<T>> : public cpp2rust_optional_hash<T> {};
-#undef _CPP2RUST_REQUIRES
 } // namespace std
 
 #endif

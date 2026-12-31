@@ -524,7 +524,11 @@ impl<
     }
 }
 
-impl<T: ByteRepr, A: ByteRepr> ByteRepr for CxxVector<T, A> {}
+impl<T: ByteRepr, A: ByteRepr> ByteRepr for CxxVector<T, A> {
+    fn byte_size() -> usize {
+        24
+    }
+}
 
 impl<T: ByteRepr, A> crate::IsNothrowMoveConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
@@ -3458,7 +3462,13 @@ unsafe fn relocate_unsafe<
     }
 }
 
-impl<T: ByteRepr> ByteRepr for Vec<T> {}
+// The bytes of a string have no representation, but pointers to it have an
+// address.
+impl<T: ByteRepr> ByteRepr for Vec<T> {
+    fn byte_size() -> usize {
+        32
+    }
+}
 
 impl<T> crate::IsNothrowMoveConstructible for Vec<T> {
     type Type = crate::TrueType;
@@ -3482,6 +3492,18 @@ impl<T: 'static> FnPtrArg for Vec<T> {
 // from.
 fn take_string<T: Default>(string: &mut Vec<T>) -> Vec<T> {
     std::mem::replace(string, vec![T::default()])
+}
+
+impl<T: Default + ByteRepr> Constructor<()> for Vec<T> {
+    fn construct(this: Ptr<Self>, _: ()) {
+        this.write(vec![T::default()]);
+    }
+}
+
+impl<T: Default> ConstructorUnsafe<()> for Vec<T> {
+    unsafe fn construct(this: *mut Self, _: ()) {
+        unsafe { std::ptr::write(this, vec![T::default()]) }
+    }
 }
 
 impl<T: Default + ByteRepr> Constructor<(RvalueRef<Self>,)> for Vec<T> {

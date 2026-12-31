@@ -865,37 +865,13 @@ pub fn size_t_in_rules_12() {
     let dst: Value<Box<[usize]>> = Rc::new(RefCell::new(
         (0..3).map(|_| 0_usize).collect::<Box<[usize]>>(),
     ));
-    {
-        temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_6: Value<Ptr< u64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<Ptr<u64>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = (temporary!(__tmp_4 = Rc::new(RefCell::new(src.decay()))))
-                    .bind_parameter_object();
-                let __last =
-                    (temporary!(__tmp_5 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
-                        .bind_parameter_object();
-                let __out = (temporary!(
-                    __tmp_6 = Rc::new(RefCell::new((dst.decay()).reinterpret_cast::<u64>()))
-                ))
-                .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    <u64 as AssignableFrom<_>>::assign_from(
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                    );
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
-            };
-        }
-    };
+    ({
+        copy_13(
+            src.decay(),
+            src.decay().offset((3) as isize),
+            (dst.decay()).reinterpret_cast::<u64>(),
+        )
+    });
     assert!(({ ((*dst.borrow())[(2) as usize] == 3_usize) }));
     let ar: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[u64]>::from(([1_u64, 2_u64, 3_u64]))));
     object!(ar2, (Box<[u64]>), |ar2| {
@@ -933,42 +909,42 @@ pub fn size_t_in_rules_12() {
     assert!((mx > mn));
     object!(m, std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___::constructor_1());
     {
-        temporary!(__tmp_7: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (( { temporary!(__tmp_7 = Rc::new(RefCell::new(1_u64 ))); std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_7.as_pointer() ) , ) } ) ).as_pointer() .write( 2_u64 )
+        temporary!(__tmp_4: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (( { temporary!(__tmp_4 = Rc::new(RefCell::new(1_u64 ))); std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_4.as_pointer() ) , ) } ) ).as_pointer() .write( 2_u64 )
     };
     let key: Value<usize> = Rc::new(RefCell::new(3_usize));
     (( { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( (key .as_pointer() ).reinterpret_cast::<u64 >() ) , ) } ) ).as_pointer() .write( 4_u64 ) ;
     {
-        temporary!(__tmp_9: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_8: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_10: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(
-                    __tmp_8 = Rc::new(RefCell::new(
+                    __tmp_5 = Rc::new(RefCell::new(
                         ({
-                            temporary!(__tmp_9 = Rc::new(RefCell::new(1_u64)));
-                            std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: find_49 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_9.as_pointer() ) , )
+                            temporary!(__tmp_6 = Rc::new(RefCell::new(1_u64)));
+                            std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: find_49 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_6.as_pointer() ) , )
                         })
                     ))
                 );
                 temporary!(
-                    __tmp_10 = Rc::new(RefCell::new(
+                    __tmp_7 = Rc::new(RefCell::new(
                         ({
                             std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: end_16 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , )
                         })
                     ))
                 );
                 operator_ne_7(
-                    LvalueRef::bind(__tmp_8.as_pointer()),
-                    LvalueRef::bind(__tmp_10.as_pointer()),
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind(__tmp_7.as_pointer()),
                 )
             })
         )
     };
     {
-        temporary!(__tmp_11: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( (*(( * ( { std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(( { std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: begin_13 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) )))) , ) } ) .upgrade().deref() ) ).0.borrow()) == 1_u64 ) ))
+        temporary!(__tmp_8: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!((( (*(( * ( { std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(( { std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: begin_13 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) )))) , ) } ) .upgrade().deref() ) ).0.borrow()) == 1_u64 ) ))
     };
     object!(m2, std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___::constructor_4(RvalueRef::bind(m .as_pointer() )));
     assert!(
@@ -1060,13 +1036,13 @@ pub fn size_t_in_rules_12() {
     ));
     CxxVector::resize((v.as_pointer()).bind_lvalue(), (5_usize));
     {
-        temporary!(__tmp_12: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::erase(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
-                __tmp_12,
+                __tmp_9,
                 Constructor::construct(
-                    (__tmp_12.as_pointer()),
+                    (__tmp_9.as_pointer()),
                     (
                         (({ Rc::new(RefCell::new((*v.borrow()).begin())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -1088,12 +1064,12 @@ pub fn size_t_in_rules_12() {
     CxxVector::push_back((v.as_pointer()).bind_lvalue(), ({ ((*k.borrow()) as u64) }));
     CxxVector::emplace_back((v.as_pointer()).bind_lvalue(), { ((*k.borrow()) as u64) });
     {
-        temporary!(__tmp_13: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_14: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __it = (temporary!(__tmp_13 = Rc::new(RefCell::new((*v.borrow()).begin()))))
+            let __it = (temporary!(__tmp_10 = Rc::new(RefCell::new((*v.borrow()).begin()))))
                 .bind_parameter_object();
-            let __last = (temporary!(__tmp_14 = Rc::new(RefCell::new((*v.borrow()).end()))))
+            let __last = (temporary!(__tmp_11 = Rc::new(RefCell::new((*v.borrow()).end()))))
                 .bind_parameter_object();
             let __value = <u64>::reference_from(({ ((*k.borrow()) as u64) }));
             while NotEqualComparable::is_not_equal(
@@ -1132,8 +1108,8 @@ pub fn size_t_in_rules_12() {
         });
     };
     {
-        temporary!(__tmp_15: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( ( ( (*(( * ( { std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: find_49 ( LvalueRef::bind(field_ptr!(m2 .as_pointer() , __base) ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) } ) )))) , ) } ) .upgrade().deref() ) ).1.borrow()) ) as usize ) == (*k.borrow()) ) ))
+        temporary!(__tmp_12: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!((( ( ( (*(( * ( { std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___true_ :: find_49 ( LvalueRef::bind(field_ptr!(m2 .as_pointer() , __base) ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) } ) )))) , ) } ) .upgrade().deref() ) ).1.borrow()) ) as usize ) == (*k.borrow()) ) ))
     };
     (( { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_3 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) } ) ).as_pointer() .write( ( big as u64 ) ) ;
     let mv : Ptr< usize > = ((( { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_3 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) } ) ).as_pointer() ).reinterpret_cast::<usize >() ;
@@ -1169,13 +1145,13 @@ pub fn size_t_in_rules_12() {
         .bind_parameter_object(),)
     ));
     {
-        temporary!(__tmp_16: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert(
             (v3.as_pointer()).bind_lvalue(),
             (temporary!(
-                __tmp_16,
+                __tmp_13,
                 Constructor::construct(
-                    (__tmp_16.as_pointer()),
+                    (__tmp_13.as_pointer()),
                     (
                         (({ Rc::new(RefCell::new((*v3.borrow()).begin())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -1192,17 +1168,17 @@ pub fn size_t_in_rules_12() {
         ({ ((*k.borrow()) as u64) }),
     );
     {
-        temporary!(__tmp_18: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_19: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_17: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (NotEqualComparable::is_not_equal(
-                (temporary!(__tmp_17, {
+                (temporary!(__tmp_14, {
                     let __it =
-                        (temporary!(__tmp_18 = Rc::new(RefCell::new((*v3.borrow()).begin()))))
+                        (temporary!(__tmp_15 = Rc::new(RefCell::new((*v3.borrow()).begin()))))
                             .bind_parameter_object();
                     let __last =
-                        (temporary!(__tmp_19 = Rc::new(RefCell::new((*v3.borrow()).end()))))
+                        (temporary!(__tmp_16 = Rc::new(RefCell::new((*v3.borrow()).end()))))
                             .bind_parameter_object();
                     let __value = <u64>::reference_from(({ ((*k.borrow()) as u64) }));
                     while NotEqualComparable::is_not_equal(
@@ -1215,7 +1191,7 @@ pub fn size_t_in_rules_12() {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     Constructor::construct(
-                        (__tmp_17.as_pointer()),
+                        (__tmp_14.as_pointer()),
                         (__it.as_pointer().bind_rvalue(),),
                     );
                 }))
@@ -1401,6 +1377,16 @@ fn main_0() -> i32 {
     assert!((u32::from_be((u32::to_be((7_u32)))) == 7_u32));
     ({ size_t_in_rules_12() });
     return 0;
+}
+pub fn copy_13(mut first: Ptr<i32>, mut last: Ptr<i32>, mut out: Ptr<u64>) -> Ptr<u64> {
+    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+        'for_body: {
+            out.write(((first.read()) as u64));
+            out.prefix_inc();
+        }
+        first.prefix_inc();
+    }
+    return out;
 }
 impl Swappable
     for std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_

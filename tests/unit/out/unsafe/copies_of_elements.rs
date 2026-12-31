@@ -2943,7 +2943,7 @@ impl std_nullopt_t {
     }
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: LvalueRef<Vec<libc::c_char>>) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: LvalueRef<Vec<libc::c_char>>) {
         let value = (value.as_ptr() as *mut Vec<libc::c_char>);
         (&raw mut (*this).value_)
             .write((Box::leak(Box::new((*value).clone())) as *mut Vec<libc::c_char>));
@@ -2959,11 +2959,11 @@ pub struct std_optional_std_basic_string_char__std_char_traits_char___std_alloca
     value_: *mut Vec<libc::c_char>,
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
+    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
         let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
         return LvalueRef::bind(&mut (*(*this).value_));
     }
-    pub unsafe fn operator_assign_14_class_std_basic_string_char__ref_0(
+    pub unsafe fn operator_assign_16_class_std_basic_string_char__ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<Vec<libc::c_char>>,
     ) -> LvalueRef<std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___>
@@ -2995,7 +2995,7 @@ impl Destructible
     }
 }
 impl std_optional_std_array_int__2__ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: LvalueRef<[i32; 2]>) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: LvalueRef<[i32; 2]>) {
         let value = (value.as_ptr() as *mut [i32; 2]);
         (&raw mut (*this).value_).write({
             let __p: *mut [i32; 2] = Box::leak(Box::new(<[i32; 2]>::zero_init()));
@@ -3014,11 +3014,11 @@ pub struct std_optional_std_array_int__2__ {
     value_: *mut [i32; 2],
 }
 impl std_optional_std_array_int__2__ {
-    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<[i32; 2]> {
+    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<[i32; 2]> {
         let this = (this.as_ptr() as *mut std_optional_std_array_int__2__);
         return LvalueRef::bind(&mut (*(*this).value_));
     }
-    pub unsafe fn operator_assign_14_struct_std_array_int__2__ref_0(
+    pub unsafe fn operator_assign_16_struct_std_array_int__2__ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<[i32; 2]>,
     ) -> LvalueRef<std_optional_std_array_int__2__> {
@@ -3052,7 +3052,7 @@ impl Destructible for std_optional_std_array_int__2__ {
     }
 }
 impl std_optional_P_ {
-    pub unsafe fn constructor_5_1(this: *mut Self, value: LvalueRef<P>) {
+    pub unsafe fn constructor_6_1(this: *mut Self, value: LvalueRef<P>) {
         let value = (value.as_ptr() as *mut P);
         (&raw mut (*this).value_).write((Box::leak(Box::new((*value).clone())) as *mut P));
     }
@@ -3066,11 +3066,11 @@ pub struct std_optional_P_ {
     value_: *mut P,
 }
 impl std_optional_P_ {
-    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<P> {
+    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<P> {
         let this = (this.as_ptr() as *mut std_optional_P_);
         return LvalueRef::bind(&mut (*(*this).value_));
     }
-    pub unsafe fn operator_assign_14_struct_P_ref_0(
+    pub unsafe fn operator_assign_16_struct_P_ref_0(
         this: LvalueRef<Self>,
         value: LvalueRef<P>,
     ) -> LvalueRef<std_optional_P_> {
@@ -3096,6 +3096,15 @@ impl Destructible for std_optional_P_ {
         };
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_cpp2rust_optional_unusable {
+    __empty: u8,
+}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 impl std_optional_std_array_int__2__ {}
 impl std_optional_P_ {}
@@ -3198,14 +3207,14 @@ pub unsafe fn copies_15(
     object!(d, (std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ ), |d| { temporary!(__tmp_23: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_24: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_4_1(d, ParameterObject::bind(temporary!(__tmp_23 = (v ).begin() )) , ParameterObject::bind(temporary!(__tmp_24 = (v ).end() )) )  });
     let mut p : (Vec<libc::c_char>, Vec<libc::c_char>) = (((( * ((std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: front_33 ( LvalueRef::bind(&raw mut l ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).clone()), ((( * ((std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: back_35 ( LvalueRef::bind(&raw mut l ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).clone())) ;
     let _dtor_p = DestroyGuard::new(&raw mut p);
-    object!(o, std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_5_1(LvalueRef::bind(& mut (p ).0 )));
-    std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_14_class_std_basic_string_char__ref_0 ( LvalueRef::bind(&raw mut o ) , LvalueRef ::bind ( & mut (p ).1 ) , ) ;
+    object!(o, std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(LvalueRef::bind(& mut (p ).0 )));
+    std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_16_class_std_basic_string_char__ref_0 ( LvalueRef::bind(&raw mut o ) , LvalueRef ::bind ( & mut (p ).1 ) , ) ;
     object!(
         t,
         (std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_),
         |t| {
             temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
-            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_3_1(t, LvalueRef::bind(& mut ( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_24 ( LvalueRef::bind(&raw mut o ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ), RvalueRef::bind(temporary!(__tmp_25 = 1 ) ))
+            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_3_1(t, LvalueRef::bind(& mut ( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut o ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ), RvalueRef::bind(temporary!(__tmp_25 = 1 ) ))
         }
     );
     object!(w, (CxxVector<(Vec<libc::c_char>, i32)>), |w| {
@@ -3430,9 +3439,9 @@ pub unsafe fn copies_16(a: ParameterObject<[i32; 2]>, b: ParameterObject<[i32; 2
     );
     object!(
         o,
-        std_optional_std_array_int__2__::constructor_5_1(LvalueRef::bind(&mut (p).0))
+        std_optional_std_array_int__2__::constructor_6_1(LvalueRef::bind(&mut (p).0))
     );
-    std_optional_std_array_int__2__::operator_assign_14_struct_std_array_int__2__ref_0(
+    std_optional_std_array_int__2__::operator_assign_16_struct_std_array_int__2__ref_0(
         LvalueRef::bind(&raw mut o),
         LvalueRef::bind(&mut (p).1),
     );
@@ -3441,7 +3450,7 @@ pub unsafe fn copies_16(a: ParameterObject<[i32; 2]>, b: ParameterObject<[i32; 2
         std_tuple_std_array_int__2___int_::constructor_3_1(
             t,
             LvalueRef::bind(
-                &mut (*((std_optional_std_array_int__2__::operator_deref_24(LvalueRef::bind(
+                &mut (*((std_optional_std_array_int__2__::operator_deref_26(LvalueRef::bind(
                     &raw mut o,
                 )))
                 .as_ptr() as *mut [i32; 2])),
@@ -3636,9 +3645,9 @@ pub unsafe fn copies_17(a: ParameterObject<P>, b: ParameterObject<P>) -> i32 {
     }));
     object!(
         o,
-        std_optional_P_::constructor_5_1(LvalueRef::bind(&mut (p).0))
+        std_optional_P_::constructor_6_1(LvalueRef::bind(&mut (p).0))
     );
-    std_optional_P_::operator_assign_14_struct_P_ref_0(
+    std_optional_P_::operator_assign_16_struct_P_ref_0(
         LvalueRef::bind(&raw mut o),
         LvalueRef::bind(&mut (p).1),
     );
@@ -3647,7 +3656,7 @@ pub unsafe fn copies_17(a: ParameterObject<P>, b: ParameterObject<P>) -> i32 {
         std_tuple_P__int_::constructor_3_1(
             t,
             LvalueRef::bind(
-                &mut (*((std_optional_P_::operator_deref_24(LvalueRef::bind(&raw mut o))).as_ptr()
+                &mut (*((std_optional_P_::operator_deref_26(LvalueRef::bind(&raw mut o))).as_ptr()
                     as *mut P)),
             ),
             RvalueRef::bind(temporary!(__tmp_47 = 1)),

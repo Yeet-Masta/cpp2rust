@@ -628,8 +628,9 @@ bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
 
 // Whether decl is copied by copying its bytes or the pointers it holds.
 static bool IsClonedShallowly(const clang::RecordDecl *decl) {
-  return decl->isUnion() || (HasDefaultedCopyConstructor(decl) &&
-                             RecordHasOnlyReferenceFields(decl));
+  return (decl->isUnion() && !HasObjectInUnion(decl)) ||
+         (HasDefaultedCopyConstructor(decl) &&
+          RecordHasOnlyReferenceFields(decl));
 }
 
 bool ConverterRefCount::RecordImplementsClone(const clang::RecordDecl *decl) {
@@ -832,11 +833,20 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
   EmitDerives(decl);
 
   auto size = ctx_.getTypeSizeInChars(ctx_.getCanonicalTagType(decl));
+  // The objects are not in the bytes that the other members share.
+  bool has_object = HasObjectInUnion(decl);
   StrCat(std::format(
-      "#[derive(ByteRepr, Clone, ZeroInitialization)] #[byte_size({0})] pub "
-      "struct {1} {{ "
-      "#[offset(0)] #[byte_size({0})] #[array_len({0})] __bytes: Box<[u8]> }}",
-      size.getQuantity(), name));
+      "{2} #[byte_size({0})] pub struct {1} {{ "
+      "#[offset(0)] #[byte_size({0})] #[array_len({0})] __bytes: Box<[u8]>, ",
+      size.getQuantity(), name,
+      has_object ? "" : "#[derive(ByteRepr, Clone, ZeroInitialization)]"));
+  for (auto *field : decl->fields()) {
+    if (IsObjectInUnion(field)) {
+      StrCat("#[object]");
+      VisitFieldDecl(field);
+    }
+  }
+  StrCat("}");
 
   StrCat("impl", name);
   {
@@ -848,13 +858,21 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
         type = type->getAsArrayTypeUnsafe()->getElementType();
       }
       auto ty = ToString(type);
-      StrCat(std::format(
-          "pub fn {}(this: Ptr<Self>) -> Ptr<{}> {{ this.reinterpret_cast() }}",
-          GetNamedDeclAsString(field), ty));
+      auto field_name = GetNamedDeclAsString(field);
+      std::string ptr = "this.reinterpret_cast()";
+      if (IsObjectInUnion(field)) {
+        ptr = std::format("{}!(this, {})",
+                          field->getType()->isArrayType() ? "array_field_ptr"
+                                                          : "field_ptr",
+                          field_name);
+      }
+      StrCat(std::format("pub fn {}(this: Ptr<Self>) -> Ptr<{}> {{ {} }}",
+                         field_name, ty, ptr));
     }
   }
 
   AddDefaultTrait(decl);
+  ConvertUnionMethods(decl);
 }
 
 void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
@@ -1868,15 +1886,30 @@ void ConverterRefCount::ConvertRecordInitList(clang::InitListExpr *expr,
   Converter::ConvertRecordInitList(expr, is_empty);
 }
 
-void ConverterRefCount::ConvertUnionInitList(clang::InitListExpr *expr,
-                                             const clang::FieldDecl *field) {
-  auto qual_type = expr->getType();
+std::string ConverterRefCount::GetZeroUnionAsString(clang::QualType type) {
+  return std::format("<{} as ZeroInitialization>::zero_init()",
+                     GetUnsafeTypeAsString(type));
+}
+
+std::string
+ConverterRefCount::GetUnionMemberReceiver(const clang::FieldDecl *field,
+                                          std::string_view receiver) {
+  return std::format("{}::{}({})", GetRecordName(field->getParent()),
+                     GetNamedDeclAsString(field), receiver);
+}
+
+void ConverterRefCount::ConvertUnionValue(clang::QualType qual_type,
+                                          const clang::FieldDecl *field,
+                                          clang::Expr *init) {
   auto name = GetUnsafeTypeAsString(qual_type);
   StrCat(std::format("{{ let __u: Value<{}> = Rc::new(RefCell::new({}));", name,
-                     GetDefaultAsString(qual_type)));
+                     GetZeroUnionAsString(qual_type)));
   StrCat(std::format("{}::{}(__u.as_pointer()).write(", name,
                      GetNamedDeclAsString(field)));
-  ConvertVarInit(field->getType(), expr->getInit(0));
+  {
+    PushConversionKind push(*this, ConversionKind::Unboxed);
+    ConvertVarInit(field->getType(), init);
+  }
   StrCat("); Rc::try_unwrap(__u).ok().unwrap().into_inner() }");
 }
 
@@ -2267,7 +2300,7 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     } else if (expr->getAllocatedType()->isRecordType()) {
       StrCat(ConvertFreshRValue(expr->getInitializer()));
     } else {
-      Convert(expr->getInitializer());
+      Convert(expr->getInitializer(), expr->getAllocatedType());
     }
     StrCat(')');
   }
@@ -2581,7 +2614,12 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   std::vector<const char *> attrs;
 
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg"};
+    std::vector<const char *> union_attrs;
+    if (HasObjectInUnion(decl)) {
+      union_attrs.push_back("CppRecord");
+    } else {
+      union_attrs = {"VaArg", "FnPtrArg"};
+    }
     AddSpecialMemberDerives(decl, union_attrs);
     return union_attrs;
   }

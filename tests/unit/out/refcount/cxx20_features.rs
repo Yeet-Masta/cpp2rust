@@ -16,7 +16,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 impl std_optional_int_ {
-    pub fn constructor_5_1(this: Ptr<Self>, value: RvalueRef<i32>) {
+    pub fn constructor_6_1(this: Ptr<Self>, value: RvalueRef<i32>) {
         let value = value.as_pointer();
         field!(this, value_).write(Ptr::alloc((value.read())));
     }
@@ -33,7 +33,7 @@ pub struct std_optional_int_ {
     value_: Ptr<i32>,
 }
 impl std_optional_int_ {
-    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
@@ -48,6 +48,13 @@ impl Destructible for std_optional_int_ {
         this.with(|__s| __s.value_.clone()).delete();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_int_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -250,13 +257,13 @@ fn main_0() -> i32 {
     {
         object!(o, (std_optional_int_), |o| {
             temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_optional_int_::constructor_5_1(
+            std_optional_int_::constructor_6_1(
                 o.clone(),
                 RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(4)))),
             )
         });
         if ({ std_optional_int_::to_bool(LvalueRef::bind(o.as_pointer())) })
-            && ((({ std_optional_int_::operator_deref_24(LvalueRef::bind(o.as_pointer())) })
+            && ((({ std_optional_int_::operator_deref_26(LvalueRef::bind(o.as_pointer())) })
                 .as_pointer()
                 .read())
                 > 3)

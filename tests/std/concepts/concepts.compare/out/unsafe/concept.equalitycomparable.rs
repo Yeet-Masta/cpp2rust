@@ -160,29 +160,20 @@ pub unsafe fn test_3() {
         found,
         (RandomAccessIterator<p1_different_types_Meters>),
         |found| {
-            temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_6: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-            temporary!(__tmp_7: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_5 = 2) as *const i32),) {
-                (__tmp_4,) => {
-                    let __it = (temporary!(__tmp_6 = (lengths).begin()))
-                        .bind_parameter_object()
-                        .as_ptr();
-                    let __last = (temporary!(__tmp_7 = (lengths).end()))
-                        .bind_parameter_object()
-                        .as_ptr();
-                    while NotEqualComparable::is_not_equal(
-                        __it.bind_lvalue_const(),
-                        __last.bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(*__tmp_4)).bind_lvalue_const(),
-                    ) {
-                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                    }
-                    Constructor::construct((found), (__it.bind_rvalue(),));
-                }
-            }
+            temporary!(__tmp_4: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_4 = (lengths).begin());
+                temporary!(__tmp_5 = (lengths).end());
+                temporary!(__tmp_6 = 2);
+                find_4(
+                    found,
+                    ParameterObject::bind(&mut __tmp_4),
+                    ParameterObject::bind(&mut __tmp_5),
+                    LvalueRef::bind(&mut __tmp_6),
+                )
+            })
         }
     );
     assert!(
@@ -195,35 +186,25 @@ pub unsafe fn test_3() {
         (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
     );
     {
-        temporary!(__tmp_10: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         temporary!(__tmp_8: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_8,
-                    match ((&mut (7) as *const i32),) {
-                        (__tmp_9,) => {
-                            {
-                                let __it = (temporary!(__tmp_10 = (lengths).begin()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                let __last = (temporary!(__tmp_11 = (lengths).end()))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.bind_lvalue_const(),
-                                    __last.bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const()),
-                                    (&(*__tmp_9)).bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                                }
-                                Constructor::construct((&raw mut __tmp_8), (__it.bind_rvalue(),));
-                            }
-                        }
-                    }
+                    __tmp_7,
+                    ({
+                        temporary!(__tmp_8 = (lengths).begin());
+                        temporary!(__tmp_9 = (lengths).end());
+                        temporary!(__tmp_10 = 7);
+                        find_4(
+                            &raw mut __tmp_7,
+                            ParameterObject::bind(&mut __tmp_8),
+                            ParameterObject::bind(&mut __tmp_9),
+                            LvalueRef::bind(&mut __tmp_10),
+                        )
+                    })
                 ))
                 .bind_lvalue_const(),
                 (&mut ((lengths).end())).bind_lvalue_const()
@@ -250,7 +231,7 @@ impl p1_not_equal_only_Code {
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
-pub unsafe fn test_4() {
+pub unsafe fn test_5() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
     let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
     assert!(
@@ -276,21 +257,32 @@ unsafe fn main_0() -> i32 {
     test_1();
     test_2();
     test_3();
-    test_4();
+    test_5();
     return 0;
 }
-impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
-    for p1_different_types_Meters
-{
-    type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
-        let a = (a.as_ptr() as *mut Self);
-        let b = (b.as_ptr() as *const i32);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
+pub unsafe fn find_4(
+    __return: *mut RandomAccessIterator<p1_different_types_Meters>,
+    first: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
+    last: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
+    value: LvalueRef<Const<i32>>,
+) {
+    let first = (first.as_ptr() as *mut RandomAccessIterator<p1_different_types_Meters>);
+    let last = (last.as_ptr() as *mut RandomAccessIterator<p1_different_types_Meters>);
+    let value = (value.as_ptr() as *const i32);
+    'loop_: while (NotEqualComparable::is_not_equal(
+        (first).bind_lvalue_const(),
+        (last).bind_lvalue_const(),
+    )) && (!(p1_different_types_Meters::operator_eq(
+        LvalueRef::bind(
+            &raw const (*((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
+                as *mut p1_different_types_Meters)),
+        ),
+        LvalueRef::bind(value),
+    ))) {
+        PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
+    Constructor::construct((__return), ((first).bind_rvalue(),));
+    return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

@@ -75,6 +75,11 @@ field per member with the same types as a struct would have. Rust cannot derive
 what C's zero-initialization gives. Members are read and written like struct
 fields; the whole function is `unsafe`, so no extra block is needed.
 
+A member that is not trivially copyable, e.g., a `std::string`, is a
+`ManuallyDrop<T>` field, as Rust doesn't drop the active member of a union
+either. It is accessed as a `T`, through a cast of the pointer to the field. A
+union with such a member is neither `Copy` nor `Clone`.
+
 ## Refcount model
 
 Rust unions are unusable from safe code, so the refcount model stores the union
@@ -96,6 +101,12 @@ converted. This is also why the type must implement `ByteRepr`; the accessor's
 `pub` fields, so translated code can reach the storage only through the
 accessors.
 
+A member that is not trivially copyable has no representation in bytes. It is
+stored in a field of its own, next to `__bytes`, which is marked with
+`#[object]` and has offset 0 as every member does. Its accessor returns a
+pointer to that field. C++ programs can't tell the difference, as they may only
+read the member that they constructed last.
+
 > [!WARNING]
 >
 > Accessors are broken on a reinterpreted union. Reading a `Ptr<U>` obtained
@@ -104,3 +115,15 @@ accessors.
 > temporary's buffer, which dangles as soon as the statement ends, and a write
 > through it would never reach the original allocation
 > ([#311](https://github.com/Cpp2Rust/cpp2rust/issues/311)).
+
+## Constructors and methods
+
+The constructors, destructor and methods of a union are translated as those of a
+class. A constructor writes a union with the member that it initializes, which
+is the one with a default member initializer if the constructor names none, and
+a zeroed union if there is no such member. The destructor doesn't destroy any
+member.
+
+The members of an anonymous union belong to the class that contains it, whose
+constructors initialize them in the same way. `Default` for a union with a
+default member initializer gives a union with that member.

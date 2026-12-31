@@ -62,6 +62,11 @@ pub fn expand(input: TokenStream) -> TokenStream {
             assign_bytes.push(quote! { self.#ident = #read; });
             continue;
         }
+        if crate::record::is_object(field) {
+            let zero = crate::initialization::zero_init(field);
+            from_bytes.push(quote! { #ident: #zero, });
+            continue;
+        }
         // The bytes of any other field are at its offset, and span the byte
         // size of its type, unless given by its byte_size attribute.
         let offset = crate::record::offset(name, field);

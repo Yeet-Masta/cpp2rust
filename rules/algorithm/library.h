@@ -158,6 +158,18 @@ It for_each_n(It first, Size n, Function f) {
 }
 
 // [alg.find]
+// That of a value of the type of the elements has a translation rule.
+template <class It, class T>
+typename std::enable_if<
+    !std::is_same<typename std::iterator_traits<It>::value_type, T>::value,
+    It>::type
+find(It first, It last, const T &value) {
+  while (first != last && !(*first == value)) {
+    ++first;
+  }
+  return first;
+}
+
 template <class It, class Pred> It find_if(It first, It last, Pred pred) {
   while (first != last && !pred(*first)) {
     ++first;
@@ -426,11 +438,12 @@ It1 find_end(It1 first, It1 last, It2 s_first, It2 s_last) {
 }
 
 // [alg.copy], [alg.move]
-// The other iterators have a translation rule.
+// Those between elements of the same type have a translation rule. An output
+// iterator has none.
 template <class It, class Out>
 typename std::enable_if<
-    std::is_same<typename std::iterator_traits<Out>::iterator_category,
-                 std::output_iterator_tag>::value,
+    !std::is_same<typename std::iterator_traits<It>::value_type,
+                  typename std::iterator_traits<Out>::value_type>::value,
     Out>::type
 copy(It first, It last, Out out) {
   for (; first != last; ++first) {
@@ -566,6 +579,16 @@ Out replace_copy_if(It first, It last, Out out, Pred pred, const T &new_value) {
 }
 
 // [alg.fill], [alg.generate]
+// That with a value of the type of the elements has a translation rule.
+template <class It, class T>
+typename std::enable_if<!std::is_same<
+    typename std::iterator_traits<It>::value_type, T>::value>::type
+fill(It first, It last, const T &value) {
+  for (; first != last; ++first) {
+    *first = value;
+  }
+}
+
 template <class Out, class Size, class T>
 Out fill_n(Out first, Size n, const T &value) {
   for (Size i = 0; i < n; ++i) {

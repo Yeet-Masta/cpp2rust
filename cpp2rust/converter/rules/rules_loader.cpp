@@ -1131,6 +1131,9 @@ class LibraryRedirector : public clang::RecursiveASTVisitor<LibraryRedirector> {
 public:
   explicit LibraryRedirector(clang::Sema &sema)
       : sema_(sema), ctx_(sema.Context) {
+    if (!ctx_.getLangOpts().CPlusPlus) {
+      return;
+    }
     CollectCatches(ctx_);
     clang::LookupResult result(sema, &ctx_.Idents.get(kLibraryNamespace),
                                clang::SourceLocation(),
@@ -1220,14 +1223,19 @@ public:
       if (auto *op = llvm::dyn_cast<clang::CXXOperatorCallExpr>(call);
           op && (op->getOperator() == clang::OO_LessLess ||
                  op->getOperator() == clang::OO_GreaterGreater)) {
-        kept_.insert(
-            call->getArg(call->getNumArgs() - 1)->IgnoreParenImpCasts());
+        auto *arg = call->getArg(call->getNumArgs() - 1)->IgnoreParenImpCasts();
+        if (llvm::isa<clang::DeclRefExpr>(arg)) {
+          kept_.insert(arg);
+        }
       }
     }
     for (auto &child : stmt->children()) {
       auto *expr = llvm::dyn_cast_or_null<clang::Expr>(child);
       if (auto *ref = llvm::dyn_cast_or_null<clang::DeclRefExpr>(expr)) {
         child = RedirectFunctionReference(ref);
+        continue;
+      }
+      if (!ctx_.getLangOpts().CPlusPlus) {
         continue;
       }
       if (auto *rewritten =
@@ -1251,7 +1259,7 @@ public:
   }
 
   bool VisitVarDecl(clang::VarDecl *var) {
-    if (!rules_loaded_) {
+    if (!rules_loaded_ || !ctx_.getLangOpts().CPlusPlus) {
       return true;
     }
     // Those of the other variables are children of statements.
@@ -2134,7 +2142,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  loaded_rules_, loaded_requirements_);
   if (text.empty() && instantiations_.size() == instantiated) {
     if (!is_cxx) {
-      return;
+      RuleRegistry::Load(sema, model_);
     }
     LibraryRedirector redirector(sema);
     bool redirected = redirector.Run(/*rules_loaded=*/true);
@@ -2145,9 +2153,9 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
       return;
     }
   }
-  if (is_cxx) {
-    text += std::format("\n#pragma {}\n", kPragmaName);
-  }
+  // The pragma is handled when the token before it is parsed, which may not be
+  // the end of a function, as the body isn't set yet.
+  text += std::format("\n;\n#pragma {}\n", kPragmaName);
   log() << "rules loaded for this translation unit:\n" << text;
   auto rules_file = src_mgr.createFileID(
       llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-rules>"),

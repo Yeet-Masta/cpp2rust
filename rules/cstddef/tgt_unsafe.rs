@@ -58,3 +58,34 @@ where
     *a0 = ((*a0 as u32) >> a1) as u8;
     a0
 }
+
+fn f5(a0: u8, a1: u8) -> u8 {
+    a0 | a1
+}
+
+fn f6(a0: &mut u8, a1: u8) -> &mut u8 {
+    *a0 |= a1;
+    a0
+}
+
+fn f7(a0: u8, a1: u8) -> u8 {
+    a0 & a1
+}
+
+fn f8(a0: &mut u8, a1: u8) -> &mut u8 {
+    *a0 &= a1;
+    a0
+}
+
+fn f9(a0: u8, a1: u8) -> u8 {
+    a0 ^ a1
+}
+
+fn f10(a0: &mut u8, a1: u8) -> &mut u8 {
+    *a0 ^= a1;
+    a0
+}
+
+fn f11(a0: u8) -> u8 {
+    !a0
+}

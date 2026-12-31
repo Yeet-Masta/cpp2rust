@@ -179,23 +179,18 @@ pub fn test_3() {
         |found| {
             temporary!(__tmp_4: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_5: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __it = (temporary!(__tmp_4 = Rc::new(RefCell::new((lengths).begin()))))
-                    .bind_parameter_object();
-                let __last = (temporary!(__tmp_5 = Rc::new(RefCell::new((lengths).end()))))
-                    .bind_parameter_object();
-                let __value = <i32>::reference_from((2));
-                while NotEqualComparable::is_not_equal(
-                    __it.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                    __value.clone(),
-                ) {
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                }
-                Constructor::construct((found.clone()), (__it.as_pointer().bind_rvalue(),));
-            }
+            temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(__tmp_4 = Rc::new(RefCell::new((lengths).begin())));
+                temporary!(__tmp_5 = Rc::new(RefCell::new((lengths).end())));
+                temporary!(__tmp_6 = Rc::new(RefCell::new(2)));
+                find_4(
+                    found.clone(),
+                    ParameterObject::bind(__tmp_4.as_pointer()),
+                    ParameterObject::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind(__tmp_6.as_pointer()),
+                )
+            })
         }
     );
     assert!(
@@ -211,31 +206,26 @@ pub fn test_3() {
             == 2)
     );
     {
-        temporary!(__tmp_7: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_6: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Cpp17EqualityComparable::is_equal(
-                (temporary!(__tmp_6, {
-                    let __it = (temporary!(__tmp_7 = Rc::new(RefCell::new((lengths).begin()))))
-                        .bind_parameter_object();
-                    let __last = (temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).end()))))
-                        .bind_parameter_object();
-                    let __value = <i32>::reference_from((7));
-                    while NotEqualComparable::is_not_equal(
-                        __it.as_pointer().bind_lvalue_const(),
-                        __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                        __value.clone(),
-                    ) {
-                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                    }
-                    Constructor::construct(
-                        (__tmp_6.as_pointer()),
-                        (__it.as_pointer().bind_rvalue(),),
-                    );
-                }))
+                (temporary!(
+                    __tmp_7,
+                    ({
+                        temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).begin())));
+                        temporary!(__tmp_9 = Rc::new(RefCell::new((lengths).end())));
+                        temporary!(__tmp_10 = Rc::new(RefCell::new(7)));
+                        find_4(
+                            __tmp_7.as_pointer(),
+                            ParameterObject::bind(__tmp_8.as_pointer()),
+                            ParameterObject::bind(__tmp_9.as_pointer()),
+                            LvalueRef::bind(__tmp_10.as_pointer()),
+                        )
+                    })
+                ))
                 .bind_lvalue_const(),
                 ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
             ))
@@ -262,7 +252,7 @@ impl p1_not_equal_only_Code {
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
-pub fn test_4() {
+pub fn test_5() {
     let a: Value<p1_not_equal_only_Code> =
         Rc::new(RefCell::new(p1_not_equal_only_Code { value: 1 }));
     let b: Value<p1_not_equal_only_Code> =
@@ -292,20 +282,33 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     ({ test_3() });
-    ({ test_4() });
+    ({ test_5() });
     return 0;
 }
-impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
-    for p1_different_types_Meters
-{
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
-        let a = a.as_pointer();
-        let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+pub fn find_4(
+    __return: Ptr<RandomAccessIterator<p1_different_types_Meters>>,
+    first: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
+    last: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
+    value: LvalueRef<Const<i32>>,
+) {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    let value = value.const_cast();
+    'loop_: while (NotEqualComparable::is_not_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    )) && (!({
+        p1_different_types_Meters::operator_eq(
+            LvalueRef::bind(
+                (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
+            ),
+            LvalueRef::bind((value).clone()),
+        )
+    })) {
+        PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
+    Constructor::construct((__return.clone()), (((first).clone()).bind_rvalue(),));
+    return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

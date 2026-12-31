@@ -9708,7 +9708,7 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn constructor_3(
+    pub fn constructor_4(
         this: Ptr<Self>,
         other: LvalueRef<Const<std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     ) {
@@ -9726,7 +9726,7 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
             });
         }
     }
-    pub fn constructor_4(
+    pub fn constructor_5(
         this: Ptr<Self>,
         other: RvalueRef<
             std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____,
@@ -9751,13 +9751,13 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         this.with(|__s| __s.value_.clone()).delete();
         field!(this, value_).write(Ptr::<RandomAccessIterator<i32>>::null());
     }
-    pub fn operator_deref_23(
+    pub fn operator_deref_25(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
         let this = this.const_cast();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
-    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<RandomAccessIterator<i32>> {
+    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<RandomAccessIterator<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
@@ -9765,7 +9765,7 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         let this = this.const_cast();
         return !((this.with(|__s| __s.value_.clone())).is_null());
     }
-    pub fn operator_assign_14_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0(
+    pub fn operator_assign_16_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0(
         this: LvalueRef<Self>,
         value: RvalueRef<RandomAccessIterator<i32>>,
     ) -> LvalueRef<
@@ -9885,6 +9885,13 @@ impl Default
         }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable {}
 pub fn operator_eq_142(
     a: LvalueRef<
         Const<
@@ -9899,7 +9906,7 @@ pub fn operator_eq_142(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ( ({ ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) as i32 )  } == { ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((b ).clone()) , ) } ) as i32 )  }) ) && ( ( ( ! ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) || ( Cpp17EqualityComparable::is_equal(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const(), ((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind((b ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const()) ) ) ) ;
+    return ( ({ ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) as i32 )  } == { ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((b ).clone()) , ) } ) as i32 )  }) ) && ( ( ( ! ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) || ( Cpp17EqualityComparable::is_equal(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const(), ((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind((b ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const()) ) ) ) ;
 }
 pub fn operator_ne_143(
     a: LvalueRef<
@@ -9911,7 +9918,7 @@ pub fn operator_ne_143(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ( ! ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) || ( NotEqualComparable::is_not_equal(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const(), ((b ).clone()).bind_lvalue_const()) ) ;
+    return ( ! ( ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) || ( NotEqualComparable::is_not_equal(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast() ).bind_lvalue_const(), ((b ).clone()).bind_lvalue_const()) ) ;
 }
 thread_local!(
     pub static dynamic_extent_144: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
@@ -13828,7 +13835,7 @@ pub fn iter_move_234(
     >,
 ) -> RvalueRef<i32> {
     let i_ = i_.const_cast();
-    return RvalueRef ::bind ( (( { std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_move_2.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(field_ptr!(i_ , _M_inner) ) , ) } ) ).const_cast() ) , ) } ) ).as_pointer() ) ;
+    return RvalueRef ::bind ( (( { std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_move_2.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind(field_ptr!(i_ , _M_inner) ) , ) } ) ).const_cast() ) , ) } ) ).as_pointer() ) ;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13888,7 +13895,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
                                 LvalueRef::bind((inner_).clone()),
                             )
                         );
-                        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_assign_14_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , RvalueRef ::bind ( __tmp_120.as_pointer() ) , )
+                        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_assign_16_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , RvalueRef ::bind ( __tmp_120.as_pointer() ) , )
                     })
                 };
                 if {
@@ -13957,7 +13964,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef ::bind ( (Indirection::indirection(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).const_cast() ).bind_lvalue_const())).as_pointer() ) ;
+        return LvalueRef ::bind ( (Indirection::indirection(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).const_cast() ).bind_lvalue_const())).as_pointer() ) ;
     }
     pub fn operator_inc_11(
         this: LvalueRef<Self>,
@@ -13970,7 +13977,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
 } panic!("ub: non-void function does not return a value") } ) .call ( ) } ) ).as_pointer() ;
         if {
             temporary!(__tmp_122: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).as_pointer() ).bind_lvalue()).as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_122, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_122.as_pointer() , LvalueRef ::bind ( (inner_range_ ).clone() ) , ) )).bind_lvalue_const())
+            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_26 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).as_pointer() ).bind_lvalue()).as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_122, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_122.as_pointer() , LvalueRef ::bind ( (inner_range_ ).clone() ) , ) )).bind_lvalue_const())
         } {
             PrefixIncrement::prefix_increment(((( { std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ :: _M_get_outer_3 ( LvalueRef::bind(this.clone()) , ) } ) ).as_pointer() ).bind_lvalue()).as_pointer() ;
             ({
@@ -13989,7 +13996,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
             (field_ptr!(this, _M_outer)),
             ((field_ptr!(_a0, _M_outer)).bind_lvalue_const(),),
         );
-        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_3(field_ptr!(this, _M_inner), LvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
+        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_4(field_ptr!(this, _M_inner), LvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
         field!(this, _M_parent).write(_a0.with(|__s| __s._M_parent.clone()));
     }
     pub fn constructor_7(
@@ -14004,7 +14011,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
             (field_ptr!(this, _M_outer)),
             ((field_ptr!(_a0, _M_outer)).bind_rvalue(),),
         );
-        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_4(field_ptr!(this, _M_inner), RvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
+        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_5(field_ptr!(this, _M_inner), RvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
         field!(this, _M_parent).write({ (*_a0.upgrade().deref())._M_parent.clone() });
     }
 }
@@ -14067,7 +14074,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef ::bind ( (Indirection::indirection(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).const_cast() ).bind_lvalue_const())).as_pointer() ) ;
+        return LvalueRef ::bind ( (Indirection::indirection(((( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) } ) ).const_cast() ).bind_lvalue_const())).as_pointer() ) ;
     }
     pub fn constructor_6(
         this: Ptr<Self>,
@@ -14079,7 +14086,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
             (field_ptr!(this, _M_outer)),
             ((field_ptr!(_a0, _M_outer)).bind_lvalue_const(),),
         );
-        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_3(field_ptr!(this, _M_inner), LvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
+        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_4(field_ptr!(this, _M_inner), LvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
         field!(this, _M_parent).write(_a0.with(|__s| __s._M_parent.clone()));
     }
     pub fn constructor_7(
@@ -14094,7 +14101,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
             (field_ptr!(this, _M_outer)),
             ((field_ptr!(_a0, _M_outer)).bind_rvalue(),),
         );
-        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_4(field_ptr!(this, _M_inner), RvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
+        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_5(field_ptr!(this, _M_inner), RvalueRef::bind(field_ptr!(_a0 , _M_inner) )) ;
         field!(this, _M_parent).write({ (*_a0.upgrade().deref())._M_parent.clone() });
     }
 }

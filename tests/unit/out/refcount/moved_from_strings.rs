@@ -567,7 +567,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 impl std_optional_std_basic_string_char__ {
-    pub fn constructor_5_1(this: Ptr<Self>, value: Ptr<i8>) {
+    pub fn constructor_6_1(this: Ptr<Self>, value: Ptr<i8>) {
         field!(this, value_).write(Ptr::alloc({
             let mut __bytes = (value).to_c_bytes();
             __bytes.push(0);
@@ -586,7 +586,7 @@ pub struct std_optional_std_basic_string_char__ {
     value_: Ptr<Vec<i8>>,
 }
 impl std_optional_std_basic_string_char__ {
-    pub fn constructor_4(this: Ptr<Self>, other: RvalueRef<std_optional_std_basic_string_char__>) {
+    pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_std_basic_string_char__>) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<Vec<i8>>::null());
         if !((other.with(|__s| __s.value_.clone())).is_null()) {
@@ -597,7 +597,7 @@ impl std_optional_std_basic_string_char__ {
             ));
         }
     }
-    pub fn operator_arrow_22(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
+    pub fn operator_arrow_24(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
         return this.with(|__s| __s.value_.clone());
     }
@@ -614,6 +614,13 @@ impl Destructible for std_optional_std_basic_string_char__ {
         };
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable {}
 impl std_optional_std_basic_string_char__ {}
 pub fn take_6(__return: Ptr<Vec<i8>>, x: LvalueRef<Vec<i8>>) {
     let x = x.as_pointer();
@@ -840,19 +847,19 @@ fn main_0() -> i32 {
     };
     object!(
         o,
-        std_optional_std_basic_string_char__::constructor_5_1(Ptr::<i8>::from_string_literal(
+        std_optional_std_basic_string_char__::constructor_6_1(Ptr::<i8>::from_string_literal(
             b"oo"
         ))
     );
     object!(
         r,
-        std_optional_std_basic_string_char__::constructor_4(RvalueRef::bind(o.as_pointer()))
+        std_optional_std_basic_string_char__::constructor_5(RvalueRef::bind(o.as_pointer()))
     );
     {
         {
             let mut __tmp_13 = {
                 (((*({
-                    std_optional_std_basic_string_char__::operator_arrow_22(LvalueRef::bind(
+                    std_optional_std_basic_string_char__::operator_arrow_24(LvalueRef::bind(
                         o.as_pointer(),
                     ))
                 })

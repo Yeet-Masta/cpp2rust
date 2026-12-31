@@ -359,3 +359,10 @@ fn t3() -> i64 {
 fn t4() -> CFile {
     unimplemented!()
 }
+
+fn f63(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
+    let __b = a1.with_c_bytes(|__fmt| libcc2rs::format_c(__fmt, &va));
+    a0.write_c_bytes(&__b);
+    elem!(a0, __b.len()).write(0);
+    __b.len() as i32
+}

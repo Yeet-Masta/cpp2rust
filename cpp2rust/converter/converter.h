@@ -1023,8 +1023,23 @@ public:
   virtual void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty);
   void ConvertLibraryRecordInitList(clang::InitListExpr *expr);
 
-  virtual void ConvertUnionInitList(clang::InitListExpr *expr,
-                                    const clang::FieldDecl *field);
+  // Builds the union whose active member is field.
+  virtual void ConvertUnionValue(clang::QualType type,
+                                 const clang::FieldDecl *field,
+                                 clang::Expr *init);
+  virtual std::string GetZeroUnionAsString(clang::QualType type);
+  void AddUnionDefaultTrait(const clang::RecordDecl *decl);
+  void ConvertUnionMethods(clang::RecordDecl *decl);
+  // The pointer to the object in a union at a place of type ManuallyDrop.
+  std::string GetObjectInUnion(const clang::FieldDecl *field,
+                               std::string_view place);
+  virtual std::string GetUnionMemberReceiver(const clang::FieldDecl *field,
+                                             std::string_view receiver);
+  void
+  EmitUnionInit(clang::QualType type, const clang::FieldDecl *field,
+                clang::Expr *init, const std::string &receiver,
+                llvm::function_ref<std::string(const std::string &)> write);
+  void EmitUnionConstructorInit(const clang::CXXConstructorDecl *decl);
   virtual void ConvertArrayInitList(clang::InitListExpr *expr);
   bool IsBroadcastArrayInitList(clang::InitListExpr *expr);
   bool VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr);

@@ -406,6 +406,23 @@ impl OriginalAlloc {
         self.with_storage(|storage| self.ops.total_byte_len(storage))
     }
 
+    // Whether an object of `size` bytes at `byte_offset` isn't in the storage,
+    // which is that of a field, or of its elements. The end of the storage has
+    // no object.
+    pub(crate) fn is_outside_field(&self, byte_offset: usize, size: usize) -> bool {
+        let live = match &self.storage {
+            Storage::Alloc(_) => false,
+            Storage::Field(root, _) => root.strong_count() > 0,
+            Storage::Nested(parent) => {
+                matches!(self.ops.elem_storage(&**parent), Some(ElemStorage::In(..)))
+            }
+        };
+        live && {
+            let len = self.total_byte_len();
+            byte_offset != len && byte_offset.checked_add(size).is_none_or(|end| end > len)
+        }
+    }
+
     // The Value that holds byte `offset` of the storage, and the offset of
     // the byte in it, for the integers that pointers are cast to.
     pub(crate) fn in_value(self, offset: usize) -> (Self, usize) {

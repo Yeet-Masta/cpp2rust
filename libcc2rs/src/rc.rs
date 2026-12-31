@@ -806,6 +806,13 @@ impl<T> Ptr<T> {
         if T::byte_size() == 0 {
             panic!("cannot reinterpret_cast to zero-sized type");
         }
+        // An object that isn't in the field that the pointer was made to is the
+        // one that contains it, like that of the container_of macro.
+        let (alloc, byte_offset) = if alloc.is_outside_field(byte_offset, T::byte_size()) {
+            alloc.in_value(byte_offset)
+        } else {
+            (alloc, byte_offset)
+        };
         // Storage of Ts is accessed through a pointer to its elements, rather
         // than through a view of its bytes.
         if byte_offset.is_multiple_of(T::byte_size())

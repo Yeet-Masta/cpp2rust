@@ -7,7 +7,9 @@ Records and enums are named by `Mapper::ToRustName` from their qualified C++
 spelling: `::`, `<`, `>`, commas, and spaces all become `_`. So `ns::Foo` is
 `ns_Foo`, the instantiation `MyContainer<int>` is `MyContainer_int_`, and a
 struct `Level1` nested in `Level0` is `Level0_Level1`. The same name is used for
-the struct, its `impl` blocks, and every mention of the type.
+the struct, its `impl` blocks, and every mention of the type. Different types
+can have the same spelling, such as the local types and lambdas of two instances
+of a function template; those after the first get a numeric suffix (`Node_2`).
 
 An anonymous struct, union, or enum is named `anon_N`, numbered in order of
 first appearance. In C, an anonymous tag that is only reachable through a
