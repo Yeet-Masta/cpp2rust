@@ -9,6 +9,12 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_allocator_arg_t {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -145,7 +151,7 @@ impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__ref
     }
 }
 impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub fn constructor_5(
+    pub fn constructor_7(
         this: Ptr<Self>,
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
     ) {
@@ -241,7 +247,7 @@ impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
         _a0: RvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
     ) {
         let _a0 = _a0.as_pointer();
-        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_5(
+        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_7(
             field_ptr!(this, __elements),
             RvalueRef::bind(field_ptr!(_a0, __elements)),
         );

@@ -118,3 +118,13 @@ int (*f45)(wchar_t *, size_t, const wchar_t *, ...) = swprintf;
 #if !defined(__cplusplus) || defined(__GLIBCXX__)
 wchar_t *f46(const wchar_t *a0, const wchar_t *a1) { return (wcspbrk)(a0, a1); }
 #endif
+
+int f49(unsigned a0, int a1) { return __cpp2rust_decode(a0, a1); }
+
+long f50(wchar_t a0) { return __cpp2rust_encode(a0); }
+
+int f51(wchar_t a0) { return __cpp2rust_wcwidth(a0); }
+
+wint_t f52(FILE *a0) { return (fgetwc)(a0); }
+
+wint_t f53(wint_t a0, FILE *a1) { return (ungetwc)(a0, a1); }

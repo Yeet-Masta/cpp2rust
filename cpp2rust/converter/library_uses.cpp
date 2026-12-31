@@ -272,12 +272,13 @@ private:
     if (auto *spec =
             llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(record)) {
       AddArguments(*spec->getSpecializedTemplate()->getTemplateParameters(),
-                   spec->getTemplateArgs().asArray());
+                   spec->getTemplateArgs().asArray(), IsInLibraryHeader(spec));
     }
   }
 
   void AddArguments(const clang::TemplateParameterList &params,
-                    llvm::ArrayRef<clang::TemplateArgument> args) {
+                    llvm::ArrayRef<clang::TemplateArgument> args,
+                    bool is_library) {
     for (size_t i = 0; i < args.size(); ++i) {
       if (args[i].getKind() == clang::TemplateArgument::Pack) {
         for (const auto &arg : args[i].pack_elements()) {
@@ -296,7 +297,7 @@ private:
           i < params.size()
               ? llvm::dyn_cast<clang::TemplateTypeParmDecl>(params.getParam(i))
               : nullptr;
-      if (!param || !param->hasDefaultArgument()) {
+      if (!is_library || !param || !param->hasDefaultArgument()) {
         AddType(args[i].getAsType());
       }
     }

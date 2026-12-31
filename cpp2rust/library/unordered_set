@@ -15,9 +15,9 @@ template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>,
           class Alloc = allocator<Key>>
 class unordered_set
     : public __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
-                                   Equal, true> {
+                                   Equal, Alloc, true> {
   typedef __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
-                                Equal, true>
+                                Equal, Alloc, true>
       Base;
 
 public:
@@ -51,9 +51,9 @@ template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>,
           class Alloc = allocator<Key>>
 class unordered_multiset
     : public __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
-                                   Equal, false> {
+                                   Equal, Alloc, false> {
   typedef __cpp2rust_hash_table<Key, Key, __cpp2rust_key_of_set<Key>, Hash,
-                                Equal, false>
+                                Equal, Alloc, false>
       Base;
 
 public:
@@ -84,6 +84,17 @@ size_t erase_if(unordered_multiset<K, H, E, A> &container, Pred pred) {
   return std::__cpp2rust_erase_nodes_if(container, pred);
 }
 
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>>
+using unordered_set =
+    std::unordered_set<Key, Hash, Equal, polymorphic_allocator<Key>>;
+template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>>
+using unordered_multiset =
+    std::unordered_multiset<Key, Hash, Equal, polymorphic_allocator<Key>>;
+} // namespace pmr
+#endif
 } // namespace std
 
 #endif

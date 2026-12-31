@@ -204,7 +204,7 @@ fn multibyte(mut characters: Vec<i32>) -> Option<Vec<u8>> {
 }
 
 /// The characters of a multibyte string, or None if it is invalid.
-fn characters(mut bytes: Vec<u8>) -> Option<Vec<i32>> {
+pub fn wide_characters(mut bytes: Vec<u8>) -> Option<Vec<i32>> {
     bytes.push(0);
     let mut characters = vec![0; bytes.len()];
     // SAFETY: a character takes at least one byte.
@@ -224,7 +224,7 @@ fn characters(mut bytes: Vec<u8>) -> Option<Vec<i32>> {
 }
 
 pub fn c_mbstowcs(to: Ptr<i32>, from: Ptr<i8>, size: usize) -> usize {
-    let Some(mut characters) = characters(from.to_c_u8_bytes()) else {
+    let Some(mut characters) = wide_characters(from.to_c_u8_bytes()) else {
         return usize::MAX;
     };
     let len = characters.len();
@@ -322,7 +322,7 @@ pub fn c_fputws(string: Ptr<i32>, file: Ptr<crate::CFile>) -> i32 {
 
 // The conversions of a wide format mean the same as those of a multibyte one.
 fn format_wide(format: Ptr<i32>, va: &[crate::VaArg]) -> Option<Vec<i32>> {
-    characters(crate::format_c(&multibyte(wide(&format))?, va))
+    wide_characters(crate::format_c(&multibyte(wide(&format))?, va))
 }
 
 pub fn c_fwprintf(file: Ptr<crate::CFile>, format: Ptr<i32>, va: &[crate::VaArg]) -> i32 {
@@ -346,4 +346,81 @@ pub fn c_swprintf(to: Ptr<i32>, size: usize, format: Ptr<i32>, va: &[crate::VaAr
         }
         _ => -1,
     }
+}
+
+/// The character of the `count` bytes of which `bytes` holds the first one as
+/// its lowest, or -1 (EILSEQ), or -2 if they are the start of one.
+pub fn decode_character(bytes: u32, count: i32) -> i32 {
+    let bytes = bytes.to_le_bytes();
+    let mut c = 0;
+    let mut state = [0u32; 2];
+    // SAFETY: it reads at most the bytes that there are.
+    match unsafe {
+        crate::c_api::mbrtowc(&mut c, bytes.as_ptr().cast(), count as usize, &mut state)
+    } as isize
+    {
+        -2 if count < 4 => -2,
+        error if error < 0 => -1,
+        _ => c,
+    }
+}
+
+/// The bytes of the character, in the same way, and above the lowest 32 bits
+/// their count, or -1 (EILSEQ).
+pub fn encode_character(c: i32) -> i64 {
+    let mut bytes = [0u8; 16];
+    let mut state = [0u32; 2];
+    // SAFETY: a character takes fewer bytes than there are.
+    let count = unsafe { crate::c_api::wcrtomb(bytes.as_mut_ptr().cast(), c, &mut state) };
+    if count == usize::MAX {
+        return -1;
+    }
+    let bytes = u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
+    (count as i64) << 32 | bytes as i64
+}
+
+pub fn c_decode_character(bytes: u32, count: i32) -> i32 {
+    let c = decode_character(bytes, count);
+    if c == -1 {
+        crate::cpp2rust_errno().write(libc::EILSEQ);
+    }
+    c
+}
+
+pub fn c_encode_character(c: i32) -> i64 {
+    let bytes = encode_character(c);
+    if bytes == -1 {
+        crate::cpp2rust_errno().write(libc::EILSEQ);
+    }
+    bytes
+}
+
+pub fn c_fgetwc(file: Ptr<crate::CFile>) -> u32 {
+    let mut bytes = 0;
+    for count in 0..4 {
+        let byte = file.with_mut(crate::CFile::getc);
+        if byte < 0 {
+            return u32::MAX;
+        }
+        bytes |= (byte as u32) << (8 * count);
+        match c_decode_character(bytes, count + 1) {
+            -2 => {}
+            c => return c as u32,
+        }
+    }
+    u32::MAX
+}
+
+pub fn c_ungetwc(c: u32, file: Ptr<crate::CFile>) -> u32 {
+    if c == u32::MAX {
+        return c;
+    }
+    let bytes = c_encode_character(c as i32);
+    if bytes < 0 {
+        return u32::MAX;
+    }
+    for i in (0..bytes >> 32).rev() {
+        file.with_mut(|file| file.ungetc((bytes >> (8 * i) & 0xff) as i32));
+    }
+    c
 }

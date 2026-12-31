@@ -29,6 +29,7 @@ public:
   virtual ~__cpp2rust_callable_base() {}
   virtual R call(Args... args) = 0;
   virtual __cpp2rust_callable_base *clone() const = 0;
+  virtual const type_info &type() const noexcept = 0;
 };
 
 template <class F, class R, class... Args>
@@ -46,6 +47,7 @@ public:
   __cpp2rust_callable_base<R, Args...> *clone() const override {
     return new __cpp2rust_callable(f_);
   }
+  const type_info &type() const noexcept override { return typeid(F); }
   F *object() noexcept { return &f_; }
 
 private:
@@ -130,6 +132,9 @@ public:
     return callable_->call(std::forward<Args>(args)...);
   }
 
+  const type_info &target_type() const noexcept {
+    return callable_ == nullptr ? typeid(void) : callable_->type();
+  }
   template <class F> F *target() noexcept {
     typedef __cpp2rust_callable<F, R, Args...> callable;
     if (auto *found = dynamic_cast<callable *>(callable_)) {

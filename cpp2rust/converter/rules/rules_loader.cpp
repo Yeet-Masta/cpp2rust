@@ -88,6 +88,45 @@ public:
     return RecursiveASTVisitor::TraverseDecl(decl);
   }
 
+  // As that of the base class, which iterates over a set that changes when the
+  // functions that are defined meanwhile instantiate the template again.
+  template <typename Template>
+  bool TraverseTemplateInstantiations(Template *decl) {
+    llvm::DenseSet<const clang::Decl *> visited;
+    for (bool found = true; found;) {
+      found = false;
+      auto specs = decl->specializations();
+      llvm::SmallVector<clang::Decl *> found_specs(specs.begin(), specs.end());
+      for (auto *spec : found_specs) {
+        if (!visited.insert(spec).second) {
+          continue;
+        }
+        found = true;
+        for (auto *redecl : spec->redecls()) {
+          if (IsImplicitInstantiation(redecl) && !TraverseDecl(redecl)) {
+            return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  static bool IsImplicitInstantiation(const clang::Decl *decl) {
+    if (auto *spec =
+            llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl)) {
+      return !spec->isExplicitInstantiationOrSpecialization();
+    }
+    if (auto *spec =
+            llvm::dyn_cast<clang::VarTemplateSpecializationDecl>(decl)) {
+      return !spec->isExplicitInstantiationOrSpecialization();
+    }
+    // The explicit instantiations of a function have no other place.
+    auto *function = llvm::dyn_cast<clang::FunctionDecl>(decl);
+    return function && function->getTemplateSpecializationKind() !=
+                           clang::TSK_ExplicitSpecialization;
+  }
+
   static clang::SourceLocation DefinitionLocation(const clang::Decl *decl) {
     if (auto *spec =
             llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);

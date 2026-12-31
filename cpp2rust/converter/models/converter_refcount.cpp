@@ -305,8 +305,10 @@ bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
 }
 
 std::string ConverterRefCount::CollapseReference(std::string_view result,
-                                                 clang::QualType, bool) {
-  return std::format("{}.with(|__r| __r.as_pointer())", result);
+                                                 clang::QualType referred,
+                                                 bool) {
+  return std::format("{}.with(|__r| {})", result,
+                     GetReferredObjectPointer("__r", referred));
 }
 
 std::string ConverterRefCount::ConvertFunctionPointerType(
@@ -1487,7 +1489,7 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       Convert(sub_expr);
       return false;
     }
-    if (IsStringLiteralExpr(sub_expr)) {
+    if (IsStringLiteralExpr(SkipAliases(sub_expr))) {
       EmitFresh(ConvertStringLiteralPtr(sub_expr));
       return false;
     }
@@ -2054,9 +2056,10 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
   if (known) {
     str = GetMappedAsString(expr);
     if (member->getType()->isReferenceType()) {
-      str = std::format("{}.borrow().{}()", str,
-                        IsReferenceToObject(member->getType()) ? "as_pointer"
-                                                               : "clone");
+      auto field = str + ".borrow()";
+      str = IsReferenceToObject(member->getType())
+                ? GetReferredObjectPointer(field, member->getType())
+                : field + ".clone()";
       borrows_ = true;
     }
   } else if (clang::isa<clang::FieldDecl>(member)) {
@@ -3135,8 +3138,18 @@ void ConverterRefCount::ConvertFunctionParameters(clang::FunctionDecl *decl) {
   }
 }
 
+// The initializer of the reference that the expression names, if the reference
+// is not a variable in Rust, e.g., the range of a range-based for loop.
+clang::Expr *ConverterRefCount::SkipAliases(clang::Expr *expr) const {
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr->IgnoreParenImpCasts());
+  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  return var && IsAliasOfInit(ctx_, var)
+             ? const_cast<clang::Expr *>(var->getInit())
+             : expr;
+}
+
 std::string ConverterRefCount::ConvertStringLiteralPtr(clang::Expr *expr) {
-  auto *literal = expr->IgnoreParens()->IgnoreImplicit();
+  auto *literal = SkipAliases(expr)->IgnoreParens()->IgnoreImplicit();
   auto code_unit =
       ToStringBase(ctx_.getAsArrayType(literal->getType())->getElementType());
   return std::format("Ptr::<{}>::from_string_literal({})", code_unit,

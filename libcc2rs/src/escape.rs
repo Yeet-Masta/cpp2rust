@@ -24,8 +24,12 @@
 // Addresses are never reused, and so the allocations are kept sorted by their
 // addresses as they are given them. They are held weakly, and those that have
 // been freed are removed once they are as many as those that are not.
+//
+// The integer of a pointer to a part of an object that has no bytes, e.g., to a
+// base class with virtual functions, is cast back to the same pointer, which is
+// kept with the allocation, as there is no other way to access the part.
 
-use std::any::Any;
+use std::any::{Any, TypeId};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Weak;
@@ -65,6 +69,8 @@ struct Entry {
     value: OriginalAlloc,
     // The Value that holds a vector that is not a Value.
     root: Option<Weak<dyn Any>>,
+    // The pointers to parts of an object without bytes, by offset and type.
+    parts: HashMap<(usize, TypeId), Box<dyn Any>>,
 }
 
 impl Entry {
@@ -142,8 +148,34 @@ pub(crate) fn address_of(value: OriginalAlloc, offset: usize) -> usize {
             key,
             value,
             root,
+            parts: HashMap::new(),
         });
         address.wrapping_add(offset)
+    })
+}
+
+// Keeps `ptr`, which points to the part of an object without bytes at `address`.
+pub(crate) fn keep_part<P: Any>(address: usize, ptr: P) {
+    ESCAPED.with_borrow_mut(|escaped| {
+        let idx = escaped
+            .entries
+            .partition_point(|entry| entry.address <= address)
+            - 1;
+        let entry = &mut escaped.entries[idx];
+        entry
+            .parts
+            .entry((address - entry.address, TypeId::of::<P>()))
+            .or_insert_with(|| Box::new(ptr));
+    })
+}
+
+// The pointer of type P that was kept for byte `offset` of the Value.
+pub(crate) fn part<P: Any + Clone>(value: &OriginalAlloc, offset: usize) -> Option<P> {
+    ESCAPED.with_borrow(|escaped| {
+        let &(address, _) = escaped.by_key.get(&value.key())?;
+        let entry = escaped.entry(address);
+        let ptr = entry.parts.get(&(offset, TypeId::of::<P>()))?;
+        entry.is_live().then(|| ptr.downcast_ref::<P>().cloned())?
     })
 }
 

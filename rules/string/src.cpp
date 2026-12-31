@@ -196,3 +196,13 @@ std::string::const_iterator f85(const std::string &s) { return s.end(); }
 std::string::const_iterator f86(const std::string &s) { return s.cbegin(); }
 
 std::string::const_iterator f87(const std::string &s) { return s.cend(); }
+
+std::string f88(const std::allocator<char> &a0) { return std::string(a0); }
+
+std::string f89(const std::string &a0, const std::allocator<char> &a1) {
+  return std::string(a0, a1);
+}
+
+std::string f90(std::string &&a0, const std::allocator<char> &a1) {
+  return std::string(std::move(a0), a1);
+}

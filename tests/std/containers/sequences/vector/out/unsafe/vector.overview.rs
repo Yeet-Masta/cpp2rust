@@ -32,11 +32,7 @@ pub unsafe fn test_1() {
     ));
     object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w),
-        (
-            (2_usize),
-            (&mut (5)).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
-        )
+        ((2_usize), (&mut (5)).bind_lvalue_const())
     ));
     assert!(((((w).size()) == (2_usize)) && ((*(w).element((1_usize))) == (5))));
 }

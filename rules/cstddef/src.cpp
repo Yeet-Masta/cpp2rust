@@ -6,3 +6,5 @@
 typedef std::ptrdiff_t t4;
 
 typedef std::size_t t9;
+
+typedef std::max_align_t t10;

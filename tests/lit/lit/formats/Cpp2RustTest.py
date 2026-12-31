@@ -19,6 +19,7 @@ import shutil
 
 
 MODELS = ("refcount", "unsafe")
+LIBRARY_DIR = Path(__file__).resolve().parents[4] / "cpp2rust" / "library"
 PTR_RE = re.compile(r"0x[0-9a-fA-F]+")
 
 RE_XFAIL = re.compile(r"//\s*XFAIL:\s*(.*)")
@@ -213,6 +214,10 @@ class TestContext:
             '-D__FILE__="' + os.path.basename(self.cc_input) + '"',
         ]
         cmd.extend(self.extra_cxxflags)
+        # The headers that the standard library of the compiler doesn't have.
+        cmd.extend(["-idirafter", str(LIBRARY_DIR)])
+        if "<stacktrace>" in self.cc_input.read_text(errors="replace"):
+            cmd.append("-lstdc++exp")
         cmd.append("-lm")
         _, _, rc = lit.util.executeCommand(cmd)
         if rc != 0:

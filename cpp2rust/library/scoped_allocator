@@ -1,0 +1,171 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [allocator.adaptor]
+#ifndef CPP2RUST_LIBRARY_SCOPED_ALLOCATOR
+#define CPP2RUST_LIBRARY_SCOPED_ALLOCATOR
+
+#include <bits/cpp2rust_allocator.h>
+#include <utility>
+
+// Not a system header, even if one includes it.
+# 14 "scoped_allocator"
+namespace std {
+template <class Outer, class... Inner> class scoped_allocator_adaptor;
+
+// The allocator for the elements of the elements.
+template <class Outer, class... Inner> struct __cpp2rust_scoped_inner {
+  typedef scoped_allocator_adaptor<Inner...> type;
+
+  __cpp2rust_scoped_inner() = default;
+  __cpp2rust_scoped_inner(const Inner &...inner) : inner_(inner...) {}
+  template <class Other>
+  __cpp2rust_scoped_inner(const Other &other) : inner_(other.inner_) {}
+  type &get(scoped_allocator_adaptor<Outer, Inner...> &) { return inner_; }
+  const type &get(const scoped_allocator_adaptor<Outer, Inner...> &) const {
+    return inner_;
+  }
+
+  type inner_;
+};
+template <class Outer> struct __cpp2rust_scoped_inner<Outer> {
+  typedef scoped_allocator_adaptor<Outer> type;
+
+  __cpp2rust_scoped_inner() = default;
+  template <class Other> __cpp2rust_scoped_inner(const Other &) {}
+  type &get(type &self) { return self; }
+  const type &get(const type &self) const { return self; }
+};
+
+template <class Outer, class... Inner>
+class scoped_allocator_adaptor : public Outer {
+  typedef allocator_traits<Outer> traits;
+  typedef __cpp2rust_scoped_inner<Outer, Inner...> InnerHolder;
+
+  template <class U>
+  using RebindOuter = typename traits::template rebind_alloc<U>;
+
+public:
+  typedef Outer outer_allocator_type;
+  typedef typename InnerHolder::type inner_allocator_type;
+  typedef typename traits::value_type value_type;
+  typedef typename traits::size_type size_type;
+  typedef typename traits::difference_type difference_type;
+  typedef typename traits::pointer pointer;
+  typedef typename traits::const_pointer const_pointer;
+  typedef typename traits::void_pointer void_pointer;
+  typedef typename traits::const_void_pointer const_void_pointer;
+  typedef __or_<typename traits::propagate_on_container_copy_assignment,
+                typename allocator_traits<
+                    Inner>::propagate_on_container_copy_assignment...>
+      propagate_on_container_copy_assignment;
+  typedef __or_<typename traits::propagate_on_container_move_assignment,
+                typename allocator_traits<
+                    Inner>::propagate_on_container_move_assignment...>
+      propagate_on_container_move_assignment;
+  typedef __or_<
+      typename traits::propagate_on_container_swap,
+      typename allocator_traits<Inner>::propagate_on_container_swap...>
+      propagate_on_container_swap;
+  typedef __and_<typename traits::is_always_equal,
+                 typename allocator_traits<Inner>::is_always_equal...>
+      is_always_equal;
+  template <class U> struct rebind {
+    typedef scoped_allocator_adaptor<RebindOuter<U>, Inner...> other;
+  };
+
+  // Deleted if one of the allocators has none.
+  scoped_allocator_adaptor() = default;
+  template <
+      class Other,
+      typename enable_if<is_constructible<Outer, Other>::value, int>::type = 0>
+  scoped_allocator_adaptor(Other &&outer, const Inner &...inner)
+      : Outer(std::forward<Other>(outer)), inner_(inner...) {}
+  scoped_allocator_adaptor(const scoped_allocator_adaptor &other)
+      : Outer(other.outer_allocator()), inner_(other.inner_) {}
+  template <class Other,
+            typename enable_if<is_constructible<Outer, const Other &>::value,
+                               int>::type = 0>
+  scoped_allocator_adaptor(
+      const scoped_allocator_adaptor<Other, Inner...> &other)
+      : Outer(other.outer_allocator()), inner_(other.inner_) {}
+  scoped_allocator_adaptor &
+  operator=(const scoped_allocator_adaptor &) = default;
+
+  inner_allocator_type &inner_allocator() noexcept { return inner_.get(*this); }
+  const inner_allocator_type &inner_allocator() const noexcept {
+    return inner_.get(*this);
+  }
+  outer_allocator_type &outer_allocator() noexcept {
+    return static_cast<Outer &>(*this);
+  }
+  const outer_allocator_type &outer_allocator() const noexcept {
+    return static_cast<const Outer &>(*this);
+  }
+
+  [[nodiscard]] pointer allocate(size_type count) {
+    return traits::allocate(outer_allocator(), count);
+  }
+  void deallocate(pointer memory, size_type count) {
+    traits::deallocate(outer_allocator(), memory, count);
+  }
+  size_type max_size() const { return traits::max_size(outer_allocator()); }
+  template <class U, class... Args> void construct(U *object, Args &&...args) {
+    ::new (static_cast<void *>(object)) U(__cpp2rust_using_allocator<U>::make(
+        inner_allocator(), std::forward<Args>(args)...));
+  }
+  template <class U> void destroy(U *object) { object->~U(); }
+  scoped_allocator_adaptor select_on_container_copy_construction() const {
+    return scoped_allocator_adaptor(
+        traits::select_on_container_copy_construction(outer_allocator()),
+        *this);
+  }
+
+private:
+  template <class, class...> friend class scoped_allocator_adaptor;
+
+  scoped_allocator_adaptor(const Outer &outer,
+                           const scoped_allocator_adaptor &other)
+      : Outer(outer), inner_(other.inner_) {}
+
+  InnerHolder inner_;
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class Outer, class... Inner>
+scoped_allocator_adaptor(Outer, Inner...)
+    -> scoped_allocator_adaptor<Outer, Inner...>;
+#endif
+
+template <class A, class B, class... Inner>
+bool operator==(const scoped_allocator_adaptor<A, Inner...> &a,
+                const scoped_allocator_adaptor<B, Inner...> &b) noexcept {
+  if (!(a.outer_allocator() == b.outer_allocator())) {
+    return false;
+  }
+  if constexpr (sizeof...(Inner) == 0) {
+    return true;
+  } else {
+    return a.inner_allocator() == b.inner_allocator();
+  }
+}
+#if __cplusplus < 202002L
+template <class A, class B, class... Inner>
+bool operator!=(const scoped_allocator_adaptor<A, Inner...> &a,
+                const scoped_allocator_adaptor<B, Inner...> &b) noexcept {
+  return !(a == b);
+}
+#endif
+
+template <class Outer, class... Inner>
+struct __cpp2rust_passes_allocator<scoped_allocator_adaptor<Outer, Inner...>>
+    : true_type {
+  static const typename scoped_allocator_adaptor<
+      Outer, Inner...>::inner_allocator_type &
+  get(const scoped_allocator_adaptor<Outer, Inner...> &allocator) {
+    return allocator.inner_allocator();
+  }
+};
+} // namespace std
+#endif

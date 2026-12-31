@@ -543,6 +543,8 @@ struct __file_clock {
 #endif
 
 #if __cplusplus >= 201402L
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wuser-defined-literals"
 inline namespace literals {
 inline namespace chrono_literals {
 constexpr chrono::hours operator""h(unsigned long long n) {
@@ -585,6 +587,7 @@ constexpr chrono::duration<long double, nano> operator""ns(long double n) {
 }
 } // namespace chrono_literals
 } // namespace literals
+#pragma GCC diagnostic pop
 
 namespace chrono {
 using namespace literals::chrono_literals;

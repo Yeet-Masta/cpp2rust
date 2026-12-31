@@ -18,9 +18,10 @@ template <class Key, class T, class Hash = hash<Key>,
 class unordered_map
     : public __cpp2rust_hash_table<Key, pair<const Key, T>,
                                    __cpp2rust_key_of_map<Key, T>, Hash, Equal,
-                                   true> {
-  typedef __cpp2rust_hash_table<
-      Key, pair<const Key, T>, __cpp2rust_key_of_map<Key, T>, Hash, Equal, true>
+                                   Alloc, true> {
+  typedef __cpp2rust_hash_table<Key, pair<const Key, T>,
+                                __cpp2rust_key_of_map<Key, T>, Hash, Equal,
+                                Alloc, true>
       Base;
 
 public:
@@ -34,8 +35,7 @@ public:
     size_t code = this->hash_(key);
     __cpp2rust_hash_node<pair<const Key, T>> *node = this->__find(key, code);
     if (node == nullptr) {
-      node = new __cpp2rust_hash_node<pair<const Key, T>>(__cpp2rust_mapped(),
-                                                          key);
+      node = this->__new(__cpp2rust_mapped(), key);
       this->__attach(node, code);
     }
     return node->value.second;
@@ -44,8 +44,7 @@ public:
     size_t code = this->hash_(key);
     __cpp2rust_hash_node<pair<const Key, T>> *node = this->__find(key, code);
     if (node == nullptr) {
-      node = new __cpp2rust_hash_node<pair<const Key, T>>(__cpp2rust_mapped(),
-                                                          std::move(key));
+      node = this->__new(__cpp2rust_mapped(), std::move(key));
       this->__attach(node, code);
     }
     return node->value.second;
@@ -77,8 +76,7 @@ public:
     }
     return pair<typename Base::iterator, bool>(
         this->__attach(
-            new __cpp2rust_hash_node<pair<const Key, T>>(
-                __cpp2rust_mapped(), key, std::forward<Args>(args)...),
+            this->__new(__cpp2rust_mapped(), key, std::forward<Args>(args)...),
             code),
         true);
   }
@@ -93,10 +91,7 @@ public:
                                                  false);
     }
     return pair<typename Base::iterator, bool>(
-        this->__attach(new __cpp2rust_hash_node<pair<const Key, T>>(
-                           key, std::forward<U>(value)),
-                       code),
-        true);
+        this->__attach(this->__new(key, std::forward<U>(value)), code), true);
   }
   template <class... Args>
   pair<typename Base::iterator, bool> try_emplace(Key &&key, Args &&...args) {
@@ -107,9 +102,8 @@ public:
                                                  false);
     }
     return pair<typename Base::iterator, bool>(
-        this->__attach(new __cpp2rust_hash_node<pair<const Key, T>>(
-                           __cpp2rust_mapped(), std::move(key),
-                           std::forward<Args>(args)...),
+        this->__attach(this->__new(__cpp2rust_mapped(), std::move(key),
+                                   std::forward<Args>(args)...),
                        code),
         true);
   }
@@ -123,8 +117,7 @@ public:
                                                  false);
     }
     return pair<typename Base::iterator, bool>(
-        this->__attach(new __cpp2rust_hash_node<pair<const Key, T>>(
-                           std::move(key), std::forward<U>(value)),
+        this->__attach(this->__new(std::move(key), std::forward<U>(value)),
                        code),
         true);
   }
@@ -158,10 +151,10 @@ template <class Key, class T, class Hash = hash<Key>,
 class unordered_multimap
     : public __cpp2rust_hash_table<Key, pair<const Key, T>,
                                    __cpp2rust_key_of_map<Key, T>, Hash, Equal,
-                                   false> {
+                                   Alloc, false> {
   typedef __cpp2rust_hash_table<Key, pair<const Key, T>,
                                 __cpp2rust_key_of_map<Key, T>, Hash, Equal,
-                                false>
+                                Alloc, false>
       Base;
 
 public:
@@ -194,6 +187,21 @@ size_t erase_if(unordered_multimap<K, T, H, E, A> &container, Pred pred) {
   return std::__cpp2rust_erase_nodes_if(container, pred);
 }
 
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class Key, class T, class Hash = hash<Key>,
+          class Equal = equal_to<Key>>
+using unordered_map =
+    std::unordered_map<Key, T, Hash, Equal,
+                       polymorphic_allocator<pair<const Key, T>>>;
+template <class Key, class T, class Hash = hash<Key>,
+          class Equal = equal_to<Key>>
+using unordered_multimap =
+    std::unordered_multimap<Key, T, Hash, Equal,
+                            polymorphic_allocator<pair<const Key, T>>>;
+} // namespace pmr
+#endif
 } // namespace std
 
 #endif

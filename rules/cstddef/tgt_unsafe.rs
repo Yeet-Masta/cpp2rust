@@ -29,6 +29,10 @@ fn t9() -> usize {
     0_usize
 }
 
+fn t10() -> [u128; 2] {
+    [0; 2]
+}
+
 fn f1<T1>(a0: u8, a1: T1) -> u8
 where
     u32: ::std::ops::Shl<T1, Output = u32>,

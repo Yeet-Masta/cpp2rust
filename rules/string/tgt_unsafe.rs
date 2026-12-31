@@ -512,3 +512,15 @@ fn f86(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
 unsafe fn f87(a0: &Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
     RandomAccessIterator::Vec(a0.as_ptr().add(a0.len() - 1).cast_mut())
 }
+
+fn f88(a0: &CxxAllocator<libc::c_char>) -> Vec<libc::c_char> {
+    vec![0]
+}
+
+fn f89(a0: &Vec<libc::c_char>, a1: &CxxAllocator<libc::c_char>) -> Vec<libc::c_char> {
+    a0.clone()
+}
+
+fn f90(a0: &mut Vec<libc::c_char>, a1: &CxxAllocator<libc::c_char>) -> Vec<libc::c_char> {
+    std::mem::replace(a0, vec![0])
+}

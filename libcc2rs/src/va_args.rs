@@ -146,6 +146,25 @@ impl VaArg {
             _ => Ptr::<i8>::get(self).write_c_bytes(bytes),
         }
     }
+
+    /// Writes the wide characters to the array at a pointer argument.
+    pub(crate) fn store_wide(&self, characters: &[i32]) {
+        match self {
+            VaArg::RawPtr(p) => unsafe {
+                std::ptr::copy_nonoverlapping(
+                    characters.as_ptr(),
+                    *p as *mut i32,
+                    characters.len(),
+                );
+            },
+            _ => {
+                let to = Ptr::<i32>::get(self);
+                for (i, &c) in characters.iter().enumerate() {
+                    to.offset(i).write(c);
+                }
+            }
+        }
+    }
 }
 
 pub trait VaArgGet {

@@ -31,15 +31,26 @@ unsafe extern "C" {
     pub safe fn btowc(c: c_int) -> wint_t;
     pub fn mblen(string: *const c_char, size: size_t) -> c_int;
     pub fn mbstowcs(to: *mut wchar_t, from: *const c_char, size: size_t) -> size_t;
+    pub fn mbrtowc(
+        to: *mut wchar_t,
+        from: *const c_char,
+        size: size_t,
+        state: *mut [u32; 2],
+    ) -> size_t;
     pub fn mbtowc(to: *mut wchar_t, from: *const c_char, size: size_t) -> c_int;
+    pub fn wcrtomb(to: *mut c_char, c: wchar_t, state: *mut [u32; 2]) -> size_t;
     pub fn wcstombs(to: *mut c_char, from: *const wchar_t, size: size_t) -> size_t;
     pub safe fn wctob(c: wint_t) -> c_int;
+    pub safe fn wcwidth(c: wchar_t) -> c_int;
     pub fn wctomb(to: *mut c_char, c: wchar_t) -> c_int;
 
+    pub fn fgetwc(stream: *mut FILE) -> wint_t;
     pub fn fputwc(c: wchar_t, stream: *mut FILE) -> wint_t;
     pub fn fputws(string: *const wchar_t, stream: *mut FILE) -> c_int;
+    pub fn fwide(stream: *mut FILE, mode: c_int) -> c_int;
     pub fn fwprintf(stream: *mut FILE, format: *const wchar_t, ...) -> c_int;
     pub fn swprintf(to: *mut wchar_t, size: size_t, format: *const wchar_t, ...) -> c_int;
+    pub fn ungetwc(c: wint_t, stream: *mut FILE) -> wint_t;
     pub fn wprintf(format: *const wchar_t, ...) -> c_int;
 
     pub fn wcscat(to: *mut wchar_t, from: *const wchar_t) -> *mut wchar_t;

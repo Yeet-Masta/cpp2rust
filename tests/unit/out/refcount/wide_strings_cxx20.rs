@@ -208,9 +208,12 @@ impl std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocato
     ) -> usize {
         let this = this.const_cast();
         let chars = chars.const_cast();
+        let self_: Ptr<
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__,
+        > = (chars).clone();
         return {
             temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            StringHash::hash((&(*temporary!(__tmp_0 = Rc::new(RefCell::new({ let mut __tmp_1 = { ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::data_113 ( LvalueRef::bind((chars ).clone()) , ) } ) .reinterpret_cast::<i8>()  };let mut __tmp_2 = { ( ( ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::size ( LvalueRef::bind((chars ).clone()) , ) } ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize )  }; let mut __v = Vec::with_capacity((__tmp_2 ) + 1); (__tmp_1 ).with_slice((__tmp_2 ), |__s| __v.extend_from_slice(__s)); __v.push(0); __v } ))) .upgrade().deref()) ))
+            StringHash::hash((&(*temporary!(__tmp_0 = Rc::new(RefCell::new({ let mut __tmp_1 = { ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::data_113 ( LvalueRef::bind((self_ ).clone()) , ) } ) .reinterpret_cast::<i8>()  };let mut __tmp_2 = { ( ( ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::size ( LvalueRef::bind((self_ ).clone()) , ) } ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize )  }; let mut __v = Vec::with_capacity((__tmp_2 ) + 1); (__tmp_1 ).with_slice((__tmp_2 ), |__s| __v.extend_from_slice(__s)); __v.push(0); __v } ))) .upgrade().deref()) ))
         };
     }
 }
@@ -827,12 +830,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut first: Ptr<i8>,
         mut last: Ptr<i8>,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this.clone()) , (first ).clone() , (last ).clone() , )
@@ -843,13 +846,13 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub fn constructor_14_2(
         this: Ptr<Self>,
         chars: LvalueRef<Const<std_basic_string_view_wchar_t__std_char_traits_wchar_t__>>,
-        _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
         let chars = chars.const_cast();
-        let _a1 = _a1.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , )
@@ -907,10 +910,25 @@ pub struct std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wch
     capacity_: usize,
     #[offset(24)]
     empty_: i32,
+    #[offset(28)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<i32>,
 }
 impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, data_).write(Ptr::<i32>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(CxxAllocator::zero_init());
+    }
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<i32>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<i32>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(Default::default());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -923,6 +941,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         field!(this, size_).write(other.with(|__s| __s.size_));
         field!(this, capacity_).write(other.with(|__s| __s.capacity_));
         field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(Default::default());
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__release(
                 LvalueRef::bind((other).clone()),
@@ -933,12 +952,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut chars: Ptr<i32>,
         mut n: usize,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
@@ -951,12 +970,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub fn constructor_10(
         this: Ptr<Self>,
         mut chars: Ptr<i32>,
-        _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a1 = _a1.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
@@ -1078,6 +1097,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<i32> = ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
                     LvalueRef::bind(this.clone()),
@@ -1092,7 +1112,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                     n,
                 )
             });
-            old.delete();
+            ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , (old ).clone() , old_capacity , )
+            });
         } else {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
@@ -1138,12 +1160,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
-                    LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.size_)).wrapping_add(n),
-                )
-            })
-            .delete();
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , ) } ) , )
+            });
         }
         {
             let mut i: usize = 0_usize;
@@ -1268,7 +1286,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
         }
         let mut size: usize = ((this.with(|__s| __s.size_)).wrapping_sub(n)).wrapping_add(chars_n);
-        let mut replaced : Ptr< i32 > = Ptr::alloc_array((0..( ( if ( size > this .with(|__s| __s . capacity_ ) ) { ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , ) } ) } else { this .with(|__s| __s . capacity_ ) } ) ) . wrapping_add ( 1_usize ) ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
+        let mut capacity: usize = if (size > this.with(|__s| __s.capacity_)) {
+            ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
+            })
+        } else {
+            this.with(|__s| __s.capacity_)
+        };
+        let mut replaced: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (replaced).clone(),
@@ -1288,15 +1318,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
         });
-        let __rhs = if (size > this.with(|__s| __s.capacity_)) {
-            ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
-            })
-        } else {
-            this.with(|__s| __s.capacity_)
-        };
-        field!(this, capacity_).write(__rhs);
-        this.with(|__s| __s.data_.clone()).delete();
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        field!(this, capacity_).write(capacity);
         field!(this, data_).write((replaced).clone());
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size(
@@ -1434,6 +1459,23 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         field!(this, size_).write(0_usize);
         field!(this, capacity_).write(0_usize);
     }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_i32)
+                    .collect::<Box<[i32]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<i32>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
+    }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
         if (n
@@ -1450,11 +1492,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let mut capacity: usize = ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
-        let mut grown: Ptr<i32> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_i32)
-                .collect::<Box<[i32]>>(),
-        );
+        let mut grown: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (grown).clone(),
@@ -1466,6 +1509,27 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let mut old: Ptr<i32> = this.with(|__s| __s.data_.clone());
         field!(this, data_).write((grown).clone());
         return old;
+    }
+    fn __reallocate(this: LvalueRef<Self>, mut n: usize) {
+        let this = this.as_pointer();
+        let mut moved: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                n,
+            )
+        });
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
+                (moved).clone(),
+                this.with(|__s| __s.data_.clone()),
+                this.with(|__s| __s.size_),
+            )
+        });
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        field!(this, data_).write((moved).clone());
+        field!(this, capacity_).write(n);
     }
     pub fn operator_assign_22_class_std_basic_string_view_wchar_t_(
         this: LvalueRef<Self>,
@@ -1507,13 +1571,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        let chars: Value<
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-        > = Rc::new(RefCell::new(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        ));
-        let _dtor_chars = DestroyGuard::new(&chars);
+        object!(chars, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 ({
@@ -1559,19 +1617,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
-    }
-}
-impl Default for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
-    fn default() -> Self {
-        {
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
-                data_: Ptr::<i32>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_i32,
-            }
-        }
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 thread_local!(
@@ -1616,19 +1665,27 @@ pub struct std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_c
     capacity_: usize,
     #[offset(24)]
     empty_: u16,
+    #[offset(26)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<u16>,
 }
 impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<u16>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<u16>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_u16);
+        field!(this, allocator_).write(Default::default());
     }
     pub fn constructor_9(
         this: Ptr<Self>,
         mut chars: Ptr<u16>,
         mut n: usize,
-        _a2: LvalueRef<Const<CxxAllocator<u16>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u16>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write ( <std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ >::default() ) ;
+        let allocator = allocator.const_cast();
+        std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_2(this.clone(), LvalueRef::bind((allocator ).clone() )) ;
         ({
             std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
         });
@@ -1636,10 +1693,10 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
     pub fn constructor_10(
         this: Ptr<Self>,
         mut chars: Ptr<u16>,
-        _a1: LvalueRef<Const<CxxAllocator<u16>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u16>>>,
     ) {
-        let _a1 = _a1.const_cast();
-        this.write ( <std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ >::default() ) ;
+        let allocator = allocator.const_cast();
+        std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_2(this.clone(), LvalueRef::bind((allocator ).clone() )) ;
         ({
             std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__length ( (chars ).clone() , ) } ) , )
         });
@@ -1687,13 +1744,16 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
     {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<u16> = ({
                 std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
             ({
                 std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
             });
-            old.delete();
+            ({
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__deallocate ( LvalueRef::bind(this.clone()) , (old ).clone() , old_capacity , )
+            });
         } else {
             ({
                 std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
@@ -1748,6 +1808,23 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
             elem!(this.with(|__s| __s.data_.clone()), n).write(0_u16);
         }
     }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<u16> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_u16)
+                    .collect::<Box<[u16]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<u16>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
+    }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
         if (n
@@ -1764,11 +1841,9 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let mut capacity: usize = ({
             std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
-        let mut grown: Ptr<u16> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_u16)
-                .collect::<Box<[u16]>>(),
-        );
+        let mut grown: Ptr<u16> = ({
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__allocate ( LvalueRef::bind(this.clone()) , capacity , )
+        });
         ({
             std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__copy(
                 (grown).clone(),
@@ -1787,19 +1862,10 @@ impl Destructible
 {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
-    }
-}
-impl Default for std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ {
-    fn default() -> Self {
-        {
-            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ {
-                data_: Ptr::<u16>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_u16,
-            }
-        }
+        ({
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 thread_local!(
@@ -1844,19 +1910,27 @@ pub struct std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_c
     capacity_: usize,
     #[offset(24)]
     empty_: u32,
+    #[offset(28)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<u32>,
 }
 impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<u32>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<u32>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_u32);
+        field!(this, allocator_).write(Default::default());
     }
     pub fn constructor_9(
         this: Ptr<Self>,
         mut chars: Ptr<u32>,
         mut n: usize,
-        _a2: LvalueRef<Const<CxxAllocator<u32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write ( <std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ >::default() ) ;
+        let allocator = allocator.const_cast();
+        std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_2(this.clone(), LvalueRef::bind((allocator ).clone() )) ;
         ({
             std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
         });
@@ -1864,10 +1938,10 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     pub fn constructor_10(
         this: Ptr<Self>,
         mut chars: Ptr<u32>,
-        _a1: LvalueRef<Const<CxxAllocator<u32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u32>>>,
     ) {
-        let _a1 = _a1.const_cast();
-        this.write ( <std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ >::default() ) ;
+        let allocator = allocator.const_cast();
+        std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_2(this.clone(), LvalueRef::bind((allocator ).clone() )) ;
         ({
             std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( (chars ).clone() , ) } ) , )
         });
@@ -1915,13 +1989,16 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<u32> = ({
                 std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
             ({
                 std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
             });
-            old.delete();
+            ({
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__deallocate ( LvalueRef::bind(this.clone()) , (old ).clone() , old_capacity , )
+            });
         } else {
             ({
                 std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
@@ -2025,6 +2102,23 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
             elem!(this.with(|__s| __s.data_.clone()), n).write(0_u32);
         }
     }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<u32> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_u32)
+                    .collect::<Box<[u32]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<u32>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
+    }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
         if (n
@@ -2041,11 +2135,9 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let mut capacity: usize = ({
             std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
-        let mut grown: Ptr<u32> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_u32)
-                .collect::<Box<[u32]>>(),
-        );
+        let mut grown: Ptr<u32> = ({
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__allocate ( LvalueRef::bind(this.clone()) , capacity , )
+        });
         ({
             std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__copy(
                 (grown).clone(),
@@ -2092,19 +2184,10 @@ impl Destructible
 {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
-    }
-}
-impl Default for std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ {
-    fn default() -> Self {
-        {
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ {
-                data_: Ptr::<u32>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_u32,
-            }
-        }
+        ({
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 thread_local!(
@@ -2149,21 +2232,29 @@ pub struct std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_cha
     capacity_: usize,
     #[offset(24)]
     empty_: u8,
+    #[offset(25)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<u8>,
 }
 impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<u8>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<u8>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_u8);
+        field!(this, allocator_).write(Default::default());
     }
     pub fn constructor_9(
         this: Ptr<Self>,
         mut chars: Ptr<u8>,
         mut n: usize,
-        _a2: LvalueRef<Const<CxxAllocator<u8>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u8>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_56(
@@ -2176,12 +2267,12 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
     pub fn constructor_10(
         this: Ptr<Self>,
         mut chars: Ptr<u8>,
-        _a1: LvalueRef<Const<CxxAllocator<u8>>>,
+        allocator: LvalueRef<Const<CxxAllocator<u8>>>,
     ) {
-        let _a1 = _a1.const_cast();
-        this.write(
-            <std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
         ({
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_56(
@@ -2236,6 +2327,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
     {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<u8> = ({
                 std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__grow(
                     LvalueRef::bind(this.clone()),
@@ -2250,7 +2342,9 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
                     n,
                 )
             });
-            old.delete();
+            ({
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__deallocate ( LvalueRef::bind(this.clone()) , (old ).clone() , old_capacity , )
+            });
         } else {
             ({
                 std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__copy(
@@ -2318,6 +2412,23 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             elem!(this.with(|__s| __s.data_.clone()), n).write(0_u8);
         }
     }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<u8> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_u8)
+                    .collect::<Box<[u8]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<u8>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
+    }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
         if (n
@@ -2334,11 +2445,12 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
         let mut capacity: usize = ({
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
-        let mut grown: Ptr<u8> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_u8)
-                .collect::<Box<[u8]>>(),
-        );
+        let mut grown: Ptr<u8> = ({
+            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__copy(
                 (grown).clone(),
@@ -2355,19 +2467,10 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
 impl Destructible for std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
-    }
-}
-impl Default for std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ {
-    fn default() -> Self {
-        {
-            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ {
-                data_: Ptr::<u8>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_u8,
-            }
-        }
+        ({
+            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 thread_local!(
@@ -2452,10 +2555,25 @@ pub struct std_basic_string_char__ci__std_allocator_char__ {
     capacity_: usize,
     #[offset(24)]
     empty_: i8,
+    #[offset(25)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<i8>,
 }
 impl std_basic_string_char__ci__std_allocator_char__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, data_).write(Ptr::<i8>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i8);
+        field!(this, allocator_).write(CxxAllocator::zero_init());
+    }
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<i8>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<i8>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i8);
+        field!(this, allocator_).write(Default::default());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -2466,6 +2584,7 @@ impl std_basic_string_char__ci__std_allocator_char__ {
         field!(this, size_).write(other.with(|__s| __s.size_));
         field!(this, capacity_).write(other.with(|__s| __s.capacity_));
         field!(this, empty_).write(0_i8);
+        field!(this, allocator_).write(Default::default());
         ({
             std_basic_string_char__ci__std_allocator_char__::__release(LvalueRef::bind(
                 (other).clone(),
@@ -2475,10 +2594,13 @@ impl std_basic_string_char__ci__std_allocator_char__ {
     pub fn constructor_10(
         this: Ptr<Self>,
         mut chars: Ptr<i8>,
-        _a1: LvalueRef<Const<CxxAllocator<i8>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i8>>>,
     ) {
-        let _a1 = _a1.const_cast();
-        this.write(<std_basic_string_char__ci__std_allocator_char__>::default());
+        let allocator = allocator.const_cast();
+        std_basic_string_char__ci__std_allocator_char__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
+        );
         ({
             std_basic_string_char__ci__std_allocator_char__::append_56(
                 LvalueRef::bind(this.clone()),
@@ -2538,6 +2660,7 @@ impl std_basic_string_char__ci__std_allocator_char__ {
     ) -> LvalueRef<std_basic_string_char__ci__std_allocator_char__> {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<i8> = ({
                 std_basic_string_char__ci__std_allocator_char__::__grow(
                     LvalueRef::bind(this.clone()),
@@ -2552,7 +2675,13 @@ impl std_basic_string_char__ci__std_allocator_char__ {
                     n,
                 )
             });
-            old.delete();
+            ({
+                std_basic_string_char__ci__std_allocator_char__::__deallocate(
+                    LvalueRef::bind(this.clone()),
+                    (old).clone(),
+                    old_capacity,
+                )
+            });
         } else {
             ({
                 std_basic_string_char__ci__std_allocator_char__::__copy(
@@ -2693,10 +2822,10 @@ impl std_basic_string_char__ci__std_allocator_char__ {
         mut b: Ptr<i8>,
         mut b_n: usize,
     ) {
-        let string: Value<std_basic_string_char__ci__std_allocator_char__> = Rc::new(RefCell::new(
-            <std_basic_string_char__ci__std_allocator_char__>::default(),
-        ));
-        let _dtor_string = DestroyGuard::new(&string);
+        object!(
+            string,
+            std_basic_string_char__ci__std_allocator_char__::constructor_1()
+        );
         ({
             std_basic_string_char__ci__std_allocator_char__::reserve_44(
                 LvalueRef::bind(string.as_pointer()),
@@ -2735,6 +2864,23 @@ impl std_basic_string_char__ci__std_allocator_char__ {
         field!(this, data_).write(Ptr::<i8>::null());
         field!(this, size_).write(0_usize);
         field!(this, capacity_).write(0_usize);
+    }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i8> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_i8)
+                    .collect::<Box<[i8]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<i8>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
     }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
@@ -2776,11 +2922,12 @@ impl std_basic_string_char__ci__std_allocator_char__ {
                 n,
             )
         });
-        let mut grown: Ptr<i8> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_i8)
-                .collect::<Box<[i8]>>(),
-        );
+        let mut grown: Ptr<i8> = ({
+            std_basic_string_char__ci__std_allocator_char__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_char__ci__std_allocator_char__::__copy(
                 (grown).clone(),
@@ -2795,11 +2942,12 @@ impl std_basic_string_char__ci__std_allocator_char__ {
     }
     fn __reallocate(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
-        let mut moved: Ptr<i8> = Ptr::alloc_array(
-            (0..(n).wrapping_add(1_usize))
-                .map(|_| 0_i8)
-                .collect::<Box<[i8]>>(),
-        );
+        let mut moved: Ptr<i8> = ({
+            std_basic_string_char__ci__std_allocator_char__::__allocate(
+                LvalueRef::bind(this.clone()),
+                n,
+            )
+        });
         ({
             std_basic_string_char__ci__std_allocator_char__::__copy(
                 (moved).clone(),
@@ -2807,7 +2955,13 @@ impl std_basic_string_char__ci__std_allocator_char__ {
                 this.with(|__s| __s.size_),
             )
         });
-        this.with(|__s| __s.data_.clone()).delete();
+        ({
+            std_basic_string_char__ci__std_allocator_char__::__deallocate(
+                LvalueRef::bind(this.clone()),
+                this.with(|__s| __s.data_.clone()),
+                this.with(|__s| __s.capacity_),
+            )
+        });
         field!(this, data_).write((moved).clone());
         field!(this, capacity_).write(n);
     }
@@ -2841,19 +2995,14 @@ impl std_basic_string_char__ci__std_allocator_char__ {
 impl Destructible for std_basic_string_char__ci__std_allocator_char__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
-    }
-}
-impl Default for std_basic_string_char__ci__std_allocator_char__ {
-    fn default() -> Self {
-        {
-            std_basic_string_char__ci__std_allocator_char__ {
-                data_: Ptr::<i8>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_i8,
-            }
-        }
+        ({
+            std_basic_string_char__ci__std_allocator_char__::__deallocate(
+                LvalueRef::bind(this.clone()),
+                this.with(|__s| __s.data_.clone()),
+                this.with(|__s| __s.capacity_),
+            )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 #[derive(TypeTraits)]
@@ -3364,12 +3513,11 @@ pub fn widen_number_49(
     string: LvalueRef<Const<Vec<i8>>>,
 ) {
     let string = string.const_cast();
-    let chars: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__> =
-        Rc::new(RefCell::new(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        ));
-    let _dtor_chars = DestroyGuard::new(&chars);
+    object!(
+        chars,
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+        )
+    );
     {
         let __begin2: Value<RandomAccessIterator<i8>> =
             Rc::new(RefCell::new(RandomAccessIterator::Vec((string.decay()))));

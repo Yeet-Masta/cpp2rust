@@ -197,3 +197,23 @@ unsafe fn f47(a0: *const i32, a1: *const i32) -> *const i32 {
 unsafe fn f48(a0: *mut i32, a1: *const i32) -> *mut i32 {
     libcc2rs::c_api::wcspbrk(a0.cast_const(), a1)
 }
+
+fn f49(a0: u32, a1: i32) -> i32 {
+    libcc2rs::decode_character(a0, a1)
+}
+
+fn f50(a0: i32) -> i64 {
+    libcc2rs::encode_character(a0)
+}
+
+fn f51(a0: i32) -> i32 {
+    libcc2rs::c_api::wcwidth(a0)
+}
+
+unsafe fn f52(a0: *mut ::libc::FILE) -> u32 {
+    libcc2rs::c_api::fgetwc(a0)
+}
+
+unsafe fn f53(a0: u32, a1: *mut ::libc::FILE) -> u32 {
+    libcc2rs::c_api::ungetwc(a0, a1)
+}

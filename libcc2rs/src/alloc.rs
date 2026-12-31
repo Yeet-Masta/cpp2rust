@@ -80,6 +80,15 @@ pub unsafe fn c_malloc_unsafe(a0: usize) -> *mut libc::c_void {
     unsafe { libc::malloc(a0) }
 }
 
+/// The memory of `operator new` with an alignment.
+///
+/// # Safety
+///
+/// Same contract as C's `aligned_alloc`, for any size.
+pub unsafe fn c_aligned_malloc_unsafe(size: usize, alignment: usize) -> *mut libc::c_void {
+    unsafe { libc::aligned_alloc(alignment, size.max(1).next_multiple_of(alignment)) }
+}
+
 /// # Safety
 ///
 /// Same contract as C's `free`.

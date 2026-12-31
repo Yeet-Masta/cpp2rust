@@ -47,6 +47,14 @@ pub struct std_integer_sequence_unsigned_long__0__1__2__3_ {
 pub struct std_integer_sequence_unsigned_long__0__1_ {
     __empty: u8,
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_allocator_arg_t {
+    __empty: u8,
+}
 impl std___cpp2rust_tuple_elements_0__int__int__int_ {
     pub unsafe fn constructor_2_1(
         this: *mut Self,

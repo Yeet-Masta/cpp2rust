@@ -7,11 +7,82 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_type_info {
+    name_: *const libc::c_char,
+}
+impl std_type_info {
+    pub unsafe fn constructor_1(this: *mut Self, mut name: *const libc::c_char) {
+        (&raw mut (*this).name_).write(name);
+    }
+    pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const std_type_info);
+        return (*this).name_;
+    }
+    pub unsafe fn before(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+    }
+    pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const std_type_info);
+        let mut hash: usize = (14695981039346656037_u64 as usize);
+        {
+            let mut c: *const libc::c_char = (*this).name_;
+            'loop_: while (((*c) as i32) != (0)) {
+                'for_body: {
+                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul((1099511628211_u64 as u64))
+                        as usize);
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+    }
+    pub unsafe fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) != (0));
+    }
+    unsafe fn __compare(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> i32 {
+        let this = (this.as_ptr() as *const std_type_info);
+        let other = (other.as_ptr() as *const std_type_info);
+        let mut a: *const libc::c_char = (*this).name_;
+        let mut b: *const libc::c_char = (*other).name_;
+        'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+    }
+}
 impl std_function_void____ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn()>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
         (&raw mut (*this).callable_).write(
-            std_function_void____::make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18_(
+            std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18_(
                 RvalueRef::bind(f),
             ),
         );
@@ -20,13 +91,13 @@ impl std_function_void____ {
 impl std_function_void____ {
     pub unsafe fn constructor_5_2(this: *mut Self, f: RvalueRef<FnPtr<fn()>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
-        (&raw mut (*this).callable_).write(std_function_void____::make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2 ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2 ( RvalueRef ::bind ( f ) , ) );
     }
 }
 impl std_function_void____ {
     pub unsafe fn constructor_5_3(this: *mut Self, f: RvalueRef<FnPtr<fn()>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
-        (&raw mut (*this).callable_).write(std_function_void____::make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3 ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3 ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -53,7 +124,7 @@ impl std_function_void____ {
         ));
         return;
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18_(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18_(
         f: RvalueRef<FnPtr<fn()>>,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
@@ -67,7 +138,7 @@ impl std_function_void____ {
             __base
         ) as *mut std___cpp2rust_callable_base_void_);
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2(
         f: RvalueRef<FnPtr<fn()>>,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
@@ -81,7 +152,7 @@ impl std_function_void____ {
             __base
         ) as *mut std___cpp2rust_callable_base_void_);
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3(
         f: RvalueRef<FnPtr<fn()>>,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         let f = (f.as_ptr() as *mut FnPtr<fn()>);
@@ -113,7 +184,7 @@ impl std_function_int____ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn() -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn() -> i32>);
         (&raw mut (*this).callable_).write(
-            std_function_int____::make_16_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
+            std_function_int____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
                 RvalueRef::bind(f),
             ),
         );
@@ -137,7 +208,7 @@ impl std_function_int____ {
             &raw mut (*(*this).callable_),
         ));
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
         f: RvalueRef<FnPtr<fn() -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn() -> i32>);
@@ -168,7 +239,7 @@ impl Destructible for std_function_int____ {
 impl std_function_double____ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn() -> f64>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn() -> f64>);
-        (&raw mut (*this).callable_).write(std_function_double____::make_16_class__lambda_at_lambdas_of_template_instances_cpp_14_12_ ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_double____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_ ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -189,7 +260,7 @@ impl std_function_double____ {
             &raw mut (*(*this).callable_),
         ));
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
         f: RvalueRef<FnPtr<fn() -> f64>>,
     ) -> *mut std___cpp2rust_callable_base_double_ {
         let f = (f.as_ptr() as *mut FnPtr<fn() -> f64>);
@@ -220,7 +291,7 @@ impl Destructible for std_function_double____ {
 impl std_function_int__int__ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
-        (&raw mut (*this).callable_).write(std_function_int__int__::make_16_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_int__int__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -242,7 +313,7 @@ impl std_function_int__int__ {
             args,
         );
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
@@ -273,7 +344,7 @@ impl Destructible for std_function_int__int__ {
 impl std_function_double__double__ {
     pub unsafe fn constructor_5_1(this: *mut Self, f: RvalueRef<FnPtr<fn(f64) -> f64>>) {
         let f = (f.as_ptr() as *mut FnPtr<fn(f64) -> f64>);
-        (&raw mut (*this).callable_).write(std_function_double__double__::make_16_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( f ) , ) );
+        (&raw mut (*this).callable_).write(std_function_double__double__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( f ) , ) );
     }
 }
 #[repr(C)]
@@ -295,7 +366,7 @@ impl std_function_double__double__ {
             args,
         );
     }
-    unsafe fn make_16_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
+    unsafe fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
         f: RvalueRef<FnPtr<fn(f64) -> f64>>,
     ) -> *mut std___cpp2rust_callable_base_double__double_ {
         let f = (f.as_ptr() as *mut FnPtr<fn(f64) -> f64>);
@@ -338,6 +409,9 @@ pub struct std___cpp2rust_callable_base_void__VTable {
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_void_>>,
     ) -> *mut std___cpp2rust_callable_base_void_,
+    pub type_: unsafe fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_void_>>,
+    ) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___cpp2rust_callable_base_void_ {
     const __VTABLE_0: std___cpp2rust_callable_base_void__VTable =
@@ -359,6 +433,7 @@ impl std___cpp2rust_callable_base_void_ {
             __destroy: |_| pure_virtual_call(),
             call: |__this| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
+            type_: |__this| pure_virtual_call(),
         };
     pub unsafe fn call_virtual(this: LvalueRef<std___cpp2rust_callable_base_void_>) {
         let __f = (*(this.as_ptr() as *mut std___cpp2rust_callable_base_void_))
@@ -374,6 +449,15 @@ impl std___cpp2rust_callable_base_void_ {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_void_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___cpp2rust_callable_base_void_))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -438,6 +522,9 @@ pub struct std___cpp2rust_callable_base_int__VTable {
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_int_>>,
     ) -> *mut std___cpp2rust_callable_base_int_,
+    pub type_: unsafe fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_int_>>,
+    ) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___cpp2rust_callable_base_int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__VTable =
@@ -459,6 +546,7 @@ impl std___cpp2rust_callable_base_int_ {
             __destroy: |_| pure_virtual_call(),
             call: |__this| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
+            type_: |__this| pure_virtual_call(),
         };
     pub unsafe fn call_virtual(this: LvalueRef<std___cpp2rust_callable_base_int_>) -> i32 {
         let __f = (*(this.as_ptr() as *mut std___cpp2rust_callable_base_int_))
@@ -474,6 +562,15 @@ impl std___cpp2rust_callable_base_int_ {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_int_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___cpp2rust_callable_base_int_))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -538,6 +635,9 @@ pub struct std___cpp2rust_callable_base_double__VTable {
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_double_>>,
     ) -> *mut std___cpp2rust_callable_base_double_,
+    pub type_: unsafe fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_double_>>,
+    ) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___cpp2rust_callable_base_double_ {
     const __VTABLE_0: std___cpp2rust_callable_base_double__VTable =
@@ -559,6 +659,7 @@ impl std___cpp2rust_callable_base_double_ {
             __destroy: |_| pure_virtual_call(),
             call: |__this| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
+            type_: |__this| pure_virtual_call(),
         };
     pub unsafe fn call_virtual(this: LvalueRef<std___cpp2rust_callable_base_double_>) -> f64 {
         let __f = (*(this.as_ptr() as *mut std___cpp2rust_callable_base_double_))
@@ -574,6 +675,15 @@ impl std___cpp2rust_callable_base_double_ {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_double_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___cpp2rust_callable_base_double_))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -644,6 +754,9 @@ pub struct std___cpp2rust_callable_base_int__int__VTable {
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_,
+    pub type_: unsafe fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
+    ) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___cpp2rust_callable_base_int__int_ {
     const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable =
@@ -665,6 +778,7 @@ impl std___cpp2rust_callable_base_int__int_ {
             __destroy: |_| pure_virtual_call(),
             call: |__this, __a0| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
+            type_: |__this| pure_virtual_call(),
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<std___cpp2rust_callable_base_int__int_>,
@@ -683,6 +797,15 @@ impl std___cpp2rust_callable_base_int__int_ {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___cpp2rust_callable_base_int__int_))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -756,6 +879,9 @@ pub struct std___cpp2rust_callable_base_double__double__VTable {
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_double__double_>>,
     ) -> *mut std___cpp2rust_callable_base_double__double_,
+    pub type_: unsafe fn(
+        LvalueRef<Const<std___cpp2rust_callable_base_double__double_>>,
+    ) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___cpp2rust_callable_base_double__double_ {
     const __VTABLE_0: std___cpp2rust_callable_base_double__double__VTable =
@@ -779,6 +905,7 @@ impl std___cpp2rust_callable_base_double__double_ {
             __destroy: |_| pure_virtual_call(),
             call: |__this, __a0| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
+            type_: |__this| pure_virtual_call(),
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<std___cpp2rust_callable_base_double__double_>,
@@ -797,6 +924,15 @@ impl std___cpp2rust_callable_base_double__double_ {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable_base_double__double_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        let __f = (*(this.as_ptr() as *const std___cpp2rust_callable_base_double__double_))
+            .__vptr
+            .get()
+            .type_;
         __f(this)
     }
 }
@@ -897,6 +1033,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             clone: |__this| unsafe {
                 std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ )), )
             },
+            type_: |__this| unsafe {
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ )), )
+            },
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<
@@ -913,6 +1052,15 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         >,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         std___cpp2rust_callable_base_void_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ ), __base) as *const std___cpp2rust_callable_base_void_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<
+            Const<
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_,
+            >,
+        >,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ ), __base) as *const std___cpp2rust_callable_base_void_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_void_>
@@ -1000,6 +1148,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             __base
         ) as *mut std___cpp2rust_callable_base_void_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"Z3addIiEvT_EUlvE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<
@@ -1074,6 +1228,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             clone: |__this| unsafe {
                 std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 )), )
             },
+            type_: |__this| unsafe {
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 )), )
+            },
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<
@@ -1090,6 +1247,15 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         >,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         std___cpp2rust_callable_base_void_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<
+            Const<
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
+            >,
+        >,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_void_>
@@ -1177,6 +1343,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             __base
         ) as *mut std___cpp2rust_callable_base_void_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"Z3addIPKcEvT_EUlvE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<
@@ -1251,6 +1423,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             clone: |__this| unsafe {
                 std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 )), )
             },
+            type_: |__this| unsafe {
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_void_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 )), )
+            },
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<
@@ -1267,6 +1442,15 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         >,
     ) -> *mut std___cpp2rust_callable_base_void_ {
         std___cpp2rust_callable_base_void_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<
+            Const<
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3,
+            >,
+        >,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_void_>
@@ -1354,6 +1538,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
             __base
         ) as *mut std___cpp2rust_callable_base_void_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"Z3addIdEvT_EUlvE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<
@@ -1428,6 +1618,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
             clone: |__this| unsafe {
                 std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ )), )
             },
+            type_: |__this| unsafe {
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ )), )
+            },
         };
     pub unsafe fn call_virtual(
         this: LvalueRef<
@@ -1444,6 +1637,15 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         >,
     ) -> *mut std___cpp2rust_callable_base_int_ {
         std___cpp2rust_callable_base_int_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ ), __base) as *const std___cpp2rust_callable_base_int_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<
+            Const<
+                std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_,
+            >,
+        >,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_int_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ ), __base) as *const std___cpp2rust_callable_base_int_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_int_>
@@ -1531,6 +1733,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
             __base
         ) as *mut std___cpp2rust_callable_base_int_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"ZN3BoxIiE3getEvEUlvE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<
@@ -1573,7 +1781,7 @@ pub struct std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_
     f_: FnPtr<fn() -> f64>,
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ {
-    const __VTABLE_0: std___cpp2rust_callable_base_double__VTable = std___cpp2rust_callable_base_double__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>(c"St19__cpp2rust_callableIZN3BoxIdE3getEvEUlvE_dJEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )), ) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )), ) },};
+    const __VTABLE_0: std___cpp2rust_callable_base_double__VTable = std___cpp2rust_callable_base_double__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>(c"St19__cpp2rust_callableIZN3BoxIdE3getEvEUlvE_dJEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )), ) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )), ) },type_: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )), ) },};
     pub unsafe fn call_virtual(
         this: LvalueRef<
             std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
@@ -1585,6 +1793,11 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>>,
     ) -> *mut std___cpp2rust_callable_base_double_ {
         std___cpp2rust_callable_base_double_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ), __base) as *const std___cpp2rust_callable_base_double_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_double_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ), __base) as *const std___cpp2rust_callable_base_double_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_double_>
@@ -1672,6 +1885,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
             __base
         ) as *mut std___cpp2rust_callable_base_double_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"ZN3BoxIdE3getEvEUlvE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ >>,
@@ -1710,7 +1929,7 @@ pub struct std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_
     f_: FnPtr<fn(i32) -> i32>,
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ {
-    const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable = std___cpp2rust_callable_base_int__int__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>(c"St19__cpp2rust_callableIZ5adderIiEDaT_EUliE_iJiEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )), ) },};
+    const __VTABLE_0: std___cpp2rust_callable_base_int__int__VTable = std___cpp2rust_callable_base_int__int__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>(c"St19__cpp2rust_callableIZ5adderIiEDaT_EUliE_iJiEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )), ) },type_: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )), ) },};
     pub unsafe fn call_virtual(
         this: LvalueRef<
             std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_,
@@ -1723,6 +1942,11 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ), __base) as *const std___cpp2rust_callable_base_int__int_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ), __base) as *const std___cpp2rust_callable_base_int__int_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_int__int_>
@@ -1813,6 +2037,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
             __base
         ) as *mut std___cpp2rust_callable_base_int__int_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"Z5adderIiEDaT_EUliE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ >>,
@@ -1852,7 +2082,7 @@ pub struct std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_
     f_: FnPtr<fn(f64) -> f64>,
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ {
-    const __VTABLE_0: std___cpp2rust_callable_base_double__double__VTable = std___cpp2rust_callable_base_double__double__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>(c"St19__cpp2rust_callableIZ5adderIdEDaT_EUldE_dJdEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double__double_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double__double_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_double__double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double__double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ )), ) },};
+    const __VTABLE_0: std___cpp2rust_callable_base_double__double__VTable = std___cpp2rust_callable_base_double__double__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>(c"St19__cpp2rust_callableIZ5adderIdEDaT_EUldE_dJdEE"),__cast: |__this, __type| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double__double_>() { return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double__double_ ).cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p = (derived_ptr!(__this, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,| unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_double__double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ )), __a0,) },clone: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_::clone(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double__double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ )), ) },type_: |__this, | unsafe { std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_::type_(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *const std___cpp2rust_callable_base_double__double_ ), std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ )), ) },};
     pub unsafe fn call_virtual(
         this: LvalueRef<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>,
         __a0: f64,
@@ -1863,6 +2093,11 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>>,
     ) -> *mut std___cpp2rust_callable_base_double__double_ {
         std___cpp2rust_callable_base_double__double_::clone_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ), __base) as *const std___cpp2rust_callable_base_double__double_ )), )
+    }
+    pub unsafe fn type__virtual(
+        this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>>,
+    ) -> LvalueRef<Const<std_type_info>> {
+        std___cpp2rust_callable_base_double__double_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ), __base) as *const std___cpp2rust_callable_base_double__double_ )), )
     }
 }
 impl Upcast<std___cpp2rust_callable_base_double__double_>
@@ -1941,6 +2176,12 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
             __base
         ) as *mut std___cpp2rust_callable_base_double__double_);
     }
+    pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
+        let this = (this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ );
+        return LvalueRef::bind(
+            ((type_info_of_0(c"Z5adderIdEDaT_EUldE_".as_ptr())).as_ptr() as *const std_type_info),
+        );
+    }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ >>,
@@ -1966,7 +2207,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         (&raw mut (*this).f_).write((*_a0).f_.move_from());
     }
 }
-pub static mut q_0: std::cell::LazyCell<CxxVector<std_function_void____>> =
+pub static mut q_1: std::cell::LazyCell<CxxVector<std_function_void____>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<std_function_void____> = {
@@ -1976,15 +2217,15 @@ pub static mut q_0: std::cell::LazyCell<CxxVector<std_function_void____>> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut q_0),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut q_1),
                 ))
             });
             __static
         }
     });
-pub unsafe fn add_1(mut t: i32) {
+pub unsafe fn add_2(mut t: i32) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_0))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -2004,9 +2245,9 @@ pub unsafe fn add_1(mut t: i32) {
         ),),
     );
 }
-pub unsafe fn add_2(mut t: *const libc::c_char) {
+pub unsafe fn add_3(mut t: *const libc::c_char) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_0))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -2028,9 +2269,9 @@ pub unsafe fn add_2(mut t: *const libc::c_char) {
         ),),
     );
 }
-pub unsafe fn add_3(mut t: f64) {
+pub unsafe fn add_4(mut t: f64) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_0))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -2110,7 +2351,7 @@ impl Box_double_ {
         return;
     }
 }
-pub unsafe fn adder_4(mut a: i32) -> FnPtr<fn(i32) -> i32> {
+pub unsafe fn adder_5(mut a: i32) -> FnPtr<fn(i32) -> i32> {
     return lambda!(
         {
             let a: i32 = a;
@@ -2120,7 +2361,7 @@ pub unsafe fn adder_4(mut a: i32) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub unsafe fn adder_5(mut a: f64) -> FnPtr<fn(f64) -> f64> {
+pub unsafe fn adder_6(mut a: f64) -> FnPtr<fn(f64) -> f64> {
     return lambda!(
         {
             let a: f64 = a;
@@ -2137,14 +2378,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    add_1(1);
-    add_2(c"two".as_ptr());
-    add_3(3.5_f64);
+    add_2(1);
+    add_3(c"two".as_ptr());
+    add_4(3.5_f64);
     {
         let mut __begin1: RandomAccessIterator<std_function_void____> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_0)).begin();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).begin();
         let mut __end1: RandomAccessIterator<std_function_void____> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_0)).end();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -2196,14 +2437,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: FnPtr<fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
         std_function_int__int__::constructor_5_1(
             x,
-            RvalueRef::bind(temporary!(__tmp_6 = adder_4(1,))),
+            RvalueRef::bind(temporary!(__tmp_6 = adder_5(1,))),
         )
     });
     object!(y, (std_function_double__double__), |y| {
         temporary!(__tmp_7: FnPtr<fn(f64 ,) -> f64 > = ZeroInitialization::zero_init());
         std_function_double__double__::constructor_5_1(
             y,
-            RvalueRef::bind(temporary!(__tmp_7 = adder_5(1.5_f64,))),
+            RvalueRef::bind(temporary!(__tmp_7 = adder_6(1.5_f64,))),
         )
     });
     {
@@ -2231,6 +2472,46 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+    if (name).is_null() {
+        std::process::abort();
+    }
+    {
+        let mut node: *mut Node_7 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8));
+        'loop_: while !((node).is_null()) {
+            'for_body: {
+                if ((libc::strcmp(
+                    (std_type_info::name(LvalueRef::bind(&raw const (*node).info))),
+                    (name),
+                )) == (0))
+                {
+                    return LvalueRef::bind(&(*node).info);
+                }
+            }
+            node = (*node).next;
+        }
+    }
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)) = {
+        let __p: *mut Node_7 = Box::leak(Box::new(<Node_7>::zero_init()));
+        {
+            std_type_info::constructor_1(&raw mut (*__p).info, name);
+            (&raw mut (*__p).next).write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)));
+        };
+        __p
+    };
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8))).info);
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct Node_7 {
+    pub info: std_type_info,
+    pub next: *mut Node_7,
+}
+static mut first_8: std::cell::LazyCell<*mut Node_7> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<FnPtr<fn()>>,), OrphanRuleMarker>
     for std_function_void____
@@ -2308,5 +2589,5 @@ impl MoveAssignable for std_function_void____ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const q_0);
+    std::cell::LazyCell::force(&*&raw const q_1);
 }

@@ -67,8 +67,13 @@ clang::FileID getMacroExpansion(const clang::SourceManager &sm,
 const clang::Expr *GetMacroMemberBase(const clang::SourceManager &sm,
                                       const clang::MemberExpr *member) {
   auto file = getMacroExpansion(sm, member->getMemberLoc());
-  if (file.isInvalid() ||
-      sm.getSLocEntry(file).getExpansion().isFunctionMacroExpansion()) {
+  if (file.isInvalid()) {
+    return nullptr;
+  }
+  // Only the macros of library headers name members, as s6_addr.
+  const auto &expansion = sm.getSLocEntry(file).getExpansion();
+  if (expansion.isFunctionMacroExpansion() ||
+      !sm.isInSystemHeader(expansion.getSpellingLoc())) {
     return nullptr;
   }
   const clang::Expr *base = member->getBase();

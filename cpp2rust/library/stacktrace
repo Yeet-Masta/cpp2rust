@@ -1,0 +1,188 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [stacktrace], where the stack of the calls is not known: the entries that
+// current() returns are none, as the standard allows.
+#ifndef CPP2RUST_LIBRARY_STACKTRACE
+#define CPP2RUST_LIBRARY_STACKTRACE
+
+#if __cplusplus >= 202302L
+#include <bits/cpp2rust_container.h>
+#include <compare>
+#include <cstdint>
+#include <iterator>
+#include <memory>
+#include <memory_resource>
+#include <ostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#define __cpp_lib_stacktrace 202011L
+
+// Not a system header, even if one includes it.
+# 26 "stacktrace"
+namespace std {
+class stacktrace_entry {
+public:
+  typedef uintptr_t native_handle_type;
+
+  constexpr stacktrace_entry() noexcept : handle_(0) {}
+  constexpr native_handle_type native_handle() const noexcept {
+    return handle_;
+  }
+  constexpr explicit operator bool() const noexcept { return handle_ != 0; }
+  string description() const { return string(); }
+  string source_file() const { return string(); }
+  uint_least32_t source_line() const { return 0; }
+  friend constexpr bool operator==(const stacktrace_entry &a,
+                                   const stacktrace_entry &b) noexcept {
+    return a.handle_ == b.handle_;
+  }
+  friend constexpr strong_ordering
+  operator<=>(const stacktrace_entry &a, const stacktrace_entry &b) noexcept {
+    return a.handle_ <=> b.handle_;
+  }
+
+private:
+  native_handle_type handle_;
+};
+
+template <class Alloc> class basic_stacktrace {
+  typedef vector<stacktrace_entry, Alloc> Entries;
+
+public:
+  typedef stacktrace_entry value_type;
+  typedef const stacktrace_entry &const_reference;
+  typedef stacktrace_entry &reference;
+  typedef typename Entries::const_iterator const_iterator;
+  typedef const_iterator iterator;
+  typedef std::reverse_iterator<iterator> reverse_iterator;
+  typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+  typedef ptrdiff_t difference_type;
+  typedef size_t size_type;
+  typedef Alloc allocator_type;
+
+  static basic_stacktrace current(const Alloc &allocator = Alloc()) noexcept {
+    return basic_stacktrace(allocator);
+  }
+  static basic_stacktrace current(size_type,
+                                  const Alloc &allocator = Alloc()) noexcept {
+    return basic_stacktrace(allocator);
+  }
+  static basic_stacktrace current(size_type, size_type,
+                                  const Alloc &allocator = Alloc()) noexcept {
+    return basic_stacktrace(allocator);
+  }
+
+  basic_stacktrace() : entries_() {}
+  explicit basic_stacktrace(const Alloc &allocator) noexcept
+      : entries_(allocator) {}
+
+  void swap(basic_stacktrace &other) noexcept {
+    std::swap(entries_, other.entries_);
+  }
+  friend void swap(basic_stacktrace &a, basic_stacktrace &b) noexcept {
+    a.swap(b);
+  }
+  allocator_type get_allocator() const noexcept {
+    return entries_.get_allocator();
+  }
+
+  const_iterator begin() const noexcept { return entries_.begin(); }
+  const_iterator end() const noexcept { return entries_.end(); }
+  const_reverse_iterator rbegin() const noexcept {
+    return const_reverse_iterator(end());
+  }
+  const_reverse_iterator rend() const noexcept {
+    return const_reverse_iterator(begin());
+  }
+  const_iterator cbegin() const noexcept { return begin(); }
+  const_iterator cend() const noexcept { return end(); }
+  const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+  const_reverse_iterator crend() const noexcept { return rend(); }
+
+  [[nodiscard]] bool empty() const noexcept { return entries_.empty(); }
+  size_type size() const noexcept { return entries_.size(); }
+  size_type max_size() const noexcept { return entries_.max_size(); }
+  const_reference operator[](size_type i) const { return entries_[i]; }
+  const_reference at(size_type i) const {
+    if (i >= size()) {
+      throw out_of_range("basic_stacktrace::at");
+    }
+    return entries_[i];
+  }
+
+  template <class Other>
+  friend bool operator==(const basic_stacktrace &a,
+                         const basic_stacktrace<Other> &b) noexcept {
+    if (a.size() != b.size()) {
+      return false;
+    }
+    for (size_type i = 0; i < a.size(); ++i) {
+      if (a[i] != b[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  template <class Other>
+  friend strong_ordering
+  operator<=>(const basic_stacktrace &a,
+              const basic_stacktrace<Other> &b) noexcept {
+    if (a.size() != b.size()) {
+      return a.size() <=> b.size();
+    }
+    for (size_type i = 0; i < a.size(); ++i) {
+      if (a[i] != b[i]) {
+        return a[i] <=> b[i];
+      }
+    }
+    return strong_ordering::equal;
+  }
+
+private:
+  Entries entries_;
+};
+
+typedef basic_stacktrace<allocator<stacktrace_entry>> stacktrace;
+namespace pmr {
+typedef basic_stacktrace<polymorphic_allocator<stacktrace_entry>> stacktrace;
+}
+
+inline string to_string(const stacktrace_entry &entry) {
+  return entry.description();
+}
+template <class Alloc> string to_string(const basic_stacktrace<Alloc> &trace) {
+  string text;
+  for (size_t i = 0; i < trace.size(); ++i) {
+    text += to_string(trace[i]) + '\n';
+  }
+  return text;
+}
+inline ostream &operator<<(ostream &os, const stacktrace_entry &entry) {
+  return os << to_string(entry);
+}
+template <class Alloc>
+ostream &operator<<(ostream &os, const basic_stacktrace<Alloc> &trace) {
+  return os << to_string(trace);
+}
+
+template <> struct hash<stacktrace_entry> {
+  size_t operator()(const stacktrace_entry &entry) const noexcept {
+    return entry.native_handle();
+  }
+};
+template <class Alloc> struct hash<basic_stacktrace<Alloc>> {
+  size_t operator()(const basic_stacktrace<Alloc> &trace) const noexcept {
+    size_t value = trace.size();
+    for (size_t i = 0; i < trace.size(); ++i) {
+      value = value * 31 + trace[i].native_handle();
+    }
+    return value;
+  }
+};
+} // namespace std
+#endif
+#endif

@@ -8,17 +8,17 @@
 
 #include <bits/cpp2rust_tree.h>
 #include <bits/functexcept.h>
-#include_next <bits/stl_map.h>
 
 // Not a system header, even if one includes it.
-# 15 "bits/stl_map.h"
+# 14 "bits/stl_map.h"
 namespace std {
-template <class Key, class T, class Compare>
-class map<Key, T, Compare, allocator<pair<const Key, T>>>
-    : public __cpp2rust_tree<Key, pair<const Key, T>,
-                             __cpp2rust_key_of_map<Key, T>, Compare, true> {
+template <class Key, class T, class Compare = less<Key>,
+          class Alloc = allocator<pair<const Key, T>>>
+class map : public __cpp2rust_tree<Key, pair<const Key, T>,
+                                   __cpp2rust_key_of_map<Key, T>, Compare,
+                                   Alloc, true> {
   typedef __cpp2rust_tree<Key, pair<const Key, T>,
-                          __cpp2rust_key_of_map<Key, T>, Compare, true>
+                          __cpp2rust_key_of_map<Key, T>, Compare, Alloc, true>
       Base;
 
 public:
@@ -107,36 +107,53 @@ private:
       return pair<typename Base::iterator, bool>(this->lower_bound(key), false);
     }
     return pair<typename Base::iterator, bool>(
-        this->__attach(parent, new __cpp2rust_tree_node<pair<const Key, T>>(
-                                   __cpp2rust_mapped(), std::forward<K>(key),
+        this->__attach(parent,
+                       this->__new(__cpp2rust_mapped(), std::forward<K>(key),
                                    std::forward<Args>(args)...)),
         true);
   }
 };
 
-template <class K, class T, class C>
-bool operator==(const map<K, T, C, allocator<pair<const K, T>>> &a,
-                const map<K, T, C, allocator<pair<const K, T>>> &b) {
+#if __cpp_deduction_guides >= 201606
+template <class Key, class T, class Compare = less<Key>,
+          class Alloc = allocator<pair<const Key, T>>,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+map(initializer_list<pair<Key, T>>, Compare = Compare(), Alloc = Alloc())
+    -> map<Key, T, Compare, Alloc>;
+template <class Key, class T, class Alloc, typename = _RequireAllocator<Alloc>>
+map(initializer_list<pair<Key, T>>, Alloc) -> map<Key, T, less<Key>, Alloc>;
+template <class It, class Compare = less<__iter_key_t<It>>,
+          class Alloc = allocator<__iter_to_alloc_t<It>>,
+          __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+map(It, It, Compare = Compare(), Alloc = Alloc())
+    -> map<__iter_key_t<It>, __iter_val_t<It>, Compare, Alloc>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireAllocator<Alloc>>
+map(It, It, Alloc)
+    -> map<__iter_key_t<It>, __iter_val_t<It>, less<__iter_key_t<It>>, Alloc>;
+#endif
+
+template <class K, class T, class C, class A>
+bool operator==(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return a.size() == b.size() && std::__cpp2rust_equal(a, b);
 }
-template <class K, class T, class C>
-void swap(map<K, T, C, allocator<pair<const K, T>>> &a,
-          map<K, T, C, allocator<pair<const K, T>>> &b) noexcept {
+template <class K, class T, class C, class A>
+void swap(map<K, T, C, A> &a, map<K, T, C, A> &b) noexcept {
   a.swap(b);
 }
 #if __cplusplus >= 202002L
-template <class K, class T, class C>
-__cpp2rust_order<pair<const K, T>>
-operator<=>(const map<K, T, C, allocator<pair<const K, T>>> &a,
-            const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+__cpp2rust_order<pair<const K, T>> operator<=>(const map<K, T, C, A> &a,
+                                               const map<K, T, C, A> &b) {
   return std::__cpp2rust_compare(a, b);
 }
-template <class K, class T, class C, class Predicate>
-size_t erase_if(map<K, T, C, allocator<pair<const K, T>>> &self,
-                Predicate predicate) {
+template <class K, class T, class C, class A, class Predicate>
+size_t erase_if(map<K, T, C, A> &self, Predicate predicate) {
   size_t size = self.size();
-  typename map<K, T, C, allocator<pair<const K, T>>>::iterator position =
-      self.begin();
+  typename map<K, T, C, A>::iterator position = self.begin();
   while (position != self.end()) {
     if (predicate(*position)) {
       position = self.erase(position);
@@ -147,29 +164,24 @@ size_t erase_if(map<K, T, C, allocator<pair<const K, T>>> &self,
   return size - self.size();
 }
 #else
-template <class K, class T, class C>
-bool operator!=(const map<K, T, C, allocator<pair<const K, T>>> &a,
-                const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+bool operator!=(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return !(a == b);
 }
-template <class K, class T, class C>
-bool operator<(const map<K, T, C, allocator<pair<const K, T>>> &a,
-               const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+bool operator<(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return std::__cpp2rust_less(a, b);
 }
-template <class K, class T, class C>
-bool operator>(const map<K, T, C, allocator<pair<const K, T>>> &a,
-               const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+bool operator>(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return std::__cpp2rust_less(b, a);
 }
-template <class K, class T, class C>
-bool operator<=(const map<K, T, C, allocator<pair<const K, T>>> &a,
-                const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+bool operator<=(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return !std::__cpp2rust_less(b, a);
 }
-template <class K, class T, class C>
-bool operator>=(const map<K, T, C, allocator<pair<const K, T>>> &a,
-                const map<K, T, C, allocator<pair<const K, T>>> &b) {
+template <class K, class T, class C, class A>
+bool operator>=(const map<K, T, C, A> &a, const map<K, T, C, A> &b) {
   return !std::__cpp2rust_less(a, b);
 }
 #endif

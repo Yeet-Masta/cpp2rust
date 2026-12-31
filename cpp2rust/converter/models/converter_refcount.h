@@ -659,6 +659,7 @@ private:
   std::string ConvertSubscriptIndex(clang::Expr *idx);
 
   // A pointer to the first element of the string literal expr.
+  clang::Expr *SkipAliases(clang::Expr *expr) const;
   std::string ConvertStringLiteralPtr(clang::Expr *expr);
 
   // Element `idx` of pointer `base`, accessed without creating a pointer to it.

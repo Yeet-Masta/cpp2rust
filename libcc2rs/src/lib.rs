@@ -356,6 +356,7 @@ pub mod unsafe_model {
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::array_three_way_unsafe as array_three_way;
     pub use crate::assign_unsafe as assign;
+    pub use crate::c_aligned_malloc_unsafe as c_aligned_malloc;
     pub use crate::c_calloc_unsafe as c_calloc;
     pub use crate::c_fread_unsafe as c_fread;
     pub use crate::c_free_unsafe as c_free;

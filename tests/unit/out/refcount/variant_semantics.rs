@@ -148,6 +148,136 @@ pub fn __invoke_2(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<Bad>) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
+pub struct std_allocator_arg_t {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_mapped {}
+pub fn __cpp2rust_new_node_3(
+    allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    args: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
+) -> Ptr<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___> {
+    let allocator = allocator.const_cast();
+    let args = args.const_cast();
+    {
+        return {
+            let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  as ZeroInitialization>::zero_init());
+            std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___::constructor_1_1(
+                __p.clone(),
+                LvalueRef::bind((args).clone()),
+            );
+            __p
+        };
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_node_4(
+    allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    args: LvalueRef<std_variant_int__std_basic_string_char__>,
+) -> Ptr<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___> {
+    let allocator = allocator.const_cast();
+    let args = args.as_pointer();
+    {
+        return {
+            let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  as ZeroInitialization>::zero_init());
+            std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___::constructor_1_2(
+                __p.clone(),
+                LvalueRef::bind((args).clone()),
+            );
+            __p
+        };
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_node_5(
+    allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    args: RvalueRef<std_variant_int__std_basic_string_char__>,
+) -> Ptr<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___> {
+    let allocator = allocator.const_cast();
+    let args = args.as_pointer();
+    {
+        return {
+            let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  as ZeroInitialization>::zero_init());
+            std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___::constructor_1_3(
+                __p.clone(),
+                RvalueRef::bind((args).clone()),
+            );
+            __p
+        };
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_delete_6(
+    allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    mut object: Ptr<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>,
+) {
+    let allocator = allocator.const_cast();
+    {
+        {
+            let __p = object;
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+}
+pub fn __cpp2rust_copied_7(
+    __return: Ptr<CxxAllocator<std_variant_int__std_basic_string_char__>>,
+    allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+) {
+    let allocator = allocator.const_cast();
+    {
+        __return.write(CxxAllocator::zero_init());
+        return;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_same_allocator_8(
+    a: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    b: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return true;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_takes_memory_9(
+    a: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+    b: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return true;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_move_allocator_10(
+    allocator: LvalueRef<CxxAllocator<std_variant_int__std_basic_string_char__>>,
+    other: LvalueRef<CxxAllocator<std_variant_int__std_basic_string_char__>>,
+) {
+    let allocator = allocator.as_pointer();
+    let other = other.as_pointer();
+    {}
+}
+pub fn __cpp2rust_copy_allocator_11(
+    allocator: LvalueRef<CxxAllocator<std_variant_int__std_basic_string_char__>>,
+    other: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__>>>,
+) {
+    let allocator = allocator.as_pointer();
+    let other = other.const_cast();
+    {}
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
 pub struct std_hash_int_ {}
 impl std_hash_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
@@ -566,7 +696,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_3() }).const_cast()),
+                LvalueRef::bind(({ generic_category_12() }).const_cast()),
             )
         });
     }
@@ -599,7 +729,7 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_3() }).const_cast()),
+                category_: (({ generic_category_12() }).const_cast()),
             }
         }
     }
@@ -645,7 +775,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_4() }).const_cast()),
+                LvalueRef::bind(({ system_category_13() }).const_cast()),
             )
         });
     }
@@ -687,12 +817,12 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_4() }).const_cast()),
+                category_: (({ system_category_13() }).const_cast()),
             }
         }
     }
 }
-pub fn operator_eq_5(
+pub fn operator_eq_14(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -750,7 +880,7 @@ impl std_error_category {
                         })
                     ))
                 );
-                operator_eq_5(
+                operator_eq_14(
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -1097,7 +1227,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 __v.as_pointer(),
                 code,
-                LvalueRef::bind(({ generic_category_3() }).const_cast()),
+                LvalueRef::bind(({ generic_category_12() }).const_cast()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1108,11 +1238,11 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_3() -> LvalueRef<Const<std_error_category>> {
-    return LvalueRef::bind(field_ptr!(category_6.with(|v| v.as_pointer()), __base));
+pub fn generic_category_12() -> LvalueRef<Const<std_error_category>> {
+    return LvalueRef::bind(field_ptr!(category_15.with(|v| v.as_pointer()), __base));
 }
-pub fn system_category_4() -> LvalueRef<Const<std_error_category>> {
-    return LvalueRef::bind(field_ptr!(category_7.with(|v| v.as_pointer()), __base));
+pub fn system_category_13() -> LvalueRef<Const<std_error_category>> {
+    return LvalueRef::bind(field_ptr!(category_16.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1451,7 +1581,7 @@ impl std_system_error {
     }
 }
 thread_local!(
-    static category_6: Value<std___cpp2rust_generic_category> = {
+    static category_15: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1460,14 +1590,14 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_6.with(Value::clone).as_pointer(),
+                category_15.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 thread_local!(
-    static category_7: Value<std___cpp2rust_system_category> = {
+    static category_16: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1476,13 +1606,13 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_7.with(Value::clone).as_pointer(),
+                category_16.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn __cpp2rust_check_thread_8(mut error: i32) {
+pub fn __cpp2rust_check_thread_17(mut error: i32) {
     if (error != 0) {
         ::libcc2rs::throw(
             {
@@ -1490,7 +1620,7 @@ pub fn __cpp2rust_check_thread_8(mut error: i32) {
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_3() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_12() }).const_cast()),
                 );
                 __p
             },
@@ -1520,7 +1650,9 @@ impl std_mutex {
     }
     pub fn lock(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ __cpp2rust_check_thread_8(libcc2rs::c_pthread_mutex_lock((field_ptr!(this, mutex_)))) });
+        ({
+            __cpp2rust_check_thread_17(libcc2rs::c_pthread_mutex_lock((field_ptr!(this, mutex_))))
+        });
     }
     pub fn try_lock(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
@@ -1557,45 +1689,50 @@ impl std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std___cpp2rust_mapped {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
 #[derive(CppRecord)]
-#[byte_size(8)]
-pub struct std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___
+#[byte_size(16)]
+pub struct std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____
 {
     #[offset(0)]
     #[byte_size(8)]
     pub __node_: Ptr<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub __allocator_: Ptr<CxxAllocator<std_variant_int__std_basic_string_char__>>,
 }
-impl std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_3(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ >, ) { let other = other.as_pointer(); field!(this, __node_).write(other.with(|__s| __s . __node_ .clone()) ); field!(other, __node_) .write( Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() ) ;
+impl std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_3(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ >, ) { let other = other.as_pointer(); field!(this, __node_).write(other.with(|__s| __s . __node_ .clone()) ); field!(this, __allocator_).write(other.with(|__s| __s . __allocator_ .clone()) ); field!(other, __node_) .write( Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() ) ;
+field!(other, __allocator_) .write( Ptr::<CxxAllocator<std_variant_int__std_basic_string_char__>>::null() ) ;
+} pub fn swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = this .with(|__s| __s . __node_ .clone()) ;
+;
+;
+field!(this , __node_) .write( other.with(|__s| __s . __node_ .clone()) ) ;
+field!(other, __node_) .write( (node ).clone() ) ;
+let mut allocator : Ptr< CxxAllocator<std_variant_int__std_basic_string_char__> > = this .with(|__s| __s . __allocator_ .clone()) ;
+;
+;
+field!(this , __allocator_) .write( other.with(|__s| __s . __allocator_ .clone()) ) ;
+field!(other, __allocator_) .write( (allocator ).clone() ) ;
 } }
-impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ > { let this = this.as_pointer(); let other = other.as_pointer(); let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = other.with(|__s| __s . __node_ .clone()) ;
+impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ > { let this = this.as_pointer(); let other = other.as_pointer(); object!(taken, std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::constructor_3(RvalueRef::bind((other ).clone() ))); ;
 ;
-;
-field!(other, __node_) .write( Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() ) ;
-{ let __p = this .with(|__s| __s . __node_ .clone()) ;
-if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
-field!(this , __node_) .write( (node ).clone() ) ;
+( { std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) } ) ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { let __p = this .with(|__s| __s . __node_ .clone()) ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ! ( ( this .with(|__s| __s . __node_ .clone()) ).is_null() ) { ( { __cpp2rust_delete_6 ( LvalueRef ::bind ( this .with(|__s| __s . __allocator_ .clone()) ) , this .with(|__s| __s . __node_ .clone()) , ) } ) ;
+} { let __p = this .with(|__s| __s . __allocator_ .clone()) ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
-impl Default for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ { fn default() -> Self { { std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ { __node_ : Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() , } } } }
+impl Default for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { fn default() -> Self { { std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { __node_ : Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() , __allocator_ : Ptr::<CxxAllocator<std_variant_int__std_basic_string_char__>>::null() , } } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
-#[byte_size(24)]
-pub struct std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____ { #[offset(0)] #[byte_size(8)] pub position : std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ , #[offset(8)] pub inserted : bool , #[offset(16)] #[byte_size(8)] pub node : std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ , }
-impl std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____ { pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____ >, ) { let _a0 = _a0.as_pointer(); field!(this, position).write({ (*_a0.upgrade().deref()) . position .clone() } ); field!(this, inserted).write({ (*_a0.upgrade().deref()) . inserted  } ); std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___::constructor_3(field_ptr!(this, node), RvalueRef::bind(field_ptr!(_a0 , node) )) ;
+#[byte_size(32)]
+pub struct std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char_____ { #[offset(0)] #[byte_size(8)] pub position : std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ , #[offset(8)] pub inserted : bool , #[offset(16)] #[byte_size(16)] pub node : std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ , }
+impl std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char_____ { pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char_____ >, ) { let _a0 = _a0.as_pointer(); field!(this, position).write({ (*_a0.upgrade().deref()) . position .clone() } ); field!(this, inserted).write({ (*_a0.upgrade().deref()) . inserted  } ); std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::constructor_3(field_ptr!(this, node), RvalueRef::bind(field_ptr!(_a0 , node) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, node)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } }
-impl Default for std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____ { fn default() -> Self { { std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____ { position : <std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ >::default() , inserted : false , node : <std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char___ >::default() , } } } }
+impl Default for std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char_____ { fn default() -> Self { { std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char_____ { position : <std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ >::default() , inserted : false , node : <std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ >::default() , } } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1660,6 +1797,26 @@ impl std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ {
         });
     }
 }
+impl std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ {
+    pub fn constructor_1_3(
+        this: Ptr<Self>,
+        args: RvalueRef<std_variant_int__std_basic_string_char__>,
+    ) {
+        let args = args.as_pointer();
+        field!(this, __base).write(<std___cpp2rust_hash_link>::default());
+        field!(this, code).write(0_usize);
+        std_variant_int__std_basic_string_char__::constructor_3(
+            field_ptr!(this, value),
+            RvalueRef::bind((args).clone()),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, value)));
+            }
+        });
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1702,7 +1859,7 @@ impl Downcast<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___
     }
 }
 impl std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ {
-    pub fn constructor_4(
+    pub fn constructor_5(
         this: Ptr<Self>,
         _a0: LvalueRef<Const<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>>,
     ) {
@@ -1720,7 +1877,7 @@ impl std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ {
             }
         });
     }
-    pub fn constructor_5(
+    pub fn constructor_6(
         this: Ptr<Self>,
         _a0: RvalueRef<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>,
     ) {
@@ -1739,11 +1896,11 @@ impl std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ {
         });
     }
 }
-pub fn __cpp2rust_next_bucket_count_9(mut n: usize) -> usize {
+pub fn __cpp2rust_next_bucket_count_18(mut n: usize) -> usize {
     if (n < 14_usize) {
         return (({
             let __idx0 = (n) as usize;
-            small_10.with(|rc| rc.borrow()[__idx0])
+            small_19.with(|rc| rc.borrow()[__idx0])
         }) as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
@@ -1753,7 +1910,7 @@ pub fn __cpp2rust_next_bucket_count_9(mut n: usize) -> usize {
         let mut half: usize = (count).wrapping_div(2_usize);
         if ((({
             let __idx0 = ((first).wrapping_add(half)) as usize;
-            primes_11.with(|rc| rc.borrow()[__idx0])
+            primes_20.with(|rc| rc.borrow()[__idx0])
         }) as usize)
             < n)
         {
@@ -1769,7 +1926,7 @@ pub fn __cpp2rust_next_bucket_count_9(mut n: usize) -> usize {
     {
         (({
             let __idx0 = (first) as usize;
-            primes_11.with(|rc| rc.borrow()[__idx0])
+            primes_20.with(|rc| rc.borrow()[__idx0])
         }) as usize)
     } else {
         (n | 1_usize)
@@ -1841,11 +1998,23 @@ impl Default for std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_
         }
     }
 }
+pub fn operator_ne_21(
+    a: LvalueRef<
+        Const<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>,
+    >,
+    b: LvalueRef<
+        Const<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>,
+    >,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({ a.with(|__s| __s.__link_.clone()) } != { b.with(|__s| __s.__link_.clone()) });
+}
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 #[byte_size(56)]
-pub struct std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_
+pub struct std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_
 {
     #[offset(0)]
     #[byte_size(8)]
@@ -1867,32 +2036,45 @@ pub struct std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____s
     #[offset(49)]
     #[byte_size(1)]
     equal_: std_equal_to_std_variant_int__std_basic_string_char___,
+    #[offset(50)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<std_variant_int__std_basic_string_char__>,
 }
-impl std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ { pub  fn constructor_3(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<std_variant_int__std_basic_string_char__> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_variant_int__std_basic_string_char___ >>, equal: LvalueRef<Const<std_equal_to_std_variant_int__std_basic_string_char___ >>, ) { let values = values.as_pointer(); let hash = hash.const_cast(); let equal = equal.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(hash.read() ); field!(this, equal_).write(equal.read() ); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , 1_usize , ) } ) ;
-{ } ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this.clone()) , buckets , ) } ) , ) } ) ;
-{ ;
-let __begin0 : Value<Ptr< std_variant_int__std_basic_string_char__ > > = Rc::new(RefCell::new(({ ((*values.upgrade().deref()) ).begin() }) )) ;
-;
-;
-let __end0 : Value<Ptr< std_variant_int__std_basic_string_char__ > > = Rc::new(RefCell::new(({ ((*values.upgrade().deref()) ).end() }) )) ;
-;
-;
-'loop_: for _ in Iterator::new( (__begin0 .as_pointer() ).bind_lvalue() , (__end0 .as_pointer() ).bind_lvalue_const() ) { let value : Ptr< std_variant_int__std_basic_string_char__ > = ((*__begin0.borrow()) ).clone() ;
-;
-;
-{ let __v: Value<(Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::insert_24 ( LvalueRef::bind(this.clone()) , __v.as_pointer() , LvalueRef ::bind ( (value ).clone() ) , ) } ) ;
-} ;
-} } } pub  fn constructor_4(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >>, ) { let other = other.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(other.with(|__s| __s . hash_ ) ); field!(this, equal_).write(other.with(|__s| __s . equal_ ) ); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
-} pub  fn constructor_5(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >, ) { let other = other.as_pointer(); field!(this, head_).write(other.with(|__s| __s . head_ .clone()) ); field!(this, buckets_).write(other.with(|__s| __s . buckets_ .clone()) ); field!(this, bucket_count_).write(other.with(|__s| __s . bucket_count_ ) ); field!(this, size_).write(other.with(|__s| __s . size_ ) ); field!(this, max_load_factor_).write(other.with(|__s| __s . max_load_factor_ ) ); field!(this, next_resize_).write(other.with(|__s| __s . next_resize_ ) ); field!(this, hash_).write(other.with(|__s| __s . hash_ ) ); field!(this, equal_).write(other.with(|__s| __s . equal_ ) ); let __rhs = Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ;
+impl std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ { pub  fn constructor_9(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<std_variant_int__std_basic_string_char__> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_variant_int__std_basic_string_char___ >>, equal: LvalueRef<Const<std_equal_to_std_variant_int__std_basic_string_char___ >>, allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__> >>, ) { let values = values.as_pointer(); let hash = hash.const_cast(); let equal = equal.const_cast(); let allocator = allocator.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(hash.read() ); field!(this, equal_).write(equal.read() ); field!(this, allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+ } }); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , 1_usize , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_all_72_const_class_std_variant_int__class_std_basic_string_char____ptr ( LvalueRef::bind(this.clone()) , ({ ((*values.upgrade().deref()) ).begin() }) , ({ ((*values.upgrade().deref()) ).end() }) , buckets , ) } ) ;
+} pub  fn constructor_13(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >>, ) { let other = other.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(other.with(|__s| __s . hash_ ) ); field!(this, equal_).write(other.with(|__s| __s . equal_ ) ); ( { __cpp2rust_copied_7 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
+let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+ } }); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+} pub  fn constructor_15(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >, ) { let other = other.as_pointer(); field!(this, head_).write(other.with(|__s| __s . head_ .clone()) ); field!(this, buckets_).write(other.with(|__s| __s . buckets_ .clone()) ); field!(this, bucket_count_).write(other.with(|__s| __s . bucket_count_ ) ); field!(this, size_).write(other.with(|__s| __s . size_ ) ); field!(this, max_load_factor_).write(other.with(|__s| __s . max_load_factor_ ) ); field!(this, next_resize_).write(other.with(|__s| __s . next_resize_ ) ); field!(this, hash_).write(other.with(|__s| __s . hash_ ) ); field!(this, equal_).write(other.with(|__s| __s . equal_ ) ); field!(this, allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+ } }); let __rhs = Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ;
 field!(other, head_) .write( __rhs ) ;
 field!(other, buckets_) .write( Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ) ;
 field!(other, size_) .write( 0_usize ) ;
 field!(other, next_resize_) .write( 0_usize ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind((other ).clone()) , 1_usize , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind((other ).clone()) , 1_usize , ) } ) ;
+} pub fn begin_21 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this = this.as_pointer(); return { let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), this .with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
+} pub fn end_24 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this = this.as_pointer(); return { let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), Ptr::<std___cpp2rust_hash_link>::null() ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } pub fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = this.const_cast(); return this .with(|__s| __s . size_ ) ;
-} pub fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . bucket_count_ ) , ) } ) ;
-} pub fn swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); swap((field_ptr!(this , head_) ).bind_lvalue(), (field_ptr!(other , head_) ).bind_lvalue()) ;
+} pub fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . bucket_count_ ) , ) } ) ;
+} pub fn insert_35 ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > , value: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) { let this = this.as_pointer(); let value = value.const_cast(); { let mut code : usize = ( { std___cpp2rust_variant_hash_true__int__std_basic_string_char__ :: operator_call ( LvalueRef::bind(field_ptr!(field_ptr!(this , hash_) , __base) ) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( (value ).clone() ) , ) } ) ).const_cast() ) , ) } ) ;
+;
+;
+{ let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_82_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( (value ).clone() ) , ) } ) ).const_cast() ) , code , ) } ) ;
+;
+;
+if ! ( node ).is_null() { __return .write ( (Rc::new(RefCell::new(({ let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new((false )))) ) ;
+return ;
+;
+} } __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_69_const_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (value ).clone() ) , ) } ) , code , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
+return ;
+;
+} panic!("ub: non-void function does not return a value") } fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > , ) { let this = this.const_cast(); ( { __cpp2rust_delete_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) } ) ;
+} fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); swap((field_ptr!(this , head_) ).bind_lvalue(), (field_ptr!(other , head_) ).bind_lvalue()) ;
 swap((field_ptr!(this , buckets_) ).bind_lvalue(), (field_ptr!(other , buckets_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , bucket_count_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , bucket_count_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
@@ -1900,23 +2082,17 @@ swap((field_ptr!(this , max_load_factor_) ).bind_lvalue(), (field_ptr!(other , m
 swap(((field_ptr!(this , next_resize_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , next_resize_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 swap((field_ptr!(this , hash_) ).bind_lvalue(), (field_ptr!(other , hash_) ).bind_lvalue()) ;
 swap((field_ptr!(this , equal_) ).bind_lvalue(), (field_ptr!(other , equal_) ).bind_lvalue()) ;
-} pub fn insert_24 ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > , value: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) { let this = this.as_pointer(); let value = value.const_cast(); { let mut code : usize = ( { std___cpp2rust_variant_hash_true__int__std_basic_string_char__ :: operator_call ( LvalueRef::bind(field_ptr!(field_ptr!(this , hash_) , __base) ) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( (value ).clone() ) , ) } ) ).const_cast() ) , ) } ) ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if ( { __cpp2rust_same_allocator_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+} else { { let position : Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::begin_21 ( LvalueRef::bind((other ).clone()) , ) } ) )) ;
 ;
 ;
-{ let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__find_66_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( (value ).clone() ) , ) } ) ).const_cast() ) , code , ) } ) ;
-;
-;
-if ! ( node ).is_null() { __return .write ( (Rc::new(RefCell::new(({ let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new((false )))) ) ;
-return ;
-;
-} } __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(this.clone()) , { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___::constructor_1_1(__p.clone(), LvalueRef::bind((value ).clone() )) ;
-__p } , code , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
-return ;
-;
-} panic!("ub: non-void function does not return a value") } fn __key ( mut link : Ptr< std___cpp2rust_hash_link > , ) -> LvalueRef<Const<std_variant_int__std_basic_string_char__ >> { return LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) , value) ) , ) } ) ).const_cast() ) ;
+'loop_: while { temporary!(__tmp_6: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_6 = Rc::new(RefCell::new(( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::end_24 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_ne_21 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_6.as_pointer() ) , ) } ) } { 'for_body: { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_node ( LvalueRef::bind(this.clone()) , __v.as_pointer() , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_69_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).const_cast() ) , ) } ) , ) } ) ;
+} ;
+} std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
+} } ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
+} } fn __key ( mut link : Ptr< std___cpp2rust_hash_link > , ) -> LvalueRef<Const<std_variant_int__std_basic_string_char__ >> { return LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) , value) ) , ) } ) ).const_cast() ) ;
 } fn __bucket ( this: LvalueRef<Const<Self>> , mut link : Ptr< std___cpp2rust_hash_link > , ) -> usize { let this = this.const_cast(); return ( (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) .with(|__s| __s . code ) ) . wrapping_rem ( this .with(|__s| __s . bucket_count_ ) ) ;
-} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize = ( { __cpp2rust_next_bucket_count_9 ( n , ) } ) ;
+} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize = ( { __cpp2rust_next_bucket_count_18 ( n , ) } ) ;
 ;
 ;
 if ( n != 0_usize ) { field!(this , next_resize_) .write( ( ( ( ( count as f64 ) * ( this .with(|__s| __s . max_load_factor_ ) as f64 ) ) ) as usize ) ) ;
@@ -1935,11 +2111,11 @@ if ( needed >= ( this .with(|__s| __s . bucket_count_ ) as f64 ) ) { let mut cou
 ;
 ;
 if ( count < ( this .with(|__s| __s . bucket_count_ ) ) . wrapping_mul ( 2_usize ) ) { count = ( this .with(|__s| __s . bucket_count_ ) ) . wrapping_mul ( 2_usize ) ;
-} ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__rehash ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this.clone()) , count , ) } ) , ) } ) ;
+} ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__rehash ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this.clone()) , count , ) } ) , ) } ) ;
 } else { field!(this , next_resize_) .write( ( ( ( ( this .with(|__s| __s . bucket_count_ ) as f64 ) * ( this .with(|__s| __s . max_load_factor_ ) as f64 ) ) ) as usize ) ) ;
-} } fn __attach ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this = this.as_pointer(); { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__grow ( LvalueRef::bind(this.clone()) , 1_usize , ) } ) ;
+} } fn __attach ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this = this.as_pointer(); { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__grow ( LvalueRef::bind(this.clone()) , 1_usize , ) } ) ;
 field!(node , code) .write( code ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__link_first ( LvalueRef::bind(this.clone()) , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ( code ) . wrapping_rem ( this .with(|__s| __s . bucket_count_ ) ) , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__link_first ( LvalueRef::bind(this.clone()) , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ( code ) . wrapping_rem ( this .with(|__s| __s . bucket_count_ ) ) , ) } ) ;
 } field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -1950,13 +2126,27 @@ return ;
 ;
 } field!(link , next) .write( this .with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ) ;
 field!(this .with(|__s| __s . head_ .clone()) , next) .write( (link ).clone() ) ;
-if ! ( ( link .with(|__s| __s . next .clone()) ).is_null() ) { elem!(this .with(|__s| __s . buckets_ .clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , link .with(|__s| __s . next .clone()) , ) } ) ) .write( (link ).clone() ) ;
+if ! ( ( link .with(|__s| __s . next .clone()) ).is_null() ) { elem!(this .with(|__s| __s . buckets_ .clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , link .with(|__s| __s . next .clone()) , ) } ) ) .write( (link ).clone() ) ;
 } elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .write( this .with(|__s| __s . head_ .clone()) ) ;
-} fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this = this.as_pointer(); let mut link : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
+} fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > , ) { let this = this.as_pointer(); let mut code : usize = ( { std___cpp2rust_variant_hash_true__int__std_basic_string_char__ :: operator_call ( LvalueRef::bind(field_ptr!(field_ptr!(this , hash_) , __base) ) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , ) } ) ;
+;
+;
+{ { let mut found : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_82_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , code , ) } ) ;
+;
+;
+if ! ( found ).is_null() { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__delete ( LvalueRef::bind(this.clone()) , (node ).clone() , ) } ) ;
+__return .write ( (Rc::new(RefCell::new(({ let __v: Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(__v.as_pointer(), (found ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))), Rc::new(RefCell::new((false )))) ) ;
+return ;
+;
+} } __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(this.clone()) , (node ).clone() , code , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
+return ;
+;
+} panic!("ub: non-void function does not return a value") } fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this = this.as_pointer(); let mut link : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
 ;
 ;
 field!(this .with(|__s| __s . head_ .clone()) , next) .write( Ptr::<std___cpp2rust_hash_link>::null() ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset_buckets ( LvalueRef::bind(this.clone()) , count , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset_buckets ( LvalueRef::bind(this.clone()) , count , ) } ) ;
 let mut previous : Ptr< std___cpp2rust_hash_link > = Ptr::<std___cpp2rust_hash_link>::null() ;
 ;
 ;
@@ -1966,10 +2156,10 @@ let mut previous_bucket : usize = 0_usize ;
 'loop_: while ! ( ( link ).is_null() ) { let mut next : Ptr< std___cpp2rust_hash_link > = link .with(|__s| __s . next .clone()) ;
 ;
 ;
-let mut bucket : usize = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (link ).clone() , ) } ) ;
+let mut bucket : usize = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (link ).clone() , ) } ) ;
 ;
 ;
-{ ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__link_first ( LvalueRef::bind(this.clone()) , (link ).clone() , bucket , ) } ) ;
+{ ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__link_first ( LvalueRef::bind(this.clone()) , (link ).clone() , bucket , ) } ) ;
 } previous = (link ).clone() ;
 previous_bucket = bucket ;
 link = (next ).clone() ;
@@ -1983,31 +2173,29 @@ field!(this , bucket_count_) .write( count ) ;
 } i . prefix_inc () ;
 } } } fn __reset ( this: LvalueRef<Self> , mut count : usize , ) { let this = this.as_pointer(); field!(this .with(|__s| __s . head_ .clone()) , next) .write( Ptr::<std___cpp2rust_hash_link>::null() ) ;
 field!(this , size_) .write( 0_usize ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset_buckets ( LvalueRef::bind(this.clone()) , count , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset_buckets ( LvalueRef::bind(this.clone()) , count , ) } ) ;
 } fn __destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); let mut link : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
 ;
 ;
 'loop_: while ! ( ( link ).is_null() ) { let mut next : Ptr< std___cpp2rust_hash_link > = link .with(|__s| __s . next .clone()) ;
 ;
 ;
-{ let __p = (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) ;
-if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__delete ( LvalueRef::bind(this.clone()) , (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) , ) } ) ;
 link = (next ).clone() ;
 } field!(this .with(|__s| __s . head_ .clone()) , next) .write( Ptr::<std___cpp2rust_hash_link>::null() ) ;
-} fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >>, ) { let this = this.as_pointer(); let other = other.const_cast(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , other.with(|__s| __s . bucket_count_ ) , ) } ) ;
+} fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >>, ) { let this = this.as_pointer(); let other = other.const_cast(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , other.with(|__s| __s . bucket_count_ ) , ) } ) ;
 let mut last : Ptr< std___cpp2rust_hash_link > = this .with(|__s| __s . head_ .clone()) ;
 ;
 ;
 { let mut link : Ptr< std___cpp2rust_hash_link > = other.with(|__s| __s . head_ .clone()) .with(|__s| __s . next .clone()) ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = { let __p = Ptr::alloc(<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___::constructor_1_2(__p.clone(), LvalueRef::bind(field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) , value) )) ;
-__p } ;
+'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_69_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) , value) ) , ) } ) ;
 ;
 ;
 field!(node , code) .write( (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) .with(|__s| __s . code ) ) ;
 field!(last , next) .write( (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-let mut bucket : usize = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
+let mut bucket : usize = ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
 ;
 ;
 if ( ( elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .read() ) ).is_null() { elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .write( (last ).clone() ) ;
@@ -2016,44 +2204,55 @@ if ( ( elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .read() ) ).is
 } } field!(this , size_) .write( other.with(|__s| __s . size_ ) ) ;
 field!(this , max_load_factor_) .write( other.with(|__s| __s . max_load_factor_ ) ) ;
 field!(this , next_resize_) .write( other.with(|__s| __s . next_resize_ ) ) ;
-} fn __find_66_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, mut code : usize , ) -> Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > { let this = this.const_cast(); let key = key.const_cast(); let mut bucket : usize = ( code ) . wrapping_rem ( this .with(|__s| __s . bucket_count_ ) ) ;
+} fn __new_69_const_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) -> Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > { let this = this.const_cast(); let args = args.const_cast(); return ( { __cpp2rust_new_node_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) } ) ;
+} fn __new_69_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_variant_int__std_basic_string_char__ >, ) -> Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > { let this = this.const_cast(); let args = args.as_pointer(); return ( { __cpp2rust_new_node_4 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) } ) ;
+} fn __new_69_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_variant_int__std_basic_string_char__ >, ) -> Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > { let this = this.const_cast(); let args = args.as_pointer(); return ( { __cpp2rust_new_node_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) } ) ;
+} fn __insert_all_72_const_class_std_variant_int__class_std_basic_string_char____ptr ( this: LvalueRef<Self> , mut first : Ptr< std_variant_int__std_basic_string_char__ > , mut last : Ptr< std_variant_int__std_basic_string_char__ > , mut buckets : usize , ) { let this = this.as_pointer(); { } ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this.clone()) , buckets , ) } ) , ) } ) ;
+'loop_: while ({ (first ).clone() } != { (last ).clone() }) { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::insert_35 ( LvalueRef::bind(this.clone()) , __v.as_pointer() , LvalueRef ::bind ( (first ).clone() ) , ) } ) ;
+} ;
+first . prefix_inc () ;
+} } fn __find_82_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, mut code : usize , ) -> Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > { let this = this.const_cast(); let key = key.const_cast(); let mut bucket : usize = ( code ) . wrapping_rem ( this .with(|__s| __s . bucket_count_ ) ) ;
 ;
 ;
 if ( ( elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .read() ) ).is_null() { return Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() ;
 } let mut link : Ptr< std___cpp2rust_hash_link > = ( elem!(this .with(|__s| __s . buckets_ .clone()) , bucket ) .read() ) .with(|__s| __s . next .clone()) ;
 ;
 ;
-'loop_: while ( ! ( ( link ).is_null() ) ) && ( ({ ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (link ).clone() , ) } )  } == { bucket  }) ) { let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) ;
+'loop_: while ( ! ( ( link ).is_null() ) ) && ( ({ ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__bucket ( LvalueRef::bind(this.clone()) , (link ).clone() , ) } )  } == { bucket  }) ) { let mut node : Ptr< std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ > = (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>(offset_of_field!(std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base))) ;
 ;
 ;
-if ( ({ node .with(|__s| __s . code )  } == { code  }) ) && ( ( { std_equal_to_std_variant_int__std_basic_string_char___ :: operator_call ( LvalueRef::bind(field_ptr!(this , equal_) ) , LvalueRef ::bind ( (key ).clone() ) , LvalueRef ::bind ( (( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__key ( (link ).clone() , ) } ) ).const_cast() ) , ) } ) ) { return node ;
+if ( ({ node .with(|__s| __s . code )  } == { code  }) ) && ( ( { std_equal_to_std_variant_int__std_basic_string_char___ :: operator_call ( LvalueRef::bind(field_ptr!(this , equal_) ) , LvalueRef ::bind ( (key ).clone() ) , LvalueRef ::bind ( (( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__key ( (link ).clone() , ) } ) ).const_cast() ) , ) } ) ) { return node ;
 } link = link .with(|__s| __s . next .clone()) ;
 } return Ptr::<std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___>::null() ;
 } }
-impl Destructible for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
+impl Destructible for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
 this .with(|__s| __s . buckets_ .clone()) .delete() ;
 this .with(|__s| __s . head_ .clone()) .delete() ;
+Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
 } }
-impl CopyAssignable for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if ( this != ( other ) ) { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
+impl CopyAssignable for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if ( this != ( other ) ) { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__destroy ( LvalueRef::bind(this.clone()) , ) } ) ;
 field!(this , hash_) .write( other.with(|__s| __s . hash_ ) ) ;
 field!(this , equal_) .write( other.with(|__s| __s . equal_ ) ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+( { __cpp2rust_copy_allocator_11 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl MoveAssignable for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if ( this != ( other ) ) { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::clear ( LvalueRef::bind(this.clone()) , ) } ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+impl MoveAssignable for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if ( this != ( other ) ) { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::clear ( LvalueRef::bind(this.clone()) , ) } ) ;
+if ( { __cpp2rust_takes_memory_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) { ( { __cpp2rust_move_allocator_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 field!(other, next_resize_) .write( 0_usize ) ;
-( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind((other ).clone()) , 1_usize , ) } ) ;
-} return LvalueRef ::bind ( (this ).clone() ) ;
+( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind((other ).clone()) , 1_usize , ) } ) ;
+} else { ( { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+} } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 thread_local!(
-    static small_10: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static small_19: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
 thread_local!(
-    static primes_11: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static primes_20: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
         23_u32,
@@ -2300,14 +2499,14 @@ thread_local!(
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
-pub struct std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ { #[offset(0)] #[byte_size(56)] pub __base : std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ , }
-impl Upcast<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_> for std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ {  fn upcast(__p: Ptr< std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ > ) -> Ptr< std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____> for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ {  fn downcast(__p: Ptr< std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_ > ) -> Ptr< std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____>(offset_of_field!(std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____, __base))) } }
-impl std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ { pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::constructor_4(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
+pub struct std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ { #[offset(0)] #[byte_size(56)] pub __base : std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ , }
+impl Upcast<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_> for std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ {  fn upcast(__p: Ptr< std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ > ) -> Ptr< std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
+impl Downcast<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____> for std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ {  fn downcast(__p: Ptr< std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ > ) -> Ptr< std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____>(offset_of_field!(std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____, __base))) } }
+impl std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ { pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::constructor_13(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
- } }); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::constructor_5(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
+ } }); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::constructor_15(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
- } }); } pub  fn constructor_7(this: Ptr<Self>, __a0: ParameterObject<CxxInitializerList<std_variant_int__std_basic_string_char__> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_variant_int__std_basic_string_char___ >>, __a3: LvalueRef<Const<std_equal_to_std_variant_int__std_basic_string_char___ >>, ) { let __a0 = __a0.as_pointer(); let __a2 = __a2.const_cast(); let __a3 = __a3.const_cast(); { temporary!(__tmp_6: Value<CxxInitializerList<std_variant_int__std_basic_string_char__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::constructor_3(field_ptr!(this, __base), ParameterObject::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(((*__a0.upgrade().deref()) ).clone() )))) , __a1 , LvalueRef::bind((__a2 ).clone() ), LvalueRef::bind((__a3 ).clone() )) } ;
+ } }); } pub  fn constructor_13(this: Ptr<Self>, __a0: ParameterObject<CxxInitializerList<std_variant_int__std_basic_string_char__> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_variant_int__std_basic_string_char___ >>, __a3: LvalueRef<Const<std_equal_to_std_variant_int__std_basic_string_char___ >>, __a4: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__> >>, ) { let __a0 = __a0.as_pointer(); let __a2 = __a2.const_cast(); let __a3 = __a3.const_cast(); let __a4 = __a4.const_cast(); { temporary!(__tmp_7: Value<CxxInitializerList<std_variant_int__std_basic_string_char__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::constructor_9(field_ptr!(this, __base), ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(((*__a0.upgrade().deref()) ).clone() )))) , __a1 , LvalueRef::bind((__a2 ).clone() ), LvalueRef::bind((__a3 ).clone() ), LvalueRef::bind((__a4 ).clone() )) } ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); } }
 #[derive(TypeTraits)]
@@ -2459,7 +2658,7 @@ impl std_bad_variant_access {
     }
 }
 thread_local!(
-    pub static variant_npos_12: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static variant_npos_22: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2467,7 +2666,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_monostate {}
-pub fn operator_le_13(mut _a0: std_monostate, mut _a1: std_monostate) -> bool {
+pub fn operator_le_23(mut _a0: std_monostate, mut _a1: std_monostate) -> bool {
     return true;
 }
 impl std_variant_int__T_ {
@@ -2476,7 +2675,7 @@ impl std_variant_int__T_ {
         let value = value.as_pointer();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__T_>::default());
         field!(this, index_).write((0_u64 as usize));
-        ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc((value.read())));
     }
@@ -2493,23 +2692,23 @@ impl std_variant_int__T_ {
             __p
         };
         ({
-            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(__rhs);
     }
 }
 thread_local!(
-    static __copies_16: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_26: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_17: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_27: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_18: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_28: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_19: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_29: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2584,7 +2783,7 @@ impl std_variant_int__T_ {
         if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
             assign!(
                 *(({
-                    __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -2609,35 +2808,35 @@ impl std_variant_int__T_ {
         let this = this.as_pointer();
         if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
             {
-                temporary!(__tmp_7: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
-                    temporary!(
-                        __tmp_7,
-                        T::constructor_1(__tmp_7.as_pointer(), (value).clone())
-                    );
-                    assign!(
-                        *(({
-                            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
-                                field_ptr!(this, __all),
-                                __base
-                            )))
-                        })
-                        .as_pointer()
-                        .read()) = RvalueRef(__tmp_7)
-                    )
-                })
-            };
-        } else {
-            {
                 temporary!(__tmp_8: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
                         __tmp_8,
                         T::constructor_1(__tmp_8.as_pointer(), (value).clone())
                     );
+                    assign!(
+                        *(({
+                            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
+                                field_ptr!(this, __all),
+                                __base
+                            )))
+                        })
+                        .as_pointer()
+                        .read()) = RvalueRef(__tmp_8)
+                    )
+                })
+            };
+        } else {
+            {
+                temporary!(__tmp_9: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ({
+                    temporary!(
+                        __tmp_9,
+                        T::constructor_1(__tmp_9.as_pointer(), (value).clone())
+                    );
                     std_variant_int__T_::emplace_13_1_struct_T_0(
                         LvalueRef::bind(this.clone()),
-                        RvalueRef::bind(__tmp_8.as_pointer()),
+                        RvalueRef::bind(__tmp_9.as_pointer()),
                     )
                 })
             };
@@ -2656,14 +2855,14 @@ impl std_variant_int__T_ {
             __p
         };
         ({
-            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(__rhs);
         field!(this, index_).write((1_u64 as usize));
         return LvalueRef::bind(
             (({
-                __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
                     __base
                 )))
@@ -2676,12 +2875,12 @@ impl std_variant_int__T_ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         ({ std_variant_int__T_::__destroy_20_0(LvalueRef::bind(this.clone())) });
-        ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc((args.read())));
         field!(this, index_).write((0_u64 as usize));
         return LvalueRef::bind(
-            (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+            (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read()),
         );
@@ -2696,14 +2895,14 @@ impl std_variant_int__T_ {
             __p
         };
         ({
-            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(__rhs);
         field!(this, index_).write((1_u64 as usize));
         return LvalueRef::bind(
             (({
-                __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
                     __base
                 )))
@@ -2717,11 +2916,11 @@ impl std_variant_int__T_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
-                (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .delete();
-                ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<i32>::null());
             } else {
@@ -2736,7 +2935,7 @@ impl std_variant_int__T_ {
                 field!(this, index_).write((18446744073709551615 as usize));
                 {
                     let __p = (({
-                        __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -2749,7 +2948,7 @@ impl std_variant_int__T_ {
                     }
                 };
                 ({
-                    __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -2771,12 +2970,12 @@ impl std_variant_int__T_ {
         {
             if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
-                    ((({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(other, __all))) })
+                    ((({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
                         .read())
                     .read()),
                 );
-                ({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(__rhs);
             } else {
@@ -2800,7 +2999,7 @@ impl std_variant_int__T_ {
                         __p.clone(),
                         RvalueRef::bind(
                             (({
-                                __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                                __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                                     field_ptr!(other, __all),
                                     __base
                                 )))
@@ -2812,7 +3011,7 @@ impl std_variant_int__T_ {
                     __p
                 };
                 ({
-                    __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -2851,7 +3050,7 @@ impl std_variant_int__T_ {
                         LvalueRef::bind(this.clone()),
                         LvalueRef::bind(
                             ({
-                                __cpp2rust_alternative_20(LvalueRef::bind(field_ptr!(other, __all)))
+                                __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(other, __all)))
                             }),
                         ),
                     )
@@ -2872,15 +3071,15 @@ impl std_variant_int__T_ {
                 });
             } else {
                 {
-                    temporary!(__tmp_9: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_10: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     ({
                         temporary!(
-                            __tmp_9,
+                            __tmp_10,
                             T::constructor_2(
-                                __tmp_9.as_pointer(),
+                                __tmp_10.as_pointer(),
                                 LvalueRef::bind(
                                     ({
-                                        __cpp2rust_alternative_21(LvalueRef::bind(field_ptr!(
+                                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
                                             field_ptr!(other, __all),
                                             __base
                                         )))
@@ -2890,7 +3089,7 @@ impl std_variant_int__T_ {
                         );
                         std_variant_int__T_::emplace_13_1_struct_T_0(
                             LvalueRef::bind(this.clone()),
-                            RvalueRef::bind(__tmp_9.as_pointer()),
+                            RvalueRef::bind(__tmp_10.as_pointer()),
                         )
                     })
                 };
@@ -2910,9 +3109,9 @@ impl std_variant_int__T_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs =
-                    (({ __cpp2rust_alternative_20(LvalueRef::bind(field_ptr!(other, __all))) })
+                    (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(other, __all))) })
                         .read());
-                (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .write(__rhs);
@@ -2933,14 +3132,14 @@ impl std_variant_int__T_ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 assign!(
                     *(({
-                        __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
                     })
                     .as_pointer()
                     .read()) = *({
-                        __cpp2rust_alternative_21(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
@@ -2967,11 +3166,11 @@ impl std_variant_int__T_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs =
-                    ((({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(other, __all))) })
+                    ((({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
                         .read())
                     .read());
-                (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .write(__rhs);
@@ -2992,7 +3191,7 @@ impl std_variant_int__T_ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 assign!(
                     *(({
-                        __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -3000,7 +3199,7 @@ impl std_variant_int__T_ {
                     .as_pointer()
                     .read()) = RvalueRef(
                         *(({
-                            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                                 field_ptr!(other, __all),
                                 __base
                             )))
@@ -3030,11 +3229,11 @@ impl std_variant_int__T_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 swap(
-                    (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(this, __all))) })
+                    (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(this, __all))) })
                         .as_pointer()
                         .read())
                     .bind_lvalue(),
-                    (({ __cpp2rust_alternative_14(LvalueRef::bind(field_ptr!(other, __all))) })
+                    (({ __cpp2rust_alternative_24(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
                         .read())
                     .bind_lvalue(),
@@ -3056,7 +3255,7 @@ impl std_variant_int__T_ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 swap(
                     (({
-                        __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -3065,7 +3264,7 @@ impl std_variant_int__T_ {
                     .read())
                     .bind_lvalue(),
                     (({
-                        __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
@@ -3155,22 +3354,22 @@ impl std_variant_int__Bad_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__Bad_>::default());
         field!(this, index_).write(0_usize);
-        ({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc(0_i32));
     }
 }
 thread_local!(
-    static __copies_23: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_33: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_24: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_34: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_25: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_35: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_26: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_36: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -3211,7 +3410,7 @@ impl std_variant_int__Bad_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
-            (({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+            (({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read())
             .write((value.read()));
@@ -3235,14 +3434,14 @@ impl std_variant_int__Bad_ {
             __p
         };
         ({
-            __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(__rhs);
         field!(this, index_).write((1_u64 as usize));
         return LvalueRef::bind(
             (({
-                __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(
+                __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
                     __base
                 )))
@@ -3255,12 +3454,12 @@ impl std_variant_int__Bad_ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         ({ std_variant_int__Bad_::__destroy_20_0(LvalueRef::bind(this.clone())) });
-        ({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc((args.read())));
         field!(this, index_).write((0_u64 as usize));
         return LvalueRef::bind(
-            (({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+            (({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read()),
         );
@@ -3270,11 +3469,11 @@ impl std_variant_int__Bad_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
-                (({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .delete();
-                ({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<i32>::null());
             } else {
@@ -3288,7 +3487,7 @@ impl std_variant_int__Bad_ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
-                    __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3297,7 +3496,7 @@ impl std_variant_int__Bad_ {
                 .read())
                 .delete();
                 ({
-                    __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3319,10 +3518,10 @@ impl std_variant_int__Bad_ {
         {
             if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
-                    (({ __cpp2rust_alternative_28(LvalueRef::bind(field_ptr!(other, __all))) })
+                    (({ __cpp2rust_alternative_38(LvalueRef::bind(field_ptr!(other, __all))) })
                         .read()),
                 );
-                ({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(__rhs);
             } else {
@@ -3346,7 +3545,7 @@ impl std_variant_int__Bad_ {
                         __p.clone(),
                         LvalueRef::bind(
                             ({
-                                __cpp2rust_alternative_29(LvalueRef::bind(field_ptr!(
+                                __cpp2rust_alternative_39(LvalueRef::bind(field_ptr!(
                                     field_ptr!(other, __all),
                                     __base
                                 )))
@@ -3356,7 +3555,7 @@ impl std_variant_int__Bad_ {
                     __p
                 };
                 ({
-                    __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3392,7 +3591,7 @@ impl std_variant_int__std_basic_string_char__ {
         field!(this, __all)
             .write(<std___cpp2rust_alternatives_0__int__std_basic_string_char__>::default());
         field!(this, index_).write(0_usize);
-        ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc(0_i32));
     }
@@ -3404,7 +3603,7 @@ impl std_variant_int__std_basic_string_char__ {
         field!(this, __all)
             .write(<std___cpp2rust_alternatives_0__int__std_basic_string_char__>::default());
         field!(this, index_).write((0_u64 as usize));
-        ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc((value.read())));
     }
@@ -3415,7 +3614,7 @@ impl std_variant_int__std_basic_string_char__ {
             .write(<std___cpp2rust_alternatives_0__int__std_basic_string_char__>::default());
         field!(this, index_).write((1_u64 as usize));
         ({
-            __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(Ptr::alloc({
@@ -3431,7 +3630,7 @@ impl std_variant_int__std_basic_string_char__ {
             .write(<std___cpp2rust_alternatives_0__int__std_basic_string_char__>::default());
         field!(this, index_).write((1_u64 as usize));
         ({
-            __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(Ptr::alloc({
@@ -3442,16 +3641,16 @@ impl std_variant_int__std_basic_string_char__ {
     }
 }
 thread_local!(
-    static __copies_32: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_42: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_33: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_43: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_34: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_44: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_35: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_45: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3511,12 +3710,12 @@ impl std_variant_int__std_basic_string_char__ {
         ({
             std_variant_int__std_basic_string_char__::__destroy_20_0(LvalueRef::bind(this.clone()))
         });
-        ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc((args.read())));
         field!(this, index_).write((0_u64 as usize));
         return LvalueRef::bind(
-            (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+            (({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read()),
         );
@@ -3531,7 +3730,7 @@ impl std_variant_int__std_basic_string_char__ {
             std_variant_int__std_basic_string_char__::__destroy_20_0(LvalueRef::bind(this.clone()))
         });
         ({
-            __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(Ptr::alloc(
@@ -3540,7 +3739,7 @@ impl std_variant_int__std_basic_string_char__ {
         field!(this, index_).write((1_u64 as usize));
         return LvalueRef::bind(
             (({
-                __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
                     __base
                 )))
@@ -3554,11 +3753,11 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
-                (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .delete();
-                ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<i32>::null());
             } else {
@@ -3577,7 +3776,7 @@ impl std_variant_int__std_basic_string_char__ {
                 field!(this, index_).write((18446744073709551615 as usize));
                 {
                     let __p = (({
-                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -3590,7 +3789,7 @@ impl std_variant_int__std_basic_string_char__ {
                     }
                 };
                 ({
-                    __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3619,10 +3818,10 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
-                    (({ __cpp2rust_alternative_36(LvalueRef::bind(field_ptr!(other, __all))) })
+                    (({ __cpp2rust_alternative_46(LvalueRef::bind(field_ptr!(other, __all))) })
                         .read()),
                 );
-                ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(__rhs);
             } else {
@@ -3645,7 +3844,7 @@ impl std_variant_int__std_basic_string_char__ {
             if (other.with(|__s| __s.index_) == (1_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (*({
-                        __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
@@ -3655,7 +3854,7 @@ impl std_variant_int__std_basic_string_char__ {
                     .clone(),
                 );
                 ({
-                    __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3689,12 +3888,12 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
-                    ((({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(other, __all))) })
+                    ((({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
                         .read())
                     .read()),
                 );
-                ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(__rhs);
             } else {
@@ -3717,7 +3916,7 @@ impl std_variant_int__std_basic_string_char__ {
             if (other.with(|__s| __s.index_) == (1_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (({
-                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
@@ -3727,7 +3926,7 @@ impl std_variant_int__std_basic_string_char__ {
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
                 );
                 ({
-                    __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -3772,7 +3971,7 @@ impl std_variant_int__std_basic_string_char__ {
                         LvalueRef::bind(this.clone()),
                         LvalueRef::bind(
                             ({
-                                __cpp2rust_alternative_36(LvalueRef::bind(field_ptr!(other, __all)))
+                                __cpp2rust_alternative_46(LvalueRef::bind(field_ptr!(other, __all)))
                             }),
                         ),
                     )
@@ -3796,12 +3995,12 @@ impl std_variant_int__std_basic_string_char__ {
                 });
             } else {
                 {
-                    temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_11: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     ({
                         temporary!(
-                            __tmp_10 = Rc::new(RefCell::new(
+                            __tmp_11 = Rc::new(RefCell::new(
                                 (*({
-                                    __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
+                                    __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
                                         field_ptr!(other, __all),
                                         __base
                                     )))
@@ -3811,7 +4010,7 @@ impl std_variant_int__std_basic_string_char__ {
                                 .clone()
                             ))
                         );
-                        std_variant_int__std_basic_string_char__::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
+                        std_variant_int__std_basic_string_char__::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
                     })
                 };
             }
@@ -3840,9 +4039,9 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs =
-                    (({ __cpp2rust_alternative_36(LvalueRef::bind(field_ptr!(other, __all))) })
+                    (({ __cpp2rust_alternative_46(LvalueRef::bind(field_ptr!(other, __all))) })
                         .read());
-                (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .write(__rhs);
@@ -3866,7 +4065,7 @@ impl std_variant_int__std_basic_string_char__ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 match (
                     (({
-                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -3874,14 +4073,14 @@ impl std_variant_int__std_basic_string_char__ {
                     .as_pointer()
                     .read()),
                     ({
-                        __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
                     }),
                 ) {
-                    (__tmp_11, __tmp_12) => {
-                        __tmp_11.write(({ (*__tmp_12.upgrade().deref()).clone() }));
+                    (__tmp_12, __tmp_13) => {
+                        __tmp_12.write(({ (*__tmp_13.upgrade().deref()).clone() }));
                     }
                 };
             } else {
@@ -3911,11 +4110,11 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 let __rhs =
-                    ((({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(other, __all))) })
+                    ((({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
                         .read())
                     .read());
-                (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .write(__rhs);
@@ -3939,7 +4138,7 @@ impl std_variant_int__std_basic_string_char__ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 match (
                     (({
-                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -3947,7 +4146,7 @@ impl std_variant_int__std_basic_string_char__ {
                     .as_pointer()
                     .read()),
                     (({
-                        __cpp2rust_alternative_31(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_41(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
@@ -3955,8 +4154,8 @@ impl std_variant_int__std_basic_string_char__ {
                     .as_pointer()
                     .read()),
                 ) {
-                    (__tmp_13, __tmp_14) => {
-                        __tmp_13.write(__tmp_14.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                    (__tmp_14, __tmp_15) => {
+                        __tmp_14.write(__tmp_15.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 };
             } else {
@@ -4045,16 +4244,16 @@ impl MoveAssignable for std_variant_int__std_basic_string_char__ {
     }
 }
 thread_local!(
-    static __copies_38: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_48: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_39: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_49: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_40: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_50: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_41: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_51: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4081,7 +4280,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
             <std___cpp2rust_alternatives_0__std_vector_int__std_allocator_int____int_>::default(),
         );
         field!(this, index_).write((0_u64 as usize));
-        ({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write({
                 let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
@@ -4097,16 +4296,16 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
     }
 }
 thread_local!(
-    static __copies_43: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_53: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_44: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_54: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_45: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_55: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_46: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_56: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4138,7 +4337,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
                 this.clone(),
             ))
         });
-        ({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write({
                 let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
@@ -4147,14 +4346,13 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
                     (
                         ((Rc::new(RefCell::new((*list.upgrade().deref()).clone()))).as_pointer())
                             .bind_parameter_object(),
-                        ((args).clone()).bind_lvalue_const(),
                     ),
                 );
                 __p
             });
         field!(this, index_).write((0_u64 as usize));
         return LvalueRef::bind(
-            (({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(this, __all))) })
+            (({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read()),
         );
@@ -4168,8 +4366,8 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            temporary!(__tmp_15: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            return LvalueRef ::bind ( (( { temporary!(__tmp_15 = Rc::new(RefCell::new(((*list.upgrade().deref()) ).clone() ))); std_variant_std_vector_int__std_allocator_int____int_::emplace_14_0_int_class_std_allocator_int__0 ( LvalueRef::bind(this.clone()) , ParameterObject::bind(__tmp_15.as_pointer()) , RvalueRef ::bind ( (args ).clone() ) , ) } ) ).as_pointer() );
+            temporary!(__tmp_16: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            return LvalueRef ::bind ( (( { temporary!(__tmp_16 = Rc::new(RefCell::new(((*list.upgrade().deref()) ).clone() ))); std_variant_std_vector_int__std_allocator_int____int_::emplace_14_0_int_class_std_allocator_int__0 ( LvalueRef::bind(this.clone()) , ParameterObject::bind(__tmp_16.as_pointer()) , RvalueRef ::bind ( (args ).clone() ) , ) } ) ).as_pointer() );
         };
     }
     fn __destroy_20_0(this: LvalueRef<Self>) {
@@ -4179,7 +4377,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
                 field!(this, index_).write((18446744073709551615 as usize));
                 {
                     let __p =
-                        (({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(this, __all))) })
+                        (({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
                             .as_pointer()
                             .read());
                     if !__p.is_null() {
@@ -4187,7 +4385,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
                         __p.delete();
                     }
                 };
-                ({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<CxxVector<i32>>::null());
             } else {
@@ -4205,7 +4403,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
             if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
-                    __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_57(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -4214,7 +4412,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
                 .read())
                 .delete();
                 ({
-                    __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_57(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -4252,22 +4450,22 @@ impl std_variant_std_monostate__std_mutex_ {
         field!(this, __all)
             .write(<std___cpp2rust_alternatives_0__std_monostate__std_mutex_>::default());
         field!(this, index_).write(0_usize);
-        ({ __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(this, __all))) })
+        ({ __cpp2rust_alternative_58(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
             .write(Ptr::alloc(<std_monostate>::default()));
     }
 }
 thread_local!(
-    static __copies_49: Value<bool> = Rc::new(RefCell::new((true) && (false)));
+    static __copies_59: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
 thread_local!(
-    static __moves_50: Value<bool> = Rc::new(RefCell::new((true) && (false)));
+    static __moves_60: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
 thread_local!(
-    static __copy_assigns_51: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
+    static __copy_assigns_61: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
 thread_local!(
-    static __move_assigns_52: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
+    static __move_assigns_62: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
 #[derive(TypeTraits, CppRecord)]
 #[byte_size(24)]
@@ -4292,14 +4490,14 @@ impl std_variant_std_monostate__std_mutex_ {
             __p
         };
         ({
-            __cpp2rust_alternative_53(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
+            __cpp2rust_alternative_63(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
         .write(__rhs);
         field!(this, index_).write((1_u64 as usize));
         return LvalueRef::bind(
             (({
-                __cpp2rust_alternative_53(LvalueRef::bind(field_ptr!(
+                __cpp2rust_alternative_63(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
                     __base
                 )))
@@ -4322,11 +4520,11 @@ impl std_variant_std_monostate__std_mutex_ {
         {
             if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
-                (({ __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(this, __all))) })
+                (({ __cpp2rust_alternative_58(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
                 .delete();
-                ({ __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(this, __all))) })
+                ({ __cpp2rust_alternative_58(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .write(Ptr::<std_monostate>::null());
             } else {
@@ -4345,7 +4543,7 @@ impl std_variant_std_monostate__std_mutex_ {
                 field!(this, index_).write((18446744073709551615 as usize));
                 {
                     let __p = (({
-                        __cpp2rust_alternative_53(LvalueRef::bind(field_ptr!(
+                        __cpp2rust_alternative_63(LvalueRef::bind(field_ptr!(
                             field_ptr!(this, __all),
                             __base
                         )))
@@ -4358,7 +4556,7 @@ impl std_variant_std_monostate__std_mutex_ {
                     }
                 };
                 ({
-                    __cpp2rust_alternative_53(LvalueRef::bind(field_ptr!(
+                    __cpp2rust_alternative_63(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
                         __base
                     )))
@@ -4387,48 +4585,48 @@ impl Destructible for std_variant_std_monostate__std_mutex_ {
     }
 }
 thread_local!(
-    pub static variant_size_v_54: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
+    pub static variant_size_v_64: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
 );
 thread_local!(
-    pub static variant_size_v_55: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
+    pub static variant_size_v_65: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
 );
 thread_local!(
-    pub static __cpp2rust_count_56: Value<usize> = Rc::new(RefCell::new(
+    pub static __cpp2rust_count_66: Value<usize> = Rc::new(RefCell::new(
         ((true as usize) as usize)
             .wrapping_add((((false as usize) as usize).wrapping_add(0_usize) as usize)),
     ));
 );
 thread_local!(
-    pub static __cpp2rust_count_57: Value<usize> = Rc::new(RefCell::new(
+    pub static __cpp2rust_count_67: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize)
             .wrapping_add((((true as usize) as usize).wrapping_add(0_usize) as usize)),
     ));
 );
-pub fn __cpp2rust_index_among_58() -> usize {
+pub fn __cpp2rust_index_among_68() -> usize {
     {
-        return (1_usize).wrapping_add((({ __cpp2rust_index_among_59() }) as usize));
+        return (1_usize).wrapping_add((({ __cpp2rust_index_among_69() }) as usize));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_index_among_59() -> usize {
-    {
-        return 0_usize;
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_index_among_60() -> usize {
+pub fn __cpp2rust_index_among_69() -> usize {
     {
         return 0_usize;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_index_among_61() -> usize {
+pub fn __cpp2rust_index_among_70() -> usize {
     {
-        return (1_usize).wrapping_add((({ __cpp2rust_index_among_62() }) as usize));
+        return 0_usize;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_index_among_62() -> usize {
+pub fn __cpp2rust_index_among_71() -> usize {
+    {
+        return (1_usize).wrapping_add((({ __cpp2rust_index_among_72() }) as usize));
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_index_among_72() -> usize {
     {
         return 0_usize;
     }
@@ -5100,97 +5298,97 @@ impl Default for std___cpp2rust_alternatives_1__std_mutex_ {
         }
     }
 }
-pub fn __cpp2rust_alternative_14(
+pub fn __cpp2rust_alternative_24(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__T_>,
 ) -> LvalueRef<Ptr<i32>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_15(
+pub fn __cpp2rust_alternative_25(
     all: LvalueRef<std___cpp2rust_alternatives_1__T_>,
 ) -> LvalueRef<Ptr<T>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_22(
+pub fn __cpp2rust_alternative_32(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__Bad_>,
 ) -> LvalueRef<Ptr<i32>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_27(
+pub fn __cpp2rust_alternative_37(
     all: LvalueRef<std___cpp2rust_alternatives_1__Bad_>,
 ) -> LvalueRef<Ptr<Bad>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_30(
+pub fn __cpp2rust_alternative_40(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__std_basic_string_char__>,
 ) -> LvalueRef<Ptr<i32>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_31(
+pub fn __cpp2rust_alternative_41(
     all: LvalueRef<std___cpp2rust_alternatives_1__std_basic_string_char__>,
 ) -> LvalueRef<Ptr<Vec<i8>>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_42(
+pub fn __cpp2rust_alternative_52(
     all: LvalueRef<std___cpp2rust_alternatives_0__std_vector_int__std_allocator_int____int_>,
 ) -> LvalueRef<Ptr<CxxVector<i32>>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_47(
+pub fn __cpp2rust_alternative_57(
     all: LvalueRef<std___cpp2rust_alternatives_1__int_>,
 ) -> LvalueRef<Ptr<i32>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_48(
+pub fn __cpp2rust_alternative_58(
     all: LvalueRef<std___cpp2rust_alternatives_0__std_monostate__std_mutex_>,
 ) -> LvalueRef<Ptr<std_monostate>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_53(
+pub fn __cpp2rust_alternative_63(
     all: LvalueRef<std___cpp2rust_alternatives_1__std_mutex_>,
 ) -> LvalueRef<Ptr<std_mutex>> {
     let all = all.as_pointer();
     return LvalueRef::bind(field_ptr!(all, value));
 }
-pub fn __cpp2rust_alternative_20(
+pub fn __cpp2rust_alternative_30(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__T_>>,
 ) -> Ptr<i32> {
     let all = all.const_cast();
     return all.with(|__s| __s.value.clone());
 }
-pub fn __cpp2rust_alternative_21(
+pub fn __cpp2rust_alternative_31(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__T_>>,
 ) -> Ptr<T> {
     let all = all.const_cast();
     return all.with(|__s| __s.value.clone());
 }
-pub fn __cpp2rust_alternative_28(
+pub fn __cpp2rust_alternative_38(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__Bad_>>,
 ) -> Ptr<i32> {
     let all = all.const_cast();
     return all.with(|__s| __s.value.clone());
 }
-pub fn __cpp2rust_alternative_29(
+pub fn __cpp2rust_alternative_39(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__Bad_>>,
 ) -> Ptr<Bad> {
     let all = all.const_cast();
     return all.with(|__s| __s.value.clone());
 }
-pub fn __cpp2rust_alternative_36(
+pub fn __cpp2rust_alternative_46(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__std_basic_string_char__>>,
 ) -> Ptr<i32> {
     let all = all.const_cast();
     return all.with(|__s| __s.value.clone());
 }
-pub fn __cpp2rust_alternative_37(
+pub fn __cpp2rust_alternative_47(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__std_basic_string_char__>>,
 ) -> Ptr<Vec<i8>> {
     let all = all.const_cast();
@@ -5205,18 +5403,18 @@ impl std_variant_int__std_basic_string_char__ {}
 impl std_variant_int__std_basic_string_char__ {}
 impl std_variant_std_vector_int__std_allocator_int____int_ {}
 impl std_variant_std_monostate__std_mutex_ {}
-pub fn get_63(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<i32> {
+pub fn get_73(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<i32> {
     let v = v.as_pointer();
     if (({ std_variant_int__Bad_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize)) {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     return LvalueRef::bind(
-        (({ __cpp2rust_alternative_22(LvalueRef::bind(field_ptr!(v, __all))) })
+        (({ __cpp2rust_alternative_32(LvalueRef::bind(field_ptr!(v, __all))) })
             .as_pointer()
             .read()),
     );
 }
-pub fn get_65(
+pub fn get_75(
     v: LvalueRef<std_variant_std_vector_int__std_allocator_int____int_>,
 ) -> LvalueRef<CxxVector<i32>> {
     let v = v.as_pointer();
@@ -5224,67 +5422,67 @@ pub fn get_65(
         std_variant_std_vector_int__std_allocator_int____int_::index(LvalueRef::bind((v).clone()))
     }) != (0_u64 as usize))
     {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     return LvalueRef::bind(
-        (({ __cpp2rust_alternative_42(LvalueRef::bind(field_ptr!(v, __all))) })
+        (({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(v, __all))) })
             .as_pointer()
             .read()),
     );
 }
-pub fn get_66(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
+pub fn get_76(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
     let v = v.as_pointer();
     if (({ std_variant_int__T_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize)) {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     return LvalueRef::bind(
         (({
-            __cpp2rust_alternative_15(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
+            __cpp2rust_alternative_25(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
         })
         .as_pointer()
         .read()),
     );
 }
-pub fn get_67(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<Bad> {
+pub fn get_77(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<Bad> {
     let v = v.as_pointer();
     if (({ std_variant_int__Bad_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize)) {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     return LvalueRef::bind(
         (({
-            __cpp2rust_alternative_27(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
+            __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
         })
         .as_pointer()
         .read()),
     );
 }
-pub fn get_68(
+pub fn get_78(
     v: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> LvalueRef<Const<i32>> {
     let v = v.const_cast();
     if (({ std_variant_int__std_basic_string_char__::index(LvalueRef::bind((v).clone())) })
         != (0_u64 as usize))
     {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
-    return LvalueRef::bind(({ __cpp2rust_alternative_36(LvalueRef::bind(field_ptr!(v, __all))) }));
+    return LvalueRef::bind(({ __cpp2rust_alternative_46(LvalueRef::bind(field_ptr!(v, __all))) }));
 }
-pub fn get_69(
+pub fn get_79(
     v: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> LvalueRef<Const<Vec<i8>>> {
     let v = v.const_cast();
     if (({ std_variant_int__std_basic_string_char__::index(LvalueRef::bind((v).clone())) })
         != (1_u64 as usize))
     {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     return LvalueRef::bind(
-        ({ __cpp2rust_alternative_37(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base))) }),
+        ({ __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base))) }),
     );
 }
-pub fn get_70(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
+pub fn get_80(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
     let v = v.as_pointer();
-    return LvalueRef::bind(({ get_66(LvalueRef::bind((v).clone())) }).as_pointer());
+    return LvalueRef::bind(({ get_76(LvalueRef::bind((v).clone())) }).as_pointer());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5321,7 +5519,7 @@ impl std___cpp2rust_visitor_void__1_ {
             }
         }
         ({
-            std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__int_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_63 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
+            std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__int_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_73 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
         });
         return;
     }
@@ -5333,7 +5531,7 @@ impl std___cpp2rust_visitor_void__1_ {
         let v = v.as_pointer();
         {}
         ({
-            std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__struct_Bad_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_67 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
+            std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__struct_Bad_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_77 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
         });
         return;
     }
@@ -5376,20 +5574,20 @@ impl std___cpp2rust_visitor_void__0_ {
         }
     }
 }
-pub fn visit_71(f: RvalueRef<FnPtr<Generic>>, variants: LvalueRef<std_variant_int__Bad_>) {
+pub fn visit_81(f: RvalueRef<FnPtr<Generic>>, variants: LvalueRef<std_variant_int__Bad_>) {
     let f = f.as_pointer();
     let variants = variants.as_pointer();
     if ({ std_variant_int__Bad_::valueless_by_exception(LvalueRef::bind((variants).clone())) })
         || (false)
     {
-        ({ throwing___throw_bad_variant_access_64() });
+        ({ throwing___throw_bad_variant_access_74() });
     }
     ({
         std___cpp2rust_visitor_void__1_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__class_std_variant_int__struct_Bad__ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (variants ).clone() ) , )
     });
     return;
 }
-pub fn __cpp2rust_variant_equal_72(
+pub fn __cpp2rust_variant_equal_82(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5400,7 +5598,7 @@ pub fn __cpp2rust_variant_equal_72(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_equal_73(
+                __cpp2rust_variant_equal_83(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5408,32 +5606,32 @@ pub fn __cpp2rust_variant_equal_72(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } == {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_equal_73(
+pub fn __cpp2rust_variant_equal_83(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (&(*({ get_69(LvalueRef::bind((a).clone())) })
+    return (&(*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref()))
-        == (&(*({ get_69(LvalueRef::bind((b).clone())) })
+        == (&(*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref()));
 }
-pub fn __cpp2rust_variant_not_equal_74(
+pub fn __cpp2rust_variant_not_equal_84(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5444,7 +5642,7 @@ pub fn __cpp2rust_variant_not_equal_74(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_not_equal_75(
+                __cpp2rust_variant_not_equal_85(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5452,32 +5650,32 @@ pub fn __cpp2rust_variant_not_equal_74(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } != {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_not_equal_75(
+pub fn __cpp2rust_variant_not_equal_85(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (&(*({ get_69(LvalueRef::bind((a).clone())) })
+    return (&(*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref()))
-        != (&(*({ get_69(LvalueRef::bind((b).clone())) })
+        != (&(*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref()));
 }
-pub fn __cpp2rust_variant_less_76(
+pub fn __cpp2rust_variant_less_86(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5488,7 +5686,7 @@ pub fn __cpp2rust_variant_less_76(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_less_77(
+                __cpp2rust_variant_less_87(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5496,28 +5694,28 @@ pub fn __cpp2rust_variant_less_76(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } < {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_less_77(
+pub fn __cpp2rust_variant_less_87(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (*({ get_69(LvalueRef::bind((a).clone())) })
+    return (*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref())
     .compare_chars(
-        (*({ get_69(LvalueRef::bind((b).clone())) })
+        (*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref())
@@ -5525,7 +5723,7 @@ pub fn __cpp2rust_variant_less_77(
     )
     .is_lt();
 }
-pub fn __cpp2rust_variant_greater_78(
+pub fn __cpp2rust_variant_greater_88(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5536,7 +5734,7 @@ pub fn __cpp2rust_variant_greater_78(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_greater_79(
+                __cpp2rust_variant_greater_89(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5544,28 +5742,28 @@ pub fn __cpp2rust_variant_greater_78(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } > {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_greater_79(
+pub fn __cpp2rust_variant_greater_89(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (*({ get_69(LvalueRef::bind((a).clone())) })
+    return (*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref())
     .compare_chars(
-        (*({ get_69(LvalueRef::bind((b).clone())) })
+        (*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref())
@@ -5573,7 +5771,7 @@ pub fn __cpp2rust_variant_greater_79(
     )
     .is_gt();
 }
-pub fn __cpp2rust_variant_less_equal_80(
+pub fn __cpp2rust_variant_less_equal_90(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5584,7 +5782,7 @@ pub fn __cpp2rust_variant_less_equal_80(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_less_equal_81(
+                __cpp2rust_variant_less_equal_91(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5592,28 +5790,28 @@ pub fn __cpp2rust_variant_less_equal_80(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } <= {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_less_equal_81(
+pub fn __cpp2rust_variant_less_equal_91(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (*({ get_69(LvalueRef::bind((a).clone())) })
+    return (*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref())
     .compare_chars(
-        (*({ get_69(LvalueRef::bind((b).clone())) })
+        (*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref())
@@ -5621,7 +5819,7 @@ pub fn __cpp2rust_variant_less_equal_81(
     )
     .is_le();
 }
-pub fn __cpp2rust_variant_greater_equal_82(
+pub fn __cpp2rust_variant_greater_equal_92(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5632,7 +5830,7 @@ pub fn __cpp2rust_variant_greater_equal_82(
             != (0_u64 as usize))
         {
             return ({
-                __cpp2rust_variant_greater_equal_83(
+                __cpp2rust_variant_greater_equal_93(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
@@ -5640,28 +5838,28 @@ pub fn __cpp2rust_variant_greater_equal_82(
         }
     }
     return ({
-        (({ get_68(LvalueRef::bind((a).clone())) })
+        (({ get_78(LvalueRef::bind((a).clone())) })
             .const_cast()
             .read())
     } >= {
-        (({ get_68(LvalueRef::bind((b).clone())) })
+        (({ get_78(LvalueRef::bind((b).clone())) })
             .const_cast()
             .read())
     });
 }
-pub fn __cpp2rust_variant_greater_equal_83(
+pub fn __cpp2rust_variant_greater_equal_93(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return (*({ get_69(LvalueRef::bind((a).clone())) })
+    return (*({ get_79(LvalueRef::bind((a).clone())) })
         .const_cast()
         .upgrade()
         .deref())
     .compare_chars(
-        (*({ get_69(LvalueRef::bind((b).clone())) })
+        (*({ get_79(LvalueRef::bind((b).clone())) })
             .const_cast()
             .upgrade()
             .deref())
@@ -5685,10 +5883,10 @@ pub fn operator_eq_0(
             (a).clone(),
         ))
     }) || ({
-        __cpp2rust_variant_equal_72(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_variant_equal_82(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_ne_84(
+pub fn operator_ne_94(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5704,10 +5902,10 @@ pub fn operator_ne_84(
             (a).clone(),
         ))
     })) && ({
-        __cpp2rust_variant_not_equal_74(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_variant_not_equal_84(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_lt_85(
+pub fn operator_lt_95(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5729,10 +5927,10 @@ pub fn operator_lt_85(
             (a).clone(),
         ))
     })) && ({
-        __cpp2rust_variant_less_76(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_variant_less_86(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_gt_86(
+pub fn operator_gt_96(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5754,10 +5952,10 @@ pub fn operator_gt_86(
             (a).clone(),
         ))
     })) && ({
-        __cpp2rust_variant_greater_78(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_variant_greater_88(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_le_87(
+pub fn operator_le_97(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5779,10 +5977,10 @@ pub fn operator_le_87(
             (a).clone(),
         ))
     }) || ({
-        __cpp2rust_variant_less_equal_80(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_variant_less_equal_90(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_ge_88(
+pub fn operator_ge_98(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5804,13 +6002,13 @@ pub fn operator_ge_88(
             (a).clone(),
         ))
     }) || ({
-        __cpp2rust_variant_greater_equal_82(
+        __cpp2rust_variant_greater_equal_92(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
     });
 }
-pub fn swap_89(a: LvalueRef<std_variant_int__T_>, b: LvalueRef<std_variant_int__T_>) {
+pub fn swap_99(a: LvalueRef<std_variant_int__T_>, b: LvalueRef<std_variant_int__T_>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     ({ std_variant_int__T_::swap(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
@@ -5856,14 +6054,14 @@ impl std___cpp2rust_variant_hash_true__int__std_basic_string_char__ {
             }
         }
         return ({
-            temporary!(__tmp_16: Value<std_hash_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_17: Value<std_hash_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (0_u64 as u64).wrapping_add(
                 (({
                     std_hash_int_::operator_call(
                         LvalueRef::bind(temporary!(
-                            __tmp_16 = Rc::new(RefCell::new(<std_hash_int_>::default()))
+                            __tmp_17 = Rc::new(RefCell::new(<std_hash_int_>::default()))
                         )),
-                        (({ get_68(LvalueRef::bind((v).clone())) })
+                        (({ get_78(LvalueRef::bind((v).clone())) })
                             .const_cast()
                             .read()),
                     )
@@ -5876,7 +6074,7 @@ impl std___cpp2rust_variant_hash_true__int__std_basic_string_char__ {
         {}
         return ((1_u64 as u64).wrapping_add(
             (StringHash::hash(
-                (&(*({ get_69(LvalueRef::bind((v).clone())) })
+                (&(*({ get_79(LvalueRef::bind((v).clone())) })
                     .const_cast()
                     .upgrade()
                     .deref())),
@@ -5909,7 +6107,7 @@ impl T {
         });
         {
             let __s = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<T>>) {
@@ -5923,7 +6121,7 @@ impl T {
         });
         {
             let __s = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<T>) {
@@ -5938,7 +6136,7 @@ impl T {
         });
         {
             let __s = (Ptr::<i8>::from_string_literal(b"M")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
     }
 }
@@ -5951,7 +6149,7 @@ impl CopyAssignable for T {
         };
         {
             let __s = (Ptr::<i8>::from_string_literal(b"=")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
         return LvalueRef::bind((this).clone());
     }
@@ -5966,7 +6164,7 @@ impl MoveAssignable for T {
         };
         {
             let __s = (Ptr::<i8>::from_string_literal(b"~")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
         return LvalueRef::bind((this).clone());
     }
@@ -5977,17 +6175,17 @@ impl Destructible for T {
         let this = this.as_pointer();
         {
             let __s = (Ptr::<i8>::from_string_literal(b"d")).to_c_bytes();
-            (*log_90.with(Value::clone).borrow_mut()).append_chars(&__s);
+            (*log_100.with(Value::clone).borrow_mut()).append_chars(&__s);
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, n)));
     }
 }
 thread_local!(
-    pub static log_90: Value<Vec<i8>> = {
+    pub static log_100: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                log_90.with(Value::clone).as_pointer(),
+                log_100.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -6018,7 +6216,7 @@ impl Bad {
         let _a0 = _a0.as_pointer();
     }
 }
-pub fn show_91(mut w: Ptr<i8>) {
+pub fn show_101(mut w: Ptr<i8>) {
     {
         {
             {
@@ -6032,7 +6230,7 @@ pub fn show_91(mut w: Ptr<i8>) {
             };
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                    __v.put_str(&string_bytes((&(*log_90.with(Value::clone).borrow()))))
+                    __v.put_str(&string_bytes((&(*log_100.with(Value::clone).borrow()))))
                 });
             }
         };
@@ -6041,8 +6239,8 @@ pub fn show_91(mut w: Ptr<i8>) {
         }
     };
     {
-        (*log_90.with(Value::clone).borrow_mut()).clear();
-        (*log_90.with(Value::clone).borrow_mut()).push(0)
+        (*log_100.with(Value::clone).borrow_mut()).clear();
+        (*log_100.with(Value::clone).borrow_mut()).push(0)
     };
 }
 pub fn main() {
@@ -6052,72 +6250,72 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(a, (std_variant_int__T_), |a| {
-            temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_variant_int__T_::constructor_4_1(
                 a.clone(),
-                RvalueRef::bind(temporary!(__tmp_17 = Rc::new(RefCell::new(1)))),
+                RvalueRef::bind(temporary!(__tmp_18 = Rc::new(RefCell::new(1)))),
             )
         });
         object!(b, (std_variant_int__T_), |b| {
-            temporary!(__tmp_18: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_19: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_variant_int__T_::constructor_4_2(
                 b.clone(),
                 RvalueRef::bind(temporary!(
-                    __tmp_18,
-                    T::constructor_1(__tmp_18.as_pointer(), Ptr::<i8>::from_string_literal(b"x"))
+                    __tmp_19,
+                    T::constructor_1(__tmp_19.as_pointer(), Ptr::<i8>::from_string_literal(b"x"))
                 )),
             )
         });
-        ({ show_91(Ptr::<i8>::from_string_literal(b"init")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"init")) });
         assign!(a = b);
-        ({ show_91(Ptr::<i8>::from_string_literal(b"copy")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"copy")) });
         assign!(b = RvalueRef(a));
-        ({ show_91(Ptr::<i8>::from_string_literal(b"move")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"move")) });
         {
-            temporary!(__tmp_19: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_19,
-                    T::constructor_1(__tmp_19.as_pointer(), Ptr::<i8>::from_string_literal(b"q"))
+                    __tmp_20,
+                    T::constructor_1(__tmp_20.as_pointer(), Ptr::<i8>::from_string_literal(b"q"))
                 );
                 std_variant_int__T_::operator_assign_12_struct_T_0_1_0(
                     LvalueRef::bind(a.as_pointer()),
-                    RvalueRef::bind(__tmp_19.as_pointer()),
+                    RvalueRef::bind(__tmp_20.as_pointer()),
                 )
             })
         };
-        ({ show_91(Ptr::<i8>::from_string_literal(b"conv")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"conv")) });
         std_variant_int__T_::operator_assign_12_const_char__ref_arr2arr_0_1_0(
             LvalueRef::bind(a.as_pointer()),
             Ptr::<i8>::from_string_literal(b"z"),
         );
-        ({ show_91(Ptr::<i8>::from_string_literal(b"lit")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"lit")) });
         object!(c, (std_variant_int__T_), |c| {
-            temporary!(__tmp_20: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_21: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_variant_int__T_::constructor_4_1(
                 c.clone(),
-                RvalueRef::bind(temporary!(__tmp_20 = Rc::new(RefCell::new(3)))),
+                RvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(3)))),
             )
         });
         ({
-            swap_89(
+            swap_99(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
         });
-        ({ show_91(Ptr::<i8>::from_string_literal(b"swap")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"swap")) });
         {
             match ({
-                let mut __tmp_22 =
+                let mut __tmp_23 =
                     { (({ std_variant_int__T_::index(LvalueRef::bind(a.as_pointer())) }) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_22)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_23)));
                 libcc2rs::cout()
             },)
             {
-                (__tmp_21,) => {
-                    __tmp_21.with_mut(|__v: &mut Stream| {
+                (__tmp_22,) => {
+                    __tmp_22.with_mut(|__v: &mut Stream| {
                         __v.put_str(&string_bytes(
-                            (&(*({ get_70(LvalueRef::bind(c.as_pointer())) })
+                            (&(*({ get_80(LvalueRef::bind(c.as_pointer())) })
                                 .as_pointer()
                                 .upgrade()
                                 .deref())
@@ -6131,30 +6329,30 @@ fn main_0() -> i32 {
             }
         };
         ({
-            swap_89(
+            swap_99(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
         });
-        ({ show_91(Ptr::<i8>::from_string_literal(b"swap2")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"swap2")) });
         ({
             std_variant_int__T_::emplace_13_1_const_char__ref_arr2arr_0(
                 LvalueRef::bind(c.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"e"),
             )
         });
-        ({ show_91(Ptr::<i8>::from_string_literal(b"emplace")) });
+        ({ show_101(Ptr::<i8>::from_string_literal(b"emplace")) });
     }
-    ({ show_91(Ptr::<i8>::from_string_literal(b"end")) });
+    ({ show_101(Ptr::<i8>::from_string_literal(b"end")) });
     object!(v, std_variant_int__Bad_::constructor_1_1());
     match ::libcc2rs::catch::<()>(&["i"], || {
         {
-            temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                temporary!(__tmp_23 = Rc::new(RefCell::new(3)));
+                temporary!(__tmp_24 = Rc::new(RefCell::new(3)));
                 std_variant_int__Bad_::emplace_13_1_int_0(
                     LvalueRef::bind(v.as_pointer()),
-                    RvalueRef::bind(__tmp_23.as_pointer()),
+                    RvalueRef::bind(__tmp_24.as_pointer()),
                 )
             })
         };
@@ -6179,9 +6377,9 @@ fn main_0() -> i32 {
                                 })
                             },
                         ) {
-                            (__tmp_25, mut __tmp_26) => {
-                                __tmp_25.with_mut(|__v: &mut Stream| __v.put((__tmp_26)));
-                                (__tmp_25).clone()
+                            (__tmp_26, mut __tmp_27) => {
+                                __tmp_26.with_mut(|__v: &mut Stream| __v.put((__tmp_27)));
+                                (__tmp_26).clone()
                             }
                         },
                         {
@@ -6189,8 +6387,8 @@ fn main_0() -> i32 {
                                 == (18446744073709551615 as usize))
                         },
                     ) {
-                        (__tmp_24, mut __tmp_27) => {
-                            __tmp_24.with_mut(|__v: &mut Stream| __v.put((__tmp_27)));
+                        (__tmp_25, mut __tmp_28) => {
+                            __tmp_25.with_mut(|__v: &mut Stream| __v.put((__tmp_28)));
                         }
                     };
                     {
@@ -6205,10 +6403,10 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["St18bad_variant_access"], || {
         {
-            temporary!(__tmp_28: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_29: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_28 = Rc::new(RefCell::new(lambda!(
+                    __tmp_29 = Rc::new(RefCell::new(lambda!(
                         Generic,
                         {},
                         |_a0: LvalueRef<i32>| {
@@ -6219,8 +6417,8 @@ fn main_0() -> i32 {
                         }
                     )))
                 );
-                visit_71(
-                    RvalueRef::bind(__tmp_28.as_pointer()),
+                visit_81(
+                    RvalueRef::bind(__tmp_29.as_pointer()),
                     LvalueRef::bind(v.as_pointer()),
                 )
             })
@@ -6248,33 +6446,33 @@ fn main_0() -> i32 {
     );
     {
         {
-            let mut __tmp_29 = {
+            let mut __tmp_30 = {
                 ({ std_variant_int__Bad_::valueless_by_exception(LvalueRef::bind(w.as_pointer())) })
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_29)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_30)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
     {
-        temporary!(__tmp_30: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_31: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_30 = Rc::new(RefCell::new(4)));
+            temporary!(__tmp_31 = Rc::new(RefCell::new(4)));
             std_variant_int__Bad_::operator_assign_12_int_0_0_0(
                 LvalueRef::bind(v.as_pointer()),
-                RvalueRef::bind(__tmp_30.as_pointer()),
+                RvalueRef::bind(__tmp_31.as_pointer()),
             )
         })
     };
     {
         {
-            let mut __tmp_31 = {
-                (({ get_63(LvalueRef::bind(v.as_pointer())) })
+            let mut __tmp_32 = {
+                (({ get_73(LvalueRef::bind(v.as_pointer())) })
                     .as_pointer()
                     .read())
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_31)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_32)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
@@ -6314,10 +6512,10 @@ fn main_0() -> i32 {
         "std::is_same_v<decltype(std::variant<bool, std::string>(\"s\").index()),\n                     size_t>"
     );;
     object!(p, (std_variant_int__std_basic_string_char__), |p| {
-        temporary!(__tmp_32: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_33: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_variant_int__std_basic_string_char__::constructor_4_2(
             p.clone(),
-            RvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(5)))),
+            RvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(5)))),
         )
     });
     object!(
@@ -6334,16 +6532,16 @@ fn main_0() -> i32 {
                         match (
                             match (
                                 {
-                                    let mut __tmp_39 = {
+                                    let mut __tmp_40 = {
                                         ({
-                                            operator_lt_85(
+                                            operator_lt_95(
                                                 LvalueRef::bind(p.as_pointer()),
                                                 LvalueRef::bind(q.as_pointer()),
                                             )
                                         })
                                     };
                                     libcc2rs::cout()
-                                        .with_mut(|__v: &mut Stream| __v.put((__tmp_39)));
+                                        .with_mut(|__v: &mut Stream| __v.put((__tmp_40)));
                                     libcc2rs::cout()
                                 },
                                 {
@@ -6355,65 +6553,65 @@ fn main_0() -> i32 {
                                     })
                                 },
                             ) {
-                                (__tmp_38, mut __tmp_40) => {
-                                    __tmp_38.with_mut(|__v: &mut Stream| __v.put((__tmp_40)));
-                                    (__tmp_38).clone()
+                                (__tmp_39, mut __tmp_41) => {
+                                    __tmp_39.with_mut(|__v: &mut Stream| __v.put((__tmp_41)));
+                                    (__tmp_39).clone()
                                 }
                             },
                             {
                                 ({
-                                    operator_ne_84(
+                                    operator_ne_94(
                                         LvalueRef::bind(p.as_pointer()),
                                         LvalueRef::bind(q.as_pointer()),
                                     )
                                 })
                             },
                         ) {
-                            (__tmp_37, mut __tmp_41) => {
-                                __tmp_37.with_mut(|__v: &mut Stream| __v.put((__tmp_41)));
-                                (__tmp_37).clone()
+                            (__tmp_38, mut __tmp_42) => {
+                                __tmp_38.with_mut(|__v: &mut Stream| __v.put((__tmp_42)));
+                                (__tmp_38).clone()
                             }
                         },
                         {
                             ({
-                                operator_gt_86(
+                                operator_gt_96(
                                     LvalueRef::bind(q.as_pointer()),
                                     LvalueRef::bind(p.as_pointer()),
                                 )
                             })
                         },
                     ) {
-                        (__tmp_36, mut __tmp_42) => {
-                            __tmp_36.with_mut(|__v: &mut Stream| __v.put((__tmp_42)));
-                            (__tmp_36).clone()
+                        (__tmp_37, mut __tmp_43) => {
+                            __tmp_37.with_mut(|__v: &mut Stream| __v.put((__tmp_43)));
+                            (__tmp_37).clone()
                         }
                     },
                     {
                         ({
-                            operator_le_87(
+                            operator_le_97(
                                 LvalueRef::bind(q.as_pointer()),
                                 LvalueRef::bind(q.as_pointer()),
                             )
                         })
                     },
                 ) {
-                    (__tmp_35, mut __tmp_43) => {
-                        __tmp_35.with_mut(|__v: &mut Stream| __v.put((__tmp_43)));
-                        (__tmp_35).clone()
+                    (__tmp_36, mut __tmp_44) => {
+                        __tmp_36.with_mut(|__v: &mut Stream| __v.put((__tmp_44)));
+                        (__tmp_36).clone()
                     }
                 },
                 {
                     ({
-                        operator_ge_88(
+                        operator_ge_98(
                             LvalueRef::bind(p.as_pointer()),
                             LvalueRef::bind(q.as_pointer()),
                         )
                     })
                 },
             ) {
-                (__tmp_34, mut __tmp_44) => {
-                    __tmp_34.with_mut(|__v: &mut Stream| __v.put((__tmp_44)));
-                    (__tmp_34).clone()
+                (__tmp_35, mut __tmp_45) => {
+                    __tmp_35.with_mut(|__v: &mut Stream| __v.put((__tmp_45)));
+                    (__tmp_35).clone()
                 }
             },
             {
@@ -6422,8 +6620,8 @@ fn main_0() -> i32 {
                 }) as u64)
             },
         ) {
-            (__tmp_33, mut __tmp_45) => {
-                __tmp_33.with_mut(|__v: &mut Stream| __v.put((__tmp_45)));
+            (__tmp_34, mut __tmp_46) => {
+                __tmp_34.with_mut(|__v: &mut Stream| __v.put((__tmp_46)));
             }
         };
         {
@@ -6431,23 +6629,23 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_46: Value<std_variant_int__std_basic_string_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_47: Value<std_variant_int__std_basic_string_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_46,
-                std_variant_int__std_basic_string_char__::constructor_1_1(__tmp_46.as_pointer())
+                __tmp_47,
+                std_variant_int__std_basic_string_char__::constructor_1_1(__tmp_47.as_pointer())
             );
-            assign!(q = RvalueRef(__tmp_46))
+            assign!(q = RvalueRef(__tmp_47))
         })
     };
     {
         {
-            let mut __tmp_47 = {
+            let mut __tmp_48 = {
                 (({
                     std_variant_int__std_basic_string_char__::index(LvalueRef::bind(q.as_pointer()))
                 }) as u64)
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_47)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_48)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
@@ -6457,15 +6655,15 @@ fn main_0() -> i32 {
         l,
         (std_variant_std_vector_int__std_allocator_int____int_),
         |l| {
-            temporary!(__tmp_49: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-            temporary!(__tmp_48: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_50: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_49: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_variant_std_vector_int__std_allocator_int____int_::constructor_8_1(
                 l.clone(),
                 Tag::new(),
                 ParameterObject::bind(temporary!(
-                    __tmp_48 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    __tmp_49 = Rc::new(RefCell::new(CxxInitializerList::new(
                         (temporary!(
-                            __tmp_49 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))
+                            __tmp_50 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))
                         )
                         .decay()),
                         3
@@ -6475,50 +6673,50 @@ fn main_0() -> i32 {
         }
     );
     {
-        temporary!(__tmp_51: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_50: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_52: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_52: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_51: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_53: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_50 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    (temporary!(__tmp_51 = Rc::new(RefCell::new(Box::<[_]>::from([4, 5,]))))
+                __tmp_51 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    (temporary!(__tmp_52 = Rc::new(RefCell::new(Box::<[_]>::from([4, 5,]))))
                         .decay()),
                     2
                 )))
             );
-            temporary!(__tmp_52 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            std_variant_std_vector_int__std_allocator_int____int_::emplace_16_class_std_vector_int__int_class_std_allocator_int__0 ( LvalueRef::bind(l .as_pointer() ) , ParameterObject::bind(__tmp_50.as_pointer()) , RvalueRef ::bind ( __tmp_52.as_pointer() ) , )
+            temporary!(__tmp_53 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+            std_variant_std_vector_int__std_allocator_int____int_::emplace_16_class_std_vector_int__int_class_std_allocator_int__0 ( LvalueRef::bind(l .as_pointer() ) , ParameterObject::bind(__tmp_51.as_pointer()) , RvalueRef ::bind ( __tmp_53.as_pointer() ) , )
         })
     };
     {
         {
-            let mut __tmp_53 = {
-                (((*({ get_65(LvalueRef::bind(l.as_pointer())) })
+            let mut __tmp_54 = {
+                (((*({ get_75(LvalueRef::bind(l.as_pointer())) })
                     .as_pointer()
                     .upgrade()
                     .deref())
                 .size()) as u64)
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_53)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_54)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
-    object!(hs, (std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ ), |hs| { temporary!(__tmp_56: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_57: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_55: Value<Box<[ std_variant_int__std_basic_string_char__ ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_54: Value<CxxInitializerList<std_variant_int__std_basic_string_char__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_58: Value<std_hash_std_variant_int__std_basic_string_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_59: Value<std_equal_to_std_variant_int__std_basic_string_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____::constructor_7(hs.clone(), ParameterObject::bind(temporary!(__tmp_54 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_55, { std_variant_int__std_basic_string_char__::constructor_4_2(__tmp_55.as_pointer().decay().offset(0), RvalueRef::bind(temporary!(__tmp_56 = Rc::new(RefCell::new(1 ))) )) ;
-std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_55.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"a" ) ) ;
-std_variant_int__std_basic_string_char__::constructor_4_2(__tmp_55.as_pointer().decay().offset(2), RvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new(1 ))) )) ;
-std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_55.as_pointer().decay().offset(3), Ptr::<i8 >::from_string_literal(b"b" ) ) ;
-std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_55.as_pointer().decay().offset(4), Ptr::<i8 >::from_string_literal(b"a" ) ) ;
-} ).decay() ), 5) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_58 = Rc::new(RefCell::new(<std_hash_std_variant_int__std_basic_string_char___ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_59 = Rc::new(RefCell::new(<std_equal_to_std_variant_int__std_basic_string_char___ >::default() ))) ))  });
+    object!(hs, (std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____ ), |hs| { temporary!(__tmp_57: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_58: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_56: Value<Box<[ std_variant_int__std_basic_string_char__ ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_55: Value<CxxInitializerList<std_variant_int__std_basic_string_char__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_59: Value<std_hash_std_variant_int__std_basic_string_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_60: Value<std_equal_to_std_variant_int__std_basic_string_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_61: Value<CxxAllocator<std_variant_int__std_basic_string_char__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_unordered_set_std_variant_int__std_basic_string_char____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char____::constructor_13(hs.clone(), ParameterObject::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_56, { std_variant_int__std_basic_string_char__::constructor_4_2(__tmp_56.as_pointer().decay().offset(0), RvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new(1 ))) )) ;
+std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_56.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"a" ) ) ;
+std_variant_int__std_basic_string_char__::constructor_4_2(__tmp_56.as_pointer().decay().offset(2), RvalueRef::bind(temporary!(__tmp_58 = Rc::new(RefCell::new(1 ))) )) ;
+std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_56.as_pointer().decay().offset(3), Ptr::<i8 >::from_string_literal(b"b" ) ) ;
+std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_56.as_pointer().decay().offset(4), Ptr::<i8 >::from_string_literal(b"a" ) ) ;
+} ).decay() ), 5) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_59 = Rc::new(RefCell::new(<std_hash_std_variant_int__std_basic_string_char___ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_60 = Rc::new(RefCell::new(<std_equal_to_std_variant_int__std_basic_string_char___ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))  });
     {
         {
-            let mut __tmp_60 = {
+            let mut __tmp_62 = {
                 (({
-                    std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____true_::size ( LvalueRef::bind(field_ptr!(hs .as_pointer() , __base) ) , )
+                    std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::size ( LvalueRef::bind(field_ptr!(hs .as_pointer() , __base) ) , )
                 }) as u64)
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_60)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_62)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
@@ -6532,19 +6730,19 @@ std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_55.as_pointer().
     });
     {
         match ({
-            let mut __tmp_62 = {
+            let mut __tmp_64 = {
                 (({ std_variant_std_monostate__std_mutex_::index(LvalueRef::bind(m.as_pointer())) })
                     as u64)
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_62)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_64)));
             libcc2rs::cout()
         },)
         {
-            (__tmp_61,) => {
-                __tmp_61.with_mut(|__v: &mut Stream| {
+            (__tmp_63,) => {
+                __tmp_63.with_mut(|__v: &mut Stream| {
                     __v.put(
                         ({
-                            operator_le_13(<std_monostate>::default(), <std_monostate>::default())
+                            operator_le_23(<std_monostate>::default(), <std_monostate>::default())
                         }),
                     )
                 });
@@ -6556,7 +6754,7 @@ std_variant_int__std_basic_string_char__::constructor_4_4(__tmp_55.as_pointer().
     };
     0
 }
-pub fn throwing___throw_bad_variant_access_64() {
+pub fn throwing___throw_bad_variant_access_74() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_variant_access as ZeroInitialization>::zero_init());
@@ -6687,34 +6885,34 @@ impl MoveAssignable for std_variant_std_vector_int__std_allocator_int____int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = variant_npos_12.with(|_| ());
-    let _ = __copies_16.with(|_| ());
-    let _ = __moves_17.with(|_| ());
-    let _ = __copy_assigns_18.with(|_| ());
-    let _ = __move_assigns_19.with(|_| ());
-    let _ = __copies_23.with(|_| ());
-    let _ = __moves_24.with(|_| ());
-    let _ = __copy_assigns_25.with(|_| ());
-    let _ = __move_assigns_26.with(|_| ());
-    let _ = __copies_32.with(|_| ());
-    let _ = __moves_33.with(|_| ());
-    let _ = __copy_assigns_34.with(|_| ());
-    let _ = __move_assigns_35.with(|_| ());
-    let _ = __copies_38.with(|_| ());
-    let _ = __moves_39.with(|_| ());
-    let _ = __copy_assigns_40.with(|_| ());
-    let _ = __move_assigns_41.with(|_| ());
-    let _ = __copies_43.with(|_| ());
-    let _ = __moves_44.with(|_| ());
-    let _ = __copy_assigns_45.with(|_| ());
-    let _ = __move_assigns_46.with(|_| ());
-    let _ = __copies_49.with(|_| ());
-    let _ = __moves_50.with(|_| ());
-    let _ = __copy_assigns_51.with(|_| ());
-    let _ = __move_assigns_52.with(|_| ());
-    let _ = variant_size_v_54.with(|_| ());
-    let _ = variant_size_v_55.with(|_| ());
-    let _ = __cpp2rust_count_56.with(|_| ());
-    let _ = __cpp2rust_count_57.with(|_| ());
-    let _ = log_90.with(|_| ());
+    let _ = variant_npos_22.with(|_| ());
+    let _ = __copies_26.with(|_| ());
+    let _ = __moves_27.with(|_| ());
+    let _ = __copy_assigns_28.with(|_| ());
+    let _ = __move_assigns_29.with(|_| ());
+    let _ = __copies_33.with(|_| ());
+    let _ = __moves_34.with(|_| ());
+    let _ = __copy_assigns_35.with(|_| ());
+    let _ = __move_assigns_36.with(|_| ());
+    let _ = __copies_42.with(|_| ());
+    let _ = __moves_43.with(|_| ());
+    let _ = __copy_assigns_44.with(|_| ());
+    let _ = __move_assigns_45.with(|_| ());
+    let _ = __copies_48.with(|_| ());
+    let _ = __moves_49.with(|_| ());
+    let _ = __copy_assigns_50.with(|_| ());
+    let _ = __move_assigns_51.with(|_| ());
+    let _ = __copies_53.with(|_| ());
+    let _ = __moves_54.with(|_| ());
+    let _ = __copy_assigns_55.with(|_| ());
+    let _ = __move_assigns_56.with(|_| ());
+    let _ = __copies_59.with(|_| ());
+    let _ = __moves_60.with(|_| ());
+    let _ = __copy_assigns_61.with(|_| ());
+    let _ = __move_assigns_62.with(|_| ());
+    let _ = variant_size_v_64.with(|_| ());
+    let _ = variant_size_v_65.with(|_| ());
+    let _ = __cpp2rust_count_66.with(|_| ());
+    let _ = __cpp2rust_count_67.with(|_| ());
+    let _ = log_100.with(|_| ());
 }

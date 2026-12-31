@@ -837,6 +837,12 @@ impl<T> Ptr<T> {
         {
             return ptr;
         }
+        if alloc.holds_objects() {
+            let (value, offset) = alloc.clone().in_value(byte_offset);
+            if let Some(ptr) = escape::part::<Self>(&value, offset) {
+                return ptr;
+            }
+        }
         Self::view(alloc, byte_offset, T::byte_size())
     }
 
@@ -1747,7 +1753,12 @@ impl<T: ByteRepr> Ptr<T> {
             _ => {
                 let (alloc, offset) = self.position();
                 let (value, offset) = alloc.in_value(offset);
-                escape::address_of(value, offset)
+                let is_part = value.holds_objects() && offset < value.total_byte_len();
+                let address = escape::address_of(value, offset);
+                if is_part && !matches!(self.kind, PtrKind::Reinterpreted(_)) {
+                    escape::keep_part(address, self.clone());
+                }
+                address
             }
         }
     }

@@ -30,6 +30,27 @@ public:
   queue() : c() {}
   explicit queue(const Container &container) : c(container) {}
   explicit queue(Container &&container) : c(std::move(container)) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  explicit queue(const Alloc &allocator) : c(allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  queue(const Container &container, const Alloc &allocator)
+      : c(container, allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  queue(Container &&container, const Alloc &allocator)
+      : c(std::move(container), allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  queue(const queue &other, const Alloc &allocator) : c(other.c, allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  queue(queue &&other, const Alloc &allocator)
+      : c(std::move(other.c), allocator) {}
+#if __cplusplus >= 202302L
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  queue(It first, It last) : c(first, last) {}
+  template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+            __cpp2rust_enable_uses<Container, Alloc> = 0>
+  queue(It first, It last, const Alloc &allocator)
+      : c(first, last, allocator) {}
+#endif
 
   bool empty() const { return c.empty(); }
   size_type size() const { return c.size(); }
@@ -50,6 +71,24 @@ public:
 protected:
   Container c;
 };
+
+#if __cplusplus >= 202302L
+template <class It, __cpp2rust_enable_iterator<It> = 0>
+queue(It, It) -> queue<typename iterator_traits<It>::value_type>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireAllocator<Alloc>>
+queue(It, It, Alloc)
+    -> queue<typename iterator_traits<It>::value_type,
+             deque<typename iterator_traits<It>::value_type, Alloc>>;
+#endif
+#if __cpp_deduction_guides >= 201606
+template <class Container, class Alloc,
+          __cpp2rust_enable_uses<Container, Alloc> = 0>
+queue(Container, Alloc) -> queue<typename Container::value_type, Container>;
+#endif
+template <class T, class Container, class Alloc>
+struct uses_allocator<queue<T, Container>, Alloc>
+    : uses_allocator<Container, Alloc>::type {};
 
 template <class T, class C>
 bool operator==(const queue<T, C> &a, const queue<T, C> &b) {
@@ -100,6 +139,44 @@ public:
     std::make_heap(c.begin(), c.end(), comp);
   }
 
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  explicit priority_queue(const Alloc &allocator) : c(allocator), comp() {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  priority_queue(const Compare &compare, const Alloc &allocator)
+      : c(allocator), comp(compare) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  priority_queue(const Compare &compare, const Container &container,
+                 const Alloc &allocator)
+      : c(container, allocator), comp(compare) {
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  priority_queue(const Compare &compare, Container &&container,
+                 const Alloc &allocator)
+      : c(std::move(container), allocator), comp(compare) {
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  priority_queue(const priority_queue &other, const Alloc &allocator)
+      : c(other.c, allocator), comp(other.comp) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  priority_queue(priority_queue &&other, const Alloc &allocator)
+      : c(std::move(other.c), allocator), comp(std::move(other.comp)) {}
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  priority_queue(It first, It last, const Compare &compare,
+                 const Container &container)
+      : c(container), comp(compare) {
+    c.insert(c.end(), first, last);
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  priority_queue(It first, It last, const Compare &compare,
+                 Container &&container)
+      : c(std::move(container)), comp(compare) {
+    c.insert(c.end(), first, last);
+    std::make_heap(c.begin(), c.end(), comp);
+  }
+
   bool empty() const { return c.empty(); }
   size_type size() const { return c.size(); }
   const_reference top() const { return c.front(); }
@@ -134,6 +211,10 @@ template <class Compare, class Container>
 priority_queue(Compare, Container)
     -> priority_queue<typename Container::value_type, Container, Compare>;
 #endif
+
+template <class T, class Container, class Compare, class Alloc>
+struct uses_allocator<priority_queue<T, Container, Compare>, Alloc>
+    : uses_allocator<Container, Alloc>::type {};
 
 template <class T, class C, class P>
 void swap(priority_queue<T, C, P> &a, priority_queue<T, C, P> &b) {

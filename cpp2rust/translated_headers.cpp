@@ -21,6 +21,7 @@ constexpr llvm::StringLiteral kHeaders[] = {
     "bits/ranges_cmp.h",
     "bits/ranges_uninitialized.h",
     "bits/ranges_util.h",
+    "bits/uses_allocator_args.h",
 };
 // The part of a header from lines to another one, which is translated. Both
 // lines are in namespace std.
@@ -44,6 +45,12 @@ constexpr Part kParts[] = {
     {"bits/stl_construct.h",
      "  template<typename _Tp, typename... _Args>\n    constexpr auto",
      "#endif // C++20"},
+    {"bits/stl_pair.h", "  struct piecewise_construct_t {",
+     "  /// @cond undocumented"},
+    {"utility", "#ifdef __cpp_lib_integer_comparison_functions // C++ >= 20",
+     "#endif // __cpp_lib_integer_comparison_functions"},
+    {"bits/uses_allocator.h", "  struct allocator_arg_t {",
+     "  template<typename _Tp, typename _Alloc, typename = __void_t<>>"},
     {"compare", "  struct compare_three_way\n", "  /// @cond undocumented"},
     {"concepts",
      "  namespace ranges\n  {\n    /// @cond undocumented\n    namespace "

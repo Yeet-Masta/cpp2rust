@@ -8,11 +8,25 @@
 // Not a system header, even if one includes it.
 # 10 "bits/cpp2rust_basic_string.h"
 namespace std {
+#ifdef __CPP2RUST_PMR
+namespace pmr {
+template <class> class polymorphic_allocator;
+}
+// The allocator is a dependent type as it may still be incomplete.
+template <class C, class> struct __cpp2rust_polymorphic {
+  typedef pmr::polymorphic_allocator<C> type;
+};
+template <class T>
+class basic_string<__CPP2RUST_CHAR, T,
+                   pmr::polymorphic_allocator<__CPP2RUST_CHAR>> {
+  typedef typename __cpp2rust_polymorphic<__CPP2RUST_CHAR, T>::type A;
+#else
 template <class T, class A>
 #ifdef __CPP2RUST_REQUIRES
 __CPP2RUST_REQUIRES
 #endif
     class basic_string<__CPP2RUST_CHAR, T, A> {
+#endif
   typedef __CPP2RUST_CHAR C;
 
 #if __cplusplus >= 201703L
@@ -42,74 +56,89 @@ public:
 
   // [string.cons]
   _GLIBCXX20_CONSTEXPR basic_string() noexcept
-      : data_(nullptr), size_(0), capacity_(0), empty_() {}
-  _GLIBCXX20_CONSTEXPR explicit basic_string(const A &) noexcept
-      : basic_string() {}
+      : data_(nullptr), size_(0), capacity_(0), empty_(), allocator_() {}
+  _GLIBCXX20_CONSTEXPR explicit basic_string(const A &allocator) noexcept
+      : data_(nullptr), size_(0), capacity_(0), empty_(),
+        allocator_(allocator) {}
   _GLIBCXX20_CONSTEXPR basic_string(const basic_string &other)
-      : basic_string() {
+      : basic_string(std::__cpp2rust_copied(other.allocator_)) {
     append(other.data(), other.size_);
   }
   _GLIBCXX20_CONSTEXPR basic_string(basic_string &&other) noexcept
       : data_(other.data_), size_(other.size_), capacity_(other.capacity_),
-        empty_() {
+        empty_(), allocator_(other.allocator_) {
     other.__release();
   }
-  _GLIBCXX20_CONSTEXPR basic_string(const basic_string &other, const A &)
-      : basic_string(other) {}
-  _GLIBCXX20_CONSTEXPR basic_string(basic_string &&other, const A &)
-      : basic_string(std::move(other)) {}
+  _GLIBCXX20_CONSTEXPR basic_string(const basic_string &other,
+                                    const A &allocator)
+      : basic_string(allocator) {
+    append(other.data(), other.size_);
+  }
+  _GLIBCXX20_CONSTEXPR basic_string(basic_string &&other, const A &allocator)
+      : basic_string(allocator) {
+    __take(other);
+  }
   _GLIBCXX20_CONSTEXPR basic_string(const basic_string &other, size_type pos,
-                                    const A & = A())
-      : basic_string() {
+                                    const A &allocator = A())
+      : basic_string(allocator) {
     append(other, pos, npos);
   }
   _GLIBCXX20_CONSTEXPR basic_string(const basic_string &other, size_type pos,
-                                    size_type n, const A & = A())
-      : basic_string() {
+                                    size_type n, const A &allocator = A())
+      : basic_string(allocator) {
     append(other, pos, n);
   }
   _GLIBCXX20_CONSTEXPR basic_string(const C *chars, size_type n,
-                                    const A & = A())
-      : basic_string() {
+                                    const A &allocator = A())
+      : basic_string(allocator) {
     append(chars, n);
   }
-  _GLIBCXX20_CONSTEXPR basic_string(const C *chars, const A & = A())
-      : basic_string() {
+  _GLIBCXX20_CONSTEXPR basic_string(const C *chars, const A &allocator = A())
+      : basic_string(allocator) {
     append(chars, __length(chars));
   }
 #if __cplusplus >= 202302L
   basic_string(nullptr_t) = delete;
 #endif
-  _GLIBCXX20_CONSTEXPR basic_string(size_type n, C c, const A & = A())
-      : basic_string() {
+  _GLIBCXX20_CONSTEXPR basic_string(size_type n, C c, const A &allocator = A())
+      : basic_string(allocator) {
     append(n, c);
   }
   template <class It, class = _RequireInputIter<It>>
-  _GLIBCXX20_CONSTEXPR basic_string(It first, It last, const A & = A())
-      : basic_string() {
+  _GLIBCXX20_CONSTEXPR basic_string(It first, It last, const A &allocator = A())
+      : basic_string(allocator) {
     append(first, last);
   }
-  _GLIBCXX20_CONSTEXPR basic_string(initializer_list<C> list, const A & = A())
-      : basic_string() {
+  _GLIBCXX20_CONSTEXPR basic_string(initializer_list<C> list,
+                                    const A &allocator = A())
+      : basic_string(allocator) {
     append(list.begin(), list.size());
   }
 #if __cplusplus >= 201703L
   template <class V, class = __if_view<V, void>>
-  _GLIBCXX20_CONSTEXPR explicit basic_string(const V &chars, const A & = A())
-      : basic_string() {
+  _GLIBCXX20_CONSTEXPR explicit basic_string(const V &chars,
+                                             const A &allocator = A())
+      : basic_string(allocator) {
     append(chars);
   }
   template <class V, class = __if_view<V, void>>
   _GLIBCXX20_CONSTEXPR basic_string(const V &chars, size_type pos, size_type n,
-                                    const A & = A())
-      : basic_string() {
+                                    const A &allocator = A())
+      : basic_string(allocator) {
     append(chars, pos, n);
   }
 #endif
 
-  _GLIBCXX20_CONSTEXPR ~basic_string() { delete[] data_; }
+  _GLIBCXX20_CONSTEXPR ~basic_string() { __deallocate(data_, capacity_); }
 
   _GLIBCXX20_CONSTEXPR basic_string &operator=(const basic_string &other) {
+    if (this != &other) {
+      if (std::__cpp2rust_replaces_allocator(allocator_, other.allocator_)) {
+        __deallocate(data_, capacity_);
+        __release();
+      }
+      std::__cpp2rust_copy_allocator(allocator_, other.allocator_);
+    }
     return assign(other);
   }
   _GLIBCXX20_CONSTEXPR basic_string &operator=(basic_string &&other) noexcept {
@@ -234,9 +263,10 @@ public:
   _GLIBCXX20_CONSTEXPR basic_string &append(const C *chars, size_type n) {
     if (n > capacity_ - size_) {
       // The characters may be those of this string.
+      size_type old_capacity = capacity_;
       C *old = __grow(size_ + n);
       __copy(data_ + size_, chars, n);
-      delete[] old;
+      __deallocate(old, old_capacity);
     } else {
       __copy(data_ + size_, chars, n);
     }
@@ -258,7 +288,7 @@ public:
   }
   _GLIBCXX20_CONSTEXPR basic_string &append(size_type n, C c) {
     if (n > capacity_ - size_) {
-      delete[] __grow(size_ + n);
+      __reallocate(__next_capacity(size_ + n));
     }
     for (size_type i = 0; i < n; ++i) {
       data_[size_ + i] = c;
@@ -325,11 +355,15 @@ public:
   }
   _GLIBCXX20_CONSTEXPR basic_string &assign(basic_string &&other) noexcept {
     if (this != &other) {
-      delete[] data_;
-      data_ = other.data_;
-      size_ = other.size_;
-      capacity_ = other.capacity_;
-      other.__release();
+      if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
+        __deallocate(data_, capacity_);
+        __release();
+        std::__cpp2rust_move_allocator(allocator_, other.allocator_);
+        __take(other);
+      } else {
+        assign(other.data(), other.size_);
+        other.clear();
+      }
     }
     return *this;
   }
@@ -463,13 +497,13 @@ public:
     }
     // The characters may be those of this string.
     size_type size = size_ - n + chars_n;
-    C *replaced =
-        new C[(size > capacity_ ? __next_capacity(size) : capacity_) + 1]();
+    size_type capacity = size > capacity_ ? __next_capacity(size) : capacity_;
+    C *replaced = __allocate(capacity);
     __copy(replaced, data(), pos);
     __copy(replaced + pos, chars, chars_n);
     __copy(replaced + pos + chars_n, data() + pos + n, size_ - pos - n);
-    capacity_ = size > capacity_ ? __next_capacity(size) : capacity_;
-    delete[] data_;
+    __deallocate(data_, capacity_);
+    capacity_ = capacity;
     data_ = replaced;
     __set_size(size);
     return *this;
@@ -565,7 +599,7 @@ public:
 #if __cplusplus >= 201703L
   _GLIBCXX20_CONSTEXPR C *data() noexcept { return __data(); }
 #endif
-  _GLIBCXX20_CONSTEXPR A get_allocator() const noexcept { return A(); }
+  _GLIBCXX20_CONSTEXPR A get_allocator() const noexcept { return allocator_; }
 
   _GLIBCXX20_CONSTEXPR size_type find(const C *chars, size_type pos,
                                       size_type n) const noexcept {
@@ -817,6 +851,31 @@ public:
 #endif
 
   // [string.special]
+#if defined __CPP2RUST_REQUIRES || defined __CPP2RUST_PMR
+  // The streams have rules for std::string.
+  friend basic_ostream<C, T> &operator<<(basic_ostream<C, T> &os,
+                                         const basic_string &s) {
+    return os << basic_string_view<C, T>(s);
+  }
+  friend basic_istream<C, T> &operator>>(basic_istream<C, T> &is,
+                                         basic_string &s) {
+    basic_string<C, T> read;
+    is >> read;
+    s.assign(read.data(), read.size());
+    return is;
+  }
+  friend basic_istream<C, T> &getline(basic_istream<C, T> &is, basic_string &s,
+                                      C delimiter) {
+    basic_string<C, T> read;
+    getline(is, read, delimiter);
+    s.assign(read.data(), read.size());
+    return is;
+  }
+  friend basic_istream<C, T> &getline(basic_istream<C, T> &is,
+                                      basic_string &s) {
+    return getline(is, s, C('\n'));
+  }
+#endif
   friend _GLIBCXX20_CONSTEXPR void swap(basic_string &a,
                                         basic_string &b) noexcept {
     a.swap(b);
@@ -880,6 +939,38 @@ private:
     size_ = 0;
     capacity_ = 0;
   }
+  // An array for n characters and a zero.
+  _GLIBCXX20_CONSTEXPR C *__allocate(size_type n) {
+    if constexpr (__cpp2rust_is_std_allocator<A>::value) {
+      return new C[n + 1]();
+    } else {
+      C *allocated = allocator_traits<A>::allocate(allocator_, n + 1);
+      for (size_type i = 0; i <= n; ++i) {
+        allocator_traits<A>::construct(allocator_, allocated + i);
+      }
+      return allocated;
+    }
+  }
+  _GLIBCXX20_CONSTEXPR void __deallocate(C *allocated, size_type n) {
+    if constexpr (__cpp2rust_is_std_allocator<A>::value) {
+      delete[] allocated;
+    } else if (allocated != nullptr) {
+      allocator_traits<A>::deallocate(allocator_, allocated, n + 1);
+    }
+  }
+  // Takes the characters of a string whose allocator may be another. This one
+  // has allocated none.
+  _GLIBCXX20_CONSTEXPR void __take(basic_string &other) {
+    if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
+      data_ = other.data_;
+      size_ = other.size_;
+      capacity_ = other.capacity_;
+      other.__release();
+    } else {
+      append(other.data(), other.size_);
+      other.clear();
+    }
+  }
   _GLIBCXX20_CONSTEXPR size_type __next_capacity(size_type n) const {
     if (n > max_size()) {
       __throw_length_error("basic_string::_M_create");
@@ -889,7 +980,7 @@ private:
   // Returns the previous array.
   _GLIBCXX20_CONSTEXPR C *__grow(size_type n) {
     size_type capacity = __next_capacity(n);
-    C *grown = new C[capacity + 1]();
+    C *grown = __allocate(capacity);
     __copy(grown, data_, size_);
     capacity_ = capacity;
     C *old = data_;
@@ -897,9 +988,9 @@ private:
     return old;
   }
   _GLIBCXX20_CONSTEXPR void __reallocate(size_type n) {
-    C *moved = new C[n + 1]();
+    C *moved = __allocate(n);
     __copy(moved, data_, size_);
-    delete[] data_;
+    __deallocate(data_, capacity_);
     data_ = moved;
     capacity_ = n;
   }
@@ -944,5 +1035,6 @@ private:
   size_type capacity_;
   // The characters of a string that has allocated none.
   C empty_;
+  A allocator_;
 };
 } // namespace std

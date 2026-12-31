@@ -141,35 +141,53 @@ public:
   typedef std::reverse_iterator<iterator> reverse_iterator;
   typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
 
-  deque() : slots_(nullptr), capacity_(0), first_(0), size_(0) {}
-  explicit deque(size_type count)
-      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+  deque() : slots_(nullptr), capacity_(0), first_(0), size_(0), allocator_() {}
+  explicit deque(const Alloc &allocator)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {}
+  explicit deque(size_type count, const Alloc &allocator = Alloc())
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
     resize(count);
   }
-  deque(size_type count, const T &value)
-      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+  deque(size_type count, const T &value, const Alloc &allocator = Alloc())
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
     resize(count, value);
   }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
-  deque(It first, It last)
-      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+  deque(It first, It last, const Alloc &allocator = Alloc())
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
     __append(first, last);
   }
-  deque(initializer_list<T> values)
-      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+  deque(initializer_list<T> values, const Alloc &allocator = Alloc())
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
     __append(values.begin(), values.end());
   }
   deque(const deque &other)
-      : slots_(nullptr), capacity_(0), first_(0), size_(0) {
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(std::__cpp2rust_copied(other.allocator_)) {
+    __append(other.begin(), other.end());
+  }
+  deque(const deque &other, const __type_identity_t<Alloc> &allocator)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
     __append(other.begin(), other.end());
   }
   deque(deque &&other)
       : slots_(other.slots_), capacity_(other.capacity_), first_(other.first_),
-        size_(other.size_) {
+        size_(other.size_), allocator_(other.allocator_) {
     other.slots_ = nullptr;
     other.capacity_ = 0;
     other.first_ = 0;
     other.size_ = 0;
+  }
+  deque(deque &&other, const __type_identity_t<Alloc> &allocator)
+      : slots_(nullptr), capacity_(0), first_(0), size_(0),
+        allocator_(allocator) {
+    __take(other);
   }
   ~deque() {
     clear();
@@ -178,6 +196,10 @@ public:
 
   deque &operator=(const deque &other) {
     if (this != &other) {
+      if (std::__cpp2rust_replaces_allocator(allocator_, other.allocator_)) {
+        clear();
+      }
+      std::__cpp2rust_copy_allocator(allocator_, other.allocator_);
       assign(other.begin(), other.end());
     }
     return *this;
@@ -185,7 +207,12 @@ public:
   deque &operator=(deque &&other) {
     if (this != &other) {
       clear();
-      swap(other);
+      if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
+        std::__cpp2rust_move_allocator(allocator_, other.allocator_);
+        __swap(other);
+      } else {
+        __take(other);
+      }
     }
     return *this;
   }
@@ -215,7 +242,7 @@ public:
   void assign(initializer_list<T> values) {
     assign(values.begin(), values.end());
   }
-  allocator_type get_allocator() const noexcept { return allocator_type(); }
+  allocator_type get_allocator() const noexcept { return allocator_; }
 
   iterator begin() noexcept { return __iterator(0); }
   const_iterator begin() const noexcept { return __const_iterator(0); }
@@ -282,24 +309,24 @@ public:
   T &back() { return (*this)[size_ - 1]; }
   const T &back() const { return (*this)[size_ - 1]; }
 
-  void push_back(const T &value) { __link_back(new T(value)); }
-  void push_back(T &&value) { __link_back(new T(std::move(value))); }
+  void push_back(const T &value) { __link_back(__new(value)); }
+  void push_back(T &&value) { __link_back(__new(std::move(value))); }
   template <class... Args> T &emplace_back(Args &&...args) {
-    __link_back(new T(std::forward<Args>(args)...));
+    __link_back(__new(std::forward<Args>(args)...));
     return back();
   }
-  void push_front(const T &value) { __link_front(new T(value)); }
-  void push_front(T &&value) { __link_front(new T(std::move(value))); }
+  void push_front(const T &value) { __link_front(__new(value)); }
+  void push_front(T &&value) { __link_front(__new(std::move(value))); }
   template <class... Args> T &emplace_front(Args &&...args) {
-    __link_front(new T(std::forward<Args>(args)...));
+    __link_front(__new(std::forward<Args>(args)...));
     return front();
   }
   void pop_back() {
     --size_;
-    delete slots_[(first_ + size_) & (capacity_ - 1)];
+    __delete(slots_[(first_ + size_) & (capacity_ - 1)]);
   }
   void pop_front() {
-    delete slots_[first_ & (capacity_ - 1)];
+    __delete(slots_[first_ & (capacity_ - 1)]);
     ++first_;
     --size_;
   }
@@ -307,17 +334,17 @@ public:
   template <class... Args>
   iterator emplace(const_iterator position, Args &&...args) {
     size_type index = __index(position);
-    __link(index, new T(std::forward<Args>(args)...));
+    __link(index, __new(std::forward<Args>(args)...));
     return __iterator(index);
   }
   iterator insert(const_iterator position, const T &value) {
     size_type index = __index(position);
-    __link(index, new T(value));
+    __link(index, __new(value));
     return __iterator(index);
   }
   iterator insert(const_iterator position, T &&value) {
     size_type index = __index(position);
-    __link(index, new T(std::move(value)));
+    __link(index, __new(std::move(value)));
     return __iterator(index);
   }
   iterator insert(const_iterator position, size_type count, const T &value) {
@@ -372,13 +399,34 @@ public:
     }
   }
   void swap(deque &other) noexcept {
+    __swap(other);
+    std::__cpp2rust_swap_allocators(allocator_, other.allocator_);
+  }
+
+private:
+  template <class... Args> T *__new(Args &&...args) {
+    return std::__cpp2rust_new_element<T>(allocator_,
+                                          std::forward<Args>(args)...);
+  }
+  void __delete(T *value) { std::__cpp2rust_delete(allocator_, value); }
+  void __swap(deque &other) noexcept {
     std::swap(slots_, other.slots_);
     std::swap(capacity_, other.capacity_);
     std::swap(first_, other.first_);
     std::swap(size_, other.size_);
   }
-
-private:
+  // Moves the elements of a deque whose allocator may be another.
+  void __take(deque &other) {
+    if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
+      __swap(other);
+    } else {
+      for (iterator position = other.begin(); position != other.end();
+           ++position) {
+        push_back(std::move(*position));
+      }
+      other.clear();
+    }
+  }
   iterator __iterator(size_type index) const {
     return iterator(slots_, capacity_ - 1, first_ + index);
   }
@@ -449,11 +497,14 @@ private:
   // The position of the first element.
   size_type first_;
   size_type size_;
+  Alloc allocator_;
 };
 
 #if __cpp_deduction_guides >= 201606
 template <class It, __cpp2rust_enable_iterator<It> = 0>
 deque(It, It) -> deque<typename iterator_traits<It>::value_type>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0>
+deque(It, It, Alloc) -> deque<typename iterator_traits<It>::value_type, Alloc>;
 #endif
 
 __CPP2RUST_COMPARE(deque, __CPP2RUST_LIST(class T, class A),
@@ -493,6 +544,13 @@ size_t erase(deque<T, A> &container, const U &value) {
   }
   return old_size - kept;
 }
+
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class T> using deque = std::deque<T, polymorphic_allocator<T>>;
+} // namespace pmr
+#endif
 } // namespace std
 
 #endif

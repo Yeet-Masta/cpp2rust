@@ -186,3 +186,19 @@ fn f47(a0: Ptr<i32>, a1: Ptr<i32>) -> Ptr<i32> {
 fn f48(a0: Ptr<i32>, a1: Ptr<i32>) -> Ptr<i32> {
     libcc2rs::c_wcspbrk(a0, a1)
 }
+
+fn f49(a0: u32, a1: i32) -> i32 {
+    libcc2rs::c_decode_character(a0, a1)
+}
+
+fn f50(a0: i32) -> i64 {
+    libcc2rs::c_encode_character(a0)
+}
+
+fn f52(a0: Ptr<CFile>) -> u32 {
+    libcc2rs::c_fgetwc(a0)
+}
+
+fn f53(a0: u32, a1: Ptr<CFile>) -> u32 {
+    libcc2rs::c_ungetwc(a0, a1)
+}

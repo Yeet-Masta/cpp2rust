@@ -24,48 +24,52 @@ public:
 
   constexpr T real() const { return re_; }
   constexpr T imag() const { return im_; }
-  constexpr void real(T re) { re_ = re; }
-  constexpr void imag(T im) { im_ = im; }
+  _GLIBCXX20_CONSTEXPR void real(T re) { re_ = re; }
+  _GLIBCXX20_CONSTEXPR void imag(T im) { im_ = im; }
 
-  constexpr complex &operator=(const T &value) {
+  _GLIBCXX20_CONSTEXPR complex &operator=(const T &value) {
     re_ = value;
     im_ = T();
     return *this;
   }
-  constexpr complex &operator+=(const T &value) {
+  _GLIBCXX20_CONSTEXPR complex &operator+=(const T &value) {
     re_ += value;
     return *this;
   }
-  constexpr complex &operator-=(const T &value) {
+  _GLIBCXX20_CONSTEXPR complex &operator-=(const T &value) {
     re_ -= value;
     return *this;
   }
-  constexpr complex &operator*=(const T &value) {
+  _GLIBCXX20_CONSTEXPR complex &operator*=(const T &value) {
     re_ *= value;
     im_ *= value;
     return *this;
   }
-  constexpr complex &operator/=(const T &value) {
+  _GLIBCXX20_CONSTEXPR complex &operator/=(const T &value) {
     re_ /= value;
     im_ /= value;
     return *this;
   }
-  template <class U> constexpr complex &operator=(const complex<U> &other) {
+  template <class U>
+  _GLIBCXX20_CONSTEXPR complex &operator=(const complex<U> &other) {
     re_ = static_cast<T>(other.real());
     im_ = static_cast<T>(other.imag());
     return *this;
   }
-  template <class U> constexpr complex &operator+=(const complex<U> &other) {
+  template <class U>
+  _GLIBCXX20_CONSTEXPR complex &operator+=(const complex<U> &other) {
     re_ += static_cast<T>(other.real());
     im_ += static_cast<T>(other.imag());
     return *this;
   }
-  template <class U> constexpr complex &operator-=(const complex<U> &other) {
+  template <class U>
+  _GLIBCXX20_CONSTEXPR complex &operator-=(const complex<U> &other) {
     re_ -= static_cast<T>(other.real());
     im_ -= static_cast<T>(other.imag());
     return *this;
   }
-  template <class U> constexpr complex &operator*=(const complex<U> &other) {
+  template <class U>
+  _GLIBCXX20_CONSTEXPR complex &operator*=(const complex<U> &other) {
     const T c = static_cast<T>(other.real());
     const T d = static_cast<T>(other.imag());
     const T re = re_ * c - im_ * d;
@@ -74,7 +78,8 @@ public:
     return *this;
   }
   // Scaled by the exponent of the divisor, like __divdc3.
-  template <class U> constexpr complex &operator/=(const complex<U> &other) {
+  template <class U>
+  _GLIBCXX20_CONSTEXPR complex &operator/=(const complex<U> &other) {
     T c = static_cast<T>(other.real());
     T d = static_cast<T>(other.imag());
     int scale = 0;
@@ -96,80 +101,86 @@ private:
   T im_;
 };
 
-template <class T> constexpr complex<T> operator+(const complex<T> &a) {
+template <class T>
+_GLIBCXX20_CONSTEXPR complex<T> operator+(const complex<T> &a) {
   return a;
 }
-template <class T> constexpr complex<T> operator-(const complex<T> &a) {
+template <class T>
+_GLIBCXX20_CONSTEXPR complex<T> operator-(const complex<T> &a) {
   return complex<T>(-a.real(), -a.imag());
 }
 template <class T>
-constexpr complex<T> operator+(const complex<T> &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator+(const complex<T> &a,
+                                          const complex<T> &b) {
   complex<T> result = a;
   result += b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator+(const complex<T> &a, const T &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator+(const complex<T> &a, const T &b) {
   complex<T> result = a;
   result += b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator+(const T &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator+(const T &a, const complex<T> &b) {
   complex<T> result(a);
   result += b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator-(const complex<T> &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator-(const complex<T> &a,
+                                          const complex<T> &b) {
   complex<T> result = a;
   result -= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator-(const complex<T> &a, const T &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator-(const complex<T> &a, const T &b) {
   complex<T> result = a;
   result -= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator-(const T &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator-(const T &a, const complex<T> &b) {
   complex<T> result(a);
   result -= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator*(const complex<T> &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator*(const complex<T> &a,
+                                          const complex<T> &b) {
   complex<T> result = a;
   result *= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator*(const complex<T> &a, const T &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator*(const complex<T> &a, const T &b) {
   complex<T> result = a;
   result *= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator*(const T &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator*(const T &a, const complex<T> &b) {
   complex<T> result(a);
   result *= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator/(const complex<T> &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator/(const complex<T> &a,
+                                          const complex<T> &b) {
   complex<T> result = a;
   result /= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator/(const complex<T> &a, const T &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator/(const complex<T> &a, const T &b) {
   complex<T> result = a;
   result /= b;
   return result;
 }
 template <class T>
-constexpr complex<T> operator/(const T &a, const complex<T> &b) {
+_GLIBCXX20_CONSTEXPR complex<T> operator/(const T &a, const complex<T> &b) {
   complex<T> result(a);
   result /= b;
   return result;
@@ -302,6 +313,8 @@ template <class T> complex<T> pow(const T &x, const complex<T> &y) {
 }
 
 #if __cplusplus >= 201402L
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wuser-defined-literals"
 inline namespace literals {
 inline namespace complex_literals {
 constexpr complex<float> operator""if(long double value) {
@@ -324,6 +337,7 @@ constexpr complex<long double> operator""il(unsigned long long value) {
 }
 } // namespace complex_literals
 } // namespace literals
+#pragma GCC diagnostic pop
 #endif
 } // namespace std
 #endif

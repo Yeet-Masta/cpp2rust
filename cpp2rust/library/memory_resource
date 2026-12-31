@@ -1,0 +1,325 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [mem.res]
+#ifndef CPP2RUST_LIBRARY_MEMORY_RESOURCE
+#define CPP2RUST_LIBRARY_MEMORY_RESOURCE
+
+#if __cplusplus >= 201703L
+#define __glibcxx_want_polymorphic_allocator
+#define __glibcxx_want_memory_resource
+#include <bits/memory_resource.h>
+#include <cstdint>
+#include <mutex>
+
+// Not a system header, even if one includes it.
+# 18 "memory_resource"
+namespace std {
+namespace pmr {
+// [mem.res.monotonic.buffer]
+class monotonic_buffer_resource : public memory_resource {
+  // The memory from the upstream resource.
+  struct Block {
+    Block *next;
+    void *memory;
+    size_t size;
+    size_t alignment;
+  };
+
+public:
+  explicit monotonic_buffer_resource(memory_resource *upstream) noexcept
+      : monotonic_buffer_resource(nullptr, 0, upstream) {}
+  monotonic_buffer_resource(size_t initial_size,
+                            memory_resource *upstream) noexcept
+      : buffer_(nullptr), buffer_size_(0), position_(nullptr), available_(0),
+        next_size_(initial_size == 0 ? 1 : initial_size),
+        initial_size_(next_size_), blocks_(nullptr), upstream_(upstream) {}
+  monotonic_buffer_resource(void *buffer, size_t size,
+                            memory_resource *upstream) noexcept
+      : buffer_(buffer), buffer_size_(size), position_(buffer),
+        available_(size), next_size_(size == 0 ? 128 : size + size / 2),
+        initial_size_(next_size_), blocks_(nullptr), upstream_(upstream) {}
+  monotonic_buffer_resource() noexcept
+      : monotonic_buffer_resource(get_default_resource()) {}
+  explicit monotonic_buffer_resource(size_t initial_size) noexcept
+      : monotonic_buffer_resource(initial_size, get_default_resource()) {}
+  monotonic_buffer_resource(void *buffer, size_t size) noexcept
+      : monotonic_buffer_resource(buffer, size, get_default_resource()) {}
+  monotonic_buffer_resource(const monotonic_buffer_resource &) = delete;
+  ~monotonic_buffer_resource() override { release(); }
+  monotonic_buffer_resource &
+  operator=(const monotonic_buffer_resource &) = delete;
+
+  void release() {
+    while (blocks_ != nullptr) {
+      Block *next = blocks_->next;
+      upstream_->deallocate(blocks_->memory, blocks_->size, blocks_->alignment);
+      delete blocks_;
+      blocks_ = next;
+    }
+    position_ = buffer_;
+    available_ = buffer_size_;
+    next_size_ = initial_size_;
+  }
+  memory_resource *upstream_resource() const { return upstream_; }
+
+protected:
+  void *do_allocate(size_t bytes, size_t alignment) override {
+    if (bytes == 0) {
+      bytes = 1;
+    }
+    size_t padding = __padding(alignment);
+    if (position_ == nullptr || padding + bytes > available_) {
+      size_t size = bytes > next_size_ ? bytes : next_size_;
+      size_t block_alignment =
+          alignment > alignof(max_align_t) ? alignment : alignof(max_align_t);
+      size = (size + block_alignment - 1) / block_alignment * block_alignment;
+      void *memory = upstream_->allocate(size, block_alignment);
+      blocks_ = new Block{blocks_, memory, size, block_alignment};
+      position_ = memory;
+      available_ = size;
+      next_size_ = size + size / 2;
+      padding = 0;
+    }
+    void *allocated = static_cast<unsigned char *>(position_) + padding;
+    position_ = static_cast<unsigned char *>(allocated) + bytes;
+    available_ -= padding + bytes;
+    return allocated;
+  }
+  void do_deallocate(void *, size_t, size_t) override {}
+  bool do_is_equal(const memory_resource &other) const noexcept override {
+    return this == &other;
+  }
+
+private:
+  size_t __padding(size_t alignment) const {
+    size_t over = reinterpret_cast<uintptr_t>(position_) % alignment;
+    return over == 0 ? 0 : alignment - over;
+  }
+
+  void *buffer_;
+  size_t buffer_size_;
+  void *position_;
+  size_t available_;
+  size_t next_size_;
+  size_t initial_size_;
+  Block *blocks_;
+  memory_resource *upstream_;
+};
+
+// [mem.res.pool]
+struct pool_options {
+  size_t max_blocks_per_chunk = 0;
+  size_t largest_required_pool_block = 0;
+};
+
+class unsynchronized_pool_resource : public memory_resource {
+  // The memory from the upstream resource, for the blocks of a pool, or for one
+  // that is larger than those.
+  struct Chunk {
+    Chunk *next;
+    void *memory;
+    size_t size;
+    size_t alignment;
+  };
+  // A block that was deallocated.
+  struct Free {
+    Free *next;
+    void *memory;
+  };
+  // Those of 8, 16, 32... bytes.
+  static const size_t __max_pools = 20;
+  struct Pool {
+    Chunk *chunks;
+    Free *free;
+    unsigned char *position;
+    size_t left;
+    size_t next_count;
+  };
+
+public:
+  unsynchronized_pool_resource(const pool_options &options,
+                               memory_resource *upstream)
+      : options_(options), upstream_(upstream), large_(nullptr) {
+    size_t largest = options.largest_required_pool_block;
+    if (largest == 0) {
+      largest = 4096;
+    }
+    pool_count_ = 1;
+    while (pool_count_ < __max_pools &&
+           __block_size(pool_count_ - 1) < largest) {
+      ++pool_count_;
+    }
+    options_.largest_required_pool_block = __block_size(pool_count_ - 1);
+    if (options_.max_blocks_per_chunk == 0 ||
+        options_.max_blocks_per_chunk > 1024) {
+      options_.max_blocks_per_chunk = 1024;
+    }
+    for (size_t i = 0; i < __max_pools; ++i) {
+      __clear(pools_[i]);
+    }
+  }
+  unsynchronized_pool_resource()
+      : unsynchronized_pool_resource(pool_options(), get_default_resource()) {}
+  explicit unsynchronized_pool_resource(memory_resource *upstream)
+      : unsynchronized_pool_resource(pool_options(), upstream) {}
+  explicit unsynchronized_pool_resource(const pool_options &options)
+      : unsynchronized_pool_resource(options, get_default_resource()) {}
+  unsynchronized_pool_resource(const unsynchronized_pool_resource &) = delete;
+  ~unsynchronized_pool_resource() override { release(); }
+  unsynchronized_pool_resource &
+  operator=(const unsynchronized_pool_resource &) = delete;
+
+  void release() {
+    for (size_t i = 0; i < pool_count_; ++i) {
+      while (pools_[i].free != nullptr) {
+        Free *next = pools_[i].free->next;
+        delete pools_[i].free;
+        pools_[i].free = next;
+      }
+      __release(pools_[i].chunks);
+      __clear(pools_[i]);
+    }
+    __release(large_);
+    large_ = nullptr;
+  }
+  memory_resource *upstream_resource() const { return upstream_; }
+  pool_options options() const { return options_; }
+
+protected:
+  void *do_allocate(size_t bytes, size_t alignment) override {
+    size_t size = bytes > alignment ? bytes : alignment;
+    if (size > options_.largest_required_pool_block) {
+      void *memory = upstream_->allocate(bytes, alignment);
+      large_ = new Chunk{large_, memory, bytes, alignment};
+      return memory;
+    }
+    size_t index = __pool_of(size);
+    Pool &pool = pools_[index];
+    if (pool.free != nullptr) {
+      Free *free = pool.free;
+      void *memory = free->memory;
+      pool.free = free->next;
+      delete free;
+      return memory;
+    }
+    size_t block_size = __block_size(index);
+    if (pool.left == 0) {
+      size_t chunk_alignment =
+          block_size < alignof(max_align_t) ? alignof(max_align_t) : block_size;
+      size_t chunk_size = block_size * pool.next_count;
+      void *memory = upstream_->allocate(chunk_size, chunk_alignment);
+      pool.chunks = new Chunk{pool.chunks, memory, chunk_size, chunk_alignment};
+      pool.position = static_cast<unsigned char *>(memory);
+      pool.left = pool.next_count;
+      pool.next_count *= 2;
+      if (pool.next_count > options_.max_blocks_per_chunk) {
+        pool.next_count = options_.max_blocks_per_chunk;
+      }
+    }
+    void *memory = pool.position;
+    pool.position += block_size;
+    --pool.left;
+    return memory;
+  }
+  void do_deallocate(void *memory, size_t bytes, size_t alignment) override {
+    size_t size = bytes > alignment ? bytes : alignment;
+    if (size <= options_.largest_required_pool_block) {
+      Pool &pool = pools_[__pool_of(size)];
+      pool.free = new Free{pool.free, memory};
+      return;
+    }
+    for (Chunk **link = &large_; *link != nullptr; link = &(*link)->next) {
+      if ((*link)->memory == memory) {
+        Chunk *chunk = *link;
+        *link = chunk->next;
+        delete chunk;
+        upstream_->deallocate(memory, bytes, alignment);
+        return;
+      }
+    }
+  }
+  bool do_is_equal(const memory_resource &other) const noexcept override {
+    return this == &other;
+  }
+
+private:
+  static size_t __block_size(size_t index) { return size_t(8) << index; }
+  static size_t __pool_of(size_t size) {
+    size_t index = 0;
+    while (__block_size(index) < size) {
+      ++index;
+    }
+    return index;
+  }
+  void __clear(Pool &pool) {
+    pool.chunks = nullptr;
+    pool.free = nullptr;
+    pool.position = nullptr;
+    pool.left = 0;
+    pool.next_count =
+        options_.max_blocks_per_chunk < 16 ? options_.max_blocks_per_chunk : 16;
+  }
+  void __release(Chunk *chunk) {
+    while (chunk != nullptr) {
+      Chunk *next = chunk->next;
+      upstream_->deallocate(chunk->memory, chunk->size, chunk->alignment);
+      delete chunk;
+      chunk = next;
+    }
+  }
+
+  pool_options options_;
+  memory_resource *upstream_;
+  size_t pool_count_;
+  Pool pools_[__max_pools];
+  Chunk *large_;
+};
+
+class synchronized_pool_resource : public memory_resource {
+public:
+  synchronized_pool_resource(const pool_options &options,
+                             memory_resource *upstream)
+      : pools_(options, upstream) {}
+  synchronized_pool_resource()
+      : synchronized_pool_resource(pool_options(), get_default_resource()) {}
+  explicit synchronized_pool_resource(memory_resource *upstream)
+      : synchronized_pool_resource(pool_options(), upstream) {}
+  explicit synchronized_pool_resource(const pool_options &options)
+      : synchronized_pool_resource(options, get_default_resource()) {}
+  synchronized_pool_resource(const synchronized_pool_resource &) = delete;
+  ~synchronized_pool_resource() override {}
+  synchronized_pool_resource &
+  operator=(const synchronized_pool_resource &) = delete;
+
+  void release() {
+    lock_guard<mutex> lock(mutex_);
+    pools_.release();
+  }
+  memory_resource *upstream_resource() const {
+    return pools_.upstream_resource();
+  }
+  pool_options options() const { return pools_.options(); }
+
+protected:
+  void *do_allocate(size_t bytes, size_t alignment) override {
+    lock_guard<mutex> lock(mutex_);
+    return pools_.allocate(bytes, alignment);
+  }
+  void do_deallocate(void *memory, size_t bytes, size_t alignment) override {
+    lock_guard<mutex> lock(mutex_);
+    pools_.deallocate(memory, bytes, alignment);
+  }
+  bool do_is_equal(const memory_resource &other) const noexcept override {
+    return this == &other;
+  }
+
+private:
+  mutex mutex_;
+  unsynchronized_pool_resource pools_;
+};
+} // namespace pmr
+} // namespace std
+#endif
+#endif

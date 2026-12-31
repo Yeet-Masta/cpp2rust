@@ -11,6 +11,14 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_allocator_arg_t {
+    __empty: u8,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_type_info {
     name_: *const libc::c_char,
@@ -135,7 +143,7 @@ impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__ref
     }
 }
 impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-    pub unsafe fn constructor_5(
+    pub unsafe fn constructor_7(
         this: *mut Self,
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
     ) {
@@ -241,7 +249,7 @@ impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
         _a0: RvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_);
-        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_5(
+        std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_::constructor_7(
             &raw mut (*this).__elements,
             RvalueRef::bind(&mut (*_a0).__elements),
         );

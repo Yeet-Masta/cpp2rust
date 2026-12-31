@@ -159,6 +159,11 @@ clang::Expr *getObject(clang::ASTContext &ctx, clang::Expr *object) {
       clang::OpaqueValueExpr(object->getBeginLoc(), type, clang::VK_LValue);
 }
 
+bool IsStdAllocator(clang::QualType type) {
+  auto *record = type.getNonReferenceType()->getAsCXXRecordDecl();
+  return record && IsStdDecl(record, "allocator");
+}
+
 std::vector<clang::Expr *> getOperands(clang::ASTContext &ctx,
                                        const clang::Expr *use,
                                        unsigned arity = 0) {
@@ -203,8 +208,12 @@ std::vector<clang::Expr *> getOperands(clang::ASTContext &ctx,
             ->IgnoreParenImpCasts();
     operands.push_back(getObject(ctx, base));
   }
+  // The allocator of a std::string that is given to its constructor has no
+  // state, as that of the default argument.
   while (operands.size() > arity &&
-         llvm::isa<clang::CXXDefaultArgExpr>(operands.back())) {
+         (llvm::isa<clang::CXXDefaultArgExpr>(operands.back()) ||
+          (llvm::isa<clang::CXXConstructExpr>(expr) &&
+           IsStdAllocator(operands.back()->getType())))) {
     operands.pop_back();
   }
   for (auto &operand : operands) {

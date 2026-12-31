@@ -481,6 +481,7 @@ public:
 
   virtual bool VisitNamespaceDecl(clang::NamespaceDecl *decl);
 
+  void ConvertTopLevelDecls(clang::DeclContext *decls);
   bool VisitLinkageSpecDecl(clang::LinkageSpecDecl *decl);
 
   void ConvertDeclContext(clang::DeclContext *decl);

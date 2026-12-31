@@ -23,9 +23,36 @@ template <size_t I, class... Ts> struct __cpp2rust_tuple_elements;
 
 template <size_t I> struct __cpp2rust_tuple_elements<I> {
   constexpr __cpp2rust_tuple_elements() {}
+  template <class Alloc>
+  constexpr __cpp2rust_tuple_elements(allocator_arg_t, const Alloc &) {}
 };
 
 struct __cpp2rust_elements_tag {};
+
+// [allocator.uses.construction], for an element.
+template <class T> struct __cpp2rust_tuple_element {
+  template <class Alloc, class... Args>
+  static constexpr T make(const Alloc &allocator, Args &&...args) {
+    if constexpr (!uses_allocator<T, Alloc>::value) {
+      return T(std::forward<Args>(args)...);
+    } else if constexpr (is_constructible<T, allocator_arg_t, const Alloc &,
+                                          Args...>::value) {
+      return T(allocator_arg, allocator, std::forward<Args>(args)...);
+    } else {
+      return T(std::forward<Args>(args)..., allocator);
+    }
+  }
+};
+template <class T> struct __cpp2rust_tuple_element<T &> {
+  template <class Alloc> static constexpr T &make(const Alloc &, T &value) {
+    return value;
+  }
+};
+template <class T> struct __cpp2rust_tuple_element<T &&> {
+  template <class Alloc> static constexpr T &&make(const Alloc &, T &&value) {
+    return static_cast<T &&>(value);
+  }
+};
 
 // std::index_sequence, which C++11 does not have.
 template <size_t... Is> struct __cpp2rust_indices {};
@@ -49,6 +76,18 @@ struct __cpp2rust_tuple_elements<I, T, Ts...>
   constexpr explicit __cpp2rust_tuple_elements(__cpp2rust_elements_tag tag,
                                                U &&first, Us &&...rest)
       : Next(tag, std::forward<Us>(rest)...), element(std::forward<U>(first)) {}
+  template <class Alloc>
+  constexpr __cpp2rust_tuple_elements(allocator_arg_t tag,
+                                      const Alloc &allocator)
+      : Next(tag, allocator),
+        element(__cpp2rust_tuple_element<T>::make(allocator)) {}
+  template <class Alloc, class U, class... Us>
+  constexpr __cpp2rust_tuple_elements(allocator_arg_t tag,
+                                      const Alloc &allocator, U &&first,
+                                      Us &&...rest)
+      : Next(tag, allocator, std::forward<Us>(rest)...),
+        element(__cpp2rust_tuple_element<T>::make(allocator,
+                                                  std::forward<U>(first))) {}
 };
 
 template <size_t I, class T>
@@ -61,6 +100,16 @@ struct __cpp2rust_tuple_elements<I, T> : __cpp2rust_tuple_elements<I + 1> {
   constexpr explicit __cpp2rust_tuple_elements(__cpp2rust_elements_tag,
                                                U &&first)
       : __cpp2rust_tuple_elements<I + 1>(), element(std::forward<U>(first)) {}
+  template <class Alloc>
+  constexpr __cpp2rust_tuple_elements(allocator_arg_t, const Alloc &allocator)
+      : __cpp2rust_tuple_elements<I + 1>(),
+        element(__cpp2rust_tuple_element<T>::make(allocator)) {}
+  template <class Alloc, class U>
+  constexpr __cpp2rust_tuple_elements(allocator_arg_t, const Alloc &allocator,
+                                      U &&first)
+      : __cpp2rust_tuple_elements<I + 1>(),
+        element(__cpp2rust_tuple_element<T>::make(allocator,
+                                                  std::forward<U>(first))) {}
 };
 
 template <class... Ts> struct tuple_size<tuple<Ts...>> {
@@ -158,6 +207,44 @@ public:
       : __elements(__cpp2rust_elements_tag(), std::forward<U1>(other.first),
                    std::forward<U2>(other.second)) {}
 
+  template <class Alloc>
+  constexpr tuple(allocator_arg_t tag, const Alloc &allocator)
+      : __elements(tag, allocator) {}
+  template <class Alloc, class D = void,
+            typename enable_if<
+                __cpp2rust_all<is_void<D>, is_copy_constructible<Ts>...>::value,
+                int>::type = 0>
+  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
+                  const Ts &...values)
+      : __elements(tag, allocator, values...) {}
+  template <class Alloc, class... Us, enable_from<Us &&...> = 0>
+  constexpr tuple(allocator_arg_t tag, const Alloc &allocator, Us &&...values)
+      : __elements(tag, allocator, std::forward<Us>(values)...) {}
+  template <class Alloc, class... Us,
+            typename enable_if<
+                __cpp2rust_tuple_from<tuple, void(const Us &...)>::value,
+                int>::type = 0>
+  constexpr tuple(allocator_arg_t, const Alloc &allocator,
+                  const tuple<Us...> &other)
+      : tuple(allocator, other, __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <
+      class Alloc, class... Us,
+      typename enable_if<__cpp2rust_tuple_from<tuple, void(Us &&...)>::value,
+                         int>::type = 0>
+  constexpr tuple(allocator_arg_t, const Alloc &allocator, tuple<Us...> &&other)
+      : tuple(allocator, std::move(other),
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class Alloc, class U1, class U2,
+            enable_from<const U1 &, const U2 &> = 0>
+  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
+                  const pair<U1, U2> &other)
+      : __elements(tag, allocator, other.first, other.second) {}
+  template <class Alloc, class U1, class U2, enable_from<U1 &&, U2 &&> = 0>
+  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
+                  pair<U1, U2> &&other)
+      : __elements(tag, allocator, std::forward<U1>(other.first),
+                   std::forward<U2>(other.second)) {}
+
   _GLIBCXX14_CONSTEXPR tuple &operator=(const tuple &other) {
     __assign(other, __cpp2rust_make_indices<sizeof...(Ts)>());
     return *this;
@@ -196,6 +283,17 @@ public:
   __cpp2rust_tuple_elements<0, Ts...> __elements;
 
 private:
+  template <class Alloc, class... Us, size_t... Is>
+  constexpr tuple(const Alloc &allocator, const tuple<Us...> &other,
+                  __cpp2rust_indices<Is...>)
+      : __elements(allocator_arg_t(), allocator,
+                   std::__cpp2rust_element<Is>(other.__elements)...) {}
+  template <class Alloc, class... Us, size_t... Is>
+  constexpr tuple(const Alloc &allocator, tuple<Us...> &&other,
+                  __cpp2rust_indices<Is...>)
+      : __elements(allocator_arg_t(), allocator,
+                   std::forward<Us>(
+                       std::__cpp2rust_element<Is>(other.__elements))...) {}
   template <class... Us, size_t... Is>
   constexpr tuple(const tuple<Us...> &other, __cpp2rust_indices<Is...>)
       : __elements(__cpp2rust_elements_tag(),
@@ -232,6 +330,9 @@ private:
 template <> class tuple<> {
 public:
   constexpr tuple() {}
+  template <class Alloc> constexpr tuple(allocator_arg_t, const Alloc &) {}
+  template <class Alloc>
+  constexpr tuple(allocator_arg_t, const Alloc &, const tuple &) {}
   void swap(tuple &) noexcept {}
 };
 

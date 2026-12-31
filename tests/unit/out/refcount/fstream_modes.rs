@@ -9,6 +9,17 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(8)]
+pub struct __mbstate_t {
+    #[offset(0)]
+    pub __count: i32,
+    #[offset(4)]
+    pub __value: u32,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_istreambuf_iterator_char____proxy {

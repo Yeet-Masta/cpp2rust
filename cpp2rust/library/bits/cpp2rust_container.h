@@ -6,7 +6,7 @@
 #ifndef CPP2RUST_LIBRARY_CONTAINER_H
 #define CPP2RUST_LIBRARY_CONTAINER_H
 
-#include <bits/allocator.h>
+#include <bits/cpp2rust_allocator.h>
 #include <bits/range_access.h>
 #include <bits/stl_function.h>
 #include <bits/stl_iterator.h>
@@ -29,15 +29,6 @@ template <class K, class T> struct __cpp2rust_key_of_map {
   static const K &key(const pair<const K, T> &value) { return value.first; }
 };
 
-// As pair_in_place of rules/pair/library.h.
-template <class T1, class T2> pair<T1, T2> __cpp2rust_pair_in_place(T1, T2) {
-  __builtin_unreachable();
-}
-
-// Selects the constructor of a node of a map with the arguments of the
-// constructor of the mapped value.
-struct __cpp2rust_mapped {};
-
 template <class It>
 using __cpp2rust_enable_iterator = typename enable_if<
     is_convertible<typename iterator_traits<It>::iterator_category,
@@ -46,24 +37,31 @@ using __cpp2rust_enable_iterator = typename enable_if<
 
 // [reverse.iterators], of the bidirectional iterators of these containers.
 // [container.node]: the element that extract takes out of a container.
-template <class Node, class Value> class __cpp2rust_node_handle {
+template <class Node, class Value, class Alloc> class __cpp2rust_node_handle {
 public:
   typedef Value value_type;
+  typedef Alloc allocator_type;
 
-  __cpp2rust_node_handle() noexcept : __node_(nullptr) {}
-  explicit __cpp2rust_node_handle(Node *node) noexcept : __node_(node) {}
+  __cpp2rust_node_handle() noexcept : __node_(nullptr), __allocator_(nullptr) {}
+  __cpp2rust_node_handle(Node *node, const Alloc &allocator)
+      : __node_(node), __allocator_(new Alloc(allocator)) {}
   __cpp2rust_node_handle(__cpp2rust_node_handle &&other) noexcept
-      : __node_(other.__node_) {
+      : __node_(other.__node_), __allocator_(other.__allocator_) {
     other.__node_ = nullptr;
+    other.__allocator_ = nullptr;
   }
   __cpp2rust_node_handle &operator=(__cpp2rust_node_handle &&other) noexcept {
-    Node *node = other.__node_;
-    other.__node_ = nullptr;
-    delete __node_;
-    __node_ = node;
+    __cpp2rust_node_handle taken(std::move(other));
+    swap(taken);
     return *this;
   }
-  ~__cpp2rust_node_handle() { delete __node_; }
+  ~__cpp2rust_node_handle() {
+    if (__node_ != nullptr) {
+      std::__cpp2rust_delete(*__allocator_, __node_);
+    }
+    delete __allocator_;
+  }
+  allocator_type get_allocator() const { return *__allocator_; }
 
   bool empty() const noexcept { return __node_ == nullptr; }
   explicit operator bool() const noexcept { return __node_ != nullptr; }
@@ -80,6 +78,9 @@ public:
     Node *node = __node_;
     __node_ = other.__node_;
     other.__node_ = node;
+    Alloc *allocator = __allocator_;
+    __allocator_ = other.__allocator_;
+    other.__allocator_ = allocator;
   }
 
   Node *__release() noexcept {
@@ -89,6 +90,8 @@ public:
   }
 
   Node *__node_;
+  // Null if there is no node.
+  Alloc *__allocator_;
 };
 
 template <class Iterator, class NodeType> struct __cpp2rust_insert_return {

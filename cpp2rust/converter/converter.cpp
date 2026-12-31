@@ -457,6 +457,15 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                            ? full_expression_temporaries_
                            : initializer_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
+  // The bases of a library class are not objects of their own.
+  if (auto *object = GetBoundTemporary(init)) {
+    auto *base = bound_type.getNonReferenceType()->getAsCXXRecordDecl();
+    auto *derived = object->getType()->getAsCXXRecordDecl();
+    if (base && derived && base->hasDefinition() && derived->hasDefinition() &&
+        derived->isDerivedFrom(base)) {
+      bound_type = ctx_.getLValueReferenceType(object->getType());
+    }
+  }
   auto type = bound_type.getNonReferenceType();
   bool outer_borrows = std::exchange(borrows_, false);
   std::optional<std::string> inline_value;
@@ -704,17 +713,26 @@ bool Converter::VisitUsingType(clang::UsingType *type) {
 
 bool Converter::Convert(clang::Decl *decl) { return TraverseDecl(decl); }
 
-bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
-  for (auto *child : decl->decls()) {
-    if (IsUserDefinedDecl(child) &&
-        (IsInMainFile(child) || !decl_ids_.contains(GetID(child)))) {
+void Converter::ConvertTopLevelDecls(clang::DeclContext *decls) {
+  for (auto *child : decls->decls()) {
+    if (IsUserDefinedDecl(child)) {
+      if (!IsInMainFile(child) && decl_ids_.contains(GetID(child))) {
+        continue;
+      }
       ConvertNamespaceMember(child);
       if (!hoisted_records_.empty()) {
         StrCat(hoisted_records_);
         hoisted_records_.clear();
       }
+    } else if (auto *linkage = clang::dyn_cast<clang::LinkageSpecDecl>(child)) {
+      // A system header may include one that is translated in extern "C" {}.
+      ConvertTopLevelDecls(linkage);
     }
   }
+}
+
+bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
+  ConvertTopLevelDecls(decl);
   EmitRequirementImpls();
   for (size_t i = 0; i < aligned_storages_.size(); ++i) {
     VisitCXXRecordDecl(aligned_storages_[i]);

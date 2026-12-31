@@ -1,0 +1,607 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [views.multidim]
+#ifndef CPP2RUST_LIBRARY_MDSPAN
+#define CPP2RUST_LIBRARY_MDSPAN
+
+#if __cplusplus >= 202302L
+#include <array>
+#include <cstddef>
+#include <limits>
+#include <span>
+#include <type_traits>
+#include <utility>
+
+#define __cpp_lib_mdspan 202207L
+
+// Not a system header, even if one includes it.
+# 21 "mdspan"
+namespace std {
+template <class T, class Index>
+concept __cpp2rust_index =
+    is_convertible_v<T, Index> && is_nothrow_constructible_v<Index, T>;
+
+template <class Index, size_t... Extents> class extents {
+public:
+  typedef Index index_type;
+  typedef make_unsigned_t<Index> size_type;
+  typedef size_t rank_type;
+
+  static constexpr rank_type rank() noexcept { return sizeof...(Extents); }
+  static constexpr rank_type rank_dynamic() noexcept {
+    return (static_cast<size_t>(Extents == dynamic_extent) + ... + 0);
+  }
+  static constexpr size_t static_extent(rank_type r) noexcept {
+    size_t all[] = {Extents..., 0};
+    return all[r];
+  }
+  constexpr index_type extent(rank_type r) const noexcept {
+    size_t known = static_extent(r);
+    if (known != dynamic_extent) {
+      return static_cast<index_type>(known);
+    }
+    return dynamic_[__dynamic_before(r)];
+  }
+
+  constexpr extents() noexcept : dynamic_() {}
+  template <class... Sizes>
+    requires((__cpp2rust_index<Sizes, Index> && ...) && sizeof...(Sizes) > 0 &&
+             (sizeof...(Sizes) == sizeof...(Extents) ||
+              sizeof...(Sizes) ==
+                  (static_cast<size_t>(Extents == dynamic_extent) + ... + 0)))
+  explicit constexpr extents(Sizes... sizes) noexcept : dynamic_() {
+    index_type all[] = {static_cast<index_type>(std::move(sizes))...};
+    __set<sizeof...(Sizes)>(all);
+  }
+  template <class Size, size_t N>
+    requires(__cpp2rust_index<const Size &, Index> &&
+             (N == sizeof...(Extents) ||
+              N == (static_cast<size_t>(Extents == dynamic_extent) + ... + 0)))
+  explicit(N != rank_dynamic()) constexpr extents(
+      const array<Size, N> &sizes) noexcept
+      : dynamic_() {
+    __set<N>(sizes);
+  }
+  template <class Size, size_t N>
+    requires(__cpp2rust_index<const Size &, Index> &&
+             (N == sizeof...(Extents) ||
+              N == (static_cast<size_t>(Extents == dynamic_extent) + ... + 0)))
+  explicit(N != rank_dynamic()) constexpr extents(span<Size, N> sizes) noexcept
+      : dynamic_() {
+    __set<N>(sizes);
+  }
+  template <class OtherIndex, size_t... Others>
+    requires(sizeof...(Others) == sizeof...(Extents) &&
+             ((Others == dynamic_extent || Extents == dynamic_extent ||
+               Others == Extents) &&
+              ...))
+  explicit(((Extents != dynamic_extent && Others == dynamic_extent) || ...) ||
+           numeric_limits<Index>::max() <
+               numeric_limits<OtherIndex>::
+                   max()) constexpr extents(const extents<OtherIndex, Others...>
+                                                &other) noexcept
+      : dynamic_() {
+    for (size_t r = 0; r < rank(); ++r) {
+      if (static_extent(r) == dynamic_extent) {
+        dynamic_[__dynamic_before(r)] =
+            static_cast<index_type>(other.extent(r));
+      }
+    }
+  }
+
+  template <class OtherIndex, size_t... Others>
+  friend constexpr bool
+  operator==(const extents &a,
+             const extents<OtherIndex, Others...> &b) noexcept {
+    if constexpr (sizeof...(Others) != sizeof...(Extents)) {
+      return false;
+    } else {
+      for (size_t r = 0; r < rank(); ++r) {
+        if (!std::cmp_equal(a.extent(r), b.extent(r))) {
+          return false;
+        }
+      }
+      return true;
+    }
+  }
+
+  // The product of the extents before, and after, the one at r.
+  constexpr size_t __before(rank_type r) const noexcept {
+    size_t product = 1;
+    for (size_t i = 0; i < r; ++i) {
+      product *= static_cast<size_t>(extent(i));
+    }
+    return product;
+  }
+  constexpr size_t __after(rank_type r) const noexcept {
+    size_t product = 1;
+    for (size_t i = r + 1; i < rank(); ++i) {
+      product *= static_cast<size_t>(extent(i));
+    }
+    return product;
+  }
+
+private:
+  static constexpr size_t __dynamic_before(rank_type r) noexcept {
+    size_t all[] = {Extents..., 0};
+    size_t count = 0;
+    for (size_t i = 0; i < r; ++i) {
+      if (all[i] == dynamic_extent) {
+        ++count;
+      }
+    }
+    return count;
+  }
+  template <size_t N, class Sizes>
+  constexpr void __set(const Sizes &sizes) noexcept {
+    for (size_t r = 0; r < rank(); ++r) {
+      if (static_extent(r) == dynamic_extent) {
+        size_t position = __dynamic_before(r);
+        dynamic_[position] =
+            static_cast<index_type>(sizes[N == rank() ? r : position]);
+      }
+    }
+  }
+
+  // At least one, since an array of no elements is of another type.
+  index_type
+      dynamic_[(static_cast<size_t>(Extents == dynamic_extent) + ... + 0) == 0
+                   ? 1
+                   : (static_cast<size_t>(Extents == dynamic_extent) + ... +
+                      0)];
+};
+
+template <class Index, class Sequence> struct __cpp2rust_dextents;
+template <class Index, size_t... R>
+struct __cpp2rust_dextents<Index, index_sequence<R...>> {
+  typedef extents<Index, (static_cast<void>(R), dynamic_extent)...> type;
+};
+template <class Index, size_t Rank>
+using dextents =
+    typename __cpp2rust_dextents<Index, make_index_sequence<Rank>>::type;
+#if __cplusplus > 202302L
+template <size_t Rank, class Index = size_t> using dims = dextents<Index, Rank>;
+#endif
+
+template <class T>
+inline constexpr size_t __cpp2rust_static_size = dynamic_extent;
+template <class T, T V>
+inline constexpr size_t __cpp2rust_static_size<integral_constant<T, V>> = V;
+
+template <class... Sizes>
+  requires(is_convertible_v<Sizes, size_t> && ...)
+explicit extents(Sizes...) -> extents<size_t, __cpp2rust_static_size<Sizes>...>;
+
+template <class T> inline constexpr bool __cpp2rust_is_extents = false;
+template <class Index, size_t... E>
+inline constexpr bool __cpp2rust_is_extents<extents<Index, E...>> = true;
+
+struct layout_left {
+  template <class Extents> class mapping;
+};
+struct layout_right {
+  template <class Extents> class mapping;
+};
+struct layout_stride {
+  template <class Extents> class mapping;
+};
+
+template <class Extents> class layout_left::mapping {
+public:
+  typedef Extents extents_type;
+  typedef typename Extents::index_type index_type;
+  typedef typename Extents::size_type size_type;
+  typedef typename Extents::rank_type rank_type;
+  typedef layout_left layout_type;
+
+  constexpr mapping() noexcept : extents_() {}
+  constexpr mapping(const Extents &e) noexcept : extents_(e) {}
+  template <class Other>
+    requires is_constructible_v<Extents, Other>
+  explicit(!is_convertible_v<Other, Extents>) constexpr mapping(
+      const mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+  template <class Other>
+    requires(Extents::rank() <= 1 && is_constructible_v<Extents, Other>)
+  explicit(!is_convertible_v<Other, Extents>) constexpr mapping(
+      const layout_right::mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+  template <class Other>
+    requires is_constructible_v<Extents, Other>
+  explicit(Extents::rank() > 0) constexpr mapping(
+      const layout_stride::mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+
+  constexpr const Extents &extents() const noexcept { return extents_; }
+  constexpr index_type required_span_size() const noexcept {
+    return static_cast<index_type>(extents_.__before(Extents::rank()));
+  }
+  template <class... Indices>
+    requires(sizeof...(Indices) == Extents::rank() &&
+             (__cpp2rust_index<Indices, index_type> && ...))
+  constexpr index_type operator()(Indices... indices) const noexcept {
+    size_t all[] = {static_cast<size_t>(static_cast<index_type>(indices))...,
+                    0};
+    size_t offset = 0;
+    for (size_t r = Extents::rank(); r > 0; --r) {
+      offset =
+          offset * static_cast<size_t>(extents_.extent(r - 1)) + all[r - 1];
+    }
+    return static_cast<index_type>(offset);
+  }
+  static constexpr bool is_always_unique() noexcept { return true; }
+  static constexpr bool is_always_exhaustive() noexcept { return true; }
+  static constexpr bool is_always_strided() noexcept { return true; }
+  static constexpr bool is_unique() noexcept { return true; }
+  static constexpr bool is_exhaustive() noexcept { return true; }
+  static constexpr bool is_strided() noexcept { return true; }
+  constexpr index_type stride(rank_type r) const noexcept
+    requires(Extents::rank() > 0)
+  {
+    return static_cast<index_type>(extents_.__before(r));
+  }
+  template <class Other>
+    requires(Other::rank() == Extents::rank())
+  friend constexpr bool operator==(const mapping &a,
+                                   const mapping<Other> &b) noexcept {
+    return a.extents() == b.extents();
+  }
+
+private:
+  Extents extents_;
+};
+
+template <class Extents> class layout_right::mapping {
+public:
+  typedef Extents extents_type;
+  typedef typename Extents::index_type index_type;
+  typedef typename Extents::size_type size_type;
+  typedef typename Extents::rank_type rank_type;
+  typedef layout_right layout_type;
+
+  constexpr mapping() noexcept : extents_() {}
+  constexpr mapping(const Extents &e) noexcept : extents_(e) {}
+  template <class Other>
+    requires is_constructible_v<Extents, Other>
+  explicit(!is_convertible_v<Other, Extents>) constexpr mapping(
+      const mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+  template <class Other>
+    requires(Extents::rank() <= 1 && is_constructible_v<Extents, Other>)
+  explicit(!is_convertible_v<Other, Extents>) constexpr mapping(
+      const layout_left::mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+  template <class Other>
+    requires is_constructible_v<Extents, Other>
+  explicit(Extents::rank() > 0) constexpr mapping(
+      const layout_stride::mapping<Other> &other) noexcept
+      : extents_(other.extents()) {}
+
+  constexpr const Extents &extents() const noexcept { return extents_; }
+  constexpr index_type required_span_size() const noexcept {
+    return static_cast<index_type>(extents_.__before(Extents::rank()));
+  }
+  template <class... Indices>
+    requires(sizeof...(Indices) == Extents::rank() &&
+             (__cpp2rust_index<Indices, index_type> && ...))
+  constexpr index_type operator()(Indices... indices) const noexcept {
+    size_t all[] = {static_cast<size_t>(static_cast<index_type>(indices))...,
+                    0};
+    size_t offset = 0;
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      offset = offset * static_cast<size_t>(extents_.extent(r)) + all[r];
+    }
+    return static_cast<index_type>(offset);
+  }
+  static constexpr bool is_always_unique() noexcept { return true; }
+  static constexpr bool is_always_exhaustive() noexcept { return true; }
+  static constexpr bool is_always_strided() noexcept { return true; }
+  static constexpr bool is_unique() noexcept { return true; }
+  static constexpr bool is_exhaustive() noexcept { return true; }
+  static constexpr bool is_strided() noexcept { return true; }
+  constexpr index_type stride(rank_type r) const noexcept
+    requires(Extents::rank() > 0)
+  {
+    return static_cast<index_type>(extents_.__after(r));
+  }
+  template <class Other>
+    requires(Other::rank() == Extents::rank())
+  friend constexpr bool operator==(const mapping &a,
+                                   const mapping<Other> &b) noexcept {
+    return a.extents() == b.extents();
+  }
+
+private:
+  Extents extents_;
+};
+
+template <class Extents> class layout_stride::mapping {
+public:
+  typedef Extents extents_type;
+  typedef typename Extents::index_type index_type;
+  typedef typename Extents::size_type size_type;
+  typedef typename Extents::rank_type rank_type;
+  typedef layout_stride layout_type;
+
+  // Those of layout_right.
+  constexpr mapping() noexcept : extents_(), strides_() {
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      strides_[r] = static_cast<index_type>(extents_.__after(r));
+    }
+  }
+  template <class Stride>
+    requires __cpp2rust_index<const Stride &, index_type>
+  constexpr mapping(const Extents &e,
+                    const array<Stride, Extents::rank()> &strides) noexcept
+      : extents_(e), strides_() {
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      strides_[r] = static_cast<index_type>(strides[r]);
+    }
+  }
+  template <class Stride>
+    requires __cpp2rust_index<const Stride &, index_type>
+  constexpr mapping(const Extents &e,
+                    span<Stride, Extents::rank()> strides) noexcept
+      : extents_(e), strides_() {
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      strides_[r] = static_cast<index_type>(strides[r]);
+    }
+  }
+  template <class Other>
+    requires(is_constructible_v<Extents, typename Other::extents_type> &&
+             Other::is_always_unique() && Other::is_always_strided())
+  explicit(
+      !is_convertible_v<typename Other::extents_type,
+                        Extents>) constexpr mapping(const Other &other) noexcept
+      : extents_(other.extents()), strides_() {
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      strides_[r] = static_cast<index_type>(other.stride(r));
+    }
+  }
+
+  constexpr const Extents &extents() const noexcept { return extents_; }
+  constexpr array<index_type, Extents::rank()> strides() const noexcept {
+    array<index_type, Extents::rank()> all{};
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      all[r] = strides_[r];
+    }
+    return all;
+  }
+  constexpr index_type required_span_size() const noexcept {
+    size_t size = 1;
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      if (extents_.extent(r) == 0) {
+        return 0;
+      }
+      size += (static_cast<size_t>(extents_.extent(r)) - 1) *
+              static_cast<size_t>(strides_[r]);
+    }
+    return static_cast<index_type>(size);
+  }
+  template <class... Indices>
+    requires(sizeof...(Indices) == Extents::rank() &&
+             (__cpp2rust_index<Indices, index_type> && ...))
+  constexpr index_type operator()(Indices... indices) const noexcept {
+    size_t all[] = {static_cast<size_t>(static_cast<index_type>(indices))...,
+                    0};
+    size_t offset = 0;
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      offset += all[r] * static_cast<size_t>(strides_[r]);
+    }
+    return static_cast<index_type>(offset);
+  }
+  static constexpr bool is_always_unique() noexcept { return true; }
+  static constexpr bool is_always_exhaustive() noexcept { return false; }
+  static constexpr bool is_always_strided() noexcept { return true; }
+  static constexpr bool is_unique() noexcept { return true; }
+  constexpr bool is_exhaustive() const noexcept {
+    return static_cast<size_t>(required_span_size()) ==
+           extents_.__before(Extents::rank());
+  }
+  static constexpr bool is_strided() noexcept { return true; }
+  constexpr index_type stride(rank_type r) const noexcept {
+    return strides_[r];
+  }
+  template <class Other>
+    requires(Other::extents_type::rank() == Extents::rank())
+  friend constexpr bool operator==(const mapping &a, const Other &b) noexcept {
+    if (!(a.extents() == b.extents())) {
+      return false;
+    }
+    for (size_t r = 0; r < Extents::rank(); ++r) {
+      if (!std::cmp_equal(a.stride(r), b.stride(r))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+private:
+  Extents extents_;
+  index_type strides_[Extents::rank() == 0 ? 1 : Extents::rank()];
+};
+
+template <class T> struct default_accessor {
+  typedef default_accessor offset_policy;
+  typedef T element_type;
+  typedef T &reference;
+  typedef T *data_handle_type;
+
+  constexpr default_accessor() noexcept = default;
+  template <class U>
+    requires is_convertible_v<U (*)[], T (*)[]>
+  constexpr default_accessor(default_accessor<U>) noexcept {}
+  constexpr reference access(data_handle_type p, size_t i) const noexcept {
+    return p[i];
+  }
+  constexpr data_handle_type offset(data_handle_type p,
+                                    size_t i) const noexcept {
+    return p + i;
+  }
+};
+
+template <class T, class Extents, class Layout = layout_right,
+          class Accessor = default_accessor<T>>
+class mdspan {
+public:
+  typedef Extents extents_type;
+  typedef Layout layout_type;
+  typedef Accessor accessor_type;
+  typedef typename Layout::template mapping<Extents> mapping_type;
+  typedef T element_type;
+  typedef remove_cv_t<T> value_type;
+  typedef typename Extents::index_type index_type;
+  typedef typename Extents::size_type size_type;
+  typedef typename Extents::rank_type rank_type;
+  typedef typename Accessor::data_handle_type data_handle_type;
+  typedef typename Accessor::reference reference;
+
+  static constexpr rank_type rank() noexcept { return Extents::rank(); }
+  static constexpr rank_type rank_dynamic() noexcept {
+    return Extents::rank_dynamic();
+  }
+  static constexpr size_t static_extent(rank_type r) noexcept {
+    return Extents::static_extent(r);
+  }
+  constexpr index_type extent(rank_type r) const noexcept {
+    return extents().extent(r);
+  }
+
+  constexpr mdspan()
+    requires(Extents::rank_dynamic() > 0)
+      : data_(), mapping_(), accessor_() {}
+  template <class... Sizes>
+    requires((__cpp2rust_index<Sizes, index_type> && ...) &&
+             is_constructible_v<Extents, Sizes...>)
+  explicit constexpr mdspan(data_handle_type data, Sizes... sizes)
+      : data_(std::move(data)),
+        mapping_(Extents(static_cast<index_type>(std::move(sizes))...)),
+        accessor_() {}
+  template <class Size, size_t N>
+    requires is_constructible_v<Extents, const array<Size, N> &>
+  explicit(N != Extents::rank_dynamic()) constexpr mdspan(
+      data_handle_type data, const array<Size, N> &sizes)
+      : data_(std::move(data)), mapping_(Extents(sizes)), accessor_() {}
+  template <class Size, size_t N>
+    requires is_constructible_v<Extents, span<Size, N>>
+  explicit(N != Extents::rank_dynamic()) constexpr mdspan(data_handle_type data,
+                                                          span<Size, N> sizes)
+      : data_(std::move(data)), mapping_(Extents(sizes)), accessor_() {}
+  constexpr mdspan(data_handle_type data, const Extents &e)
+    requires is_constructible_v<mapping_type, const Extents &>
+      : data_(std::move(data)), mapping_(e), accessor_() {}
+  constexpr mdspan(data_handle_type data, const mapping_type &mapping)
+      : data_(std::move(data)), mapping_(mapping), accessor_() {}
+  constexpr mdspan(data_handle_type data, const mapping_type &mapping,
+                   const Accessor &accessor)
+      : data_(std::move(data)), mapping_(mapping), accessor_(accessor) {}
+  template <class U, class OtherExtents, class OtherLayout, class OtherAccessor>
+    requires(is_constructible_v<mapping_type,
+                                const typename OtherLayout::template mapping<
+                                    OtherExtents> &> &&
+             is_constructible_v<Accessor, const OtherAccessor &>)
+  explicit(
+      !is_convertible_v<
+          const typename OtherLayout::template mapping<OtherExtents> &,
+          mapping_type> ||
+      !is_convertible_v<
+          const OtherAccessor &,
+          Accessor>) constexpr mdspan(const mdspan<U, OtherExtents, OtherLayout,
+                                                   OtherAccessor> &other)
+      : data_(other.data_handle()), mapping_(other.mapping()),
+        accessor_(other.accessor()) {}
+
+  template <class... Indices>
+    requires((__cpp2rust_index<Indices, index_type> && ...) &&
+             sizeof...(Indices) == Extents::rank())
+  constexpr reference operator[](Indices... indices) const {
+    return accessor_.access(data_, static_cast<size_t>(mapping_(
+                                       static_cast<index_type>(indices)...)));
+  }
+  template <class Index>
+    requires __cpp2rust_index<const Index &, index_type>
+  constexpr reference
+  operator[](const array<Index, Extents::rank()> &indices) const {
+    return __at(indices, make_index_sequence<Extents::rank()>());
+  }
+  template <class Index>
+    requires __cpp2rust_index<const Index &, index_type>
+  constexpr reference operator[](span<Index, Extents::rank()> indices) const {
+    return __at(indices, make_index_sequence<Extents::rank()>());
+  }
+
+  constexpr size_type size() const noexcept {
+    return static_cast<size_type>(extents().__before(rank()));
+  }
+  [[nodiscard]] constexpr bool empty() const noexcept { return size() == 0; }
+  friend constexpr void swap(mdspan &a, mdspan &b) noexcept {
+    std::swap(a.data_, b.data_);
+    std::swap(a.mapping_, b.mapping_);
+    std::swap(a.accessor_, b.accessor_);
+  }
+
+  constexpr const extents_type &extents() const noexcept {
+    return mapping_.extents();
+  }
+  constexpr const data_handle_type &data_handle() const noexcept {
+    return data_;
+  }
+  constexpr const mapping_type &mapping() const noexcept { return mapping_; }
+  constexpr const accessor_type &accessor() const noexcept { return accessor_; }
+  static constexpr bool is_always_unique() {
+    return mapping_type::is_always_unique();
+  }
+  static constexpr bool is_always_exhaustive() {
+    return mapping_type::is_always_exhaustive();
+  }
+  static constexpr bool is_always_strided() {
+    return mapping_type::is_always_strided();
+  }
+  constexpr bool is_unique() const { return mapping_.is_unique(); }
+  constexpr bool is_exhaustive() const { return mapping_.is_exhaustive(); }
+  constexpr bool is_strided() const { return mapping_.is_strided(); }
+  constexpr index_type stride(rank_type r) const { return mapping_.stride(r); }
+
+private:
+  template <class Indices, size_t... R>
+  constexpr reference __at(const Indices &indices, index_sequence<R...>) const {
+    return (*this)[static_cast<index_type>(indices[R])...];
+  }
+
+  data_handle_type data_;
+  mapping_type mapping_;
+  Accessor accessor_;
+};
+
+template <class Array>
+  requires(is_array_v<Array> && rank_v<Array> == 1)
+mdspan(Array &)
+    -> mdspan<remove_all_extents_t<Array>, extents<size_t, extent_v<Array, 0>>>;
+template <class Pointer>
+  requires is_pointer_v<remove_reference_t<Pointer>>
+mdspan(Pointer &&)
+    -> mdspan<remove_pointer_t<remove_reference_t<Pointer>>, extents<size_t>>;
+template <class T, class... Sizes>
+  requires((is_convertible_v<Sizes, size_t> && ...) && sizeof...(Sizes) > 0)
+explicit mdspan(T *, Sizes...)
+    -> mdspan<T, extents<size_t, __cpp2rust_static_size<Sizes>...>>;
+template <class T, class Size, size_t N>
+mdspan(T *, span<Size, N>) -> mdspan<T, dextents<size_t, N>>;
+template <class T, class Size, size_t N>
+mdspan(T *, const array<Size, N> &) -> mdspan<T, dextents<size_t, N>>;
+template <class T, class Index, size_t... E>
+mdspan(T *, const extents<Index, E...> &) -> mdspan<T, extents<Index, E...>>;
+template <class T, class Mapping>
+  requires requires { typename Mapping::layout_type; }
+mdspan(T *, const Mapping &)
+    -> mdspan<T, typename Mapping::extents_type, typename Mapping::layout_type>;
+template <class Mapping, class Accessor>
+mdspan(const typename Accessor::data_handle_type &, const Mapping &,
+       const Accessor &)
+    -> mdspan<typename Accessor::element_type, typename Mapping::extents_type,
+              typename Mapping::layout_type, Accessor>;
+} // namespace std
+#endif
+#endif

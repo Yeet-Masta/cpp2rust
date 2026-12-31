@@ -1,0 +1,350 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [flat.set]
+#ifndef CPP2RUST_LIBRARY_FLAT_SET
+#define CPP2RUST_LIBRARY_FLAT_SET
+
+#if __cplusplus >= 202302L
+#include <bits/cpp2rust_flat.h>
+
+#define __cpp_lib_flat_set 202207L
+
+// Not a system header, even if one includes it.
+# 16 "flat_set"
+namespace std {
+template <class Key, class Compare, class KeyContainer, bool Unique>
+class __cpp2rust_flat_set {
+  typedef __cpp2rust_sorted<Unique> Sorted;
+
+public:
+  typedef Key key_type;
+  typedef Key value_type;
+  typedef Compare key_compare;
+  typedef Compare value_compare;
+  typedef Key &reference;
+  typedef const Key &const_reference;
+  typedef typename KeyContainer::size_type size_type;
+  typedef typename KeyContainer::difference_type difference_type;
+  typedef typename KeyContainer::const_iterator iterator;
+  typedef typename KeyContainer::const_iterator const_iterator;
+  typedef std::reverse_iterator<iterator> reverse_iterator;
+  typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+  typedef KeyContainer container_type;
+  typedef conditional_t<Unique, pair<iterator, bool>, iterator> __inserted;
+
+  __cpp2rust_flat_set() : keys_(), compare_() {}
+  explicit __cpp2rust_flat_set(const Compare &compare)
+      : keys_(), compare_(compare) {}
+  explicit __cpp2rust_flat_set(KeyContainer keys,
+                               const Compare &compare = Compare())
+      : keys_(std::move(keys)), compare_(compare) {
+    __sort();
+  }
+  __cpp2rust_flat_set(Sorted, KeyContainer keys,
+                      const Compare &compare = Compare())
+      : keys_(std::move(keys)), compare_(compare) {}
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_flat_set(It first, It last, const Compare &compare = Compare())
+      : keys_(first, last), compare_(compare) {
+    __sort();
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_flat_set(Sorted, It first, It last,
+                      const Compare &compare = Compare())
+      : keys_(first, last), compare_(compare) {}
+  template <ranges::input_range R>
+  __cpp2rust_flat_set(from_range_t, R &&range,
+                      const Compare &compare = Compare())
+      : keys_(), compare_(compare) {
+    insert_range(std::forward<R>(range));
+  }
+  __cpp2rust_flat_set(initializer_list<Key> values,
+                      const Compare &compare = Compare())
+      : keys_(values.begin(), values.end()), compare_(compare) {
+    __sort();
+  }
+  __cpp2rust_flat_set(Sorted, initializer_list<Key> values,
+                      const Compare &compare = Compare())
+      : keys_(values.begin(), values.end()), compare_(compare) {}
+  template <class Alloc>
+    requires uses_allocator_v<KeyContainer, Alloc>
+  explicit __cpp2rust_flat_set(const Alloc &allocator)
+      : keys_(allocator), compare_() {}
+  template <class Alloc>
+    requires uses_allocator_v<KeyContainer, Alloc>
+  __cpp2rust_flat_set(const Compare &compare, const Alloc &allocator)
+      : keys_(allocator), compare_(compare) {}
+  template <class Alloc>
+    requires uses_allocator_v<KeyContainer, Alloc>
+  __cpp2rust_flat_set(const KeyContainer &keys, const Alloc &allocator)
+      : keys_(keys, allocator), compare_() {
+    __sort();
+  }
+  template <class Alloc>
+    requires uses_allocator_v<KeyContainer, Alloc>
+  __cpp2rust_flat_set(const __cpp2rust_flat_set &other, const Alloc &allocator)
+      : keys_(other.keys_, allocator), compare_(other.compare_) {}
+  template <class Alloc>
+    requires uses_allocator_v<KeyContainer, Alloc>
+  __cpp2rust_flat_set(initializer_list<Key> values, const Alloc &allocator)
+      : keys_(values.begin(), values.end(), allocator), compare_() {
+    __sort();
+  }
+
+  iterator begin() const noexcept { return keys_.cbegin(); }
+  iterator end() const noexcept { return keys_.cend(); }
+  const_iterator cbegin() const noexcept { return keys_.cbegin(); }
+  const_iterator cend() const noexcept { return keys_.cend(); }
+  reverse_iterator rbegin() const noexcept { return reverse_iterator(end()); }
+  reverse_iterator rend() const noexcept { return reverse_iterator(begin()); }
+  const_reverse_iterator crbegin() const noexcept { return rbegin(); }
+  const_reverse_iterator crend() const noexcept { return rend(); }
+
+  [[nodiscard]] bool empty() const noexcept { return keys_.empty(); }
+  size_type size() const noexcept { return keys_.size(); }
+  size_type max_size() const noexcept { return keys_.max_size(); }
+
+  template <class... Args>
+    requires is_constructible_v<Key, Args...>
+  __inserted emplace(Args &&...args) {
+    return insert(Key(std::forward<Args>(args)...));
+  }
+  template <class... Args>
+    requires is_constructible_v<Key, Args...>
+  iterator emplace_hint(const_iterator, Args &&...args) {
+    return __position(insert(Key(std::forward<Args>(args)...)));
+  }
+  __inserted insert(const Key &key) { return __insert(key); }
+  __inserted insert(Key &&key) { return __insert(std::move(key)); }
+  template <class K>
+    requires(Unique && __cpp2rust_transparent<Compare> &&
+             is_constructible_v<Key, K>)
+  __inserted insert(K &&key) {
+    return __insert(std::forward<K>(key));
+  }
+  iterator insert(const_iterator, const Key &key) {
+    return __position(__insert(key));
+  }
+  iterator insert(const_iterator, Key &&key) {
+    return __position(__insert(std::move(key)));
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  void insert(It first, It last) {
+    while (first != last) {
+      keys_.insert(keys_.end(), *first);
+      ++first;
+    }
+    __sort();
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  void insert(Sorted, It first, It last) {
+    insert(first, last);
+  }
+  template <ranges::input_range R> void insert_range(R &&range) {
+    for (auto &&key : range) {
+      keys_.insert(keys_.end(), Key(std::forward<decltype(key)>(key)));
+    }
+    __sort();
+  }
+  void insert(initializer_list<Key> values) {
+    insert(values.begin(), values.end());
+  }
+  void insert(Sorted, initializer_list<Key> values) {
+    insert(values.begin(), values.end());
+  }
+  KeyContainer extract() && {
+    KeyContainer keys = std::move(keys_);
+    keys_.clear();
+    return keys;
+  }
+  void replace(KeyContainer &&keys) { keys_ = std::move(keys); }
+  iterator erase(const_iterator position) { return keys_.erase(position); }
+  iterator erase(const_iterator first, const_iterator last) {
+    return keys_.erase(first, last);
+  }
+  size_type erase(const Key &key) { return __erase(key); }
+  template <class K>
+    requires(__cpp2rust_transparent<Compare> &&
+             !is_convertible_v<K, const_iterator>)
+  size_type erase(K &&key) {
+    return __erase(key);
+  }
+  void clear() noexcept { keys_.clear(); }
+
+  key_compare key_comp() const { return compare_; }
+  value_compare value_comp() const { return compare_; }
+
+  iterator find(const Key &key) const { return __find(key); }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  iterator find(const K &key) const {
+    return __find(key);
+  }
+  size_type count(const Key &key) const { return __count(key); }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  size_type count(const K &key) const {
+    return __count(key);
+  }
+  bool contains(const Key &key) const { return __count(key) != 0; }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  bool contains(const K &key) const {
+    return __count(key) != 0;
+  }
+  iterator lower_bound(const Key &key) const {
+    return begin() + std::__cpp2rust_flat_bound<false>(keys_, key, compare_);
+  }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  iterator lower_bound(const K &key) const {
+    return begin() + std::__cpp2rust_flat_bound<false>(keys_, key, compare_);
+  }
+  iterator upper_bound(const Key &key) const {
+    return begin() + std::__cpp2rust_flat_bound<true>(keys_, key, compare_);
+  }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  iterator upper_bound(const K &key) const {
+    return begin() + std::__cpp2rust_flat_bound<true>(keys_, key, compare_);
+  }
+  pair<iterator, iterator> equal_range(const Key &key) const {
+    return pair<iterator, iterator>(lower_bound(key), upper_bound(key));
+  }
+  template <class K>
+    requires __cpp2rust_transparent<Compare>
+  pair<iterator, iterator> equal_range(const K &key) const {
+    return pair<iterator, iterator>(lower_bound(key), upper_bound(key));
+  }
+
+protected:
+  void __sort() {
+    std::__cpp2rust_flat_permute(
+        keys_, std::__cpp2rust_flat_order<Unique>(keys_, compare_));
+  }
+  static iterator __position(const __inserted &inserted) {
+    if constexpr (Unique) {
+      return inserted.first;
+    } else {
+      return inserted;
+    }
+  }
+  template <class K> __inserted __insert(K &&key) {
+    size_t position = std::__cpp2rust_flat_bound<!Unique>(keys_, key, compare_);
+    if constexpr (Unique) {
+      if (position < keys_.size() && !compare_(key, keys_[position])) {
+        return __inserted(begin() + position, false);
+      }
+      keys_.emplace(keys_.begin() + position, std::forward<K>(key));
+      return __inserted(begin() + position, true);
+    } else {
+      keys_.emplace(keys_.begin() + position, std::forward<K>(key));
+      return begin() + position;
+    }
+  }
+  template <class K> size_type __count(const K &key) const {
+    return std::__cpp2rust_flat_bound<true>(keys_, key, compare_) -
+           std::__cpp2rust_flat_bound<false>(keys_, key, compare_);
+  }
+  template <class K> iterator __find(const K &key) const {
+    size_t position = std::__cpp2rust_flat_bound<false>(keys_, key, compare_);
+    if (position < keys_.size() && compare_(key, keys_[position])) {
+      position = keys_.size();
+    }
+    return begin() + position;
+  }
+  template <class K> size_type __erase(const K &key) {
+    size_t first = std::__cpp2rust_flat_bound<false>(keys_, key, compare_);
+    size_t last = std::__cpp2rust_flat_bound<true>(keys_, key, compare_);
+    keys_.erase(keys_.begin() + first, keys_.begin() + last);
+    return last - first;
+  }
+
+  KeyContainer keys_;
+  Compare compare_;
+};
+
+#define __CPP2RUST_FLAT_SET(NAME, UNIQUE)                                      \
+  template <class Key, class Compare = less<Key>,                              \
+            class KeyContainer = vector<Key>>                                  \
+  class NAME                                                                   \
+      : public __cpp2rust_flat_set<Key, Compare, KeyContainer, UNIQUE> {       \
+    typedef __cpp2rust_flat_set<Key, Compare, KeyContainer, UNIQUE> Base;      \
+                                                                               \
+  public:                                                                      \
+    using Base::Base;                                                          \
+    NAME() = default;                                                          \
+    NAME &operator=(initializer_list<Key> values) {                            \
+      this->clear();                                                           \
+      this->insert(values);                                                    \
+      return *this;                                                            \
+    }                                                                          \
+    void swap(NAME &other) noexcept {                                          \
+      std::swap(this->keys_, other.keys_);                                     \
+      std::swap(this->compare_, other.compare_);                               \
+    }                                                                          \
+    friend bool operator==(const NAME &a, const NAME &b) {                     \
+      return a.keys_ == b.keys_;                                               \
+    }                                                                          \
+    friend auto operator<=>(const NAME &a, const NAME &b) {                    \
+      return std::__cpp2rust_compare(a, b);                                    \
+    }                                                                          \
+    friend void swap(NAME &a, NAME &b) noexcept { a.swap(b); }                 \
+    template <class Pred> size_t __erase_if(Pred &pred) {                      \
+      size_t kept = 0;                                                         \
+      size_t size = this->keys_.size();                                        \
+      for (size_t i = 0; i < size; ++i) {                                      \
+        if (!pred(static_cast<const Key &>(this->keys_[i]))) {                 \
+          if (kept != i) {                                                     \
+            this->keys_[kept] = std::move(this->keys_[i]);                     \
+          }                                                                    \
+          ++kept;                                                              \
+        }                                                                      \
+      }                                                                        \
+      this->keys_.erase(this->keys_.begin() + kept, this->keys_.end());        \
+      return size - kept;                                                      \
+    }                                                                          \
+  };                                                                           \
+  template <class KeyContainer,                                                \
+            class Compare = less<typename KeyContainer::value_type>>           \
+    requires(!is_invocable_v<KeyContainer, int, int> &&                        \
+             requires { typename KeyContainer::const_iterator; })              \
+  NAME(KeyContainer, Compare = Compare())                                      \
+      -> NAME<typename KeyContainer::value_type, Compare, KeyContainer>;       \
+  template <class KeyContainer,                                                \
+            class Compare = less<typename KeyContainer::value_type>>           \
+    requires requires { typename KeyContainer::const_iterator; }               \
+  NAME(__cpp2rust_sorted<UNIQUE>, KeyContainer, Compare = Compare())           \
+      -> NAME<typename KeyContainer::value_type, Compare, KeyContainer>;       \
+  template <class It, class Compare = less<iter_value_t<It>>,                  \
+            __cpp2rust_enable_iterator<It> = 0>                                \
+  NAME(It, It, Compare = Compare()) -> NAME<iter_value_t<It>, Compare>;        \
+  template <class It, class Compare = less<iter_value_t<It>>,                  \
+            __cpp2rust_enable_iterator<It> = 0>                                \
+  NAME(__cpp2rust_sorted<UNIQUE>, It, It, Compare = Compare())                 \
+      -> NAME<iter_value_t<It>, Compare>;                                      \
+  template <class Key, class Compare = less<Key>>                              \
+  NAME(initializer_list<Key>, Compare = Compare()) -> NAME<Key, Compare>;      \
+  template <class Key, class Compare = less<Key>>                              \
+  NAME(__cpp2rust_sorted<UNIQUE>, initializer_list<Key>, Compare = Compare())  \
+      -> NAME<Key, Compare>;                                                   \
+  template <ranges::input_range R,                                             \
+            class Compare = less<ranges::range_value_t<R>>>                    \
+  NAME(from_range_t, R &&, Compare = Compare())                                \
+      -> NAME<ranges::range_value_t<R>, Compare>;                              \
+  template <class Key, class Compare, class KeyContainer, class Alloc>         \
+  struct uses_allocator<NAME<Key, Compare, KeyContainer>, Alloc>               \
+      : uses_allocator<KeyContainer, Alloc>::type {};                          \
+  template <class Key, class Compare, class KeyContainer, class Pred>          \
+  size_t erase_if(NAME<Key, Compare, KeyContainer> &set, Pred pred) {          \
+    return set.__erase_if(pred);                                               \
+  }
+
+__CPP2RUST_FLAT_SET(flat_set, true)
+__CPP2RUST_FLAT_SET(flat_multiset, false)
+#undef __CPP2RUST_FLAT_SET
+} // namespace std
+#endif
+#endif

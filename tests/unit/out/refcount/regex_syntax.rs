@@ -221,6 +221,36 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+pub fn __cpp2rust_copied_0(
+    __return: Ptr<CxxAllocator<i32>>,
+    allocator: LvalueRef<Const<CxxAllocator<i32>>>,
+) {
+    let allocator = allocator.const_cast();
+    {
+        __return.write(CxxAllocator::zero_init());
+        return;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_replaces_allocator_1(
+    a: LvalueRef<Const<CxxAllocator<i32>>>,
+    b: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return false;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_copy_allocator_2(
+    allocator: LvalueRef<CxxAllocator<i32>>,
+    other: LvalueRef<Const<CxxAllocator<i32>>>,
+) {
+    let allocator = allocator.as_pointer();
+    let other = other.const_cast();
+    {}
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -244,13 +274,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut first: Ptr<i8>,
         mut last: Ptr<i8>,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this.clone()) , (first ).clone() , (last ).clone() , )
         });
@@ -261,22 +297,28 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut first: Ptr<i32>,
         mut last: Ptr<i32>,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_wchar_t_ptr_void ( LvalueRef::bind(this.clone()) , (first ).clone() , (last ).clone() , )
         });
     }
 }
 thread_local!(
-    pub static npos_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static npos_4: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
-pub fn operator_eq_2(
+pub fn operator_eq_5(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     >,
@@ -294,7 +336,7 @@ pub fn operator_eq_2(
             )
         }) == 0);
 }
-pub fn operator_le_3(
+pub fn operator_le_6(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     >,
@@ -311,8 +353,8 @@ pub fn operator_le_3(
         )
     }) <= 0);
 }
-pub type anon_4 = usize;
-pub const anon_4___local: anon_4 = 3;
+pub type anon_7 = usize;
+pub const anon_7___local: anon_7 = 3;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -328,10 +370,37 @@ pub struct std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wch
     capacity_: usize,
     #[offset(24)]
     empty_: i32,
+    #[offset(28)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<i32>,
 }
 impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, data_).write(Ptr::<i32>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(CxxAllocator::zero_init());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, allocator: LvalueRef<Const<CxxAllocator<i32>>>) {
+        let allocator = allocator.const_cast();
+        field!(this, data_).write(Ptr::<i32>::null());
+        field!(this, size_).write(0_usize);
+        field!(this, capacity_).write(0_usize);
+        field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(Default::default());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
     }
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -340,10 +409,16 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         >,
     ) {
         let other = other.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        );
+        {
+            temporary!(__tmp_0: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(this.clone(), LvalueRef::bind(temporary!(__tmp_0, ( { __cpp2rust_copied_0 ( __tmp_0.as_pointer() , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ) ))
+        };
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
                 LvalueRef::bind(this.clone()),
@@ -366,6 +441,13 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         field!(this, size_).write(other.with(|__s| __s.size_));
         field!(this, capacity_).write(other.with(|__s| __s.capacity_));
         field!(this, empty_).write(0_i32);
+        field!(this, allocator_).write(Default::default());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__release(
                 LvalueRef::bind((other).clone()),
@@ -376,13 +458,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut chars: Ptr<i32>,
         mut n: usize,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
                 LvalueRef::bind(this.clone()),
@@ -395,13 +483,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         this: Ptr<Self>,
         mut n: usize,
         mut c: i32,
-        _a2: LvalueRef<Const<CxxAllocator<i32>>>,
+        allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
-        let _a2 = _a2.const_cast();
-        this.write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        let allocator = allocator.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(
+            this.clone(),
+            LvalueRef::bind((allocator).clone()),
         );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
+            }
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_60(
                 LvalueRef::bind(this.clone()),
@@ -435,10 +529,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.capacity_) > (anon_4___local as usize)) {
+        return if (this.with(|__s| __s.capacity_) > (anon_7___local as usize)) {
             this.with(|__s| __s.capacity_)
         } else {
-            (anon_4___local as usize)
+            (anon_7___local as usize)
         };
     }
     pub fn append_56(
@@ -449,6 +543,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
             let mut old: Ptr<i32> = ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
                     LvalueRef::bind(this.clone()),
@@ -463,7 +558,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                     n,
                 )
             });
-            old.delete();
+            ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , (old ).clone() , old_capacity , )
+            });
         } else {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
@@ -501,12 +598,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
-                    LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.size_)).wrapping_add(n),
-                )
-            })
-            .delete();
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , ) } ) , )
+            });
         }
         {
             let mut i: usize = 0_usize;
@@ -626,7 +719,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
         }
         let mut size: usize = ((this.with(|__s| __s.size_)).wrapping_sub(n)).wrapping_add(chars_n);
-        let mut replaced : Ptr< i32 > = Ptr::alloc_array((0..( ( if ( size > this .with(|__s| __s . capacity_ ) ) { ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , ) } ) } else { this .with(|__s| __s . capacity_ ) } ) ) . wrapping_add ( 1_usize ) ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
+        let mut capacity: usize = if (size > this.with(|__s| __s.capacity_)) {
+            ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
+            })
+        } else {
+            this.with(|__s| __s.capacity_)
+        };
+        let mut replaced: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (replaced).clone(),
@@ -646,15 +751,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
         });
-        let __rhs = if (size > this.with(|__s| __s.capacity_)) {
-            ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
-            })
-        } else {
-            this.with(|__s| __s.capacity_)
-        };
-        field!(this, capacity_).write(__rhs);
-        this.with(|__s| __s.data_.clone()).delete();
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        field!(this, capacity_).write(capacity);
         field!(this, data_).write((replaced).clone());
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size(
@@ -727,7 +827,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             'loop_: while (i < a_n) && (i < b_n) {
                 'for_body: {
                     if ({
-                        char_traits_lt_5(
+                        char_traits_lt_8(
                             LvalueRef::bind(a.offset((i) as isize)),
                             LvalueRef::bind(b.offset((i) as isize)),
                         )
@@ -735,7 +835,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                         return -1_i32;
                     }
                     if ({
-                        char_traits_lt_5(
+                        char_traits_lt_8(
                             LvalueRef::bind(b.offset((i) as isize)),
                             LvalueRef::bind(a.offset((i) as isize)),
                         )
@@ -763,7 +863,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     fn __check(this: LvalueRef<Const<Self>>, mut pos: usize, mut what: Ptr<i8>) {
         let this = this.const_cast();
         if (pos > this.with(|__s| __s.size_)) {
-            ({ throwing___throw_out_of_range_6((what).clone()) });
+            ({ throwing___throw_out_of_range_9((what).clone()) });
         }
     }
     fn __limit(this: LvalueRef<Const<Self>>, mut pos: usize, mut n: usize) -> usize {
@@ -787,6 +887,23 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         field!(this, size_).write(0_usize);
         field!(this, capacity_).write(0_usize);
     }
+    fn __allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
+        let this = this.as_pointer();
+        {
+            return Ptr::alloc_array(
+                (0..(n).wrapping_add(1_usize))
+                    .map(|_| 0_i32)
+                    .collect::<Box<[i32]>>(),
+            );
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __deallocate(this: LvalueRef<Self>, mut allocated: Ptr<i32>, mut n: usize) {
+        let this = this.as_pointer();
+        {
+            allocated.delete();
+        }
+    }
     fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.const_cast();
         if (n
@@ -795,23 +912,24 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             }))
         {
             ({
-                throwing___throw_length_error_7(Ptr::<i8>::from_string_literal(
+                throwing___throw_length_error_10(Ptr::<i8>::from_string_literal(
                     b"basic_string::_M_create",
                 ))
             });
         }
-        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_4___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
+        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_7___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
     }
     fn __grow(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         let mut capacity: usize = ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
-        let mut grown: Ptr<i32> = Ptr::alloc_array(
-            (0..(capacity).wrapping_add(1_usize))
-                .map(|_| 0_i32)
-                .collect::<Box<[i32]>>(),
-        );
+        let mut grown: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                capacity,
+            )
+        });
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (grown).clone(),
@@ -824,6 +942,27 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         field!(this, data_).write((grown).clone());
         return old;
     }
+    fn __reallocate(this: LvalueRef<Self>, mut n: usize) {
+        let this = this.as_pointer();
+        let mut moved: Ptr<i32> = ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
+                LvalueRef::bind(this.clone()),
+                n,
+            )
+        });
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
+                (moved).clone(),
+                this.with(|__s| __s.data_.clone()),
+                this.with(|__s| __s.size_),
+            )
+        });
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        field!(this, data_).write((moved).clone());
+        field!(this, capacity_).write(n);
+    }
     pub fn append_61_const_char_ptr_void(
         this: LvalueRef<Self>,
         mut first: Ptr<i8>,
@@ -831,13 +970,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        let chars: Value<
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-        > = Rc::new(RefCell::new(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        ));
-        let _dtor_chars = DestroyGuard::new(&chars);
+        object!(chars, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 ({
@@ -855,13 +988,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        let chars: Value<
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-        > = Rc::new(RefCell::new(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        ));
-        let _dtor_chars = DestroyGuard::new(&chars);
+        object!(chars, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 ({
@@ -875,8 +1002,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
     fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+        });
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 impl CopyAssignable
@@ -891,19 +1022,28 @@ impl CopyAssignable
     {
         let this = this.as_pointer();
         let other = other.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_72 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ).as_pointer() ) ;
-    }
-}
-impl Default for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
-    fn default() -> Self {
-        {
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
-                data_: Ptr::<i32>::null(),
-                size_: 0_usize,
-                capacity_: 0_usize,
-                empty_: 0_i32,
+        if (this != (other)) {
+            if ({
+                __cpp2rust_replaces_allocator_1(
+                    LvalueRef::bind(field_ptr!(this, allocator_)),
+                    LvalueRef::bind(field_ptr!(other, allocator_)),
+                )
+            }) {
+                ({
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+                });
+                ({
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__release ( LvalueRef::bind(this.clone()) , )
+                });
             }
+            ({
+                __cpp2rust_copy_allocator_2(
+                    LvalueRef::bind(field_ptr!(this, allocator_)),
+                    LvalueRef::bind(field_ptr!(other, allocator_)),
+                )
+            });
         }
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_72 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ).as_pointer() ) ;
     }
 }
 #[derive(TypeTraits)]
@@ -1753,9 +1893,9 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_0: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::swap ( LvalueRef::bind(temporary!(__tmp_0, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_9(__tmp_0.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
+                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::swap ( LvalueRef::bind(temporary!(__tmp_1, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_9(__tmp_1.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
             })
         };
         return LvalueRef::bind((this).clone());
@@ -1769,9 +1909,9 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_1: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_2: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::swap ( LvalueRef::bind(temporary!(__tmp_1, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_11(__tmp_1.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
+                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::swap ( LvalueRef::bind(temporary!(__tmp_2, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_11(__tmp_2.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
             })
         };
         return LvalueRef::bind((this).clone());
@@ -1866,9 +2006,9 @@ impl CopyAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            temporary!(__tmp_2: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::swap ( LvalueRef::bind(temporary!(__tmp_2, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_9(__tmp_2.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
+                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::swap ( LvalueRef::bind(temporary!(__tmp_3, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_9(__tmp_3.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
             })
         };
         return LvalueRef::bind((this).clone());
@@ -1882,9 +2022,9 @@ impl MoveAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            temporary!(__tmp_3: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::swap ( LvalueRef::bind(temporary!(__tmp_3, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_11(__tmp_3.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
+                std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::swap ( LvalueRef::bind(temporary!(__tmp_4, std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_11(__tmp_4.as_pointer(), RvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
             })
         };
         return LvalueRef::bind((this).clone());
@@ -2214,7 +2354,7 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
     }
 }
 impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {}
-pub fn make_shared_8(
+pub fn make_shared_11(
     __return: Ptr<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>,
     args: RvalueRef<std_regex_constants_syntax_option_type>,
 ) {
@@ -2233,7 +2373,7 @@ pub fn make_shared_8(
     );
     return;
 }
-pub fn operator_eq_9(
+pub fn operator_eq_12(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -2244,7 +2384,7 @@ pub fn operator_eq_9(
         )
     });
 }
-pub fn operator_eq_10(
+pub fn operator_eq_13(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -2255,7 +2395,7 @@ pub fn operator_eq_10(
         )
     });
 }
-pub fn operator_ne_11(
+pub fn operator_ne_14(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -2292,72 +2432,72 @@ pub const std_regex_constants_syntax_option_type___cpp2rust_polynomial:
 pub const std_regex_constants_syntax_option_type___cpp2rust_multiline:
     std_regex_constants_syntax_option_type = 2048;
 thread_local!(
-    pub static icase_12: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static icase_15: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_icase,
     ));
 );
 thread_local!(
-    pub static nosubs_13: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static nosubs_16: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_nosubs,
     ));
 );
 thread_local!(
-    pub static collate_14: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static collate_17: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_collate,
     ));
 );
 thread_local!(
-    pub static ECMAScript_15: Value<std_regex_constants_syntax_option_type> = Rc::new(
+    pub static ECMAScript_18: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_ECMAScript),
     );
 );
 thread_local!(
-    pub static basic_16: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static basic_19: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_basic,
     ));
 );
 thread_local!(
-    pub static extended_17: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static extended_20: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_extended,
     ));
 );
 thread_local!(
-    pub static awk_18: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static awk_21: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_awk,
     ));
 );
 thread_local!(
-    pub static grep_19: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static grep_22: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_grep,
     ));
 );
 thread_local!(
-    pub static egrep_20: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static egrep_23: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_egrep,
     ));
 );
 thread_local!(
-    pub static multiline_21: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
+    pub static multiline_24: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_multiline,
     ));
 );
 thread_local!(
-    pub static __multiline_22: Value<std_regex_constants_syntax_option_type> = Rc::new(
+    pub static __multiline_25: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_multiline),
     );
 );
 thread_local!(
-    pub static __polynomial_23: Value<std_regex_constants_syntax_option_type> = Rc::new(
+    pub static __polynomial_26: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_polynomial),
     );
 );
-pub fn operator_bitand_24(
+pub fn operator_bitand_27(
     mut a: std_regex_constants_syntax_option_type,
     mut b: std_regex_constants_syntax_option_type,
 ) -> std_regex_constants_syntax_option_type {
     return (((a as u32) & (b as u32)) as std_regex_constants_syntax_option_type);
 }
-pub fn operator_bitor_25(
+pub fn operator_bitor_28(
     mut a: std_regex_constants_syntax_option_type,
     mut b: std_regex_constants_syntax_option_type,
 ) -> std_regex_constants_syntax_option_type {
@@ -2389,91 +2529,91 @@ pub const std_regex_constants_match_flag_type___cpp2rust_no_copy:
 pub const std_regex_constants_match_flag_type___cpp2rust_first_only:
     std_regex_constants_match_flag_type = 1024;
 thread_local!(
-    pub static match_default_26: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_default_29: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_default),
     );
 );
 thread_local!(
-    pub static match_not_bol_27: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_not_bol_30: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_bol),
     );
 );
 thread_local!(
-    pub static match_not_eol_28: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_not_eol_31: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_eol),
     );
 );
 thread_local!(
-    pub static match_not_bow_29: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_not_bow_32: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_bow),
     );
 );
 thread_local!(
-    pub static match_not_eow_30: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_not_eow_33: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_eow),
     );
 );
 thread_local!(
-    pub static match_not_null_31: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_not_null_34: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_null),
     );
 );
 thread_local!(
-    pub static match_continuous_32: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_continuous_35: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_continuous),
     );
 );
 thread_local!(
-    pub static match_prev_avail_33: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static match_prev_avail_36: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_prev_avail),
     );
 );
 thread_local!(
-    pub static format_default_34: Value<std_regex_constants_match_flag_type> = Rc::new(
+    pub static format_default_37: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_default),
     );
 );
-pub fn operator_bitand_35(
+pub fn operator_bitand_38(
     mut a: std_regex_constants_match_flag_type,
     mut b: std_regex_constants_match_flag_type,
 ) -> std_regex_constants_match_flag_type {
     return (((a as u32) & (b as u32)) as std_regex_constants_match_flag_type);
 }
-pub fn operator_bitor_36(
+pub fn operator_bitor_39(
     mut a: std_regex_constants_match_flag_type,
     mut b: std_regex_constants_match_flag_type,
 ) -> std_regex_constants_match_flag_type {
     return (((a as u32) | (b as u32)) as std_regex_constants_match_flag_type);
 }
-pub fn operator_bitnot_37(
+pub fn operator_bitnot_40(
     mut a: std_regex_constants_match_flag_type,
 ) -> std_regex_constants_match_flag_type {
     return ((!(a as u32)) as std_regex_constants_match_flag_type);
 }
-pub fn operator_bitand_assign_38(
+pub fn operator_bitand_assign_41(
     a: LvalueRef<std_regex_constants_match_flag_type>,
     mut b: std_regex_constants_match_flag_type,
 ) -> LvalueRef<std_regex_constants_match_flag_type> {
     let a = a.as_pointer();
     return LvalueRef::bind(
-        match ({ ({ operator_bitand_35((a.read()), b) }) }, (a).clone()) {
-            (__tmp_5, __tmp_4) => {
-                __tmp_4.write(__tmp_5);
-                __tmp_4
+        match ({ ({ operator_bitand_38((a.read()), b) }) }, (a).clone()) {
+            (__tmp_6, __tmp_5) => {
+                __tmp_5.write(__tmp_6);
+                __tmp_5
             }
         },
     );
 }
-pub fn operator_bitor_assign_39(
+pub fn operator_bitor_assign_42(
     a: LvalueRef<std_regex_constants_match_flag_type>,
     mut b: std_regex_constants_match_flag_type,
 ) -> LvalueRef<std_regex_constants_match_flag_type> {
     let a = a.as_pointer();
     return LvalueRef::bind(
-        match ({ ({ operator_bitor_36((a.read()), b) }) }, (a).clone()) {
-            (__tmp_7, __tmp_6) => {
-                __tmp_6.write(__tmp_7);
-                __tmp_6
+        match ({ ({ operator_bitor_39((a.read()), b) }) }, (a).clone()) {
+            (__tmp_8, __tmp_7) => {
+                __tmp_7.write(__tmp_8);
+                __tmp_7
             }
         },
     );
@@ -2503,71 +2643,71 @@ pub const std_regex_constants_error_type___cpp2rust_error_null: std_regex_consta
 pub const std_regex_constants_error_type___cpp2rust_error_grammar: std_regex_constants_error_type =
     14;
 thread_local!(
-    pub static error_collate_40: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_collate_43: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_collate,
     ));
 );
 thread_local!(
-    pub static error_ctype_41: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_ctype_44: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_ctype,
     ));
 );
 thread_local!(
-    pub static error_escape_42: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_escape_45: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_escape,
     ));
 );
 thread_local!(
-    pub static error_backref_43: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_backref_46: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_backref,
     ));
 );
 thread_local!(
-    pub static error_brack_44: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_brack_47: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_brack,
     ));
 );
 thread_local!(
-    pub static error_paren_45: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_paren_48: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_paren,
     ));
 );
 thread_local!(
-    pub static error_brace_46: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_brace_49: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_brace,
     ));
 );
 thread_local!(
-    pub static error_badbrace_47: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_badbrace_50: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_badbrace,
     ));
 );
 thread_local!(
-    pub static error_range_48: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_range_51: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_range,
     ));
 );
 thread_local!(
-    pub static error_space_49: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_space_52: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_space,
     ));
 );
 thread_local!(
-    pub static error_badrepeat_50: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_badrepeat_53: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_badrepeat,
     ));
 );
 thread_local!(
-    pub static error_complexity_51: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_complexity_54: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_complexity,
     ));
 );
 thread_local!(
-    pub static error_stack_52: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
+    pub static error_stack_55: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_stack,
     ));
 );
-pub fn __cpp2rust_regex_message_53(mut code: std_regex_constants_error_type) -> Ptr<i8> {
+pub fn __cpp2rust_regex_message_56(mut code: std_regex_constants_error_type) -> Ptr<i8> {
     'switch: {
         match { (code as i32) } {
             __v if __v == ((0 as std_regex_constants_error_type) as i32) => {
@@ -2765,7 +2905,7 @@ impl std_regex_error {
     pub fn constructor_1(this: Ptr<Self>, mut code: std_regex_constants_error_type) {
         std_runtime_error::constructor_2(
             field_ptr!(this, __base),
-            ({ __cpp2rust_regex_message_53(code) }),
+            ({ __cpp2rust_regex_message_56(code) }),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -2831,43 +2971,43 @@ impl std_regex_error {
     }
 }
 thread_local!(
-    pub static upper_54: Value<u32> = Rc::new(RefCell::new(1_u32));
+    pub static upper_57: Value<u32> = Rc::new(RefCell::new(1_u32));
 );
 thread_local!(
-    pub static lower_55: Value<u32> = Rc::new(RefCell::new(2_u32));
+    pub static lower_58: Value<u32> = Rc::new(RefCell::new(2_u32));
 );
 thread_local!(
-    pub static alpha_56: Value<u32> = Rc::new(RefCell::new(4_u32));
+    pub static alpha_59: Value<u32> = Rc::new(RefCell::new(4_u32));
 );
 thread_local!(
-    pub static digit_57: Value<u32> = Rc::new(RefCell::new(8_u32));
+    pub static digit_60: Value<u32> = Rc::new(RefCell::new(8_u32));
 );
 thread_local!(
-    pub static xdigit_58: Value<u32> = Rc::new(RefCell::new(16_u32));
+    pub static xdigit_61: Value<u32> = Rc::new(RefCell::new(16_u32));
 );
 thread_local!(
-    pub static space_59: Value<u32> = Rc::new(RefCell::new(32_u32));
+    pub static space_62: Value<u32> = Rc::new(RefCell::new(32_u32));
 );
 thread_local!(
-    pub static print_60: Value<u32> = Rc::new(RefCell::new(64_u32));
+    pub static print_63: Value<u32> = Rc::new(RefCell::new(64_u32));
 );
 thread_local!(
-    pub static graph_61: Value<u32> = Rc::new(RefCell::new(128_u32));
+    pub static graph_64: Value<u32> = Rc::new(RefCell::new(128_u32));
 );
 thread_local!(
-    pub static cntrl_62: Value<u32> = Rc::new(RefCell::new(256_u32));
+    pub static cntrl_65: Value<u32> = Rc::new(RefCell::new(256_u32));
 );
 thread_local!(
-    pub static punct_63: Value<u32> = Rc::new(RefCell::new(512_u32));
+    pub static punct_66: Value<u32> = Rc::new(RefCell::new(512_u32));
 );
 thread_local!(
-    pub static alnum_64: Value<u32> = Rc::new(RefCell::new(1024_u32));
+    pub static alnum_67: Value<u32> = Rc::new(RefCell::new(1024_u32));
 );
 thread_local!(
-    pub static blank_65: Value<u32> = Rc::new(RefCell::new(2048_u32));
+    pub static blank_68: Value<u32> = Rc::new(RefCell::new(2048_u32));
 );
 thread_local!(
-    pub static underscore_66: Value<u32> = Rc::new(RefCell::new(4096_u32));
+    pub static underscore_69: Value<u32> = Rc::new(RefCell::new(4096_u32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2900,11 +3040,11 @@ impl std___cpp2rust_regex_ctype {
     }
     pub fn to_upper_4(mut c: i8) -> i8 {
         return (({
-            let mut __tmp_8 = { ((c as u8) as i32) };
-            if (0..=255).contains(&(__tmp_8)) {
-                ((__tmp_8) as u8).to_ascii_uppercase() as i32
+            let mut __tmp_9 = { ((c as u8) as i32) };
+            if (0..=255).contains(&(__tmp_9)) {
+                ((__tmp_9) as u8).to_ascii_uppercase() as i32
             } else {
-                (__tmp_8)
+                (__tmp_9)
             }
         }) as i8);
     }
@@ -2977,30 +3117,30 @@ impl std_regex_traits_char_ {
         let last = last.as_pointer();
         let this = this.const_cast();
         {
-            temporary!(__tmp_9: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_10: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_11: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_11: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_12: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                temporary!(
-                    __tmp_9,
-                    Constructor::construct(
-                        (__tmp_9.as_pointer()),
-                        (((first).clone()).bind_lvalue_const(),)
-                    )
-                );
                 temporary!(
                     __tmp_10,
                     Constructor::construct(
                         (__tmp_10.as_pointer()),
+                        (((first).clone()).bind_lvalue_const(),)
+                    )
+                );
+                temporary!(
+                    __tmp_11,
+                    Constructor::construct(
+                        (__tmp_11.as_pointer()),
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                temporary!(__tmp_11 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_67(
+                temporary!(__tmp_12 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                basic_string_construct_70(
                     __return.clone(),
-                    ParameterObject::bind(__tmp_9.as_pointer()),
                     ParameterObject::bind(__tmp_10.as_pointer()),
-                    LvalueRef::bind(__tmp_11.as_pointer()),
+                    ParameterObject::bind(__tmp_11.as_pointer()),
+                    LvalueRef::bind(__tmp_12.as_pointer()),
                 )
             })
         };
@@ -3023,7 +3163,7 @@ impl std_regex_traits_char_ {
         ) {
             'for_body: {
                 {
-                    let mut __tmp_12 = {
+                    let mut __tmp_13 = {
                         ({
                             std___cpp2rust_regex_ctype::to_lower_3(
                                 ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
@@ -3034,7 +3174,7 @@ impl std_regex_traits_char_ {
                     };
                     key.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push((__tmp_12));
+                        (*__b0).push((__tmp_13));
                         (*__b0).push(0)
                     })
                 };
@@ -3056,11 +3196,11 @@ impl std_regex_traits_char_ {
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 {
-                    let mut __tmp_13 =
+                    let mut __tmp_14 =
                         { ({ std___cpp2rust_regex_ctype::to_lower_3((first.read())) }) };
                     key.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push((__tmp_13));
+                        (*__b0).push((__tmp_14));
                         (*__b0).push(0)
                     })
                 };
@@ -3082,12 +3222,12 @@ impl std_regex_traits_char_ {
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 {
-                    let mut __tmp_14 = {
+                    let mut __tmp_15 = {
                         ({ std___cpp2rust_regex_ctype::narrow_7((first.read()), ('\0' as i8)) })
                     };
                     name.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push((__tmp_14));
+                        (*__b0).push((__tmp_15));
                         (*__b0).push(0)
                     })
                 };
@@ -3112,7 +3252,7 @@ impl std_regex_traits_char_ {
                 'for_body: {
                     if ({
                         let __idx0 = (i) as usize;
-                        names_68.with(|rc| rc.borrow()[__idx0].clone())
+                        names_71.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .with_c_str(|__s| {
                         (*name.borrow())[..(*name.borrow()).len().saturating_sub(1)] == *__s
@@ -3136,7 +3276,7 @@ impl std_regex_traits_char_ {
                 'for_body: {
                     if ({
                         let __idx0 = (i) as usize;
-                        more_names_69.with(|rc| rc.borrow()[__idx0].clone())
+                        more_names_72.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .with_c_str(|__s| {
                         (*name.borrow())[..(*name.borrow()).len().saturating_sub(1)] == *__s
@@ -3160,7 +3300,7 @@ impl std_regex_traits_char_ {
                 'for_body: {
                     if ({
                         let __idx0 = (i) as usize;
-                        last_names_70.with(|rc| rc.borrow()[__idx0].clone())
+                        last_names_73.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .with_c_str(|__s| {
                         (*name.borrow())[..(*name.borrow()).len().saturating_sub(1)] == *__s
@@ -3193,7 +3333,7 @@ impl std_regex_traits_char_ {
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 {
-                    let mut __tmp_15 = {
+                    let mut __tmp_16 = {
                         ({
                             std___cpp2rust_regex_ctype::to_lower_3(
                                 ({
@@ -3207,7 +3347,7 @@ impl std_regex_traits_char_ {
                     };
                     name.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push((__tmp_15));
+                        (*__b0).push((__tmp_16));
                         (*__b0).push(0)
                     })
                 };
@@ -3220,14 +3360,14 @@ impl std_regex_traits_char_ {
                 'for_body: {
                     if ({
                         let __idx0 = (i) as usize;
-                        names_71.with(|rc| rc.borrow()[__idx0].clone())
+                        names_74.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .with_c_str(|__s| {
                         (*name.borrow())[..(*name.borrow()).len().saturating_sub(1)] == *__s
                     }) {
                         let mut mask: u32 = ({
                             let __idx0 = (i) as usize;
-                            masks_72.with(|rc| rc.borrow()[__idx0])
+                            masks_75.with(|rc| rc.borrow()[__idx0])
                         });
                         if (nocase) && ((mask == (2 as u32)) || (mask == (1 as u32))) {
                             return (4 as u32);
@@ -3273,8 +3413,8 @@ impl std_regex_traits_wchar_t_ {
     ) {
         let this = this.const_cast();
         {
-            temporary!(__tmp_16: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(__return.clone(), (first ).clone() , (last ).clone() , LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+            temporary!(__tmp_17: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(__return.clone(), (first ).clone() , (last ).clone() , LvalueRef::bind(temporary!(__tmp_17 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
         };
         return;
     }
@@ -3285,13 +3425,7 @@ impl std_regex_traits_wchar_t_ {
         mut last: Ptr<i32>,
     ) {
         let this = this.const_cast();
-        let key: Value<
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-        > = Rc::new(RefCell::new(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
-        ));
-        let _dtor_key = DestroyGuard::new(&key);
+        object!(key, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 ({
@@ -3318,7 +3452,7 @@ impl std_regex_traits_wchar_t_ {
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 {
-                    let mut __tmp_17 = {
+                    let mut __tmp_18 = {
                         ({
                             std___cpp2rust_regex_ctype::to_lower_3(
                                 ({
@@ -3332,7 +3466,7 @@ impl std_regex_traits_wchar_t_ {
                     };
                     name.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push((__tmp_17));
+                        (*__b0).push((__tmp_18));
                         (*__b0).push(0)
                     })
                 };
@@ -3345,14 +3479,14 @@ impl std_regex_traits_wchar_t_ {
                 'for_body: {
                     if ({
                         let __idx0 = (i) as usize;
-                        names_73.with(|rc| rc.borrow()[__idx0].clone())
+                        names_76.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .with_c_str(|__s| {
                         (*name.borrow())[..(*name.borrow()).len().saturating_sub(1)] == *__s
                     }) {
                         let mut mask: u32 = ({
                             let __idx0 = (i) as usize;
-                            masks_74.with(|rc| rc.borrow()[__idx0])
+                            masks_77.with(|rc| rc.borrow()[__idx0])
                         });
                         if (nocase) && ((mask == (2 as u32)) || (mask == (1 as u32))) {
                             return (4 as u32);
@@ -3518,7 +3652,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let this = this.const_cast();
         let traits = traits.const_cast();
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
             )
@@ -3530,7 +3664,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
             });
         }
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (8 as std_regex_constants_syntax_option_type),
             )
@@ -3552,15 +3686,15 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let traits = traits.const_cast();
         let symbol = symbol.as_pointer();
         {
-            temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_19: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 symbol.write(
                     (temporary!(
-                        __tmp_18,
+                        __tmp_19,
                         ({
                             std_regex_traits_char_::lookup_collatename_7_const_char_ptr(
                                 LvalueRef::bind((traits).clone()),
-                                __tmp_18.as_pointer(),
+                                __tmp_19.as_pointer(),
                                 (name.decay()),
                                 {
                                     (name.decay())
@@ -3651,15 +3785,15 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
             );
         }
         {
-            temporary!(__tmp_19: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             CxxVector::push_back(
                 (field_ptr!(this, equivalences)).bind_lvalue(),
                 (temporary!(
-                    __tmp_19,
+                    __tmp_20,
                     ({
                         std_regex_traits_char_::transform_primary_6_const_char_ptr(
                             LvalueRef::bind((traits).clone()),
-                            __tmp_19.as_pointer(),
+                            __tmp_20.as_pointer(),
                             (symbol.decay()),
                             { (symbol.decay()).offset(((*symbol.borrow()).len() - 1) as isize) },
                         )
@@ -3684,7 +3818,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                 (name.decay()),
                 { (name.decay()).offset(((*name.upgrade().deref()).len() - 1) as isize) },
                 ((({
-                    operator_bitand_24(
+                    operator_bitand_27(
                         this.with(|__s| __s.flags),
                         (1 as std_regex_constants_syntax_option_type),
                     )
@@ -3766,7 +3900,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let mut first: i8 = (({ ((*this.upgrade().deref()).range_firsts).element((i)) }).read());
         let mut last: i8 = (({ ((*this.upgrade().deref()).range_lasts).element((i)) }).read());
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
             )
@@ -3779,7 +3913,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                 || (((first as i32) <= (upper as i32)) && ((upper as i32) <= (last as i32)));
         }
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (8 as std_regex_constants_syntax_option_type),
             )
@@ -3811,28 +3945,28 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
             ));
             let _dtor_text = DestroyGuard::new(&text);
             object!(key, (Vec<i8>), |key| {
-                temporary!(__tmp_20: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_21: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_22: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_20 = Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))))
+                        __tmp_21 = Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))))
                     );
                     temporary!(
-                        __tmp_21 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                        __tmp_22 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                             (text.decay()).to_last()
                         )))
                     );
-                    std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , key.clone() , ParameterObject::bind(__tmp_20.as_pointer()) , ParameterObject::bind(__tmp_21.as_pointer()) , )
+                    std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , key.clone() , ParameterObject::bind(__tmp_21.as_pointer()) , ParameterObject::bind(__tmp_22.as_pointer()) , )
                 })
             });
             return {
-                temporary!(__tmp_23: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_24: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_26: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_25: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_27: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ( ((*temporary!(__tmp_22, ( { temporary!(__tmp_23 = Rc::new(RefCell::new(RandomAccessIterator::Vec((from .decay() )) ))); temporary!(__tmp_24 = Rc::new(RefCell::new(RandomAccessIterator::Vec((from .decay() ).to_last()) ))); std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , __tmp_22.as_pointer() , ParameterObject::bind(__tmp_23.as_pointer()) , ParameterObject::bind(__tmp_24.as_pointer()) , ) } ) ) .upgrade().deref()) ).compare_chars(((*key.borrow()) ).chars()).is_le() ) && ( ((*key.borrow()) ).compare_chars(((*temporary!(__tmp_25, ( { temporary!(__tmp_26 = Rc::new(RefCell::new(RandomAccessIterator::Vec((to .decay() )) ))); temporary!(__tmp_27 = Rc::new(RefCell::new(RandomAccessIterator::Vec((to .decay() ).to_last()) ))); std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , __tmp_25.as_pointer() , ParameterObject::bind(__tmp_26.as_pointer()) , ParameterObject::bind(__tmp_27.as_pointer()) , ) } ) ) .upgrade().deref()) ).chars()).is_le() )
+                temporary!(__tmp_28: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ( ((*temporary!(__tmp_23, ( { temporary!(__tmp_24 = Rc::new(RefCell::new(RandomAccessIterator::Vec((from .decay() )) ))); temporary!(__tmp_25 = Rc::new(RefCell::new(RandomAccessIterator::Vec((from .decay() ).to_last()) ))); std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , __tmp_23.as_pointer() , ParameterObject::bind(__tmp_24.as_pointer()) , ParameterObject::bind(__tmp_25.as_pointer()) , ) } ) ) .upgrade().deref()) ).compare_chars(((*key.borrow()) ).chars()).is_le() ) && ( ((*key.borrow()) ).compare_chars(((*temporary!(__tmp_26, ( { temporary!(__tmp_27 = Rc::new(RefCell::new(RandomAccessIterator::Vec((to .decay() )) ))); temporary!(__tmp_28 = Rc::new(RefCell::new(RandomAccessIterator::Vec((to .decay() ).to_last()) ))); std_regex_traits_char_::transform_5_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , __tmp_26.as_pointer() , ParameterObject::bind(__tmp_27.as_pointer()) , ParameterObject::bind(__tmp_28.as_pointer()) , ) } ) ) .upgrade().deref()) ).chars()).is_le() )
             };
         }
         return ((first as i32) <= (c as i32)) && ((c as i32) <= (last as i32));
@@ -3901,18 +4035,18 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
             ));
             let _dtor_text = DestroyGuard::new(&text);
             object!(key, (Vec<i8>), |key| {
-                temporary!(__tmp_28: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_29: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_30: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_28 = Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))))
+                        __tmp_29 = Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))))
                     );
                     temporary!(
-                        __tmp_29 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                        __tmp_30 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                             (text.decay()).to_last()
                         )))
                     );
-                    std_regex_traits_char_::transform_primary_6_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , key.clone() , ParameterObject::bind(__tmp_28.as_pointer()) , ParameterObject::bind(__tmp_29.as_pointer()) , )
+                    std_regex_traits_char_::transform_primary_6_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char___ ( LvalueRef::bind((traits ).clone()) , key.clone() , ParameterObject::bind(__tmp_29.as_pointer()) , ParameterObject::bind(__tmp_30.as_pointer()) , )
                 })
             });
             {
@@ -4146,7 +4280,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         let this = this.const_cast();
         let traits = traits.const_cast();
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
             )
@@ -4158,7 +4292,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             });
         }
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (8 as std_regex_constants_syntax_option_type),
             )
@@ -4182,7 +4316,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         let mut first: i32 = (({ ((*this.upgrade().deref()).range_firsts).element((i)) }).read());
         let mut last: i32 = (({ ((*this.upgrade().deref()).range_lasts).element((i)) }).read());
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
             )
@@ -4194,7 +4328,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             return ((first <= lower) && (lower <= last)) || ((first <= upper) && (upper <= last));
         }
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags),
                 (8 as std_regex_constants_syntax_option_type),
             )
@@ -4205,24 +4339,24 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 from,
                 (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__),
                 |from| {
-                    temporary!(__tmp_30: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(from.clone(), 1_usize , first , LvalueRef::bind(temporary!(__tmp_30 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+                    temporary!(__tmp_31: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(from.clone(), 1_usize , first , LvalueRef::bind(temporary!(__tmp_31 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
                 }
             );
             object!(
                 to,
                 (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__),
                 |to| {
-                    temporary!(__tmp_31: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(to.clone(), 1_usize , last , LvalueRef::bind(temporary!(__tmp_31 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+                    temporary!(__tmp_32: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(to.clone(), 1_usize , last , LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
                 }
             );
             object!(
                 text,
                 (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__),
                 |text| {
-                    temporary!(__tmp_32: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(text.clone(), 1_usize , c , LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+                    temporary!(__tmp_33: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(text.clone(), 1_usize , c , LvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
                 }
             );
             object!(
@@ -4242,15 +4376,15 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 })
             );
             return {
-                temporary!(__tmp_33: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_34: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_35: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_33,
+                        __tmp_34,
                         ({
                             std_regex_traits_wchar_t_::transform_5_const_wchar_t_ptr(
                                 LvalueRef::bind((traits).clone()),
-                                __tmp_33.as_pointer(),
+                                __tmp_34.as_pointer(),
                                 ({
                                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(from .as_pointer() ) , )
                                 }),
@@ -4260,17 +4394,17 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                             )
                         })
                     );
-                    operator_le_3(
-                        LvalueRef::bind(__tmp_33.as_pointer()),
+                    operator_le_6(
+                        LvalueRef::bind(__tmp_34.as_pointer()),
                         LvalueRef::bind(key.as_pointer()),
                     )
                 }) && ({
                     temporary!(
-                        __tmp_34,
+                        __tmp_35,
                         ({
                             std_regex_traits_wchar_t_::transform_5_const_wchar_t_ptr(
                                 LvalueRef::bind((traits).clone()),
-                                __tmp_34.as_pointer(),
+                                __tmp_35.as_pointer(),
                                 ({
                                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(to .as_pointer() ) , )
                                 }),
@@ -4280,9 +4414,9 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                             )
                         })
                     );
-                    operator_le_3(
+                    operator_le_6(
                         LvalueRef::bind(key.as_pointer()),
-                        LvalueRef::bind(__tmp_34.as_pointer()),
+                        LvalueRef::bind(__tmp_35.as_pointer()),
                     )
                 })
             };
@@ -4348,8 +4482,8 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 text,
                 (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__),
                 |text| {
-                    temporary!(__tmp_35: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(text.clone(), 1_usize , c , LvalueRef::bind(temporary!(__tmp_35 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+                    temporary!(__tmp_36: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(text.clone(), 1_usize , c , LvalueRef::bind(temporary!(__tmp_36 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
                 }
             );
             object!(
@@ -4373,7 +4507,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 'loop_: while (i < ((*this.upgrade().deref()).equivalences).size()) {
                     'for_body: {
                         if ({
-                            operator_eq_2(
+                            operator_eq_5(
                                 LvalueRef::bind(
                                     ({ ((*this.upgrade().deref()).equivalences).element((i)) }),
                                 ),
@@ -4984,25 +5118,25 @@ impl std___cpp2rust_regex_scanner_char_ {
         }
     }
     fn special_characters(mut flags: std_regex_constants_syntax_option_type) -> Ptr<i8> {
-        if ((({ operator_bitand_24(flags, (16 as std_regex_constants_syntax_option_type)) })
+        if ((({ operator_bitand_27(flags, (16 as std_regex_constants_syntax_option_type)) })
             as u32)
             != 0_u32)
         {
             return Ptr::<i8>::from_string_literal(b"^$\\.*+?()[]{}|");
         }
-        if ((({ operator_bitand_24(flags, (32 as std_regex_constants_syntax_option_type)) })
+        if ((({ operator_bitand_27(flags, (32 as std_regex_constants_syntax_option_type)) })
             as u32)
             != 0_u32)
         {
             return Ptr::<i8>::from_string_literal(b".[\\*^$");
         }
-        if ((({ operator_bitand_24(flags, (256 as std_regex_constants_syntax_option_type)) })
+        if ((({ operator_bitand_27(flags, (256 as std_regex_constants_syntax_option_type)) })
             as u32)
             != 0_u32)
         {
             return Ptr::<i8>::from_string_literal(b".[\\*^$\n");
         }
-        if ((({ operator_bitand_24(flags, (512 as std_regex_constants_syntax_option_type)) })
+        if ((({ operator_bitand_27(flags, (512 as std_regex_constants_syntax_option_type)) })
             as u32)
             != 0_u32)
         {
@@ -5013,7 +5147,7 @@ impl std___cpp2rust_regex_scanner_char_ {
     fn is_ecma(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (16 as std_regex_constants_syntax_option_type),
             )
@@ -5023,10 +5157,10 @@ impl std___cpp2rust_regex_scanner_char_ {
     fn is_basic(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 ({
-                    operator_bitor_25(
+                    operator_bitor_28(
                         (32 as std_regex_constants_syntax_option_type),
                         (256 as std_regex_constants_syntax_option_type),
                     )
@@ -5038,7 +5172,7 @@ impl std___cpp2rust_regex_scanner_char_ {
     fn is_awk(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (128 as std_regex_constants_syntax_option_type),
             )
@@ -5069,7 +5203,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         let this = this.as_pointer();
         field!(this, token).write(t);
         ({
-            basic_string_assign_75(
+            basic_string_assign_78(
                 LvalueRef::bind(field_ref!(this, value).as_pointer()),
                 1_usize,
                 c,
@@ -5330,7 +5464,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                 __v.prefix_inc();
             });
         } else if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (2 as std_regex_constants_syntax_option_type),
             )
@@ -5521,7 +5655,7 @@ impl std___cpp2rust_regex_scanner_char_ {
     fn eat_digits(this: LvalueRef<Self>, mut first: i8) {
         let this = this.as_pointer();
         ({
-            basic_string_assign_75(
+            basic_string_assign_78(
                 LvalueRef::bind(field_ref!(this, value).as_pointer()),
                 1_usize,
                 first,
@@ -5531,7 +5665,7 @@ impl std___cpp2rust_regex_scanner_char_ {
             std___cpp2rust_regex_scanner_char_::next_is_digit(LvalueRef::bind(this.clone()))
         }) {
             {
-                let mut __tmp_36 = {
+                let mut __tmp_37 = {
                     (vec_elem!(
                         this,
                         text_,
@@ -5541,7 +5675,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                 };
                 field!(this, value).with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push((__tmp_36));
+                    (*__b0).push((__tmp_37));
                     (*__b0).push(0)
                 })
             };
@@ -5774,7 +5908,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                         );
                     }
                     {
-                        let mut __tmp_37 = {
+                        let mut __tmp_38 = {
                             (vec_elem!(
                                 this,
                                 text_,
@@ -5784,7 +5918,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                         };
                         field!(this, value).with_mut(|__b0| {
                             (*__b0).pop();
-                            (*__b0).push((__tmp_37));
+                            (*__b0).push((__tmp_38));
                             (*__b0).push(0)
                         })
                     };
@@ -5881,7 +6015,7 @@ impl std___cpp2rust_regex_scanner_char_ {
             });
         } else if ((c as i32) >= (('0' as i8) as i32)) && ((c as i32) <= (('7' as i8) as i32)) {
             ({
-                basic_string_assign_75(
+                basic_string_assign_78(
                     LvalueRef::bind(field_ref!(this, value).as_pointer()),
                     1_usize,
                     c,
@@ -5900,7 +6034,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                 {
                     'for_body: {
                         {
-                            let mut __tmp_38 = {
+                            let mut __tmp_39 = {
                                 (vec_elem!(
                                     this,
                                     text_,
@@ -5910,7 +6044,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                             };
                             field!(this, value).with_mut(|__b0| {
                                 (*__b0).pop();
-                                (*__b0).push((__tmp_38));
+                                (*__b0).push((__tmp_39));
                                 (*__b0).push(0)
                             })
                         };
@@ -5963,7 +6097,7 @@ impl std___cpp2rust_regex_scanner_char_ {
             != (c as i32))
         {
             {
-                let mut __tmp_39 = {
+                let mut __tmp_40 = {
                     (vec_elem!(
                         this,
                         text_,
@@ -5973,7 +6107,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                 };
                 field!(this, value).with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push((__tmp_39));
+                    (*__b0).push((__tmp_40));
                     (*__b0).push(0)
                 })
             };
@@ -5995,9 +6129,9 @@ impl std___cpp2rust_regex_scanner_char_ {
                     std_regex_error::constructor_1(
                         __p.clone(),
                         if ((c as i32) == ((':' as i8) as i32)) {
-                            error_ctype_41.with(|rc| *rc.borrow())
+                            error_ctype_44.with(|rc| *rc.borrow())
                         } else {
-                            error_collate_40.with(|rc| *rc.borrow())
+                            error_collate_43.with(|rc| *rc.borrow())
                         },
                     );
                     __p
@@ -6115,18 +6249,18 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     ) {
         let text = text.const_cast();
         {
-            temporary!(__tmp_40: Value<std_regex_constants_syntax_option_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_41: Value<std_regex_constants_syntax_option_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_40 = Rc::new(RefCell::new(
+                    __tmp_41 = Rc::new(RefCell::new(
                         ({
                             std___cpp2rust_regex_compiler_std_regex_traits_char__::validate(flags)
                         })
                     ))
                 );
-                make_shared_8(
+                make_shared_11(
                     field_ptr!(this, automaton),
-                    RvalueRef::bind(__tmp_40.as_pointer()),
+                    RvalueRef::bind(__tmp_41.as_pointer()),
                 )
             })
         };
@@ -6233,10 +6367,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             );
         }
         {
-            temporary!(__tmp_41: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_42: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_41 = Rc::new(RefCell::new(
+                    __tmp_42 = Rc::new(RefCell::new(
                         ({
                             std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                                 LvalueRef::bind(this.clone()),
@@ -6247,7 +6381,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(all.as_pointer()),
-                    LvalueRef::bind(__tmp_41.as_pointer()),
+                    LvalueRef::bind(__tmp_42.as_pointer()),
                 )
             })
         };
@@ -6309,18 +6443,18 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         mut flags: std_regex_constants_syntax_option_type,
     ) -> std_regex_constants_syntax_option_type {
         let mut grammar: std_regex_constants_syntax_option_type = ({
-            operator_bitand_24(
+            operator_bitand_27(
                 flags,
                 ({
-                    operator_bitor_25(
+                    operator_bitor_28(
                         ({
-                            operator_bitor_25(
+                            operator_bitor_28(
                                 ({
-                                    operator_bitor_25(
+                                    operator_bitor_28(
                                         ({
-                                            operator_bitor_25(
+                                            operator_bitor_28(
                                                 ({
-                                                    operator_bitor_25 ( (16 as std_regex_constants_syntax_option_type ) , (32 as std_regex_constants_syntax_option_type ) , )
+                                                    operator_bitor_28 ( (16 as std_regex_constants_syntax_option_type ) , (32 as std_regex_constants_syntax_option_type ) , )
                                                 }),
                                                 (64 as std_regex_constants_syntax_option_type),
                                             )
@@ -6337,7 +6471,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             )
         });
         if ((grammar as u32) == 0_u32) {
-            return ({ operator_bitor_25(flags, (16 as std_regex_constants_syntax_option_type)) });
+            return ({ operator_bitor_28(flags, (16 as std_regex_constants_syntax_option_type)) });
         }
         if (((grammar as u32) & ((grammar as u32).wrapping_sub(1_u32))) != 0_u32) {
             ::libcc2rs::throw(
@@ -6473,8 +6607,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             'loop_: while (i < (originals).size()) {
                 'for_body: {
                     let mut id: i64 = ({
-                        let mut __tmp_42 = { (((originals).element((i)).read()) as usize) };
-                        ({ ((*this.upgrade().deref()).copies_).element((__tmp_42)) })
+                        let mut __tmp_43 = { (((originals).element((i)).read()) as usize) };
+                        ({ ((*this.upgrade().deref()).copies_).element((__tmp_43)) })
                     }
                     .read());
                     let state : Value<std___cpp2rust_regex_state > = Rc::new(RefCell::new((*({ ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element((( id as usize ) )) }) .upgrade().deref()) )) ;
@@ -6521,8 +6655,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             'loop_: while (i < (originals).size()) {
                 'for_body: {
                     {
-                        let mut __tmp_43 = { (((originals).element((i)).read()) as usize) };
-                        ({ ((*this.upgrade().deref()).copies_).element((__tmp_43)) })
+                        let mut __tmp_44 = { (((originals).element((i)).read()) as usize) };
+                        ({ ((*this.upgrade().deref()).copies_).element((__tmp_44)) })
                     }
                     .write((-1_i32 as i64));
                 }
@@ -6537,23 +6671,23 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             return false;
         }
         {
-            temporary!(__tmp_44: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_45: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_46: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_44 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                    __tmp_45 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                         (field_ref!(field_ptr!(this, scanner_), value).decay())
                     )))
                 );
                 temporary!(
-                    __tmp_45 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                    __tmp_46 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                         (field_ref!(field_ptr!(this, scanner_), value).decay()).to_last()
                     )))
                 );
-                basic_string_assign_76(
+                basic_string_assign_79(
                     LvalueRef::bind(field_ref!(this, value_).as_pointer()),
-                    ParameterObject::bind(__tmp_44.as_pointer()),
                     ParameterObject::bind(__tmp_45.as_pointer()),
+                    ParameterObject::bind(__tmp_46.as_pointer()),
                 )
             })
         };
@@ -6722,10 +6856,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             ))
         }) {
             {
-                temporary!(__tmp_46: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_47: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_46 = Rc::new(RefCell::new(
+                        __tmp_47 = Rc::new(RefCell::new(
                             ({
                                 std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                                     LvalueRef::bind(this.clone()),
@@ -6736,7 +6870,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
                         LvalueRef::bind(this.clone()),
                         LvalueRef::bind(all.as_pointer()),
-                        LvalueRef::bind(__tmp_46.as_pointer()),
+                        LvalueRef::bind(__tmp_47.as_pointer()),
                     )
                 })
             };
@@ -6939,7 +7073,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     fn lazy(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (16 as std_regex_constants_syntax_option_type),
             )
@@ -7265,10 +7399,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             'loop_: while (i < least) {
                 'for_body: {
                     {
-                        temporary!(__tmp_47: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_48: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         ({
                             temporary!(
-                                __tmp_47 = Rc::new(RefCell::new(
+                                __tmp_48 = Rc::new(RefCell::new(
                                     ({
                                         std___cpp2rust_regex_compiler_std_regex_traits_char__::clone(
                                             LvalueRef::bind(this.clone()),
@@ -7280,7 +7414,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                             std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
                                 LvalueRef::bind(this.clone()),
                                 LvalueRef::bind(all.as_pointer()),
-                                LvalueRef::bind(__tmp_47.as_pointer()),
+                                LvalueRef::bind(__tmp_48.as_pointer()),
                             )
                         })
                     };
@@ -7372,13 +7506,13 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     'for_body: {
                         let mut copy : std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ( { std___cpp2rust_regex_compiler_std_regex_traits_char__::clone ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( body .as_pointer() ) , ) } ) ;
                         {
-                            temporary!(__tmp_48: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_49: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             ({
-                                temporary!(__tmp_48, std___cpp2rust_regex_compiler_std_regex_traits_char___sequence::constructor_2(__tmp_48.as_pointer(), ( { std___cpp2rust_regex_compiler_std_regex_traits_char__::repeat ( LvalueRef::bind(this.clone()) , end , copy . start , is_lazy , ) } ) , copy . end ) );
+                                temporary!(__tmp_49, std___cpp2rust_regex_compiler_std_regex_traits_char___sequence::constructor_2(__tmp_49.as_pointer(), ( { std___cpp2rust_regex_compiler_std_regex_traits_char__::repeat ( LvalueRef::bind(this.clone()) , end , copy . start , is_lazy , ) } ) , copy . end ) );
                                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
                                     LvalueRef::bind(this.clone()),
                                     LvalueRef::bind(all.as_pointer()),
-                                    LvalueRef::bind(__tmp_48.as_pointer()),
+                                    LvalueRef::bind(__tmp_49.as_pointer()),
                                 )
                             })
                         };
@@ -7481,10 +7615,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             );
         }
         {
-            temporary!(__tmp_49: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_50: Value<std___cpp2rust_regex_compiler_std_regex_traits_char___sequence > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_49 = Rc::new(RefCell::new(
+                    __tmp_50 = Rc::new(RefCell::new(
                         ({
                             std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                                 LvalueRef::bind(this.clone()),
@@ -7495,7 +7629,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(all.as_pointer()),
-                    LvalueRef::bind(__tmp_49.as_pointer()),
+                    LvalueRef::bind(__tmp_50.as_pointer()),
                 )
             })
         };
@@ -7539,14 +7673,14 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             )
         }) {
             {
-                temporary!(__tmp_50: Value<std___cpp2rust_regex_matcher_std_regex_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_51: Value<std___cpp2rust_regex_matcher_std_regex_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_50,
+                        __tmp_51,
                         std___cpp2rust_regex_matcher_std_regex_traits_char__::constructor_1(
-                            __tmp_50.as_pointer(),
+                            __tmp_51.as_pointer(),
                             if ((({
-                                operator_bitand_24(
+                                operator_bitand_27(
                                     this.with(|__s| __s.flags_),
                                     (16 as std_regex_constants_syntax_option_type),
                                 )
@@ -7562,7 +7696,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_char__::push_matcher(
                         LvalueRef::bind(this.clone()),
-                        LvalueRef::bind(__tmp_50.as_pointer()),
+                        LvalueRef::bind(__tmp_51.as_pointer()),
                     )
                 })
             };
@@ -7733,7 +7867,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     fn back_reference(this: LvalueRef<Self>, mut index: usize) {
         let this = this.as_pointer();
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (1024 as std_regex_constants_syntax_option_type),
             )
@@ -7884,7 +8018,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 )
             });
             ({
-                basic_string_assign_75(
+                basic_string_assign_78(
                     LvalueRef::bind(field_ref!(this, value_).as_pointer()),
                     1_usize,
                     (c as i8),
@@ -7903,7 +8037,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 )
             });
             ({
-                basic_string_assign_75(
+                basic_string_assign_78(
                     LvalueRef::bind(field_ref!(this, value_).as_pointer()),
                     1_usize,
                     (c as i8),
@@ -8329,7 +8463,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             }
             last.write(std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_none);
         } else if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.flags_),
                 (16 as std_regex_constants_syntax_option_type),
             )
@@ -8518,10 +8652,10 @@ impl std_basic_regex_char__std_regex_traits_char__ {
             }
         });
         {
-            temporary!(__tmp_51: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_52: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_51 = Rc::new(RefCell::new({
+                    __tmp_52 = Rc::new(RefCell::new({
                         let mut __bytes = (s).to_c_bytes();
                         __bytes.push(0);
                         __bytes
@@ -8529,7 +8663,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
                 );
                 std_basic_regex_char__std_regex_traits_char__::compile(
                     LvalueRef::bind(this.clone()),
-                    LvalueRef::bind(__tmp_51.as_pointer()),
+                    LvalueRef::bind(__tmp_52.as_pointer()),
                     flags,
                 )
             })
@@ -8572,7 +8706,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
     pub fn mark_count(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
         return if ({
-            operator_ne_11(
+            operator_ne_14(
                 LvalueRef::bind(field_ptr!(this, automaton_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -8749,27 +8883,27 @@ impl std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_
     pub fn length(this: LvalueRef<Const<Self>>) -> isize {
         let this = this.const_cast();
         {
-            temporary!(__tmp_52: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_53: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_54: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             return if this.with(|__s| __s.matched) {
                 ({
-                    temporary!(
-                        __tmp_52,
-                        Constructor::construct(
-                            (__tmp_52.as_pointer()),
-                            ((field_ptr!(this, first)).bind_lvalue_const(),)
-                        )
-                    );
                     temporary!(
                         __tmp_53,
                         Constructor::construct(
                             (__tmp_53.as_pointer()),
+                            ((field_ptr!(this, first)).bind_lvalue_const(),)
+                        )
+                    );
+                    temporary!(
+                        __tmp_54,
+                        Constructor::construct(
+                            (__tmp_54.as_pointer()),
                             ((field_ptr!(this, second)).bind_lvalue_const(),)
                         )
                     );
-                    distance_99(
-                        ParameterObject::bind(__tmp_52.as_pointer()),
+                    distance_102(
                         ParameterObject::bind(__tmp_53.as_pointer()),
+                        ParameterObject::bind(__tmp_54.as_pointer()),
                     )
                 })
             } else {
@@ -8780,31 +8914,31 @@ impl std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_
     pub fn str(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         {
-            temporary!(__tmp_54: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_55: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_56: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_56: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_57: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             if this.with(|__s| __s.matched) {
                 ({
-                    temporary!(
-                        __tmp_54,
-                        Constructor::construct(
-                            (__tmp_54.as_pointer()),
-                            ((field_ptr!(this, first)).bind_lvalue_const(),)
-                        )
-                    );
                     temporary!(
                         __tmp_55,
                         Constructor::construct(
                             (__tmp_55.as_pointer()),
+                            ((field_ptr!(this, first)).bind_lvalue_const(),)
+                        )
+                    );
+                    temporary!(
+                        __tmp_56,
+                        Constructor::construct(
+                            (__tmp_56.as_pointer()),
                             ((field_ptr!(this, second)).bind_lvalue_const(),)
                         )
                     );
-                    temporary!(__tmp_56 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                    basic_string_construct_67(
+                    temporary!(__tmp_57 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                    basic_string_construct_70(
                         __return.clone(),
-                        ParameterObject::bind(__tmp_54.as_pointer()),
                         ParameterObject::bind(__tmp_55.as_pointer()),
-                        LvalueRef::bind(__tmp_56.as_pointer()),
+                        ParameterObject::bind(__tmp_56.as_pointer()),
+                        LvalueRef::bind(__tmp_57.as_pointer()),
                     )
                 });
             } else {
@@ -8814,7 +8948,7 @@ impl std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_
         return;
     }
 }
-pub fn __cpp2rust_regex_run_100(
+pub fn __cpp2rust_regex_run_103(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     results: LvalueRef<std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ >,
@@ -8827,7 +8961,7 @@ pub fn __cpp2rust_regex_run_100(
     let results = results.as_pointer();
     let re = re.const_cast();
     if ({
-        operator_eq_9(
+        operator_eq_12(
             LvalueRef::bind(
                 ({
                     std_basic_regex_char__std_regex_traits_char__::__cpp2rust_automaton(
@@ -8854,7 +8988,7 @@ pub fn __cpp2rust_regex_run_100(
         )
     })
     .as_pointer();
-    object!(executor, (std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__ ), |executor| { temporary!(__tmp_57: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_58: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::constructor_1(executor.clone(), ParameterObject::bind(temporary!(__tmp_57, Constructor::construct((__tmp_57.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_58, Constructor::construct((__tmp_58.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) )) , LvalueRef::bind((automaton ).clone() ), flags )  });
+    object!(executor, (std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__ ), |executor| { temporary!(__tmp_58: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_59: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::constructor_1(executor.clone(), ParameterObject::bind(temporary!(__tmp_58, Constructor::construct((__tmp_58.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_59, Constructor::construct((__tmp_59.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) )) , LvalueRef::bind((automaton ).clone() ), flags )  });
     if !(if whole {
         ({
             std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::match_ ( LvalueRef::bind(executor .as_pointer() ) , )
@@ -8865,47 +8999,47 @@ pub fn __cpp2rust_regex_run_100(
         })
     }) {
         {
-            temporary!(__tmp_59: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_60: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_61: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                temporary!(
-                    __tmp_59,
-                    Constructor::construct(
-                        (__tmp_59.as_pointer()),
-                        (((first).clone()).bind_lvalue_const(),)
-                    )
-                );
                 temporary!(
                     __tmp_60,
                     Constructor::construct(
                         (__tmp_60.as_pointer()),
+                        (((first).clone()).bind_lvalue_const(),)
+                    )
+                );
+                temporary!(
+                    __tmp_61,
+                    Constructor::construct(
+                        (__tmp_61.as_pointer()),
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_59.as_pointer()) , ParameterObject::bind(__tmp_60.as_pointer()) , 0_usize , )
+                std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_60.as_pointer()) , ParameterObject::bind(__tmp_61.as_pointer()) , 0_usize , )
             })
         };
         return false;
     }
     {
-        temporary!(__tmp_61: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_62: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_63: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(
-                __tmp_61,
-                Constructor::construct(
-                    (__tmp_61.as_pointer()),
-                    (((first).clone()).bind_lvalue_const(),)
-                )
-            );
             temporary!(
                 __tmp_62,
                 Constructor::construct(
                     (__tmp_62.as_pointer()),
+                    (((first).clone()).bind_lvalue_const(),)
+                )
+            );
+            temporary!(
+                __tmp_63,
+                Constructor::construct(
+                    (__tmp_63.as_pointer()),
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_61.as_pointer()) , ParameterObject::bind(__tmp_62.as_pointer()) , automaton.with(|__s| __s . subexpressions ) , )
+            std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_62.as_pointer()) , ParameterObject::bind(__tmp_63.as_pointer()) , automaton.with(|__s| __s . subexpressions ) , )
         })
     };
     {
@@ -8915,23 +9049,23 @@ pub fn __cpp2rust_regex_run_100(
                 if ({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.matched) {
                     object!(match_, std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::constructor_1());
                     {
+                        temporary!(__tmp_65: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_64: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        temporary!(__tmp_63: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         MoveAssignable::move_assign(
                             (field_ptr!(match_.as_pointer(), first)).bind_lvalue(),
                             (temporary!(
-                                __tmp_63,
+                                __tmp_64,
                                 ({
                                     temporary!(
-                                        __tmp_64,
+                                        __tmp_65,
                                         Constructor::construct(
-                                            (__tmp_64.as_pointer()),
+                                            (__tmp_65.as_pointer()),
                                             (((first).clone()).bind_lvalue_const(),)
                                         )
                                     );
-                                    next_101(
-                                        __tmp_63.as_pointer(),
-                                        ParameterObject::bind(__tmp_64.as_pointer()),
+                                    next_104(
+                                        __tmp_64.as_pointer(),
+                                        ParameterObject::bind(__tmp_65.as_pointer()),
                                         (({ ((*executor.borrow()).results).element((i)) })
                                             .with(|__s| __s.first)
                                             as isize),
@@ -8943,23 +9077,23 @@ pub fn __cpp2rust_regex_run_100(
                         .as_pointer()
                     };
                     {
+                        temporary!(__tmp_67: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_66: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        temporary!(__tmp_65: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         MoveAssignable::move_assign(
                             (field_ptr!(match_.as_pointer(), second)).bind_lvalue(),
                             (temporary!(
-                                __tmp_65,
+                                __tmp_66,
                                 ({
                                     temporary!(
-                                        __tmp_66,
+                                        __tmp_67,
                                         Constructor::construct(
-                                            (__tmp_66.as_pointer()),
+                                            (__tmp_67.as_pointer()),
                                             (((first).clone()).bind_lvalue_const(),)
                                         )
                                     );
-                                    next_101(
-                                        __tmp_65.as_pointer(),
-                                        ParameterObject::bind(__tmp_66.as_pointer()),
+                                    next_104(
+                                        __tmp_66.as_pointer(),
+                                        ParameterObject::bind(__tmp_67.as_pointer()),
                                         (({ ((*executor.borrow()).results).element((i)) })
                                             .with(|__s| __s.second)
                                             as isize),
@@ -9026,7 +9160,7 @@ pub fn __cpp2rust_regex_run_100(
     }
     return true;
 }
-pub fn __cpp2rust_regex_run_102(
+pub fn __cpp2rust_regex_run_105(
     mut first: Ptr<i8>,
     mut last: Ptr<i8>,
     results: LvalueRef<
@@ -9039,7 +9173,7 @@ pub fn __cpp2rust_regex_run_102(
     let results = results.as_pointer();
     let re = re.const_cast();
     if ({
-        operator_eq_9(
+        operator_eq_12(
             LvalueRef::bind(
                 ({
                     std_basic_regex_char__std_regex_traits_char__::__cpp2rust_automaton(
@@ -9114,14 +9248,14 @@ pub fn __cpp2rust_regex_run_102(
                     let mut match_: std_sub_match_const_char_ptr_ =
                         <std_sub_match_const_char_ptr_>::default();
                     match_.first = ({
-                        next_103(
+                        next_106(
                             (first).clone(),
                             (({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.first)
                                 as isize),
                         )
                     });
                     match_.second = ({
-                        next_103(
+                        next_106(
                             (first).clone(),
                             (({ ((*executor.borrow()).results).element((i)) })
                                 .with(|__s| __s.second) as isize),
@@ -9159,7 +9293,7 @@ pub fn __cpp2rust_regex_run_102(
     }
     return true;
 }
-pub fn __cpp2rust_regex_run_104(
+pub fn __cpp2rust_regex_run_107(
     mut first: Ptr<i32>,
     mut last: Ptr<i32>,
     results: LvalueRef<
@@ -9172,7 +9306,7 @@ pub fn __cpp2rust_regex_run_104(
     let results = results.as_pointer();
     let re = re.const_cast();
     if ({
-        operator_eq_10(
+        operator_eq_13(
             LvalueRef::bind(
                 ({
                     std_basic_regex_wchar_t__std_regex_traits_wchar_t__::__cpp2rust_automaton(
@@ -9242,14 +9376,14 @@ pub fn __cpp2rust_regex_run_104(
                     let mut match_: std_sub_match_const_wchar_t_ptr_ =
                         <std_sub_match_const_wchar_t_ptr_>::default();
                     match_.first = ({
-                        next_105(
+                        next_108(
                             (first).clone(),
                             (({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.first)
                                 as isize),
                         )
                     });
                     match_.second = ({
-                        next_105(
+                        next_108(
                             (first).clone(),
                             (({ ((*executor.borrow()).results).element((i)) })
                                 .with(|__s| __s.second) as isize),
@@ -9474,7 +9608,7 @@ std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_
 std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::constructor_1(field_ptr!(this, unmatched_)) ;
 } pub fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = this.const_cast(); return ((*this .upgrade().deref()) . matches_ ).size() ;
 } pub fn length ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> isize { let this = this.const_cast(); return ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::length ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind((( this ) ).clone()) , i , ) } ) ).const_cast() ) , ) } ) ;
-} pub fn position ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> isize { let this = this.const_cast(); { temporary!(__tmp_67: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_68: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return ( { temporary!(__tmp_67, Constructor::construct((__tmp_67.as_pointer()), ((field_ptr!(this , begin_) ).bind_lvalue_const(),)) ); temporary!(__tmp_68, Constructor::construct((__tmp_68.as_pointer()), ((field_ptr!((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind((( this ) ).clone()) , i , ) } ) ).const_cast() , first) ).bind_lvalue_const(),)) ); distance_99 ( ParameterObject::bind(__tmp_67.as_pointer()) , ParameterObject::bind(__tmp_68.as_pointer()) , ) } ) } ;
+} pub fn position ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> isize { let this = this.const_cast(); { temporary!(__tmp_68: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_69: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return ( { temporary!(__tmp_68, Constructor::construct((__tmp_68.as_pointer()), ((field_ptr!(this , begin_) ).bind_lvalue_const(),)) ); temporary!(__tmp_69, Constructor::construct((__tmp_69.as_pointer()), ((field_ptr!((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind((( this ) ).clone()) , i , ) } ) ).const_cast() , first) ).bind_lvalue_const(),)) ); distance_102 ( ParameterObject::bind(__tmp_68.as_pointer()) , ParameterObject::bind(__tmp_69.as_pointer()) , ) } ) } ;
 } pub fn operator_index ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >> { let this = this.const_cast(); return LvalueRef ::bind ( if ( i < ((*this .upgrade().deref()) . matches_ ).size() ) { ( ({ ((*this .upgrade().deref()) . matches_ ).element((i )) }) ) } else { ( field_ptr!(this , unmatched_) ) } ) ;
 } pub fn prefix ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , prefix_) ) ;
 } pub fn suffix ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , suffix_) ) ;
@@ -9531,7 +9665,7 @@ impl std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__s
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, results)));
  } }); field!(this, automaton_).write((automaton ).clone() ); Constructor::construct((field_ptr!(this, first_)), (((first ).clone()).bind_lvalue_const(),)) ;
 field!(this, text_).write(vec![0] ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, text_)));
- } }); field!(this, begin_).write(0_i64 ); { temporary!(__tmp_69: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_70: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!(this, end_).write(( ( { temporary!(__tmp_69, Constructor::construct((__tmp_69.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_70, Constructor::construct((__tmp_70.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); distance_99 ( ParameterObject::bind(__tmp_69.as_pointer()) , ParameterObject::bind(__tmp_70.as_pointer()) , ) } ) as i64 ) ); } field!(this, current_).write(0_i64 ); CxxVector::construct((field_ptr!(this, captures_)), ((automaton.with(|__s| __s . subexpressions ) ),)) ;
+ } }); field!(this, begin_).write(0_i64 ); { temporary!(__tmp_70: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_71: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!(this, end_).write(( ( { temporary!(__tmp_70, Constructor::construct((__tmp_70.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_71, Constructor::construct((__tmp_71.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); distance_102 ( ParameterObject::bind(__tmp_70.as_pointer()) , ParameterObject::bind(__tmp_71.as_pointer()) , ) } ) as i64 ) ); } field!(this, current_).write(0_i64 ); CxxVector::construct((field_ptr!(this, captures_)), ((automaton.with(|__s| __s . subexpressions ) ),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, captures_)));
  } }); field!(this, flags_).write(flags ); field!(this, whole_).write(false ); field!(this, found_).write(false ); field!(this, longest_).write(( - 1_i32 as i64 ) ); CxxVector::construct((field_ptr!(this, repeat_position_)), (({ ((*automaton.upgrade().deref()) . states ).size()  }),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, repeat_position_)));
@@ -9539,13 +9673,13 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, repeat_count_)));
  } }); CxxVector::construct((field_ptr!(this, frames_)), ()) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, frames_)));
- } }); if ( ( ( ( { operator_bitand_35 ( flags , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { operator_bitand_assign_38 ( LvalueRef ::bind ( field_ptr!(this , flags_) ) , ( { operator_bitnot_37 ( ( ( { operator_bitor_36 ( (1 as std_regex_constants_match_flag_type ) , (4 as std_regex_constants_match_flag_type ) , ) } ) ) , ) } ) , ) ;
-} { temporary!(__tmp_71: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_71, Constructor::construct((__tmp_71.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::load_4 ( LvalueRef::bind(this.clone()) , ParameterObject::bind(__tmp_71.as_pointer()) , RandomAccessIteratorTag , ) } ) } ;
+ } }); if ( ( ( ( { operator_bitand_38 ( flags , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { operator_bitand_assign_41 ( LvalueRef ::bind ( field_ptr!(this , flags_) ) , ( { operator_bitnot_40 ( ( ( { operator_bitor_39 ( (1 as std_regex_constants_match_flag_type ) , (4 as std_regex_constants_match_flag_type ) , ) } ) ) , ) } ) , ) ;
+} { temporary!(__tmp_72: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_72, Constructor::construct((__tmp_72.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::load_4 ( LvalueRef::bind(this.clone()) , ParameterObject::bind(__tmp_72.as_pointer()) , RandomAccessIteratorTag , ) } ) } ;
 } pub fn match_ ( this: LvalueRef<Self> , ) -> bool { let this = this.as_pointer(); field!(this , whole_) .write( true ) ;
 return ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) ;
 } pub fn search ( this: LvalueRef<Self> , ) -> bool { let this = this.as_pointer(); if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) { return true ;
-} if ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (64 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
-} operator_bitor_assign_39 ( LvalueRef ::bind ( field_ptr!(this , flags_) ) , (128 as std_regex_constants_match_flag_type ) , ) ;
+} if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (64 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
+} operator_bitor_assign_42 ( LvalueRef ::bind ( field_ptr!(this , flags_) ) , (128 as std_regex_constants_match_flag_type ) , ) ;
 'loop_: while ( this .with(|__s| __s . begin_ ) != this .with(|__s| __s . end_ ) ) { field!(this , begin_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) { return true ;
 } } return false ;
@@ -9621,7 +9755,7 @@ return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*th
 }, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
 ({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
 } ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
 field!(this , found_) .write( false ) ;
 return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
@@ -9652,7 +9786,7 @@ return true ;
 ;
 ;
 if ( length > ( this .with(|__s| __s . end_ ) - this .with(|__s| __s . current_ ) ) ) { return false ;
-} let mut icase : bool = ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (1 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ;
+} let mut icase : bool = ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (1 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ;
 ;
 ;
 { let mut i : i64 = 0_i64 ;
@@ -9668,11 +9802,11 @@ if if icase { ({ ( ( { std_regex_traits_char_::translate_nocase ( LvalueRef::bin
 } } i . prefix_inc () ;
 } } { field!(this , current_).with_mut(|__v| *__v = *__v + length ) } ;
 return true ;
-} fn accept ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ( ( ( this .with(|__s| __s . whole_ ) ) && ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . end_ ) ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (32 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { ;
+} fn accept ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ( ( ( this .with(|__s| __s . whole_ ) ) && ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . end_ ) ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (32 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { ;
 return ;
 ;
 } field!(this , found_) .write( true ) ;
-if ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
+if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
 } else if ( this .with(|__s| __s . longest_ ) < this .with(|__s| __s . current_ ) ) { field!(this , longest_) .write( this .with(|__s| __s . current_ ) ) ;
 CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
 } } fn look_ahead ( this: LvalueRef<Self> , mut start : i64 , ) -> bool { let this = this.as_pointer(); object!(results_before, (CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture> ), |results_before| CxxVector::construct((results_before.clone()), ((field_ptr!(this , results) ).bind_lvalue_const(),)) ); ;
@@ -9726,19 +9860,19 @@ field!(this , longest_) .write( longest ) ;
 field!(this , whole_) .write( whole ) ;
 field!(this , found_) .write( found ) ;
 return matches ;
-} fn is_multiline ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ( ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) && ( ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (2048 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ;
+} fn is_multiline ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ( ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) && ( ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (2048 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ;
 } fn ends_line ( mut c : i8 , ) -> bool { return ( ( ( c as i32 ) == ( ( '\n' as i8 ) as i32 ) ) ) || ( ( ( c as i32 ) == ( ( '\r' as i8 ) as i32 ) ) ) ;
-} fn at_line_begin ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) { if ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (1 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
-} if ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) { return true ;
+} fn at_line_begin ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) { if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (1 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
+} if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) { return true ;
 } } return ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_multiline ( LvalueRef::bind(this.clone()) , ) } ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::ends_line ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
-} fn at_line_end ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) { return ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (2 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) ;
+} fn at_line_end ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) { return ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (2 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) ;
 } return ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_multiline ( LvalueRef::bind(this.clone()) , ) } ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::ends_line ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , ) } ) , ) } ) ) ;
 } fn is_word ( this: LvalueRef<Const<Self>> , mut c : i8 , ) -> bool { let this = this.const_cast(); let name : Value<Box<[ i8 ]> > = Rc::new(RefCell::new(Box::<[_]>::from( [ ( ( 'w' as i8 ) as i8 ) , ] ) )) ;
 ;
 ;
 return ( { std_regex_traits_char_::isctype ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , c , ( { std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , name .decay() , name .decay() . offset ( ( 1 ) as isize ) , false , ) } ) , ) } ) ;
-} fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (4 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) ) && ( ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (8 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { return false ;
-} let mut left : bool = ( ( ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . begin_ ) ) ) || ( ( ( ( ( { operator_bitand_35 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
+} fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (4 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (8 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { return false ;
+} let mut left : bool = ( ( ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . begin_ ) ) ) || ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
 ;
 ;
 let mut right : bool = ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . end_ ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , ) } ) , ) } ) ) ;
@@ -9892,7 +10026,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
             }
         });
         field!(this, begin_).write(0_i64);
-        field!(this, end_).write((({ distance_106((first).clone(), (last).clone()) }) as i64));
+        field!(this, end_).write((({ distance_109((first).clone(), (last).clone()) }) as i64));
         field!(this, current_).write(0_i64);
         CxxVector::construct(
             (field_ptr!(this, captures_)),
@@ -9941,15 +10075,15 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, frames_)));
             }
         });
-        if ((({ operator_bitand_35(flags, (128 as std_regex_constants_match_flag_type)) }) as u32)
+        if ((({ operator_bitand_38(flags, (128 as std_regex_constants_match_flag_type)) }) as u32)
             != 0_u32)
         {
-            operator_bitand_assign_38(
+            operator_bitand_assign_41(
                 LvalueRef::bind(field_ptr!(this, flags_)),
                 ({
-                    operator_bitnot_37(
+                    operator_bitnot_40(
                         ({
-                            operator_bitor_36(
+                            operator_bitor_39(
                                 (1 as std_regex_constants_match_flag_type),
                                 (4 as std_regex_constants_match_flag_type),
                             )
@@ -9987,7 +10121,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
             return true;
         }
         if ((({
-            operator_bitand_35(
+            operator_bitand_38(
                 this.with(|__s| __s.flags_),
                 (64 as std_regex_constants_match_flag_type),
             )
@@ -9996,7 +10130,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         {
             return false;
         }
-        operator_bitor_assign_39(
+        operator_bitor_assign_42(
             LvalueRef::bind(field_ptr!(this, flags_)),
             (128 as std_regex_constants_match_flag_type),
         );
@@ -10285,7 +10419,7 @@ return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*th
 }, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
 ({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
 } ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
 field!(this , found_) .write( false ) ;
 return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
@@ -10349,7 +10483,7 @@ return ( - 1_i32 as i64 ) ;
             return false;
         }
         let mut icase: bool = ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
@@ -10414,7 +10548,7 @@ return ( - 1_i32 as i64 ) ;
             && (this.with(|__s| __s.current_) != this.with(|__s| __s.end_)))
             || ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
                 && ((({
-                    operator_bitand_35(
+                    operator_bitand_38(
                         this.with(|__s| __s.flags_),
                         (32 as std_regex_constants_match_flag_type),
                     )
@@ -10425,7 +10559,7 @@ return ( - 1_i32 as i64 ) ;
         }
         field!(this, found_).write(true);
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (16 as std_regex_constants_syntax_option_type),
@@ -10577,7 +10711,7 @@ return ( - 1_i32 as i64 ) ;
     fn is_multiline(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (16 as std_regex_constants_syntax_option_type),
@@ -10585,7 +10719,7 @@ return ( - 1_i32 as i64 ) ;
         }) as u32)
             != 0_u32)
             && ((({
-                operator_bitand_24(
+                operator_bitand_27(
                     this.with(|__s| __s.automaton_.clone())
                         .with(|__s| __s.flags),
                     (2048 as std_regex_constants_syntax_option_type),
@@ -10600,7 +10734,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if (this.with(|__s| __s.current_) == this.with(|__s| __s.begin_)) {
             if ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (1 as std_regex_constants_match_flag_type),
                 )
@@ -10610,7 +10744,7 @@ return ( - 1_i32 as i64 ) ;
                 return false;
             }
             if ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (128 as std_regex_constants_match_flag_type),
                 )
@@ -10638,7 +10772,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_)) {
             return ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (2 as std_regex_constants_match_flag_type),
                 )
@@ -10685,7 +10819,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
             && ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (4 as std_regex_constants_match_flag_type),
                 )
@@ -10693,7 +10827,7 @@ return ( - 1_i32 as i64 ) ;
                 != 0_u32))
             || ((this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
                 && ((({
-                    operator_bitand_35(
+                    operator_bitand_38(
                         this.with(|__s| __s.flags_),
                         (8 as std_regex_constants_match_flag_type),
                     )
@@ -10704,7 +10838,7 @@ return ( - 1_i32 as i64 ) ;
         }
         let mut left: bool = ((this.with(|__s| __s.current_) != this.with(|__s| __s.begin_))
             || ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (128 as std_regex_constants_match_flag_type),
                 )
@@ -10945,9 +11079,8 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         });
         field!(this, automaton_).write((automaton).clone());
         field!(this, first_).write((first).clone());
-        field!(this, text_).write(
-            <std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>::default(
-            ),
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            field_ptr!(this, text_),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -10956,7 +11089,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
             }
         });
         field!(this, begin_).write(0_i64);
-        field!(this, end_).write((({ distance_107((first).clone(), (last).clone()) }) as i64));
+        field!(this, end_).write((({ distance_110((first).clone(), (last).clone()) }) as i64));
         field!(this, current_).write(0_i64);
         CxxVector::construct(
             (field_ptr!(this, captures_)),
@@ -11005,15 +11138,15 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, frames_)));
             }
         });
-        if ((({ operator_bitand_35(flags, (128 as std_regex_constants_match_flag_type)) }) as u32)
+        if ((({ operator_bitand_38(flags, (128 as std_regex_constants_match_flag_type)) }) as u32)
             != 0_u32)
         {
-            operator_bitand_assign_38(
+            operator_bitand_assign_41(
                 LvalueRef::bind(field_ptr!(this, flags_)),
                 ({
-                    operator_bitnot_37(
+                    operator_bitnot_40(
                         ({
-                            operator_bitor_36(
+                            operator_bitor_39(
                                 (1 as std_regex_constants_match_flag_type),
                                 (4 as std_regex_constants_match_flag_type),
                             )
@@ -11051,7 +11184,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
             return true;
         }
         if ((({
-            operator_bitand_35(
+            operator_bitand_38(
                 this.with(|__s| __s.flags_),
                 (64 as std_regex_constants_match_flag_type),
             )
@@ -11060,7 +11193,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         {
             return false;
         }
-        operator_bitor_assign_39(
+        operator_bitor_assign_42(
             LvalueRef::bind(field_ptr!(this, flags_)),
             (128 as std_regex_constants_match_flag_type),
         );
@@ -11346,7 +11479,7 @@ return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*th
 }, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
 ({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_24 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
 } ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
 field!(this , found_) .write( false ) ;
 return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
@@ -11412,7 +11545,7 @@ return ( - 1_i32 as i64 ) ;
             return false;
         }
         let mut icase: bool = ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (1 as std_regex_constants_syntax_option_type),
@@ -11471,7 +11604,7 @@ return ( - 1_i32 as i64 ) ;
             && (this.with(|__s| __s.current_) != this.with(|__s| __s.end_)))
             || ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
                 && ((({
-                    operator_bitand_35(
+                    operator_bitand_38(
                         this.with(|__s| __s.flags_),
                         (32 as std_regex_constants_match_flag_type),
                     )
@@ -11482,7 +11615,7 @@ return ( - 1_i32 as i64 ) ;
         }
         field!(this, found_).write(true);
         if ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (16 as std_regex_constants_syntax_option_type),
@@ -11612,7 +11745,7 @@ return ( - 1_i32 as i64 ) ;
     fn is_multiline(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_24(
+            operator_bitand_27(
                 this.with(|__s| __s.automaton_.clone())
                     .with(|__s| __s.flags),
                 (16 as std_regex_constants_syntax_option_type),
@@ -11620,7 +11753,7 @@ return ( - 1_i32 as i64 ) ;
         }) as u32)
             != 0_u32)
             && ((({
-                operator_bitand_24(
+                operator_bitand_27(
                     this.with(|__s| __s.automaton_.clone())
                         .with(|__s| __s.flags),
                     (2048 as std_regex_constants_syntax_option_type),
@@ -11635,7 +11768,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if (this.with(|__s| __s.current_) == this.with(|__s| __s.begin_)) {
             if ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (1 as std_regex_constants_match_flag_type),
                 )
@@ -11645,7 +11778,7 @@ return ( - 1_i32 as i64 ) ;
                 return false;
             }
             if ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (128 as std_regex_constants_match_flag_type),
                 )
@@ -11669,7 +11802,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_)) {
             return ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (2 as std_regex_constants_match_flag_type),
                 )
@@ -11712,7 +11845,7 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         if ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
             && ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (4 as std_regex_constants_match_flag_type),
                 )
@@ -11720,7 +11853,7 @@ return ( - 1_i32 as i64 ) ;
                 != 0_u32))
             || ((this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
                 && ((({
-                    operator_bitand_35(
+                    operator_bitand_38(
                         this.with(|__s| __s.flags_),
                         (8 as std_regex_constants_match_flag_type),
                     )
@@ -11731,7 +11864,7 @@ return ( - 1_i32 as i64 ) ;
         }
         let mut left: bool = ((this.with(|__s| __s.current_) != this.with(|__s| __s.begin_))
             || ((({
-                operator_bitand_35(
+                operator_bitand_38(
                     this.with(|__s| __s.flags_),
                     (128 as std_regex_constants_match_flag_type),
                 )
@@ -11921,7 +12054,7 @@ return ( - 1_i32 as i64 ) ;
         });
     }
 }
-pub fn regex_match_108(
+pub fn regex_match_111(
     s: LvalueRef<Const<Vec<i8>>>,
     re: LvalueRef<Const<std_basic_regex_char__std_regex_traits_char__>>,
     mut flags: std_regex_constants_match_flag_type,
@@ -11930,18 +12063,18 @@ pub fn regex_match_108(
     let re = re.const_cast();
     object!(results, std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::constructor_1());
     {
-        temporary!(__tmp_72: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_73: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_74: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         return ({
-            temporary!(__tmp_72 = Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay())))));
+            temporary!(__tmp_73 = Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay())))));
             temporary!(
-                __tmp_73 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                __tmp_74 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                     (s.decay()).to_last()
                 )))
             );
-            __cpp2rust_regex_run_100(
-                ParameterObject::bind(__tmp_72.as_pointer()),
+            __cpp2rust_regex_run_103(
                 ParameterObject::bind(__tmp_73.as_pointer()),
+                ParameterObject::bind(__tmp_74.as_pointer()),
                 LvalueRef::bind(results.as_pointer()),
                 LvalueRef::bind((re).clone()),
                 flags,
@@ -11950,7 +12083,7 @@ pub fn regex_match_108(
         });
     };
 }
-pub fn regex_search_109(
+pub fn regex_search_112(
     s: LvalueRef<Const<Vec<i8>>>,
     results: LvalueRef<std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ >,
     re: LvalueRef<Const<std_basic_regex_char__std_regex_traits_char__>>,
@@ -11960,18 +12093,18 @@ pub fn regex_search_109(
     let results = results.as_pointer();
     let re = re.const_cast();
     {
-        temporary!(__tmp_74: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_75: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_76: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         return ({
-            temporary!(__tmp_74 = Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay())))));
+            temporary!(__tmp_75 = Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay())))));
             temporary!(
-                __tmp_75 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
+                __tmp_76 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                     (s.decay()).to_last()
                 )))
             );
-            __cpp2rust_regex_run_100(
-                ParameterObject::bind(__tmp_74.as_pointer()),
+            __cpp2rust_regex_run_103(
                 ParameterObject::bind(__tmp_75.as_pointer()),
+                ParameterObject::bind(__tmp_76.as_pointer()),
                 LvalueRef::bind((results).clone()),
                 LvalueRef::bind((re).clone()),
                 flags,
@@ -11981,7 +12114,7 @@ pub fn regex_search_109(
     };
 }
 thread_local!(
-    static names_68: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static names_71: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"NUL"),
         Ptr::<i8>::from_string_literal(b"SOH"),
         Ptr::<i8>::from_string_literal(b"STX"),
@@ -12050,7 +12183,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static more_names_69: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static more_names_72: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-square-bracket"),
         Ptr::<i8>::from_string_literal(b"backslash"),
         Ptr::<i8>::from_string_literal(b"right-square-bracket"),
@@ -12060,7 +12193,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static last_names_70: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static last_names_73: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-curly-bracket"),
         Ptr::<i8>::from_string_literal(b"vertical-line"),
         Ptr::<i8>::from_string_literal(b"right-curly-bracket"),
@@ -12069,7 +12202,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static names_71: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static names_74: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"d"),
         Ptr::<i8>::from_string_literal(b"w"),
         Ptr::<i8>::from_string_literal(b"s"),
@@ -12088,7 +12221,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static masks_72: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static masks_75: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
         (32 as u32),
@@ -12107,7 +12240,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static names_73: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static names_76: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"d"),
         Ptr::<i8>::from_string_literal(b"w"),
         Ptr::<i8>::from_string_literal(b"s"),
@@ -12126,7 +12259,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    static masks_74: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static masks_77: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
         (32 as u32),
@@ -12144,7 +12277,7 @@ thread_local!(
         (16 as u32),
     ])));
 );
-pub fn show_110(
+pub fn show_113(
     mut pattern: Ptr<i8>,
     text: LvalueRef<Const<Vec<i8>>>,
     mut flags: std_regex_constants_syntax_option_type,
@@ -12158,7 +12291,7 @@ pub fn show_110(
         );
         object!(m, std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::constructor_1());
         let mut found: bool = ({
-            regex_search_109(
+            regex_search_112(
                 LvalueRef::bind((text).clone()),
                 LvalueRef::bind(m.as_pointer()),
                 LvalueRef::bind(re.as_pointer()),
@@ -12183,8 +12316,8 @@ pub fn show_110(
             {
                 'for_body: {
                     {
-                        temporary!(__tmp_76: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        printf!( b" [%s|%td|%td|%d]" , (temporary!(__tmp_76, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast() ) , __tmp_76.as_pointer() , ) } ) ) .decay()) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::position ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::length ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( (( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast().with(|__s| __s . matched ) as i32 ) )
+                        temporary!(__tmp_77: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        printf!( b" [%s|%td|%td|%d]" , (temporary!(__tmp_77, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast() ) , __tmp_77.as_pointer() , ) } ) ) .decay()) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::position ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::length ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( (( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast().with(|__s| __s . matched ) as i32 ) )
                     };
                 }
                 i.prefix_inc();
@@ -12192,15 +12325,15 @@ pub fn show_110(
         }
         if found {
             {
-                temporary!(__tmp_77: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_78: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                printf!( b" p=\'%s\' s=\'%s\'" , (temporary!(__tmp_77, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::prefix ( LvalueRef::bind(m .as_pointer() ) , ) } ) ).const_cast() ) , __tmp_77.as_pointer() , ) } ) ) .decay()) , (temporary!(__tmp_78, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::suffix ( LvalueRef::bind(m .as_pointer() ) , ) } ) ).const_cast() ) , __tmp_78.as_pointer() , ) } ) ) .decay()) )
+                temporary!(__tmp_79: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                printf!( b" p=\'%s\' s=\'%s\'" , (temporary!(__tmp_78, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::prefix ( LvalueRef::bind(m .as_pointer() ) , ) } ) ).const_cast() ) , __tmp_78.as_pointer() , ) } ) ) .decay()) , (temporary!(__tmp_79, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::suffix ( LvalueRef::bind(m .as_pointer() ) , ) } ) ).const_cast() ) , __tmp_79.as_pointer() , ) } ) ) .decay()) )
             };
         }
         printf!(
             b" full=%d marks=%u\n",
             (({
-                regex_match_108(
+                regex_match_111(
                     LvalueRef::bind((text).clone()),
                     LvalueRef::bind(re.as_pointer()),
                     mf,
@@ -12237,35 +12370,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        temporary!(__tmp_79: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_80: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_79 = Rc::new(RefCell::new({
+                __tmp_80 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab12cd34")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"([0-9]+)"),
-                LvalueRef::bind(__tmp_79.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
-                (0 as std_regex_constants_match_flag_type),
-            )
-        })
-    };
-    {
-        temporary!(__tmp_80: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_80 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a|ab|abc"),
                 LvalueRef::bind(__tmp_80.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12282,10 +12397,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"a|ab|abc"),
                 LvalueRef::bind(__tmp_81.as_pointer()),
-                (64 as std_regex_constants_syntax_option_type),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12295,15 +12410,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_82 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abb")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a*)(ab)*(b*)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a|ab|abc"),
                 LvalueRef::bind(__tmp_82.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (64 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12318,10 +12433,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"(a*)(ab)*(b*)"),
                 LvalueRef::bind(__tmp_83.as_pointer()),
-                (64 as std_regex_constants_syntax_option_type),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12331,16 +12446,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_84 = Rc::new(RefCell::new({
-                    let mut __bytes =
-                        (Ptr::<i8>::from_string_literal(b"key = \"some value\"")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abb")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"^(\\w+)\\s*=\\s*(\"[^\"]*\"|\\d+)$"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a*)(ab)*(b*)"),
                 LvalueRef::bind(__tmp_84.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (64 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12351,13 +12465,13 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_85 = Rc::new(RefCell::new({
                     let mut __bytes =
-                        (Ptr::<i8>::from_string_literal(b"me joe@example.com x")).to_c_bytes();
+                        (Ptr::<i8>::from_string_literal(b"key = \"some value\"")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(\\w+)@(\\w+)\\.com"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"^(\\w+)\\s*=\\s*(\"[^\"]*\"|\\d+)$"),
                 LvalueRef::bind(__tmp_85.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12369,13 +12483,14 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_86 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aXXbYYb")).to_c_bytes();
+                    let mut __bytes =
+                        (Ptr::<i8>::from_string_literal(b"me joe@example.com x")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a.*?b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(\\w+)@(\\w+)\\.com"),
                 LvalueRef::bind(__tmp_86.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12392,8 +12507,8 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a.*b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a.*?b"),
                 LvalueRef::bind(__tmp_87.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12405,13 +12520,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_88 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abababab")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aXXbYYb")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(ab){2,3}"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a.*b"),
                 LvalueRef::bind(__tmp_88.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12428,8 +12543,8 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(ab){2,3}?"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(ab){2,3}"),
                 LvalueRef::bind(__tmp_89.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12441,13 +12556,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_90 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaaa")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abababab")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a{3}"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(ab){2,3}?"),
                 LvalueRef::bind(__tmp_90.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12464,8 +12579,8 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a{2,}"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a{3}"),
                 LvalueRef::bind(__tmp_91.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12477,13 +12592,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_92 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaab")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaaa")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a{0,2}){2}b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a{2,}"),
                 LvalueRef::bind(__tmp_92.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12495,13 +12610,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_93 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ac")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaab")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a)(b)?(c)?"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a{0,2}){2}b"),
                 LvalueRef::bind(__tmp_93.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12513,13 +12628,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_94 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ac")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a)|(b)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a)(b)?(c)?"),
                 LvalueRef::bind(__tmp_94.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12531,13 +12646,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_95 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"zaacbbbcac")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(z)((a+)?(b+)?(c))*"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a)|(b)"),
                 LvalueRef::bind(__tmp_95.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12549,13 +12664,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_96 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abcabcx")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"zaacbbbcac")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(.*)\\1"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(z)((a+)?(b+)?(c))*"),
                 LvalueRef::bind(__tmp_96.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12567,13 +12682,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_97 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abcabcx")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a*)*"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(.*)\\1"),
                 LvalueRef::bind(__tmp_97.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12590,8 +12705,8 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a*)+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a*)*"),
                 LvalueRef::bind(__tmp_98.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12603,13 +12718,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_99 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ababc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(?:a|b)+c"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a*)+"),
                 LvalueRef::bind(__tmp_99.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12621,13 +12736,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_100 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a foo b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ababc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\bfoo\\b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(?:a|b)+c"),
                 LvalueRef::bind(__tmp_100.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12639,13 +12754,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_101 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a foo b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\Boo"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\bfoo\\b"),
                 LvalueRef::bind(__tmp_101.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12657,14 +12772,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_102 = Rc::new(RefCell::new({
-                    let mut __bytes =
-                        (Ptr::<i8>::from_string_literal(b"foobaz foobar")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"foo(?=bar)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\Boo"),
                 LvalueRef::bind(__tmp_102.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12677,13 +12791,13 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_103 = Rc::new(RefCell::new({
                     let mut __bytes =
-                        (Ptr::<i8>::from_string_literal(b"foobar foobaz")).to_c_bytes();
+                        (Ptr::<i8>::from_string_literal(b"foobaz foobar")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"foo(?!bar)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"foo(?=bar)"),
                 LvalueRef::bind(__tmp_103.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12695,13 +12809,14 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_104 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"baaabac")).to_c_bytes();
+                    let mut __bytes =
+                        (Ptr::<i8>::from_string_literal(b"foobar foobaz")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(?=(a+))a*b\\1"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"foo(?!bar)"),
                 LvalueRef::bind(__tmp_104.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12713,13 +12828,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_105 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xy")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"baaabac")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"x(?=^y)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(?=(a+))a*b\\1"),
                 LvalueRef::bind(__tmp_105.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12731,13 +12846,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_106 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"9 x_1")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xy")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[[:alpha:]_][[:alnum:]_]*"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"x(?=^y)"),
                 LvalueRef::bind(__tmp_106.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12749,13 +12864,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_107 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abcxyzabc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"9 x_1")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[^a-c]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[[:alpha:]_][[:alnum:]_]*"),
                 LvalueRef::bind(__tmp_107.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12767,13 +12882,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_108 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo&")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abcxyzabc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[a-z&&]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[^a-c]+"),
                 LvalueRef::bind(__tmp_108.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12785,13 +12900,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_109 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"1-2")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo&")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[\\d-]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[a-z&&]+"),
                 LvalueRef::bind(__tmp_109.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12803,13 +12918,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_110 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a-a")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"1-2")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[a-]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[\\d-]+"),
                 LvalueRef::bind(__tmp_110.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12821,13 +12936,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_111 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"-a")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a-a")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[-a]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[a-]+"),
                 LvalueRef::bind(__tmp_111.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12839,15 +12954,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_112 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"]a")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"-a")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[]a]"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[-a]+"),
                 LvalueRef::bind(__tmp_112.as_pointer()),
-                (32 as std_regex_constants_syntax_option_type),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12857,13 +12972,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_113 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"]ab")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"]a")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[^]a]"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[]a]"),
                 LvalueRef::bind(__tmp_113.as_pointer()),
                 (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12875,15 +12990,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_114 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a-x")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"]ab")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[[.hyphen.]x]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[^]a]"),
                 LvalueRef::bind(__tmp_114.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12893,13 +13008,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_115 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xAa")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a-x")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[[=a=]]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[[.hyphen.]x]+"),
                 LvalueRef::bind(__tmp_115.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12911,13 +13026,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_116 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"$a.b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xAa")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[\\w.]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[[=a=]]+"),
                 LvalueRef::bind(__tmp_116.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12929,20 +13044,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_117 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xhello C")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"$a.b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"HeLLo [a-f]"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[\\w.]+"),
                 LvalueRef::bind(__tmp_117.as_pointer()),
-                ({
-                    operator_bitor_25(
-                        (16 as std_regex_constants_syntax_option_type),
-                        (1 as std_regex_constants_syntax_option_type),
-                    )
-                }),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12952,15 +13062,20 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_118 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aA")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xhello C")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a)\\1"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"HeLLo [a-f]"),
                 LvalueRef::bind(__tmp_118.as_pointer()),
-                (1 as std_regex_constants_syntax_option_type),
+                ({
+                    operator_bitor_28(
+                        (16 as std_regex_constants_syntax_option_type),
+                        (1 as std_regex_constants_syntax_option_type),
+                    )
+                }),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -12970,13 +13085,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_119 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xy")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aA")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[^X]"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a)\\1"),
                 LvalueRef::bind(__tmp_119.as_pointer()),
                 (1 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -12988,13 +13103,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_120 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abC")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xy")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[[:upper:]]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[^X]"),
                 LvalueRef::bind(__tmp_120.as_pointer()),
                 (1 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13011,10 +13126,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"[A-Z]+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[[:upper:]]+"),
                 LvalueRef::bind(__tmp_121.as_pointer()),
-                (8 as std_regex_constants_syntax_option_type),
+                (1 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13024,15 +13139,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_122 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a\nb")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abC")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"^b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"[A-Z]+"),
                 LvalueRef::bind(__tmp_122.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (8 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13047,15 +13162,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"^b"),
                 LvalueRef::bind(__tmp_123.as_pointer()),
-                ({
-                    operator_bitor_25(
-                        (16 as std_regex_constants_syntax_option_type),
-                        (2048 as std_regex_constants_syntax_option_type),
-                    )
-                }),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13070,11 +13180,11 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a$"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"^b"),
                 LvalueRef::bind(__tmp_124.as_pointer()),
                 ({
-                    operator_bitor_25(
+                    operator_bitor_28(
                         (16 as std_regex_constants_syntax_option_type),
                         (2048 as std_regex_constants_syntax_option_type),
                     )
@@ -13093,10 +13203,15 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"a$"),
                 LvalueRef::bind(__tmp_125.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                ({
+                    operator_bitor_28(
+                        (16 as std_regex_constants_syntax_option_type),
+                        (2048 as std_regex_constants_syntax_option_type),
+                    )
+                }),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13106,15 +13221,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_126 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xabbc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a\nb")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a\\(b*\\)c"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a$"),
                 LvalueRef::bind(__tmp_126.as_pointer()),
-                (32 as std_regex_constants_syntax_option_type),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13124,13 +13239,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_127 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaa")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"xabbc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a\\{2\\}"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a\\(b*\\)c"),
                 LvalueRef::bind(__tmp_127.as_pointer()),
                 (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13142,13 +13257,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_128 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aa")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aaa")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\(a\\)\\1"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a\\{2\\}"),
                 LvalueRef::bind(__tmp_128.as_pointer()),
                 (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13160,13 +13275,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_129 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a+")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"aa")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a+"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\(a\\)\\1"),
                 LvalueRef::bind(__tmp_129.as_pointer()),
                 (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13178,13 +13293,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_130 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a|b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a+")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a|b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a+"),
                 LvalueRef::bind(__tmp_130.as_pointer()),
                 (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13196,15 +13311,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_131 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a|b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a\nb"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a|b"),
                 LvalueRef::bind(__tmp_131.as_pointer()),
-                (256 as std_regex_constants_syntax_option_type),
+                (32 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13219,10 +13334,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a+\nb"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a\nb"),
                 LvalueRef::bind(__tmp_132.as_pointer()),
-                (512 as std_regex_constants_syntax_option_type),
+                (256 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13232,15 +13347,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_133 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"A/")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\101\\/"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a+\nb"),
                 LvalueRef::bind(__tmp_133.as_pointer()),
-                (128 as std_regex_constants_syntax_option_type),
+                (512 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13250,13 +13365,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_134 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abac")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"A/")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a|b)*c"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\101\\/"),
                 LvalueRef::bind(__tmp_134.as_pointer()),
                 (128 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13268,15 +13383,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_135 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abac")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(ab|a)(bc|c)?"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a|b)*c"),
                 LvalueRef::bind(__tmp_135.as_pointer()),
-                (64 as std_regex_constants_syntax_option_type),
+                (128 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13291,10 +13406,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"(ab|a)(bc|c)?"),
                 LvalueRef::bind(__tmp_136.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (64 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13304,13 +13419,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_137 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"AB\t")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\x41\\u0042\\t"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(ab|a)(bc|c)?"),
                 LvalueRef::bind(__tmp_137.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13322,13 +13437,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_138 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"A")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"AB\t")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\cA"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\x41\\u0042\\t"),
                 LvalueRef::bind(__tmp_138.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13340,15 +13455,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_139 = Rc::new(RefCell::new({
-                    let mut __v = Vec::with_capacity((3_usize) + 1);
-                    (Ptr::<i8>::from_string_literal(b"a\0b"))
-                        .with_slice((3_usize), |__s| __v.extend_from_slice(__s));
-                    __v.push(0);
-                    __v
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"A")).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\0"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\cA"),
                 LvalueRef::bind(__tmp_139.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13360,13 +13473,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_140 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
+                    let mut __v = Vec::with_capacity((3_usize) + 1);
+                    (Ptr::<i8>::from_string_literal(b"a\0b"))
+                        .with_slice((3_usize), |__s| __v.extend_from_slice(__s));
+                    __v.push(0);
+                    __v
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"."),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\0"),
                 LvalueRef::bind(__tmp_140.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13383,10 +13498,10 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
+            show_113(
                 Ptr::<i8>::from_string_literal(b"."),
                 LvalueRef::bind(__tmp_141.as_pointer()),
-                (64 as std_regex_constants_syntax_option_type),
+                (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13396,15 +13511,15 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_142 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b""),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"."),
                 LvalueRef::bind(__tmp_142.as_pointer()),
-                (16 as std_regex_constants_syntax_option_type),
+                (64 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
@@ -13414,13 +13529,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_143 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a||b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b""),
                 LvalueRef::bind(__tmp_143.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13432,13 +13547,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_144 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"()"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a||b"),
                 LvalueRef::bind(__tmp_144.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13450,13 +13565,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_145 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"$"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"()"),
                 LvalueRef::bind(__tmp_145.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13468,13 +13583,13 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_146 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"baa")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a*"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"$"),
                 LvalueRef::bind(__tmp_146.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
@@ -13486,16 +13601,16 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_147 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"baa")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"^a"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a*"),
                 LvalueRef::bind(__tmp_147.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
-                (1 as std_regex_constants_match_flag_type),
+                (0 as std_regex_constants_match_flag_type),
             )
         })
     };
@@ -13509,11 +13624,11 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a$"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"^a"),
                 LvalueRef::bind(__tmp_148.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
-                (2 as std_regex_constants_match_flag_type),
+                (1 as std_regex_constants_match_flag_type),
             )
         })
     };
@@ -13527,11 +13642,11 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"\\ba"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a$"),
                 LvalueRef::bind(__tmp_149.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
-                (4 as std_regex_constants_match_flag_type),
+                (2 as std_regex_constants_match_flag_type),
             )
         })
     };
@@ -13540,16 +13655,16 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_150 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"a*"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"\\ba"),
                 LvalueRef::bind(__tmp_150.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
-                (32 as std_regex_constants_match_flag_type),
+                (4 as std_regex_constants_match_flag_type),
             )
         })
     };
@@ -13558,16 +13673,16 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_151 = Rc::new(RefCell::new({
-                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"b"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"a*"),
                 LvalueRef::bind(__tmp_151.as_pointer()),
                 (16 as std_regex_constants_syntax_option_type),
-                (64 as std_regex_constants_match_flag_type),
+                (32 as std_regex_constants_match_flag_type),
             )
         })
     };
@@ -13581,21 +13696,39 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            show_110(
-                Ptr::<i8>::from_string_literal(b"(a)(b)"),
+            show_113(
+                Ptr::<i8>::from_string_literal(b"b"),
                 LvalueRef::bind(__tmp_152.as_pointer()),
+                (16 as std_regex_constants_syntax_option_type),
+                (64 as std_regex_constants_match_flag_type),
+            )
+        })
+    };
+    {
+        temporary!(__tmp_153: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_153 = Rc::new(RefCell::new({
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }))
+            );
+            show_113(
+                Ptr::<i8>::from_string_literal(b"(a)(b)"),
+                LvalueRef::bind(__tmp_153.as_pointer()),
                 (2 as std_regex_constants_syntax_option_type),
                 (0 as std_regex_constants_match_flag_type),
             )
         })
     };
     {
-        temporary!(__tmp_154: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..39).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_153: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_155: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..39).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_154: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<Ptr<i8>>> = temporary!(
-            __tmp_153 = Rc::new(RefCell::new(CxxInitializerList::new(
+            __tmp_154 = Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(
-                    __tmp_154 = Rc::new(RefCell::new(Box::<[_]>::from([
+                    __tmp_155 = Rc::new(RefCell::new(Box::<[_]>::from([
                         Ptr::<i8>::from_string_literal(b"("),
                         Ptr::<i8>::from_string_literal(b")"),
                         Ptr::<i8>::from_string_literal(b"a)"),
@@ -13651,19 +13784,19 @@ fn main_0() -> i32 {
         ) {
             let mut bad: Ptr<i8> = ((*__begin1.borrow()).read());
             {
-                temporary!(__tmp_155: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_156: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_155 = Rc::new(RefCell::new({
+                        __tmp_156 = Rc::new(RefCell::new({
                             let mut __bytes =
                                 (Ptr::<i8>::from_string_literal(b"aaaaaa")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         }))
                     );
-                    show_110(
+                    show_113(
                         (bad).clone(),
-                        LvalueRef::bind(__tmp_155.as_pointer()),
+                        LvalueRef::bind(__tmp_156.as_pointer()),
                         (16 as std_regex_constants_syntax_option_type),
                         (0 as std_regex_constants_match_flag_type),
                     )
@@ -13672,12 +13805,12 @@ fn main_0() -> i32 {
         }
     }
     {
-        temporary!(__tmp_157: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..9).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_156: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_158: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..9).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_157: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<Ptr<i8>>> = temporary!(
-            __tmp_156 = Rc::new(RefCell::new(CxxInitializerList::new(
+            __tmp_157 = Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(
-                    __tmp_157 = Rc::new(RefCell::new(Box::<[_]>::from([
+                    __tmp_158 = Rc::new(RefCell::new(Box::<[_]>::from([
                         Ptr::<i8>::from_string_literal(b"[a-b-c]"),
                         Ptr::<i8>::from_string_literal(b"[--0]"),
                         Ptr::<i8>::from_string_literal(b"\\("),
@@ -13703,25 +13836,6 @@ fn main_0() -> i32 {
         ) {
             let mut bad: Ptr<i8> = ((*__begin1.borrow()).read());
             {
-                temporary!(__tmp_158: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
-                    temporary!(
-                        __tmp_158 = Rc::new(RefCell::new({
-                            let mut __bytes =
-                                (Ptr::<i8>::from_string_literal(b"b-0(q*a")).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        }))
-                    );
-                    show_110(
-                        (bad).clone(),
-                        LvalueRef::bind(__tmp_158.as_pointer()),
-                        (32 as std_regex_constants_syntax_option_type),
-                        (0 as std_regex_constants_match_flag_type),
-                    )
-                })
-            };
-            {
                 temporary!(__tmp_159: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
@@ -13732,10 +13846,10 @@ fn main_0() -> i32 {
                             __bytes
                         }))
                     );
-                    show_110(
+                    show_113(
                         (bad).clone(),
                         LvalueRef::bind(__tmp_159.as_pointer()),
-                        (64 as std_regex_constants_syntax_option_type),
+                        (32 as std_regex_constants_syntax_option_type),
                         (0 as std_regex_constants_match_flag_type),
                     )
                 })
@@ -13751,9 +13865,28 @@ fn main_0() -> i32 {
                             __bytes
                         }))
                     );
-                    show_110(
+                    show_113(
                         (bad).clone(),
                         LvalueRef::bind(__tmp_160.as_pointer()),
+                        (64 as std_regex_constants_syntax_option_type),
+                        (0 as std_regex_constants_match_flag_type),
+                    )
+                })
+            };
+            {
+                temporary!(__tmp_161: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ({
+                    temporary!(
+                        __tmp_161 = Rc::new(RefCell::new({
+                            let mut __bytes =
+                                (Ptr::<i8>::from_string_literal(b"b-0(q*a")).to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        }))
+                    );
+                    show_113(
+                        (bad).clone(),
+                        LvalueRef::bind(__tmp_161.as_pointer()),
                         (128 as std_regex_constants_syntax_option_type),
                         (0 as std_regex_constants_match_flag_type),
                     )
@@ -13767,7 +13900,7 @@ fn main_0() -> i32 {
             std_basic_regex_char__std_regex_traits_char__::constructor_2(
                 Ptr::<i8>::from_string_literal(b"a"),
                 ({
-                    operator_bitor_25(
+                    operator_bitor_28(
                         (32 as std_regex_constants_syntax_option_type),
                         (128 as std_regex_constants_syntax_option_type),
                     )
@@ -13792,7 +13925,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn advance_by_111(
+pub fn advance_by_114(
     it: LvalueRef<RandomAccessIterator<i8>>,
     mut n: i64,
     _a2: RandomAccessIteratorTag,
@@ -13808,7 +13941,7 @@ pub fn advance_by_111(
         .as_pointer()
     };
 }
-pub fn advance_by_112(it: LvalueRef<Ptr<i8>>, mut n: i64, _a2: RandomAccessIteratorTag) {
+pub fn advance_by_115(it: LvalueRef<Ptr<i8>>, mut n: i64, _a2: RandomAccessIteratorTag) {
     let it = it.as_pointer();
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     {
@@ -13816,7 +13949,7 @@ pub fn advance_by_112(it: LvalueRef<Ptr<i8>>, mut n: i64, _a2: RandomAccessItera
         _ptr.write(_ptr.read() + n)
     };
 }
-pub fn advance_by_113(it: LvalueRef<Ptr<i32>>, mut n: i64, _a2: RandomAccessIteratorTag) {
+pub fn advance_by_116(it: LvalueRef<Ptr<i32>>, mut n: i64, _a2: RandomAccessIteratorTag) {
     let it = it.as_pointer();
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     {
@@ -13824,19 +13957,19 @@ pub fn advance_by_113(it: LvalueRef<Ptr<i32>>, mut n: i64, _a2: RandomAccessIter
         _ptr.write(_ptr.read() + n)
     };
 }
-pub fn advance_114(it: LvalueRef<RandomAccessIterator<i8>>, mut n: i64) {
+pub fn advance_117(it: LvalueRef<RandomAccessIterator<i8>>, mut n: i64) {
     let it = it.as_pointer();
-    ({ advance_by_111(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
+    ({ advance_by_114(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
 }
-pub fn advance_115(it: LvalueRef<Ptr<i8>>, mut n: i64) {
+pub fn advance_118(it: LvalueRef<Ptr<i8>>, mut n: i64) {
     let it = it.as_pointer();
-    ({ advance_by_112(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
+    ({ advance_by_115(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
 }
-pub fn advance_116(it: LvalueRef<Ptr<i32>>, mut n: i64) {
+pub fn advance_119(it: LvalueRef<Ptr<i32>>, mut n: i64) {
     let it = it.as_pointer();
-    ({ advance_by_113(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
+    ({ advance_by_116(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag) });
 }
-pub fn distance_between_117(
+pub fn distance_between_120(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     _a2: RandomAccessIteratorTag,
@@ -13854,7 +13987,7 @@ pub fn distance_between_117(
         __r.as_pointer().read()
     };
 }
-pub fn distance_between_118(
+pub fn distance_between_121(
     mut first: Ptr<i8>,
     mut last: Ptr<i8>,
     _a2: RandomAccessIteratorTag,
@@ -13862,7 +13995,7 @@ pub fn distance_between_118(
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     return ((last - first) as i64 as isize);
 }
-pub fn distance_between_119(
+pub fn distance_between_122(
     mut first: Ptr<i32>,
     mut last: Ptr<i32>,
     _a2: RandomAccessIteratorTag,
@@ -13870,65 +14003,65 @@ pub fn distance_between_119(
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     return ((last - first) as i64 as isize);
 }
-pub fn distance_99(
+pub fn distance_102(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
 ) -> isize {
     let first = first.as_pointer();
     let last = last.as_pointer();
     {
-        temporary!(__tmp_161: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_162: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_163: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         return ({
-            temporary!(
-                __tmp_161,
-                Constructor::construct(
-                    (__tmp_161.as_pointer()),
-                    (((first).clone()).bind_lvalue_const(),)
-                )
-            );
             temporary!(
                 __tmp_162,
                 Constructor::construct(
                     (__tmp_162.as_pointer()),
+                    (((first).clone()).bind_lvalue_const(),)
+                )
+            );
+            temporary!(
+                __tmp_163,
+                Constructor::construct(
+                    (__tmp_163.as_pointer()),
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_between_117(
-                ParameterObject::bind(__tmp_161.as_pointer()),
+            distance_between_120(
                 ParameterObject::bind(__tmp_162.as_pointer()),
+                ParameterObject::bind(__tmp_163.as_pointer()),
                 RandomAccessIteratorTag,
             )
         });
     };
 }
-pub fn distance_106(mut first: Ptr<i8>, mut last: Ptr<i8>) -> isize {
-    return ({ distance_between_118(first, last, RandomAccessIteratorTag) });
+pub fn distance_109(mut first: Ptr<i8>, mut last: Ptr<i8>) -> isize {
+    return ({ distance_between_121(first, last, RandomAccessIteratorTag) });
 }
-pub fn distance_107(mut first: Ptr<i32>, mut last: Ptr<i32>) -> isize {
-    return ({ distance_between_119(first, last, RandomAccessIteratorTag) });
+pub fn distance_110(mut first: Ptr<i32>, mut last: Ptr<i32>) -> isize {
+    return ({ distance_between_122(first, last, RandomAccessIteratorTag) });
 }
-pub fn next_101(
+pub fn next_104(
     __return: Ptr<RandomAccessIterator<i8>>,
     it: ParameterObject<RandomAccessIterator<i8>>,
     mut n: isize,
 ) {
     let it = it.as_pointer();
-    ({ advance_114(LvalueRef::bind((it).clone()), (n as i64)) });
+    ({ advance_117(LvalueRef::bind((it).clone()), (n as i64)) });
     Constructor::construct((__return.clone()), (((it).clone()).bind_rvalue(),));
     return;
 }
-pub fn next_103(it: Ptr<i8>, mut n: isize) -> Ptr<i8> {
+pub fn next_106(it: Ptr<i8>, mut n: isize) -> Ptr<i8> {
     let it: Value<Ptr<i8>> = Rc::new(RefCell::new(it));
-    ({ advance_115(LvalueRef::bind(it.as_pointer()), (n as i64)) });
+    ({ advance_118(LvalueRef::bind(it.as_pointer()), (n as i64)) });
     return (*it.borrow()).clone();
 }
-pub fn next_105(it: Ptr<i32>, mut n: isize) -> Ptr<i32> {
+pub fn next_108(it: Ptr<i32>, mut n: isize) -> Ptr<i32> {
     let it: Value<Ptr<i32>> = Rc::new(RefCell::new(it));
-    ({ advance_116(LvalueRef::bind(it.as_pointer()), (n as i64)) });
+    ({ advance_119(LvalueRef::bind(it.as_pointer()), (n as i64)) });
     return (*it.borrow()).clone();
 }
-pub fn throwing___throw_length_error_7(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_10(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -13947,7 +14080,7 @@ pub fn throwing___throw_length_error_7(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_out_of_range_6(mut what: Ptr<i8>) {
+pub fn throwing___throw_out_of_range_9(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -13966,41 +14099,7 @@ pub fn throwing___throw_out_of_range_6(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn basic_string_construct_67(
-    __return: Ptr<Vec<i8>>,
-    first: ParameterObject<RandomAccessIterator<i8>>,
-    last: ParameterObject<RandomAccessIterator<i8>>,
-    _a2: LvalueRef<Const<CxxAllocator<i8>>>,
-) {
-    let first = first.as_pointer();
-    let last = last.as_pointer();
-    let _a2 = _a2.const_cast();
-    let string: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_string = DestroyGuard::new(&string);
-    'loop_: while NotEqualComparable::is_not_equal(
-        ((first).clone()).bind_lvalue_const(),
-        ((last).clone()).bind_lvalue_const(),
-    ) {
-        'for_body: {
-            {
-                let mut __tmp_163 = {
-                    ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
-                        .const_cast()
-                        .read())
-                };
-                string.with_mut(|__b0| {
-                    (*__b0).pop();
-                    (*__b0).push((__tmp_163));
-                    (*__b0).push(0)
-                })
-            };
-        }
-        PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
-    }
-    __return.write((*string.borrow_mut()).take_chars());
-    return;
-}
-pub fn basic_string_construct_120(
+pub fn basic_string_construct_70(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
@@ -14019,7 +14118,7 @@ pub fn basic_string_construct_120(
             {
                 let mut __tmp_164 = {
                     ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
-                        .as_pointer()
+                        .const_cast()
                         .read())
                 };
                 string.with_mut(|__b0| {
@@ -14034,7 +14133,41 @@ pub fn basic_string_construct_120(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn basic_string_assign_75(
+pub fn basic_string_construct_123(
+    __return: Ptr<Vec<i8>>,
+    first: ParameterObject<RandomAccessIterator<i8>>,
+    last: ParameterObject<RandomAccessIterator<i8>>,
+    _a2: LvalueRef<Const<CxxAllocator<i8>>>,
+) {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    let _a2 = _a2.const_cast();
+    let string: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_string = DestroyGuard::new(&string);
+    'loop_: while NotEqualComparable::is_not_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        'for_body: {
+            {
+                let mut __tmp_165 = {
+                    ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                        .as_pointer()
+                        .read())
+                };
+                string.with_mut(|__b0| {
+                    (*__b0).pop();
+                    (*__b0).push((__tmp_165));
+                    (*__b0).push(0)
+                })
+            };
+        }
+        PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
+    }
+    __return.write((*string.borrow_mut()).take_chars());
+    return;
+}
+pub fn basic_string_assign_78(
     self_: LvalueRef<Vec<i8>>,
     mut n: usize,
     mut c: i8,
@@ -14045,17 +14178,17 @@ pub fn basic_string_assign_75(
         (*__b0).push(0)
     });
     return LvalueRef::bind({
-        let mut __tmp_165 = { n };
-        let mut __tmp_166 = { c };
+        let mut __tmp_166 = { n };
+        let mut __tmp_167 = { c };
         self_.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (__tmp_165), (__tmp_166));
+            (*__b0).resize((*__b0).len() + (__tmp_166), (__tmp_167));
             (*__b0).push(0);
             (self_).clone()
         })
     });
 }
-pub fn basic_string_assign_76(
+pub fn basic_string_assign_79(
     self_: LvalueRef<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
@@ -14064,35 +14197,35 @@ pub fn basic_string_assign_76(
     let last = last.as_pointer();
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        temporary!(__tmp_168: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_169: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_170: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_167: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_170: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_171: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_168: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             self_.write(
                 (temporary!(
-                    __tmp_167,
+                    __tmp_168,
                     ({
-                        temporary!(
-                            __tmp_168,
-                            Constructor::construct(
-                                (__tmp_168.as_pointer()),
-                                (((first).clone()).bind_lvalue_const(),)
-                            )
-                        );
                         temporary!(
                             __tmp_169,
                             Constructor::construct(
                                 (__tmp_169.as_pointer()),
+                                (((first).clone()).bind_lvalue_const(),)
+                            )
+                        );
+                        temporary!(
+                            __tmp_170,
+                            Constructor::construct(
+                                (__tmp_170.as_pointer()),
                                 (((last).clone()).bind_lvalue_const(),)
                             )
                         );
-                        temporary!(__tmp_170 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                        basic_string_construct_120(
-                            __tmp_167.as_pointer(),
-                            ParameterObject::bind(__tmp_168.as_pointer()),
+                        temporary!(__tmp_171 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                        basic_string_construct_123(
+                            __tmp_168.as_pointer(),
                             ParameterObject::bind(__tmp_169.as_pointer()),
-                            LvalueRef::bind(__tmp_170.as_pointer()),
+                            ParameterObject::bind(__tmp_170.as_pointer()),
+                            LvalueRef::bind(__tmp_171.as_pointer()),
                         )
                     })
                 ))
@@ -14102,7 +14235,7 @@ pub fn basic_string_assign_76(
         }
     });
 }
-pub fn char_traits_lt_5(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub fn char_traits_lt_8(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {
@@ -14361,52 +14494,52 @@ impl MoveAssignable
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = npos_1.with(|_| ());
-    let _ = icase_12.with(|_| ());
-    let _ = nosubs_13.with(|_| ());
-    let _ = collate_14.with(|_| ());
-    let _ = ECMAScript_15.with(|_| ());
-    let _ = basic_16.with(|_| ());
-    let _ = extended_17.with(|_| ());
-    let _ = awk_18.with(|_| ());
-    let _ = grep_19.with(|_| ());
-    let _ = egrep_20.with(|_| ());
-    let _ = multiline_21.with(|_| ());
-    let _ = __multiline_22.with(|_| ());
-    let _ = __polynomial_23.with(|_| ());
-    let _ = match_default_26.with(|_| ());
-    let _ = match_not_bol_27.with(|_| ());
-    let _ = match_not_eol_28.with(|_| ());
-    let _ = match_not_bow_29.with(|_| ());
-    let _ = match_not_eow_30.with(|_| ());
-    let _ = match_not_null_31.with(|_| ());
-    let _ = match_continuous_32.with(|_| ());
-    let _ = match_prev_avail_33.with(|_| ());
-    let _ = format_default_34.with(|_| ());
-    let _ = error_collate_40.with(|_| ());
-    let _ = error_ctype_41.with(|_| ());
-    let _ = error_escape_42.with(|_| ());
-    let _ = error_backref_43.with(|_| ());
-    let _ = error_brack_44.with(|_| ());
-    let _ = error_paren_45.with(|_| ());
-    let _ = error_brace_46.with(|_| ());
-    let _ = error_badbrace_47.with(|_| ());
-    let _ = error_range_48.with(|_| ());
-    let _ = error_space_49.with(|_| ());
-    let _ = error_badrepeat_50.with(|_| ());
-    let _ = error_complexity_51.with(|_| ());
-    let _ = error_stack_52.with(|_| ());
-    let _ = upper_54.with(|_| ());
-    let _ = lower_55.with(|_| ());
-    let _ = alpha_56.with(|_| ());
-    let _ = digit_57.with(|_| ());
-    let _ = xdigit_58.with(|_| ());
-    let _ = space_59.with(|_| ());
-    let _ = print_60.with(|_| ());
-    let _ = graph_61.with(|_| ());
-    let _ = cntrl_62.with(|_| ());
-    let _ = punct_63.with(|_| ());
-    let _ = alnum_64.with(|_| ());
-    let _ = blank_65.with(|_| ());
-    let _ = underscore_66.with(|_| ());
+    let _ = npos_4.with(|_| ());
+    let _ = icase_15.with(|_| ());
+    let _ = nosubs_16.with(|_| ());
+    let _ = collate_17.with(|_| ());
+    let _ = ECMAScript_18.with(|_| ());
+    let _ = basic_19.with(|_| ());
+    let _ = extended_20.with(|_| ());
+    let _ = awk_21.with(|_| ());
+    let _ = grep_22.with(|_| ());
+    let _ = egrep_23.with(|_| ());
+    let _ = multiline_24.with(|_| ());
+    let _ = __multiline_25.with(|_| ());
+    let _ = __polynomial_26.with(|_| ());
+    let _ = match_default_29.with(|_| ());
+    let _ = match_not_bol_30.with(|_| ());
+    let _ = match_not_eol_31.with(|_| ());
+    let _ = match_not_bow_32.with(|_| ());
+    let _ = match_not_eow_33.with(|_| ());
+    let _ = match_not_null_34.with(|_| ());
+    let _ = match_continuous_35.with(|_| ());
+    let _ = match_prev_avail_36.with(|_| ());
+    let _ = format_default_37.with(|_| ());
+    let _ = error_collate_43.with(|_| ());
+    let _ = error_ctype_44.with(|_| ());
+    let _ = error_escape_45.with(|_| ());
+    let _ = error_backref_46.with(|_| ());
+    let _ = error_brack_47.with(|_| ());
+    let _ = error_paren_48.with(|_| ());
+    let _ = error_brace_49.with(|_| ());
+    let _ = error_badbrace_50.with(|_| ());
+    let _ = error_range_51.with(|_| ());
+    let _ = error_space_52.with(|_| ());
+    let _ = error_badrepeat_53.with(|_| ());
+    let _ = error_complexity_54.with(|_| ());
+    let _ = error_stack_55.with(|_| ());
+    let _ = upper_57.with(|_| ());
+    let _ = lower_58.with(|_| ());
+    let _ = alpha_59.with(|_| ());
+    let _ = digit_60.with(|_| ());
+    let _ = xdigit_61.with(|_| ());
+    let _ = space_62.with(|_| ());
+    let _ = print_63.with(|_| ());
+    let _ = graph_64.with(|_| ());
+    let _ = cntrl_65.with(|_| ());
+    let _ = punct_66.with(|_| ());
+    let _ = alnum_67.with(|_| ());
+    let _ = blank_68.with(|_| ());
+    let _ = underscore_69.with(|_| ());
 }

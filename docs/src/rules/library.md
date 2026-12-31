@@ -109,6 +109,27 @@ makes, whose lines are those of the C++ file, like `__LINE__`. The searchers of
 on a `std::valarray` returns an array, not an expression that is evaluated
 later.
 
+The containers of `cpp2rust/library` take any allocator, through the functions
+of `<bits/cpp2rust_allocator.h>`. For `std::allocator` these are `new` and
+`delete`, so the nodes of a container are objects like any other. The memory of
+another allocator is raw memory in which the nodes are constructed; see
+[Reinterpretation](../runtime/reinterpret.md). An element that uses an allocator
+itself is constructed with that of the container if this is a
+`std::pmr::polymorphic_allocator` or a `std::scoped_allocator_adaptor`.
+`<memory_resource>` has the resources, whose pools are lists of the blocks that
+they allocated. Before C++20 a `std::basic_string<char>` may only have the
+allocators of `std` and `std::pmr`, as a partial specialization for any other one
+takes a constraint.
+
+`<flat_map>`, `<flat_set>` and `<mdspan>` don't come with every version of
+libstdc++ that has the rest of C++23, and are written here in full. The entries
+of a `std::stacktrace` are always none, which the standard allows.
+
+`<wchar.h>` and `<uchar.h>` define the functions with a `mbstate_t`, which holds
+the bytes of a character that isn't complete, and those of wide characters that
+have no rule. They are found by C programs too. The characters depend on the
+locale of the C library, in both models.
+
 `<iomanip>` declares the manipulators that have rules, such as `std::setw`, and
 defines the others. `std::istreambuf_iterator` calls the members of
 `std::streambuf`, which have rules. A stream buffer is the `Stream` that owns it

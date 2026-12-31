@@ -486,3 +486,15 @@ fn f86(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
 fn f87(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
     RandomAccessIterator::Vec(a0.to_last())
 }
+
+fn f88(a0: &CxxAllocator<i8>) -> Vec<i8> {
+    vec![0]
+}
+
+fn f89(a0: &Vec<i8>, a1: &CxxAllocator<i8>) -> Vec<i8> {
+    a0.clone()
+}
+
+fn f90(a0: &mut Vec<i8>, a1: &CxxAllocator<i8>) -> Vec<i8> {
+    a0.take_chars()
+}

@@ -34,6 +34,10 @@ template <class Value> struct __cpp2rust_hash_node : __cpp2rust_hash_link {
                                             typename Value::second_type>(
             typename Value::first_type(std::forward<K>(key)),
             typename Value::second_type(std::forward<Args>(args)...))) {}
+  template <class Alloc, class... Args>
+  __cpp2rust_hash_node(allocator_arg_t, const Alloc &allocator, Args &&...args)
+      : code(0), value(__cpp2rust_using_allocator<Value>::make(
+                     allocator, std::forward<Args>(args)...)) {}
 };
 
 // The first size of a table that is not less than n.
@@ -147,7 +151,7 @@ bool operator!=(const __cpp2rust_hash_iterator<Value, C> &a,
 #endif
 
 template <class Key, class Value, class KeyOf, class Hash, class Equal,
-          bool Unique>
+          class Alloc, bool Unique>
 class __cpp2rust_hash_table {
   typedef __cpp2rust_hash_link Link;
   typedef __cpp2rust_hash_node<Value> Node;
@@ -157,7 +161,7 @@ public:
   typedef Value value_type;
   typedef Hash hasher;
   typedef Equal key_equal;
-  typedef allocator<Value> allocator_type;
+  typedef Alloc allocator_type;
   typedef size_t size_type;
   typedef ptrdiff_t difference_type;
   typedef Value &reference;
@@ -166,56 +170,79 @@ public:
   typedef const Value *const_pointer;
   typedef __cpp2rust_hash_iterator<Value, is_same<Key, Value>::value> iterator;
   typedef __cpp2rust_hash_iterator<Value, true> const_iterator;
-  typedef __cpp2rust_node_handle<Node, Value> node_type;
+  typedef __cpp2rust_node_handle<Node, Value, Alloc> node_type;
   typedef __cpp2rust_insert_return<iterator, node_type> insert_return_type;
   typedef typename conditional<Unique, pair<iterator, bool>, iterator>::type
       __insert_result;
 
   explicit __cpp2rust_hash_table(size_type buckets = 0,
                                  const Hash &hash = Hash(),
-                                 const Equal &equal = Equal())
+                                 const Equal &equal = Equal(),
+                                 const Alloc &allocator = Alloc())
       : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
-        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal) {
+        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal),
+        allocator_(allocator) {
     __reset(1);
     __reset(__next_bucket_count(buckets));
   }
+  explicit __cpp2rust_hash_table(const Alloc &allocator)
+      : __cpp2rust_hash_table(0, Hash(), Equal(), allocator) {}
+  __cpp2rust_hash_table(size_type buckets, const Alloc &allocator)
+      : __cpp2rust_hash_table(buckets, Hash(), Equal(), allocator) {}
+  __cpp2rust_hash_table(size_type buckets, const Hash &hash,
+                        const Alloc &allocator)
+      : __cpp2rust_hash_table(buckets, hash, Equal(), allocator) {}
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   __cpp2rust_hash_table(It first, It last, size_type buckets = 0,
-                        const Hash &hash = Hash(), const Equal &equal = Equal())
+                        const Hash &hash = Hash(), const Equal &equal = Equal(),
+                        const Alloc &allocator = Alloc())
       : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
-        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal) {
+        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal),
+        allocator_(allocator) {
     __reset(1);
-    if constexpr (!Unique) {
-      size_type count = __distance(first, last);
-      if (buckets < count) {
-        buckets = count;
-      }
-    }
-    __reset(__next_bucket_count(buckets));
-    while (first != last) {
-      insert(*first);
-      ++first;
-    }
+    __insert_all(first, last, buckets);
   }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_hash_table(It first, It last, const Alloc &allocator)
+      : __cpp2rust_hash_table(first, last, 0, Hash(), Equal(), allocator) {}
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_hash_table(It first, It last, size_type buckets,
+                        const Alloc &allocator)
+      : __cpp2rust_hash_table(first, last, buckets, Hash(), Equal(),
+                              allocator) {}
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_hash_table(It first, It last, size_type buckets, const Hash &hash,
+                        const Alloc &allocator)
+      : __cpp2rust_hash_table(first, last, buckets, hash, Equal(), allocator) {}
   __cpp2rust_hash_table(initializer_list<Value> values, size_type buckets = 0,
-                        const Hash &hash = Hash(), const Equal &equal = Equal())
+                        const Hash &hash = Hash(), const Equal &equal = Equal(),
+                        const Alloc &allocator = Alloc())
       : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
-        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal) {
+        max_load_factor_(1.0f), next_resize_(0), hash_(hash), equal_(equal),
+        allocator_(allocator) {
     __reset(1);
-    if constexpr (!Unique) {
-      if (buckets < values.size()) {
-        buckets = values.size();
-      }
-    }
-    __reset(__next_bucket_count(buckets));
-    for (const Value &value : values) {
-      insert(value);
-    }
+    __insert_all(values.begin(), values.end(), buckets);
   }
+  __cpp2rust_hash_table(initializer_list<Value> values, const Alloc &allocator)
+      : __cpp2rust_hash_table(values, 0, Hash(), Equal(), allocator) {}
+  __cpp2rust_hash_table(initializer_list<Value> values, size_type buckets,
+                        const Alloc &allocator)
+      : __cpp2rust_hash_table(values, buckets, Hash(), Equal(), allocator) {}
+  __cpp2rust_hash_table(initializer_list<Value> values, size_type buckets,
+                        const Hash &hash, const Alloc &allocator)
+      : __cpp2rust_hash_table(values, buckets, hash, Equal(), allocator) {}
   __cpp2rust_hash_table(const __cpp2rust_hash_table &other)
       : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
         max_load_factor_(1.0f), next_resize_(0), hash_(other.hash_),
-        equal_(other.equal_) {
+        equal_(other.equal_),
+        allocator_(std::__cpp2rust_copied(other.allocator_)) {
+    __copy_from(other);
+  }
+  __cpp2rust_hash_table(const __cpp2rust_hash_table &other,
+                        const __type_identity_t<Alloc> &allocator)
+      : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
+        max_load_factor_(1.0f), next_resize_(0), hash_(other.hash_),
+        equal_(other.equal_), allocator_(allocator) {
     __copy_from(other);
   }
   __cpp2rust_hash_table(__cpp2rust_hash_table &&other)
@@ -223,12 +250,20 @@ public:
         bucket_count_(other.bucket_count_), size_(other.size_),
         max_load_factor_(other.max_load_factor_),
         next_resize_(other.next_resize_), hash_(other.hash_),
-        equal_(other.equal_) {
+        equal_(other.equal_), allocator_(other.allocator_) {
     other.head_ = new Link();
     other.buckets_ = nullptr;
     other.size_ = 0;
     other.next_resize_ = 0;
     other.__reset(1);
+  }
+  __cpp2rust_hash_table(__cpp2rust_hash_table &&other,
+                        const __type_identity_t<Alloc> &allocator)
+      : head_(new Link()), buckets_(nullptr), bucket_count_(0), size_(0),
+        max_load_factor_(1.0f), next_resize_(0), hash_(other.hash_),
+        equal_(other.equal_), allocator_(allocator) {
+    __reset(1);
+    __take(other);
   }
   ~__cpp2rust_hash_table() {
     __destroy();
@@ -241,6 +276,7 @@ public:
       __destroy();
       hash_ = other.hash_;
       equal_ = other.equal_;
+      std::__cpp2rust_copy_allocator(allocator_, other.allocator_);
       __copy_from(other);
     }
     return *this;
@@ -248,9 +284,14 @@ public:
   __cpp2rust_hash_table &operator=(__cpp2rust_hash_table &&other) {
     if (this != &other) {
       clear();
-      swap(other);
-      other.next_resize_ = 0;
-      other.__reset(1);
+      if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
+        std::__cpp2rust_move_allocator(allocator_, other.allocator_);
+        __swap(other);
+        other.next_resize_ = 0;
+        other.__reset(1);
+      } else {
+        __take(other);
+      }
     }
     return *this;
   }
@@ -277,21 +318,15 @@ public:
   }
   hasher hash_function() const { return hash_; }
   key_equal key_eq() const { return equal_; }
-  allocator_type get_allocator() const noexcept { return allocator_type(); }
+  allocator_type get_allocator() const noexcept { return allocator_; }
 
   void clear() noexcept {
     __destroy();
     __reset(bucket_count_);
   }
   void swap(__cpp2rust_hash_table &other) noexcept {
-    std::swap(head_, other.head_);
-    std::swap(buckets_, other.buckets_);
-    std::swap(bucket_count_, other.bucket_count_);
-    std::swap(size_, other.size_);
-    std::swap(max_load_factor_, other.max_load_factor_);
-    std::swap(next_resize_, other.next_resize_);
-    std::swap(hash_, other.hash_);
-    std::swap(equal_, other.equal_);
+    __swap(other);
+    std::__cpp2rust_swap_allocators(allocator_, other.allocator_);
   }
 
   __insert_result insert(const Value &value) {
@@ -300,9 +335,9 @@ public:
       if (Node *node = __find(KeyOf::key(value), code)) {
         return pair<iterator, bool>(iterator(node), false);
       }
-      return pair<iterator, bool>(__attach(new Node(value), code), true);
+      return pair<iterator, bool>(__attach(__new(value), code), true);
     } else {
-      return __insert_node(new Node(value));
+      return __insert_node(__new(value));
     }
   }
   __insert_result insert(Value &&value) {
@@ -311,10 +346,10 @@ public:
       if (Node *node = __find(KeyOf::key(value), code)) {
         return pair<iterator, bool>(iterator(node), false);
       }
-      return pair<iterator, bool>(__attach(new Node(std::move(value)), code),
+      return pair<iterator, bool>(__attach(__new(std::move(value)), code),
                                   true);
     } else {
-      return __insert_node(new Node(std::move(value)));
+      return __insert_node(__new(std::move(value)));
     }
   }
   template <class P,
@@ -322,7 +357,7 @@ public:
                                    is_constructible<Value, P &&>::value,
                                int>::type = 0>
   __insert_result insert(P &&value) {
-    return __insert_node(new Node(std::forward<P>(value)));
+    return __insert_node(__new(std::forward<P>(value)));
   }
   iterator insert(const_iterator, const Value &value) {
     return __position(insert(value));
@@ -344,16 +379,16 @@ public:
     insert(values.begin(), values.end());
   }
   template <class... Args> __insert_result emplace(Args &&...args) {
-    return __insert_node(new Node(std::forward<Args>(args)...));
+    return __insert_node(__new(std::forward<Args>(args)...));
   }
   template <class... Args>
   iterator emplace_hint(const_iterator, Args &&...args) {
-    return __position(__insert_node(new Node(std::forward<Args>(args)...)));
+    return __position(__insert_node(__new(std::forward<Args>(args)...)));
   }
 
   iterator erase(const_iterator position) {
     Link *next = position.__link_->next;
-    delete __detach(position.__link_);
+    __delete(__detach(position.__link_));
     return iterator(next);
   }
   iterator erase(const_iterator first, const_iterator last) {
@@ -370,14 +405,14 @@ public:
   }
 
   node_type extract(const_iterator position) {
-    return node_type(__detach(position.__link_));
+    return node_type(__detach(position.__link_), allocator_);
   }
   node_type extract(const Key &key) {
     iterator position = find(key);
     if (position == end()) {
       return node_type();
     }
-    return node_type(__detach(position.__link_));
+    return node_type(__detach(position.__link_), allocator_);
   }
   typename conditional<Unique, insert_return_type, iterator>::type
   insert(node_type &&node) {
@@ -399,7 +434,7 @@ public:
     }
   }
   template <class H, class E, bool U>
-  void merge(__cpp2rust_hash_table<Key, Value, KeyOf, H, E, U> &source) {
+  void merge(__cpp2rust_hash_table<Key, Value, KeyOf, H, E, Alloc, U> &source) {
     Link *link = source.begin().__link_;
     while (link != nullptr) {
       Link *next = link->next;
@@ -411,7 +446,8 @@ public:
     }
   }
   template <class H, class E, bool U>
-  void merge(__cpp2rust_hash_table<Key, Value, KeyOf, H, E, U> &&source) {
+  void
+  merge(__cpp2rust_hash_table<Key, Value, KeyOf, H, E, Alloc, U> &&source) {
     merge(source);
   }
 
@@ -536,6 +572,46 @@ public:
   }
 
 protected:
+  template <class... Args> Node *__new(Args &&...args) const {
+    return std::__cpp2rust_new_node<Node>(allocator_,
+                                          std::forward<Args>(args)...);
+  }
+  void __delete(Node *node) const { std::__cpp2rust_delete(allocator_, node); }
+  void __swap(__cpp2rust_hash_table &other) noexcept {
+    std::swap(head_, other.head_);
+    std::swap(buckets_, other.buckets_);
+    std::swap(bucket_count_, other.bucket_count_);
+    std::swap(size_, other.size_);
+    std::swap(max_load_factor_, other.max_load_factor_);
+    std::swap(next_resize_, other.next_resize_);
+    std::swap(hash_, other.hash_);
+    std::swap(equal_, other.equal_);
+  }
+  template <class It> void __insert_all(It first, It last, size_type buckets) {
+    if constexpr (!Unique) {
+      size_type count = __distance(first, last);
+      if (buckets < count) {
+        buckets = count;
+      }
+    }
+    __reset(__next_bucket_count(buckets));
+    while (first != last) {
+      insert(*first);
+      ++first;
+    }
+  }
+  // Moves the elements of a table whose allocator may be another.
+  void __take(__cpp2rust_hash_table &other) {
+    if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
+      __swap(other);
+    } else {
+      for (iterator position = other.begin(); position != other.end();
+           ++position) {
+        __insert_node(__new(std::move(const_cast<Value &>(*position))));
+      }
+      other.clear();
+    }
+  }
   static const Key &__key(const Link *link) {
     return KeyOf::key(static_cast<const Node *>(link)->value);
   }
@@ -698,7 +774,7 @@ protected:
     size_t code = hash_(KeyOf::key(node->value));
     if constexpr (Unique) {
       if (Node *found = __find(KeyOf::key(node->value), code)) {
-        delete node;
+        __delete(node);
         return pair<iterator, bool>(iterator(found), false);
       }
       return pair<iterator, bool>(__attach(node, code), true);
@@ -753,7 +829,7 @@ protected:
     Link *link = head_->next;
     while (link != nullptr) {
       Link *next = link->next;
-      delete static_cast<Node *>(link);
+      __delete(static_cast<Node *>(link));
       link = next;
     }
     head_->next = nullptr;
@@ -763,7 +839,7 @@ protected:
     __reset(other.bucket_count_);
     Link *last = head_;
     for (Link *link = other.head_->next; link != nullptr; link = link->next) {
-      Node *node = new Node(static_cast<Node *>(link)->value);
+      Node *node = __new(static_cast<Node *>(link)->value);
       node->code = static_cast<Node *>(link)->code;
       last->next = node;
       size_type bucket = __bucket(node);
@@ -788,6 +864,7 @@ protected:
   size_type next_resize_;
   Hash hash_;
   Equal equal_;
+  Alloc allocator_;
 };
 
 // [unord.hash]: equal containers may have their elements in different orders.

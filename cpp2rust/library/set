@@ -13,8 +13,9 @@
 namespace std {
 template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>>
 class set : public __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>,
-                                   Compare, true> {
-  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, true>
+                                   Compare, Alloc, true> {
+  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, Alloc,
+                          true>
       Base;
 
 public:
@@ -27,13 +28,26 @@ public:
 };
 
 #if __cpp_deduction_guides >= 201606
-template <class Key, class Compare = less<Key>>
-set(initializer_list<Key>, Compare = Compare()) -> set<Key, Compare>;
+template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+set(initializer_list<Key>, Compare = Compare(), Alloc = Alloc())
+    -> set<Key, Compare, Alloc>;
+template <class Key, class Alloc, typename = _RequireAllocator<Alloc>>
+set(initializer_list<Key>, Alloc) -> set<Key, less<Key>, Alloc>;
 template <class It,
           class Compare = less<typename iterator_traits<It>::value_type>,
-          __cpp2rust_enable_iterator<It> = 0>
-set(It, It, Compare = Compare())
-    -> set<typename iterator_traits<It>::value_type, Compare>;
+          class Alloc = allocator<typename iterator_traits<It>::value_type>,
+          __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+set(It, It, Compare = Compare(), Alloc = Alloc())
+    -> set<typename iterator_traits<It>::value_type, Compare, Alloc>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireAllocator<Alloc>>
+set(It, It, Alloc)
+    -> set<typename iterator_traits<It>::value_type,
+           less<typename iterator_traits<It>::value_type>, Alloc>;
 #endif
 
 __CPP2RUST_COMPARE(set, __CPP2RUST_LIST(class K, class C, class A),
@@ -46,8 +60,9 @@ size_t erase_if(set<K, C, A> &container, Pred pred) {
 
 template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>>
 class multiset : public __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>,
-                                        Compare, false> {
-  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, false>
+                                        Compare, Alloc, false> {
+  typedef __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>, Compare, Alloc,
+                          false>
       Base;
 
 public:
@@ -60,13 +75,26 @@ public:
 };
 
 #if __cpp_deduction_guides >= 201606
-template <class Key, class Compare = less<Key>>
-multiset(initializer_list<Key>, Compare = Compare()) -> multiset<Key, Compare>;
+template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+multiset(initializer_list<Key>, Compare = Compare(), Alloc = Alloc())
+    -> multiset<Key, Compare, Alloc>;
+template <class Key, class Alloc, typename = _RequireAllocator<Alloc>>
+multiset(initializer_list<Key>, Alloc) -> multiset<Key, less<Key>, Alloc>;
 template <class It,
           class Compare = less<typename iterator_traits<It>::value_type>,
-          __cpp2rust_enable_iterator<It> = 0>
-multiset(It, It, Compare = Compare())
-    -> multiset<typename iterator_traits<It>::value_type, Compare>;
+          class Alloc = allocator<typename iterator_traits<It>::value_type>,
+          __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireNotAllocator<Compare>,
+          typename = _RequireAllocator<Alloc>>
+multiset(It, It, Compare = Compare(), Alloc = Alloc())
+    -> multiset<typename iterator_traits<It>::value_type, Compare, Alloc>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireAllocator<Alloc>>
+multiset(It, It, Alloc)
+    -> multiset<typename iterator_traits<It>::value_type,
+                less<typename iterator_traits<It>::value_type>, Alloc>;
 #endif
 
 __CPP2RUST_COMPARE(multiset, __CPP2RUST_LIST(class K, class C, class A),
@@ -77,6 +105,15 @@ size_t erase_if(multiset<K, C, A> &container, Pred pred) {
   return std::__cpp2rust_erase_nodes_if(container, pred);
 }
 
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class Key, class Compare = less<Key>>
+using set = std::set<Key, Compare, polymorphic_allocator<Key>>;
+template <class Key, class Compare = less<Key>>
+using multiset = std::multiset<Key, Compare, polymorphic_allocator<Key>>;
+} // namespace pmr
+#endif
 } // namespace std
 
 #endif

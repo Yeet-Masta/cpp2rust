@@ -36,6 +36,12 @@ pub struct std_integer_sequence_unsigned_long__0__1__2__3_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_allocator_arg_t {}
 impl std___cpp2rust_tuple_elements_0__int__int__int_ {
     pub fn constructor_2_1(
         this: Ptr<Self>,

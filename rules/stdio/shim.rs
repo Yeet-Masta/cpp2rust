@@ -510,10 +510,20 @@ fn scan(input: &mut Input, format: &[u8], mut va: impl crate::VaArgs) -> i32 {
                     return count;
                 }
                 if !suppressed {
-                    if conversion != b'c' {
-                        text.push(0);
+                    if length == b"l" {
+                        let Some(mut characters) = crate::wide_characters(text) else {
+                            return count;
+                        };
+                        if conversion != b'c' {
+                            characters.push(0);
+                        }
+                        arg().store_wide(&characters);
+                    } else {
+                        if conversion != b'c' {
+                            text.push(0);
+                        }
+                        arg().store_bytes(&text);
                     }
-                    arg().store_bytes(&text);
                 }
             }
             other => panic!("scanf: unsupported conversion %{}", other as char),
@@ -704,7 +714,26 @@ pub mod unsafe_va {
         va: *const VaArg,
     ) -> i32 {
         unsafe {
-            let mut get = || u8::try_from(libc::fgetc(file)).ok();
+            // A stream that wide characters are read from has no other reads.
+            let is_wide = crate::c_api::fwide(file, 0) > 0;
+            let mut pending = 0i64;
+            let mut get = || {
+                if !is_wide {
+                    return u8::try_from(libc::fgetc(file)).ok();
+                }
+                if pending >> 32 <= 0 {
+                    let c = crate::c_api::fgetwc(file);
+                    pending = crate::encode_character(c as i32);
+                    if c == u32::MAX || pending < 0 {
+                        pending = 0;
+                        return None;
+                    }
+                }
+                let byte = pending as u8;
+                let rest = (pending & 0xffff_ffff) >> 8;
+                pending = ((pending >> 32) - 1) << 32 | rest;
+                Some(byte)
+            };
             let mut input = Input {
                 get: &mut get,
                 next: None,
@@ -712,7 +741,13 @@ pub mod unsafe_va {
             };
             let result = scan(&mut input, CStr::from_ptr(format).to_bytes(), va);
             if let Some(c) = input.next {
-                libc::ungetc(c as i32, file);
+                if is_wide {
+                    let rest = (pending & 0xffff_ffff) << 8 | c as i64;
+                    let c = crate::decode_character(rest as u32, (pending >> 32) as i32 + 1);
+                    crate::c_api::ungetwc(c as u32, file);
+                } else {
+                    libc::ungetc(c as i32, file);
+                }
             }
             result
         }

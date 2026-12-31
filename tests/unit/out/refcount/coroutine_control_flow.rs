@@ -101,6 +101,12 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_allocator_arg_t {}
 impl std___cpp2rust_tuple_elements_0__double__int_ {
     pub fn constructor_2_1(
         this: Ptr<Self>,
@@ -462,6 +468,129 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+pub fn __cpp2rust_new_node_7(
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    args: LvalueRef<Const<std_coroutine_handle_void_>>,
+) -> Ptr<std_coroutine_handle_void_> {
+    let allocator = allocator.const_cast();
+    let args = args.const_cast();
+    {
+        return Ptr::alloc((*args.upgrade().deref()).clone());
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_node_8(
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    args: RvalueRef<std_coroutine_handle_void_>,
+) -> Ptr<std_coroutine_handle_void_> {
+    let allocator = allocator.const_cast();
+    let args = args.as_pointer();
+    {
+        return Ptr::alloc((*args.upgrade().deref()).clone());
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_element_9(
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    args: LvalueRef<Const<std_coroutine_handle_void_>>,
+) -> Ptr<std_coroutine_handle_void_> {
+    let allocator = allocator.const_cast();
+    let args = args.const_cast();
+    {
+        return ({
+            __cpp2rust_new_node_7(
+                LvalueRef::bind((allocator).clone()),
+                LvalueRef::bind((args).clone()),
+            )
+        });
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_element_10(
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    args: RvalueRef<std_coroutine_handle_void_>,
+) -> Ptr<std_coroutine_handle_void_> {
+    let allocator = allocator.const_cast();
+    let args = args.as_pointer();
+    {
+        return ({
+            __cpp2rust_new_node_8(
+                LvalueRef::bind((allocator).clone()),
+                RvalueRef::bind((args).clone()),
+            )
+        });
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_delete_11(
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    mut object: Ptr<std_coroutine_handle_void_>,
+) {
+    let allocator = allocator.const_cast();
+    {
+        object.delete();
+    }
+}
+pub fn __cpp2rust_copied_12(
+    __return: Ptr<CxxAllocator<std_coroutine_handle_void_>>,
+    allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+) {
+    let allocator = allocator.const_cast();
+    {
+        __return.write(CxxAllocator::zero_init());
+        return;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_same_allocator_13(
+    a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return true;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_takes_memory_14(
+    a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return true;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_move_allocator_15(
+    allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
+    other: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
+) {
+    let allocator = allocator.as_pointer();
+    let other = other.as_pointer();
+    {}
+}
+pub fn __cpp2rust_replaces_allocator_16(
+    a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+    b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return false;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_copy_allocator_17(
+    allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
+    other: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
+) {
+    let allocator = allocator.as_pointer();
+    let other = other.const_cast();
+    {}
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -757,7 +886,37 @@ pub struct std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
     #[offset(16)]
     pub __position_: usize,
 }
-impl std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {}
+impl std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        mut slots: Ptr<Ptr<std_coroutine_handle_void_>>,
+        mut mask: usize,
+        mut position: usize,
+    ) {
+        field!(this, __slots_).write((slots).clone());
+        field!(this, __mask_).write(mask);
+        field!(this, __position_).write(position);
+    }
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<std_coroutine_handle_void_> {
+        let this = this.const_cast();
+        return LvalueRef::bind(
+            (elem!(
+                this.with(|__s| __s.__slots_.clone()),
+                (this.with(|__s| __s.__position_) & this.with(|__s| __s.__mask_))
+            )
+            .read()),
+        );
+    }
+    pub fn operator_inc_7(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_> {
+        let this = this.as_pointer();
+        field!(this, __position_).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return LvalueRef::bind((this).clone());
+    }
+}
 impl IteratorTraits for std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
     type DifferenceType = isize;
     type ValueType = std_coroutine_handle_void_;
@@ -820,9 +979,17 @@ impl IteratorTraits for std___cpp2rust_deque_iterator_std_coroutine_handle_void_
     type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_eq_7(
+pub fn operator_eq_18(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({ a.with(|__s| __s.__position_) } == { b.with(|__s| __s.__position_) });
+}
+pub fn operator_eq_19(
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
@@ -832,7 +999,7 @@ pub fn operator_eq_7(
 #[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(CppRecord)]
-#[byte_size(32)]
+#[byte_size(40)]
 pub struct std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ {
     #[offset(0)]
     #[byte_size(8)]
@@ -843,12 +1010,25 @@ pub struct std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_han
     first_: usize,
     #[offset(24)]
     size_: usize,
+    #[offset(32)]
+    #[byte_size(1)]
+    allocator_: CxxAllocator<std_coroutine_handle_void_>,
 }
 impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, slots_).write(Ptr::<Ptr<std_coroutine_handle_void_>>::null());
+        field!(this, capacity_).write(0_usize);
+        field!(this, first_).write(0_usize);
+        field!(this, size_).write(0_usize);
+        field!(this, allocator_).write(CxxAllocator::zero_init());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
     }
-    pub fn constructor_6(
+    pub fn constructor_7(
         this: Ptr<Self>,
         other: LvalueRef<
             Const<std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___>,
@@ -860,10 +1040,22 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         field!(this, first_).write(0_usize);
         field!(this, size_).write(0_usize);
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_63_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_17 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_20 ( LvalueRef::bind((other ).clone()) , ) } ) , )
+            __cpp2rust_copied_12(
+                field_ptr!(this, allocator_),
+                LvalueRef::bind(field_ptr!(other, allocator_)),
+            )
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
+        ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_70_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_20 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_23 ( LvalueRef::bind((other ).clone()) , ) } ) , )
         });
     }
-    pub fn constructor_7(
+    pub fn constructor_9(
         this: Ptr<Self>,
         other: RvalueRef<
             std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___,
@@ -874,12 +1066,28 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         field!(this, capacity_).write(other.with(|__s| __s.capacity_));
         field!(this, first_).write(other.with(|__s| __s.first_));
         field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, allocator_).write(Default::default());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+            }
+        });
         field!(other, slots_).write(Ptr::<Ptr<std_coroutine_handle_void_>>::null());
         field!(other, capacity_).write(0_usize);
         field!(other, first_).write(0_usize);
         field!(other, size_).write(0_usize);
     }
-    pub fn begin_17(
+    pub fn begin_19(
+        this: LvalueRef<Self>,
+    ) -> std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        return ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__iterator ( LvalueRef::bind(this.clone()) , 0_usize , )
+        });
+    }
+    pub fn begin_20(
         this: LvalueRef<Const<Self>>,
     ) -> std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
@@ -888,7 +1096,16 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__const_iterator ( LvalueRef::bind(this.clone()) , 0_usize , )
         });
     }
-    pub fn end_20(
+    pub fn end_22(
+        this: LvalueRef<Self>,
+    ) -> std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_pointer();
+        return ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__iterator ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . size_ ) , )
+        });
+    }
+    pub fn end_23(
         this: LvalueRef<Const<Self>>,
     ) -> std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
@@ -901,7 +1118,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let this = this.const_cast();
         return (this.with(|__s| __s.size_) == 0_usize);
     }
-    pub fn operator_index_34(
+    pub fn operator_index_37(
         this: LvalueRef<Self>,
         mut i: usize,
     ) -> LvalueRef<std_coroutine_handle_void_> {
@@ -915,18 +1132,25 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             .read()),
         );
     }
-    pub fn front_38(this: LvalueRef<Self>) -> LvalueRef<std_coroutine_handle_void_> {
+    pub fn front_41(this: LvalueRef<Self>) -> LvalueRef<std_coroutine_handle_void_> {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ :: operator_index_34 ( LvalueRef::bind((( this ) ).clone()) , 0_usize , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ :: operator_index_37 ( LvalueRef::bind((( this ) ).clone()) , 0_usize , ) } ) ).as_pointer() ) ;
     }
-    pub fn push_back_42(
+    pub fn push_back_45(
         this: LvalueRef<Self>,
         value: LvalueRef<Const<std_coroutine_handle_void_>>,
     ) {
         let this = this.as_pointer();
         let value = value.const_cast();
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(this.clone()) , Ptr::alloc( value.read() ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__new_63_const_struct_std_coroutine_handle_void__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (value ).clone() ) , ) } ) , )
+        });
+    }
+    pub fn push_back_46(this: LvalueRef<Self>, value: RvalueRef<std_coroutine_handle_void_>) {
+        let this = this.as_pointer();
+        let value = value.as_pointer();
+        ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__new_63_struct_std_coroutine_handle_void_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (value ).clone() ) , ) } ) , )
         });
     }
     pub fn pop_back(this: LvalueRef<Self>) {
@@ -934,23 +1158,15 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         field!(this, size_).with_mut(|__v| {
             __v.prefix_dec();
         });
-        (elem!(
-            this.with(|__s| __s.slots_.clone()),
-            (((this.with(|__s| __s.first_)).wrapping_add(this.with(|__s| __s.size_)))
-                & ((this.with(|__s| __s.capacity_)).wrapping_sub(1_usize)))
-        )
-        .read())
-        .delete();
+        ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(this .with(|__s| __s . slots_ .clone()) , ( ( ( this .with(|__s| __s . first_ ) ) . wrapping_add ( this .with(|__s| __s . size_ ) ) ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
+        });
     }
     pub fn pop_front(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (elem!(
-            this.with(|__s| __s.slots_.clone()),
-            (this.with(|__s| __s.first_)
-                & ((this.with(|__s| __s.capacity_)).wrapping_sub(1_usize)))
-        )
-        .read())
-        .delete();
+        ({
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(this .with(|__s| __s . slots_ .clone()) , ( this .with(|__s| __s . first_ ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
+        });
         field!(this, first_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -967,7 +1183,16 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             });
         }
     }
-    pub fn swap(
+    fn __delete(this: LvalueRef<Self>, mut value: Ptr<std_coroutine_handle_void_>) {
+        let this = this.as_pointer();
+        ({
+            __cpp2rust_delete_11(
+                LvalueRef::bind(field_ptr!(this, allocator_)),
+                (value).clone(),
+            )
+        });
+    }
+    fn __swap(
         this: LvalueRef<Self>,
         other: LvalueRef<
             std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___,
@@ -991,6 +1216,78 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             ((field_ptr!(this, size_)).reinterpret_cast::<u64>()).bind_lvalue(),
             ((field_ptr!(other, size_)).reinterpret_cast::<u64>()).bind_lvalue(),
         );
+    }
+    fn __take(
+        this: LvalueRef<Self>,
+        other: LvalueRef<
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___,
+        >,
+    ) {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        if ({
+            __cpp2rust_same_allocator_13(
+                LvalueRef::bind(field_ptr!(this, allocator_)),
+                LvalueRef::bind(field_ptr!(other, allocator_)),
+            )
+        }) {
+            ({
+                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , )
+            });
+        } else {
+            {
+                let position: Value<
+                    std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_,
+                > = Rc::new(RefCell::new(
+                    ({
+                        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_19 ( LvalueRef::bind((other ).clone()) , )
+                    }),
+                ));
+                'loop_: while {
+                    temporary!(__tmp_0: Value<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    !({
+                        temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(
+                                ({
+                                    std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_22 ( LvalueRef::bind((other ).clone()) , )
+                                })
+                            ))
+                        );
+                        operator_eq_19(
+                            LvalueRef::bind(position.as_pointer()),
+                            LvalueRef::bind(__tmp_0.as_pointer()),
+                        )
+                    })
+                } {
+                    'for_body: {
+                        ({
+                            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_46 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).as_pointer() ) , )
+                        });
+                    }
+                    std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ :: operator_inc_7 ( LvalueRef::bind(position .as_pointer() ) , ) ;
+                }
+            }
+            ({
+                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::clear ( LvalueRef::bind((other ).clone()) , )
+            });
+        }
+    }
+    fn __iterator(
+        this: LvalueRef<Const<Self>>,
+        mut index: usize,
+    ) -> std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
+        let this = this.const_cast();
+        return {
+            let __v: Value<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_::constructor_2(
+                __v.as_pointer(),
+                this.with(|__s| __s.slots_.clone()),
+                (this.with(|__s| __s.capacity_)).wrapping_sub(1_usize),
+                (this.with(|__s| __s.first_)).wrapping_add(index),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
     }
     fn __const_iterator(
         this: LvalueRef<Const<Self>>,
@@ -1060,7 +1357,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             __v.prefix_inc();
         });
     }
-    pub fn assign_12_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0(
+    pub fn assign_15_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0(
         this: LvalueRef<Self>,
         first: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
         last: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
@@ -1073,7 +1370,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let mut assigned: usize = 0_usize;
         'loop_: while (assigned < this.with(|__s| __s.size_))
             && (!({
-                operator_eq_7(
+                operator_eq_18(
                     LvalueRef::bind(first.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
@@ -1088,7 +1385,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             .upgrade()
             .deref())
             .clone();
-            (( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ :: operator_index_34 ( LvalueRef::bind((( this ) ).clone()) , assigned , ) } ) ).as_pointer() .write( __rhs ) ;
+            (( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ :: operator_index_37 ( LvalueRef::bind((( this ) ).clone()) , assigned , ) } ) ).as_pointer() .write( __rhs ) ;
             assigned.prefix_inc();
             std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_::operator_inc_7(
                 LvalueRef::bind(first.as_pointer()),
@@ -1100,10 +1397,36 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             });
         }
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_63_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(this.clone()) , { ((*first.borrow()) ).clone()  } , { ((*last.borrow()) ).clone()  } , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_70_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(this.clone()) , { ((*first.borrow()) ).clone()  } , { ((*last.borrow()) ).clone()  } , )
         });
     }
-    fn __append_63_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_(
+    fn __new_63_const_struct_std_coroutine_handle_void__ref(
+        this: LvalueRef<Self>,
+        args: LvalueRef<Const<std_coroutine_handle_void_>>,
+    ) -> Ptr<std_coroutine_handle_void_> {
+        let this = this.as_pointer();
+        let args = args.const_cast();
+        return ({
+            __cpp2rust_new_element_9(
+                LvalueRef::bind(field_ptr!(this, allocator_)),
+                LvalueRef::bind((args).clone()),
+            )
+        });
+    }
+    fn __new_63_struct_std_coroutine_handle_void_(
+        this: LvalueRef<Self>,
+        args: RvalueRef<std_coroutine_handle_void_>,
+    ) -> Ptr<std_coroutine_handle_void_> {
+        let this = this.as_pointer();
+        let args = args.as_pointer();
+        return ({
+            __cpp2rust_new_element_10(
+                LvalueRef::bind(field_ptr!(this, allocator_)),
+                RvalueRef::bind((args).clone()),
+            )
+        });
+    }
+    fn __append_70_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_(
         this: LvalueRef<Self>,
         first: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
         last: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
@@ -1114,13 +1437,13 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let last: Value<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_> =
             Rc::new(RefCell::new(last));
         'loop_: while !({
-            operator_eq_7(
+            operator_eq_18(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
         }) {
             ({
-                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_42 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) } ) ).const_cast() ) , )
+                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) } ) ).const_cast() ) , )
             });
             std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_::operator_inc_7(
                 LvalueRef::bind(first.as_pointer()),
@@ -1139,6 +1462,7 @@ impl Destructible
             )
         });
         this.with(|__s| __s.slots_.clone()).delete();
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
 impl CopyAssignable
@@ -1154,8 +1478,24 @@ impl CopyAssignable
         let this = this.as_pointer();
         let other = other.const_cast();
         if (this != (other)) {
+            if ({
+                __cpp2rust_replaces_allocator_16(
+                    LvalueRef::bind(field_ptr!(this, allocator_)),
+                    LvalueRef::bind(field_ptr!(other, allocator_)),
+                )
+            }) {
+                ({
+                    std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::clear ( LvalueRef::bind(this.clone()) , )
+                });
+            }
             ({
-                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::assign_12_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0 ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_17 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_20 ( LvalueRef::bind((other ).clone()) , ) } ) , )
+                __cpp2rust_copy_allocator_17(
+                    LvalueRef::bind(field_ptr!(this, allocator_)),
+                    LvalueRef::bind(field_ptr!(other, allocator_)),
+                )
+            });
+            ({
+                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::assign_15_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0 ( LvalueRef::bind(this.clone()) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_20 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_23 ( LvalueRef::bind((other ).clone()) , ) } ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1177,23 +1517,28 @@ impl MoveAssignable
             ({
                 std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::clear ( LvalueRef::bind(this.clone()) , )
             });
-            ({
-                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , )
-            });
-        }
-        return LvalueRef::bind((this).clone());
-    }
-}
-impl Default for std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ {
-    fn default() -> Self {
-        {
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ {
-                slots_: Ptr::<Ptr<std_coroutine_handle_void_>>::null(),
-                capacity_: 0_usize,
-                first_: 0_usize,
-                size_: 0_usize,
+            if ({
+                __cpp2rust_takes_memory_14(
+                    LvalueRef::bind(field_ptr!(this, allocator_)),
+                    LvalueRef::bind(field_ptr!(other, allocator_)),
+                )
+            }) {
+                ({
+                    __cpp2rust_move_allocator_15(
+                        LvalueRef::bind(field_ptr!(this, allocator_)),
+                        LvalueRef::bind(field_ptr!(other, allocator_)),
+                    )
+                });
+                ({
+                    std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , )
+                });
+            } else {
+                ({
+                    std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , )
+                });
             }
         }
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -1574,7 +1919,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 thread_local!(
-    pub static nullopt_8: Value<std_nullopt_t> = Rc::new(RefCell::new({
+    pub static nullopt_20: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2022,7 +2367,7 @@ impl Destructible
         });
     }
 }
-pub fn iota_9(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
+pub fn iota_21(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
     let from: Value<i32> = Rc::new(RefCell::new(from));
     let __promise = {
         let __p = Ptr::alloc(<Generator_int__promise_type as ZeroInitialization>::zero_init());
@@ -2055,10 +2400,10 @@ pub fn iota_9(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
                     }
                 });
                 {
-                    temporary!(__tmp_0: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_1: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_0: Ptr<std_suspend_always> = temporary!(
-                            __tmp_0 = Rc::new(RefCell::new(
+                            __tmp_1 = Rc::new(RefCell::new(
                                 ({
                                     Generator_int__promise_type::initial_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2074,12 +2419,12 @@ pub fn iota_9(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_1: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_2: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_0).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2094,7 +2439,7 @@ pub fn iota_9(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { 'loop_: while ( (*from.borrow()) != to ) { 'for_body: { { temporary!(__tmp_2: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_2 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( from .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_3: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { 'loop_: while ( (*from.borrow()) != to ) { 'for_body: { { temporary!(__tmp_3: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_3 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( from .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_4: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
 } (*from.borrow_mut()) . prefix_inc () ;
 } } ( { Generator_int__promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -2111,10 +2456,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     .await;
                 }
                 {
-                    temporary!(__tmp_4: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_5: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_2: Ptr<std_suspend_always> = temporary!(
-                            __tmp_4 = Rc::new(RefCell::new(
+                            __tmp_5 = Rc::new(RefCell::new(
                                 ({
                                     Generator_int__promise_type::final_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2130,12 +2475,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_5: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_6: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_2).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2169,7 +2514,7 @@ pub struct Node {
     #[byte_size(8)]
     pub r: Ptr<Node>,
 }
-pub fn walk_10(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
+pub fn walk_22(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
     let __promise = {
         let __p = Ptr::alloc(<Generator_int__promise_type as ZeroInitialization>::zero_init());
         Generator_int__promise_type::constructor_1(__p.clone());
@@ -2200,10 +2545,10 @@ pub fn walk_10(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
                     }
                 });
                 {
-                    temporary!(__tmp_6: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_7: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_3: Ptr<std_suspend_always> = temporary!(
-                            __tmp_6 = Rc::new(RefCell::new(
+                            __tmp_7 = Rc::new(RefCell::new(
                                 ({
                                     Generator_int__promise_type::initial_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2219,12 +2564,12 @@ pub fn walk_10(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_7: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_8: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_3).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2242,7 +2587,7 @@ pub fn walk_10(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( ! ( n ).is_null() ) { ( { Generator_int__promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
-} { temporary!(__tmp_8: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_8, ( { walk_10 ( __tmp_8.as_pointer() , n .with(|__s| __s . l .clone()) , ) } ) ) ;
+} { temporary!(__tmp_9: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_9, ( { walk_22 ( __tmp_9.as_pointer() , n .with(|__s| __s . l .clone()) , ) } ) ) ;
 ;
 ;
 let __begin1 : Value<Generator_int__iterator > = Rc::new(RefCell::new(( { Generator_int_::begin ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
@@ -2254,10 +2599,10 @@ let __end1 : Value<std_default_sentinel_t > = Rc::new(RefCell::new(( { Generator
 'loop_: while ! ( ( { Generator_int__iterator :: operator_eq ( LvalueRef::bind(__begin1 .as_pointer() ) , { (*__end1.borrow())  } , ) } ) ) { 'for_body: { let v : Value<i32 > = Rc::new(RefCell::new(((( { Generator_int__iterator :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) } ) ).const_cast().read()) )) ;
 ;
 ;
-{ temporary!(__tmp_9: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_4: Ptr< std_suspend_always >  = temporary!(__tmp_9 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( v .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_10: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_10 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_10: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_4: Ptr< std_suspend_always >  = temporary!(__tmp_10 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( v .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_11: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) } } ;
 } Generator_int__iterator :: operator_inc ( LvalueRef::bind(__begin1 .as_pointer() ) , ) ;
-} } { temporary!(__tmp_11: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_5: Ptr< std_suspend_always >  = temporary!(__tmp_11 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(n , v) ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_5 = __awaiter_5.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_12: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_5 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_13: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_13, ( { walk_10 ( __tmp_13.as_pointer() , n .with(|__s| __s . r .clone()) , ) } ) ) ;
+} } { temporary!(__tmp_12: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_5: Ptr< std_suspend_always >  = temporary!(__tmp_12 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(n , v) ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_5 = __awaiter_5.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_13: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_5 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_13 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_14: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_14, ( { walk_22 ( __tmp_14.as_pointer() , n .with(|__s| __s . r .clone()) , ) } ) ) ;
 ;
 ;
 let __begin1 : Value<Generator_int__iterator > = Rc::new(RefCell::new(( { Generator_int_::begin ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
@@ -2269,7 +2614,7 @@ let __end1 : Value<std_default_sentinel_t > = Rc::new(RefCell::new(( { Generator
 'loop_: while ! ( ( { Generator_int__iterator :: operator_eq ( LvalueRef::bind(__begin1 .as_pointer() ) , { (*__end1.borrow())  } , ) } ) ) { 'for_body: { let v : Value<i32 > = Rc::new(RefCell::new(((( { Generator_int__iterator :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) } ) ).const_cast().read()) )) ;
 ;
 ;
-{ temporary!(__tmp_14: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_6: Ptr< std_suspend_always >  = temporary!(__tmp_14 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( v .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_6 = __awaiter_6.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_15: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_6 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_15: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_6: Ptr< std_suspend_always >  = temporary!(__tmp_15 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( v .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_6 = __awaiter_6.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_16: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_6 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) } } ;
 } Generator_int__iterator :: operator_inc ( LvalueRef::bind(__begin1 .as_pointer() ) , ) ;
 } } } ( { Generator_int__promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -2286,10 +2631,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     .await;
                 }
                 {
-                    temporary!(__tmp_16: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_17: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_7: Ptr<std_suspend_always> = temporary!(
-                            __tmp_16 = Rc::new(RefCell::new(
+                            __tmp_17 = Rc::new(RefCell::new(
                                 ({
                                     Generator_int__promise_type::final_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2305,12 +2650,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_17: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_18: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_7).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_17 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_18 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2329,7 +2674,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
         }
     });
 }
-pub fn words_11(
+pub fn words_23(
     __return: Ptr<Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     v: ParameterObject<CxxVector<Vec<i8>>>,
 ) {
@@ -2382,10 +2727,10 @@ pub fn words_11(
                     }
                 });
                 {
-                    temporary!(__tmp_18: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_19: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_8: Ptr<std_suspend_always> = temporary!(
-                            __tmp_18 = Rc::new(RefCell::new(
+                            __tmp_19 = Rc::new(RefCell::new(
                                 ({
                                     Generator_std_basic_string_char___promise_type::initial_suspend(
                                         LvalueRef::bind((__promise).clone()),
@@ -2401,12 +2746,12 @@ pub fn words_11(
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_19: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_20: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_8).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_20 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2431,7 +2776,7 @@ let __end1 : Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(((*v.u
 'loop_: for _ in Iterator::new( (__begin1 .as_pointer() ).bind_lvalue() , (__end1 .as_pointer() ).bind_lvalue_const() ) { let w : Ptr< Vec<i8> > = (Indirection::indirection((__begin1 .as_pointer() ).bind_lvalue_const())).as_pointer() ;
 ;
 ;
-{ temporary!(__tmp_21: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_20: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_20 = Rc::new(RefCell::new(( { temporary!(__tmp_21 = Rc::new(RefCell::new({let mut r = ({ ((*w.upgrade().deref()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"." ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); Generator_std_basic_string_char___promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_21.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_22: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) , ( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_22 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_21: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_21 = Rc::new(RefCell::new(( { temporary!(__tmp_22 = Rc::new(RefCell::new({let mut r = ({ ((*w.upgrade().deref()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"." ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); Generator_std_basic_string_char___promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_22.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_23: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) , ( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_23 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
 } } ::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); std_runtime_error::constructor_2(__p.clone(), Ptr::<i8 >::from_string_literal(b"out of words" ) ) ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ]) ;
 } ( { Generator_std_basic_string_char___promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
@@ -2449,10 +2794,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     .await;
                 }
                 {
-                    temporary!(__tmp_23: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_24: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_10: Ptr<std_suspend_always> = temporary!(
-                            __tmp_23 = Rc::new(RefCell::new(
+                            __tmp_24 = Rc::new(RefCell::new(
                                 ({
                                     Generator_std_basic_string_char___promise_type::final_suspend(
                                         LvalueRef::bind((__promise).clone()),
@@ -2468,12 +2813,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_24: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_25: Value<std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_10).clone()),
                                                 ({
-                                                    std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_25 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2498,16 +2843,16 @@ return ::libcc2rs::Flow::Return ( () ) ;
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(32)]
+#[byte_size(40)]
 pub struct Scheduler {
     #[offset(0)]
-    #[byte_size(32)]
+    #[byte_size(40)]
     pub ready: std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___,
 }
 impl Scheduler {
-    pub fn next(this: LvalueRef<Self>) -> A_12 {
+    pub fn next(this: LvalueRef<Self>) -> A_24 {
         let this = this.as_pointer();
-        return A_12 { s: (this).clone() };
+        return A_24 { s: (this).clone() };
     }
     pub fn run(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -2516,7 +2861,7 @@ impl Scheduler {
                 LvalueRef::bind(field_ptr!(this, ready)),
             )
         }) {
-            let h : Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(((*(( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::front_38 ( LvalueRef::bind(field_ptr!(this , ready) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() )) ;
+            let h : Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(((*(( { std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::front_41 ( LvalueRef::bind(field_ptr!(this , ready) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() )) ;
             ({
                 std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::pop_front ( LvalueRef::bind(field_ptr!(this , ready) ) , )
             });
@@ -2525,7 +2870,7 @@ impl Scheduler {
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Scheduler>>) {
         let _a0 = _a0.const_cast();
-        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_6(field_ptr!(this, ready), LvalueRef::bind(field_ptr!(_a0 , ready) )) ;
+        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_7(field_ptr!(this, ready), LvalueRef::bind(field_ptr!(_a0 , ready) )) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2535,7 +2880,7 @@ impl Scheduler {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Scheduler>) {
         let _a0 = _a0.as_pointer();
-        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_7(field_ptr!(this, ready), RvalueRef::bind(field_ptr!(_a0 , ready) )) ;
+        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_9(field_ptr!(this, ready), RvalueRef::bind(field_ptr!(_a0 , ready) )) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2544,14 +2889,13 @@ impl Scheduler {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Scheduler {
-    fn default() -> Self {
-        {
-            Scheduler { ready : <std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >::default() , }
-        }
+        std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_1(field_ptr!(this, ready)) ;
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, ready)));
+            }
+        });
     }
 }
 #[derive(TypeTraits)]
@@ -2559,12 +2903,12 @@ impl Default for Scheduler {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
-pub struct A_12 {
+pub struct A_24 {
     #[offset(0)]
     #[byte_size(8)]
     pub s: Ptr<Scheduler>,
 }
-impl A_12 {
+impl A_24 {
     pub fn await_ready(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
         return false;
@@ -2573,7 +2917,7 @@ impl A_12 {
         let this = this.as_pointer();
         let h: Value<std_coroutine_handle_void_> = Rc::new(RefCell::new(h));
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_42 ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . s .clone()) , ready) ) , LvalueRef ::bind ( h .as_pointer() ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . s .clone()) , ready) ) , LvalueRef ::bind ( h .as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Self>) {
@@ -2688,7 +3032,7 @@ impl Truth {
         return this.with(|__s| __s.b);
     }
 }
-pub fn worker_13(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
+pub fn worker_25(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
     let s = s.as_pointer();
     let __promise = Ptr::alloc(<Detached_promise_type>::default());
     let __frame = ::libcc2rs::coroutine::Handle::create((__promise).to_any());
@@ -2708,10 +3052,10 @@ pub fn worker_13(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
                     }
                 });
                 {
-                    temporary!(__tmp_25: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_26: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_11: Ptr<std_suspend_never> = temporary!(
-                            __tmp_25 = Rc::new(RefCell::new(
+                            __tmp_26 = Rc::new(RefCell::new(
                                 ({
                                     Detached_promise_type::initial_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2727,12 +3071,12 @@ pub fn worker_13(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_26: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_27: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_never::await_suspend(
                                                 LvalueRef::bind((__awaiter_11).clone()),
                                                 ({
-                                                    std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_26 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_27 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2752,25 +3096,25 @@ let r : Value<i32 > = Rc::new(RefCell::new(0_i32)) ;
 goto_block! ( { '__entry: { * left .borrow_mut() = n ;
 ;
 ;
-} 'again: { { temporary!(__tmp_27: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_12: Ptr< A_12 >  = temporary!(__tmp_27 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_12 = __awaiter_12.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_28: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_12 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_28 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) } } ;
+} 'again: { { temporary!(__tmp_28: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_12: Ptr< A_24 >  = temporary!(__tmp_28 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_12 = __awaiter_12.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_29: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_12 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_29 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) } } ;
 printf!( b"worker %d left %d\n" , id , (*left.borrow()) ) ;
 if ( (*(*left.borrow_mut()) .prefix_dec()) > 0 ) { goto!('again) ;
-} if { temporary!(__tmp_29: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_31: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { let __awaiter_13: Ptr< Truth >  = temporary!(__tmp_29 = Rc::new(RefCell::new(Truth { b : ( id == 1 ) , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_13 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_13 = __awaiter_13.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_30: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_13 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_30 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_13 ).clone()) , ) } ) } ) && ( ! ( { let __awaiter_14: Ptr< Truth >  = temporary!(__tmp_31 = Rc::new(RefCell::new(Truth { b : false , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_14 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_14 = __awaiter_14.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_32: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_14 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_14 ).clone()) , ) } ) } ) ) } { printf!( b"yes %d\n" , id ) ;
-} 'loop_: while { temporary!(__tmp_33: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_15: Ptr< Truth >  = temporary!(__tmp_33 = Rc::new(RefCell::new(Truth { b : ( (*left.borrow_mut()) . postfix_inc () < 1 ) , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_15 = __awaiter_15.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_34: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_15 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_34 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) } } { { temporary!(__tmp_35: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_16: Ptr< A_12 >  = temporary!(__tmp_35 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_16 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_16 = __awaiter_16.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_36: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_16 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_36 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_16 ).clone()) , ) } ) } } ;
-} * r .borrow_mut() = if { temporary!(__tmp_37: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_17: Ptr< Truth >  = temporary!(__tmp_37 = Rc::new(RefCell::new(Truth { b : true , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_17 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_17 = __awaiter_17.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_38: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_17 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_17 ).clone()) , ) } ) } } { 5 } else { if { temporary!(__tmp_39: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< Truth >  = temporary!(__tmp_39 = Rc::new(RefCell::new(Truth { b : false , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_40: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_40 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } { 6 } else { 7 } } ;
+} if { temporary!(__tmp_30: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_32: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { let __awaiter_13: Ptr< Truth >  = temporary!(__tmp_30 = Rc::new(RefCell::new(Truth { b : ( id == 1 ) , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_13 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_13 = __awaiter_13.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_31: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_13 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_31 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_13 ).clone()) , ) } ) } ) && ( ! ( { let __awaiter_14: Ptr< Truth >  = temporary!(__tmp_32 = Rc::new(RefCell::new(Truth { b : false , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_14 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_14 = __awaiter_14.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_33: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_14 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_14 ).clone()) , ) } ) } ) ) } { printf!( b"yes %d\n" , id ) ;
+} 'loop_: while { temporary!(__tmp_34: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_15: Ptr< Truth >  = temporary!(__tmp_34 = Rc::new(RefCell::new(Truth { b : ( (*left.borrow_mut()) . postfix_inc () < 1 ) , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_15 = __awaiter_15.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_35: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_15 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_35 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) } } { { temporary!(__tmp_36: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_16: Ptr< A_24 >  = temporary!(__tmp_36 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_16 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_16 = __awaiter_16.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_37: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_16 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_16 ).clone()) , ) } ) } } ;
+} * r .borrow_mut() = if { temporary!(__tmp_38: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_17: Ptr< Truth >  = temporary!(__tmp_38 = Rc::new(RefCell::new(Truth { b : true , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_17 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_17 = __awaiter_17.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_39: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_17 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_39 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_17 ).clone()) , ) } ) } } { 5 } else { if { temporary!(__tmp_40: Value<Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< Truth >  = temporary!(__tmp_40 = Rc::new(RefCell::new(Truth { b : false , } ))) ;if !(( { Truth::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_41: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Truth::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_41 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Truth::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } { 6 } else { 7 } } ;
 ;
 ;
 printf!( b"%d r %d\n" , id , (*r.borrow()) ) ;
-match ::libcc2rs::coroutine::catch::<()>(&["St11logic_error", ], async {  { { temporary!(__tmp_41: Value<ThrowsInSuspend > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_19: Ptr< ThrowsInSuspend >  = temporary!(__tmp_41 = Rc::new(RefCell::new(<ThrowsInSuspend >::default() ))) ;if !(( { ThrowsInSuspend::await_ready ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_19 = __awaiter_19.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_42: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { ThrowsInSuspend::await_suspend ( LvalueRef::bind((__awaiter_19 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { ThrowsInSuspend::await_resume ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) } } ;
+match ::libcc2rs::coroutine::catch::<()>(&["St11logic_error", ], async {  { { temporary!(__tmp_42: Value<ThrowsInSuspend > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_19: Ptr< ThrowsInSuspend >  = temporary!(__tmp_42 = Rc::new(RefCell::new(<ThrowsInSuspend >::default() ))) ;if !(( { ThrowsInSuspend::await_ready ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_19 = __awaiter_19.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_43: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { ThrowsInSuspend::await_suspend ( LvalueRef::bind((__awaiter_19 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_43 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { ThrowsInSuspend::await_resume ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) } } ;
 ; ::libcc2rs::Flow::Next } }).await { Ok(::libcc2rs::Flow::Next) => {} Err(__caught) => { if let Some(__thrown) = __caught.get::<Ptr< std_logic_error > >("St11logic_error") { let e : Ptr< std_logic_error > = (__thrown ).clone() ;
 printf!( b"%s\n" , ( { std_logic_error::what_virtual ( LvalueRef::bind((e ).clone()) , ) } ) ) ;
 } else { unreachable!() } } _ => unreachable!(), } ;
 let mut __do_while = true ;
 'loop_: while __do_while || ( true ) { __do_while = false ;
-{ temporary!(__tmp_43: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< A_12 >  = temporary!(__tmp_43 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_44: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_44 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_44: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< A_24 >  = temporary!(__tmp_44 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
 if ( (*left.borrow()) > 3 ) { break ;
 } (*left.borrow_mut()) . postfix_inc () ;
-} switch! ( match id { __v if __v == 1  => { { temporary!(__tmp_45: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_21: Ptr< A_12 >  = temporary!(__tmp_45 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_21 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_21 = __awaiter_21.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_46: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_21 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_46 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_21 ).clone()) , ) } ) } } ;
+} switch! ( match id { __v if __v == 1  => { { temporary!(__tmp_46: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_21: Ptr< A_24 >  = temporary!(__tmp_46 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_21 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_21 = __awaiter_21.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_47: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_21 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_47 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_21 ).clone()) , ) } ) } } ;
 ;
 ;
 }, __v if __v == 2  => { printf!( b"case 2 (%d)\n" , id ) ;
@@ -2779,7 +3123,7 @@ break ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 }, } ) ;
-::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); { temporary!(__tmp_48: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_47: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_runtime_error::constructor_1(__p.clone(), LvalueRef::bind(temporary!(__tmp_47 = Rc::new(RefCell::new({let mut __s = (Ptr::<i8 >::from_string_literal(b"end " ) ).to_c_bytes(); __s.extend_from_slice((&(*temporary!(__tmp_48 = Rc::new(RefCell::new((id ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()) )); __s} ))) )) } ;
+::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); { temporary!(__tmp_49: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_48: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_runtime_error::constructor_1(__p.clone(), LvalueRef::bind(temporary!(__tmp_48 = Rc::new(RefCell::new({let mut __s = (Ptr::<i8 >::from_string_literal(b"end " ) ).to_c_bytes(); __s.extend_from_slice((&(*temporary!(__tmp_49 = Rc::new(RefCell::new((id ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()) )); __s} ))) )) } ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ]) ;
 } } ) ;
 } ( { Detached_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
@@ -2797,10 +3141,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     .await;
                 }
                 {
-                    temporary!(__tmp_49: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_50: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_22: Ptr<std_suspend_never> = temporary!(
-                            __tmp_49 = Rc::new(RefCell::new(
+                            __tmp_50 = Rc::new(RefCell::new(
                                 ({
                                     Detached_promise_type::final_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -2816,12 +3160,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_50: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_51: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_never::await_suspend(
                                                 LvalueRef::bind((__awaiter_22).clone()),
                                                 ({
-                                                    std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_50 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_51 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -2907,16 +3251,16 @@ impl Opt_promise_type {
         let this = this.as_pointer();
         let v: Value<i32> = Rc::new(RefCell::new(v));
         {
-            temporary!(__tmp_51: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_52: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_51,
+                    __tmp_52,
                     std_optional_int_::constructor_6_1(
-                        __tmp_51.as_pointer(),
+                        __tmp_52.as_pointer(),
                         LvalueRef::bind(v.as_pointer())
                     )
                 );
-                assign!(*this.with(|__s| __s.ret.clone()) = RvalueRef(__tmp_51))
+                assign!(*this.with(|__s| __s.ret.clone()) = RvalueRef(__tmp_52))
             })
         };
     }
@@ -3058,7 +3402,7 @@ impl Default for OptAwait {
         }
     }
 }
-pub fn operator_co_await_14(__return: Ptr<OptAwait>, o: ParameterObject<std_optional_int_>) {
+pub fn operator_co_await_26(__return: Ptr<OptAwait>, o: ParameterObject<std_optional_int_>) {
     let o = o.as_pointer();
     {
         std_optional_int_::constructor_4(
@@ -3068,7 +3412,7 @@ pub fn operator_co_await_14(__return: Ptr<OptAwait>, o: ParameterObject<std_opti
     };
     return;
 }
-pub fn addopt_15(
+pub fn addopt_27(
     __return: Ptr<std_optional_int_>,
     a: ParameterObject<std_optional_int_>,
     b: ParameterObject<std_optional_int_>,
@@ -3128,10 +3472,10 @@ pub fn addopt_15(
                     }
                 });
                 {
-                    temporary!(__tmp_52: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_53: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_23: Ptr<std_suspend_never> = temporary!(
-                            __tmp_52 = Rc::new(RefCell::new(
+                            __tmp_53 = Rc::new(RefCell::new(
                                 ({
                                     Opt_promise_type::initial_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -3147,12 +3491,12 @@ pub fn addopt_15(
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_53: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_54: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_never::await_suspend(
                                                 LvalueRef::bind((__awaiter_23).clone()),
                                                 ({
-                                                    std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_53 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_54 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -3167,7 +3511,7 @@ pub fn addopt_15(
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_55: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_54: Value<OptAwait > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_58: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_57: Value<OptAwait > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Opt_promise_type::return_value ( LvalueRef::bind((__promise ).clone()) , ( { let __awaiter_24: Ptr< OptAwait >  = temporary!(__tmp_54, ( { temporary!(__tmp_55, std_optional_int_::constructor_4(__tmp_55.as_pointer(), LvalueRef::bind((a ).clone() )) ); operator_co_await_14 ( __tmp_54.as_pointer() , ParameterObject::bind(__tmp_55.as_pointer()) , ) } ) ) ;if !(( { OptAwait::await_ready ( LvalueRef::bind((__awaiter_24 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_24 = __awaiter_24.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_56: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { OptAwait::await_suspend ( LvalueRef::bind((__awaiter_24 ).clone()) , ( { std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_56 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { OptAwait::await_resume ( LvalueRef::bind((__awaiter_24 ).clone()) , ) } ) } + { let __awaiter_25: Ptr< OptAwait >  = temporary!(__tmp_57, ( { temporary!(__tmp_58, std_optional_int_::constructor_4(__tmp_58.as_pointer(), LvalueRef::bind((b ).clone() )) ); operator_co_await_14 ( __tmp_57.as_pointer() , ParameterObject::bind(__tmp_58.as_pointer()) , ) } ) ) ;if !(( { OptAwait::await_ready ( LvalueRef::bind((__awaiter_25 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_25 = __awaiter_25.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_59: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { OptAwait::await_suspend ( LvalueRef::bind((__awaiter_25 ).clone()) , ( { std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_59 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { OptAwait::await_resume ( LvalueRef::bind((__awaiter_25 ).clone()) , ) } ) } ) , ) } ) } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_56: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_55: Value<OptAwait > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_59: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_58: Value<OptAwait > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Opt_promise_type::return_value ( LvalueRef::bind((__promise ).clone()) , ( { let __awaiter_24: Ptr< OptAwait >  = temporary!(__tmp_55, ( { temporary!(__tmp_56, std_optional_int_::constructor_4(__tmp_56.as_pointer(), LvalueRef::bind((a ).clone() )) ); operator_co_await_26 ( __tmp_55.as_pointer() , ParameterObject::bind(__tmp_56.as_pointer()) , ) } ) ) ;if !(( { OptAwait::await_ready ( LvalueRef::bind((__awaiter_24 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_24 = __awaiter_24.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_57: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { OptAwait::await_suspend ( LvalueRef::bind((__awaiter_24 ).clone()) , ( { std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { OptAwait::await_resume ( LvalueRef::bind((__awaiter_24 ).clone()) , ) } ) } + { let __awaiter_25: Ptr< OptAwait >  = temporary!(__tmp_58, ( { temporary!(__tmp_59, std_optional_int_::constructor_4(__tmp_59.as_pointer(), LvalueRef::bind((b ).clone() )) ); operator_co_await_26 ( __tmp_58.as_pointer() , ParameterObject::bind(__tmp_59.as_pointer()) , ) } ) ) ;if !(( { OptAwait::await_ready ( LvalueRef::bind((__awaiter_25 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_25 = __awaiter_25.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_60: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { OptAwait::await_suspend ( LvalueRef::bind((__awaiter_25 ).clone()) , ( { std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_60 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { OptAwait::await_resume ( LvalueRef::bind((__awaiter_25 ).clone()) , ) } ) } ) , ) } ) } ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 } ; ::libcc2rs::Flow::Next } }).await;
@@ -3182,10 +3526,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     .await;
                 }
                 {
-                    temporary!(__tmp_60: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_61: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_26: Ptr<std_suspend_never> = temporary!(
-                            __tmp_60 = Rc::new(RefCell::new(
+                            __tmp_61 = Rc::new(RefCell::new(
                                 ({
                                     Opt_promise_type::final_suspend(LvalueRef::bind(
                                         (__promise).clone(),
@@ -3201,12 +3545,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 let __frame = __frame.clone();
                                 move || {
                                     {
-                                        temporary!(__tmp_61: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                        temporary!(__tmp_62: Value<std_coroutine_handle_Opt_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                         ({
                                             std_suspend_never::await_suspend(
                                                 LvalueRef::bind((__awaiter_26).clone()),
                                                 ({
-                                                    std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_62 = Rc::new(RefCell::new(( { std_coroutine_handle_Opt_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -3238,9 +3582,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        temporary!(__tmp_62: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_63: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<Generator_int_> =
-            temporary!(__tmp_62, ({ iota_9(__tmp_62.as_pointer(), 1, 5,) }));
+            temporary!(__tmp_63, ({ iota_21(__tmp_63.as_pointer(), 1, 5,) }));
         let __begin1: Value<Generator_int__iterator> = Rc::new(RefCell::new(
             ({ Generator_int_::begin(LvalueRef::bind((__range1).clone())) }),
         ));
@@ -3279,10 +3623,10 @@ fn main_0() -> i32 {
         r: (c.as_pointer()),
     }));
     {
-        temporary!(__tmp_63: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_64: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<Generator_int_> = temporary!(
-            __tmp_63,
-            ({ walk_10(__tmp_63.as_pointer(), (b.as_pointer()),) })
+            __tmp_64,
+            ({ walk_22(__tmp_64.as_pointer(), (b.as_pointer()),) })
         );
         let __begin1: Value<Generator_int__iterator> = Rc::new(RefCell::new(
             ({ Generator_int_::begin(LvalueRef::bind((__range1).clone())) }),
@@ -3316,22 +3660,22 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["St9exception"], || {
         {
-            temporary!(__tmp_64: Value<Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_65: Value<Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             let __range1: Ptr<
                 Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___,
             > = {
-                temporary!(__tmp_66: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-                temporary!(__tmp_65: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_67: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+                temporary!(__tmp_66: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(
-                    __tmp_64,
+                    __tmp_65,
                     ({
                         temporary!(
-                            __tmp_65,
+                            __tmp_66,
                             CxxVector::construct(
-                                (__tmp_65.as_pointer()),
+                                (__tmp_66.as_pointer()),
                                 (((Rc::new(RefCell::new(CxxInitializerList::new(
                                     (temporary!(
-                                        __tmp_66 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                        __tmp_67 = Rc::new(RefCell::new(Box::<[_]>::from([
                                             {
                                                 let mut __bytes =
                                                     (Ptr::<i8>::from_string_literal(b"x"))
@@ -3355,9 +3699,9 @@ fn main_0() -> i32 {
                                 .bind_parameter_object(),)
                             )
                         );
-                        words_11(
-                            __tmp_64.as_pointer(),
-                            ParameterObject::bind(__tmp_65.as_pointer()),
+                        words_23(
+                            __tmp_65.as_pointer(),
+                            ParameterObject::bind(__tmp_66.as_pointer()),
                         )
                     })
                 )
@@ -3426,84 +3770,83 @@ fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    let s: Value<Scheduler> = Rc::new(RefCell::new(<Scheduler>::default()));
-    let _dtor_s = DestroyGuard::new(&s);
-    ({ worker_13(LvalueRef::bind(s.as_pointer()), 1, 2) });
-    ({ worker_13(LvalueRef::bind(s.as_pointer()), 2, 3) });
-    ({ worker_13(LvalueRef::bind(s.as_pointer()), 3, 1) });
+    object!(s, Scheduler::constructor_1());
+    ({ worker_25(LvalueRef::bind(s.as_pointer()), 1, 2) });
+    ({ worker_25(LvalueRef::bind(s.as_pointer()), 2, 3) });
+    ({ worker_25(LvalueRef::bind(s.as_pointer()), 3, 1) });
     ({ Scheduler::run(LvalueRef::bind(s.as_pointer())) });
     object!(r, (std_optional_int_), |r| {
-        temporary!(__tmp_68: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_67: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_70: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_69: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_69: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_68: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_71: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_70: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_67,
+                __tmp_68,
                 std_optional_int_::constructor_6_2(
-                    __tmp_67.as_pointer(),
-                    RvalueRef::bind(temporary!(__tmp_68 = Rc::new(RefCell::new(1))))
+                    __tmp_68.as_pointer(),
+                    RvalueRef::bind(temporary!(__tmp_69 = Rc::new(RefCell::new(1))))
                 )
             );
             temporary!(
-                __tmp_69,
+                __tmp_70,
                 std_optional_int_::constructor_6_2(
-                    __tmp_69.as_pointer(),
-                    RvalueRef::bind(temporary!(__tmp_70 = Rc::new(RefCell::new(2))))
+                    __tmp_70.as_pointer(),
+                    RvalueRef::bind(temporary!(__tmp_71 = Rc::new(RefCell::new(2))))
                 )
             );
-            addopt_15(
+            addopt_27(
                 r.clone(),
-                ParameterObject::bind(__tmp_67.as_pointer()),
-                ParameterObject::bind(__tmp_69.as_pointer()),
+                ParameterObject::bind(__tmp_68.as_pointer()),
+                ParameterObject::bind(__tmp_70.as_pointer()),
             )
         })
     });
     {
-        temporary!(__tmp_71: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_72: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
             (({ std_optional_int_::has_value(LvalueRef::bind(r.as_pointer()),) }) as i32),
             ({
-                temporary!(__tmp_71 = Rc::new(RefCell::new(-1_i32)));
+                temporary!(__tmp_72 = Rc::new(RefCell::new(-1_i32)));
                 std_optional_int_::value_or_35_int(
                     LvalueRef::bind(r.as_pointer()),
-                    RvalueRef::bind(__tmp_71.as_pointer()),
+                    RvalueRef::bind(__tmp_72.as_pointer()),
                 )
             })
         )
     };
     {
-        temporary!(__tmp_74: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_75: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_74: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_76: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_73: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_75: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_72: Value<std_optional_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_72,
+                __tmp_73,
                 ({
                     temporary!(
-                        __tmp_73,
+                        __tmp_74,
                         std_optional_int_::constructor_6_2(
-                            __tmp_73.as_pointer(),
-                            RvalueRef::bind(temporary!(__tmp_74 = Rc::new(RefCell::new(1))))
+                            __tmp_74.as_pointer(),
+                            RvalueRef::bind(temporary!(__tmp_75 = Rc::new(RefCell::new(1))))
                         )
                     );
                     temporary!(
-                        __tmp_75,
+                        __tmp_76,
                         std_optional_int_::constructor_2(
-                            __tmp_75.as_pointer(),
-                            nullopt_8.with(|rc| *rc.borrow())
+                            __tmp_76.as_pointer(),
+                            nullopt_20.with(|rc| *rc.borrow())
                         )
                     );
-                    addopt_15(
-                        __tmp_72.as_pointer(),
-                        ParameterObject::bind(__tmp_73.as_pointer()),
-                        ParameterObject::bind(__tmp_75.as_pointer()),
+                    addopt_27(
+                        __tmp_73.as_pointer(),
+                        ParameterObject::bind(__tmp_74.as_pointer()),
+                        ParameterObject::bind(__tmp_76.as_pointer()),
                     )
                 })
             );
-            assign!(r = RvalueRef(__tmp_72))
+            assign!(r = RvalueRef(__tmp_73))
         })
     };
     printf!(
@@ -3534,10 +3877,10 @@ fn main_0() -> i32 {
                             }
                         });
                         {
-                            temporary!(__tmp_76: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_77: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             {
                                 let __awaiter_27: Ptr<std_suspend_never> = temporary!(
-                                    __tmp_76 = Rc::new(RefCell::new(
+                                    __tmp_77 = Rc::new(RefCell::new(
                                         ({
                                             Detached_promise_type::initial_suspend(LvalueRef::bind(
                                                 (__promise).clone(),
@@ -3555,12 +3898,12 @@ fn main_0() -> i32 {
                                         let __frame = __frame.clone();
                                         move || {
                                             {
-                                                temporary!(__tmp_77: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                                temporary!(__tmp_78: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                                 ({
                                                     std_suspend_never::await_suspend(
                                                         LvalueRef::bind((__awaiter_27).clone()),
                                                         ({
-                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_78 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                         }),
                                                     )
                                                 })
@@ -3577,15 +3920,15 @@ fn main_0() -> i32 {
                                 })
                             }
                         };
-                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_78: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_28: Ptr< A_12 >  = temporary!(__tmp_78 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_28 = __awaiter_28.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_79: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_28 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_79 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) } } ;
+                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_79: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_28: Ptr< A_24 >  = temporary!(__tmp_79 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_28 = __awaiter_28.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_80: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_28 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_80 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) } } ;
 printf!( b"generic %d %zu\n" , ( (*x.borrow()) as i32 ) , 0 ) ;
-object!(__decomp_16, (std_tuple_double__int_ ), |__decomp_16| { temporary!(__tmp_80: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_tuple_double__int_::constructor_3_1(__decomp_16.clone(), LvalueRef::bind(x .as_pointer() ), RvalueRef::bind(temporary!(__tmp_80 = Rc::new(RefCell::new(2 ))) ))  }); ;
-let p : Ptr< f64 > = (( { get_3 ( RvalueRef ::bind ( __decomp_16 .as_pointer() ) , ) } ) ).as_pointer() ;
+object!(__decomp_28, (std_tuple_double__int_ ), |__decomp_28| { temporary!(__tmp_81: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_tuple_double__int_::constructor_3_1(__decomp_28.clone(), LvalueRef::bind(x .as_pointer() ), RvalueRef::bind(temporary!(__tmp_81 = Rc::new(RefCell::new(2 ))) ))  }); ;
+let p : Ptr< f64 > = (( { get_3 ( RvalueRef ::bind ( __decomp_28 .as_pointer() ) , ) } ) ).as_pointer() ;
 ;
-let q : Ptr< i32 > = (( { get_4 ( RvalueRef ::bind ( __decomp_16 .as_pointer() ) , ) } ) ).as_pointer() ;
+let q : Ptr< i32 > = (( { get_4 ( RvalueRef ::bind ( __decomp_28 .as_pointer() ) , ) } ) ).as_pointer() ;
 ;
 ;
-{ temporary!(__tmp_81: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_29: Ptr< A_12 >  = temporary!(__tmp_81 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_29 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_29 = __awaiter_29.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_82: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_29 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_82 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_29 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_82: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_29: Ptr< A_24 >  = temporary!(__tmp_82 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_29 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_29 = __awaiter_29.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_83: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_29 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_83 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_29 ).clone()) , ) } ) } } ;
 printf!( b"%d %d\n" , ( (p.read()) as i32 ) , (q.read()) ) ;
 } ( { Detached_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -3602,10 +3945,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                             .await;
                         }
                         {
-                            temporary!(__tmp_83: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_84: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             {
                                 let __awaiter_30: Ptr<std_suspend_never> = temporary!(
-                                    __tmp_83 = Rc::new(RefCell::new(
+                                    __tmp_84 = Rc::new(RefCell::new(
                                         ({
                                             Detached_promise_type::final_suspend(LvalueRef::bind(
                                                 (__promise).clone(),
@@ -3623,12 +3966,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                         let __frame = __frame.clone();
                                         move || {
                                             {
-                                                temporary!(__tmp_84: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                                temporary!(__tmp_85: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                                 ({
                                                     std_suspend_never::await_suspend(
                                                         LvalueRef::bind((__awaiter_30).clone()),
                                                         ({
-                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_84 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_85 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                         }),
                                                     )
                                                 })
@@ -3672,10 +4015,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                             }
                         });
                         {
-                            temporary!(__tmp_85: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_86: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             {
                                 let __awaiter_31: Ptr<std_suspend_never> = temporary!(
-                                    __tmp_85 = Rc::new(RefCell::new(
+                                    __tmp_86 = Rc::new(RefCell::new(
                                         ({
                                             Detached_promise_type::initial_suspend(LvalueRef::bind(
                                                 (__promise).clone(),
@@ -3693,12 +4036,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                         let __frame = __frame.clone();
                                         move || {
                                             {
-                                                temporary!(__tmp_86: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                                temporary!(__tmp_87: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                                 ({
                                                     std_suspend_never::await_suspend(
                                                         LvalueRef::bind((__awaiter_31).clone()),
                                                         ({
-                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_86 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_87 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                         }),
                                                     )
                                                 })
@@ -3715,15 +4058,15 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 })
                             }
                         };
-                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_87: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_32: Ptr< A_12 >  = temporary!(__tmp_87 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_32 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_32 = __awaiter_32.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_88: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_32 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_88 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_32 ).clone()) , ) } ) } } ;
+                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_88: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_32: Ptr< A_24 >  = temporary!(__tmp_88 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_32 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_32 = __awaiter_32.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_89: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_32 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_89 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_32 ).clone()) , ) } ) } } ;
 printf!( b"generic %d %zu\n" , ( (*x.borrow()) as i32 ) , 2 ) ;
-object!(__decomp_17, (std_tuple_char__int_ ), |__decomp_17| { temporary!(__tmp_89: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_tuple_char__int_::constructor_3_1(__decomp_17.clone(), LvalueRef::bind(x .as_pointer() ), RvalueRef::bind(temporary!(__tmp_89 = Rc::new(RefCell::new(2 ))) ))  }); ;
-let p : Ptr< i8 > = (( { get_5 ( RvalueRef ::bind ( __decomp_17 .as_pointer() ) , ) } ) ).as_pointer() ;
+object!(__decomp_29, (std_tuple_char__int_ ), |__decomp_29| { temporary!(__tmp_90: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_tuple_char__int_::constructor_3_1(__decomp_29.clone(), LvalueRef::bind(x .as_pointer() ), RvalueRef::bind(temporary!(__tmp_90 = Rc::new(RefCell::new(2 ))) ))  }); ;
+let p : Ptr< i8 > = (( { get_5 ( RvalueRef ::bind ( __decomp_29 .as_pointer() ) , ) } ) ).as_pointer() ;
 ;
-let q : Ptr< i32 > = (( { get_6 ( RvalueRef ::bind ( __decomp_17 .as_pointer() ) , ) } ) ).as_pointer() ;
+let q : Ptr< i32 > = (( { get_6 ( RvalueRef ::bind ( __decomp_29 .as_pointer() ) , ) } ) ).as_pointer() ;
 ;
 ;
-{ temporary!(__tmp_90: Value<A_12 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_33: Ptr< A_12 >  = temporary!(__tmp_90 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_12::await_ready ( LvalueRef::bind((__awaiter_33 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_33 = __awaiter_33.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_91: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_12::await_suspend ( LvalueRef::bind((__awaiter_33 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_12::await_resume ( LvalueRef::bind((__awaiter_33 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_91: Value<A_24 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_33: Ptr< A_24 >  = temporary!(__tmp_91 = Rc::new(RefCell::new(( { Scheduler::next ( LvalueRef::bind((s ).clone()) , ) } ) ))) ;if !(( { A_24::await_ready ( LvalueRef::bind((__awaiter_33 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_33 = __awaiter_33.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_92: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { A_24::await_suspend ( LvalueRef::bind((__awaiter_33 ).clone()) , ( { std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_92 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { A_24::await_resume ( LvalueRef::bind((__awaiter_33 ).clone()) , ) } ) } } ;
 printf!( b"%d %d\n" , ( (p.read()) as i32 ) , (q.read()) ) ;
 } ( { Detached_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -3740,10 +4083,10 @@ return ::libcc2rs::Flow::Return ( () ) ;
                             .await;
                         }
                         {
-                            temporary!(__tmp_92: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_93: Value<std_suspend_never > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             {
                                 let __awaiter_34: Ptr<std_suspend_never> = temporary!(
-                                    __tmp_92 = Rc::new(RefCell::new(
+                                    __tmp_93 = Rc::new(RefCell::new(
                                         ({
                                             Detached_promise_type::final_suspend(LvalueRef::bind(
                                                 (__promise).clone(),
@@ -3761,12 +4104,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                         let __frame = __frame.clone();
                                         move || {
                                             {
-                                                temporary!(__tmp_93: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                                temporary!(__tmp_94: Value<std_coroutine_handle_Detached_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                                 ({
                                                     std_suspend_never::await_suspend(
                                                         LvalueRef::bind((__awaiter_34).clone()),
                                                         ({
-                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_93 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                            std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_94 = Rc::new(RefCell::new(( { std_coroutine_handle_Detached_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                         }),
                                                     )
                                                 })
@@ -3820,5 +4163,5 @@ impl MoveAssignable for std_tuple_double__int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = nullopt_8.with(|_| ());
+    let _ = nullopt_20.with(|_| ());
 }

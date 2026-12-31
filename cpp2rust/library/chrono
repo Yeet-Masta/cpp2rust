@@ -1040,6 +1040,8 @@ inline constexpr weekday Friday{5u};
 inline constexpr weekday Saturday{6u};
 } // namespace chrono
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wuser-defined-literals"
 inline namespace literals {
 inline namespace chrono_literals {
 constexpr chrono::day operator""d(unsigned long long n) noexcept {
@@ -1050,6 +1052,7 @@ constexpr chrono::year operator""y(unsigned long long n) noexcept {
 }
 } // namespace chrono_literals
 } // namespace literals
+#pragma GCC diagnostic pop
 #endif
 } // namespace std
 #if __cplusplus >= 202002L

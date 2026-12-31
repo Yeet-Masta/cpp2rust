@@ -35,7 +35,7 @@ pub fn test_1() {
     ));
     object!(mut w, (CxxVector<i32>), |w| CxxVector::construct(
         (w),
-        ((2_usize), (5), (a.as_pointer()).bind_lvalue_const())
+        ((2_usize), (5))
     ));
     assert!((((w).size() == 2_usize) && (((w).element((1_usize)).read()) == 5)));
 }

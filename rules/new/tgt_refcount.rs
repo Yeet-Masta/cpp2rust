@@ -22,3 +22,39 @@ fn f4(a0: AnyPtr) {
 fn f5<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
+
+fn f6(a0: usize, a1: usize) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}
+
+fn f7(a0: AnyPtr, a1: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f8(a0: usize, a1: usize) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}
+
+fn f9(a0: AnyPtr, a1: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f10(a0: AnyPtr, a1: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f11(a0: AnyPtr, a1: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f12() -> Ptr<u8> {
+    Ptr::alloc(0)
+}
+
+fn f13(a0: usize, a1: &u8) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}
+
+fn f14(a0: usize, a1: &u8) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}

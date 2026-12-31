@@ -322,6 +322,35 @@ impl<T> ConvertibleToUnsafe<LvalueRefUnsafe<Const<T>>> for LvalueRefUnsafe<T> {
     }
 }
 
+// [dcl.init.general]/16.6.3: a member that is a reference, of a class that a
+// scalar is converted from, is the object that it refers to.
+impl<M: Cv + 'static, To> ConversionFunction<To> for LvalueRef<M>
+where
+    M::Object: ConversionFunction<To>,
+{
+    #[inline]
+    fn convert(to: Ptr<To>, from: RvalueRef<Self>) {
+        let reference = from.as_pointer().with(LvalueRef::clone);
+        <M::Object as ConversionFunction<To>>::convert(to, RvalueRef::bind(reference.const_cast()));
+    }
+}
+
+impl<M: CvUnsafe, To> ConversionFunctionUnsafe<To> for LvalueRefUnsafe<M>
+where
+    M::Object: ConversionFunctionUnsafe<To>,
+{
+    #[inline]
+    unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>) {
+        unsafe {
+            let reference = *from.as_ptr();
+            <M::Object as ConversionFunctionUnsafe<To>>::convert(
+                to,
+                RvalueRefUnsafe::bind(reference.as_ptr().cast::<M::Object>()),
+            )
+        }
+    }
+}
+
 // [expr.call]/7: a parameter of class type is an object, copy-initialized
 // from the argument, that the parameter object refers to.
 impl<M: Cv + 'static, T: ByteRepr + ZeroInitialization> ConvertibleTo<ParameterObject<T>>
@@ -449,3 +478,31 @@ pub(crate) unsafe fn copy_initialize_unsafe<A: ConvertibleToUnsafe<P>, P>(mut ar
         object.assume_init()
     }
 }
+
+// [dcl.init.ref]/5.1: a reference to const T binds to the object that a
+// reference to T refers to, e.g., that of a pair which a pair is made from.
+macro_rules! constant_references {
+    ($($source:ty, $source_unsafe:ty, $as_ptr:ident;)*) => {$(
+        impl<T: Cv + 'static> Constructor<($source,)> for LvalueRef<Const<T>> {
+            #[inline]
+            fn construct(this: Ptr<Self>, (from,): ($source,)) {
+                let ptr = from.as_pointer().with(LvalueRef::const_cast);
+                this.write(LvalueRef::bind(ptr));
+            }
+        }
+
+        impl<T> ConstructorUnsafe<($source_unsafe,)> for LvalueRefUnsafe<Const<T>> {
+            #[inline]
+            unsafe fn construct(this: *mut Self, (from,): ($source_unsafe,)) {
+                unsafe { this.write(LvalueRefUnsafe::bind((*from.$as_ptr()).as_ptr())) }
+            }
+        }
+    )*};
+}
+
+constant_references!(
+    LvalueRef<LvalueRef<T>>, LvalueRefUnsafe<LvalueRefUnsafe<T>>, as_ptr;
+    LvalueRef<Const<LvalueRef<T>>>, LvalueRefUnsafe<Const<LvalueRefUnsafe<T>>>, as_const_ptr;
+    RvalueRef<LvalueRef<T>>, RvalueRefUnsafe<LvalueRefUnsafe<T>>, as_ptr;
+    RvalueRef<Const<LvalueRef<T>>>, RvalueRefUnsafe<Const<LvalueRefUnsafe<T>>>, as_const_ptr;
+);

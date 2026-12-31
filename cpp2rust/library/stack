@@ -28,6 +28,27 @@ public:
   stack() : c() {}
   explicit stack(const Container &container) : c(container) {}
   explicit stack(Container &&container) : c(std::move(container)) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  explicit stack(const Alloc &allocator) : c(allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  stack(const Container &container, const Alloc &allocator)
+      : c(container, allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  stack(Container &&container, const Alloc &allocator)
+      : c(std::move(container), allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  stack(const stack &other, const Alloc &allocator) : c(other.c, allocator) {}
+  template <class Alloc, __cpp2rust_enable_uses<Container, Alloc> = 0>
+  stack(stack &&other, const Alloc &allocator)
+      : c(std::move(other.c), allocator) {}
+#if __cplusplus >= 202302L
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  stack(It first, It last) : c(first, last) {}
+  template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+            __cpp2rust_enable_uses<Container, Alloc> = 0>
+  stack(It first, It last, const Alloc &allocator)
+      : c(first, last, allocator) {}
+#endif
 
   bool empty() const { return c.empty(); }
   size_type size() const { return c.size(); }
@@ -46,6 +67,24 @@ public:
 protected:
   Container c;
 };
+
+#if __cplusplus >= 202302L
+template <class It, __cpp2rust_enable_iterator<It> = 0>
+stack(It, It) -> stack<typename iterator_traits<It>::value_type>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0,
+          typename = _RequireAllocator<Alloc>>
+stack(It, It, Alloc)
+    -> stack<typename iterator_traits<It>::value_type,
+             deque<typename iterator_traits<It>::value_type, Alloc>>;
+#endif
+#if __cpp_deduction_guides >= 201606
+template <class Container, class Alloc,
+          __cpp2rust_enable_uses<Container, Alloc> = 0>
+stack(Container, Alloc) -> stack<typename Container::value_type, Container>;
+#endif
+template <class T, class Container, class Alloc>
+struct uses_allocator<stack<T, Container>, Alloc>
+    : uses_allocator<Container, Alloc>::type {};
 
 template <class T, class C>
 bool operator==(const stack<T, C> &a, const stack<T, C> &b) {

@@ -11,6 +11,12 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
+pub struct std_allocator_arg_t {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
 pub struct std_default_delete_int_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

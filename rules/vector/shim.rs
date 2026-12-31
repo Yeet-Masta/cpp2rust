@@ -13,23 +13,23 @@ use crate::{
     Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible, Cpp17EmplaceConstructibleUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
     Cpp17InsertableFrom, Cpp17InsertableFromUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
-    CppInputIterator, CppInputIteratorUnsafe, CppRange, CxxAllocator, CxxAllocatorUnsafe,
-    CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
-    Destructible, DestructibleUnsafe, Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory,
-    Indirection, IndirectionUnsafe, InputIteratorTag, IsThreeWayComparable, IteratorTraits,
-    LessThanComparable, LessThanComparableUnsafe, LocalObject, LvalueRef, LvalueRefUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
-    MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
-    ObjectAccess, ObjectAccessUnsafe, ParameterObject, ParameterObjectUnsafe, Predicate,
-    PredicateUnsafe, PrefixIncrement, PrefixIncrementUnsafe, PropagateCopyAssignment,
-    PropagateCopyAssignmentUnsafe, PropagateMoveAssignment, PropagateMoveAssignmentUnsafe,
-    PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe,
-    ReferenceBinding, ReferenceFrom, RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable,
-    SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
-    SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value,
-    ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq,
-    move_if_noexcept, move_if_noexcept_unsafe, record_from_repr, synth_three_way,
-    synth_three_way_unsafe,
+    CppInputIterator, CppInputIteratorUnsafe, CppRange, Cv, CvUnsafe, CxxAllocator,
+    CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, Disjunction, FalseType, FnPtrArg,
+    ForwardIteratorCategory, Indirection, IndirectionUnsafe, InputIteratorTag,
+    IsThreeWayComparable, IteratorTraits, LessThanComparable, LessThanComparableUnsafe,
+    LocalObject, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
+    NotEqualComparable, NotEqualComparableUnsafe, ObjectAccess, ObjectAccessUnsafe,
+    ParameterObject, ParameterObjectUnsafe, Predicate, PredicateUnsafe, PrefixIncrement,
+    PrefixIncrementUnsafe, PropagateCopyAssignment, PropagateCopyAssignmentUnsafe,
+    PropagateMoveAssignment, PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
+    Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, ReferenceBinding, ReferenceFrom,
+    RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable, SwappableUnsafe, SynthThreeWay,
+    SynthThreeWayResult, SynthThreeWayResultUnsafe, SynthThreeWayUnsafe, ThreeWayComparable,
+    ThreeWayComparableUnsafe, TrueType, Value, ZeroInitialization, ZeroInitializationUnsafe,
+    copy_constructed_unsafe, is_neq, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
+    synth_three_way, synth_three_way_unsafe,
 };
 
 // std::vector<T, A> in the refcount model. The elements are in an array of
@@ -3593,6 +3593,42 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
         this.write(T::copied_elems(&src.as_pointer()));
     }
 }
+
+// The same from a member that is a reference to a vector, e.g., of a pair.
+macro_rules! copy_referred_vector {
+    ($($source:ty, $source_unsafe:ty, $as_ptr:ident;)*) => {$(
+        impl<T, M> Constructor<($source,)> for Vec<T>
+        where
+            T: CopyConstructible + ZeroInitialization + ByteRepr,
+            M: Cv<Object = Vec<T>> + 'static,
+        {
+            fn construct(this: Ptr<Self>, (src,): ($source,)) {
+                let src = LvalueRef::bind(src.as_pointer().with(LvalueRef::const_cast));
+                <Self as Constructor<(LvalueRef<Const<Self>>,)>>::construct(this, (src,));
+            }
+        }
+
+        impl<T, M> ConstructorUnsafe<($source_unsafe,)> for Vec<T>
+        where
+            T: CopyConstructibleUnsafe,
+            M: CvUnsafe<Object = Vec<T>>,
+        {
+            unsafe fn construct(this: *mut Self, (src,): ($source_unsafe,)) {
+                unsafe {
+                    let src = (*src.$as_ptr()).as_ptr().cast::<Vec<T>>();
+                    std::ptr::write(this, copied_elems_unsafe(src));
+                }
+            }
+        }
+    )*};
+}
+
+copy_referred_vector!(
+    LvalueRef<LvalueRef<M>>, LvalueRefUnsafe<LvalueRefUnsafe<M>>, as_ptr;
+    LvalueRef<Const<LvalueRef<M>>>, LvalueRefUnsafe<Const<LvalueRefUnsafe<M>>>, as_const_ptr;
+    RvalueRef<LvalueRef<M>>, RvalueRefUnsafe<LvalueRefUnsafe<M>>, as_ptr;
+    RvalueRef<Const<LvalueRef<M>>>, RvalueRefUnsafe<Const<LvalueRefUnsafe<M>>>, as_const_ptr;
+);
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr + Default> CopyAssignable for Vec<T> {
     fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {

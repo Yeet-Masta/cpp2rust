@@ -1,0 +1,514 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [forward.list]
+#ifndef CPP2RUST_LIBRARY_FORWARD_LIST
+#define CPP2RUST_LIBRARY_FORWARD_LIST
+
+#include <bits/cpp2rust_container.h>
+
+// Not a system header, even if one includes it.
+# 13 "forward_list"
+namespace std {
+struct __cpp2rust_forward_link {
+  __cpp2rust_forward_link *next;
+
+  __cpp2rust_forward_link() : next(nullptr) {}
+};
+
+template <class T> struct __cpp2rust_forward_node : __cpp2rust_forward_link {
+  T value;
+
+  template <class... Args>
+  explicit __cpp2rust_forward_node(Args &&...args)
+      : value(std::forward<Args>(args)...) {}
+  template <class Alloc, class... Args>
+  __cpp2rust_forward_node(allocator_arg_t, const Alloc &allocator,
+                          Args &&...args)
+      : value(__cpp2rust_using_allocator<T>::make(
+            allocator, std::forward<Args>(args)...)) {}
+};
+
+template <class T, bool Const> class __cpp2rust_forward_iterator {
+public:
+  typedef forward_iterator_tag iterator_category;
+  typedef T value_type;
+  typedef ptrdiff_t difference_type;
+  typedef typename conditional<Const, const T *, T *>::type pointer;
+  typedef typename conditional<Const, const T &, T &>::type reference;
+
+  __cpp2rust_forward_iterator() noexcept : __link_(nullptr) {}
+  explicit __cpp2rust_forward_iterator(__cpp2rust_forward_link *link) noexcept
+      : __link_(link) {}
+  template <bool C, typename enable_if<Const && !C, int>::type = 0>
+  __cpp2rust_forward_iterator(
+      const __cpp2rust_forward_iterator<T, C> &other) noexcept
+      : __link_(other.__link_) {}
+
+  reference operator*() const {
+    return static_cast<__cpp2rust_forward_node<T> *>(__link_)->value;
+  }
+  pointer operator->() const {
+    return &static_cast<__cpp2rust_forward_node<T> *>(__link_)->value;
+  }
+  __cpp2rust_forward_iterator &operator++() {
+    __link_ = __link_->next;
+    return *this;
+  }
+  __cpp2rust_forward_iterator operator++(int) {
+    __cpp2rust_forward_iterator old = *this;
+    __link_ = __link_->next;
+    return old;
+  }
+
+  __cpp2rust_forward_link *__link_;
+};
+
+template <class T, bool C, bool D>
+bool operator==(const __cpp2rust_forward_iterator<T, C> &a,
+                const __cpp2rust_forward_iterator<T, D> &b) noexcept {
+  return a.__link_ == b.__link_;
+}
+#if __cplusplus < 202002L
+template <class T, bool C, bool D>
+bool operator!=(const __cpp2rust_forward_iterator<T, C> &a,
+                const __cpp2rust_forward_iterator<T, D> &b) noexcept {
+  return a.__link_ != b.__link_;
+}
+#endif
+
+template <class T, class Alloc = allocator<T>> class forward_list {
+  typedef __cpp2rust_forward_link Link;
+  typedef __cpp2rust_forward_node<T> Node;
+
+public:
+  typedef T value_type;
+  typedef Alloc allocator_type;
+  typedef size_t size_type;
+  typedef ptrdiff_t difference_type;
+  typedef T &reference;
+  typedef const T &const_reference;
+  typedef T *pointer;
+  typedef const T *const_pointer;
+  typedef __cpp2rust_forward_iterator<T, false> iterator;
+  typedef __cpp2rust_forward_iterator<T, true> const_iterator;
+
+  forward_list() : head_(new Link()), allocator_() {}
+  explicit forward_list(const Alloc &allocator)
+      : head_(new Link()), allocator_(allocator) {}
+  explicit forward_list(size_type count, const Alloc &allocator = Alloc())
+      : head_(new Link()), allocator_(allocator) {
+    resize(count);
+  }
+  forward_list(size_type count, const T &value,
+               const Alloc &allocator = Alloc())
+      : head_(new Link()), allocator_(allocator) {
+    insert_after(before_begin(), count, value);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  forward_list(It first, It last, const Alloc &allocator = Alloc())
+      : head_(new Link()), allocator_(allocator) {
+    insert_after(before_begin(), first, last);
+  }
+  forward_list(initializer_list<T> values, const Alloc &allocator = Alloc())
+      : head_(new Link()), allocator_(allocator) {
+    insert_after(before_begin(), values.begin(), values.end());
+  }
+  forward_list(const forward_list &other)
+      : head_(new Link()),
+        allocator_(std::__cpp2rust_copied(other.allocator_)) {
+    insert_after(before_begin(), other.begin(), other.end());
+  }
+  forward_list(const forward_list &other,
+               const __type_identity_t<Alloc> &allocator)
+      : head_(new Link()), allocator_(allocator) {
+    insert_after(before_begin(), other.begin(), other.end());
+  }
+  forward_list(forward_list &&other)
+      : head_(other.head_), allocator_(other.allocator_) {
+    other.head_ = new Link();
+  }
+  forward_list(forward_list &&other, const __type_identity_t<Alloc> &allocator)
+      : head_(new Link()), allocator_(allocator) {
+    __take(other);
+  }
+  ~forward_list() {
+    clear();
+    delete head_;
+  }
+
+  forward_list &operator=(const forward_list &other) {
+    if (this != &other) {
+      if (std::__cpp2rust_replaces_allocator(allocator_, other.allocator_)) {
+        clear();
+      }
+      std::__cpp2rust_copy_allocator(allocator_, other.allocator_);
+      assign(other.begin(), other.end());
+    }
+    return *this;
+  }
+  forward_list &operator=(forward_list &&other) {
+    if (this != &other) {
+      clear();
+      if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
+        std::__cpp2rust_move_allocator(allocator_, other.allocator_);
+        std::swap(head_, other.head_);
+      } else {
+        __take(other);
+      }
+    }
+    return *this;
+  }
+  forward_list &operator=(initializer_list<T> values) {
+    assign(values.begin(), values.end());
+    return *this;
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  void assign(It first, It last) {
+    iterator before = before_begin();
+    while (before.__link_->next != nullptr && first != last) {
+      ++before;
+      *before = *first;
+      ++first;
+    }
+    if (first == last) {
+      erase_after(before, end());
+    } else {
+      insert_after(before, first, last);
+    }
+  }
+  void assign(size_type count, const T &value) {
+    iterator before = before_begin();
+    while (before.__link_->next != nullptr && count > 0) {
+      ++before;
+      *before = value;
+      --count;
+    }
+    if (count > 0) {
+      insert_after(before, count, value);
+    } else {
+      erase_after(before, end());
+    }
+  }
+  void assign(initializer_list<T> values) {
+    assign(values.begin(), values.end());
+  }
+  allocator_type get_allocator() const noexcept { return allocator_; }
+
+  iterator before_begin() noexcept { return iterator(head_); }
+  const_iterator before_begin() const noexcept { return const_iterator(head_); }
+  const_iterator cbefore_begin() const noexcept {
+    return const_iterator(head_);
+  }
+  iterator begin() noexcept { return iterator(head_->next); }
+  const_iterator begin() const noexcept { return const_iterator(head_->next); }
+  const_iterator cbegin() const noexcept { return const_iterator(head_->next); }
+  iterator end() noexcept { return iterator(nullptr); }
+  const_iterator end() const noexcept { return const_iterator(nullptr); }
+  const_iterator cend() const noexcept { return const_iterator(nullptr); }
+
+  bool empty() const noexcept { return head_->next == nullptr; }
+  size_type max_size() const noexcept {
+    return static_cast<size_type>(-1) / 2 / sizeof(Node);
+  }
+
+  T &front() { return static_cast<Node *>(head_->next)->value; }
+  const T &front() const { return static_cast<Node *>(head_->next)->value; }
+
+  void push_front(const T &value) { __link(head_, __new(value)); }
+  void push_front(T &&value) { __link(head_, __new(std::move(value))); }
+#if __cplusplus >= 201703L
+  template <class... Args> T &emplace_front(Args &&...args) {
+    __link(head_, __new(std::forward<Args>(args)...));
+    return front();
+  }
+#else
+  template <class... Args> void emplace_front(Args &&...args) {
+    __link(head_, __new(std::forward<Args>(args)...));
+  }
+#endif
+  void pop_front() { __delete(__unlink_after(head_)); }
+
+  template <class... Args>
+  iterator emplace_after(const_iterator position, Args &&...args) {
+    return __link(position.__link_, __new(std::forward<Args>(args)...));
+  }
+  iterator insert_after(const_iterator position, const T &value) {
+    return __link(position.__link_, __new(value));
+  }
+  iterator insert_after(const_iterator position, T &&value) {
+    return __link(position.__link_, __new(std::move(value)));
+  }
+  iterator insert_after(const_iterator position, size_type count,
+                        const T &value) {
+    iterator last(position.__link_);
+    for (; count > 0; --count) {
+      last = __link(last.__link_, __new(value));
+    }
+    return last;
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  iterator insert_after(const_iterator position, It first, It last) {
+    iterator inserted(position.__link_);
+    while (first != last) {
+      inserted = __link(inserted.__link_, __new(*first));
+      ++first;
+    }
+    return inserted;
+  }
+  iterator insert_after(const_iterator position, initializer_list<T> values) {
+    return insert_after(position, values.begin(), values.end());
+  }
+  iterator erase_after(const_iterator position) {
+    __delete(__unlink_after(position.__link_));
+    return iterator(position.__link_->next);
+  }
+  iterator erase_after(const_iterator first, const_iterator last) {
+    while (first.__link_->next != last.__link_) {
+      __delete(__unlink_after(first.__link_));
+    }
+    return iterator(last.__link_);
+  }
+  void resize(size_type count) {
+    iterator before = before_begin();
+    while (before.__link_->next != nullptr && count > 0) {
+      ++before;
+      --count;
+    }
+    erase_after(before, end());
+    for (; count > 0; --count) {
+      before = emplace_after(before);
+    }
+  }
+  void resize(size_type count, const T &value) {
+    iterator before = before_begin();
+    while (before.__link_->next != nullptr && count > 0) {
+      ++before;
+      --count;
+    }
+    erase_after(before, end());
+    insert_after(before, count, value);
+  }
+  void clear() noexcept { erase_after(before_begin(), end()); }
+  void swap(forward_list &other) noexcept {
+    std::swap(head_, other.head_);
+    std::__cpp2rust_swap_allocators(allocator_, other.allocator_);
+  }
+
+  void splice_after(const_iterator position, forward_list &other) {
+    splice_after(position, other, other.before_begin(), other.end());
+  }
+  void splice_after(const_iterator position, forward_list &&other) {
+    splice_after(position, other);
+  }
+  void splice_after(const_iterator position, forward_list &,
+                    const_iterator before) {
+    if (position.__link_ != before.__link_ &&
+        position.__link_ != before.__link_->next) {
+      __link(position.__link_, __unlink_after(before.__link_));
+    }
+  }
+  void splice_after(const_iterator position, forward_list &&other,
+                    const_iterator before) {
+    splice_after(position, other, before);
+  }
+  void splice_after(const_iterator position, forward_list &,
+                    const_iterator before, const_iterator last) {
+    if (position.__link_ == before.__link_) {
+      return;
+    }
+    Link *link = position.__link_;
+    while (before.__link_->next != last.__link_) {
+      link = __link(link, __unlink_after(before.__link_)).__link_;
+    }
+  }
+  void splice_after(const_iterator position, forward_list &&other,
+                    const_iterator before, const_iterator last) {
+    splice_after(position, other, before, last);
+  }
+
+#if __cplusplus >= 202002L
+  typedef size_type __removed;
+#else
+  typedef void __removed;
+#endif
+  __removed remove(const T &value) {
+    // The value may be in the list.
+    forward_list removed(allocator_);
+    size_type count = 0;
+    Link *before = head_;
+    while (before->next != nullptr) {
+      if (static_cast<Node *>(before->next)->value == value) {
+        removed.__link(removed.head_, __unlink_after(before));
+        ++count;
+      } else {
+        before = before->next;
+      }
+    }
+    return static_cast<__removed>(count);
+  }
+  template <class Pred> __removed remove_if(Pred pred) {
+    forward_list removed(allocator_);
+    size_type count = 0;
+    Link *before = head_;
+    while (before->next != nullptr) {
+      if (pred(static_cast<Node *>(before->next)->value)) {
+        removed.__link(removed.head_, __unlink_after(before));
+        ++count;
+      } else {
+        before = before->next;
+      }
+    }
+    return static_cast<__removed>(count);
+  }
+  __removed unique() { return unique(equal_to<T>()); }
+  template <class Pred> __removed unique(Pred pred) {
+    forward_list removed(allocator_);
+    size_type count = 0;
+    Link *kept = head_->next;
+    while (kept != nullptr && kept->next != nullptr) {
+      if (pred(static_cast<Node *>(kept)->value,
+               static_cast<Node *>(kept->next)->value)) {
+        removed.__link(removed.head_, __unlink_after(kept));
+        ++count;
+      } else {
+        kept = kept->next;
+      }
+    }
+    return static_cast<__removed>(count);
+  }
+  void merge(forward_list &other) { merge(other, less<T>()); }
+  void merge(forward_list &&other) { merge(other, less<T>()); }
+  template <class Compare> void merge(forward_list &other, Compare compare) {
+    if (this == &other) {
+      return;
+    }
+    Link *before = head_;
+    while (before->next != nullptr && !other.empty()) {
+      if (compare(other.front(), static_cast<Node *>(before->next)->value)) {
+        __link(before, __unlink_after(other.head_));
+      }
+      before = before->next;
+    }
+    splice_after(iterator(before), other);
+  }
+  template <class Compare> void merge(forward_list &&other, Compare compare) {
+    merge(other, compare);
+  }
+  void sort() { sort(less<T>()); }
+  template <class Compare> void sort(Compare compare) {
+    size_type count = 0;
+    for (Link *link = head_->next; link != nullptr; link = link->next) {
+      ++count;
+    }
+    if (count < 2) {
+      return;
+    }
+    Link *middle = head_;
+    for (size_type i = count / 2; i > 0; --i) {
+      middle = middle->next;
+    }
+    forward_list half(allocator_);
+    half.head_->next = middle->next;
+    middle->next = nullptr;
+    sort(compare);
+    half.sort(compare);
+    merge(half, compare);
+  }
+  void reverse() noexcept {
+    Link *reversed = nullptr;
+    Link *link = head_->next;
+    while (link != nullptr) {
+      Link *next = link->next;
+      link->next = reversed;
+      reversed = link;
+      link = next;
+    }
+    head_->next = reversed;
+  }
+
+private:
+  template <class... Args> Node *__new(Args &&...args) {
+    return std::__cpp2rust_new_node<Node>(allocator_,
+                                          std::forward<Args>(args)...);
+  }
+  void __delete(Node *node) { std::__cpp2rust_delete(allocator_, node); }
+  // Moves the elements of a list whose allocator may be another.
+  void __take(forward_list &other) {
+    if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
+      std::swap(head_, other.head_);
+      return;
+    }
+    Link *last = head_;
+    for (iterator position = other.begin(); position != other.end();
+         ++position) {
+      last = __link(last, __new(std::move(*position))).__link_;
+    }
+    other.clear();
+  }
+  static iterator __link(Link *before, Link *link) {
+    link->next = before->next;
+    before->next = link;
+    return iterator(link);
+  }
+  static Node *__unlink_after(Link *before) {
+    Link *link = before->next;
+    before->next = link->next;
+    return static_cast<Node *>(link);
+  }
+
+  // Before the first node.
+  Link *head_;
+  Alloc allocator_;
+};
+
+#if __cpp_deduction_guides >= 201606
+template <class It, __cpp2rust_enable_iterator<It> = 0>
+forward_list(It, It) -> forward_list<typename iterator_traits<It>::value_type>;
+template <class It, class Alloc, __cpp2rust_enable_iterator<It> = 0>
+forward_list(It, It, Alloc)
+    -> forward_list<typename iterator_traits<It>::value_type, Alloc>;
+#endif
+
+template <class T, class A>
+bool operator==(const forward_list<T, A> &a, const forward_list<T, A> &b) {
+  return std::__cpp2rust_equal(a, b);
+}
+__CPP2RUST_ORDER(forward_list, __CPP2RUST_LIST(class T, class A),
+                 __CPP2RUST_LIST(T, A))
+template <class T, class A>
+void swap(forward_list<T, A> &a, forward_list<T, A> &b) noexcept {
+  a.swap(b);
+}
+template <class T, class A, class Pred>
+size_t erase_if(forward_list<T, A> &container, Pred pred) {
+  size_t count = 0;
+  auto before = container.before_begin();
+  while (before.__link_->next != nullptr) {
+    auto position = before;
+    ++position;
+    if (pred(*position)) {
+      container.erase_after(before);
+      ++count;
+    } else {
+      before = position;
+    }
+  }
+  return count;
+}
+template <class T, class A, class U>
+size_t erase(forward_list<T, A> &container, const U &value) {
+  return erase_if(container, [&](const T &other) { return other == value; });
+}
+
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class T>
+using forward_list = std::forward_list<T, polymorphic_allocator<T>>;
+} // namespace pmr
+#endif
+} // namespace std
+
+#endif

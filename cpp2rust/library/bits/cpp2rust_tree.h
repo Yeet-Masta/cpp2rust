@@ -32,9 +32,13 @@ template <class Value> struct __cpp2rust_tree_node : __cpp2rust_tree_link {
   template <class K, class... Args>
   __cpp2rust_tree_node(__cpp2rust_mapped, K &&key, Args &&...args)
       : value(std::__cpp2rust_pair_in_place<typename Value::first_type,
-                                   typename Value::second_type>(
+                                            typename Value::second_type>(
             typename Value::first_type(std::forward<K>(key)),
             typename Value::second_type(std::forward<Args>(args)...))) {}
+  template <class Alloc, class... Args>
+  __cpp2rust_tree_node(allocator_arg_t, const Alloc &allocator, Args &&...args)
+      : value(__cpp2rust_using_allocator<Value>::make(
+            allocator, std::forward<Args>(args)...)) {}
 };
 
 inline __cpp2rust_tree_link *__cpp2rust_tree_next(__cpp2rust_tree_link *link) {
@@ -341,7 +345,8 @@ bool operator!=(const __cpp2rust_tree_iterator<Value, C> &a,
 }
 #endif
 
-template <class Key, class Value, class KeyOf, class Compare, bool Unique>
+template <class Key, class Value, class KeyOf, class Compare, class Alloc,
+          bool Unique>
 class __cpp2rust_tree {
   typedef __cpp2rust_tree_link Link;
   typedef __cpp2rust_tree_node<Value> Node;
@@ -350,7 +355,7 @@ public:
   typedef Key key_type;
   typedef Value value_type;
   typedef Compare key_compare;
-  typedef allocator<Value> allocator_type;
+  typedef Alloc allocator_type;
   typedef size_t size_type;
   typedef ptrdiff_t difference_type;
   typedef Value &reference;
@@ -361,47 +366,86 @@ public:
   typedef __cpp2rust_tree_iterator<Value, true> const_iterator;
   typedef std::reverse_iterator<iterator> reverse_iterator;
   typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
-  typedef __cpp2rust_node_handle<Node, Value> node_type;
+  typedef __cpp2rust_node_handle<Node, Value, Alloc> node_type;
   typedef __cpp2rust_insert_return<iterator, node_type> insert_return_type;
   typedef typename conditional<Unique, pair<iterator, bool>, iterator>::type
       __insert_result;
 
-  __cpp2rust_tree() : header_(new Link()), size_(0), compare_() { __reset(); }
-  explicit __cpp2rust_tree(const Compare &compare)
-      : header_(new Link()), size_(0), compare_(compare) {
+  __cpp2rust_tree() : header_(new Link()), size_(0), compare_(), allocator_() {
+    __reset();
+  }
+  explicit __cpp2rust_tree(const Compare &compare,
+                           const Alloc &allocator = Alloc())
+      : header_(new Link()), size_(0), compare_(compare),
+        allocator_(allocator) {
+    __reset();
+  }
+  explicit __cpp2rust_tree(const Alloc &allocator)
+      : header_(new Link()), size_(0), compare_(), allocator_(allocator) {
     __reset();
   }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   __cpp2rust_tree(It first, It last)
-      : header_(new Link()), size_(0), compare_() {
+      : header_(new Link()), size_(0), compare_(), allocator_() {
     __reset();
     insert(first, last);
   }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
-  __cpp2rust_tree(It first, It last, const Compare &compare)
-      : header_(new Link()), size_(0), compare_(compare) {
+  __cpp2rust_tree(It first, It last, const Compare &compare,
+                  const Alloc &allocator = Alloc())
+      : header_(new Link()), size_(0), compare_(compare),
+        allocator_(allocator) {
+    __reset();
+    insert(first, last);
+  }
+  template <class It, __cpp2rust_enable_iterator<It> = 0>
+  __cpp2rust_tree(It first, It last, const Alloc &allocator)
+      : header_(new Link()), size_(0), compare_(), allocator_(allocator) {
     __reset();
     insert(first, last);
   }
   __cpp2rust_tree(initializer_list<Value> values)
-      : header_(new Link()), size_(0), compare_() {
+      : header_(new Link()), size_(0), compare_(), allocator_() {
     __reset();
     insert(values.begin(), values.end());
   }
-  __cpp2rust_tree(initializer_list<Value> values, const Compare &compare)
-      : header_(new Link()), size_(0), compare_(compare) {
+  __cpp2rust_tree(initializer_list<Value> values, const Compare &compare,
+                  const Alloc &allocator = Alloc())
+      : header_(new Link()), size_(0), compare_(compare),
+        allocator_(allocator) {
+    __reset();
+    insert(values.begin(), values.end());
+  }
+  __cpp2rust_tree(initializer_list<Value> values, const Alloc &allocator)
+      : header_(new Link()), size_(0), compare_(), allocator_(allocator) {
     __reset();
     insert(values.begin(), values.end());
   }
   __cpp2rust_tree(const __cpp2rust_tree &other)
-      : header_(new Link()), size_(0), compare_(other.compare_) {
+      : header_(new Link()), size_(0), compare_(other.compare_),
+        allocator_(std::__cpp2rust_copied(other.allocator_)) {
+    __reset();
+    __copy_from(other);
+  }
+  __cpp2rust_tree(const __cpp2rust_tree &other,
+                  const __type_identity_t<Alloc> &allocator)
+      : header_(new Link()), size_(0), compare_(other.compare_),
+        allocator_(allocator) {
     __reset();
     __copy_from(other);
   }
   __cpp2rust_tree(__cpp2rust_tree &&other)
-      : header_(other.header_), size_(other.size_), compare_(other.compare_) {
+      : header_(other.header_), size_(other.size_), compare_(other.compare_),
+        allocator_(other.allocator_) {
     other.header_ = new Link();
     other.__reset();
+  }
+  __cpp2rust_tree(__cpp2rust_tree &&other,
+                  const __type_identity_t<Alloc> &allocator)
+      : header_(new Link()), size_(0), compare_(other.compare_),
+        allocator_(allocator) {
+    __reset();
+    __take(other);
   }
   ~__cpp2rust_tree() {
     __destroy(header_->parent);
@@ -412,6 +456,7 @@ public:
     if (this != &other) {
       clear();
       compare_ = other.compare_;
+      std::__cpp2rust_copy_allocator(allocator_, other.allocator_);
       __copy_from(other);
     }
     return *this;
@@ -419,11 +464,13 @@ public:
   __cpp2rust_tree &operator=(__cpp2rust_tree &&other) {
     if (this != &other) {
       clear();
-      Link *header = header_;
-      header_ = other.header_;
-      size_ = other.size_;
-      other.header_ = header;
-      other.size_ = 0;
+      if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
+        std::__cpp2rust_move_allocator(allocator_, other.allocator_);
+        std::swap(header_, other.header_);
+        std::swap(size_, other.size_);
+      } else {
+        __take(other);
+      }
       compare_ = std::move(other.compare_);
     }
     return *this;
@@ -465,7 +512,7 @@ public:
     return static_cast<size_type>(-1) / 2 / sizeof(Node);
   }
   Compare key_comp() const { return compare_; }
-  allocator_type get_allocator() const noexcept { return allocator_type(); }
+  allocator_type get_allocator() const noexcept { return allocator_; }
 
   void clear() noexcept {
     __destroy(header_->parent);
@@ -475,6 +522,7 @@ public:
     std::swap(header_, other.header_);
     std::swap(size_, other.size_);
     std::swap(compare_, other.compare_);
+    std::__cpp2rust_swap_allocators(allocator_, other.allocator_);
   }
 
   __insert_result insert(const Value &value) {
@@ -483,9 +531,9 @@ public:
       if (parent == nullptr) {
         return pair<iterator, bool>(lower_bound(KeyOf::key(value)), false);
       }
-      return pair<iterator, bool>(__attach(parent, new Node(value)), true);
+      return pair<iterator, bool>(__attach(parent, __new(value)), true);
     } else {
-      return __insert_node(new Node(value));
+      return __insert_node(__new(value));
     }
   }
   __insert_result insert(Value &&value) {
@@ -494,10 +542,10 @@ public:
       if (parent == nullptr) {
         return pair<iterator, bool>(lower_bound(KeyOf::key(value)), false);
       }
-      return pair<iterator, bool>(__attach(parent, new Node(std::move(value))),
+      return pair<iterator, bool>(__attach(parent, __new(std::move(value))),
                                   true);
     } else {
-      return __insert_node(new Node(std::move(value)));
+      return __insert_node(__new(std::move(value)));
     }
   }
   template <class P,
@@ -505,18 +553,18 @@ public:
                                    is_constructible<Value, P &&>::value,
                                int>::type = 0>
   __insert_result insert(P &&value) {
-    return __insert_node(new Node(std::forward<P>(value)));
+    return __insert_node(__new(std::forward<P>(value)));
   }
   iterator insert(const_iterator hint, const Value &value) {
-    return __insert_hint(hint, new Node(value));
+    return __insert_hint(hint, __new(value));
   }
   iterator insert(const_iterator hint, Value &&value) {
-    return __insert_hint(hint, new Node(std::move(value)));
+    return __insert_hint(hint, __new(std::move(value)));
   }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   void insert(It first, It last) {
     while (first != last) {
-      __insert_hint(end(), new Node(*first));
+      __insert_hint(end(), __new(*first));
       ++first;
     }
   }
@@ -524,16 +572,16 @@ public:
     insert(values.begin(), values.end());
   }
   template <class... Args> __insert_result emplace(Args &&...args) {
-    return __insert_node(new Node(std::forward<Args>(args)...));
+    return __insert_node(__new(std::forward<Args>(args)...));
   }
   template <class... Args>
   iterator emplace_hint(const_iterator hint, Args &&...args) {
-    return __insert_hint(hint, new Node(std::forward<Args>(args)...));
+    return __insert_hint(hint, __new(std::forward<Args>(args)...));
   }
 
   iterator erase(const_iterator position) {
     Link *next = std::__cpp2rust_tree_next(position.__link_);
-    delete __detach(position.__link_);
+    __delete(__detach(position.__link_));
     return iterator(next);
   }
   iterator erase(const_iterator first, const_iterator last) {
@@ -554,14 +602,14 @@ public:
   }
 
   node_type extract(const_iterator position) {
-    return node_type(__detach(position.__link_));
+    return node_type(__detach(position.__link_), allocator_);
   }
   node_type extract(const Key &key) {
     iterator position = find(key);
     if (position == end()) {
       return node_type();
     }
-    return node_type(__detach(position.__link_));
+    return node_type(__detach(position.__link_), allocator_);
   }
   typename conditional<Unique, insert_return_type, iterator>::type
   insert(node_type &&node) {
@@ -584,12 +632,12 @@ public:
     }
   }
   template <class C, bool U>
-  void merge(__cpp2rust_tree<Key, Value, KeyOf, C, U> &source) {
-    typename __cpp2rust_tree<Key, Value, KeyOf, C, U>::iterator position =
-        source.begin();
+  void merge(__cpp2rust_tree<Key, Value, KeyOf, C, Alloc, U> &source) {
+    typename __cpp2rust_tree<Key, Value, KeyOf, C, Alloc, U>::iterator
+        position = source.begin();
     while (position != source.end()) {
-      typename __cpp2rust_tree<Key, Value, KeyOf, C, U>::iterator current =
-          position;
+      typename __cpp2rust_tree<Key, Value, KeyOf, C, Alloc, U>::iterator
+          current = position;
       ++position;
       if constexpr (Unique) {
         Link *parent = __unique_parent(KeyOf::key(*current));
@@ -602,7 +650,7 @@ public:
     }
   }
   template <class C, bool U>
-  void merge(__cpp2rust_tree<Key, Value, KeyOf, C, U> &&source) {
+  void merge(__cpp2rust_tree<Key, Value, KeyOf, C, Alloc, U> &&source) {
     merge(source);
   }
 
@@ -679,6 +727,25 @@ public:
   }
 
 protected:
+  template <class... Args> Node *__new(Args &&...args) const {
+    return std::__cpp2rust_new_node<Node>(allocator_,
+                                          std::forward<Args>(args)...);
+  }
+  void __delete(Node *node) const { std::__cpp2rust_delete(allocator_, node); }
+  // Moves the elements of a tree whose allocator may be another.
+  void __take(__cpp2rust_tree &other) {
+    if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
+      std::swap(header_, other.header_);
+      std::swap(size_, other.size_);
+      return;
+    }
+    for (iterator position = other.begin(); position != other.end();
+         ++position) {
+      __insert_hint(end(), __new(std::move(const_cast<Value &>(*position))));
+    }
+    other.clear();
+  }
+
   static const Key &__key(const Link *link) {
     return KeyOf::key(static_cast<const Node *>(link)->value);
   }
@@ -766,7 +833,7 @@ protected:
       Link *parent = __unique_parent(KeyOf::key(node->value));
       if (parent == nullptr) {
         iterator position = lower_bound(KeyOf::key(node->value));
-        delete node;
+        __delete(node);
         return pair<iterator, bool>(position, false);
       }
       return pair<iterator, bool>(__attach(parent, node), true);
@@ -808,15 +875,15 @@ protected:
     while (link != nullptr) {
       __destroy(link->right);
       Link *left = link->left;
-      delete static_cast<Node *>(link);
+      __delete(static_cast<Node *>(link));
       link = left;
     }
   }
 
-  static Link *__copy(const Link *from, Link *parent) {
+  Link *__copy(const Link *from, Link *parent) {
     Link *top = nullptr;
     while (from != nullptr) {
-      Link *link = new Node(static_cast<const Node *>(from)->value);
+      Link *link = __new(static_cast<const Node *>(from)->value);
       link->red = from->red;
       link->parent = parent;
       if (top == nullptr) {
@@ -850,6 +917,7 @@ protected:
   Link *header_;
   size_type size_;
   Compare compare_;
+  Alloc allocator_;
 };
 } // namespace std
 

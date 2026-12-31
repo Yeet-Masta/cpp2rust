@@ -332,10 +332,10 @@ pub fn test_3() {
         Rc::new(RefCell::new(('c' as i8))),
     )));
     (*referent.borrow_mut()) = 6;
-    assert!(({ (((*bound.borrow()).0.borrow().as_pointer().read()) == 6) }));
+    assert!(({ (((*bound.borrow()).0.borrow().const_cast().read()) == 6) }));
     assert!(
         ({
-            ({ ((*bound.borrow()).0.borrow().as_pointer()).clone() } == { (referent.as_pointer()) })
+            ({ ((*bound.borrow()).0.borrow().const_cast()).clone() } == { (referent.as_pointer()) })
         })
     );
     assert!(({ (((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32)) }));
@@ -686,9 +686,9 @@ pub fn test_12() {
         Rc::new(RefCell::new((0))),
     )));
     (*x.borrow_mut()) = 5;
-    assert!(({ (((*read_only.borrow()).0.borrow().as_pointer().read()) == 5) }));
+    assert!(({ (((*read_only.borrow()).0.borrow().const_cast().read()) == 5) }));
     assert!(
-        ({ ({ ((*read_only.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) })
+        ({ ({ ((*read_only.borrow()).0.borrow().const_cast()).clone() } == { (x.as_pointer()) }) })
     );
 }
 pub fn test_13() {
