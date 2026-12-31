@@ -3545,8 +3545,16 @@ unsafe fn main_0() -> i32 {
     };
     let mut arr: [D; 2] = ZeroInitialization::zero_init();
     {
+        let mut _elements = ::libcc2rs::ElementsGuard::new({
+            let __first = &raw mut (*&raw mut arr)[0];
+            move |__i| {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__first.add(__i)));
+            }
+        });
         D::constructor_1(&raw mut (*&raw mut arr)[0], 0);
+        _elements.constructed();
         D::constructor_1(&raw mut (*&raw mut arr)[1], 0);
+        _elements.constructed();
     };
     let _dtor_arr = DestroyGuard::new(&raw mut arr);
     {

@@ -592,16 +592,16 @@ pub fn __cpp2rust_replaces_allocator_15(
     panic!("ub: non-void function does not return a value")
 }
 pub fn __cpp2rust_copy_allocator_16(
-    allocator: LvalueRef<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
-    other: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
+    allocator: LvalueRef<CxxAllocator<i32>>,
+    other: LvalueRef<Const<CxxAllocator<i32>>>,
 ) {
     let allocator = allocator.as_pointer();
     let other = other.const_cast();
     {}
 }
 pub fn __cpp2rust_copy_allocator_17(
-    allocator: LvalueRef<CxxAllocator<i32>>,
-    other: LvalueRef<Const<CxxAllocator<i32>>>,
+    allocator: LvalueRef<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
+    other: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
 ) {
     let allocator = allocator.as_pointer();
     let other = other.const_cast();
@@ -1590,7 +1590,7 @@ impl CopyAssignable
                 });
             }
             ({
-                __cpp2rust_copy_allocator_17(
+                __cpp2rust_copy_allocator_16(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -2836,7 +2836,7 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 } }
 impl CopyAssignable for std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if ( this != ( other ) ) { ( { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::clear ( LvalueRef::bind(this.clone()) , ) } ) ;
 field!(this , compare_) .write( other.with(|__s| __s . compare_ ) ) ;
-( { __cpp2rust_copy_allocator_16 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
+( { __cpp2rust_copy_allocator_17 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
 ( { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }

@@ -221,8 +221,11 @@ bool IsComparisonWithNullOp(const clang::BinaryOperator *expr) {
 bool IsInMainFile(const clang::Decl *decl) {
   const auto &ctx = decl->getASTContext();
   const auto &src_mgr = ctx.getSourceManager();
-  const auto loc = decl->getBeginLoc();
-  return src_mgr.isInMainFile(src_mgr.getExpansionLoc(loc));
+  const auto loc = src_mgr.getExpansionLoc(decl->getBeginLoc());
+  // The library.h files of the rules aren't included by any file, which would
+  // make them a part of the main file.
+  return src_mgr.isInMainFile(loc) &&
+         src_mgr.getBufferName(loc) != kRuleLibraryBuffer;
 }
 
 bool IsUnionArrayMember(const clang::Expr *base) {
@@ -1043,6 +1046,15 @@ bool OmitsVPtr(const clang::RecordDecl *decl) {
          });
 }
 
+uint64_t GetRustAlignment(const clang::ASTContext &ctx, clang::QualType type) {
+  if (auto *record = ctx.getBaseElementType(type)->getAsRecordDecl()) {
+    if (auto packed = GetPackedAlignment(record->getDefinitionOrSelf())) {
+      return *packed * ctx.getCharWidth();
+    }
+  }
+  return ctx.getTypeAlign(type);
+}
+
 uint64_t GetFieldAlignment(const clang::RecordDecl *decl) {
   auto &ctx = decl->getASTContext();
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
@@ -1050,10 +1062,10 @@ uint64_t GetFieldAlignment(const clang::RecordDecl *decl) {
       cxx && HasVPtr(cxx) ? ctx.getTypeAlign(ctx.VoidPtrTy) : uint64_t{8};
   for (auto *field : GetAllFields(decl)) {
     if (!field->isBitField() || decl->isUnion()) {
-      alignment = std::max<uint64_t>(alignment,
-                                     field->getType()->isReferenceType()
-                                         ? ctx.getTypeAlign(ctx.VoidPtrTy)
-                                         : ctx.getTypeAlign(field->getType()));
+      alignment = std::max<uint64_t>(
+          alignment, field->getType()->isReferenceType()
+                         ? ctx.getTypeAlign(ctx.VoidPtrTy)
+                         : GetRustAlignment(ctx, field->getType()));
     }
   }
   return alignment / 8;
@@ -1120,7 +1132,7 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
         open = nullptr;
       } else if (auto packed = GetPackedAlignment(decl); pads) {
         // The alignment of the field may be larger than that of its type.
-        uint64_t alignment = ctx.getTypeAlign(field->getType());
+        uint64_t alignment = GetRustAlignment(ctx, field->getType());
         if (packed) {
           alignment = std::min(alignment, *packed * 8);
         }
@@ -1143,8 +1155,15 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
     open->size =
         llvm::divideCeil(offset + field->getBitWidthValue(), 8) - open->offset;
   }
-  if (open && GetPackedAlignment(decl)) {
-    open->size = layout.getSize().getQuantity() - open->offset;
+  if (auto size = static_cast<uint64_t>(layout.getSize().getQuantity());
+      GetPackedAlignment(decl)) {
+    // Rust doesn't pad a packed struct to a larger alignment.
+    if (open) {
+      open->size = size - open->offset;
+    } else if (size * 8 > end) {
+      storages.push_back(BitStorage{std::format("__pad{}", storages.size()),
+                                    end / 8, size - end / 8, nullptr});
+    }
   }
   return storages;
 }
@@ -1608,6 +1627,13 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
   return HasUserCopyConstructor(decl, visited);
 }
 
+// Whether an assignment operator returns what those of the traits do.
+static bool ReturnsAssignedObject(const clang::CXXMethodDecl *method) {
+  auto type = method->getReturnType();
+  return type->isLValueReferenceType() &&
+         !type->getPointeeType().isConstQualified();
+}
+
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
@@ -1625,7 +1651,7 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
       (!IsUserWrittenMember(method) && !IsTranslatedSpecialMember(method))) {
     return nullptr;
   }
-  if (!method->getReturnType()->isLValueReferenceType()) {
+  if (!ReturnsAssignedObject(method)) {
     return nullptr;
   }
   auto param = method->getParamDecl(0)->getType();
@@ -1946,7 +1972,7 @@ bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method) {
 }
 
 bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl) {
-  if (decl->isOutOfLine() ||
+  if ((decl->isOutOfLine() && !decl->getPrimaryTemplate()) ||
       (decl->isImplicit() && !IsConvertibleImplicitMember(decl) &&
        !decl->isInheritingConstructor())) {
     return false;
@@ -2069,6 +2095,38 @@ bool UsesReturnSlot(clang::QualType type) {
   }
   auto *traits = RuleRegistry::GetMappedTypeTraits(record);
   return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
+}
+
+bool MayHoldOwnAddress(clang::QualType type) {
+  if (type->isArrayType()) {
+    type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
+  }
+  auto *record = type->getAsCXXRecordDecl();
+  if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record) ||
+      record->isLambda()) {
+    return false;
+  }
+  if (record->getNumVBases() != 0) {
+    return true;
+  }
+  auto has_address = [](const clang::FieldDecl *field) {
+    return field->getType()->isAnyPointerType() ||
+           field->getType()->isReferenceType();
+  };
+  bool has_ctor = record->hasInClassInitializer() ||
+                  llvm::any_of(record->ctors(), [](const auto *ctor) {
+                    return ctor->isUserProvided();
+                  });
+  if (has_ctor && llvm::any_of(record->fields(), has_address)) {
+    return true;
+  }
+  return llvm::any_of(record->bases(),
+                      [](const auto &base) {
+                        return MayHoldOwnAddress(base.getType());
+                      }) ||
+         llvm::any_of(record->fields(), [](const auto *field) {
+           return MayHoldOwnAddress(field->getType());
+         });
 }
 
 bool IsPairInPlace(const clang::FunctionDecl *function) {
@@ -3210,7 +3268,7 @@ GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl) {
         // A template that isn't instantiated isn't used.
         (method->hasBody() || !method->isTemplateInstantiation()) &&
         (!method->getParamDecl(0)->getType()->isReferenceType() ||
-         !method->getReturnType()->isLValueReferenceType())) {
+         !ReturnsAssignedObject(method))) {
       return method;
     }
   }
@@ -3381,6 +3439,11 @@ clang::Expr *BuildInheritedConstruct(clang::Sema &sema,
         ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), param,
         /*RefersToEnclosingVariableOrCapture=*/false, loc,
         type.getNonReferenceType(), clang::VK_LValue);
+    if (UsesReturnSlot(type)) {
+      // The parameter of the inherited constructor is the same object.
+      args.push_back(arg);
+      continue;
+    }
     if (kind == clang::VK_XValue) {
       arg = clang::ImplicitCastExpr::Create(ctx, arg->getType(), clang::CK_NoOp,
                                             arg, /*BasePath=*/nullptr, kind,
@@ -3413,6 +3476,16 @@ public:
         failed_.insert(current_);
       }
       TraverseDecl(current_);
+      // One that couldn't be defined uses those of the bases and the fields.
+      auto *method = clang::dyn_cast<clang::CXXMethodDecl>(current_);
+      if (method && method->isDefaulted() && !method->hasBody()) {
+        for (const auto &base : method->getParent()->bases()) {
+          UseSameMember(method, base.getType());
+        }
+        for (const auto *field : method->getParent()->fields()) {
+          UseSameMember(method, field->getType());
+        }
+      }
     }
   }
 
@@ -3454,9 +3527,41 @@ public:
   }
 
 private:
+  void UseSameMember(const clang::CXXMethodDecl *method, clang::QualType type) {
+    auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      return;
+    }
+    if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
+      for (auto *other : record->ctors()) {
+        if ((ctor->isCopyConstructor() && other->isCopyConstructor()) ||
+            (ctor->isMoveConstructor() && other->isMoveConstructor())) {
+          Use(other);
+        }
+      }
+      return;
+    }
+    for (auto *other : record->methods()) {
+      if ((method->isCopyAssignmentOperator() &&
+           other->isCopyAssignmentOperator()) ||
+          (method->isMoveAssignmentOperator() &&
+           other->isMoveAssignmentOperator())) {
+        Use(other);
+      }
+    }
+  }
+
   bool Use(clang::ValueDecl *decl) {
     if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
-        function && function->isTemplateInstantiation()) {
+        function &&
+        (function->isTemplateInstantiation() || function->isDefaulted())) {
+      // It failed before, or wasn't instantiated because of an error.
+      auto *pattern = function->getTemplateInstantiationPattern();
+      if (function->isDeleted() ||
+          (pattern && pattern->isDefined() && !function->isDefined() &&
+           IsUserDefinedDecl(function))) {
+        failed_.insert(current_);
+      }
       if (auto *definition = function->getDefinition()) {
         users_[definition].push_back(current_);
         Add(definition);
@@ -3615,7 +3720,11 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
     return false;
   }
   if (IsComparisonOperator(method)) {
-    return method->hasBody();
+    // One that is defined after the class is translated there.
+    auto *definition = method->getDefinition();
+    return method->hasBody() &&
+           (method->isTemplateInstantiation() || method->isOutOfLine() ||
+            !definition || !definition->isOutOfLine());
   }
   if (IsConvertibleImplicitMember(method)) {
     return method->hasBody() || method->isUserProvided();
@@ -3942,6 +4051,22 @@ bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var) {
   return std::ranges::any_of(stmt->children(), [var](const clang::Stmt *child) {
     return ReferencesVar(child, var);
   });
+}
+
+void ForEachGlobal(const clang::Stmt *stmt,
+                   llvm::function_ref<void(const clang::VarDecl *)> f) {
+  if (!stmt || clang::isa<clang::UnaryExprOrTypeTraitExpr>(stmt)) {
+    return;
+  }
+  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
+    if (auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+        var && IsGlobalVar(var)) {
+      f(var);
+    }
+  }
+  for (auto *child : stmt->children()) {
+    ForEachGlobal(child, f);
+  }
 }
 
 // Whether stmt refers to var other than to take its address.
@@ -4538,7 +4663,7 @@ clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
   if (auto *array = ctx.getAsArrayType(type)) {
     return array->getElementType();
   }
-  if (type->isPointerType()) {
+  if (type->isPointerType() || type->isMemberFunctionPointerType()) {
     return type->getPointeeType();
   }
   if (type->isFunctionType()) {
@@ -4587,7 +4712,8 @@ static bool PointeeMappingDiffers(Converter &converter, clang::QualType from,
 bool NeedsImplicitPointeeCast(Converter &converter, const clang::Expr *from,
                               clang::QualType to) {
   auto &ctx = converter.GetASTContext();
-  if (!to->isReferenceType() && !to->isPointerType()) {
+  if (!to->isReferenceType() && !to->isPointerType() &&
+      !to->isMemberFunctionPointerType()) {
     return false;
   }
   if (to->isReferenceType() &&

@@ -937,9 +937,8 @@ fn main_0() -> i32 {
         }
     };
     {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
-        __s.push(0);
-        (*e.borrow_mut()) = __s;
+        let __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
+        (*e.borrow_mut()).replace_chars(0, usize::MAX, &__s);
     };
     CxxVector::emplace_back((&mut v), (<RvalueRef<Vec<i8>>>::bind(e.as_pointer()),));
     {
@@ -1240,11 +1239,8 @@ pub fn exchange_18(__return: Ptr<Vec<i8>>, object: LvalueRef<Vec<i8>>, value: Pt
     let _dtor_old = DestroyGuard::new(&old);
     {
         let mut __tmp_32 = { (value).clone() };
-        object.with_mut(|__b0| {
-            let mut __s = (__tmp_32).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        })
+        let __s = (__tmp_32).to_c_bytes();
+        object.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
     };
     __return.write((*old.borrow_mut()).take_chars());
     return;

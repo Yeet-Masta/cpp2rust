@@ -14,6 +14,7 @@
 #include <string>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 // [string.cons]. The template arguments of the string are explicit.
 template <class C, class T, class A>
@@ -1046,6 +1047,11 @@ bool basic_string_contains(const std::basic_string<C, T, A> &self,
 }
 #endif
 
+template <class C, class T, class A>
+A basic_string_get_allocator(const std::basic_string<C, T, A> &) {
+  return A();
+}
+
 // [char.traits.specializations]
 template <class C> bool char_traits_eq(const C &a, const C &b) {
   return a == b;
@@ -1096,6 +1102,45 @@ template <class C> C *char_traits_assign(C *to, size_t n, C c) {
     to[i] = c;
   }
   return to;
+}
+template <class C> C *char_traits_move(C *to, const C *from, size_t n) {
+  if (to != from) {
+    std::vector<C> chars(from, from + n);
+    for (size_t i = 0; i < n; ++i) {
+      to[i] = chars[i];
+    }
+  }
+  return to;
+}
+template <class C>
+constexpr typename std::char_traits<C>::int_type char_traits_eof() {
+  return static_cast<typename std::char_traits<C>::int_type>(-1);
+}
+template <class C>
+typename std::char_traits<C>::int_type char_traits_to_int_type(const C &c) {
+  if constexpr (std::is_same<C, char>::value) {
+    return static_cast<unsigned char>(c);
+  } else if constexpr (std::is_same<C, char16_t>::value) {
+    // The one of the end isn't a character.
+    return c == char16_t(0xffff) ? 0xfffd : c;
+  } else {
+    return static_cast<typename std::char_traits<C>::int_type>(c);
+  }
+}
+template <class C>
+C char_traits_to_char_type(const typename std::char_traits<C>::int_type &c) {
+  return static_cast<C>(c);
+}
+template <class C>
+bool char_traits_eq_int_type(const typename std::char_traits<C>::int_type &a,
+                             const typename std::char_traits<C>::int_type &b) {
+  return a == b;
+}
+template <class C>
+typename std::char_traits<C>::int_type
+char_traits_not_eof(const typename std::char_traits<C>::int_type &c) {
+  typedef typename std::char_traits<C>::int_type Int;
+  return c == static_cast<Int>(-1) ? Int(0) : c;
 }
 
 // The members that have rules, in a program that catches exceptions.

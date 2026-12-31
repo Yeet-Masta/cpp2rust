@@ -1,0 +1,401 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [string.streams].
+#ifndef _GLIBCXX_SSTREAM
+#define _GLIBCXX_SSTREAM 1
+
+#include <istream>
+#include <ostream>
+#include <string>
+#include <vector>
+#if __cplusplus >= 202002L
+#include <string_view>
+#endif
+
+// Not a system header, even if one includes it.
+# 19 "sstream"
+namespace std {
+#if __cplusplus >= 202002L
+template <class A>
+concept __cpp2rust_is_allocator = requires(A &allocator) {
+  typename A::value_type;
+  allocator.allocate(size_t(1));
+};
+#endif
+_GLIBCXX_BEGIN_NAMESPACE_CXX11
+template <class CharT, class Traits, class Alloc>
+class basic_stringbuf : public basic_streambuf<CharT, Traits> {
+public:
+  typedef CharT char_type;
+  typedef Traits traits_type;
+  typedef Alloc allocator_type;
+  typedef typename Traits::int_type int_type;
+  typedef typename Traits::pos_type pos_type;
+  typedef typename Traits::off_type off_type;
+  typedef basic_string<CharT, Traits, Alloc> __string_type;
+
+  basic_stringbuf() : basic_stringbuf(ios_base::in | ios_base::out) {}
+  explicit basic_stringbuf(ios_base::openmode mode) : mode_(mode), size_(0) {}
+  explicit basic_stringbuf(const __string_type &text,
+                           ios_base::openmode mode = ios_base::in |
+                                                     ios_base::out)
+      : mode_(mode), size_(0), allocator_(text.get_allocator()) {
+    __set(text.data(), text.size());
+  }
+  basic_stringbuf(const basic_stringbuf &) = delete;
+  basic_stringbuf &operator=(const basic_stringbuf &) = delete;
+  basic_stringbuf(basic_stringbuf &&other)
+      : mode_(other.mode_), size_(0), allocator_(other.allocator_) {
+    __take(other);
+  }
+  basic_stringbuf &operator=(basic_stringbuf &&other) {
+    if (this != &other) {
+      mode_ = other.mode_;
+      allocator_ = other.allocator_;
+      __take(other);
+    }
+    return *this;
+  }
+#if __cplusplus >= 202002L
+  explicit basic_stringbuf(const Alloc &allocator)
+      : basic_stringbuf(ios_base::in | ios_base::out, allocator) {}
+  basic_stringbuf(ios_base::openmode mode, const Alloc &allocator)
+      : mode_(mode), size_(0), allocator_(allocator) {}
+  explicit basic_stringbuf(__string_type &&text,
+                           ios_base::openmode mode = ios_base::in |
+                                                     ios_base::out)
+      : mode_(mode), size_(0), allocator_(text.get_allocator()) {
+    __set(text.data(), text.size());
+    text.clear();
+  }
+  template <class A>
+  basic_stringbuf(const basic_string<CharT, Traits, A> &text,
+                  const Alloc &allocator)
+      : basic_stringbuf(text, ios_base::in | ios_base::out, allocator) {}
+  template <class A>
+  basic_stringbuf(const basic_string<CharT, Traits, A> &text,
+                  ios_base::openmode mode, const Alloc &allocator)
+      : mode_(mode), size_(0), allocator_(allocator) {
+    __set(text.data(), text.size());
+  }
+  template <class A>
+    requires(!is_same_v<A, Alloc>)
+  explicit basic_stringbuf(const basic_string<CharT, Traits, A> &text,
+                           ios_base::openmode mode = ios_base::in |
+                                                     ios_base::out)
+      : basic_stringbuf(text, mode, Alloc()) {}
+  basic_stringbuf(basic_stringbuf &&other, const Alloc &allocator)
+      : mode_(other.mode_), size_(0), allocator_(allocator) {
+    __take(other);
+  }
+
+  Alloc get_allocator() const noexcept { return allocator_; }
+  basic_string_view<CharT, Traits> view() const noexcept {
+    return basic_string_view<CharT, Traits>(data_.data(), __end());
+  }
+  template <class A>
+    requires(__cpp2rust_is_allocator<A>)
+  basic_string<CharT, Traits, A> str(const A &allocator) const {
+    return basic_string<CharT, Traits, A>(data_.data(), __end(), allocator);
+  }
+  void str(__string_type &&text) {
+    __set(text.data(), text.size());
+    text.clear();
+  }
+  template <class A>
+    requires(!is_same_v<A, Alloc>)
+  void str(const basic_string<CharT, Traits, A> &text) {
+    __set(text.data(), text.size());
+  }
+  // Of an rvalue, which is empty after it.
+  __string_type __take_str() {
+    __string_type result = str();
+    __set(nullptr, 0);
+    return result;
+  }
+#endif
+
+  __string_type str() const {
+    return __string_type(data_.data(), __end(), allocator_);
+  }
+  void str(const __string_type &text) { __set(text.data(), text.size()); }
+
+  void swap(basic_stringbuf &other) {
+    basic_stringbuf old(std::move(*this));
+    *this = std::move(other);
+    other = std::move(old);
+  }
+
+protected:
+  int_type underflow() override {
+    if (!__has(ios_base::in)) {
+      return Traits::eof();
+    }
+    __update();
+    if (this->gptr() == this->egptr()) {
+      return Traits::eof();
+    }
+    return Traits::to_int_type(*this->gptr());
+  }
+  streamsize showmanyc() override {
+    if (!__has(ios_base::in)) {
+      return -1;
+    }
+    __update();
+    return this->egptr() - this->gptr();
+  }
+  int_type pbackfail(int_type c = Traits::eof()) override {
+    if (this->eback() == this->gptr()) {
+      return Traits::eof();
+    }
+    if (Traits::eq_int_type(c, Traits::eof())) {
+      this->gbump(-1);
+      return Traits::not_eof(c);
+    }
+    bool same = Traits::eq(Traits::to_char_type(c), this->gptr()[-1]);
+    if (!same && !__has(ios_base::out)) {
+      return Traits::eof();
+    }
+    this->gbump(-1);
+    if (!same) {
+      *this->gptr() = Traits::to_char_type(c);
+    }
+    return c;
+  }
+  int_type overflow(int_type c = Traits::eof()) override {
+    if (!__has(ios_base::out)) {
+      return Traits::eof();
+    }
+    if (Traits::eq_int_type(c, Traits::eof())) {
+      return Traits::not_eof(c);
+    }
+    if (this->pptr() == this->epptr()) {
+      __update();
+      size_t read = __offset(this->eback(), this->gptr());
+      size_t written = __offset(this->pbase(), this->pptr());
+      data_.resize(data_.size() < 256 ? 512 : 2 * data_.size());
+      __set_pointers(read, written);
+    }
+    return this->sputc(Traits::to_char_type(c));
+  }
+  basic_streambuf<CharT, Traits> *setbuf(CharT *chars, streamsize n) override {
+    if (chars != nullptr && n >= 0) {
+      __set(chars, static_cast<size_t>(n));
+    }
+    return this;
+  }
+  pos_type seekoff(off_type offset, ios_base::seekdir from,
+                   ios_base::openmode which = ios_base::in |
+                                              ios_base::out) override {
+    bool reads = __has(ios_base::in) && __is(which, ios_base::in);
+    bool writes = __has(ios_base::out) && __is(which, ios_base::out);
+    if ((!reads && !writes) || (reads && writes && from == ios_base::cur) ||
+        (!reads && __is(which, ios_base::in) && !__is(which, ios_base::out)) ||
+        (!writes && __is(which, ios_base::out) && !__is(which, ios_base::in))) {
+      return pos_type(off_type(-1));
+    }
+    __update();
+    off_type base = 0;
+    if (from == ios_base::end) {
+      base = static_cast<off_type>(size_);
+    } else if (from == ios_base::cur) {
+      base =
+          reads ? this->gptr() - this->eback() : this->pptr() - this->pbase();
+    }
+    off_type target = base + offset;
+    if (target < 0 || target > static_cast<off_type>(size_)) {
+      return pos_type(off_type(-1));
+    }
+    size_t read = __offset(this->eback(), this->gptr());
+    size_t written = __offset(this->pbase(), this->pptr());
+    __set_pointers(reads ? static_cast<size_t>(target) : read,
+                   writes ? static_cast<size_t>(target) : written);
+    return pos_type(target);
+  }
+  pos_type seekpos(pos_type position,
+                   ios_base::openmode which = ios_base::in |
+                                              ios_base::out) override {
+    return seekoff(off_type(position), ios_base::beg, which);
+  }
+
+private:
+  static bool __is(ios_base::openmode mode, ios_base::openmode bit) {
+    return (mode & bit) != ios_base::openmode(0);
+  }
+  bool __has(ios_base::openmode bit) const { return __is(mode_, bit); }
+  static size_t __offset(const CharT *begin, const CharT *next) {
+    return static_cast<size_t>(next - begin);
+  }
+
+  // The number of characters, those that were just written included.
+  size_t __end() const {
+    size_t written = __offset(this->pbase(), this->pptr());
+    return written > size_ ? written : size_;
+  }
+  // What was written may be read.
+  void __update() {
+    size_t end = __end();
+    if (end != size_) {
+      size_ = end;
+    }
+    if (__has(ios_base::in)) {
+      size_t read = __offset(this->eback(), this->gptr());
+      CharT *data = data_.data();
+      this->setg(data, data + read, data + size_);
+    }
+  }
+  void __set_pointers(size_t read, size_t written) {
+    CharT *data = data_.data();
+    if (__has(ios_base::in)) {
+      this->setg(data, data + read, data + size_);
+    }
+    if (__has(ios_base::out)) {
+      this->setp(data, data + data_.size());
+      while (written > 0) {
+        int count = written > 1 << 30 ? 1 << 30 : static_cast<int>(written);
+        this->pbump(count);
+        written -= static_cast<size_t>(count);
+      }
+    }
+  }
+  void __set(const CharT *chars, size_t n) {
+    vector<CharT> data(n < 1 ? 1 : n);
+    for (size_t i = 0; i < n; ++i) {
+      data[i] = chars[i];
+    }
+    data_.swap(data);
+    size_ = n;
+    __set_pointers(0, __is(mode_, ios_base::ate | ios_base::app) ? n : 0);
+  }
+  void __take(basic_stringbuf &other) {
+    size_t read = __offset(other.eback(), other.gptr());
+    size_t written = __offset(other.pbase(), other.pptr());
+    size_ = other.__end();
+    data_.swap(other.data_);
+    if (data_.empty()) {
+      data_.resize(1);
+    }
+    __set_pointers(read, written);
+    this->pubimbue(other.getloc());
+    other.__set(nullptr, 0);
+  }
+
+  ios_base::openmode mode_;
+  // The characters, whose number is size_, and room for more.
+  size_t size_;
+  vector<CharT> data_;
+  Alloc allocator_;
+};
+template <class C, class T, class A>
+void swap(basic_stringbuf<C, T, A> &a, basic_stringbuf<C, T, A> &b) {
+  a.swap(b);
+}
+
+#if __cplusplus >= 202002L
+#define __CPP2RUST_STRING_STREAM_CXX20(Name, Default)                          \
+  Name(ios_base::openmode mode, const Alloc &allocator)                        \
+      : buffer_(mode | (Default), allocator) {                                 \
+    this->init(&buffer_);                                                      \
+  }                                                                            \
+  template <class A>                                                           \
+  Name(const basic_string<CharT, Traits, A> &text, const Alloc &allocator)     \
+      : Name(text, Default, allocator) {}                                      \
+  template <class A>                                                           \
+  Name(const basic_string<CharT, Traits, A> &text, ios_base::openmode mode,    \
+       const Alloc &allocator)                                                 \
+      : buffer_(text, mode | (Default), allocator) {                           \
+    this->init(&buffer_);                                                      \
+  }                                                                            \
+  template <class A>                                                           \
+    requires(!is_same_v<A, Alloc>)                                             \
+  explicit Name(const basic_string<CharT, Traits, A> &text,                    \
+                ios_base::openmode mode = Default)                             \
+      : Name(text, mode, Alloc()) {}                                           \
+  basic_string_view<CharT, Traits> view() const noexcept {                     \
+    return buffer_.view();                                                     \
+  }                                                                            \
+  template <class A>                                                           \
+    requires(__cpp2rust_is_allocator<A>)                                       \
+  basic_string<CharT, Traits, A> str(const A &allocator) const {               \
+    return buffer_.str(allocator);                                             \
+  }                                                                            \
+  __string_type str() const & { return buffer_.str(); }                        \
+  __string_type str() && { return buffer_.__take_str(); }                      \
+  void str(__string_type &&text) { buffer_.str(std::move(text)); }             \
+  template <class A>                                                           \
+    requires(!is_same_v<A, Alloc>)                                             \
+  void str(const basic_string<CharT, Traits, A> &text) {                       \
+    buffer_.str(text);                                                         \
+  }
+#else
+#define __CPP2RUST_STRING_STREAM_CXX20(Name, Default)                          \
+  __string_type str() const { return buffer_.str(); }
+#endif
+
+// The three classes only differ in their base and mode.
+#define __CPP2RUST_STRING_STREAM(Name, Base, Default)                          \
+  template <class CharT, class Traits, class Alloc>                            \
+  class Name : public Base<CharT, Traits> {                                    \
+  public:                                                                      \
+    typedef CharT char_type;                                                   \
+    typedef Traits traits_type;                                                \
+    typedef Alloc allocator_type;                                              \
+    typedef typename Traits::int_type int_type;                                \
+    typedef typename Traits::pos_type pos_type;                                \
+    typedef typename Traits::off_type off_type;                                \
+    typedef basic_string<CharT, Traits, Alloc> __string_type;                  \
+    typedef basic_stringbuf<CharT, Traits, Alloc> __stringbuf_type;            \
+                                                                               \
+    Name() : Base<CharT, Traits>(), buffer_(Default) { this->init(&buffer_); } \
+    explicit Name(ios_base::openmode mode)                                     \
+        : Base<CharT, Traits>(), buffer_(mode | (Default)) {                   \
+      this->init(&buffer_);                                                    \
+    }                                                                          \
+    explicit Name(const __string_type &text,                                   \
+                  ios_base::openmode mode = Default)                           \
+        : Base<CharT, Traits>(), buffer_(text, mode | (Default)) {             \
+      this->init(&buffer_);                                                    \
+    }                                                                          \
+    ~Name() override {}                                                        \
+    Name(const Name &) = delete;                                               \
+    Name &operator=(const Name &) = delete;                                    \
+    Name(Name &&other)                                                         \
+        : Base<CharT, Traits>(std::move(other)),                               \
+          buffer_(std::move(other.buffer_)) {                                  \
+      this->set_rdbuf(&buffer_);                                               \
+    }                                                                          \
+    Name &operator=(Name &&other) {                                            \
+      Base<CharT, Traits>::operator=(std::move(other));                        \
+      buffer_ = std::move(other.buffer_);                                      \
+      return *this;                                                            \
+    }                                                                          \
+    void swap(Name &other) {                                                   \
+      Base<CharT, Traits>::swap(other);                                        \
+      buffer_.swap(other.buffer_);                                             \
+    }                                                                          \
+                                                                               \
+    __stringbuf_type *rdbuf() const {                                          \
+      return const_cast<__stringbuf_type *>(&buffer_);                         \
+    }                                                                          \
+    void str(const __string_type &text) { buffer_.str(text); }                 \
+    __CPP2RUST_STRING_STREAM_CXX20(Name, Default)                              \
+                                                                               \
+  private:                                                                     \
+    __stringbuf_type buffer_;                                                  \
+  };                                                                           \
+  template <class C, class T, class A>                                         \
+  void swap(Name<C, T, A> &a, Name<C, T, A> &b) {                              \
+    a.swap(b);                                                                 \
+  }
+__CPP2RUST_STRING_STREAM(basic_istringstream, basic_istream, ios_base::in)
+__CPP2RUST_STRING_STREAM(basic_ostringstream, basic_ostream, ios_base::out)
+__CPP2RUST_STRING_STREAM(basic_stringstream, basic_iostream,
+                         ios_base::in | ios_base::out)
+#undef __CPP2RUST_STRING_STREAM
+#undef __CPP2RUST_STRING_STREAM_CXX20
+_GLIBCXX_END_NAMESPACE_CXX11
+} // namespace std
+
+#endif

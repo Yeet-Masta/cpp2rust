@@ -27,6 +27,7 @@ bool IsInLibraryHeader(const clang::Decl *decl) {
            kRuleLibraryBuffer;
   }
   return file.starts_with(LIBRARY_INCLUDE_DIR "/") ||
+         file.starts_with(STREAMS_INCLUDE_DIR "/") ||
          TranslatedHeaders::Contains(file);
 }
 
@@ -106,6 +107,18 @@ public:
         if (definition && definition->isOutOfLine() &&
             IsInLibraryHeader(definition)) {
           pending_.push_back(definition);
+        }
+      }
+      for (auto *member : decl->getDefinition()->decls()) {
+        auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(member);
+        if (!tmpl || !IsInLibraryHeader(tmpl)) {
+          continue;
+        }
+        for (auto *spec : tmpl->specializations()) {
+          auto *definition = spec->getDefinition();
+          if (definition && definition->isOutOfLine()) {
+            pending_.push_back(definition);
+          }
         }
       }
     }

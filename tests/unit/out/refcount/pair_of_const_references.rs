@@ -204,11 +204,14 @@ fn main_0() -> i32 {
         ((Value<LvalueRef<Const<i32>>>, Value<LvalueRef<Vec<i8>>>)),
         |p| ({ mut_1(p.clone(), LvalueRef::bind(s.as_pointer()), 0,) })
     );
-    (*p.borrow()).1.borrow().as_pointer().with_mut(|__b0| {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
-        __s.push(0);
-        (*__b0) = __s;
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
+        (*p.borrow())
+            .1
+            .borrow()
+            .as_pointer()
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+    };
     {
         match (
             {

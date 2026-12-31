@@ -1,0 +1,756 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [input.streams].
+#ifndef _GLIBCXX_ISTREAM
+#define _GLIBCXX_ISTREAM 1
+
+#include <ios>
+#include <limits>
+#include <ostream>
+#include <string>
+
+// Not a system header, even if one includes it.
+# 16 "istream"
+namespace std {
+template <class CharT, class Traits>
+class basic_istream : virtual public basic_ios<CharT, Traits> {
+public:
+  typedef CharT char_type;
+  typedef Traits traits_type;
+  typedef typename Traits::int_type int_type;
+  typedef typename Traits::pos_type pos_type;
+  typedef typename Traits::off_type off_type;
+  typedef num_get<CharT, istreambuf_iterator<CharT, Traits>> __num_get_type;
+
+  explicit basic_istream(basic_streambuf<CharT, Traits> *buffer) : count_(0) {
+    this->init(buffer);
+  }
+  ~basic_istream() override { count_ = 0; }
+
+  class sentry {
+  public:
+    explicit sentry(basic_istream &stream, bool keep_spaces = false)
+        : ok_(false) {
+      ios_base::iostate state = ios_base::goodbit;
+      if (stream.good()) {
+        try {
+          if (stream.tie() != nullptr) {
+            stream.tie()->flush();
+          }
+          if (!keep_spaces &&
+              (stream.flags() & ios_base::skipws) != ios_base::fmtflags(0)) {
+            state = stream.__skip_spaces();
+          }
+        } catch (...) {
+          stream.__set_bad();
+        }
+      }
+      if (stream.good() && state == ios_base::goodbit) {
+        ok_ = true;
+      } else {
+        stream.setstate(state | ios_base::failbit);
+      }
+    }
+    sentry(const sentry &) = delete;
+    sentry &operator=(const sentry &) = delete;
+    explicit operator bool() const { return ok_; }
+
+  private:
+    bool ok_;
+  };
+
+  // [istream.formatted].
+  basic_istream &operator>>(basic_istream &(*manipulator)(basic_istream &)) {
+    return manipulator(*this);
+  }
+  basic_istream &operator>>(
+      basic_ios<CharT, Traits> &(*manipulator)(basic_ios<CharT, Traits> &)) {
+    manipulator(*this);
+    return *this;
+  }
+  basic_istream &operator>>(ios_base &(*manipulator)(ios_base &)) {
+    manipulator(*this);
+    return *this;
+  }
+  basic_istream &operator>>(bool &value) { return __extract(value); }
+  basic_istream &operator>>(short &value) { return __extract_signed(value); }
+  basic_istream &operator>>(unsigned short &value) { return __extract(value); }
+  basic_istream &operator>>(int &value) { return __extract_signed(value); }
+  basic_istream &operator>>(unsigned &value) { return __extract(value); }
+  basic_istream &operator>>(long &value) { return __extract(value); }
+  basic_istream &operator>>(unsigned long &value) { return __extract(value); }
+  basic_istream &operator>>(long long &value) { return __extract(value); }
+  basic_istream &operator>>(unsigned long long &value) {
+    return __extract(value);
+  }
+  basic_istream &operator>>(float &value) { return __extract(value); }
+  basic_istream &operator>>(double &value) { return __extract(value); }
+  basic_istream &operator>>(long double &value) { return __extract(value); }
+  basic_istream &operator>>(void *&value) { return __extract(value); }
+  basic_istream &operator>>(basic_streambuf<CharT, Traits> *buffer) {
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, false);
+    if (ok) {
+      bool any = false;
+      if (buffer != nullptr) {
+        try {
+          int_type c = this->rdbuf()->sgetc();
+          while (!__is_end(c) &&
+                 !__is_end(buffer->sputc(Traits::to_char_type(c)))) {
+            any = true;
+            c = this->rdbuf()->snextc();
+          }
+          if (__is_end(c)) {
+            state = ios_base::eofbit;
+          }
+        } catch (...) {
+          this->__set_bad();
+        }
+      }
+      if (!any) {
+        state |= ios_base::failbit;
+      }
+      this->setstate(state);
+    }
+    return *this;
+  }
+
+  // [istream.unformatted].
+  streamsize gcount() const { return count_; }
+  int_type get() {
+    int_type c = Traits::eof();
+    count_ = 0;
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, true);
+    if (ok) {
+      try {
+        c = this->rdbuf()->sbumpc();
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        } else {
+          count_ = 1;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+    }
+    __finish(state);
+    return c;
+  }
+  basic_istream &get(CharT &c) {
+    int_type read = get();
+    if (!__is_end(read)) {
+      c = Traits::to_char_type(read);
+    }
+    return *this;
+  }
+  basic_istream &get(CharT *chars, streamsize n, CharT delimiter) {
+    count_ = 0;
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, true);
+    if (ok) {
+      try {
+        int_type c = this->rdbuf()->sgetc();
+        while (count_ + 1 < n && !__is_end(c) &&
+               !Traits::eq(Traits::to_char_type(c), delimiter)) {
+          chars[count_] = Traits::to_char_type(c);
+          ++count_;
+          c = this->rdbuf()->snextc();
+        }
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+    }
+    if (n > 0) {
+      chars[count_] = CharT();
+    }
+    __finish(state);
+    return *this;
+  }
+  basic_istream &get(CharT *chars, streamsize n) {
+    return get(chars, n, this->widen('\n'));
+  }
+  basic_istream &get(basic_streambuf<CharT, Traits> &buffer, CharT delimiter) {
+    count_ = 0;
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, true);
+    if (ok) {
+      try {
+        int_type c = this->rdbuf()->sgetc();
+        while (!__is_end(c) &&
+               !Traits::eq(Traits::to_char_type(c), delimiter) &&
+               !__is_end(buffer.sputc(Traits::to_char_type(c)))) {
+          ++count_;
+          c = this->rdbuf()->snextc();
+        }
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+    }
+    __finish(state);
+    return *this;
+  }
+  basic_istream &get(basic_streambuf<CharT, Traits> &buffer) {
+    return get(buffer, this->widen('\n'));
+  }
+  basic_istream &getline(CharT *chars, streamsize n, CharT delimiter) {
+    count_ = 0;
+    streamsize stored = 0;
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, true);
+    if (ok) {
+      try {
+        int_type c = this->rdbuf()->sgetc();
+        while (stored + 1 < n && !__is_end(c) &&
+               !Traits::eq(Traits::to_char_type(c), delimiter)) {
+          chars[stored] = Traits::to_char_type(c);
+          ++stored;
+          c = this->rdbuf()->snextc();
+        }
+        count_ = stored;
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        } else if (Traits::eq(Traits::to_char_type(c), delimiter)) {
+          ++count_;
+          this->rdbuf()->sbumpc();
+        } else {
+          state = ios_base::failbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+    }
+    if (n > 0) {
+      chars[stored] = CharT();
+    }
+    __finish(state);
+    return *this;
+  }
+  basic_istream &getline(CharT *chars, streamsize n) {
+    return getline(chars, n, this->widen('\n'));
+  }
+  basic_istream &ignore(streamsize n = 1, int_type delimiter = Traits::eof()) {
+    count_ = 0;
+    sentry ok(*this, true);
+    if (ok && n > 0) {
+      ios_base::iostate state = ios_base::goodbit;
+      bool all = n == numeric_limits<streamsize>::max();
+      try {
+        while (all || count_ < n) {
+          int_type c = this->rdbuf()->sbumpc();
+          if (__is_end(c)) {
+            state = ios_base::eofbit;
+            break;
+          }
+          if (count_ != numeric_limits<streamsize>::max()) {
+            ++count_;
+          }
+          if (Traits::eq_int_type(c, delimiter)) {
+            break;
+          }
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+  int_type peek() {
+    int_type c = Traits::eof();
+    count_ = 0;
+    sentry ok(*this, true);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        c = this->rdbuf()->sgetc();
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return c;
+  }
+  basic_istream &read(CharT *chars, streamsize n) {
+    count_ = 0;
+    sentry ok(*this, true);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        count_ = this->rdbuf()->sgetn(chars, n);
+        if (count_ != n) {
+          state = ios_base::eofbit | ios_base::failbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+  streamsize readsome(CharT *chars, streamsize n) {
+    count_ = 0;
+    sentry ok(*this, true);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        streamsize available = this->rdbuf()->in_avail();
+        if (available > 0) {
+          count_ = this->rdbuf()->sgetn(chars, available < n ? available : n);
+        } else if (available == -1) {
+          state = ios_base::eofbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return count_;
+  }
+  basic_istream &putback(CharT c) {
+    count_ = 0;
+    this->clear(this->rdstate() & ~ios_base::eofbit);
+    sentry ok(*this, true);
+    if (ok) {
+      bool good = true;
+      try {
+        good =
+            this->rdbuf() != nullptr && !__is_end(this->rdbuf()->sputbackc(c));
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (!good) {
+        this->setstate(ios_base::badbit);
+      }
+    }
+    return *this;
+  }
+  basic_istream &unget() {
+    count_ = 0;
+    this->clear(this->rdstate() & ~ios_base::eofbit);
+    sentry ok(*this, true);
+    if (ok) {
+      bool good = true;
+      try {
+        good = this->rdbuf() != nullptr && !__is_end(this->rdbuf()->sungetc());
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (!good) {
+        this->setstate(ios_base::badbit);
+      }
+    }
+    return *this;
+  }
+  int sync() {
+    int result = -1;
+    sentry ok(*this, true);
+    if (ok && this->rdbuf() != nullptr) {
+      try {
+        result = this->rdbuf()->pubsync() == -1 ? -1 : 0;
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (result == -1) {
+        this->setstate(ios_base::badbit);
+      }
+    }
+    return result;
+  }
+  pos_type tellg() {
+    pos_type result = pos_type(-1);
+    sentry ok(*this, true);
+    if (!this->fail()) {
+      result = this->rdbuf()->pubseekoff(0, ios_base::cur, ios_base::in);
+    }
+    return result;
+  }
+  basic_istream &seekg(pos_type position) {
+    this->clear(this->rdstate() & ~ios_base::eofbit);
+    sentry ok(*this, true);
+    if (!this->fail() && this->rdbuf()->pubseekpos(position, ios_base::in) ==
+                             pos_type(off_type(-1))) {
+      this->setstate(ios_base::failbit);
+    }
+    return *this;
+  }
+  basic_istream &seekg(off_type offset, ios_base::seekdir from) {
+    this->clear(this->rdstate() & ~ios_base::eofbit);
+    sentry ok(*this, true);
+    if (!this->fail() &&
+        this->rdbuf()->pubseekoff(offset, from, ios_base::in) ==
+            pos_type(off_type(-1))) {
+      this->setstate(ios_base::failbit);
+    }
+    return *this;
+  }
+
+  static bool __is_end(int_type c) {
+    return Traits::eq_int_type(c, Traits::eof());
+  }
+  // Returns eofbit at the end.
+  ios_base::iostate __skip_spaces() {
+    const ctype<CharT> &kinds = use_facet<ctype<CharT>>(this->_M_getloc());
+    int_type c = this->rdbuf()->sgetc();
+    while (!__is_end(c) &&
+           kinds.is(ctype_base::space, Traits::to_char_type(c))) {
+      c = this->rdbuf()->snextc();
+    }
+    return __is_end(c) ? ios_base::eofbit : ios_base::goodbit;
+  }
+  // Reads a word of at most n characters with put, and returns whether there
+  // was one.
+  template <class Start, class Put>
+  bool __get_word(streamsize n, Start start, Put put) {
+    ios_base::iostate state = ios_base::goodbit;
+    streamsize read = 0;
+    sentry ok(*this, false);
+    if (ok) {
+      try {
+        start();
+        const ctype<CharT> &kinds = use_facet<ctype<CharT>>(this->_M_getloc());
+        int_type c = this->rdbuf()->sgetc();
+        while (read < n && !__is_end(c) &&
+               !kinds.is(ctype_base::space, Traits::to_char_type(c))) {
+          put(Traits::to_char_type(c));
+          ++read;
+          c = this->rdbuf()->snextc();
+        }
+        if (read < n && __is_end(c)) {
+          state = ios_base::eofbit;
+        }
+        this->width(0);
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (read == 0) {
+        state |= ios_base::failbit;
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return ok ? true : false;
+  }
+
+  // Extracts the characters of a string until a delimiter.
+  template <class String> void __get_line(String &text, CharT delimiter) {
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this, true);
+    if (ok) {
+      bool extracted = false;
+      try {
+        text.clear();
+        int_type c = this->rdbuf()->sgetc();
+        while (!__is_end(c) &&
+               !Traits::eq(Traits::to_char_type(c), delimiter)) {
+          text.push_back(Traits::to_char_type(c));
+          extracted = true;
+          c = this->rdbuf()->snextc();
+        }
+        if (__is_end(c)) {
+          state = ios_base::eofbit;
+        } else {
+          extracted = true;
+          this->rdbuf()->sbumpc();
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (!extracted) {
+        state |= ios_base::failbit;
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+  }
+
+protected:
+  basic_istream() : count_(0) { this->init(nullptr); }
+  basic_istream(const basic_istream &) = delete;
+  basic_istream &operator=(const basic_istream &) = delete;
+  basic_istream(basic_istream &&other)
+      : basic_ios<CharT, Traits>(), count_(other.count_) {
+    basic_ios<CharT, Traits>::move(other);
+    other.count_ = 0;
+  }
+  basic_istream &operator=(basic_istream &&other) {
+    swap(other);
+    return *this;
+  }
+  void swap(basic_istream &other) {
+    basic_ios<CharT, Traits>::swap(other);
+    std::swap(count_, other.count_);
+  }
+
+private:
+  // An unformatted input that reads nothing fails.
+  void __finish(ios_base::iostate state) {
+    if (count_ == 0) {
+      state |= ios_base::failbit;
+    }
+    if (state != ios_base::goodbit) {
+      this->setstate(state);
+    }
+  }
+  template <class T> basic_istream &__extract(T &value) {
+    sentry ok(*this, false);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        istreambuf_iterator<CharT, Traits> in(*this);
+        istreambuf_iterator<CharT, Traits> end;
+        use_facet<__num_get_type>(this->_M_getloc())
+            .get(in, end, *this, state, value);
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+  template <class T> basic_istream &__extract_signed(T &value) {
+    sentry ok(*this, false);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        long number = 0;
+        istreambuf_iterator<CharT, Traits> in(*this);
+        istreambuf_iterator<CharT, Traits> end;
+        use_facet<__num_get_type>(this->_M_getloc())
+            .get(in, end, *this, state, number);
+        if (number < numeric_limits<T>::min()) {
+          state |= ios_base::failbit;
+          value = numeric_limits<T>::min();
+        } else if (number > numeric_limits<T>::max()) {
+          state |= ios_base::failbit;
+          value = numeric_limits<T>::max();
+        } else {
+          value = static_cast<T>(number);
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+
+  streamsize count_;
+};
+
+// [istream.extractors].
+template <class C, class T>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in, C &c) {
+  typename basic_istream<C, T>::sentry ok(in, false);
+  if (ok) {
+    ios_base::iostate state = ios_base::goodbit;
+    try {
+      typename T::int_type read = in.rdbuf()->sbumpc();
+      if (T::eq_int_type(read, T::eof())) {
+        state = ios_base::eofbit | ios_base::failbit;
+      } else {
+        c = T::to_char_type(read);
+      }
+    } catch (...) {
+      in.__set_bad();
+    }
+    if (state != ios_base::goodbit) {
+      in.setstate(state);
+    }
+  }
+  return in;
+}
+template <class T>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in,
+                                   unsigned char &c) {
+  char read = static_cast<char>(c);
+  in >> read;
+  c = static_cast<unsigned char>(read);
+  return in;
+}
+template <class T>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in, signed char &c) {
+  char read = static_cast<char>(c);
+  in >> read;
+  c = static_cast<signed char>(read);
+  return in;
+}
+
+// Reads a word into an array of n characters.
+template <class C, class T, class Char>
+void __cpp2rust_get_word(basic_istream<C, T> &in, Char *chars, streamsize n) {
+  if (in.width() > 0 && in.width() < n) {
+    n = in.width();
+  }
+  streamsize i = 0;
+  in.__get_word(
+      n - 1, [] {},
+      [&](C c) {
+        chars[i] = static_cast<Char>(c);
+        ++i;
+      });
+  chars[i] = Char();
+}
+#if __cplusplus <= 201703L
+template <class C, class T>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in, C *chars) {
+  __cpp2rust_get_word(in, chars, numeric_limits<streamsize>::max());
+  return in;
+}
+template <class T>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in,
+                                   unsigned char *chars) {
+  __cpp2rust_get_word(in, chars, numeric_limits<streamsize>::max());
+  return in;
+}
+template <class T>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in,
+                                   signed char *chars) {
+  __cpp2rust_get_word(in, chars, numeric_limits<streamsize>::max());
+  return in;
+}
+#else
+template <class C, class T, size_t N>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in, C (&chars)[N]) {
+  __cpp2rust_get_word(in, &chars[0], static_cast<streamsize>(N));
+  return in;
+}
+template <class T, size_t N>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in,
+                                   unsigned char (&chars)[N]) {
+  __cpp2rust_get_word(in, &chars[0], static_cast<streamsize>(N));
+  return in;
+}
+template <class T, size_t N>
+basic_istream<char, T> &operator>>(basic_istream<char, T> &in,
+                                   signed char (&chars)[N]) {
+  __cpp2rust_get_word(in, &chars[0], static_cast<streamsize>(N));
+  return in;
+}
+#endif
+
+// [istream.manip].
+template <class C, class T> basic_istream<C, T> &ws(basic_istream<C, T> &in) {
+  typename basic_istream<C, T>::sentry ok(in, true);
+  if (ok) {
+    ios_base::iostate state = ios_base::goodbit;
+    try {
+      state = in.__skip_spaces();
+    } catch (...) {
+      in.__set_bad();
+    }
+    if (state != ios_base::goodbit) {
+      in.setstate(state);
+    }
+  }
+  return in;
+}
+
+// [istream.rvalue].
+template <class Stream, class T,
+          class = typename enable_if<__cpp2rust_is_stream<Stream>::value>::type,
+          class = decltype(std::declval<Stream &>() >> std::declval<T>())>
+Stream &&operator>>(Stream &&in, T &&value) {
+  in >> std::forward<T>(value);
+  return std::move(in);
+}
+
+// [istream::extractors] of the strings, which <string> only declares.
+#define __CPP2RUST_GET_STRING(C)                                               \
+  template <class T, class A>                                                  \
+  basic_istream<C, T> &operator>>(basic_istream<C, T> &in,                     \
+                                  basic_string<C, T, A> &text) {               \
+    streamsize n = in.width();                                                 \
+    in.__get_word(                                                             \
+        n > 0 ? n : numeric_limits<streamsize>::max(), [&] { text.clear(); },  \
+        [&](C c) { text.push_back(c); });                                      \
+    return in;                                                                 \
+  }                                                                            \
+  template <class T, class A>                                                  \
+  basic_istream<C, T> &getline(basic_istream<C, T> &in,                        \
+                               basic_string<C, T, A> &text, C delimiter) {     \
+    in.__get_line(text, delimiter);                                            \
+    return in;                                                                 \
+  }                                                                            \
+  template <class T, class A>                                                  \
+  basic_istream<C, T> &getline(basic_istream<C, T> &in,                        \
+                               basic_string<C, T, A> &text) {                  \
+    in.__get_line(text, in.widen('\n'));                                       \
+    return in;                                                                 \
+  }                                                                            \
+  template <class T, class A>                                                  \
+  basic_istream<C, T> &getline(basic_istream<C, T> &&in,                       \
+                               basic_string<C, T, A> &text, C delimiter) {     \
+    in.__get_line(text, delimiter);                                            \
+    return in;                                                                 \
+  }                                                                            \
+  template <class T, class A>                                                  \
+  basic_istream<C, T> &getline(basic_istream<C, T> &&in,                       \
+                               basic_string<C, T, A> &text) {                  \
+    in.__get_line(text, in.widen('\n'));                                       \
+    return in;                                                                 \
+  }
+__CPP2RUST_GET_STRING(char)
+__CPP2RUST_GET_STRING(wchar_t)
+#undef __CPP2RUST_GET_STRING
+
+// [iostreamclass].
+template <class CharT, class Traits>
+class basic_iostream : public basic_istream<CharT, Traits>,
+                       public basic_ostream<CharT, Traits> {
+public:
+  typedef CharT char_type;
+  typedef Traits traits_type;
+  typedef typename Traits::int_type int_type;
+  typedef typename Traits::pos_type pos_type;
+  typedef typename Traits::off_type off_type;
+
+  explicit basic_iostream(basic_streambuf<CharT, Traits> *buffer)
+      : basic_istream<CharT, Traits>(buffer),
+        basic_ostream<CharT, Traits>(buffer) {}
+  ~basic_iostream() override {}
+
+protected:
+  basic_iostream()
+      : basic_istream<CharT, Traits>(), basic_ostream<CharT, Traits>() {}
+  basic_iostream(const basic_iostream &) = delete;
+  basic_iostream &operator=(const basic_iostream &) = delete;
+  basic_iostream(basic_iostream &&other)
+      : basic_istream<CharT, Traits>(std::move(other)),
+        basic_ostream<CharT, Traits>(other) {}
+  basic_iostream &operator=(basic_iostream &&other) {
+    swap(other);
+    return *this;
+  }
+  void swap(basic_iostream &other) {
+    basic_istream<CharT, Traits>::swap(other);
+  }
+};
+} // namespace std
+
+#endif

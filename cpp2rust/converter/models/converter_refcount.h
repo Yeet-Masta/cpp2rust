@@ -131,8 +131,16 @@ public:
   bool VisitVarDecl(clang::VarDecl *decl) override;
   bool LazyStaticInit() const override { return false; }
   std::string ForceGlobalInit(const clang::VarDecl *decl) override;
+  std::string GetGlobalObject(const clang::VarDecl *decl) override;
+  std::string ConvertStaticStorage(const clang::VarDecl *decl) override;
 
   void ConvertGlobalVarDecl(clang::VarDecl *decl) override;
+
+  std::string StaticPlaceType(clang::QualType type) override;
+
+  void ConvertStaticInPlace(clang::VarDecl *decl) override;
+  void ConstructStaticInPlace(clang::QualType type,
+                              const clang::Expr *placement) override;
 
   bool ConvertVarDeclSkipInit(clang::VarDecl *decl) override;
 
@@ -464,6 +472,8 @@ private:
   std::string DestroyMember(const clang::FieldDecl *field) override;
 
   std::string DestroyObject() override;
+  std::string DestroyElement(std::string_view first,
+                             std::string_view index) const override;
 
   std::string ReadThrownPointer() override;
 

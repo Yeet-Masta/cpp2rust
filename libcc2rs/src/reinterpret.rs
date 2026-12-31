@@ -432,13 +432,35 @@ impl OriginalAlloc {
         }
     }
 
+    // Where bytes past the end of nested storage are: a row of an array is
+    // followed by the next one, which a copy of the whole array reaches from
+    // the first element.
+    fn beyond_row(&self, byte_offset: usize, len: usize) -> Option<(Self, usize)> {
+        let Storage::Nested(parent) = &self.storage else {
+            return None;
+        };
+        if byte_offset.checked_add(len)? <= self.total_byte_len() {
+            return None;
+        }
+        match self.ops.elem_storage(&**parent) {
+            Some(ElemStorage::In(alloc, start)) => Some((alloc, start.wrapping_add(byte_offset))),
+            _ => None,
+        }
+    }
+
     #[inline]
     pub(crate) fn read_bytes(&self, byte_offset: usize, buf: &mut [u8]) {
+        if let Some((array, offset)) = self.beyond_row(byte_offset, buf.len()) {
+            return array.read_bytes(offset, buf);
+        }
         self.with_storage(|storage| self.ops.read_bytes(storage, byte_offset, buf));
     }
 
     #[inline]
     pub(crate) fn write_bytes(&self, byte_offset: usize, data: &[u8]) {
+        if let Some((array, offset)) = self.beyond_row(byte_offset, data.len()) {
+            return array.write_bytes(offset, data);
+        }
         self.with_storage(|storage| self.ops.write_bytes(storage, byte_offset, data));
     }
 

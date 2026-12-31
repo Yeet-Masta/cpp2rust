@@ -744,7 +744,7 @@ impl Upcast<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic
 impl Downcast<std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___> for std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_ ) -> *mut std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___  { (derived_ptr!(__p, std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___, __base) as *mut std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ ) } }
 impl std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ { pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ >>, ) { let _a0 = (_a0.as_ptr() as *const std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_::constructor_10(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
-} pub unsafe fn constructor_11(this: *mut Self, __a0: ParameterObject<CxxInitializerList<(Vec<libc::c_char>, J)> >, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<(Vec<libc::c_char>, J)> ); { temporary!(__tmp_4: CxxInitializerList<(Vec<libc::c_char>, J)> = ZeroInitialization::zero_init());std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(temporary!(__tmp_4 = ( * __a0 ) .clone() )) ) } ;
+} pub unsafe fn constructor_11(this: *mut Self, __a0: ParameterObject<CxxInitializerList<(Vec<libc::c_char>, J)> >, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<(Vec<libc::c_char>, J)> ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___J___std___cpp2rust_key_of_map_std_basic_string_char___J___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(__a0) ) ;
 } }
 pub type J_K = u32;
 pub const J_K_N: J_K = 0;
@@ -857,27 +857,27 @@ unsafe fn main_0() -> i32 {
     object!(b, J::constructor_5(LvalueRef::bind(&a)));
     {
         {
-            let mut __tmp_5 = { J::k(LvalueRef::bind(&raw const b)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_5));
+            let mut __tmp_4 = { J::k(LvalueRef::bind(&raw const b)) };
+            (*libcc2rs::cout_unsafe()).put((__tmp_4));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
         }
     };
     object!(c, (J), |c| {
-        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: [ (Vec<libc::c_char>, J) ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: CxxInitializerList<(Vec<libc::c_char>, J)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ = ZeroInitialization::zero_init());
-        J::constructor_4(c, ParameterObject::bind(temporary!(__tmp_6, std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___::constructor_11(&raw mut __tmp_6, ParameterObject::bind(temporary!(__tmp_7 = CxxInitializerList::new(((temporary!(__tmp_8, { ( { temporary!(__tmp_9 = 1 ); pair_construct_16 ( &raw mut (*&raw mut __tmp_8)[0] , & std::mem::transmute(*b"a\0") , RvalueRef ::bind ( & mut __tmp_9 ) , ) } ) ;
-pair_construct_17 ( &raw mut (*&raw mut __tmp_8)[1] , & std::mem::transmute(*b"b\0") , & std::mem::transmute(*b"q\0") , ) ;
+        temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: [ (Vec<libc::c_char>, J) ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxInitializerList<(Vec<libc::c_char>, J)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___ = ZeroInitialization::zero_init());
+        J::constructor_4(c, ParameterObject::bind(temporary!(__tmp_5, std_map_std_basic_string_char___J__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___J___::constructor_11(&raw mut __tmp_5, ParameterObject::bind(temporary!(__tmp_6 = CxxInitializerList::new(((temporary!(__tmp_7, { ( { temporary!(__tmp_8 = 1 ); pair_construct_16 ( &raw mut (*&raw mut __tmp_7)[0] , & std::mem::transmute(*b"a\0") , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ;
+pair_construct_17 ( &raw mut (*&raw mut __tmp_7)[1] , & std::mem::transmute(*b"b\0") , & std::mem::transmute(*b"q\0") , ) ;
 } )  as *const (Vec<libc::c_char>, J) )), 2) )) ) )) )
     });
     object!(d, J::constructor_5(LvalueRef::bind(&c)));
     {
         {
-            let mut __tmp_10 = { J::k(LvalueRef::bind(&raw const d)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_10));
+            let mut __tmp_9 = { J::k(LvalueRef::bind(&raw const d)) };
+            (*libcc2rs::cout_unsafe()).put((__tmp_9));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -893,10 +893,10 @@ pub unsafe fn pair_construct_16(
     let second = (second.as_ptr() as *mut i32);
     {
         (&raw mut (*__return).0).write({
-            let mut __tmp_11 = { (*first).as_ptr() };
+            let mut __tmp_10 = { (*first).as_ptr() };
             std::slice::from_raw_parts(
-                (__tmp_11),
-                (0..).take_while(|&i| *(__tmp_11).add(i) != 0).count() + 1,
+                (__tmp_10),
+                (0..).take_while(|&i| *(__tmp_10).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -911,10 +911,10 @@ pub unsafe fn pair_construct_17(
 ) {
     {
         (&raw mut (*__return).0).write({
-            let mut __tmp_12 = { (*first).as_ptr() };
+            let mut __tmp_11 = { (*first).as_ptr() };
             std::slice::from_raw_parts(
-                (__tmp_12),
-                (0..).take_while(|&i| *(__tmp_12).add(i) != 0).count() + 1,
+                (__tmp_11),
+                (0..).take_while(|&i| *(__tmp_11).add(i) != 0).count() + 1,
             )
             .to_vec()
         });

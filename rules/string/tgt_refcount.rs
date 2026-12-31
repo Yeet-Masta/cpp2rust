@@ -354,10 +354,9 @@ fn f57(a0: &mut Vec<i8>, a1: Ptr<i8>) -> &mut Vec<i8> {
 }
 
 fn f58(a0: &mut Vec<i8>, a1: Ptr<i8>) -> &mut Vec<i8> {
-    // The characters may be in a0.
-    let mut __s = a1.to_c_bytes();
-    __s.push(0);
-    *a0 = __s;
+    // The characters may be in a0, which is borrowed only after they are read.
+    let __s = a1.to_c_bytes();
+    a0.replace_chars(0, usize::MAX, &__s);
     a0
 }
 

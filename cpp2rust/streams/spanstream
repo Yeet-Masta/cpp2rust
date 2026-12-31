@@ -1,0 +1,209 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [span.streams].
+#ifndef _GLIBCXX_SPANSTREAM
+#define _GLIBCXX_SPANSTREAM 1
+
+#include <bits/version.h>
+#include <concepts>
+#include <istream>
+#include <ostream>
+#include <ranges>
+#include <span>
+
+// Not a system header, even if one includes it.
+# 18 "spanstream"
+namespace std {
+template <class CharT, class Traits>
+class basic_spanbuf : public basic_streambuf<CharT, Traits> {
+public:
+  using char_type = CharT;
+  using int_type = typename Traits::int_type;
+  using pos_type = typename Traits::pos_type;
+  using off_type = typename Traits::off_type;
+  using traits_type = Traits;
+
+  basic_spanbuf() : basic_spanbuf(ios_base::in | ios_base::out) {}
+  explicit basic_spanbuf(ios_base::openmode mode)
+      : basic_spanbuf(std::span<CharT>(), mode) {}
+  explicit basic_spanbuf(std::span<CharT> chars,
+                         ios_base::openmode mode = ios_base::in | ios_base::out)
+      : mode_(mode) {
+    span(chars);
+  }
+  basic_spanbuf(const basic_spanbuf &) = delete;
+  basic_spanbuf(basic_spanbuf &&other)
+      : basic_streambuf<CharT, Traits>(other), mode_(other.mode_),
+        chars_(other.chars_) {}
+  basic_spanbuf &operator=(const basic_spanbuf &) = delete;
+  basic_spanbuf &operator=(basic_spanbuf &&other) {
+    basic_streambuf<CharT, Traits>::operator=(other);
+    mode_ = other.mode_;
+    chars_ = other.chars_;
+    return *this;
+  }
+  void swap(basic_spanbuf &other) {
+    basic_streambuf<CharT, Traits>::swap(other);
+    std::swap(mode_, other.mode_);
+    std::swap(chars_, other.chars_);
+  }
+
+  std::span<CharT> span() const noexcept {
+    if (__has(ios_base::out)) {
+      return std::span<CharT>(this->pbase(), this->pptr());
+    }
+    return chars_;
+  }
+  void span(std::span<CharT> chars) noexcept {
+    chars_ = chars;
+    CharT *begin = chars.data();
+    CharT *end = begin + chars.size();
+    if (__has(ios_base::out)) {
+      this->setp(begin, end);
+      if (__has(ios_base::ate)) {
+        this->pbump(static_cast<int>(chars.size()));
+      }
+    }
+    if (__has(ios_base::in)) {
+      this->setg(begin, begin, end);
+    }
+  }
+
+protected:
+  basic_streambuf<CharT, Traits> *setbuf(CharT *chars, streamsize n) override {
+    span(std::span<CharT>(chars, static_cast<size_t>(n)));
+    return this;
+  }
+  pos_type seekoff(off_type offset, ios_base::seekdir from,
+                   ios_base::openmode which = ios_base::in |
+                                              ios_base::out) override {
+    bool reads = (which & ios_base::in) != ios_base::openmode(0);
+    bool writes = (which & ios_base::out) != ios_base::openmode(0);
+    off_type size = static_cast<off_type>(chars_.size());
+    off_type base = 0;
+    if (from == ios_base::end) {
+      base = __has(ios_base::out) && !__has(ios_base::in)
+                 ? this->pptr() - this->pbase()
+                 : size;
+    } else if (from == ios_base::cur) {
+      if (reads == writes) {
+        return pos_type(off_type(-1));
+      }
+      base =
+          reads ? this->gptr() - this->eback() : this->pptr() - this->pbase();
+    }
+    off_type target = base + offset;
+    if (target < 0 || target > size || (!reads && !writes) ||
+        (target != 0 && ((reads && this->gptr() == nullptr) ||
+                         (writes && this->pptr() == nullptr)))) {
+      return pos_type(off_type(-1));
+    }
+    if (reads) {
+      this->setg(this->eback(), this->eback() + target, this->egptr());
+    }
+    if (writes) {
+      this->setp(this->pbase(), this->epptr());
+      this->pbump(static_cast<int>(target));
+    }
+    return pos_type(target);
+  }
+  pos_type seekpos(pos_type position,
+                   ios_base::openmode which = ios_base::in |
+                                              ios_base::out) override {
+    return seekoff(off_type(position), ios_base::beg, which);
+  }
+
+private:
+  bool __has(ios_base::openmode mode) const {
+    return (mode_ & mode) != ios_base::openmode(0);
+  }
+
+  ios_base::openmode mode_;
+  std::span<CharT> chars_;
+};
+template <class C, class T>
+void swap(basic_spanbuf<C, T> &a, basic_spanbuf<C, T> &b) {
+  a.swap(b);
+}
+
+#define __CPP2RUST_SPAN_STREAM(Name, Base, Default, ...)                       \
+  template <class CharT, class Traits>                                         \
+  class Name : public Base<CharT, Traits> {                                    \
+  public:                                                                      \
+    using char_type = CharT;                                                   \
+    using int_type = typename Traits::int_type;                                \
+    using pos_type = typename Traits::pos_type;                                \
+    using off_type = typename Traits::off_type;                                \
+    using traits_type = Traits;                                                \
+                                                                               \
+    explicit Name(std::span<CharT> chars, ios_base::openmode mode = Default)   \
+        : Base<CharT, Traits>(nullptr), buffer_(chars, mode | (Default)) {     \
+      this->init(&buffer_);                                                    \
+    }                                                                          \
+    Name(const Name &) = delete;                                               \
+    Name(Name &&other)                                                         \
+        : Base<CharT, Traits>(std::move(other)),                               \
+          buffer_(std::move(other.buffer_)) {                                  \
+      this->set_rdbuf(&buffer_);                                               \
+    }                                                                          \
+    Name &operator=(const Name &) = delete;                                    \
+    Name &operator=(Name &&other) {                                            \
+      Base<CharT, Traits>::operator=(std::move(other));                        \
+      buffer_ = std::move(other.buffer_);                                      \
+      return *this;                                                            \
+    }                                                                          \
+    ~Name() override {}                                                        \
+    void swap(Name &other) {                                                   \
+      Base<CharT, Traits>::swap(other);                                        \
+      buffer_.swap(other.buffer_);                                             \
+    }                                                                          \
+    basic_spanbuf<CharT, Traits> *rdbuf() const noexcept {                     \
+      return const_cast<basic_spanbuf<CharT, Traits> *>(&buffer_);             \
+    }                                                                          \
+    __VA_ARGS__                                                                \
+                                                                               \
+  private:                                                                     \
+    basic_spanbuf<CharT, Traits> buffer_;                                      \
+  };                                                                           \
+  template <class C, class T> void swap(Name<C, T> &a, Name<C, T> &b) {        \
+    a.swap(b);                                                                 \
+  }
+#define __CPP2RUST_SPAN_MEMBERS                                                \
+  std::span<CharT> span() const noexcept { return buffer_.span(); }            \
+  void span(std::span<CharT> chars) noexcept { buffer_.span(chars); }
+
+// The characters that a range that isn't one of CharT has are only read.
+__CPP2RUST_SPAN_STREAM(
+    basic_ispanstream, basic_istream, ios_base::in,
+    template <class Range>
+      requires(ranges::borrowed_range<Range> &&
+               !convertible_to<Range, std::span<CharT>> &&
+               convertible_to<Range, std::span<const CharT>>)
+    explicit basic_ispanstream(Range &&range)
+    : basic_ispanstream(__get_chars(range)) {}
+
+    std::span<const CharT> span() const noexcept { return buffer_.span(); }
+    void span(std::span<CharT> chars) noexcept { buffer_.span(chars); }
+    template <class Range>
+      requires(ranges::borrowed_range<Range> &&
+               !convertible_to<Range, std::span<CharT>> &&
+               convertible_to<Range, std::span<const CharT>>)
+    void span(Range &&range) noexcept {
+      buffer_.span(__get_chars(range));
+    }
+
+  private:
+    static std::span<CharT> __get_chars(std::span<const CharT> chars) {
+      return std::span<CharT>(const_cast<CharT *>(chars.data()), chars.size());
+    })
+__CPP2RUST_SPAN_STREAM(basic_ospanstream, basic_ostream, ios_base::out,
+                       __CPP2RUST_SPAN_MEMBERS)
+__CPP2RUST_SPAN_STREAM(basic_spanstream, basic_iostream,
+                       ios_base::in | ios_base::out, __CPP2RUST_SPAN_MEMBERS)
+#undef __CPP2RUST_SPAN_MEMBERS
+#undef __CPP2RUST_SPAN_STREAM
+} // namespace std
+
+#endif

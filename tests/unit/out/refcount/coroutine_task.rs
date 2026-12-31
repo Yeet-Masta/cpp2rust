@@ -698,11 +698,10 @@ impl Log {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
             }
         });
-        field!(o, s).with_mut(|__b0| {
-            let mut __s = (Ptr::<i8>::from_string_literal(b"moved")).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        });
+        {
+            let __s = (Ptr::<i8>::from_string_literal(b"moved")).to_c_bytes();
+            field!(o, s).with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+        };
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Log>>) {
         let o = o.const_cast();

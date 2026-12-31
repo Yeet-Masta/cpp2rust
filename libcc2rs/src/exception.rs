@@ -407,6 +407,53 @@ impl<F: FnMut()> Drop for UnwindGuard<F> {
     }
 }
 
+// Destroys the elements of an array that are constructed, from the last to the
+// first, if the construction of another one throws.
+pub struct ElementsGuard<F: FnMut(usize)> {
+    destroy: F,
+    constructed: usize,
+    uncaught: usize,
+}
+
+impl<F: FnMut(usize)> ElementsGuard<F> {
+    pub fn new(destroy: F) -> Self {
+        ElementsGuard {
+            destroy,
+            constructed: 0,
+            uncaught: UNCAUGHT.get(),
+        }
+    }
+
+    pub fn constructed(&mut self) {
+        self.constructed += 1;
+    }
+}
+
+impl<F: FnMut(usize)> Drop for ElementsGuard<F> {
+    fn drop(&mut self) {
+        if UNCAUGHT.get() > self.uncaught {
+            for index in (0..self.constructed).rev() {
+                (self.destroy)(index);
+            }
+        }
+    }
+}
+
+// Destroys a member at the end of the destructor of its class, which may throw.
+pub struct ScopeGuard<F: FnMut()>(F);
+
+impl<F: FnMut()> ScopeGuard<F> {
+    pub fn new(destroy: F) -> Self {
+        ScopeGuard(destroy)
+    }
+}
+
+impl<F: FnMut()> Drop for ScopeGuard<F> {
+    fn drop(&mut self) {
+        (self.0)();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -453,6 +500,19 @@ mod tests {
     #[should_panic(expected = "ub")]
     fn does_not_catch_undefined_behavior() {
         let _ = catch::<()>(&["..."], || panic!("ub"));
+    }
+
+    #[test]
+    fn elements_are_destroyed_from_the_last() {
+        let destroyed = std::cell::RefCell::new(Vec::new());
+        let thrown = caught_int(|| {
+            let mut elements = ElementsGuard::new(|i| destroyed.borrow_mut().push(i));
+            elements.constructed();
+            elements.constructed();
+            throw_int(3)
+        });
+        assert_eq!(thrown, Some(3));
+        assert_eq!(*destroyed.borrow(), [1, 0]);
     }
 
     #[test]

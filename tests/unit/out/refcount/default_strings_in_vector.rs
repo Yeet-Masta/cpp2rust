@@ -402,11 +402,10 @@ fn main_0() -> i32 {
         ((3_usize),)
     ));
     match ((v).element((1_usize)),) {
-        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
-            let mut __s = (Ptr::<i8>::from_string_literal(b"k")).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        }),
+        (__tmp_0,) => {
+            let __s = (Ptr::<i8>::from_string_literal(b"k")).to_c_bytes();
+            __tmp_0.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+        }
     };
     CxxVector::resize((&mut v), (5_usize));
     {
@@ -542,11 +541,10 @@ pub fn f0_3() -> i32 {
     ));
     CxxVector::resize((&mut s), (3_usize));
     match (field_ref!((s).element((2_usize)), a).as_pointer(),) {
-        (__tmp_10,) => __tmp_10.with_mut(|__b0| {
-            let mut __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        }),
+        (__tmp_10,) => {
+            let __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
+            __tmp_10.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+        }
     };
     object!(mut t, (CxxVector<S1>), |t| CxxVector::construct(
         (t),

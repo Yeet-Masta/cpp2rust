@@ -320,10 +320,43 @@ pub fn expand_memberwise(input: TokenStream, is_unsafe: bool) -> TokenStream {
     quote!(#(#impls)*).into()
 }
 
+// The assignments of a union copy its bytes.
+fn impl_union_assign(input: &DeriveInput, op: &str) -> TokenStream2 {
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let (tr, src_ty) = if op == "move" {
+        (
+            quote!(::libcc2rs::MoveAssignableUnsafe),
+            quote!(::libcc2rs::RvalueRefUnsafe<Self>),
+        )
+    } else {
+        (
+            quote!(::libcc2rs::CopyAssignableUnsafe),
+            quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>),
+        )
+    };
+    let method = format_ident!("{}_assign", op);
+    quote! {
+        impl #impl_generics #tr for #name #ty_generics #where_clause {
+            unsafe fn #method(
+                this: ::libcc2rs::LvalueRefUnsafe<Self>,
+                src: #src_ty,
+            ) -> ::libcc2rs::LvalueRefUnsafe<Self> {
+                unsafe { ::std::ptr::copy(src.as_ptr() as *const Self, this.as_ptr(), 1) };
+                this
+            }
+        }
+    }
+}
+
 fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStream2 {
-    let syn::Data::Struct(data) = &input.data else {
-        return syn::Error::new_spanned(input, "memberwise derives need a struct")
-            .to_compile_error();
+    let data = match &input.data {
+        syn::Data::Struct(data) => data,
+        syn::Data::Union(_) if is_unsafe => return impl_union_assign(input, op),
+        _ => {
+            return syn::Error::new_spanned(input, "memberwise derives need a struct")
+                .to_compile_error();
+        }
     };
     let members: Vec<_> = data
         .fields

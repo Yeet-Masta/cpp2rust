@@ -2440,6 +2440,12 @@ impl std_generator_int__promise_type {
                 field_ptr!(__return.clone(), generator),
                 RvalueRef::bind((g.with(|__s| __s.range.clone())).clone()),
             );
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __field = field_ptr!(__return.clone(), generator);
+                move || {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__field.offset(0)));
+                }
+            });
         };
         return;
     }
@@ -3431,6 +3437,12 @@ impl std_generator_const_int_ref__promise_type {
                 field_ptr!(__return.clone(), generator),
                 RvalueRef::bind((g.with(|__s| __s.range.clone())).clone()),
             );
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __field = field_ptr!(__return.clone(), generator);
+                move || {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__field.offset(0)));
+                }
+            });
         };
         return;
     }
@@ -3463,6 +3475,12 @@ impl std_generator_const_int_ref__promise_type {
                         )
                     );
                     std_generator_const_int_ref__promise_type::elements_8_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( field_ptr!(__return.clone(), generator) , ParameterObject::bind(__tmp_16.as_pointer()) , ParameterObject::bind(__tmp_17.as_pointer()) , )
+                });
+                let _unwind = ::libcc2rs::UnwindGuard::new({
+                    let __field = field_ptr!(__return.clone(), generator);
+                    move || {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__field.offset(0)));
+                    }
                 });
             }
         };

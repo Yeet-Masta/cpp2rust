@@ -348,15 +348,15 @@ thread_local!(
     static copies__6: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__9: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__8: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__12: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__9: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__17: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -509,7 +509,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
             return;
         }
         ({
-            cpp2rust_reinit_expected_10(
+            cpp2rust_reinit_expected_20(
                 LvalueRef::bind(field_ptr!(this, value_)),
                 LvalueRef::bind(field_ptr!(this, error_)),
                 LvalueRef::bind((value).clone()),
@@ -524,7 +524,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
             return;
         }
         ({
-            cpp2rust_reinit_expected_11(
+            cpp2rust_reinit_expected_21(
                 LvalueRef::bind(field_ptr!(this, value_)),
                 LvalueRef::bind(field_ptr!(this, error_)),
                 RvalueRef::bind((value).clone()),
@@ -545,7 +545,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
             return;
         }
         ({
-            cpp2rust_reinit_expected_12(
+            cpp2rust_reinit_expected_22(
                 LvalueRef::bind(field_ptr!(this, error_)),
                 LvalueRef::bind(field_ptr!(this, value_)),
                 LvalueRef::bind((error).clone()),
@@ -558,16 +558,14 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         if !((this.with(|__s| __s.error_.clone())).is_null()) {
             {
                 let mut __tmp_2 = { (error.read()) };
-                this.with(|__s| __s.error_.clone()).with_mut(|__b0| {
-                    let mut __s = (__tmp_2).to_c_bytes();
-                    __s.push(0);
-                    (*__b0) = __s;
-                })
+                let __s = (__tmp_2).to_c_bytes();
+                this.with(|__s| __s.error_.clone())
+                    .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
             };
             return;
         }
         ({
-            cpp2rust_reinit_expected_13(
+            cpp2rust_reinit_expected_23(
                 LvalueRef::bind(field_ptr!(this, error_)),
                 LvalueRef::bind(field_ptr!(this, value_)),
                 RvalueRef::bind((error).clone()),
@@ -678,18 +676,18 @@ impl std_expected_double__ParseError_ {
     }
 }
 thread_local!(
-    static copies__14: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__24: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__15: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__27: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__16: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__30: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__17: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__35: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -769,7 +767,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return.clone(),
-            unexpect_18.with(|rc| *rc.borrow()),
+            unexpect_38.with(|rc| *rc.borrow()),
             RvalueRef::bind(this.with(|__s| __s.error_.clone())),
         );
         return;
@@ -820,7 +818,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return.clone(),
-            unexpect_18.with(|rc| *rc.borrow()),
+            unexpect_38.with(|rc| *rc.borrow()),
             RvalueRef::bind(this.with(|__s| __s.error_.clone())),
         );
         return;
@@ -885,18 +883,18 @@ impl std_expected_double__std_basic_string_char__std_char_traits_char___std_allo
     }
 }
 thread_local!(
-    static copies__19: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__39: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__20: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__40: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__21: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__41: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__22: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__42: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -959,18 +957,18 @@ impl std_expected_double__int_ {
     }
 }
 thread_local!(
-    static copies__23: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__43: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__24: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__45: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__25: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__47: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__26: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__50: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1046,18 +1044,18 @@ impl std_expected_std_unique_ptr_int__std_default_delete_int____int_ {
     }
 }
 thread_local!(
-    static copies__27: Value<bool> = Rc::new(RefCell::new((false) && (true)));
+    static copies__52: Value<bool> = Rc::new(RefCell::new((false) && (true)));
 );
 thread_local!(
-    static moves__28: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__54: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__29: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__56: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__30: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__59: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1210,10 +1208,10 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
     }
 }
 thread_local!(
-    static copy_assigns__31: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copy_assigns__61: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static move_assigns__32: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static move_assigns__62: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1286,7 +1284,7 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
             ({ __invoke_4(__return.clone(), RvalueRef::bind((f).clone())) });
             return;
         }
-        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return.clone(), unexpect_18 .with(|rc| *rc.borrow()) , LvalueRef::bind(this .with(|__s| __s . error_ .clone()) )) ;
+        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return.clone(), unexpect_38 .with(|rc| *rc.borrow()) , LvalueRef::bind(this .with(|__s| __s . error_ .clone()) )) ;
         return;
     }
     fn assign_error_49_const_char_ptr(this: LvalueRef<Self>, error: RvalueRef<Ptr<i8>>) {
@@ -1295,11 +1293,9 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
         if !((this.with(|__s| __s.error_.clone())).is_null()) {
             {
                 let mut __tmp_4 = { (error.read()) };
-                this.with(|__s| __s.error_.clone()).with_mut(|__b0| {
-                    let mut __s = (__tmp_4).to_c_bytes();
-                    __s.push(0);
-                    (*__b0) = __s;
-                })
+                let __s = (__tmp_4).to_c_bytes();
+                this.with(|__s| __s.error_.clone())
+                    .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
             };
         } else {
             field!(this, error_).write(Ptr::alloc({
@@ -1350,18 +1346,18 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
     }
 }
 thread_local!(
-    static copies__33: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__63: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__34: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__64: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__35: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__65: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__36: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__66: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1392,7 +1388,7 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
             std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_2(__return.clone(), <std_cpp2rust_invoke_value_t >::default() , RvalueRef::bind((f ).clone() ), RvalueRef::bind(this .with(|__s| __s . value_ .clone()) )) ;
             return;
         }
-        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return.clone(), unexpect_18 .with(|rc| *rc.borrow()) , RvalueRef::bind(this .with(|__s| __s . error_ .clone()) )) ;
+        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return.clone(), unexpect_38 .with(|rc| *rc.borrow()) , RvalueRef::bind(this .with(|__s| __s . error_ .clone()) )) ;
         return;
     }
 }
@@ -1443,18 +1439,18 @@ impl std_expected_long__std_basic_string_char__std_char_traits_char___std_alloca
     }
 }
 thread_local!(
-    static copies__37: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__67: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__38: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__69: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__39: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__71: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__40: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__74: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1514,18 +1510,18 @@ impl std_expected_int__const_char_ptr_ {
     }
 }
 thread_local!(
-    static copies__41: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__76: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__42: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__78: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__43: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__80: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__44: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__83: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1570,10 +1566,10 @@ impl std_expected_void__int_ {
     }
 }
 thread_local!(
-    static copy_assigns__45: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copy_assigns__85: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static move_assigns__46: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static move_assigns__86: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1645,18 +1641,18 @@ impl std_expected_std_vector_int__std_allocator_int____int_ {
     }
 }
 thread_local!(
-    static copies__47: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__87: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__48: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__89: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__49: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__91: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__50: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__94: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -1717,18 +1713,18 @@ impl std_expected_bool__int_ {
     }
 }
 thread_local!(
-    static copies__51: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__96: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__52: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__98: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__53: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__100: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__54: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__103: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -2326,7 +2322,7 @@ impl std_bad_expected_access_int_ {
 #[byte_size(1)]
 pub struct std_unexpect_t {}
 thread_local!(
-    pub static unexpect_18: Value<std_unexpect_t> =
+    pub static unexpect_38: Value<std_unexpect_t> =
         Rc::new(RefCell::new(<std_unexpect_t>::default()));
 );
 impl std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
@@ -2341,7 +2337,7 @@ impl std_unexpected_ParseError_ {}
 #[byte_size(1)]
 pub struct std_cpp2rust_expected_unusable {}
 impl std_cpp2rust_expected_unusable {}
-pub fn cpp2rust_reinit_expected_10(
+pub fn cpp2rust_reinit_expected_20(
     to: LvalueRef<Ptr<Noisy>>,
     from: LvalueRef<Ptr<Vec<i8>>>,
     arg: LvalueRef<Noisy>,
@@ -2369,7 +2365,7 @@ pub fn cpp2rust_reinit_expected_10(
         }
     }
 }
-pub fn cpp2rust_reinit_expected_12(
+pub fn cpp2rust_reinit_expected_22(
     to: LvalueRef<Ptr<Vec<i8>>>,
     from: LvalueRef<Ptr<Noisy>>,
     arg: LvalueRef<Vec<i8>>,
@@ -2393,7 +2389,7 @@ pub fn cpp2rust_reinit_expected_12(
         }
     }
 }
-pub fn cpp2rust_reinit_expected_13(
+pub fn cpp2rust_reinit_expected_23(
     to: LvalueRef<Ptr<Vec<i8>>>,
     from: LvalueRef<Ptr<Noisy>>,
     arg: RvalueRef<Ptr<i8>>,
@@ -2421,7 +2417,7 @@ pub fn cpp2rust_reinit_expected_13(
         }
     }
 }
-pub fn cpp2rust_reinit_expected_11(
+pub fn cpp2rust_reinit_expected_21(
     to: LvalueRef<Ptr<Noisy>>,
     from: LvalueRef<Ptr<Vec<i8>>>,
     arg: RvalueRef<Noisy>,
@@ -2479,7 +2475,7 @@ impl std_expected_int__const_char_ptr_ {}
 impl std_expected_void__int_ {}
 impl std_expected_std_vector_int__std_allocator_int____int_ {}
 impl std_expected_bool__int_ {}
-pub fn operator_eq_55(
+pub fn operator_eq_105(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2516,7 +2512,7 @@ pub fn operator_eq_55(
         (&(*(( { std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast().upgrade().deref()) ) == (&(*(( { std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind((b ).clone()) , ) } ) ).const_cast().upgrade().deref()) )
     };
 }
-pub fn operator_eq_56(
+pub fn operator_eq_106(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2532,7 +2528,7 @@ pub fn operator_eq_56(
         ((( { std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_28 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast().read())
     } == { (b.read()) });
 }
-pub fn operator_eq_57(
+pub fn operator_eq_107(
     a: LvalueRef<
         Const<
             std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2546,7 +2542,7 @@ pub fn operator_eq_57(
     let b = b.const_cast();
     return ( ! ( ( { std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) && ( (&(*(( { std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_27 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast().upgrade().deref()) ) == (&(*(( { std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::error_8 ( LvalueRef::bind((b ).clone()) , ) } ) ).const_cast().upgrade().deref()) ) ) ;
 }
-pub fn operator_eq_58(
+pub fn operator_eq_108(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2560,7 +2556,7 @@ pub fn operator_eq_58(
     let b = b.const_cast();
     return ( ! ( ( { std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) ) && ( (&(*(( { std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast().upgrade().deref()) ) == (&(*(( { std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::error_8 ( LvalueRef::bind((b ).clone()) , ) } ) ).const_cast().upgrade().deref()) ) ) ;
 }
-pub fn swap_59(
+pub fn swap_109(
     a: LvalueRef<
         std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     >,
@@ -3211,7 +3207,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn operator_eq_60(
+pub fn operator_eq_110(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -3220,7 +3216,7 @@ pub fn operator_eq_60(
         std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn make_unique_61(
+pub fn make_unique_111(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -3350,7 +3346,7 @@ impl Destructible for Noisy {
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, n)));
     }
 }
-pub fn make_62(
+pub fn make_112(
     __return: Ptr<
         std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     >,
@@ -3412,12 +3408,12 @@ impl ParseError {
         });
     }
 }
-pub fn number_63(__return: Ptr<std_expected_double__ParseError_>, s: LvalueRef<Const<Vec<i8>>>) {
+pub fn number_113(__return: Ptr<std_expected_double__ParseError_>, s: LvalueRef<Const<Vec<i8>>>) {
     let s = s.const_cast();
     match ::libcc2rs::catch::<()>(&["St16invalid_argument"], || {
         let n: Value<usize> = Rc::new(RefCell::new(0_usize));
         let d: Value<f64> = Rc::new(RefCell::new(
-            ({ stod_64(LvalueRef::bind((s).clone()), (n.as_pointer())) }),
+            ({ stod_114(LvalueRef::bind((s).clone()), (n.as_pointer())) }),
         ));
         if ({ (*n.borrow()) } != { ((*s.upgrade().deref()).len() - 1) }) {
             {
@@ -3487,7 +3483,7 @@ pub fn number_63(__return: Ptr<std_expected_double__ParseError_>, s: LvalueRef<C
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn divide_65(__return: Ptr<std_expected_double__ParseError_>, mut a: f64, mut b: f64) {
+pub fn divide_115(__return: Ptr<std_expected_double__ParseError_>, mut a: f64, mut b: f64) {
     if (b == 0_f64) {
         {
             temporary!(__tmp_13: Value<ParseError > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3530,8 +3526,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        object!(a, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |a| ( { make_62 ( a.clone() , 1 , ) } ) );
-        object!(b, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |b| ( { make_62 ( b.clone() , - 1_i32 , ) } ) );
+        object!(a, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |a| ( { make_112 ( a.clone() , 1 , ) } ) );
+        object!(b, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |b| ( { make_112 ( b.clone() , - 1_i32 , ) } ) );
         {
             match ({
                 {
@@ -3554,7 +3550,7 @@ fn main_0() -> i32 {
             }
         };
         ({
-            swap_59(
+            swap_109(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
@@ -3735,7 +3731,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut s: Ptr<i8> = ((*__begin1.borrow()).read());
-            object!(r, (std_expected_double__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |r| { temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_32: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_34: Value<FnPtr<fn(Ptr< std_expected_double__ParseError_ > ,f64 ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_31: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_35: Value<FnPtr<fn(f64 ,) -> f64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_30: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_36: Value<FnPtr<fn(Ptr< Vec<i8> > ,ParameterObject<ParseError >,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { let __object = temporary!(__tmp_30, ( { let __object = temporary!(__tmp_31, ( { let __object = temporary!(__tmp_32, ( { temporary!(__tmp_33 = Rc::new(RefCell::new({let mut __bytes = (s ).to_c_bytes(); __bytes.push(0); __bytes} ))); number_63 ( __tmp_32.as_pointer() , LvalueRef ::bind ( __tmp_33.as_pointer() ) , ) } ) ); temporary!(__tmp_34 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< std_expected_double__ParseError_ > ,f64 ,)>::new ( | __return: Ptr< std_expected_double__ParseError_ > , mut d : f64 , | { { ( { divide_65 ( __return.clone() , 3_f64 , d , ) } ) ;
+            object!(r, (std_expected_double__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |r| { temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_32: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_34: Value<FnPtr<fn(Ptr< std_expected_double__ParseError_ > ,f64 ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_31: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_35: Value<FnPtr<fn(f64 ,) -> f64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_30: Value<std_expected_double__ParseError_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_36: Value<FnPtr<fn(Ptr< Vec<i8> > ,ParameterObject<ParseError >,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { let __object = temporary!(__tmp_30, ( { let __object = temporary!(__tmp_31, ( { let __object = temporary!(__tmp_32, ( { temporary!(__tmp_33 = Rc::new(RefCell::new({let mut __bytes = (s ).to_c_bytes(); __bytes.push(0); __bytes} ))); number_113 ( __tmp_32.as_pointer() , LvalueRef ::bind ( __tmp_33.as_pointer() ) , ) } ) ); temporary!(__tmp_34 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< std_expected_double__ParseError_ > ,f64 ,)>::new ( | __return: Ptr< std_expected_double__ParseError_ > , mut d : f64 , | { { ( { divide_115 ( __return.clone() , 3_f64 , d , ) } ) ;
 return ;
 ;
 } } ) ))); std_expected_double__ParseError_::and_then_54_class__lambda_at_expected_values_cpp_67_28_ ( RvalueRef::bind(__object) , __tmp_31.as_pointer() , RvalueRef ::bind ( __tmp_34.as_pointer() ) , ) } ) ); temporary!(__tmp_35 = Rc::new(RefCell::new(FnPtr::<fn(f64 ,) -> f64 >::new ( | mut d : f64 , | -> f64 { { return ( d + 1_f64 ) ;
@@ -3786,7 +3782,7 @@ return ;
                             __bytes
                         }))
                     );
-                    number_63(
+                    number_113(
                         __tmp_39.as_pointer(),
                         LvalueRef::bind(__tmp_40.as_pointer()),
                     )
@@ -3848,7 +3844,7 @@ return ;
                     __tmp_44,
                     ({
                         temporary!(__tmp_45 = Rc::new(RefCell::new(4)));
-                        make_unique_61(
+                        make_unique_111(
                             __tmp_44.as_pointer(),
                             RvalueRef::bind(__tmp_45.as_pointer()),
                         )
@@ -3880,7 +3876,7 @@ return ;
             },
             {
                 ({
-                    operator_eq_60 ( LvalueRef ::bind ( (( { std_expected_std_unique_ptr_int__std_default_delete_int____int_::value_35 ( LvalueRef::bind(p .as_pointer() ) , ) } ) ).as_pointer() ) , Ptr::<()>::null().to_any() , )
+                    operator_eq_110 ( LvalueRef ::bind ( (( { std_expected_std_unique_ptr_int__std_default_delete_int____int_::value_35 ( LvalueRef::bind(p .as_pointer() ) , ) } ) ).as_pointer() ) , Ptr::<()>::null().to_any() , )
                 })
             },
         ) {
@@ -3967,7 +3963,7 @@ return ;
             {
                 ({
                     temporary!(__tmp_56, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(__tmp_56.as_pointer(), RvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"oops" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))) )) );
-                    operator_eq_57(
+                    operator_eq_107(
                         LvalueRef::bind(v.as_pointer()),
                         LvalueRef::bind(__tmp_56.as_pointer()),
                     )
@@ -4066,7 +4062,7 @@ return ;
         (std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |widened2| {
             temporary!(__tmp_66: Value<std_expected_int__const_char_ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2.clone(), RvalueRef::bind(temporary!(__tmp_66, std_expected_int__const_char_ptr_::constructor_12_2(__tmp_66.as_pointer(), unexpect_18 .with(|rc| *rc.borrow()) , Ptr::<i8 >::from_string_literal(b"e" ) ) ) ))
+            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2.clone(), RvalueRef::bind(temporary!(__tmp_66, std_expected_int__const_char_ptr_::constructor_12_2(__tmp_66.as_pointer(), unexpect_38 .with(|rc| *rc.borrow()) , Ptr::<i8 >::from_string_literal(b"e" ) ) ) ))
         }
     );
     {
@@ -4082,7 +4078,7 @@ return ;
                             let mut __tmp_70 = {
                                 ({
                                     temporary!(__tmp_71 = Rc::new(RefCell::new(5_i64)));
-                                    operator_eq_56(
+                                    operator_eq_106(
                                         LvalueRef::bind(widened.as_pointer()),
                                         LvalueRef::bind(__tmp_71.as_pointer()),
                                     )
@@ -4093,7 +4089,7 @@ return ;
                         },
                         {
                             ({
-                                operator_eq_55(
+                                operator_eq_105(
                                     LvalueRef::bind(widened.as_pointer()),
                                     LvalueRef::bind(widened2.as_pointer()),
                                 )
@@ -4108,7 +4104,7 @@ return ;
                     {
                         ({
                             temporary!(__tmp_74, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(__tmp_74.as_pointer(), RvalueRef::bind(temporary!(__tmp_75 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"e" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))) )) );
-                            operator_eq_58(
+                            operator_eq_108(
                                 LvalueRef::bind(widened2.as_pointer()),
                                 LvalueRef::bind(__tmp_74.as_pointer()),
                             )
@@ -4123,7 +4119,7 @@ return ;
                 {
                     (!({
                         temporary!(__tmp_77 = Rc::new(RefCell::new(6_i64)));
-                        operator_eq_56(
+                        operator_eq_106(
                             LvalueRef::bind(widened.as_pointer()),
                             LvalueRef::bind(__tmp_77.as_pointer()),
                         )
@@ -4156,7 +4152,7 @@ return ;
                                 __bytes
                             }))
                         );
-                        number_63(
+                        number_113(
                             __tmp_78.as_pointer(),
                             LvalueRef::bind(__tmp_79.as_pointer()),
                         )
@@ -4230,7 +4226,7 @@ return ;
                     __tmp_82,
                     std_expected_void__int_::constructor_10_1(
                         __tmp_82.as_pointer(),
-                        unexpect_18.with(|rc| *rc.borrow()),
+                        unexpect_38.with(|rc| *rc.borrow()),
                         RvalueRef::bind(temporary!(__tmp_83 = Rc::new(RefCell::new(3))))
                     )
                 )))
@@ -4355,7 +4351,7 @@ return ;
     };
     0
 }
-pub fn throwing___throw_invalid_argument_66(mut what: Ptr<i8>) {
+pub fn throwing___throw_invalid_argument_116(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_invalid_argument as ZeroInitialization>::zero_init());
@@ -4374,7 +4370,7 @@ pub fn throwing___throw_invalid_argument_66(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_out_of_range_67(mut what: Ptr<i8>) {
+pub fn throwing___throw_out_of_range_117(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -4393,7 +4389,7 @@ pub fn throwing___throw_out_of_range_67(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn stod_64(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
+pub fn stod_114(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = (string.decay());
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -4401,10 +4397,10 @@ pub fn stod_64(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     libcc2rs::cpp2rust_errno().write(0);
     let mut value: f64 = libcc2rs::c_strtod(((begin).clone()), (after.as_pointer()));
     if ({ (*after.borrow()).clone() } == { (begin).clone() }) {
-        ({ throwing___throw_invalid_argument_66(Ptr::<i8>::from_string_literal(b"stod")) });
+        ({ throwing___throw_invalid_argument_116(Ptr::<i8>::from_string_literal(b"stod")) });
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) {
-        ({ throwing___throw_out_of_range_67(Ptr::<i8>::from_string_literal(b"stod")) });
+        ({ throwing___throw_out_of_range_117(Ptr::<i8>::from_string_literal(b"stod")) });
     }
     libcc2rs::cpp2rust_errno().write(saved);
     if !((end).is_null()) {
@@ -4578,48 +4574,48 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies__6.with(|_| ());
-    let _ = moves__7.with(|_| ());
-    let _ = copy_assigns__8.with(|_| ());
-    let _ = move_assigns__9.with(|_| ());
-    let _ = copies__14.with(|_| ());
-    let _ = moves__15.with(|_| ());
-    let _ = copy_assigns__16.with(|_| ());
+    let _ = moves__9.with(|_| ());
+    let _ = copy_assigns__12.with(|_| ());
     let _ = move_assigns__17.with(|_| ());
-    let _ = copies__19.with(|_| ());
-    let _ = moves__20.with(|_| ());
-    let _ = copy_assigns__21.with(|_| ());
-    let _ = move_assigns__22.with(|_| ());
-    let _ = copies__23.with(|_| ());
-    let _ = moves__24.with(|_| ());
-    let _ = copy_assigns__25.with(|_| ());
-    let _ = move_assigns__26.with(|_| ());
-    let _ = copies__27.with(|_| ());
-    let _ = moves__28.with(|_| ());
-    let _ = copy_assigns__29.with(|_| ());
-    let _ = move_assigns__30.with(|_| ());
-    let _ = copy_assigns__31.with(|_| ());
-    let _ = move_assigns__32.with(|_| ());
-    let _ = copies__33.with(|_| ());
-    let _ = moves__34.with(|_| ());
-    let _ = copy_assigns__35.with(|_| ());
-    let _ = move_assigns__36.with(|_| ());
-    let _ = copies__37.with(|_| ());
-    let _ = moves__38.with(|_| ());
-    let _ = copy_assigns__39.with(|_| ());
-    let _ = move_assigns__40.with(|_| ());
-    let _ = copies__41.with(|_| ());
-    let _ = moves__42.with(|_| ());
-    let _ = copy_assigns__43.with(|_| ());
-    let _ = move_assigns__44.with(|_| ());
-    let _ = copy_assigns__45.with(|_| ());
-    let _ = move_assigns__46.with(|_| ());
-    let _ = copies__47.with(|_| ());
-    let _ = moves__48.with(|_| ());
-    let _ = copy_assigns__49.with(|_| ());
+    let _ = copies__24.with(|_| ());
+    let _ = moves__27.with(|_| ());
+    let _ = copy_assigns__30.with(|_| ());
+    let _ = move_assigns__35.with(|_| ());
+    let _ = copies__39.with(|_| ());
+    let _ = moves__40.with(|_| ());
+    let _ = copy_assigns__41.with(|_| ());
+    let _ = move_assigns__42.with(|_| ());
+    let _ = copies__43.with(|_| ());
+    let _ = moves__45.with(|_| ());
+    let _ = copy_assigns__47.with(|_| ());
     let _ = move_assigns__50.with(|_| ());
-    let _ = copies__51.with(|_| ());
-    let _ = moves__52.with(|_| ());
-    let _ = copy_assigns__53.with(|_| ());
-    let _ = move_assigns__54.with(|_| ());
-    let _ = unexpect_18.with(|_| ());
+    let _ = copies__52.with(|_| ());
+    let _ = moves__54.with(|_| ());
+    let _ = copy_assigns__56.with(|_| ());
+    let _ = move_assigns__59.with(|_| ());
+    let _ = copy_assigns__61.with(|_| ());
+    let _ = move_assigns__62.with(|_| ());
+    let _ = copies__63.with(|_| ());
+    let _ = moves__64.with(|_| ());
+    let _ = copy_assigns__65.with(|_| ());
+    let _ = move_assigns__66.with(|_| ());
+    let _ = copies__67.with(|_| ());
+    let _ = moves__69.with(|_| ());
+    let _ = copy_assigns__71.with(|_| ());
+    let _ = move_assigns__74.with(|_| ());
+    let _ = copies__76.with(|_| ());
+    let _ = moves__78.with(|_| ());
+    let _ = copy_assigns__80.with(|_| ());
+    let _ = move_assigns__83.with(|_| ());
+    let _ = copy_assigns__85.with(|_| ());
+    let _ = move_assigns__86.with(|_| ());
+    let _ = copies__87.with(|_| ());
+    let _ = moves__89.with(|_| ());
+    let _ = copy_assigns__91.with(|_| ());
+    let _ = move_assigns__94.with(|_| ());
+    let _ = copies__96.with(|_| ());
+    let _ = moves__98.with(|_| ());
+    let _ = copy_assigns__100.with(|_| ());
+    let _ = move_assigns__103.with(|_| ());
+    let _ = unexpect_38.with(|_| ());
 }

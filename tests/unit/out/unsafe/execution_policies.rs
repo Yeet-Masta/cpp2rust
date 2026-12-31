@@ -79,9 +79,9 @@ pub static mut par_unseq_2: std::cell::LazyCell<std_execution_parallel_unsequenc
     std::cell::LazyCell::new(|| unsafe { <std_execution_parallel_unsequenced_policy>::default() });
 pub static mut is_execution_policy_v_3: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
-pub static mut is_execution_policy_v_4: std::cell::LazyCell<bool> =
+pub static mut is_execution_policy_v_5: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub unsafe fn any_of_5(
+pub unsafe fn any_of_7(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -103,7 +103,7 @@ pub unsafe fn any_of_5(
                 __tmp_1,
                 Constructor::construct((&raw mut __tmp_1), ((args_2).bind_rvalue(),))
             );
-            any_of_6(
+            any_of_8(
                 ParameterObject::bind(&mut __tmp_0),
                 ParameterObject::bind(&mut __tmp_1),
                 (*args_3).move_from(),
@@ -111,7 +111,7 @@ pub unsafe fn any_of_5(
         });
     };
 }
-pub unsafe fn copy_7(
+pub unsafe fn copy_9(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -161,7 +161,7 @@ pub unsafe fn copy_7(
     };
     return;
 }
-pub unsafe fn count_if_8(
+pub unsafe fn count_if_10(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -183,7 +183,7 @@ pub unsafe fn count_if_8(
                 __tmp_6,
                 Constructor::construct((&raw mut __tmp_6), ((args_2).bind_rvalue(),))
             );
-            count_if_9(
+            count_if_11(
                 ParameterObject::bind(&mut __tmp_5),
                 ParameterObject::bind(&mut __tmp_6),
                 (*args_3).move_from(),
@@ -191,7 +191,7 @@ pub unsafe fn count_if_8(
         });
     };
 }
-pub unsafe fn equal_10(
+pub unsafe fn equal_12(
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
     args_2: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -218,7 +218,7 @@ pub unsafe fn equal_10(
                 __tmp_9,
                 Constructor::construct((&raw mut __tmp_9), ((args_3).bind_rvalue(),))
             );
-            equal_11(
+            equal_13(
                 ParameterObject::bind(&mut __tmp_7),
                 ParameterObject::bind(&mut __tmp_8),
                 ParameterObject::bind(&mut __tmp_9),
@@ -226,7 +226,7 @@ pub unsafe fn equal_10(
         });
     };
 }
-pub unsafe fn fill_12(
+pub unsafe fn fill_14(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -266,7 +266,7 @@ pub unsafe fn fill_12(
         return;
     };
 }
-pub unsafe fn find_13(
+pub unsafe fn find_15(
     __return: *mut RandomAccessIterator<i32>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -307,7 +307,7 @@ pub unsafe fn find_13(
     };
     return;
 }
-pub unsafe fn max_element_14(
+pub unsafe fn max_element_16(
     __return: *mut RandomAccessIterator<i32>,
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -358,7 +358,7 @@ pub unsafe fn max_element_14(
     };
     return;
 }
-pub unsafe fn sort_15(
+pub unsafe fn sort_17(
     _a0: LvalueRef<Const<std_execution_parallel_unsequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -380,7 +380,7 @@ pub unsafe fn sort_15(
                 __tmp_17,
                 Constructor::construct((&raw mut __tmp_17), ((args_2).bind_rvalue(),))
             );
-            sort_16(
+            sort_18(
                 ParameterObject::bind(&mut __tmp_16),
                 ParameterObject::bind(&mut __tmp_17),
                 (*args_3),
@@ -389,7 +389,7 @@ pub unsafe fn sort_15(
         return;
     };
 }
-pub unsafe fn stable_sort_17(
+pub unsafe fn stable_sort_19(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
     args_2: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -409,7 +409,7 @@ pub unsafe fn stable_sort_17(
                 __tmp_19,
                 Constructor::construct((&raw mut __tmp_19), ((args_2).bind_rvalue(),))
             );
-            stable_sort_18(
+            stable_sort_20(
                 ParameterObject::bind(&mut __tmp_18),
                 ParameterObject::bind(&mut __tmp_19),
             )
@@ -417,7 +417,7 @@ pub unsafe fn stable_sort_17(
         return;
     };
 }
-pub unsafe fn transform_19(
+pub unsafe fn transform_21(
     __return: *mut RandomAccessIterator<i32>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -447,7 +447,7 @@ pub unsafe fn transform_19(
                 __tmp_22,
                 Constructor::construct((&raw mut __tmp_22), ((args_3).bind_rvalue(),))
             );
-            transform_20(
+            transform_22(
                 __return,
                 ParameterObject::bind(&mut __tmp_20),
                 ParameterObject::bind(&mut __tmp_21),
@@ -458,7 +458,7 @@ pub unsafe fn transform_19(
     };
     return;
 }
-pub unsafe fn unique_21(
+pub unsafe fn unique_23(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -513,7 +513,7 @@ pub unsafe fn unique_21(
     };
     return;
 }
-pub unsafe fn inclusive_scan_22(
+pub unsafe fn inclusive_scan_24(
     __return: *mut RandomAccessIterator<i32>,
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -541,7 +541,7 @@ pub unsafe fn inclusive_scan_22(
                 __tmp_27,
                 Constructor::construct((&raw mut __tmp_27), ((args_3).bind_rvalue(),))
             );
-            inclusive_scan_23(
+            inclusive_scan_25(
                 __return,
                 ParameterObject::bind(&mut __tmp_25),
                 ParameterObject::bind(&mut __tmp_26),
@@ -551,7 +551,7 @@ pub unsafe fn inclusive_scan_22(
     };
     return;
 }
-pub unsafe fn reduce_24(
+pub unsafe fn reduce_26(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -571,14 +571,14 @@ pub unsafe fn reduce_24(
                 __tmp_29,
                 Constructor::construct((&raw mut __tmp_29), ((args_2).bind_rvalue(),))
             );
-            reduce_25(
+            reduce_27(
                 ParameterObject::bind(&mut __tmp_28),
                 ParameterObject::bind(&mut __tmp_29),
             )
         });
     };
 }
-pub unsafe fn transform_reduce_26(
+pub unsafe fn transform_reduce_28(
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -607,7 +607,7 @@ pub unsafe fn transform_reduce_26(
                 __tmp_32,
                 Constructor::construct((&raw mut __tmp_32), ((args_3).bind_rvalue(),))
             );
-            transform_reduce_27(
+            transform_reduce_29(
                 ParameterObject::bind(&mut __tmp_30),
                 ParameterObject::bind(&mut __tmp_31),
                 ParameterObject::bind(&mut __tmp_32),
@@ -616,7 +616,7 @@ pub unsafe fn transform_reduce_26(
         });
     };
 }
-pub unsafe fn for_each_28(
+pub unsafe fn for_each_30(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -655,7 +655,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_33 = (v).begin());
             temporary!(__tmp_34 = (v).end());
-            iota_29(
+            iota_31(
                 ParameterObject::bind(&mut __tmp_33),
                 ParameterObject::bind(&mut __tmp_34),
                 -4_i32,
@@ -668,7 +668,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_35 = (v).begin());
             temporary!(__tmp_36 = (v).end());
-            for_each_28(
+            for_each_30(
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
                 ParameterObject::bind(&mut __tmp_35),
                 ParameterObject::bind(&mut __tmp_36),
@@ -687,7 +687,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_37 = (v).begin());
             temporary!(__tmp_38 = (v).end());
             temporary!(__tmp_39 = <std_greater_void_>::default());
-            sort_15(
+            sort_17(
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_unseq_2))),
                 RvalueRef::bind(&mut __tmp_37),
                 RvalueRef::bind(&mut __tmp_38),
@@ -734,7 +734,7 @@ unsafe fn main_0() -> i32 {
                     }
                 })
             );
-            transform_19(
+            transform_21(
                 end,
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_40),
@@ -775,7 +775,7 @@ unsafe fn main_0() -> i32 {
                                 ({
                                     temporary!(__tmp_48 = (w).begin());
                                     temporary!(__tmp_49 = (w).end());
-                                    reduce_24(
+                                    reduce_26(
                                         LvalueRef::bind(
                                             &(*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut par_1,
@@ -801,7 +801,7 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_51 = (v).end());
                                 temporary!(__tmp_52 = (w).begin());
                                 temporary!(__tmp_53 = 0);
-                                transform_reduce_26(
+                                transform_reduce_28(
                                     LvalueRef::bind(
                                         &(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_0)),
                                     ),
@@ -832,7 +832,7 @@ unsafe fn main_0() -> i32 {
                                     }
                                 })
                             );
-                            count_if_8(
+                            count_if_10(
                                 LvalueRef::bind(
                                     &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
                                 ),
@@ -859,7 +859,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_57 = (v).begin());
                 temporary!(__tmp_58 = (v).end());
                 temporary!(__tmp_59 = (w).begin());
-                inclusive_scan_22(
+                inclusive_scan_24(
                     &raw mut __v,
                     LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_0))),
                     RvalueRef::bind(&mut __tmp_57),
@@ -908,7 +908,7 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_65 = (w).begin());
                                 temporary!(__tmp_66 = (w).end());
                                 let _args_3: *mut i32 = &mut (*(w).element((3_usize)));
-                                find_13(
+                                find_15(
                                     &raw mut __tmp_64,
                                     LvalueRef::bind(
                                         &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
@@ -946,7 +946,7 @@ unsafe fn main_0() -> i32 {
                                 ({
                                     temporary!(__tmp_69 = (w).begin());
                                     temporary!(__tmp_70 = (w).end());
-                                    max_element_14(
+                                    max_element_16(
                                         &raw mut __tmp_68,
                                         LvalueRef::bind(
                                             &(*std::cell::LazyCell::force_mut(
@@ -978,7 +978,7 @@ unsafe fn main_0() -> i32 {
                                     }
                                 })
                             );
-                            any_of_5(
+                            any_of_7(
                                 LvalueRef::bind(
                                     &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
                                 ),
@@ -1040,7 +1040,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_75 = (s).begin());
             temporary!(__tmp_76 = (s).end());
-            stable_sort_17(
+            stable_sort_19(
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_75),
                 RvalueRef::bind(&mut __tmp_76),
@@ -1064,7 +1064,7 @@ unsafe fn main_0() -> i32 {
                         ({
                             temporary!(__tmp_79 = (s).begin());
                             temporary!(__tmp_80 = (s).end());
-                            unique_21(
+                            unique_23(
                                 &raw mut __tmp_78,
                                 LvalueRef::bind(
                                     &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
@@ -1101,7 +1101,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_82 = (s).begin());
                 temporary!(__tmp_83 = (s).end());
                 temporary!(__tmp_84 = (t).begin());
-                copy_7(
+                copy_9(
                     &raw mut __v,
                     LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
                     RvalueRef::bind(&mut __tmp_82),
@@ -1141,7 +1141,7 @@ unsafe fn main_0() -> i32 {
                                     temporary!(__tmp_88 = (s).begin());
                                     temporary!(__tmp_89 = (s).end());
                                     temporary!(__tmp_90 = (t).begin());
-                                    equal_10(
+                                    equal_12(
                                         LvalueRef::bind(
                                             &(*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut seq_0,
@@ -1176,7 +1176,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_91 = (w).begin());
             temporary!(__tmp_92 = (w).end());
             temporary!(__tmp_93 = 3);
-            fill_12(
+            fill_14(
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_91),
                 RvalueRef::bind(&mut __tmp_92),
@@ -1193,7 +1193,7 @@ unsafe fn main_0() -> i32 {
                     ({
                         temporary!(__tmp_95 = (w).begin());
                         temporary!(__tmp_96 = (w).end());
-                        accumulate_30(
+                        accumulate_32(
                             ParameterObject::bind(&mut __tmp_95),
                             ParameterObject::bind(&mut __tmp_96),
                             0,
@@ -1209,7 +1209,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn any_of_6(
+pub unsafe fn any_of_8(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut pred: FnPtr<fn(i32) -> bool>,
@@ -1231,7 +1231,7 @@ pub unsafe fn any_of_6(
     }
     return false;
 }
-pub unsafe fn count_if_9(
+pub unsafe fn count_if_11(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut pred: FnPtr<fn(i32) -> bool>,
@@ -1254,7 +1254,7 @@ pub unsafe fn count_if_9(
     }
     return n;
 }
-pub unsafe fn equal_11(
+pub unsafe fn equal_13(
     first1: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last1: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     first2: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1280,7 +1280,7 @@ pub unsafe fn equal_11(
     }
     return true;
 }
-pub unsafe fn transform_20(
+pub unsafe fn transform_22(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1307,7 +1307,7 @@ pub unsafe fn transform_20(
     Constructor::construct((__return), ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn sort_16(
+pub unsafe fn sort_18(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: std_greater_void_,
@@ -1333,7 +1333,7 @@ pub unsafe fn sort_16(
         )
     };
 }
-pub unsafe fn stable_sort_18(
+pub unsafe fn stable_sort_20(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
 ) {
@@ -1390,7 +1390,7 @@ pub unsafe fn stable_sort_18(
         }
     };
 }
-pub unsafe fn accumulate_30(
+pub unsafe fn accumulate_32(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut init: i32,
@@ -1410,7 +1410,7 @@ pub unsafe fn accumulate_30(
     }
     return init;
 }
-pub unsafe fn reduce_25(
+pub unsafe fn reduce_27(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> i32 {
@@ -1430,7 +1430,7 @@ pub unsafe fn reduce_25(
     }
     return sum;
 }
-pub unsafe fn transform_reduce_27(
+pub unsafe fn transform_reduce_29(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -1455,7 +1455,7 @@ pub unsafe fn transform_reduce_27(
     }
     return init;
 }
-pub unsafe fn inclusive_scan_23(
+pub unsafe fn inclusive_scan_25(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1489,7 +1489,7 @@ pub unsafe fn inclusive_scan_23(
     Constructor::construct((__return), ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn iota_29(
+pub unsafe fn iota_31(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut value: i32,
@@ -1527,5 +1527,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const par_1);
     std::cell::LazyCell::force(&*&raw const par_unseq_2);
     std::cell::LazyCell::force(&*&raw const is_execution_policy_v_3);
-    std::cell::LazyCell::force(&*&raw const is_execution_policy_v_4);
+    std::cell::LazyCell::force(&*&raw const is_execution_policy_v_5);
 }

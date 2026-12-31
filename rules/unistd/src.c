@@ -70,3 +70,5 @@ int f29(useconds_t time) { return usleep(time); }
 unsigned f30(unsigned seconds) { return alarm(seconds); }
 
 int f31(void) { return pause(); }
+
+int f32(int a0, int a1) { return dup2(a0, a1); }

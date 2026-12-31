@@ -14243,6 +14243,18 @@ pub fn char_traits_lt_8(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> b
     }
     panic!("ub: non-void function does not return a value")
 }
+impl Constructor<(LvalueRef<Const<Self>>,)>
+    for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+{
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.const_cast();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std___cpp2rust_regex_state {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -14309,6 +14321,18 @@ impl Constructor<(LvalueRef<Const<Self >>,)> for std___cpp2rust_regex_executor__
 } }
 impl Constructor<(LvalueRef<Const<Self >>,)> for std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); __return .write ( args.read() ) ;
 } }
+impl Constructor<(RvalueRef<Self>,)>
+    for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+{
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
+            __return.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_regex_state {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -14372,18 +14396,6 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_regex_executor___gnu_cx
 } }
 impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame { fn construct ( __return: Ptr< Self > , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
-impl Constructor<(LvalueRef<Const<Self>>,)>
-    for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
-{
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.const_cast();
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(
-            __return.clone(),
-            LvalueRef::bind((args).clone()),
-        );
-    }
-}
 impl Constructor<()>
     for std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___capture
 {
@@ -14434,18 +14446,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)>
         let (args,) = __args;
         let args = args.const_cast();
         __return.write(args.read());
-    }
-}
-impl Constructor<(RvalueRef<Self>,)>
-    for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
-{
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-            __return.clone(),
-            RvalueRef::bind((args).clone()),
-        );
     }
 }
 impl Constructor<(RvalueRef<Self>,)>

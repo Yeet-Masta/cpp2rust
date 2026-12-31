@@ -233,12 +233,30 @@ public:
   virtual bool VisitVarDecl(clang::VarDecl *decl);
   virtual bool LazyStaticInit() const { return true; }
   virtual std::string ForceGlobalInit(const clang::VarDecl *decl);
+  // Whether the initializer of a variable with static storage refers to the
+  // variable, possibly through those of others that are converted already.
+  bool InitRefersToItself(const clang::VarDecl *decl);
+  // Such a variable is zero until its initializer stores its value.
+  void ConvertSelfReferentialGlobal(clang::VarDecl *decl);
+  virtual std::string GetGlobalObject(const clang::VarDecl *decl);
+  virtual std::string ConvertStaticStorage(const clang::VarDecl *decl);
 
   // The type that constructs a static object when it is used first. decl is
   // null for a temporary.
   static std::string_view GetLazyStaticType(const clang::VarDecl *decl);
 
   // A mutable reference to the object.
+  // Whether an initializer of a static variable is evaluated in the storage of
+  // the variable, instead of one that is moved to it.
+  static bool ConstructsStaticInPlace(const clang::VarDecl *decl);
+
+  // The type of a static variable, and its initializer in such a place.
+  virtual std::string StaticPlaceType(clang::QualType type);
+  virtual void ConvertStaticInPlace(clang::VarDecl *decl);
+  // The value of a static object that is constructed where it stays.
+  virtual void ConstructStaticInPlace(clang::QualType type,
+                                      const clang::Expr *placement);
+
   static std::string GetLazyStatic(std::string_view name,
                                    const clang::VarDecl *decl);
 
@@ -554,8 +572,16 @@ public:
   void ConvertTry(clang::CXXTryStmt *stmt, clang::FunctionDecl *function);
 
   bool EndsExceptions(const clang::FunctionDecl *decl);
+  // Whether an exception may leave a destructor of a program that catches some.
+  bool MayThrow(clang::CXXDestructorDecl *decl);
 
   void EmitUnwindGuard(const std::string &destroy);
+  void EmitDestroyGuard(std::string_view name, std::string_view guard,
+                        const std::string &destroy);
+  bool EmitElementsGuard(clang::QualType element_type,
+                         const std::string &first);
+  virtual std::string DestroyElement(std::string_view first,
+                                     std::string_view index) const;
 
   virtual std::string DestroyMember(const clang::FieldDecl *field);
 
@@ -740,6 +766,10 @@ public:
 
   // Casts str, an operand of type from, to the scalar type to, unless it has
   // that type in Rust already.
+  // The type of the functions of the pointers of a type of pointers to members.
+  std::string
+  GetMemberFunctionTypeAsString(const clang::MemberPointerType *type);
+
   std::string ConvertScalarCast(std::string str, clang::QualType from,
                                 clang::QualType to);
 
@@ -2018,6 +2048,13 @@ private:
   static std::unordered_map<std::string, std::string> inner_structs_;
   static std::unordered_set<std::string> globals_;
   static std::vector<std::string> global_inits_;
+  // The initializers that run before the others, as those of constants do.
+  static std::vector<std::string> constant_inits_;
+  // The variables that the initializers of variables refer to.
+  static std::unordered_map<std::string, std::vector<std::string>>
+      global_references_;
+  // Whether the variable that is converted gets its value after it is defined.
+  bool stores_global_later_ = false;
   clang::Sema *sema_ = nullptr;
 };
 } // namespace cpp2rust

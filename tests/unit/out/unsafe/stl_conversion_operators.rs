@@ -29,6 +29,7 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_duration_long__std_ratio_86400__1__ {
     count_: i64,
@@ -75,6 +76,12 @@ pub struct std_chrono_duration_values_long_ {
 impl std_chrono_duration_values_long_ {
     pub unsafe fn zero() -> i64 {
         return 0_i64;
+    }
+    pub unsafe fn max() -> i64 {
+        return <i64>::MAX;
+    }
+    pub unsafe fn min() -> i64 {
+        return (-9223372036854775808 as i64);
     }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {}

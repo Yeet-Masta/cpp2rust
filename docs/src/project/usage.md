@@ -13,6 +13,11 @@ generate unsafe Rust instead:
 ./build/cpp2rust/cpp2rust --file=<file>.cpp -o=<file>.rs --model=unsafe
 ```
 
+The streams of C++ are mapped to those of the runtime, unless the program needs
+more than these have, such as a stream buffer of its own. `--streams` translates
+them from C++ in any case; see
+[Streams](../rules/library.md#streams-cpp2ruststreams).
+
 **Minimal example.** Given `hello.cpp`:
 
 ```cpp

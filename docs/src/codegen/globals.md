@@ -26,6 +26,27 @@ In the unsafe model a global is a `static mut`, and one whose initializer isn't
 a constant expression is wrapped in a `LazyCell`. In a program with threads it
 is a `LazyStatic`, which waits as above, or a `LazyThreadLocal`.
 
+An object that may hold its own address is constructed where it stays, and not
+moved there. These are the objects of the classes for which `MayHoldOwnAddress`
+returns true: they have a virtual base, or a constructor and a pointer, or a
+base or a member with these. In the unsafe model they are in a `Box`, which the
+`LazyCell` holds.
+
+An initializer may refer to its own variable, directly or through those of
+others:
+
+```c
+struct list { struct list *next, *prev; };
+static struct list head = {&head, &head};
+```
+
+Such a variable is zero at first, and a function, `__init_head_0`, stores its
+value. `__cpp2rust_init_globals`, which `main` calls first, runs those of the
+constant initializers before it initializes the other globals, as C++ does.
+`InitRefersToItself` finds these variables. As it looks at the variables that
+are converted already, only one of a cycle is initialized this way, even if they
+are in several files.
+
 `CollectThreads`, in `cpp2rust/converter/threads.cpp`, decides which of these a
 program needs. With `--dir`, the files are translated one after another, and
 only the uses in those translated so far are known.

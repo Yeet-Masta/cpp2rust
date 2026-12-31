@@ -361,6 +361,26 @@ inline __cpp2rust_quoted<string *> quoted(string &text, char delimiter = '"',
                                           char escape = '\\') {
   return {&text, delimiter, escape};
 }
+
+// Those of money are only defined with the locales, in cpp2rust/streams.
+struct __cpp2rust_money {
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &stream, __cpp2rust_money) {
+    return stream;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &stream, __cpp2rust_money) {
+    return stream;
+  }
+};
+template <class Money> __cpp2rust_money put_money(const Money &, bool = false) {
+  return {};
+}
+template <class Money> __cpp2rust_money get_money(Money &, bool = false) {
+  return {};
+}
 #if __cplusplus >= 201703L
 struct __cpp2rust_quoted_view {
   string_view string;

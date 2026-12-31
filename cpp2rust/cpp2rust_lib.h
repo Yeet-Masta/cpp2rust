@@ -14,6 +14,8 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
                          const std::vector<std::string_view> &cxx_flags,
                          const std::string &rules_dir,
                          std::string_view filename);
+// Translates part of the program only if it turns out to need the headers of
+// cpp2rust/streams after that; see converter/stream_library.h.
 std::string TranspileDir(std::string_view build_dir, Model model,
                          const std::string &rules_dir);
 

@@ -267,11 +267,11 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
 }
 static mut copies__6: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut moves__7: std::cell::LazyCell<bool> =
+static mut moves__9: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__8: std::cell::LazyCell<bool> =
+static mut copy_assigns__12: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__9: std::cell::LazyCell<bool> =
+static mut move_assigns__17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -427,7 +427,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         }
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_4(
             __return,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -445,7 +445,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_1__true_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__true_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_11(
+            cpp2rust_reinit_expected_21(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(value),
@@ -465,7 +465,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_1__true_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__true_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_12(
+            cpp2rust_reinit_expected_22(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(value),
@@ -485,7 +485,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_2__true_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__true_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_13(
+            cpp2rust_reinit_expected_23(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(error),
@@ -505,7 +505,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_2__true_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__true_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_14(
+            cpp2rust_reinit_expected_24(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(error),
@@ -667,13 +667,13 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         });
     }
 }
-static mut copies__15: std::cell::LazyCell<bool> =
+static mut copies__25: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut moves__16: std::cell::LazyCell<bool> =
+static mut moves__27: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__17: std::cell::LazyCell<bool> =
+static mut copy_assigns__29: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((false) || (true)) });
-static mut move_assigns__18: std::cell::LazyCell<bool> =
+static mut move_assigns__32: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((false) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -827,7 +827,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         }
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_4(
             __return,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -845,7 +845,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_1__false_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__true_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_19(
+            cpp2rust_reinit_expected_34(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(value),
@@ -865,7 +865,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_1__false_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__true_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_20(
+            cpp2rust_reinit_expected_35(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(value),
@@ -885,7 +885,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_2__true_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__false_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_21(
+            cpp2rust_reinit_expected_36(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(error),
@@ -905,7 +905,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         ({
             let _to: *mut *mut Obj_2__true_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__false_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_22(
+            cpp2rust_reinit_expected_37(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(error),
@@ -1066,13 +1066,13 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         });
     }
 }
-static mut copies__23: std::cell::LazyCell<bool> =
+static mut copies__38: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut moves__24: std::cell::LazyCell<bool> =
+static mut moves__40: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__25: std::cell::LazyCell<bool> =
+static mut copy_assigns__42: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (false)) });
-static mut move_assigns__26: std::cell::LazyCell<bool> =
+static mut move_assigns__45: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (false)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1226,7 +1226,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         }
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_4(
             __return,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -1244,7 +1244,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         ({
             let _to: *mut *mut Obj_1__true_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__false_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_27(
+            cpp2rust_reinit_expected_47(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(value),
@@ -1264,7 +1264,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         ({
             let _to: *mut *mut Obj_1__true_ = &mut (*this).value_;
             let _from: *mut *mut Obj_2__false_ = &mut (*this).error_;
-            cpp2rust_reinit_expected_28(
+            cpp2rust_reinit_expected_48(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(value),
@@ -1284,7 +1284,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         ({
             let _to: *mut *mut Obj_2__false_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__true_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_29(
+            cpp2rust_reinit_expected_49(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(error),
@@ -1304,7 +1304,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         ({
             let _to: *mut *mut Obj_2__false_ = &mut (*this).error_;
             let _from: *mut *mut Obj_1__true_ = &mut (*this).value_;
-            cpp2rust_reinit_expected_30(
+            cpp2rust_reinit_expected_50(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(error),
@@ -1387,7 +1387,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
 pub struct std_unexpect_t {
     __empty: u8,
 }
-pub static mut unexpect_10: std::cell::LazyCell<std_unexpect_t> =
+pub static mut unexpect_20: std::cell::LazyCell<std_unexpect_t> =
     std::cell::LazyCell::new(|| unsafe { <std_unexpect_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1398,7 +1398,7 @@ pub struct std_cpp2rust_expected_unusable {
     __empty: u8,
 }
 impl std_cpp2rust_expected_unusable {}
-pub unsafe fn cpp2rust_reinit_expected_11(
+pub unsafe fn cpp2rust_reinit_expected_21(
     to: LvalueRef<*mut Obj_1__true_>,
     from: LvalueRef<*mut Obj_2__true_>,
     arg: LvalueRef<Obj_1__true_>,
@@ -1425,7 +1425,7 @@ pub unsafe fn cpp2rust_reinit_expected_11(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_13(
+pub unsafe fn cpp2rust_reinit_expected_23(
     to: LvalueRef<*mut Obj_2__true_>,
     from: LvalueRef<*mut Obj_1__true_>,
     arg: LvalueRef<Obj_2__true_>,
@@ -1452,7 +1452,7 @@ pub unsafe fn cpp2rust_reinit_expected_13(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_12(
+pub unsafe fn cpp2rust_reinit_expected_22(
     to: LvalueRef<*mut Obj_1__true_>,
     from: LvalueRef<*mut Obj_2__true_>,
     arg: RvalueRef<Obj_1__true_>,
@@ -1476,7 +1476,7 @@ pub unsafe fn cpp2rust_reinit_expected_12(
         };
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_14(
+pub unsafe fn cpp2rust_reinit_expected_24(
     to: LvalueRef<*mut Obj_2__true_>,
     from: LvalueRef<*mut Obj_1__true_>,
     arg: RvalueRef<Obj_2__true_>,
@@ -1500,7 +1500,7 @@ pub unsafe fn cpp2rust_reinit_expected_14(
         };
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_19(
+pub unsafe fn cpp2rust_reinit_expected_34(
     to: LvalueRef<*mut Obj_1__false_>,
     from: LvalueRef<*mut Obj_2__true_>,
     arg: LvalueRef<Obj_1__false_>,
@@ -1545,7 +1545,7 @@ pub unsafe fn cpp2rust_reinit_expected_19(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_21(
+pub unsafe fn cpp2rust_reinit_expected_36(
     to: LvalueRef<*mut Obj_2__true_>,
     from: LvalueRef<*mut Obj_1__false_>,
     arg: LvalueRef<Obj_2__true_>,
@@ -1572,7 +1572,7 @@ pub unsafe fn cpp2rust_reinit_expected_21(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_20(
+pub unsafe fn cpp2rust_reinit_expected_35(
     to: LvalueRef<*mut Obj_1__false_>,
     from: LvalueRef<*mut Obj_2__true_>,
     arg: RvalueRef<Obj_1__false_>,
@@ -1617,7 +1617,7 @@ pub unsafe fn cpp2rust_reinit_expected_20(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_22(
+pub unsafe fn cpp2rust_reinit_expected_37(
     to: LvalueRef<*mut Obj_2__true_>,
     from: LvalueRef<*mut Obj_1__false_>,
     arg: RvalueRef<Obj_2__true_>,
@@ -1641,7 +1641,7 @@ pub unsafe fn cpp2rust_reinit_expected_22(
         };
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_27(
+pub unsafe fn cpp2rust_reinit_expected_47(
     to: LvalueRef<*mut Obj_1__true_>,
     from: LvalueRef<*mut Obj_2__false_>,
     arg: LvalueRef<Obj_1__true_>,
@@ -1668,7 +1668,7 @@ pub unsafe fn cpp2rust_reinit_expected_27(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_29(
+pub unsafe fn cpp2rust_reinit_expected_49(
     to: LvalueRef<*mut Obj_2__false_>,
     from: LvalueRef<*mut Obj_1__true_>,
     arg: LvalueRef<Obj_2__false_>,
@@ -1713,7 +1713,7 @@ pub unsafe fn cpp2rust_reinit_expected_29(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_28(
+pub unsafe fn cpp2rust_reinit_expected_48(
     to: LvalueRef<*mut Obj_1__true_>,
     from: LvalueRef<*mut Obj_2__false_>,
     arg: RvalueRef<Obj_1__true_>,
@@ -1737,7 +1737,7 @@ pub unsafe fn cpp2rust_reinit_expected_28(
         };
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_30(
+pub unsafe fn cpp2rust_reinit_expected_50(
     to: LvalueRef<*mut Obj_2__false_>,
     from: LvalueRef<*mut Obj_1__true_>,
     arg: RvalueRef<Obj_2__false_>,
@@ -1987,7 +1987,7 @@ impl std_runtime_error {
         });
     }
 }
-pub static mut budget_31: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
+pub static mut budget_51: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2026,7 +2026,7 @@ impl Obj_1__true_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__true_>>) {
         let o = (o.as_ptr() as *const Obj_1__true_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0)) {
+        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2235,7 +2235,7 @@ impl Obj_2__true_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__true_>>) {
         let o = (o.as_ptr() as *const Obj_2__true_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0)) {
+        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2443,7 +2443,7 @@ impl Obj_1__false_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__false_>>) {
         let o = (o.as_ptr() as *const Obj_1__false_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0)) {
+        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2488,7 +2488,7 @@ impl Obj_1__false_ {
         let o = (o.as_ptr() as *mut Obj_1__false_);
         (&raw mut (*this).v).write((*o).v);
         if (!(false))
-            && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0))
+            && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0))
         {
             ::libcc2rs::throw_unsafe(
                 {
@@ -2667,7 +2667,7 @@ impl Obj_2__false_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__false_>>) {
         let o = (o.as_ptr() as *const Obj_2__false_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0)) {
+        if ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2712,7 +2712,7 @@ impl Obj_2__false_ {
         let o = (o.as_ptr() as *mut Obj_2__false_);
         (&raw mut (*this).v).write((*o).v);
         if (!(false))
-            && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)).prefix_dec()) < (0))
+            && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)).prefix_dec()) < (0))
         {
             ::libcc2rs::throw_unsafe(
                 {
@@ -2854,7 +2854,7 @@ impl Destructible for Obj_2__false_ {
         };
     }
 }
-pub unsafe fn show_32(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
+pub unsafe fn show_52(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
     if std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -2907,7 +2907,7 @@ pub unsafe fn show_32(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true_
         };
     }
 }
-pub unsafe fn show_33(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
+pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
     if std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -2960,7 +2960,7 @@ pub unsafe fn show_33(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true
         };
     }
 }
-pub unsafe fn show_34(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
+pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
     if std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -3013,7 +3013,7 @@ pub unsafe fn show_34(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false
         };
     }
 }
-pub unsafe fn run_35() {
+pub unsafe fn run_55() {
     {
         {
             {
@@ -3049,7 +3049,7 @@ pub unsafe fn run_35() {
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_3(
             b,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(temporary!(__tmp_7 = 6)),
         )
     });
@@ -3067,8 +3067,8 @@ pub unsafe fn run_35() {
             d,
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
-        show_32(LvalueRef::bind(&c));
-        show_32(LvalueRef::bind(&d));
+        show_52(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3081,9 +3081,9 @@ pub unsafe fn run_35() {
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_32(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&c));
         assign!(c = a);
-        show_32(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3101,8 +3101,8 @@ pub unsafe fn run_35() {
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_32(LvalueRef::bind(&c));
-        show_32(LvalueRef::bind(&d));
+        show_52(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&d));
         {
             temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_8: std_expected_Obj_1__true___Obj_2__true__ = ZeroInitialization::zero_init());
@@ -3118,7 +3118,7 @@ pub unsafe fn run_35() {
                 assign!(c = RvalueRef(__tmp_8))
             })
         };
-        show_32(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3138,14 +3138,14 @@ pub unsafe fn run_35() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_32(LvalueRef::bind(&c));
-        show_32(LvalueRef::bind(&d));
+        show_52(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&d));
         std_expected_Obj_1__true___Obj_2__true__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_32(LvalueRef::bind(&c));
-        show_32(LvalueRef::bind(&d));
+        show_52(LvalueRef::bind(&c));
+        show_52(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3157,7 +3157,7 @@ pub unsafe fn run_35() {
             c,
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3193,8 +3193,8 @@ pub unsafe fn run_35() {
             }
             _ => unreachable!(),
         };
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 100;
-        show_32(LvalueRef::bind(&c));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 100;
+        show_52(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3227,7 +3227,7 @@ pub unsafe fn run_35() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_12 ) , )
             })
         });
-        show_32(LvalueRef::bind(&r));
+        show_52(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__true___Obj_2__true__), |s| {
             temporary!(__tmp_13: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3245,7 +3245,7 @@ pub unsafe fn run_35() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_13 ) , )
             })
         });
-        show_32(LvalueRef::bind(&s));
+        show_52(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3253,7 +3253,7 @@ pub unsafe fn run_35() {
         );
     };
 }
-pub unsafe fn run_36() {
+pub unsafe fn run_56() {
     {
         {
             {
@@ -3289,7 +3289,7 @@ pub unsafe fn run_36() {
         temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_3(
             b,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(temporary!(__tmp_15 = 6)),
         )
     });
@@ -3307,8 +3307,8 @@ pub unsafe fn run_36() {
             d,
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
-        show_33(LvalueRef::bind(&c));
-        show_33(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3321,9 +3321,9 @@ pub unsafe fn run_36() {
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_33(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
         assign!(c = a);
-        show_33(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3341,8 +3341,8 @@ pub unsafe fn run_36() {
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_33(LvalueRef::bind(&c));
-        show_33(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
         {
             temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_16: std_expected_Obj_1__false___Obj_2__true__ = ZeroInitialization::zero_init());
@@ -3358,7 +3358,7 @@ pub unsafe fn run_36() {
                 assign!(c = RvalueRef(__tmp_16))
             })
         };
-        show_33(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3378,14 +3378,14 @@ pub unsafe fn run_36() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_33(LvalueRef::bind(&c));
-        show_33(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
         std_expected_Obj_1__false___Obj_2__true__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_33(LvalueRef::bind(&c));
-        show_33(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3397,7 +3397,7 @@ pub unsafe fn run_36() {
             c,
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3433,8 +3433,8 @@ pub unsafe fn run_36() {
             }
             _ => unreachable!(),
         };
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 100;
-        show_33(LvalueRef::bind(&c));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 100;
+        show_53(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3467,7 +3467,7 @@ pub unsafe fn run_36() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_20 ) , )
             })
         });
-        show_33(LvalueRef::bind(&r));
+        show_53(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__false___Obj_2__true__), |s| {
             temporary!(__tmp_21: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3485,7 +3485,7 @@ pub unsafe fn run_36() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_21 ) , )
             })
         });
-        show_33(LvalueRef::bind(&s));
+        show_53(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3493,7 +3493,7 @@ pub unsafe fn run_36() {
         );
     };
 }
-pub unsafe fn run_37() {
+pub unsafe fn run_57() {
     {
         {
             {
@@ -3529,7 +3529,7 @@ pub unsafe fn run_37() {
         temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_3(
             b,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_10)),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_20)),
             RvalueRef::bind(temporary!(__tmp_23 = 6)),
         )
     });
@@ -3547,8 +3547,8 @@ pub unsafe fn run_37() {
             d,
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&b))
         );
-        show_34(LvalueRef::bind(&c));
-        show_34(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3561,9 +3561,9 @@ pub unsafe fn run_37() {
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_34(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
         assign!(c = a);
-        show_34(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3581,8 +3581,8 @@ pub unsafe fn run_37() {
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_34(LvalueRef::bind(&c));
-        show_34(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
         {
             temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_24: std_expected_Obj_1__true___Obj_2__false__ = ZeroInitialization::zero_init());
@@ -3598,7 +3598,7 @@ pub unsafe fn run_37() {
                 assign!(c = RvalueRef(__tmp_24))
             })
         };
-        show_34(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3618,14 +3618,14 @@ pub unsafe fn run_37() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_34(LvalueRef::bind(&c));
-        show_34(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
         std_expected_Obj_1__true___Obj_2__false__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_34(LvalueRef::bind(&c));
-        show_34(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3637,7 +3637,7 @@ pub unsafe fn run_37() {
             c,
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&a))
         );
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3673,8 +3673,8 @@ pub unsafe fn run_37() {
             }
             _ => unreachable!(),
         };
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_31)) = 100;
-        show_34(LvalueRef::bind(&c));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut budget_51)) = 100;
+        show_54(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3707,7 +3707,7 @@ pub unsafe fn run_37() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_28 ) , )
             })
         });
-        show_34(LvalueRef::bind(&r));
+        show_54(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__true___Obj_2__false__), |s| {
             temporary!(__tmp_29: FnPtr<fn(*mut Obj_2__false_ ,LvalueRef<Const<Obj_2__false_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3726,7 +3726,7 @@ pub unsafe fn run_37() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_29 ) , )
             })
         });
-        show_34(LvalueRef::bind(&s));
+        show_54(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3741,9 +3741,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    run_35();
-    run_36();
-    run_37();
+    run_55();
+    run_56();
+    run_57();
     {
         (*libcc2rs::cout_unsafe()).put_str(
             ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
@@ -3781,17 +3781,17 @@ impl Constructor<(RvalueRef<Self>,)> for Obj_2__false_ {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies__6);
-    std::cell::LazyCell::force(&*&raw const moves__7);
-    std::cell::LazyCell::force(&*&raw const copy_assigns__8);
-    std::cell::LazyCell::force(&*&raw const move_assigns__9);
-    std::cell::LazyCell::force(&*&raw const copies__15);
-    std::cell::LazyCell::force(&*&raw const moves__16);
-    std::cell::LazyCell::force(&*&raw const copy_assigns__17);
-    std::cell::LazyCell::force(&*&raw const move_assigns__18);
-    std::cell::LazyCell::force(&*&raw const copies__23);
-    std::cell::LazyCell::force(&*&raw const moves__24);
-    std::cell::LazyCell::force(&*&raw const copy_assigns__25);
-    std::cell::LazyCell::force(&*&raw const move_assigns__26);
-    std::cell::LazyCell::force(&*&raw const unexpect_10);
-    std::cell::LazyCell::force(&*&raw const budget_31);
+    std::cell::LazyCell::force(&*&raw const moves__9);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__12);
+    std::cell::LazyCell::force(&*&raw const move_assigns__17);
+    std::cell::LazyCell::force(&*&raw const copies__25);
+    std::cell::LazyCell::force(&*&raw const moves__27);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__29);
+    std::cell::LazyCell::force(&*&raw const move_assigns__32);
+    std::cell::LazyCell::force(&*&raw const copies__38);
+    std::cell::LazyCell::force(&*&raw const moves__40);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__42);
+    std::cell::LazyCell::force(&*&raw const move_assigns__45);
+    std::cell::LazyCell::force(&*&raw const unexpect_20);
+    std::cell::LazyCell::force(&*&raw const budget_51);
 }

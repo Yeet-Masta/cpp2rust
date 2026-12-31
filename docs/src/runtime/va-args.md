@@ -72,3 +72,8 @@ Rust has no `long double`, which is translated to `f64`, so the unsafe model
 can't pass one to a function of the C library. A call of `printf`, `scanf` or
 one of their variants with such an argument, or a pointer to one, is one of the
 function of the runtime that takes a list, e.g., `libcc2rs::unsafe_va::vprintf`.
+
+A pointer to a variadic function of the C library is one to a function of the
+program that starts a list and passes it to the function that takes one, e.g.,
+`vprintf` for `printf`. `LibraryRedirector` adds these functions, as it does for
+the pointers to the other functions that have rules.

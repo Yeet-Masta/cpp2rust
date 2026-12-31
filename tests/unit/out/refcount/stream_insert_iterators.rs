@@ -2605,7 +2605,7 @@ impl Upcast<std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___
 impl Downcast<std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___> for std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_ > ) -> Ptr< std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___>(offset_of_field!(std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___, __base))) } }
 impl std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ { pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_::constructor_10(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_::constructor_12(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-} pub  fn constructor_8(this: Ptr<Self>, __a0: ParameterObject<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ >, __a1: ParameterObject<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ >, ) { let __a0 = __a0.as_pointer(); let __a1 = __a1.as_pointer(); { temporary!(__tmp_14: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_15: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_::constructor_4_1(field_ptr!(this, __base), ParameterObject::bind(temporary!(__tmp_14, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_5(__tmp_14.as_pointer(), RvalueRef::bind((__a0 ).clone() )) )) , ParameterObject::bind(temporary!(__tmp_15, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_5(__tmp_15.as_pointer(), RvalueRef::bind((__a1 ).clone() )) )) ) } ;
+} pub  fn constructor_8(this: Ptr<Self>, __a0: ParameterObject<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ >, __a1: ParameterObject<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ >, ) { let __a0 = __a0.as_pointer(); let __a1 = __a1.as_pointer(); std___cpp2rust_tree_std_basic_string_char___std_basic_string_char___std___cpp2rust_key_of_set_std_basic_string_char____std_less_std_basic_string_char____std_allocator_std_basic_string_char____true_::constructor_4_1(field_ptr!(this, __base), ParameterObject::bind(__a0) , ParameterObject::bind(__a1) ) ;
 } }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -2622,14 +2622,14 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     {
-        temporary!(__tmp_16: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_17: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_16 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_17 = Rc::new(RefCell::new((v).end())));
+            temporary!(__tmp_14 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_15 = Rc::new(RefCell::new((v).end())));
             copy_39(
-                ParameterObject::bind(__tmp_16.as_pointer()),
-                ParameterObject::bind(__tmp_17.as_pointer()),
+                ParameterObject::bind(__tmp_14.as_pointer()),
+                ParameterObject::bind(__tmp_15.as_pointer()),
                 {
                     let __v: Value<std_ostream_iterator_int__char__std_char_traits_char__> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2648,11 +2648,11 @@ fn main_0() -> i32 {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
     };
     let in_: Value<Stream> = Rc::new(RefCell::new({
-        temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Stream::from_bytes(
             string_bytes(
                 (&(*temporary!(
-                    __tmp_18 = Rc::new(RefCell::new({
+                    __tmp_16 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"4 5 6 x")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
@@ -2666,13 +2666,13 @@ fn main_0() -> i32 {
     }));
     let _dtor_in_ = DestroyGuard::new(&in_);
     object!(mut w, (CxxVector<i32>), |w| {
-        temporary!(__tmp_19: Value<std_istream_iterator_int__char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<std_istream_iterator_int__char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::construct_range(
             (w),
             (temporary!(
-                __tmp_19,
+                __tmp_17,
                 std_istream_iterator_int__char__std_char_traits_char___long_::constructor_2(
-                    __tmp_19.as_pointer(),
+                    __tmp_17.as_pointer(),
                     LvalueRef::bind(in_.as_pointer())
                 )
             ))
@@ -2702,14 +2702,14 @@ fn main_0() -> i32 {
     0;
     object!(l, std_list_int__std_allocator_int__::constructor_1());
     {
-        temporary!(__tmp_20: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_21: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_20 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_21 = Rc::new(RefCell::new((v).end())));
+            temporary!(__tmp_18 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_19 = Rc::new(RefCell::new((v).end())));
             copy_40(
-                ParameterObject::bind(__tmp_20.as_pointer()),
-                ParameterObject::bind(__tmp_21.as_pointer()),
+                ParameterObject::bind(__tmp_18.as_pointer()),
+                ParameterObject::bind(__tmp_19.as_pointer()),
                 ({ front_inserter_3(LvalueRef::bind(l.as_pointer())) }),
             )
         })
@@ -2747,14 +2747,14 @@ fn main_0() -> i32 {
         std_set_int__std_less_int___std_allocator_int__::constructor_1()
     );
     {
-        temporary!(__tmp_22: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_23: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_22 = Rc::new(RefCell::new((w).begin())));
-            temporary!(__tmp_23 = Rc::new(RefCell::new((w).end())));
+            temporary!(__tmp_20 = Rc::new(RefCell::new((w).begin())));
+            temporary!(__tmp_21 = Rc::new(RefCell::new((w).end())));
             copy_41(
-                ParameterObject::bind(__tmp_22.as_pointer()),
-                ParameterObject::bind(__tmp_23.as_pointer()),
+                ParameterObject::bind(__tmp_20.as_pointer()),
+                ParameterObject::bind(__tmp_21.as_pointer()),
                 ({
                     inserter_4(
                         LvalueRef::bind(s.as_pointer()),
@@ -2803,14 +2803,14 @@ fn main_0() -> i32 {
         ()
     ));
     {
-        temporary!(__tmp_24: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_25: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_24 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_25 = Rc::new(RefCell::new((v).end())));
+            temporary!(__tmp_22 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_23 = Rc::new(RefCell::new((v).end())));
             transform_42(
-                ParameterObject::bind(__tmp_24.as_pointer()),
-                ParameterObject::bind(__tmp_25.as_pointer()),
+                ParameterObject::bind(__tmp_22.as_pointer()),
+                ParameterObject::bind(__tmp_23.as_pointer()),
                 ({ back_inserter_0(LvalueRef::bind(o.as_pointer())) }),
                 FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                     {
@@ -2821,14 +2821,14 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_26: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_27: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_24: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_25: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_26 = Rc::new(RefCell::new((w).begin())));
-            temporary!(__tmp_27 = Rc::new(RefCell::new((w).end())));
+            temporary!(__tmp_24 = Rc::new(RefCell::new((w).begin())));
+            temporary!(__tmp_25 = Rc::new(RefCell::new((w).end())));
             copy_if_43(
-                ParameterObject::bind(__tmp_26.as_pointer()),
-                ParameterObject::bind(__tmp_27.as_pointer()),
+                ParameterObject::bind(__tmp_24.as_pointer()),
+                ParameterObject::bind(__tmp_25.as_pointer()),
                 ({ back_inserter_0(LvalueRef::bind(o.as_pointer())) }),
                 FnPtr::<fn(i32) -> bool>::new(|mut x: i32| -> bool {
                     {
@@ -2839,29 +2839,29 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_28: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_26: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_27: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_29: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_31: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_30: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_28 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_29 = Rc::new(RefCell::new((v).end())));
+            temporary!(__tmp_26 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_27 = Rc::new(RefCell::new((v).end())));
             copy_44(
-                ParameterObject::bind(__tmp_28.as_pointer()),
-                ParameterObject::bind(__tmp_29.as_pointer()),
+                ParameterObject::bind(__tmp_26.as_pointer()),
+                ParameterObject::bind(__tmp_27.as_pointer()),
                 ({
-                    temporary!(__tmp_30, {
+                    temporary!(__tmp_28, {
                         let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                         Addition::addition(
-                            (__tmp_30.as_pointer()),
-                            (temporary!(__tmp_31 = Rc::new(RefCell::new((*o.borrow()).begin()))))
+                            (__tmp_28.as_pointer()),
+                            (temporary!(__tmp_29 = Rc::new(RefCell::new((*o.borrow()).begin()))))
                                 .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
                     inserter_5(
                         LvalueRef::bind(o.as_pointer()),
-                        ParameterObject::bind(__tmp_30.as_pointer()),
+                        ParameterObject::bind(__tmp_28.as_pointer()),
                     )
                 }),
             )
@@ -2898,30 +2898,30 @@ fn main_0() -> i32 {
     );
     let bi : Value<std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ > = Rc::new(RefCell::new(( { back_inserter_2 ( LvalueRef ::bind ( d .as_pointer() ) , ) } ) )) ;
     {
-        temporary!(__tmp_32: Value<std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_30: Value<std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_33 = Rc::new(RefCell::new({
+                __tmp_31 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_post_inc_6 ( LvalueRef::bind(bi .as_pointer() ) , 0 , ) } ) )))) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_33.as_pointer() ) , )
+            std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_30 = Rc::new(RefCell::new(( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_post_inc_6 ( LvalueRef::bind(bi .as_pointer() ) , 0 , ) } ) )))) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_31.as_pointer() ) , )
         })
     };
     {
-        temporary!(__tmp_34: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_34 = Rc::new(RefCell::new({
+                __tmp_32 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             );
-            std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(bi .as_pointer() ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_34.as_pointer() ) , )
+            std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_deque_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(bi .as_pointer() ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_32.as_pointer() ) , )
         })
     };
     printf!(
@@ -2940,11 +2940,11 @@ fn main_0() -> i32 {
         .decay())
     );
     let ws: Value<Stream> = Rc::new(RefCell::new({
-        temporary!(__tmp_35: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Stream::from_bytes(
             string_bytes(
                 (&(*temporary!(
-                    __tmp_35 = Rc::new(RefCell::new({
+                    __tmp_33 = Rc::new(RefCell::new({
                         let mut __bytes =
                             (Ptr::<i8>::from_string_literal(b"one two two")).to_c_bytes();
                         __bytes.push(0);
@@ -2958,7 +2958,7 @@ fn main_0() -> i32 {
         )
     }));
     let _dtor_ws = DestroyGuard::new(&ws);
-    object!(u, (std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ ), |u| { temporary!(__tmp_36: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_37: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___::constructor_8(u.clone(), ParameterObject::bind(temporary!(__tmp_36, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_2(__tmp_36.as_pointer(), LvalueRef::bind(ws .as_pointer() )) )) , ParameterObject::bind(temporary!(__tmp_37, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_1(__tmp_37.as_pointer()) )) )  });
+    object!(u, (std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___ ), |u| { temporary!(__tmp_34: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_35: Value<std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_set_std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_basic_string_char___::constructor_8(u.clone(), ParameterObject::bind(temporary!(__tmp_34, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_2(__tmp_34.as_pointer(), LvalueRef::bind(ws .as_pointer() )) )) , ParameterObject::bind(temporary!(__tmp_35, std_istream_iterator_std_basic_string_char___char__std_char_traits_char___long_::constructor_1(__tmp_35.as_pointer()) )) )  });
     {
         let __begin1: Value<std___cpp2rust_tree_iterator_std_basic_string_char___true_> = Rc::new(
             RefCell::new(
@@ -3194,10 +3194,10 @@ pub fn transform_42(
     ) {
         'for_body: {
             {
-                temporary!(__tmp_38: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_36: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ({
                     temporary!(
-                        __tmp_38 = Rc::new(RefCell::new(
+                        __tmp_36 = Rc::new(RefCell::new(
                             ({
                                 (*op.borrow()).call(
                                     ((Indirection::indirection(
@@ -3209,7 +3209,7 @@ pub fn transform_42(
                             })
                         ))
                     );
-                    std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_38.as_pointer() ) , )
+                    std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_3 ( LvalueRef::bind((( { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) } ) ).as_pointer() ) , RvalueRef ::bind ( __tmp_36.as_pointer() ) , )
                 })
             };
             std_back_insert_iterator_std_vector_int__std_allocator_int___::operator_inc_5(

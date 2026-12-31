@@ -500,6 +500,11 @@ std::string ConverterRefCount::ConvertFreshPointer(
 std::string ConverterRefCount::ConvertPointeeCast(std::string str,
                                                   const clang::Expr *from,
                                                   clang::QualType to) {
+  if (auto *member = to->getAs<clang::MemberPointerType>()) {
+    MarkFresh();
+    return std::format("({}).cast::<{}>()", str,
+                       GetMemberFunctionTypeAsString(member));
+  }
   if (to->isFunctionPointerType()) {
     MarkFresh();
     return std::format(
@@ -1019,6 +1024,33 @@ void ConverterRefCount::EmitVarAssignment(clang::VarDecl *decl,
                        decl->hasInit() && HasConstantEvaluatedInit(ctx_, decl));
   ConvertFullExpression([&] { StrCat(ConvertVarInitValue(type, init)); });
   StrCat(token::kSemiColon);
+}
+
+std::string ConverterRefCount::StaticPlaceType(clang::QualType type) {
+  return PlacementStorageType(type);
+}
+
+void ConverterRefCount::ConvertStaticInPlace(clang::VarDecl *decl) {
+  auto type = decl->getType();
+  auto *init = decl->getInit();
+  auto *placement =
+      init ? GetTemporaryPlacementInitializer(ctx_, init, type) : nullptr;
+  if (placement) {
+    ConstructStaticInPlace(type, placement);
+  } else if (init) {
+    ConvertVarInit(type, init);
+  } else {
+    StrCat(ConvertVarDefaultInit(decl));
+  }
+}
+
+void ConverterRefCount::ConstructStaticInPlace(clang::QualType type,
+                                               const clang::Expr *placement) {
+  PushBrace brace(*this);
+  StrCat(CreatePlacementStorage(type, "__v"));
+  ConstructInPlace(const_cast<clang::Expr *>(placement),
+                   GetPlacementReceiver("__v"));
+  StrCat("__v");
 }
 
 void ConverterRefCount::ConvertGlobalVarDecl(clang::VarDecl *decl) {
@@ -1602,11 +1634,8 @@ std::string ConverterRefCount::ConvertMemberFunctionPtrCast(
   PushConversionKind push(*this, ConversionKind::Unboxed);
   auto member = ConvertFreshRValue(expr->getSubExpr());
   if (path.empty()) {
-    auto *function = GetMemberFunctionAsPointer(ctx_, to)
-                         ->getPointeeType()
-                         ->castAs<clang::FunctionProtoType>();
     return std::format("({}).cast::<{}>()", member,
-                       ConvertFunctionPointerType(function));
+                       GetMemberFunctionTypeAsString(to));
   }
   // The object that the member takes from the one that the new pointer gets.
   auto object = GetMemberFunctionObjectType(ctx_, from);
@@ -2290,10 +2319,15 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           "Ptr::alloc_array((0..__n).map(|_| "
           "<{1} as ZeroInitialization>::zero_init()).collect::<Box<[{1}]>>());",
           ToString(*expr->getArraySize()), record_name));
+      bool guarded = EmitElementsGuard(
+          ctx_.getBaseElementType(expr->getAllocatedType()), "__p.clone()");
       StrCat("for __i in 0..__n");
       {
         PushBrace loop(*this);
         ConstructInPlace(construct, "__p.offset(__i)");
+        if (guarded) {
+          StrCat("_elements.constructed();");
+        }
       }
       StrCat("__p");
     } else {
@@ -3292,6 +3326,16 @@ void ConverterRefCount::ConvertPointerSubscript(
   }
 }
 
+std::string ConverterRefCount::GetGlobalObject(const clang::VarDecl *decl) {
+  return GetNamedDeclAsString(decl) + ".with(Value::clone)";
+}
+
+std::string
+ConverterRefCount::ConvertStaticStorage(const clang::VarDecl *decl) {
+  return decl->getType()->isArrayType() ? ConvertVarDefaultInit(decl)
+                                        : ConvertVarZeroInit(decl);
+}
+
 std::string ConverterRefCount::ForceGlobalInit(const clang::VarDecl *decl) {
   return std::format("let _ = {}.with(|_| ());", GetNamedDeclAsString(decl));
 }
@@ -3996,6 +4040,13 @@ std::string ConverterRefCount::DestroyMember(const clang::FieldDecl *field) {
   return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue("
                      "field_ptr!(this, {})));\n",
                      GetNamedDeclAsString(field));
+}
+
+std::string ConverterRefCount::DestroyElement(std::string_view first,
+                                              std::string_view index) const {
+  return std::format(
+      "Destructible::destroy(ReferenceBinding::bind_lvalue({}.offset({})));",
+      first, index);
 }
 
 std::string ConverterRefCount::DestroyObject() {

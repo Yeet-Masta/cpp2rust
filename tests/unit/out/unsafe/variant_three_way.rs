@@ -45,11 +45,11 @@ impl std_variant_int__double_ {
 }
 static mut __copies_5: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __moves_6: std::cell::LazyCell<bool> =
+static mut __moves_8: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_7: std::cell::LazyCell<bool> =
+static mut __copy_assigns_11: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_8: std::cell::LazyCell<bool> =
+static mut __move_assigns_14: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -120,7 +120,7 @@ impl Destructible for std_variant_int__double_ {
         std_variant_int__double_::__destroy_20_0(LvalueRef::bind(this));
     }
 }
-pub static mut variant_size_v_9: std::cell::LazyCell<usize> =
+pub static mut variant_size_v_17: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { ((2 as u64) as usize) });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -243,13 +243,13 @@ pub unsafe fn __cpp2rust_alternative_4(
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_1__double_);
     return LvalueRef::bind(&mut (*all).value);
 }
-pub unsafe fn __cpp2rust_alternative_10(
+pub unsafe fn __cpp2rust_alternative_19(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__double_>>,
 ) -> *mut i32 {
     let all = (all.as_ptr() as *const std___cpp2rust_alternatives_0__int__double_);
     return (*all).value;
 }
-pub unsafe fn __cpp2rust_alternative_11(
+pub unsafe fn __cpp2rust_alternative_20(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__double_>>,
 ) -> *mut f64 {
     let all = (all.as_ptr() as *const std___cpp2rust_alternatives_1__double_);
@@ -257,7 +257,7 @@ pub unsafe fn __cpp2rust_alternative_11(
 }
 impl std_variant_int__double_ {}
 impl std_variant_int__double_ {}
-pub unsafe fn get_12(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<i32> {
+pub unsafe fn get_21(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<i32> {
     let v = (v.as_ptr() as *mut std_variant_int__double_);
     if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*v)))) != (0_u64 as usize)) {
         std::process::abort();
@@ -267,7 +267,7 @@ pub unsafe fn get_12(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<i32> {
             as *mut *mut i32))),
     );
 }
-pub unsafe fn get_13(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<f64> {
+pub unsafe fn get_22(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<f64> {
     let v = (v.as_ptr() as *mut std_variant_int__double_);
     if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize)) {
         std::process::abort();
@@ -277,19 +277,19 @@ pub unsafe fn get_13(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<f64> {
             as *mut *mut f64))),
     );
 }
-pub unsafe fn get_14(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<i32>> {
+pub unsafe fn get_23(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<i32>> {
     let v = (v.as_ptr() as *const std_variant_int__double_);
     if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*v)))) != (0_u64 as usize)) {
         std::process::abort();
     }
-    return LvalueRef::bind(&(*__cpp2rust_alternative_10(LvalueRef::bind(&(*v).__all))));
+    return LvalueRef::bind(&(*__cpp2rust_alternative_19(LvalueRef::bind(&(*v).__all))));
 }
-pub unsafe fn get_15(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
+pub unsafe fn get_24(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
     let v = (v.as_ptr() as *const std_variant_int__double_);
     if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize)) {
         std::process::abort();
     }
-    return LvalueRef::bind(&(*__cpp2rust_alternative_11(LvalueRef::bind(&(*v).__all.__base))));
+    return LvalueRef::bind(&(*__cpp2rust_alternative_20(LvalueRef::bind(&(*v).__all.__base))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -321,7 +321,7 @@ impl std___cpp2rust_visitor_long__1_ {
                 return std___cpp2rust_visitor_long__1_::visit_from_2_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( v ) , ) ;
             }
         }
-        return std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__int_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( ((get_12 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut i32 ) ) , ) ;
+        return std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__int_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( ((get_21 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut i32 ) ) , ) ;
     }
     pub unsafe fn visit_from_2_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref(
         f: RvalueRef<FnPtr<Generic>>,
@@ -330,7 +330,7 @@ impl std___cpp2rust_visitor_long__1_ {
         let f = (f.as_ptr() as *mut FnPtr<Generic>);
         let v = (v.as_ptr() as *mut std_variant_int__double_);
         {}
-        return std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__double_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( ((get_13 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut f64 ) ) , ) ;
+        return std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__double_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( ((get_22 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut f64 ) ) , ) ;
     }
 }
 #[repr(C)]
@@ -365,7 +365,7 @@ impl std___cpp2rust_visitor_long__0_ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub unsafe fn visit_16(
+pub unsafe fn visit_25(
     f: RvalueRef<FnPtr<Generic>>,
     variants: LvalueRef<std_variant_int__double_>,
 ) -> i64 {
@@ -378,7 +378,7 @@ pub unsafe fn visit_16(
     }
     return std___cpp2rust_visitor_long__1_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( variants ) , ) ;
 }
-pub unsafe fn __cpp2rust_variant_equal_17(
+pub unsafe fn __cpp2rust_variant_equal_26(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> bool {
@@ -387,23 +387,23 @@ pub unsafe fn __cpp2rust_variant_equal_17(
     {
         if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*a)))) != (0_u64 as usize))
         {
-            return __cpp2rust_variant_equal_18(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_equal_27(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return ((*((get_14(LvalueRef::bind(a))).as_ptr() as *const i32))
-        == (*((get_14(LvalueRef::bind(b))).as_ptr() as *const i32)));
+    return ((*((get_23(LvalueRef::bind(a))).as_ptr() as *const i32))
+        == (*((get_23(LvalueRef::bind(b))).as_ptr() as *const i32)));
 }
-pub unsafe fn __cpp2rust_variant_equal_18(
+pub unsafe fn __cpp2rust_variant_equal_27(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> bool {
     let a = (a.as_ptr() as *const std_variant_int__double_);
     let b = (b.as_ptr() as *const std_variant_int__double_);
     {}
-    return ((*((get_15(LvalueRef::bind(a))).as_ptr() as *const f64))
-        == (*((get_15(LvalueRef::bind(b))).as_ptr() as *const f64)));
+    return ((*((get_24(LvalueRef::bind(a))).as_ptr() as *const f64))
+        == (*((get_24(LvalueRef::bind(b))).as_ptr() as *const f64)));
 }
-pub unsafe fn operator_eq_19(
+pub unsafe fn operator_eq_28(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> bool {
@@ -415,9 +415,9 @@ pub unsafe fn operator_eq_19(
         return false;
     }
     return (std_variant_int__double_::valueless_by_exception(LvalueRef::bind(&raw const (*a))))
-        || (__cpp2rust_variant_equal_17(LvalueRef::bind(a), LvalueRef::bind(b)));
+        || (__cpp2rust_variant_equal_26(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn __cpp2rust_variant_compare_20(
+pub unsafe fn __cpp2rust_variant_compare_29(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> libcc2rs::PartialOrdering {
@@ -426,17 +426,17 @@ pub unsafe fn __cpp2rust_variant_compare_20(
     {
         if ((std_variant_int__double_::index(LvalueRef::bind(&raw const (*a)))) != (0_u64 as usize))
         {
-            return __cpp2rust_variant_compare_21(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_compare_30(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
     return libcc2rs::PartialOrdering::from(
         (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(*((get_14(LvalueRef::bind(a))).as_ptr() as *const i32)),
-            &(*((get_14(LvalueRef::bind(b))).as_ptr() as *const i32)),
+            &(*((get_23(LvalueRef::bind(a))).as_ptr() as *const i32)),
+            &(*((get_23(LvalueRef::bind(b))).as_ptr() as *const i32)),
         ))),
     );
 }
-pub unsafe fn __cpp2rust_variant_compare_21(
+pub unsafe fn __cpp2rust_variant_compare_30(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> libcc2rs::PartialOrdering {
@@ -444,11 +444,11 @@ pub unsafe fn __cpp2rust_variant_compare_21(
     let b = (b.as_ptr() as *const std_variant_int__double_);
     {}
     return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
-        &(*((get_15(LvalueRef::bind(a))).as_ptr() as *const f64)),
-        &(*((get_15(LvalueRef::bind(b))).as_ptr() as *const f64)),
+        &(*((get_24(LvalueRef::bind(a))).as_ptr() as *const f64)),
+        &(*((get_24(LvalueRef::bind(b))).as_ptr() as *const f64)),
     ));
 }
-pub unsafe fn operator_cmp_22(
+pub unsafe fn operator_cmp_31(
     a: LvalueRef<Const<std_variant_int__double_>>,
     b: LvalueRef<Const<std_variant_int__double_>>,
 ) -> libcc2rs::PartialOrdering {
@@ -469,7 +469,7 @@ pub unsafe fn operator_cmp_22(
     if std_variant_int__double_::valueless_by_exception(LvalueRef::bind(&raw const (*a))) {
         return libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
     }
-    return __cpp2rust_variant_compare_20(LvalueRef::bind(a), LvalueRef::bind(b));
+    return __cpp2rust_variant_compare_29(LvalueRef::bind(a), LvalueRef::bind(b));
 }
 pub fn main() {
     unsafe {
@@ -496,7 +496,7 @@ unsafe fn main_0() -> i32 {
                 (libcc2rs::is_lt(
                     ({
                         let _a: *const std_variant_int__double_ = &a;
-                        operator_cmp_22(LvalueRef::bind(_a), LvalueRef::bind(&b))
+                        operator_cmp_31(LvalueRef::bind(_a), LvalueRef::bind(&b))
                     }),
                 ))
             };
@@ -511,7 +511,7 @@ unsafe fn main_0() -> i32 {
                     (libcc2rs::is_gt(
                         ({
                             let _a: *const std_variant_int__double_ = &c;
-                            operator_cmp_22(LvalueRef::bind(_a), LvalueRef::bind(&a))
+                            operator_cmp_31(LvalueRef::bind(_a), LvalueRef::bind(&a))
                         }),
                     )),
                 );
@@ -524,7 +524,7 @@ unsafe fn main_0() -> i32 {
                     (libcc2rs::is_lteq(
                         ({
                             let _a: *const std_variant_int__double_ = &a;
-                            operator_cmp_22(LvalueRef::bind(_a), LvalueRef::bind(&c))
+                            operator_cmp_31(LvalueRef::bind(_a), LvalueRef::bind(&c))
                         }),
                     )),
                 );
@@ -537,7 +537,7 @@ unsafe fn main_0() -> i32 {
                     ({
                         let _a: *const std_variant_int__double_ = &b;
                         let _b: *const std_variant_int__double_ = &b;
-                        operator_eq_19(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        operator_eq_28(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     }),
                 );
             }
@@ -561,7 +561,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            visit_16(RvalueRef::bind(&mut __tmp_7), LvalueRef::bind(&mut c))
+            visit_25(RvalueRef::bind(&mut __tmp_7), LvalueRef::bind(&mut c))
         })
     };
     {
@@ -591,8 +591,8 @@ impl MoveAssignable for std_variant_int__double_ {
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const variant_npos_2);
     std::cell::LazyCell::force(&*&raw const __copies_5);
-    std::cell::LazyCell::force(&*&raw const __moves_6);
-    std::cell::LazyCell::force(&*&raw const __copy_assigns_7);
-    std::cell::LazyCell::force(&*&raw const __move_assigns_8);
-    std::cell::LazyCell::force(&*&raw const variant_size_v_9);
+    std::cell::LazyCell::force(&*&raw const __moves_8);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_11);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_14);
+    std::cell::LazyCell::force(&*&raw const variant_size_v_17);
 }

@@ -1367,7 +1367,23 @@ impl SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                         temporary!(__tmp_3, {
                             (field_ptr!(__tmp_3.as_pointer(), v))
                                 .write(v.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                            let _unwind = ::libcc2rs::UnwindGuard::new({
+                                let __field = field_ptr!(__tmp_3.as_pointer(), v);
+                                move || {
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __field.offset(0),
+                                    ));
+                                }
+                            });
                             std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::constructor_6(field_ptr!(__tmp_3.as_pointer(), next), RvalueRef::bind(field_ptr!(this , h_) )) ;
+                            let _unwind = ::libcc2rs::UnwindGuard::new({
+                                let __field = field_ptr!(__tmp_3.as_pointer(), next);
+                                move || {
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __field.offset(0),
+                                    ));
+                                }
+                            });
                         });
                         make_unique_10(__tmp_2.as_pointer(), RvalueRef::bind(__tmp_3.as_pointer()))
                     })

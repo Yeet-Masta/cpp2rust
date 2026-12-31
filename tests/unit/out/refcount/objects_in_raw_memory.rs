@@ -504,11 +504,10 @@ fn main_0() -> i32 {
     })
     .as_pointer(),)
     {
-        (__tmp_5,) => __tmp_5.with_mut(|__b0| {
-            let mut __s = (Ptr::<i8>::from_string_literal(b"zero")).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        }),
+        (__tmp_5,) => {
+            let __s = (Ptr::<i8>::from_string_literal(b"zero")).to_c_bytes();
+            __tmp_5.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+        }
     };
     {
         let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(

@@ -40,11 +40,32 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
             }
         },
     };
+    // The other members are destroyed even if the destructor of one throws.
+    let throws = input
+        .attrs
+        .iter()
+        .any(|attr| attr.path().is_ident("throwing_destructor"));
+    let members: Vec<_> = destroyed
+        .iter()
+        .map(|member| {
+            if is_unsafe {
+                quote!(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#member)) };)
+            } else {
+                quote!(::libcc2rs::Destructible::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #member)));)
+            }
+        })
+        .collect();
+    let members = if throws {
+        let guarded = members.iter().rev();
+        quote!(#(let _member = ::libcc2rs::ScopeGuard::new(|| { #guarded });)*)
+    } else {
+        quote!(#(#members)*)
+    };
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
                 unsafe fn destroy(this: ::libcc2rs::LvalueRefUnsafe<Self>) {
-                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#destroyed)) };)*
+                    #members
                 }
                 #delete
             }
@@ -58,7 +79,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
                 fn destroy(#this: ::libcc2rs::LvalueRef<Self>) {
-                    #(::libcc2rs::Destructible::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #destroyed)));)*
+                    #members
                 }
                 #delete
             }

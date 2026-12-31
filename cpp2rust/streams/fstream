@@ -1,0 +1,565 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [file.streams].
+#ifndef _GLIBCXX_FSTREAM
+#define _GLIBCXX_FSTREAM 1
+
+#include <bits/codecvt.h>
+#include <cstdio>
+#include <istream>
+#include <ostream>
+#include <string>
+#include <type_traits>
+#include <vector>
+
+// Not a system header, even if one includes it.
+# 19 "fstream"
+namespace std {
+// The mode of fopen, or null for a combination that isn't valid.
+inline const char *__cpp2rust_file_mode(ios_base::openmode mode) {
+  int bits = int(mode & ~(ios_base::ate | ios_base::binary));
+  bool binary = (mode & ios_base::binary) != ios_base::openmode(0);
+  const int in = int(ios_base::in);
+  const int out = int(ios_base::out);
+  const int trunc = int(ios_base::trunc);
+  const int app = int(ios_base::app);
+  const int noreplace = int(_S_noreplace);
+  if (bits == out || bits == (out | trunc)) {
+    return binary ? "wb" : "w";
+  }
+  if (bits == (out | app) || bits == app) {
+    return binary ? "ab" : "a";
+  }
+  if (bits == in) {
+    return binary ? "rb" : "r";
+  }
+  if (bits == (in | out)) {
+    return binary ? "r+b" : "r+";
+  }
+  if (bits == (in | out | trunc)) {
+    return binary ? "w+b" : "w+";
+  }
+  if (bits == (in | out | app) || bits == (in | app)) {
+    return binary ? "a+b" : "a+";
+  }
+  if (bits == (out | noreplace) || bits == (out | trunc | noreplace)) {
+    return binary ? "wbx" : "wx";
+  }
+  if (bits == (in | out | trunc | noreplace)) {
+    return binary ? "w+bx" : "w+x";
+  }
+  return nullptr;
+}
+
+#if __cplusplus >= 201703L
+// Whether Path is std::filesystem::path, whose header isn't included.
+template <class Path, class = void> struct __cpp2rust_is_path : false_type {};
+template <class Path>
+struct __cpp2rust_is_path<Path, void_t<decltype(Path::preferred_separator)>>
+    : true_type {};
+#endif
+
+template <class CharT, class Traits>
+class basic_filebuf : public basic_streambuf<CharT, Traits> {
+public:
+  typedef CharT char_type;
+  typedef Traits traits_type;
+  typedef typename Traits::int_type int_type;
+  typedef typename Traits::pos_type pos_type;
+  typedef typename Traits::off_type off_type;
+  typedef codecvt<CharT, char, mbstate_t> __codecvt_type;
+
+  basic_filebuf()
+      : file_(nullptr), mode_(ios_base::openmode(0)), writing_(false),
+        reading_(false), state_(), read_state_(), buffer_position_(0), next_(0),
+        kept_(0) {}
+  ~basic_filebuf() override { __close(); }
+  basic_filebuf(const basic_filebuf &) = delete;
+  basic_filebuf &operator=(const basic_filebuf &) = delete;
+  basic_filebuf(basic_filebuf &&other) : basic_filebuf() { swap(other); }
+  basic_filebuf &operator=(basic_filebuf &&other) {
+    close();
+    swap(other);
+    return *this;
+  }
+  void swap(basic_filebuf &other) {
+    size_t read = static_cast<size_t>(this->gptr() - this->eback());
+    size_t size = static_cast<size_t>(this->egptr() - this->eback());
+    size_t written = static_cast<size_t>(this->pptr() - this->pbase());
+    size_t other_read = static_cast<size_t>(other.gptr() - other.eback());
+    size_t other_size = static_cast<size_t>(other.egptr() - other.eback());
+    size_t other_written = static_cast<size_t>(other.pptr() - other.pbase());
+    basic_streambuf<CharT, Traits>::swap(other);
+    std::swap(file_, other.file_);
+    std::swap(mode_, other.mode_);
+    std::swap(writing_, other.writing_);
+    std::swap(reading_, other.reading_);
+    std::swap(state_, other.state_);
+    std::swap(read_state_, other.read_state_);
+    std::swap(buffer_position_, other.buffer_position_);
+    std::swap(next_, other.next_);
+    std::swap(kept_, other.kept_);
+    chars_.swap(other.chars_);
+    bytes_.swap(other.bytes_);
+    __set_pointers(other_read, other_size, other_written);
+    other.__set_pointers(read, size, written);
+  }
+
+  bool is_open() const { return file_ != nullptr; }
+  basic_filebuf *open(const char *name, ios_base::openmode mode) {
+    const char *flags = __cpp2rust_file_mode(mode);
+    if (file_ != nullptr || flags == nullptr) {
+      return nullptr;
+    }
+    file_ = fopen(name, flags);
+    if (file_ == nullptr) {
+      return nullptr;
+    }
+    // This has a buffer of its own.
+    setvbuf(file_, nullptr, _IONBF, 0);
+    mode_ = mode;
+    if ((mode & ios_base::app) != ios_base::openmode(0)) {
+      mode_ |= ios_base::out;
+    }
+    writing_ = false;
+    reading_ = false;
+    state_ = mbstate_t();
+    if ((mode & ios_base::ate) != ios_base::openmode(0) &&
+        fseek(file_, 0, SEEK_END) != 0) {
+      close();
+      return nullptr;
+    }
+    return this;
+  }
+  basic_filebuf *open(const string &name, ios_base::openmode mode) {
+    return open(name.c_str(), mode);
+  }
+#if __cplusplus >= 201703L
+  template <class Path, class = enable_if_t<__cpp2rust_is_path<Path>::value>>
+  basic_filebuf *open(const Path &name, ios_base::openmode mode) {
+    return open(name.c_str(), mode);
+  }
+#endif
+  basic_filebuf *close() {
+    if (file_ == nullptr) {
+      return nullptr;
+    }
+    return __close() ? this : nullptr;
+  }
+
+protected:
+  streamsize showmanyc() override {
+    if (!__can(ios_base::in)) {
+      return -1;
+    }
+    streamsize n = this->egptr() - this->gptr();
+    if (!writing_ && __codecvt().encoding() == 1) {
+      long position = ftell(file_);
+      if (position >= 0 && fseek(file_, 0, SEEK_END) == 0) {
+        n += ftell(file_) - position;
+        fseek(file_, position, SEEK_SET);
+      }
+    }
+    return n;
+  }
+  int_type underflow() override {
+    if (!__can(ios_base::in)) {
+      return Traits::eof();
+    }
+    if (writing_) {
+      if (!__write_pending()) {
+        return Traits::eof();
+      }
+      fseek(file_, 0, SEEK_CUR);
+      __stop();
+    }
+    if (reading_ && this->gptr() != this->egptr()) {
+      return Traits::to_int_type(*this->gptr());
+    }
+    if (chars_.empty()) {
+      chars_.resize(__size);
+    }
+    // A character that can be put back.
+    kept_ = 0;
+    if (reading_ && this->gptr() != this->eback()) {
+      chars_[0] = this->gptr()[-1];
+      kept_ = 1;
+    }
+    size_t read = __read(kept_);
+    reading_ = true;
+    CharT *data = chars_.data();
+    this->setg(data, data + kept_, data + kept_ + read);
+    return read != 0 ? Traits::to_int_type(*this->gptr()) : Traits::eof();
+  }
+  int_type pbackfail(int_type c = Traits::eof()) override {
+    if (!__can(ios_base::in) || writing_) {
+      return Traits::eof();
+    }
+    if (this->eback() == this->gptr()) {
+      if (Traits::eq_int_type(seekoff(-1, ios_base::cur) ==
+                                      pos_type(off_type(-1))
+                                  ? Traits::eof()
+                                  : underflow(),
+                              Traits::eof())) {
+        return Traits::eof();
+      }
+    } else {
+      this->gbump(-1);
+    }
+    if (Traits::eq_int_type(c, Traits::eof())) {
+      return Traits::not_eof(c);
+    }
+    *this->gptr() = Traits::to_char_type(c);
+    return c;
+  }
+  int_type overflow(int_type c = Traits::eof()) override {
+    if (!__can(ios_base::out)) {
+      return Traits::eof();
+    }
+    if (!writing_ && !__start_writing()) {
+      return Traits::eof();
+    }
+    if (this->pptr() != this->pbase() && !__write_pending()) {
+      return Traits::eof();
+    }
+    if (!Traits::eq_int_type(c, Traits::eof())) {
+      *this->pptr() = Traits::to_char_type(c);
+      this->pbump(1);
+    }
+    return Traits::not_eof(c);
+  }
+  basic_streambuf<CharT, Traits> *setbuf(CharT *, streamsize) override {
+    return this;
+  }
+  pos_type seekoff(off_type offset, ios_base::seekdir from,
+                   ios_base::openmode = ios_base::in | ios_base::out) override {
+    int width = file_ != nullptr ? __codecvt().encoding() : 0;
+    if (width < 0) {
+      width = 0;
+    }
+    if (file_ == nullptr || (offset != 0 && width <= 0)) {
+      return pos_type(off_type(-1));
+    }
+    mbstate_t state = mbstate_t();
+    if (from == ios_base::cur) {
+      long position = 0;
+      if (reading_) {
+        position = __tell_read(state);
+        if (offset == 0) {
+          pos_type result = pos_type(off_type(position));
+          result.state(state);
+          return result;
+        }
+      } else {
+        if (writing_ && !__write_pending()) {
+          return pos_type(off_type(-1));
+        }
+        position = ftell(file_);
+        if (offset == 0) {
+          pos_type result = pos_type(off_type(position));
+          result.state(state_);
+          return result;
+        }
+      }
+      return __seek(position + offset * width, SEEK_SET, state);
+    }
+    return __seek(offset * width, from == ios_base::beg ? SEEK_SET : SEEK_END,
+                  state);
+  }
+  pos_type seekpos(pos_type position,
+                   ios_base::openmode = ios_base::in | ios_base::out) override {
+    return file_ == nullptr
+               ? pos_type(off_type(-1))
+               : __seek(off_type(position), SEEK_SET, position.state());
+  }
+  int sync() override {
+    return !writing_ || (__write_pending() && fflush(file_) == 0) ? 0 : -1;
+  }
+  void imbue(const locale &) override {
+    if (writing_) {
+      __write_pending();
+    }
+  }
+
+private:
+  static constexpr size_t __size = 8192;
+
+  bool __can(ios_base::openmode mode) const {
+    return file_ != nullptr && (mode_ & mode) != ios_base::openmode(0);
+  }
+  const __codecvt_type &__codecvt() const {
+    return use_facet<__codecvt_type>(this->getloc());
+  }
+  void __set_pointers(size_t read, size_t size, size_t written) {
+    this->setg(nullptr, nullptr, nullptr);
+    this->setp(nullptr, nullptr);
+    CharT *data = chars_.data();
+    if (reading_) {
+      this->setg(data, data + read, data + size);
+    }
+    if (writing_) {
+      this->setp(data, data + chars_.size());
+      this->pbump(static_cast<int>(written));
+    }
+  }
+  void __stop() {
+    writing_ = false;
+    reading_ = false;
+    this->setg(nullptr, nullptr, nullptr);
+    this->setp(nullptr, nullptr);
+    bytes_.clear();
+    next_ = 0;
+    kept_ = 0;
+  }
+  bool __start_writing() {
+    if (reading_) {
+      mbstate_t state = mbstate_t();
+      long position = __tell_read(state);
+      if (__seek(position, SEEK_SET, state) == pos_type(off_type(-1))) {
+        return false;
+      }
+    }
+    if (chars_.empty()) {
+      chars_.resize(__size);
+    }
+    writing_ = true;
+    __set_pointers(0, 0, 0);
+    return true;
+  }
+  // Reads characters after the first ones, and returns their number.
+  size_t __read(size_t begin) {
+    const __codecvt_type &conversion = __codecvt();
+    CharT *to = chars_.data() + begin;
+    CharT *to_end = chars_.data() + chars_.size();
+    bytes_.erase(bytes_.begin(), bytes_.begin() + static_cast<long>(next_));
+    next_ = 0;
+    read_state_ = state_;
+    while (true) {
+      // The bytes of a character that isn't complete are the first ones.
+      size_t old = bytes_.size();
+      bytes_.resize(old + __size / 2);
+      size_t n = fread(bytes_.data() + old, 1, __size / 2, file_);
+      bytes_.resize(old + n);
+      buffer_position_ = ftell(file_) - static_cast<long>(bytes_.size());
+      if (bytes_.empty()) {
+        return 0;
+      }
+      const char *next = bytes_.data();
+      CharT *to_next = to;
+      codecvt_base::result result =
+          conversion.in(state_, bytes_.data(), bytes_.data() + bytes_.size(),
+                        next, to, to_end, to_next);
+      if (result == codecvt_base::noconv) {
+        __copy_bytes(to);
+        next_ = bytes_.size();
+        return bytes_.size();
+      }
+      next_ = static_cast<size_t>(next - bytes_.data());
+      if (to_next != to) {
+        return static_cast<size_t>(to_next - to);
+      }
+      if (result == codecvt_base::error) {
+        throw ios_base::failure("basic_filebuf::underflow invalid byte "
+                                "sequence in file");
+      }
+      if (n == 0) {
+        throw ios_base::failure("basic_filebuf::underflow incomplete "
+                                "character in file");
+      }
+    }
+  }
+  void __copy_bytes(CharT *to) {
+    for (size_t i = 0; i < bytes_.size(); ++i) {
+      to[i] = static_cast<CharT>(bytes_[i]);
+    }
+  }
+  // The position in the file of the next character to read.
+  long __tell_read(mbstate_t &state) {
+    const __codecvt_type &conversion = __codecvt();
+    long unread = this->egptr() - this->gptr();
+    if (conversion.always_noconv()) {
+      return buffer_position_ + static_cast<long>(next_) - unread;
+    }
+    if (unread == 0) {
+      state = state_;
+      return buffer_position_ + static_cast<long>(next_);
+    }
+    state = read_state_;
+    size_t read = static_cast<size_t>(this->gptr() - this->eback());
+    return buffer_position_ +
+           conversion.length(state, bytes_.data(), bytes_.data() + next_,
+                             read > kept_ ? read - kept_ : 0);
+  }
+  bool __write_pending() {
+    const CharT *next = this->pbase();
+    const CharT *end = this->pptr();
+    const __codecvt_type &conversion = __codecvt();
+    bool good = true;
+    while (good && next != end) {
+      char bytes[1024];
+      char *bytes_end = bytes;
+      const CharT *begin = next;
+      codecvt_base::result result = conversion.out(
+          state_, begin, end, next, &bytes[0], &bytes[0] + 1024, bytes_end);
+      if (result == codecvt_base::noconv) {
+        vector<char> copy;
+        for (; next != end; ++next) {
+          copy.push_back(static_cast<char>(*next));
+        }
+        good = fwrite(copy.data(), 1, copy.size(), file_) == copy.size();
+        break;
+      }
+      size_t n = static_cast<size_t>(bytes_end - &bytes[0]);
+      good = fwrite(&bytes[0], 1, n, file_) == n &&
+             result != codecvt_base::error && (n != 0 || next != begin);
+    }
+    CharT *data = chars_.data();
+    this->setp(data, data + chars_.size());
+    return good;
+  }
+  pos_type __seek(long offset, int from, mbstate_t state) {
+    bool good = true;
+    if (writing_) {
+      good = __write_pending() && __unshift();
+    }
+    if (!good || fseek(file_, offset, from) != 0) {
+      return pos_type(off_type(-1));
+    }
+    __stop();
+    state_ = state;
+    pos_type result = pos_type(off_type(ftell(file_)));
+    result.state(state);
+    return result;
+  }
+  bool __unshift() {
+    char bytes[16];
+    char *next = &bytes[0];
+    codecvt_base::result result =
+        __codecvt().unshift(state_, &bytes[0], &bytes[0] + 16, next);
+    size_t n = static_cast<size_t>(next - &bytes[0]);
+    return result != codecvt_base::error &&
+           (n == 0 || fwrite(&bytes[0], 1, n, file_) == n);
+  }
+  bool __close() {
+    if (file_ == nullptr) {
+      return true;
+    }
+    bool good = !writing_ || (__write_pending() && __unshift());
+    __stop();
+    good = fclose(file_) == 0 && good;
+    file_ = nullptr;
+    mode_ = ios_base::openmode(0);
+    return good;
+  }
+
+  FILE *file_;
+  ios_base::openmode mode_;
+  bool writing_;
+  bool reading_;
+  // Of the conversion, at the end of the buffer and at its begin.
+  mbstate_t state_;
+  mbstate_t read_state_;
+  vector<CharT> chars_;
+  // The bytes that were read, which start at a position of the file. The
+  // characters up to next_ are converted.
+  vector<char> bytes_;
+  long buffer_position_;
+  size_t next_;
+  // The number of characters of the previous ones, for putting them back.
+  size_t kept_;
+};
+template <class C, class T>
+void swap(basic_filebuf<C, T> &a, basic_filebuf<C, T> &b) {
+  a.swap(b);
+}
+
+#if __cplusplus >= 201703L
+#define __CPP2RUST_FILE_STREAM_CXX17(Name, Default, Mode)                      \
+  template <class Path, class = enable_if_t<__cpp2rust_is_path<Path>::value>>  \
+  explicit Name(const Path &name, ios_base::openmode mode = Default)           \
+      : Name(name.c_str(), mode) {}                                            \
+  template <class Path, class = enable_if_t<__cpp2rust_is_path<Path>::value>>  \
+  void open(const Path &name, ios_base::openmode mode = Default) {             \
+    open(name.c_str(), mode);                                                  \
+  }
+#else
+#define __CPP2RUST_FILE_STREAM_CXX17(Name, Default, Mode)
+#endif
+
+#define __CPP2RUST_FILE_STREAM(Name, Base, Default, Mode)                      \
+  template <class CharT, class Traits>                                         \
+  class Name : public Base<CharT, Traits> {                                    \
+  public:                                                                      \
+    typedef CharT char_type;                                                   \
+    typedef Traits traits_type;                                                \
+    typedef typename Traits::int_type int_type;                                \
+    typedef typename Traits::pos_type pos_type;                                \
+    typedef typename Traits::off_type off_type;                                \
+    typedef basic_filebuf<CharT, Traits> __filebuf_type;                       \
+                                                                               \
+    Name() : Base<CharT, Traits>() { this->init(&buffer_); }                   \
+    explicit Name(const char *name, ios_base::openmode mode = Default)         \
+        : Base<CharT, Traits>() {                                              \
+      this->init(&buffer_);                                                    \
+      open(name, mode);                                                        \
+    }                                                                          \
+    explicit Name(const string &name, ios_base::openmode mode = Default)       \
+        : Name(name.c_str(), mode) {}                                          \
+    ~Name() override {}                                                        \
+    Name(const Name &) = delete;                                               \
+    Name &operator=(const Name &) = delete;                                    \
+    Name(Name &&other)                                                         \
+        : Base<CharT, Traits>(std::move(other)),                               \
+          buffer_(std::move(other.buffer_)) {                                  \
+      this->set_rdbuf(&buffer_);                                               \
+    }                                                                          \
+    Name &operator=(Name &&other) {                                            \
+      Base<CharT, Traits>::operator=(std::move(other));                        \
+      buffer_ = std::move(other.buffer_);                                      \
+      return *this;                                                            \
+    }                                                                          \
+    void swap(Name &other) {                                                   \
+      Base<CharT, Traits>::swap(other);                                        \
+      buffer_.swap(other.buffer_);                                             \
+    }                                                                          \
+                                                                               \
+    __filebuf_type *rdbuf() const {                                            \
+      return const_cast<__filebuf_type *>(&buffer_);                           \
+    }                                                                          \
+    bool is_open() const { return buffer_.is_open(); }                         \
+    void open(const char *name, ios_base::openmode mode = Default) {           \
+      if (buffer_.open(name, mode | (Mode)) == nullptr) {                      \
+        this->setstate(ios_base::failbit);                                     \
+      } else {                                                                 \
+        this->clear();                                                         \
+      }                                                                        \
+    }                                                                          \
+    void open(const string &name, ios_base::openmode mode = Default) {         \
+      open(name.c_str(), mode);                                                \
+    }                                                                          \
+    void close() {                                                             \
+      if (buffer_.close() == nullptr) {                                        \
+        this->setstate(ios_base::failbit);                                     \
+      }                                                                        \
+    }                                                                          \
+    __CPP2RUST_FILE_STREAM_CXX17(Name, Default, Mode)                          \
+                                                                               \
+  private:                                                                     \
+    __filebuf_type buffer_;                                                    \
+  };                                                                           \
+  template <class C, class T> void swap(Name<C, T> &a, Name<C, T> &b) {        \
+    a.swap(b);                                                                 \
+  }
+__CPP2RUST_FILE_STREAM(basic_ifstream, basic_istream, ios_base::in,
+                       ios_base::in)
+__CPP2RUST_FILE_STREAM(basic_ofstream, basic_ostream, ios_base::out,
+                       ios_base::out)
+__CPP2RUST_FILE_STREAM(basic_fstream, basic_iostream,
+                       ios_base::in | ios_base::out, ios_base::openmode(0))
+#undef __CPP2RUST_FILE_STREAM
+#undef __CPP2RUST_FILE_STREAM_CXX17
+} // namespace std
+
+#endif

@@ -2482,18 +2482,21 @@ pub unsafe fn reference_46(counter: LvalueRef<i32>) -> LvalueRef<i32> {
     return LvalueRef::bind(counter);
 }
 pub static mut global_map_47: std::cell::LazyCell<
-    std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
+    Box<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___>,
 > = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static: std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ = {
-            let mut __v: std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ =
-                ZeroInitialization::zero_init();
-            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_1(&raw mut __v) ;
+        let __static: Box<
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
+        > = {
+            let mut __v: Box<
+                std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
+            > = Box::new(ZeroInitialization::zero_init());
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_1(&raw mut *__v) ;
             __v
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47),
             ))
         });
         __static
@@ -2504,7 +2507,7 @@ pub static mut global_counter_49: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut seed_50: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        ( * ((std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_48)) ) , ) ).as_ptr() as *mut i32 ) ) = 10 ;
+        ( * ((std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_48)) ) , ) ).as_ptr() as *mut i32 ) ) = 10 ;
         0
     }
 });
@@ -2517,7 +2520,7 @@ pub static mut global_hit_51: std::cell::LazyCell<(
             std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
             bool,
         ) = ZeroInitialization::zero_init();
-        std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::try_emplace_8_int_ref ( LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47)) ) , &raw mut __v , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_48)) ) , LvalueRef ::bind ( & mut ( * (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_49)) .prefix_inc() ) ) , ) ;
+        std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::try_emplace_8_int_ref ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47)) ) , &raw mut __v , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_48)) ) , LvalueRef ::bind ( & mut ( * (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_49)) .prefix_inc() ) ) , ) ;
         __v
     }
 });

@@ -1,0 +1,16 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [locale.syn].
+#ifndef _GLIBCXX_LOCALE
+#define _GLIBCXX_LOCALE 1
+
+#include <bits/codecvt.h>
+#include <bits/locale_classes.h>
+#include <bits/locale_conv.h>
+#include <bits/locale_facets.h>
+#include <bits/locale_facets_nonio.h>
+#include <bits/localefwd.h>
+
+#endif

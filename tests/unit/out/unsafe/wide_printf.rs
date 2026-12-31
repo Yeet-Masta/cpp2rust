@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
         .cast_const()),
         (c_stdout()),
     );
-    libcc2rs::c_api::fputwc((120 as i32), c_stdout());
+    libcc2rs::c_api::putwc((120 as i32), c_stdout());
     libcc2rs::c_api::fputwc((10 as i32), (c_stdout()));
     libcc2rs::c_api::fwprintf(
         c_stdout() as *mut ::libc::FILE,

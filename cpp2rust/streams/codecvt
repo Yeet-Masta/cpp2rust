@@ -1,0 +1,214 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [depr.locale.stdcvt].
+#ifndef _GLIBCXX_CODECVT
+#define _GLIBCXX_CODECVT 1
+
+#include <bits/codecvt.h>
+
+// Not a system header, even if one includes it.
+# 13 "codecvt"
+namespace std {
+enum codecvt_mode {
+  consume_header = 4,
+  generate_header = 2,
+  little_endian = 1
+};
+
+// Between a sequence of Elem and one of bytes, the first of which may tell the
+// order. Kind is 0 for UTF-8, 1 for UTF-16 and 2 for UTF-8 with Elem being a
+// unit of UTF-16.
+template <class Elem, unsigned long Max, codecvt_mode Mode, int Kind>
+class __cpp2rust_bytes_codecvt : public codecvt<Elem, char, mbstate_t> {
+public:
+  explicit __cpp2rust_bytes_codecvt(size_t references = 0)
+      : codecvt<Elem, char, mbstate_t>(references) {}
+
+protected:
+  typedef codecvt_base::result result;
+  ~__cpp2rust_bytes_codecvt() override {}
+
+  static constexpr bool __pairs = Kind == 2;
+  // A character of UCS-2 has no pairs.
+  static constexpr unsigned long __max() {
+    return !__pairs && sizeof(Elem) == 2 && Max > 0xffff ? 0xffff : Max;
+  }
+  static int __read_element(const Elem *from, const Elem *end, char32_t &c) {
+    int size = 1;
+    if (__pairs) {
+      size = __cpp2rust_utf::read_utf16(from, end, c);
+    } else {
+      c = static_cast<char32_t>(*from);
+    }
+    return size > 0 && (c > __max() || (c >= 0xd800 && c < 0xe000)) ? -1 : size;
+  }
+  static int __write_element(char32_t c, Elem *to, const Elem *end) {
+    if (c > __max()) {
+      return -1;
+    }
+    if (__pairs) {
+      return __cpp2rust_utf::write_utf16(c, to, end);
+    }
+    if (to == end) {
+      return 0;
+    }
+    *to = static_cast<Elem>(c);
+    return 1;
+  }
+  static int __read_bytes(const char *from, const char *end, char32_t &c,
+                          bool little) {
+    if (Kind != 1) {
+      return __cpp2rust_utf::read_utf8(from, end, c);
+    }
+    long size = end - from;
+    if (size < 2) {
+      return 0;
+    }
+    char16_t units[2] = {__unit(from, little), 0};
+    if (size >= 4) {
+      units[1] = __unit(from + 2, little);
+    }
+    return 2 * __cpp2rust_utf::read_utf16(&units[0],
+                                          &units[0] + (size >= 4 ? 2 : 1), c);
+  }
+  static char16_t __unit(const char *from, bool little) {
+    unsigned a = static_cast<unsigned char>(from[0]);
+    unsigned b = static_cast<unsigned char>(from[1]);
+    return static_cast<char16_t>(little ? a | (b << 8) : (a << 8) | b);
+  }
+  static int __write_bytes(char32_t c, char *to, const char *end) {
+    if (Kind != 1) {
+      return __cpp2rust_utf::write_utf8(c, to, end);
+    }
+    char16_t units[2] = {0, 0};
+    int size = __cpp2rust_utf::write_utf16(c, &units[0], &units[0] + 2);
+    if (end - to < 2 * size) {
+      return 0;
+    }
+    for (int i = 0; i < size; ++i) {
+      char low = static_cast<char>(units[i] & 0xff);
+      char high = static_cast<char>(units[i] >> 8);
+      bool little = (Mode & little_endian) != 0;
+      to[2 * i] = little ? low : high;
+      to[2 * i + 1] = little ? high : low;
+    }
+    return 2 * size;
+  }
+
+  // The state is 1 after the header, and 2 if it is that of little endian.
+  result do_out(mbstate_t &state, const Elem *from, const Elem *from_end,
+                const Elem *&from_next, char *to, char *to_end,
+                char *&to_next) const override {
+    if ((Mode & generate_header) != 0 && state.__count == 0 &&
+        from != from_end) {
+      int size = __write_bytes(0xfeff, to, to_end);
+      if (size == 0) {
+        from_next = from;
+        to_next = to;
+        return codecvt_base::partial;
+      }
+      to += size;
+      state.__count = 1;
+    }
+    return __cpp2rust_utf::convert(from, from_end, from_next, to, to_end,
+                                   to_next, __read_element, __write_bytes);
+  }
+  // Returns the number of bytes of the header, or -1 if more are needed.
+  static int __skip_header(mbstate_t &state, const char *from,
+                           const char *from_end, bool &little) {
+    little = (Mode & little_endian) != 0;
+    if ((Mode & consume_header) == 0) {
+      return 0;
+    }
+    if (state.__count != 0) {
+      little = Kind == 1 && state.__count == 2;
+      return 0;
+    }
+    if (from == from_end) {
+      return 0;
+    }
+    char32_t c = 0;
+    int size = 0;
+    if (Kind == 1) {
+      if (from_end - from < 2) {
+        return -1;
+      }
+      char16_t unit = __unit(from, little);
+      size = unit == 0xfeff || unit == 0xfffe ? 2 : 0;
+      little = unit == 0xfffe ? !little : little;
+    } else if (static_cast<unsigned char>(*from) == 0xef) {
+      size = __cpp2rust_utf::read_utf8(from, from_end, c);
+      if (size == 0) {
+        return -1;
+      }
+      size = c == 0xfeff ? size : 0;
+    }
+    state.__count = little ? 2 : 1;
+    return size;
+  }
+  result do_in(mbstate_t &state, const char *from, const char *from_end,
+               const char *&from_next, Elem *to, Elem *to_end,
+               Elem *&to_next) const override {
+    bool little = false;
+    int header = __skip_header(state, from, from_end, little);
+    if (header < 0) {
+      from_next = from;
+      to_next = to;
+      return codecvt_base::partial;
+    }
+    return __cpp2rust_utf::convert(
+        from + header, from_end, from_next, to, to_end, to_next,
+        [little](const char *next, const char *end, char32_t &c) {
+          return __read_bytes(next, end, c, little);
+        },
+        __write_element);
+  }
+  int do_length(mbstate_t &state, const char *from, const char *end,
+                size_t max) const override {
+    bool little = false;
+    int header = __skip_header(state, from, end, little);
+    const char *next = from + (header < 0 ? 0 : header);
+    while (header >= 0 && next != end) {
+      char32_t c = 0;
+      int size = __read_bytes(next, end, c, little);
+      size_t units = __pairs && c >= 0x10000 ? 2 : 1;
+      if (size <= 0 || c > __max() || max < units) {
+        break;
+      }
+      max -= units;
+      next += size;
+    }
+    return static_cast<int>(next - from);
+  }
+  int do_encoding() const noexcept override { return 0; }
+  bool do_always_noconv() const noexcept override { return false; }
+  int do_max_length() const noexcept override {
+    int header = (Mode & consume_header) != 0 ? (Kind == 1 ? 2 : 3) : 0;
+    return header + (Kind == 1 ? (__max() > 0xffff ? 4 : 2)
+                               : (__max() > 0xffff ? 4 : 3));
+  }
+  result do_unshift(mbstate_t &, char *to, char *,
+                    char *&to_next) const override {
+    to_next = to;
+    return codecvt_base::noconv;
+  }
+};
+
+#define __CPP2RUST_BYTES_CODECVT(Name, Kind)                                   \
+  template <class Elem, unsigned long Max = 0x10ffff,                          \
+            codecvt_mode Mode = (codecvt_mode)0>                               \
+  class Name : public __cpp2rust_bytes_codecvt<Elem, Max, Mode, Kind> {        \
+  public:                                                                      \
+    explicit Name(size_t references = 0)                                       \
+        : __cpp2rust_bytes_codecvt<Elem, Max, Mode, Kind>(references) {}       \
+    ~Name() override {}                                                        \
+  };
+__CPP2RUST_BYTES_CODECVT(codecvt_utf8, 0)
+__CPP2RUST_BYTES_CODECVT(codecvt_utf16, 1)
+__CPP2RUST_BYTES_CODECVT(codecvt_utf8_utf16, 2)
+#undef __CPP2RUST_BYTES_CODECVT
+} // namespace std
+
+#endif

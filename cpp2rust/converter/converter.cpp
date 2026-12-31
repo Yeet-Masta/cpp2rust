@@ -45,6 +45,9 @@ std::unordered_map<std::string, std::string> Converter::inner_structs_;
 std::unordered_set<std::string> Converter::decl_ids_;
 std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
+std::vector<std::string> Converter::constant_inits_;
+std::unordered_map<std::string, std::vector<std::string>>
+    Converter::global_references_;
 Converter::RecordIndex Converter::record_decls_;
 std::map<std::string, Converter::DeferredBlock> Converter::deferred_impls_;
 std::map<std::string, std::map<std::string, size_t>> Converter::overloads_;
@@ -127,6 +130,82 @@ std::string Converter::ForceGlobalInit(const clang::VarDecl *decl) {
                            name);
 }
 
+std::string Converter::GetGlobalObject(const clang::VarDecl *decl) {
+  return std::format("(*{})", GetLazyStatic(GetNamedDeclAsString(decl), decl));
+}
+
+bool Converter::InitRefersToItself(const clang::VarDecl *decl) {
+  if (!decl->hasInit() || decl->getType()->isReferenceType() ||
+      IsThreadLocal(decl)) {
+    return false;
+  }
+  auto name = GetNamedDeclAsString(decl);
+  std::vector<std::string> pending;
+  ForEachGlobal(decl->getInit(), [&](const clang::VarDecl *var) {
+    pending.push_back(GetNamedDeclAsString(var));
+  });
+  global_references_[name] = pending;
+  std::unordered_set<std::string> seen;
+  while (!pending.empty()) {
+    auto next = std::move(pending.back());
+    pending.pop_back();
+    if (next == name) {
+      return true;
+    }
+    if (auto it = global_references_.find(next);
+        it != global_references_.end() && seen.insert(next).second) {
+      llvm::append_range(pending, it->second);
+    }
+  }
+  return false;
+}
+
+std::string Converter::ConvertStaticStorage(const clang::VarDecl *decl) {
+  if (ConstructsStaticInPlace(decl)) {
+    return std::format("Box::new({})", PlacementStorageValue(decl->getType()));
+  }
+  return decl->getType()->isArrayType() ? ConvertVarDefaultInit(decl)
+                                        : ConvertVarZeroInit(decl);
+}
+
+void Converter::ConvertSelfReferentialGlobal(clang::VarDecl *decl) {
+  {
+    ScopedValue later(stores_global_later_, true);
+    ConvertGlobalVarDecl(decl);
+  }
+  auto *init = decl->getInit();
+  bool constant = HasConstantEvaluatedInit(ctx_, decl);
+  if (decl->isStaticLocal() && !constant) {
+    ReportUnsupported("a self-referential initializer of a static local "
+                      "variable that isn't constant");
+  }
+  std::string body;
+  {
+    Buffer buf(*this);
+    ScopedValue is_constant(constant_evaluated_, constant);
+    ScopedValue extending(extending_decl_, decl);
+    auto receiver = GetPlacementReceiver(GetGlobalObject(decl));
+    auto *list = clang::dyn_cast<clang::InitListExpr>(init->IgnoreImplicit());
+    if (list && !list->isTransparent() &&
+        (decl->getType()->isArrayType() ||
+         (decl->getType()->isRecordType() &&
+          IsUserDefinedDecl(decl->getType()->getAsRecordDecl()) &&
+          !decl->getType()->isUnionType()))) {
+      ConvertInitListIntoStorage(list, std::format("({})", receiver));
+    } else {
+      ConvertFullExpression([&] {
+        BuildOrWriteIntoStorage(decl->getType().getUnqualifiedType(), init,
+                                receiver);
+      });
+    }
+    StrCat(token::kSemiColon);
+    body = std::move(buf).str();
+  }
+  auto name = "__init_" + GetNamedDeclAsString(decl);
+  StrCat(std::format("{} fn {}() {{ {} }}", keyword_unsafe_, name, body));
+  (constant ? constant_inits_ : global_inits_).push_back(name + "();");
+}
+
 std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
   if (IsThreadLocal(decl)) {
     return "libcc2rs::LazyThreadLocal";
@@ -136,19 +215,58 @@ std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
 
 std::string Converter::GetLazyStatic(std::string_view name,
                                      const clang::VarDecl *decl) {
-  return UsesThreads()
-             ? std::format("{}::get(&raw mut {})", GetLazyStaticType(decl),
-                           name)
-             : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
-                           name);
+  auto value =
+      UsesThreads()
+          ? std::format("{}::get(&raw mut {})", GetLazyStaticType(decl), name)
+          : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
+                        name);
+  return decl && ConstructsStaticInPlace(decl) ? "&mut **" + value : value;
+}
+
+bool Converter::ConstructsStaticInPlace(const clang::VarDecl *decl) {
+  return IsGlobalVar(decl) && MayHoldOwnAddress(decl->getType());
+}
+
+std::string Converter::StaticPlaceType(clang::QualType type) {
+  return std::format("Box<{}>", PlacementStorageType(type));
+}
+
+void Converter::ConvertStaticInPlace(clang::VarDecl *decl) {
+  auto type = decl->getType();
+  auto *init = decl->getInit();
+  auto *placement =
+      init ? GetTemporaryPlacementInitializer(ctx_, init, type) : nullptr;
+  if (placement) {
+    ConstructStaticInPlace(type, placement);
+  } else {
+    StrCat("Box::new");
+    PushParen paren(*this);
+    if (init) {
+      ConvertVarInit(type, init);
+    } else {
+      StrCat(ConvertVarDefaultInit(decl));
+    }
+  }
+}
+
+void Converter::ConstructStaticInPlace(clang::QualType type,
+                                       const clang::Expr *placement) {
+  PushBrace brace(*this);
+  StrCat(std::format("let mut __v: {} = Box::new({});", StaticPlaceType(type),
+                     PlacementStorageValue(type)));
+  ConstructInPlace(const_cast<clang::Expr *>(placement),
+                   GetPlacementReceiver("*__v"));
+  StrCat("__v");
 }
 
 void Converter::EmitGlobalInits(Model model, std::string &out) {
   out += model == Model::kUnsafe ? "pub unsafe fn __cpp2rust_init_globals() {\n"
                                  : "pub fn __cpp2rust_init_globals() {\n";
-  for (const auto &line : global_inits_) {
-    out += line;
-    out += '\n';
+  for (const auto *inits : {&constant_inits_, &global_inits_}) {
+    for (const auto &line : *inits) {
+      out += line;
+      out += '\n';
+    }
   }
   out += "}\n";
 }
@@ -501,9 +619,15 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     temporary.binding =
         std::format("temporary!({}, {})", name, std::move(buf).str());
   } else {
-    auto storage_type = TemporaryType(type);
+    // One that may hold its own address doesn't move.
+    bool in_place = placement && MayHoldOwnAddress(type);
+    auto storage_type = in_place ? StaticPlaceType(type) : TemporaryType(type);
     std::string value;
-    if (inline_value) {
+    if (in_place) {
+      Buffer buf(*this);
+      ConstructStaticInPlace(type, placement);
+      value = std::move(buf).str();
+    } else if (inline_value) {
       value = std::move(*inline_value);
     } else if (is_static) {
       // The initializer of the static variable has temporaries of its own.
@@ -526,7 +650,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
           std::format("static mut {} : {}<{}> = {}::new(|| unsafe {{ {} }});",
                       name, GetLazyStaticType(nullptr), storage_type,
                       GetLazyStaticType(nullptr), value);
-      temporary.ref = GetLazyStatic(name, nullptr);
+      temporary.ref =
+          (in_place ? "&mut **" : "") + GetLazyStatic(name, nullptr);
       borrows_ = outer_borrows;
       return temporary;
     }
@@ -1352,6 +1477,16 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
     return;
   }
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
+    if (MayThrow(dtor)) {
+      // The members are destroyed even if the destructor of the class, or of
+      // another member, throws.
+      auto fields = FieldsToDestroy(dtor->getParent());
+      for (auto *field : llvm::reverse(fields)) {
+        EmitDestroyGuard("_member", "ScopeGuard", DestroyMember(field));
+      }
+      ConvertBodyStmts(decl->getBody());
+      return;
+    }
     if (auto members = DestroyMembers(dtor->getParent()); !members.empty()) {
       // A return and the end of the local objects come before the members.
       bool is_block = LeavesDestructorBody(decl->getBody());
@@ -1479,7 +1614,11 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
   if (is_lazy) {
     StrCat(GetLazyStaticType(decl), token::kLt);
   }
-  Convert(qual_type);
+  if (is_lazy && ConstructsStaticInPlace(decl)) {
+    StrCat(StaticPlaceType(qual_type));
+  } else {
+    Convert(qual_type);
+  }
   if (is_lazy) {
     StrCat(token::kGt);
   }
@@ -1493,16 +1632,26 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
   bool registers_destructor = NeedsStaticDestructor(decl);
+  bool in_place = ConstructsStaticInPlace(decl);
   if (registers_destructor) {
     std::string type;
-    {
+    if (in_place) {
+      type = StaticPlaceType(decl->getType());
+    } else {
       Buffer buf(*this);
       Convert(decl->getType());
       type = std::move(buf).str();
     }
     StrCat(std::format("{{ let __static: {} = ", type));
   }
-  if (decl->hasInit()) {
+  if (stores_global_later_) {
+    StrCat(ConvertStaticStorage(decl));
+  } else if (in_place) {
+    ScopedValue constant(constant_evaluated_,
+                         decl->hasInit() &&
+                             HasConstantEvaluatedInit(ctx_, decl));
+    ConvertStaticInPlace(decl);
+  } else if (decl->hasInit()) {
     ScopedValue constant(constant_evaluated_,
                          HasConstantEvaluatedInit(ctx_, decl));
     ConvertVarInit(decl->getType(), decl->getInit());
@@ -1626,11 +1775,11 @@ bool Converter::VisitVarDecl(clang::VarDecl *decl) {
   }
 
   if (IsGlobalVar(decl)) {
-    if (decl->hasInit() && ReferencesVar(decl->getInit(), decl)) {
-      llvm::report_fatal_error(
-          "self-referential initializer of a static variable is not supported");
+    if (InitRefersToItself(decl)) {
+      ConvertSelfReferentialGlobal(decl);
+    } else {
+      ConvertGlobalVarDecl(decl);
     }
-    ConvertGlobalVarDecl(decl);
     EmitScopedDestructor(decl);
   } else if (!ConvertVarDecl(decl)) {
     EmitScopedDestructor(decl);
@@ -2086,6 +2235,12 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
       !ImplementsRecordTrait(decl, kDestructible)) {
     StrCat("#[virtual_delete]");
   }
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+      cxx && !ImplementsRecordTrait(decl, kDestructible) &&
+      !cxx->hasTrivialDestructor() && cxx->getDestructor() &&
+      MayThrow(cxx->getDestructor())) {
+    StrCat("#[throwing_destructor]");
+  }
   if (auto methods = GetMemberwiseMethods(decl); !methods.empty()) {
     StrCat("#[memberwise(");
     for (auto *method : methods) {
@@ -2389,11 +2544,35 @@ void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
 // The members that a constructor initialized are destroyed if it throws.
 void Converter::EmitUnwindGuard(const std::string &destroy) {
   if (CatchesExceptions()) {
-    StrCat(std::format("let _unwind = ::libcc2rs::UnwindGuard::new({{ let this "
-                       "= this.clone(); "
-                       "move || {{ {} }} }});",
-                       destroy));
+    EmitDestroyGuard("_unwind", "UnwindGuard", destroy);
   }
+}
+
+void Converter::EmitDestroyGuard(std::string_view name, std::string_view guard,
+                                 const std::string &destroy) {
+  StrCat(std::format("let {} = ::libcc2rs::{}::new({{ let this = this.clone(); "
+                     "move || {{ {} }} }});",
+                     name, guard, destroy));
+}
+
+// The elements of an array that are constructed are destroyed if the
+// constructor of another throws.
+bool Converter::EmitElementsGuard(clang::QualType element_type,
+                                  const std::string &first) {
+  if (!CatchesExceptions() || !TypeNeedsDestruction(element_type)) {
+    return false;
+  }
+  StrCat(std::format("let mut _elements = ::libcc2rs::ElementsGuard::new({{ "
+                     "let __first = {}; move |__i| {{ {} }} }});",
+                     first, DestroyElement("__first", "__i")));
+  return true;
+}
+
+std::string Converter::DestroyElement(std::string_view first,
+                                      std::string_view index) const {
+  return std::format(
+      "Destructible::destroy(ReferenceBinding::bind_lvalue({}.add({})));",
+      first, index);
 }
 
 void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
@@ -3460,6 +3639,11 @@ std::string Converter::ConvertScalarCast(std::string str, clang::QualType from,
 std::string Converter::ConvertPointeeCast(std::string str,
                                           const clang::Expr *from,
                                           clang::QualType to) {
+  if (auto *member = to->getAs<clang::MemberPointerType>()) {
+    MarkFresh();
+    return std::format("({}).convert::<{} {}>(0)", str, keyword_unsafe_,
+                       GetMemberFunctionTypeAsString(member));
+  }
   auto pointee = GetExprPointee(ctx_, from, to);
   if (to->isFunctionPointerType()) {
     return std::format("std::mem::transmute::<{}, {}>({})",
@@ -7018,10 +7202,16 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           "Box::leak((0..__n).map(|_| <{1}>::zero_init()).collect::<Box<[{1}]>>"
           "());",
           ToString(*expr->getArraySize()), record_name));
+      bool guarded =
+          EmitElementsGuard(ctx_.getBaseElementType(expr->getAllocatedType()),
+                            "__p.as_mut_ptr()");
       StrCat("for __i in 0..__n");
       {
         PushBrace loop(*this);
         ConstructInPlace(construct, "&raw mut __p[__i]");
+        if (guarded) {
+          StrCat("_elements.constructed();");
+        }
       }
       StrCat("__p");
     } else {
@@ -7216,8 +7406,12 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     auto converted = ConvertArg(expr, [&] {
       auto type = ctor->getParamDecl(i)->getType();
       if (UsesReturnSlot(type)) {
+        // An inherited constructor forwards its parameters.
+        auto *param = arg->isLValue() ? clang::dyn_cast<clang::DeclRefExpr>(arg)
+                                      : nullptr;
         StrCat(std::format("{}::bind({})", GetParameterObjectMarker(),
-                           CreateTemporary(arg, type).Expression()));
+                           param ? GetNamedDeclAsString(param->getDecl())
+                                 : CreateTemporary(arg, type).Expression()));
       } else {
         ConvertVarInit(type, arg);
       }
@@ -7327,16 +7521,24 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
   };
   if (auto *array_type = ctx_.getAsConstantArrayType(list->getType())) {
     auto element_type = array_type->getElementType();
+    bool guarded =
+        EmitElementsGuard(element_type, GetElementReceiver(receiver, "0"));
     unsigned index = 0;
     for (auto *init : list->inits()) {
       element(element_type, init,
               GetElementReceiver(receiver, std::to_string(index++)));
+      if (guarded) {
+        StrCat("_elements.constructed();");
+      }
     }
     if (list->hasArrayFiller()) {
       ConvertElementsIntoStorage(
           receiver, index, array_type->getSize().getZExtValue(),
           [&](std::string_view element_receiver) {
             element(element_type, list->getArrayFiller(), element_receiver);
+            if (guarded) {
+              StrCat("_elements.constructed();");
+            }
           });
     }
     return;
@@ -7373,8 +7575,15 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
       StrCat(WriteBitFieldOf(std::string(receiver), field, value));
       continue;
     }
-    element(field->getType(), list->getInit(index++),
-            GetFieldReceiver(receiver, GetNamedDeclAsString(field)));
+    auto field_receiver =
+        GetFieldReceiver(receiver, GetNamedDeclAsString(field));
+    element(field->getType(), list->getInit(index++), field_receiver);
+    if (CatchesExceptions() && TypeNeedsDestruction(field->getType())) {
+      StrCat(std::format(
+          "let _unwind = ::libcc2rs::UnwindGuard::new({{ let __field = {}; "
+          "move || {{ {} }} }});",
+          field_receiver, DestroyElement("__field", "0")));
+    }
   }
   clear_storage(nullptr);
 }
@@ -7383,12 +7592,20 @@ void Converter::ConvertArrayConstructIntoStorage(clang::CXXConstructExpr *expr,
                                                  clang::QualType type,
                                                  std::string_view receiver) {
   auto element_type = ctx_.getAsConstantArrayType(type)->getElementType();
+  bool guarded = CatchesExceptions() && TypeNeedsDestruction(element_type);
+  PushBrace block(*this, guarded);
+  if (guarded) {
+    EmitElementsGuard(element_type, GetElementReceiver(receiver, "0"));
+  }
   ConvertElementsIntoStorage(
       receiver, 0, GetArraySize(type), [&](std::string_view element) {
         if (element_type->isArrayType()) {
           ConvertArrayConstructIntoStorage(expr, element_type, element);
         } else {
           ConvertIntoStorage(GetElementConstruct(expr), std::string(element));
+        }
+        if (guarded) {
+          StrCat("; _elements.constructed()");
         }
       });
 }
@@ -7623,6 +7840,13 @@ bool Converter::VisitUnaryExprOrTypeTraitExpr(
   default:
     // FIXME: improve error handling
     log() << "unsupported unary expr or type trait expr\n";
+    return false;
+  }
+  if (auto type = expr->getTypeOfArgument().getNonReferenceType();
+      expr->getKind() != clang::UnaryExprOrTypeTrait::UETT_SizeOf &&
+      !type->isIncompleteType() &&
+      ctx_.getTypeAlign(type) != GetRustAlignment(ctx_, type)) {
+    EmitFresh(std::format("{}_usize", ctx_.getTypeAlign(type) / 8));
     return false;
   }
   EmitFresh(std::format("::std::mem::{}::<{}>()", fn,
@@ -8430,6 +8654,15 @@ void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
 }
 
 // Whether decl is noexcept, but executes code that can throw.
+bool Converter::MayThrow(clang::CXXDestructorDecl *decl) {
+  if (!CatchesExceptions()) {
+    return false;
+  }
+  auto *proto = sema_->ResolveExceptionSpec(
+      decl->getLocation(), decl->getType()->castAs<clang::FunctionProtoType>());
+  return proto && !proto->isNothrow();
+}
+
 bool Converter::EndsExceptions(const clang::FunctionDecl *decl) {
   auto *proto = decl->getType()->getAs<clang::FunctionProtoType>();
   return proto &&
@@ -9436,6 +9669,14 @@ void Converter::ConvertMemberPtr(clang::UnaryOperator *expr) {
   auto *ref = clang::cast<clang::DeclRefExpr>(expr->getSubExpr());
   if (auto *type = expr->getType()->castAs<clang::MemberPointerType>();
       type->isMemberFunctionPointer()) {
+    // One of the library refers to a function that calls it.
+    if (auto *wrapper = clang::dyn_cast<clang::FunctionDecl>(ref->getDecl());
+        wrapper && !clang::isa<clang::CXXMethodDecl>(wrapper)) {
+      StrCat("MemberFunctionPointer::new");
+      PushParen paren(*this);
+      ConvertFunctionToFunctionPointer(wrapper);
+      return;
+    }
     ConvertMemberFunctionPtr(clang::cast<clang::CXXMethodDecl>(ref->getDecl()),
                              type);
     return;
@@ -9492,15 +9733,19 @@ Converter::GetOffsetInDerived(llvm::ArrayRef<clang::FieldDecl *> path,
 }
 
 std::string
+Converter::GetMemberFunctionTypeAsString(const clang::MemberPointerType *type) {
+  return ConvertFunctionPointerType(GetMemberFunctionAsPointer(ctx_, type)
+                                        ->getPointeeType()
+                                        ->castAs<clang::FunctionProtoType>());
+}
+
+std::string
 Converter::ConvertMemberFunctionPtrCast(clang::CastExpr *expr,
                                         llvm::ArrayRef<clang::FieldDecl *> path,
                                         bool to_derived) {
   auto *to = expr->getType()->castAs<clang::MemberPointerType>();
-  auto *function = GetMemberFunctionAsPointer(ctx_, to)
-                       ->getPointeeType()
-                       ->castAs<clang::FunctionProtoType>();
   return std::format("({}).convert::<{} {}>({})", ToString(expr->getSubExpr()),
-                     keyword_unsafe_, ConvertFunctionPointerType(function),
+                     keyword_unsafe_, GetMemberFunctionTypeAsString(to),
                      path.empty() ? "0" : GetOffsetInDerived(path, to_derived));
 }
 

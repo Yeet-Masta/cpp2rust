@@ -272,6 +272,15 @@ constexpr bool operator>=(const duration<R1, P1> &a,
                           const duration<R2, P2> &b) {
   return !(a < b);
 }
+#if __cplusplus >= 202002L
+template <class R1, class P1, class R2, class P2>
+  requires three_way_comparable<common_type_t<R1, R2>>
+constexpr auto operator<=>(const duration<R1, P1> &a,
+                           const duration<R2, P2> &b) {
+  typedef common_type_t<duration<R1, P1>, duration<R2, P2>> Common;
+  return Common(a).count() <=> Common(b).count();
+}
+#endif
 
 typedef duration<int64_t, nano> nanoseconds;
 typedef duration<int64_t, micro> microseconds;
@@ -447,6 +456,13 @@ constexpr bool operator>=(const time_point<Clock, D1> &a,
                           const time_point<Clock, D2> &b) {
   return a.time_since_epoch() >= b.time_since_epoch();
 }
+#if __cplusplus >= 202002L
+template <class Clock, class D1, three_way_comparable_with<D1> D2>
+constexpr auto operator<=>(const time_point<Clock, D1> &a,
+                           const time_point<Clock, D2> &b) {
+  return a.time_since_epoch() <=> b.time_since_epoch();
+}
+#endif
 
 inline nanoseconds __read_clock(clockid_t id) {
   struct timespec time;

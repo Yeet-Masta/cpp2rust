@@ -46,6 +46,7 @@ unsafe extern "C" {
 
     pub fn fgetwc(stream: *mut FILE) -> wint_t;
     pub fn fputwc(c: wchar_t, stream: *mut FILE) -> wint_t;
+    pub fn putwc(c: wchar_t, stream: *mut FILE) -> wint_t;
     pub fn fputws(string: *const wchar_t, stream: *mut FILE) -> c_int;
     pub fn fwide(stream: *mut FILE, mode: c_int) -> c_int;
     pub fn fwprintf(stream: *mut FILE, format: *const wchar_t, ...) -> c_int;

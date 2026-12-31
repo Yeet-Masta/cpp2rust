@@ -5449,7 +5449,7 @@ impl std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_e
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___ ); std___cpp2rust_hash_table_std_shared_ptr_int___std_shared_ptr_int___std___cpp2rust_key_of_set_std_shared_ptr_int____std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_shared_ptr_int_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_shared_ptr_int__ >>, __a3: LvalueRef<Const<std_equal_to_std_shared_ptr_int__ >>, __a4: LvalueRef<Const<CxxAllocator<std_shared_ptr_int_> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_shared_ptr_int_> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_shared_ptr_int__ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_shared_ptr_int__ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_shared_ptr_int_> ); { temporary!(__tmp_14: CxxInitializerList<std_shared_ptr_int_> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_std_shared_ptr_int___std_shared_ptr_int___std___cpp2rust_key_of_set_std_shared_ptr_int____std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(temporary!(__tmp_14 = ( * __a0 ) .clone() )) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) } ;
+ } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_shared_ptr_int_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_shared_ptr_int__ >>, __a3: LvalueRef<Const<std_equal_to_std_shared_ptr_int__ >>, __a4: LvalueRef<Const<CxxAllocator<std_shared_ptr_int_> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_shared_ptr_int_> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_shared_ptr_int__ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_shared_ptr_int__ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_shared_ptr_int_> ); std___cpp2rust_hash_table_std_shared_ptr_int___std_shared_ptr_int___std___cpp2rust_key_of_set_std_shared_ptr_int____std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(__a0) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } }
 #[repr(C)]
@@ -5710,9 +5710,9 @@ impl Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
             as *mut Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___);
         libc::printf(c"alloc %d\n".as_ptr() as *const libc::c_char, (n as i32));
         return {
-            temporary!(__tmp_15: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+            temporary!(__tmp_14: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::allocate(
-                (temporary!(__tmp_15 = CxxAllocator::zero_init())).bind_lvalue(),
+                (temporary!(__tmp_14 = CxxAllocator::zero_init())).bind_lvalue(),
                 (n),
             )
         };
@@ -5722,9 +5722,9 @@ impl Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
             as *mut Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___);
         libc::printf(c"free %d\n".as_ptr() as *const libc::c_char, (n as i32));
         {
-            temporary!(__tmp_16: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+            temporary!(__tmp_15: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::deallocate(
-                (temporary!(__tmp_16 = CxxAllocator::zero_init())).bind_lvalue(),
+                (temporary!(__tmp_15 = CxxAllocator::zero_init())).bind_lvalue(),
                 (p),
                 (n),
             )
@@ -5758,10 +5758,10 @@ impl Thrower {
 }
 pub unsafe fn make_60(__return: *mut std_unique_ptr_Shape__std_default_delete_Shape__) {
     {
-        temporary!(__tmp_17: std_unique_ptr_Square__std_default_delete_Square__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: std_unique_ptr_Square__std_default_delete_Square__ = ZeroInitialization::zero_init());
         std_unique_ptr_Shape__std_default_delete_Shape__::constructor_7_2(
             __return,
-            RvalueRef::bind(temporary!(__tmp_17, make_unique_29(&raw mut __tmp_17,))),
+            RvalueRef::bind(temporary!(__tmp_16, make_unique_29(&raw mut __tmp_16,))),
         )
     };
     return;
@@ -5779,10 +5779,10 @@ unsafe fn main_0() -> i32 {
         |shapes| Constructor::construct((shapes), ())
     );
     {
-        temporary!(__tmp_18: std_unique_ptr_Shape__std_default_delete_Shape__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: std_unique_ptr_Shape__std_default_delete_Shape__ = ZeroInitialization::zero_init());
         CxxVector::push_back(
             (&mut shapes).bind_lvalue(),
-            (temporary!(__tmp_18, make_60(&raw mut __tmp_18,))).bind_rvalue(),
+            (temporary!(__tmp_17, make_60(&raw mut __tmp_17,))).bind_rvalue(),
         )
     };
     &mut *CxxVector::emplace_back(
@@ -5805,13 +5805,13 @@ unsafe fn main_0() -> i32 {
         ))),
     );
     {
-        temporary!(__tmp_19: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         CxxVector::erase(
             (&mut shapes).bind_lvalue(),
             (temporary!(
-                __tmp_19,
+                __tmp_18,
                 Constructor::construct(
-                    (&raw mut __tmp_19),
+                    (&raw mut __tmp_18),
                     ((&mut ((shapes).begin())).bind_lvalue_const(),)
                 )
             ))
@@ -5841,20 +5841,38 @@ unsafe fn main_0() -> i32 {
                         &raw mut (*__p).l,
                         std::ptr::null_mut(),
                     );
+                    let _unwind = ::libcc2rs::UnwindGuard::new({
+                        let __field = &raw mut (*__p).l;
+                        move || {
+                            Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                        }
+                    });
                     std_unique_ptr_Tree__std_default_delete_Tree__::constructor_2_2(
                         &raw mut (*__p).r,
                         std::ptr::null_mut(),
                     );
+                    let _unwind = ::libcc2rs::UnwindGuard::new({
+                        let __field = &raw mut (*__p).r;
+                        move || {
+                            Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                        }
+                    });
                     (&raw mut (*__p).up).write(<std_weak_ptr_Tree_>::default());
+                    let _unwind = ::libcc2rs::UnwindGuard::new({
+                        let __field = &raw mut (*__p).up;
+                        move || {
+                            Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                        }
+                    });
                 };
                 __p
             },
         );
         {
-            temporary!(__tmp_20: std_unique_ptr_Tree__std_default_delete_Tree__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_19: std_unique_ptr_Tree__std_default_delete_Tree__ = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_20, make_unique_30(&raw mut __tmp_20,));
-                assign!(( * std_unique_ptr_Tree__std_default_delete_Tree__ :: operator_arrow ( LvalueRef::bind(&raw const ( * std_unique_ptr_Tree__std_default_delete_Tree__ :: operator_arrow ( LvalueRef::bind(&raw const t ) , ) ) . l ) , ) ) . r  = RvalueRef(__tmp_20))
+                temporary!(__tmp_19, make_unique_30(&raw mut __tmp_19,));
+                assign!(( * std_unique_ptr_Tree__std_default_delete_Tree__ :: operator_arrow ( LvalueRef::bind(&raw const ( * std_unique_ptr_Tree__std_default_delete_Tree__ :: operator_arrow ( LvalueRef::bind(&raw const t ) , ) ) . l ) , ) ) . r  = RvalueRef(__tmp_19))
             })
         };
         (*std_unique_ptr_Tree__std_default_delete_Tree__::operator_arrow(LvalueRef::bind(
@@ -5937,7 +5955,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (n));
     {
         object!(arr, (std_unique_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__ ), |arr| make_unique_32 ( arr , 3_usize , ) );
-        match ((((std_unique_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__ :: operator_index ( LvalueRef::bind(&raw const arr ) , 1_usize , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char> ),) { (__tmp_21,) => { {let mut __s = ::std::slice::from_raw_parts((c"one" .as_ptr() ), libc::strlen((c"one" .as_ptr() ))).to_vec(); __s.push(0); (( * __tmp_21 ) ) = __s;} } } ;
+        match ((((std_unique_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char__arrarr__ :: operator_index ( LvalueRef::bind(&raw const arr ) , 1_usize , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char> ),) { (__tmp_20,) => { {let mut __s = ::std::slice::from_raw_parts((c"one" .as_ptr() ), libc::strlen((c"one" .as_ptr() ))).to_vec(); __s.push(0); (( * __tmp_20 ) ) = __s;} } } ;
         object!(
             ci,
             std_unique_ptr_const_intarrarr__std_default_delete_const_intarrarr__::constructor_3_1(
@@ -5953,18 +5971,18 @@ unsafe fn main_0() -> i32 {
             s,
             (std_shared_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char___),
             |s| {
-                temporary!(__tmp_22: Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
-                temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
-                temporary!(__tmp_24: libc::c_char = ZeroInitialization::zero_init());
+                temporary!(__tmp_21: Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
+                temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_23: libc::c_char = ZeroInitialization::zero_init());
                 ({
-                    temporary!(__tmp_22 = <Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::default() );
-                    temporary!(__tmp_23 = 3);
-                    temporary!(__tmp_24 = ('x' as libc::c_char));
+                    temporary!(__tmp_21 = <Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::default() );
+                    temporary!(__tmp_22 = 3);
+                    temporary!(__tmp_23 = ('x' as libc::c_char));
                     allocate_shared_44(
                         s,
-                        LvalueRef::bind(&mut __tmp_22),
+                        LvalueRef::bind(&mut __tmp_21),
+                        RvalueRef::bind(&mut __tmp_22),
                         RvalueRef::bind(&mut __tmp_23),
-                        RvalueRef::bind(&mut __tmp_24),
                     )
                 })
             }
@@ -5974,10 +5992,10 @@ unsafe fn main_0() -> i32 {
     }
     {
         object!(a, (std_shared_ptr_intarrarr_), |a| {
-            temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_25 = 9);
-                make_shared_49(a, 4_usize, LvalueRef::bind(&mut __tmp_25))
+                temporary!(__tmp_24 = 9);
+                make_shared_49(a, 4_usize, LvalueRef::bind(&mut __tmp_24))
             })
         });
         object!(b, (std_shared_ptr_intarr3arr_), |b| make_shared_50(b,));
@@ -5997,9 +6015,9 @@ unsafe fn main_0() -> i32 {
     }
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         {
-            temporary!(__tmp_26: std_shared_ptr_Thrower_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_25: std_shared_ptr_Thrower_ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_26, make_shared_45(&raw mut __tmp_26,));
+                temporary!(__tmp_25, make_shared_45(&raw mut __tmp_25,));
             }
         };
         ::libcc2rs::Flow::Next
@@ -6040,10 +6058,10 @@ unsafe fn main_0() -> i32 {
     };
     object!(m, std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___::constructor_1());
     object!(k, (std_shared_ptr_int_), |k| {
-        temporary!(__tmp_27: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_27 = 3);
-            make_shared_46(k, RvalueRef::bind(&mut __tmp_27))
+            temporary!(__tmp_26 = 3);
+            make_shared_46(k, RvalueRef::bind(&mut __tmp_26))
         })
     });
     ( * ((std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ :: operator_index_3 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & k ) , ) ).as_ptr() as *mut i32 ) ) = 4 ;
@@ -6052,10 +6070,10 @@ unsafe fn main_0() -> i32 {
         std_shared_ptr_int_::constructor_8_3(LvalueRef::bind(&k), std::ptr::null_mut())
     );
     libc:: printf ( c"%d %d\n" .as_ptr() as *const libc::c_char , ( ( * ((std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ :: operator_index_3 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & other ) , ) ).as_ptr() as *mut i32 ) ) ) , ( ( std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::size ( LvalueRef::bind(&raw const m . __base ) , ) as i32 ) ) , ) ;
-    object!(set, (std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___ ), |set| { temporary!(__tmp_29: [ std_shared_ptr_int_ ; 3] = ZeroInitialization::zero_init());temporary!(__tmp_28: CxxInitializerList<std_shared_ptr_int_> = ZeroInitialization::zero_init());temporary!(__tmp_30: std_hash_std_shared_ptr_int__ = ZeroInitialization::zero_init());temporary!(__tmp_31: std_equal_to_std_shared_ptr_int__ = ZeroInitialization::zero_init());temporary!(__tmp_32: CxxAllocator<std_shared_ptr_int_> = ZeroInitialization::zero_init());std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___::constructor_13(set, ParameterObject::bind(temporary!(__tmp_28 = CxxInitializerList::new(((temporary!(__tmp_29, { std_shared_ptr_int_::constructor_10(&raw mut (*&raw mut __tmp_29)[0], LvalueRef::bind(& k )) ;
-std_shared_ptr_int_::constructor_10(&raw mut (*&raw mut __tmp_29)[1], LvalueRef::bind(& k )) ;
-std_shared_ptr_int_::constructor_2(&raw mut (*&raw mut __tmp_29)[2], std::ptr::null_mut() ) ;
-} )  as *const std_shared_ptr_int_ )), 3) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_30 = <std_hash_std_shared_ptr_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_31 = <std_equal_to_std_shared_ptr_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_32 = CxxAllocator::zero_init() ) ))  });
+    object!(set, (std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___ ), |set| { temporary!(__tmp_28: [ std_shared_ptr_int_ ; 3] = ZeroInitialization::zero_init());temporary!(__tmp_27: CxxInitializerList<std_shared_ptr_int_> = ZeroInitialization::zero_init());temporary!(__tmp_29: std_hash_std_shared_ptr_int__ = ZeroInitialization::zero_init());temporary!(__tmp_30: std_equal_to_std_shared_ptr_int__ = ZeroInitialization::zero_init());temporary!(__tmp_31: CxxAllocator<std_shared_ptr_int_> = ZeroInitialization::zero_init());std_unordered_set_std_shared_ptr_int___std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int___::constructor_13(set, ParameterObject::bind(temporary!(__tmp_27 = CxxInitializerList::new(((temporary!(__tmp_28, { let mut _elements = ::libcc2rs::ElementsGuard::new({ let __first = &raw mut (*&raw mut __tmp_28)[0]; move |__i| { Destructible::destroy(ReferenceBinding::bind_lvalue(__first.add(__i))); } }); std_shared_ptr_int_::constructor_10(&raw mut (*&raw mut __tmp_28)[0], LvalueRef::bind(& k )) ;
+_elements.constructed(); std_shared_ptr_int_::constructor_10(&raw mut (*&raw mut __tmp_28)[1], LvalueRef::bind(& k )) ;
+_elements.constructed(); std_shared_ptr_int_::constructor_2(&raw mut (*&raw mut __tmp_28)[2], std::ptr::null_mut() ) ;
+_elements.constructed(); } )  as *const std_shared_ptr_int_ )), 3) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_29 = <std_hash_std_shared_ptr_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_30 = <std_equal_to_std_shared_ptr_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_31 = CxxAllocator::zero_init() ) ))  });
     libc:: printf ( c"%d %ld\n" .as_ptr() as *const libc::c_char , ( ( std___cpp2rust_hash_table_std_shared_ptr_int___std_shared_ptr_int___std___cpp2rust_key_of_set_std_shared_ptr_int____std_hash_std_shared_ptr_int____std_equal_to_std_shared_ptr_int____std_allocator_std_shared_ptr_int____true_::size ( LvalueRef::bind(&raw const set . __base ) , ) as i32 ) ) , ( std_shared_ptr_int_::use_count ( LvalueRef::bind(&raw const k ) , ) ) , ) ;
     object!(
         d,
@@ -6074,17 +6092,17 @@ std_shared_ptr_int_::constructor_2(&raw mut (*&raw mut __tmp_29)[2], std::ptr::n
     std_shared_ptr_int_::reset(LvalueRef::bind(&raw mut d));
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (n));
     object!(x, (std_shared_ptr_int_), |x| {
-        temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: i32 = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_33 = 1);
-            make_shared_46(x, RvalueRef::bind(&mut __tmp_33))
+            temporary!(__tmp_32 = 1);
+            make_shared_46(x, RvalueRef::bind(&mut __tmp_32))
         })
     });
     object!(y, (std_shared_ptr_int_), |y| {
-        temporary!(__tmp_34: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_34 = 2);
-            make_shared_46(y, RvalueRef::bind(&mut __tmp_34))
+            temporary!(__tmp_33 = 2);
+            make_shared_46(y, RvalueRef::bind(&mut __tmp_33))
         })
     });
     swap_53(LvalueRef::bind(&mut x), LvalueRef::bind(&mut y));
@@ -6126,17 +6144,17 @@ std_shared_ptr_int_::constructor_2(&raw mut (*&raw mut __tmp_29)[2], std::ptr::n
         std_unique_ptr_int__std_default_delete_int__::constructor_2_2(std::ptr::null_mut())
     );
     {
-        temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_35: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_35,
+                __tmp_34,
                 ({
-                    temporary!(__tmp_36 = 3);
-                    make_unique_31(&raw mut __tmp_35, RvalueRef::bind(&mut __tmp_36))
+                    temporary!(__tmp_35 = 3);
+                    make_unique_31(&raw mut __tmp_34, RvalueRef::bind(&mut __tmp_35))
                 })
             );
-            assign!(p = RvalueRef(__tmp_35))
+            assign!(p = RvalueRef(__tmp_34))
         })
     };
     let mut raw_: *mut i32 =

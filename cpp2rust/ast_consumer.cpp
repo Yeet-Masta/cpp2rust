@@ -15,6 +15,7 @@
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
 #include "converter/rules/registry.h"
+#include "converter/stream_library.h"
 #include "converter/threads.h"
 
 namespace cpp2rust {
@@ -36,6 +37,10 @@ private:
 } // namespace
 
 void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
+  // It is parsed again.
+  if (NeedsStreamLibrary()) {
+    return;
+  }
   if (CI_.getDiagnostics().hasErrorOccurred()) {
     llvm::report_fatal_error(
         "the translation unit and its loaded rules do not compile");
@@ -63,5 +68,6 @@ void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   CollectHierarchies(ctx);
   CollectCatches(ctx);
   CollectThreads(ctx);
+  CollectStreamUses(ctx);
 }
 } // namespace cpp2rust

@@ -2939,7 +2939,7 @@ impl std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ ); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_optional_int_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_optional_int__ >>, __a3: LvalueRef<Const<std_equal_to_std_optional_int__ >>, __a4: LvalueRef<Const<CxxAllocator<std_optional_int_> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_optional_int_> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_optional_int__ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_optional_int__ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_optional_int_> ); { temporary!(__tmp_11: CxxInitializerList<std_optional_int_> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(temporary!(__tmp_11 = ( * __a0 ) .clone() )) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) } ;
+ } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_optional_int_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_optional_int__ >>, __a3: LvalueRef<Const<std_equal_to_std_optional_int__ >>, __a4: LvalueRef<Const<CxxAllocator<std_optional_int_> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_optional_int_> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_optional_int__ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_optional_int__ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_optional_int_> ); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(__a0) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } }
 #[repr(C)]
@@ -3103,54 +3103,40 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, (std_optional_int_), |a| {
-        temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
-        std_optional_int_::constructor_6_1(a, RvalueRef::bind(temporary!(__tmp_12 = 3)))
+        temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
+        std_optional_int_::constructor_6_1(a, RvalueRef::bind(temporary!(__tmp_11 = 3)))
     });
     let mut b: std_optional_int_ = <std_optional_int_>::default();
     let _dtor_b = DestroyGuard::new(&raw mut b);
     object!(c, (std_optional_int_), |c| {
-        temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
-        std_optional_int_::constructor_6_1(c, RvalueRef::bind(temporary!(__tmp_13 = 5)))
+        temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
+        std_optional_int_::constructor_6_1(c, RvalueRef::bind(temporary!(__tmp_12 = 5)))
     });
     object!(d, std_optional_long_::constructor_7_1(LvalueRef::bind(&a)));
     std_optional_long_::operator_assign_17_int_0(LvalueRef::bind(&raw mut d), LvalueRef::bind(&c));
     std_optional_long_::operator_assign_17_int_0(LvalueRef::bind(&raw mut d), LvalueRef::bind(&b));
     {
+        temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_27: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_30: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: i32 = ZeroInitialization::zero_init());
         {
             match ((match ((match (
                 (match (
                     (match ((match ((match ((match ((match ((match ((match ((match (({
-                        let mut __tmp_26 =
+                        let mut __tmp_25 =
                             { std_optional_int_::has_value(LvalueRef::bind(&raw const a)) };
                         {
-                            (*libcc2rs::cout_unsafe()).put((__tmp_26));
+                            (*libcc2rs::cout_unsafe()).put((__tmp_25));
                             &raw mut (*libcc2rs::cout_unsafe())
-                        }
-                    }
-                        as *mut Stream),)
-                    {
-                        (__tmp_25,) => {
-                            (*__tmp_25).put(
-                                (std_optional_long_::has_value(LvalueRef::bind(&raw const d))),
-                            );
-                            &raw mut (*__tmp_25)
                         }
                     }
                         as *mut Stream),)
                     {
                         (__tmp_24,) => {
                             (*__tmp_24).put(
-                                (libcc2rs::is_lt(
-                                    ({
-                                        let _a: *const std_optional_int_ = &a;
-                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(&c))
-                                    }),
-                                )),
+                                (std_optional_long_::has_value(LvalueRef::bind(&raw const d))),
                             );
                             &raw mut (*__tmp_24)
                         }
@@ -3159,7 +3145,7 @@ unsafe fn main_0() -> i32 {
                     {
                         (__tmp_23,) => {
                             (*__tmp_23).put(
-                                (libcc2rs::is_gt(
+                                (libcc2rs::is_lt(
                                     ({
                                         let _a: *const std_optional_int_ = &a;
                                         operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(&c))
@@ -3168,14 +3154,15 @@ unsafe fn main_0() -> i32 {
                             );
                             &raw mut (*__tmp_23)
                         }
-                    } as *mut Stream),)
+                    }
+                        as *mut Stream),)
                     {
                         (__tmp_22,) => {
                             (*__tmp_22).put(
-                                (libcc2rs::is_lt(
+                                (libcc2rs::is_gt(
                                     ({
-                                        let _a: *const std_optional_int_ = &b;
-                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(&a))
+                                        let _a: *const std_optional_int_ = &a;
+                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(&c))
                                     }),
                                 )),
                             );
@@ -3185,11 +3172,10 @@ unsafe fn main_0() -> i32 {
                     {
                         (__tmp_21,) => {
                             (*__tmp_21).put(
-                                (libcc2rs::is_lteq(
+                                (libcc2rs::is_lt(
                                     ({
                                         let _a: *const std_optional_int_ = &b;
-                                        let _b: *const std_optional_int_ = &b;
-                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(&a))
                                     }),
                                 )),
                             );
@@ -3199,14 +3185,13 @@ unsafe fn main_0() -> i32 {
                     {
                         (__tmp_20,) => {
                             (*__tmp_20).put(
-                                ({
-                                    let _a: *const std_optional_int_ = &a;
-                                    temporary!(__tmp_27 = 3);
-                                    operator_ge_24(
-                                        LvalueRef::bind(_a),
-                                        LvalueRef::bind(&mut __tmp_27),
-                                    )
-                                }),
+                                (libcc2rs::is_lteq(
+                                    ({
+                                        let _a: *const std_optional_int_ = &b;
+                                        let _b: *const std_optional_int_ = &b;
+                                        operator_cmp_25(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                                    }),
+                                )),
                             );
                             &raw mut (*__tmp_20)
                         }
@@ -3215,10 +3200,11 @@ unsafe fn main_0() -> i32 {
                         (__tmp_19,) => {
                             (*__tmp_19).put(
                                 ({
-                                    temporary!(__tmp_28 = 3);
-                                    operator_ne_19(
-                                        LvalueRef::bind(&mut __tmp_28),
-                                        LvalueRef::bind(&a),
+                                    let _a: *const std_optional_int_ = &a;
+                                    temporary!(__tmp_26 = 3);
+                                    operator_ge_24(
+                                        LvalueRef::bind(_a),
+                                        LvalueRef::bind(&mut __tmp_26),
                                     )
                                 }),
                             );
@@ -3229,19 +3215,33 @@ unsafe fn main_0() -> i32 {
                         (__tmp_18,) => {
                             (*__tmp_18).put(
                                 ({
-                                    temporary!(__tmp_29 = 4);
-                                    operator_gt_23(
-                                        LvalueRef::bind(&mut __tmp_29),
+                                    temporary!(__tmp_27 = 3);
+                                    operator_ne_19(
+                                        LvalueRef::bind(&mut __tmp_27),
                                         LvalueRef::bind(&a),
                                     )
                                 }),
                             );
                             &raw mut (*__tmp_18)
                         }
+                    } as *mut Stream),)
+                    {
+                        (__tmp_17,) => {
+                            (*__tmp_17).put(
+                                ({
+                                    temporary!(__tmp_28 = 4);
+                                    operator_gt_23(
+                                        LvalueRef::bind(&mut __tmp_28),
+                                        LvalueRef::bind(&a),
+                                    )
+                                }),
+                            );
+                            &raw mut (*__tmp_17)
+                        }
                     } as *mut Stream),
                 ) {
-                    (__tmp_17,) => {
-                        (*__tmp_17).put(
+                    (__tmp_16,) => {
+                        (*__tmp_16).put(
                             ({
                                 let _a: *const std_optional_int_ = &b;
                                 operator_eq_17(
@@ -3250,12 +3250,12 @@ unsafe fn main_0() -> i32 {
                                 )
                             }),
                         );
-                        &raw mut (*__tmp_17)
+                        &raw mut (*__tmp_16)
                     }
                 } as *mut Stream),
             ) {
-                (__tmp_16,) => {
-                    (*__tmp_16).put(
+                (__tmp_15,) => {
+                    (*__tmp_15).put(
                         (!({
                             let _a: *const std_optional_int_ = &a;
                             operator_eq_17(
@@ -3264,18 +3264,6 @@ unsafe fn main_0() -> i32 {
                             )
                         })),
                     );
-                    &raw mut (*__tmp_16)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_15,) => {
-                    (*__tmp_15).put(
-                        ({
-                            let _a: *const std_optional_int_ = &b;
-                            temporary!(__tmp_30 = 0);
-                            operator_lt_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_30))
-                        }),
-                    );
                     &raw mut (*__tmp_15)
                 }
             } as *mut Stream),)
@@ -3283,8 +3271,20 @@ unsafe fn main_0() -> i32 {
                 (__tmp_14,) => {
                     (*__tmp_14).put(
                         ({
-                            temporary!(__tmp_31 = 0);
-                            operator_lt_22(LvalueRef::bind(&mut __tmp_31), LvalueRef::bind(&b))
+                            let _a: *const std_optional_int_ = &b;
+                            temporary!(__tmp_29 = 0);
+                            operator_lt_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_29))
+                        }),
+                    );
+                    &raw mut (*__tmp_14)
+                }
+            } as *mut Stream),)
+            {
+                (__tmp_13,) => {
+                    (*__tmp_13).put(
+                        ({
+                            temporary!(__tmp_30 = 0);
+                            operator_lt_22(LvalueRef::bind(&mut __tmp_30), LvalueRef::bind(&b))
                         }),
                     );
                 }
@@ -3295,12 +3295,12 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_38: f64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_37: std_optional_double_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: f64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_36: std_optional_double_ = ZeroInitialization::zero_init());
         {
             match ((match ((match (({
-                let mut __tmp_35 = {
+                let mut __tmp_34 = {
                     (libcc2rs::is_lt(
                         ({
                             let _a: *const std_optional_int_ = &a;
@@ -3309,27 +3309,27 @@ unsafe fn main_0() -> i32 {
                     ))
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_35));
+                    (*libcc2rs::cout_unsafe()).put((__tmp_34));
                     &raw mut (*libcc2rs::cout_unsafe())
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_34,) => {
-                    (*__tmp_34).put(
-                        (libcc2rs::is_eq(
-                            ({
-                                let _a: *const std_optional_int_ = &a;
-                                temporary!(__tmp_36 = 3);
-                                operator_cmp_28(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_36))
-                            }),
-                        )),
-                    );
-                    &raw mut (*__tmp_34)
                 }
             } as *mut Stream),)
             {
                 (__tmp_33,) => {
                     (*__tmp_33).put(
+                        (libcc2rs::is_eq(
+                            ({
+                                let _a: *const std_optional_int_ = &a;
+                                temporary!(__tmp_35 = 3);
+                                operator_cmp_28(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_35))
+                            }),
+                        )),
+                    );
+                    &raw mut (*__tmp_33)
+                }
+            } as *mut Stream),)
+            {
+                (__tmp_32,) => {
+                    (*__tmp_32).put(
                         (libcc2rs::is_gt(
                             ({
                                 let _a: *const std_optional_int_ = &a;
@@ -3340,22 +3340,22 @@ unsafe fn main_0() -> i32 {
                             }),
                         )),
                     );
-                    &raw mut (*__tmp_33)
+                    &raw mut (*__tmp_32)
                 }
             } as *mut Stream),)
             {
-                (__tmp_32,) => {
-                    (*__tmp_32).put(
+                (__tmp_31,) => {
+                    (*__tmp_31).put(
                         (libcc2rs::is_lt(
                             ({
                                 temporary!(
-                                    __tmp_37,
+                                    __tmp_36,
                                     std_optional_double_::constructor_6_1(
-                                        &raw mut __tmp_37,
-                                        RvalueRef::bind(temporary!(__tmp_38 = 1.5_f64))
+                                        &raw mut __tmp_36,
+                                        RvalueRef::bind(temporary!(__tmp_37 = 1.5_f64))
                                     )
                                 );
-                                operator_cmp_26(LvalueRef::bind(&mut __tmp_37), LvalueRef::bind(&a))
+                                operator_cmp_26(LvalueRef::bind(&mut __tmp_36), LvalueRef::bind(&a))
                             }),
                         )),
                     );
@@ -3377,16 +3377,16 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut b),
     );
     match ((match (({
-        let mut __tmp_41 =
+        let mut __tmp_40 =
             { std_optional_std_optional_int__::has_value(LvalueRef::bind(&raw const n)) };
         {
-            (*libcc2rs::cout_unsafe()).put((__tmp_41));
+            (*libcc2rs::cout_unsafe()).put((__tmp_40));
             &raw mut (*libcc2rs::cout_unsafe())
         }
     } as *mut Stream),)
     {
-        (__tmp_40,) => {
-            (*__tmp_40).put(
+        (__tmp_39,) => {
+            (*__tmp_39).put(
                 (std_optional_int_::has_value(LvalueRef::bind(
                     &raw const (*(std_optional_std_optional_int__::operator_arrow_24(
                         LvalueRef::bind(&raw mut n),
@@ -3394,12 +3394,12 @@ unsafe fn main_0() -> i32 {
                     .cast_const()),
                 ))),
             );
-            &raw mut (*__tmp_40)
+            &raw mut (*__tmp_39)
         }
     } as *mut Stream),)
     {
-        (__tmp_39,) => {
-            (*__tmp_39)
+        (__tmp_38,) => {
+            (*__tmp_38)
                 .put((std_optional_std_optional_int__::has_value(LvalueRef::bind(&raw const m))));
         }
     };
@@ -3410,16 +3410,16 @@ unsafe fn main_0() -> i32 {
     std_optional_std_optional_int__::emplace_19(LvalueRef::bind(&raw mut m));
     {
         match (({
-            let mut __tmp_43 =
+            let mut __tmp_42 =
                 { std_optional_std_optional_int__::has_value(LvalueRef::bind(&raw const m)) };
             {
-                (*libcc2rs::cout_unsafe()).put((__tmp_43));
+                (*libcc2rs::cout_unsafe()).put((__tmp_42));
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream),)
         {
-            (__tmp_42,) => {
-                (*__tmp_42).put(
+            (__tmp_41,) => {
+                (*__tmp_41).put(
                     (std_optional_int_::has_value(LvalueRef::bind(
                         &raw const (*(std_optional_std_optional_int__::operator_arrow_24(
                             LvalueRef::bind(&raw mut m),
@@ -3438,18 +3438,18 @@ unsafe fn main_0() -> i32 {
         t,
         (std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |t| {
-            temporary!(__tmp_44: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_45: libc::c_char = ZeroInitialization::zero_init());
-            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_9_3(t, Tag::new() , RvalueRef::bind(temporary!(__tmp_44 = 3 ) ), RvalueRef::bind(temporary!(__tmp_45 = ( 'x' as libc::c_char ) ) ))
+            temporary!(__tmp_43: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_44: libc::c_char = ZeroInitialization::zero_init());
+            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_9_3(t, Tag::new() , RvalueRef::bind(temporary!(__tmp_43 = 3 ) ), RvalueRef::bind(temporary!(__tmp_44 = ( 'x' as libc::c_char ) ) ))
         }
     );
     object!(
         u,
         (std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |u| {
-            temporary!(__tmp_47: [ libc::c_char ; 2] = ZeroInitialization::zero_init());
-            temporary!(__tmp_46: CxxInitializerList<libc::c_char> = ZeroInitialization::zero_init());
-            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_4(u, Tag::new() , ParameterObject::bind(temporary!(__tmp_46 = CxxInitializerList::new(((temporary!(__tmp_47 = [ ( 'a' as libc::c_char ) , ( 'b' as libc::c_char ) , ] )  as *const libc::c_char )), 2) )) )
+            temporary!(__tmp_46: [ libc::c_char ; 2] = ZeroInitialization::zero_init());
+            temporary!(__tmp_45: CxxInitializerList<libc::c_char> = ZeroInitialization::zero_init());
+            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_4(u, Tag::new() , ParameterObject::bind(temporary!(__tmp_45 = CxxInitializerList::new(((temporary!(__tmp_46 = [ ( 'a' as libc::c_char ) , ( 'b' as libc::c_char ) , ] )  as *const libc::c_char )), 2) )) )
         }
     );
     std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_16_const_char__ref_arr6arr_0 ( LvalueRef::bind(&raw mut s ) , & std::mem::transmute(*b"there\0") , ) ;
@@ -3463,12 +3463,12 @@ unsafe fn main_0() -> i32 {
         fromview,
         (std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |fromview| {
-            temporary!(__tmp_49: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_48: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_48: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_47: Vec<libc::c_char> = ZeroInitialization::zero_init());
             if std_optional_std_basic_string_view_char__std_char_traits_char___::to_bool(
                 LvalueRef::bind(&raw const sv),
             ) {
-                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(fromview, RvalueRef::bind(temporary!(__tmp_48, ( { temporary!(__tmp_49 = CxxAllocator::zero_init() ); basic_string_construct_38 ( &raw mut __tmp_48 , LvalueRef ::bind ( & ( * ((std_optional_std_basic_string_view_char__std_char_traits_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut sv ) , ) ).as_ptr() as *mut std_basic_string_view_char__std_char_traits_char__ ) ) ) , LvalueRef ::bind ( & mut __tmp_49 ) , ) } ) ) )) ;
+                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(fromview, RvalueRef::bind(temporary!(__tmp_47, ( { temporary!(__tmp_48 = CxxAllocator::zero_init() ); basic_string_construct_39 ( &raw mut __tmp_47 , LvalueRef ::bind ( & ( * ((std_optional_std_basic_string_view_char__std_char_traits_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut sv ) , ) ).as_ptr() as *mut std_basic_string_view_char__std_char_traits_char__ ) ) ) , LvalueRef ::bind ( & mut __tmp_48 ) , ) } ) ) )) ;
             } else {
                 std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(fromview, (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_13)) ) ;
             }
@@ -3480,32 +3480,32 @@ unsafe fn main_0() -> i32 {
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream),)
         {
-            (__tmp_54,) => {
-                (( * __tmp_54 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut t ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
-                &raw mut (*__tmp_54)
-            }
-        } as *mut Stream),)
-        {
             (__tmp_53,) => {
-                (( * __tmp_53 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut u ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
+                (( * __tmp_53 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut t ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
                 &raw mut (*__tmp_53)
             }
         } as *mut Stream),)
         {
             (__tmp_52,) => {
-                (( * __tmp_52 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut fromview ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
+                (( * __tmp_52 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut u ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
                 &raw mut (*__tmp_52)
             }
         } as *mut Stream),)
         {
             (__tmp_51,) => {
-                (( * __tmp_51 ) ).put((( ( { let _a: *const std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  = & s ; operator_eq_18 ( LvalueRef ::bind ( _a ) , & std::mem::transmute(*b"there\0") , ) } ) ) ));
+                (( * __tmp_51 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut fromview ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
                 &raw mut (*__tmp_51)
             }
         } as *mut Stream),)
         {
             (__tmp_50,) => {
-                (( * __tmp_50 ) ).put((( ( ((( * ( std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_arrow_24 ( LvalueRef::bind(&raw mut s ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
+                (( * __tmp_50 ) ).put((( ( { let _a: *const std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  = & s ; operator_eq_18 ( LvalueRef ::bind ( _a ) , & std::mem::transmute(*b"there\0") , ) } ) ) ));
+                &raw mut (*__tmp_50)
+            }
+        } as *mut Stream),)
+        {
+            (__tmp_49,) => {
+                (( * __tmp_49 ) ).put((( ( ((( * ( std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_arrow_24 ( LvalueRef::bind(&raw mut s ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
             }
         };
         {
@@ -3515,11 +3515,11 @@ unsafe fn main_0() -> i32 {
     object!(ob, std_optional_bool_::constructor_7_1(LvalueRef::bind(&a)));
     {
         {
-            let mut __tmp_55 = {
+            let mut __tmp_54 = {
                 (*((std_optional_bool_::operator_deref_26(LvalueRef::bind(&raw mut ob))).as_ptr()
                     as *mut bool))
             };
-            (*libcc2rs::cout_unsafe()).put((__tmp_55));
+            (*libcc2rs::cout_unsafe()).put((__tmp_54));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -3536,15 +3536,15 @@ unsafe fn main_0() -> i32 {
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream),)
         {
-            (__tmp_57,) => {
-                (*__tmp_57)
+            (__tmp_56,) => {
+                (*__tmp_56)
                     .put((std_optional_FromOptional_::has_value(LvalueRef::bind(&raw const of))));
-                &raw mut (*__tmp_57)
+                &raw mut (*__tmp_56)
             }
         } as *mut Stream),)
         {
-            (__tmp_56,) => {
-                (*__tmp_56).put(
+            (__tmp_55,) => {
+                (*__tmp_55).put(
                     ((*std_optional_FromOptional_::operator_arrow_24(LvalueRef::bind(
                         &raw mut of,
                     )))
@@ -3558,8 +3558,8 @@ unsafe fn main_0() -> i32 {
     };
     {
         object!(l, (std_optional_Loud_), |l| {
-            temporary!(__tmp_58: i32 = ZeroInitialization::zero_init());
-            std_optional_Loud_::constructor_6_1(l, RvalueRef::bind(temporary!(__tmp_58 = 1)))
+            temporary!(__tmp_57: i32 = ZeroInitialization::zero_init());
+            std_optional_Loud_::constructor_6_1(l, RvalueRef::bind(temporary!(__tmp_57 = 1)))
         });
         object!(k, std_optional_Loud_::constructor_4(LvalueRef::bind(&l)));
         assign!(k = RvalueRef(l));
@@ -3569,53 +3569,53 @@ unsafe fn main_0() -> i32 {
         );
         assign!(l = k);
         {
-            temporary!(__tmp_61: Loud = ZeroInitialization::zero_init());
+            temporary!(__tmp_60: Loud = ZeroInitialization::zero_init());
             match (({
-                let mut __tmp_60 = {
+                let mut __tmp_59 = {
                     ({
                         let _a: *const std_optional_Loud_ = &l;
                         operator_eq_16(LvalueRef::bind(_a), LvalueRef::bind(&k))
                     })
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_60));
+                    (*libcc2rs::cout_unsafe()).put((__tmp_59));
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream),)
             {
-                (__tmp_59,) => {
-                    (*__tmp_59).put(
+                (__tmp_58,) => {
+                    (*__tmp_58).put(
                         ({
                             let _a: *const std_optional_Loud_ = &l;
-                            temporary!(__tmp_61, Loud::constructor_1(&raw mut __tmp_61, 9));
-                            operator_lt_21(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_61))
+                            temporary!(__tmp_60, Loud::constructor_1(&raw mut __tmp_60, 9));
+                            operator_lt_21(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_60))
                         }),
                     );
                 }
             }
         };
         {
-            temporary!(__tmp_62: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_61: i32 = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_62 = 7);
+                temporary!(__tmp_61 = 7);
                 std_optional_Loud_::emplace_19_int(
                     LvalueRef::bind(&raw mut l),
-                    RvalueRef::bind(&mut __tmp_62),
+                    RvalueRef::bind(&mut __tmp_61),
                 )
             })
         };
         swap_29(LvalueRef::bind(&mut l), LvalueRef::bind(&mut k));
         match (({
-            let mut __tmp_64 =
+            let mut __tmp_63 =
                 { (*std_optional_Loud_::operator_arrow_24(LvalueRef::bind(&raw mut l))).v };
             {
-                (*libcc2rs::cout_unsafe()).put((__tmp_64));
+                (*libcc2rs::cout_unsafe()).put((__tmp_63));
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream),)
         {
-            (__tmp_63,) => {
-                (*__tmp_63)
+            (__tmp_62,) => {
+                (*__tmp_62)
                     .put(((*std_optional_Loud_::operator_arrow_24(LvalueRef::bind(&raw mut k))).v));
             }
         };
@@ -3634,13 +3634,13 @@ unsafe fn main_0() -> i32 {
             ))
         );
         object!(y, (Loud), |y| {
-            temporary!(__tmp_65: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_64: i32 = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_65 = 4);
+                temporary!(__tmp_64 = 4);
                 std_optional_Loud_::value_or_35_int(
                     LvalueRef::bind(&raw const k),
                     y,
-                    RvalueRef::bind(&mut __tmp_65),
+                    RvalueRef::bind(&mut __tmp_64),
                 )
             })
         });
@@ -3661,9 +3661,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (5)) {
             'for_body: {
                 {
-                    temporary!(__tmp_67: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
-                    temporary!(__tmp_66: std_optional_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());
-                    CxxVector::push_back((& mut v ).bind_lvalue(), (temporary!(__tmp_66, std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(&raw mut __tmp_66, RvalueRef::bind(temporary!(__tmp_67, make_unique_12 ( &raw mut __tmp_67 , LvalueRef ::bind ( & mut i ) , ) ) )) )).bind_rvalue())
+                    temporary!(__tmp_66: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_65: std_optional_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());
+                    CxxVector::push_back((& mut v ).bind_lvalue(), (temporary!(__tmp_65, std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(&raw mut __tmp_65, RvalueRef::bind(temporary!(__tmp_66, make_unique_12 ( &raw mut __tmp_66 , LvalueRef ::bind ( & mut i ) , ) ) )) )).bind_rvalue())
                 };
             }
             i.prefix_inc();
@@ -3723,45 +3723,45 @@ unsafe fn main_0() -> i32 {
         "std::is_nothrow_move_constructible_v<std::optional<std::string>>"
     );;
     const _: () = assert!(true, "std::three_way_comparable<std::optional<int>>");;
-    object!(h, (std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ ), |h| { temporary!(__tmp_69: [ std_optional_int_ ; 4] = ZeroInitialization::zero_init());temporary!(__tmp_68: CxxInitializerList<std_optional_int_> = ZeroInitialization::zero_init());temporary!(__tmp_70: std_hash_std_optional_int__ = ZeroInitialization::zero_init());temporary!(__tmp_71: std_equal_to_std_optional_int__ = ZeroInitialization::zero_init());temporary!(__tmp_72: CxxAllocator<std_optional_int_> = ZeroInitialization::zero_init());std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___::constructor_13(h, ParameterObject::bind(temporary!(__tmp_68 = CxxInitializerList::new(((temporary!(__tmp_69, { std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[0], LvalueRef::bind(& a )) ;
-std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[1], LvalueRef::bind(& b )) ;
-std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[2], LvalueRef::bind(& c )) ;
-std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bind(& a )) ;
-} )  as *const std_optional_int_ )), 4) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_70 = <std_hash_std_optional_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_71 = <std_equal_to_std_optional_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_72 = CxxAllocator::zero_init() ) ))  });
+    object!(h, (std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ ), |h| { temporary!(__tmp_68: [ std_optional_int_ ; 4] = ZeroInitialization::zero_init());temporary!(__tmp_67: CxxInitializerList<std_optional_int_> = ZeroInitialization::zero_init());temporary!(__tmp_69: std_hash_std_optional_int__ = ZeroInitialization::zero_init());temporary!(__tmp_70: std_equal_to_std_optional_int__ = ZeroInitialization::zero_init());temporary!(__tmp_71: CxxAllocator<std_optional_int_> = ZeroInitialization::zero_init());std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___::constructor_13(h, ParameterObject::bind(temporary!(__tmp_67 = CxxInitializerList::new(((temporary!(__tmp_68, { let mut _elements = ::libcc2rs::ElementsGuard::new({ let __first = &raw mut (*&raw mut __tmp_68)[0]; move |__i| { Destructible::destroy(ReferenceBinding::bind_lvalue(__first.add(__i))); } }); std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_68)[0], LvalueRef::bind(& a )) ;
+_elements.constructed(); std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_68)[1], LvalueRef::bind(& b )) ;
+_elements.constructed(); std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_68)[2], LvalueRef::bind(& c )) ;
+_elements.constructed(); std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_68)[3], LvalueRef::bind(& a )) ;
+_elements.constructed(); } )  as *const std_optional_int_ )), 4) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_69 = <std_hash_std_optional_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_70 = <std_equal_to_std_optional_int__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_71 = CxxAllocator::zero_init() ) ))  });
     {
-        temporary!(__tmp_76: std_optional_int_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_77: std_hash_std_optional_int__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_78: std_hash_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_75: std_optional_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_76: std_hash_std_optional_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_77: std_hash_int_ = ZeroInitialization::zero_init());
         {
             match ((match (({
-                let mut __tmp_75 = {
+                let mut __tmp_74 = {
                     ( std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::size ( LvalueRef::bind(&raw const h . __base ) , ) as u64 )
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_75));
+                    (*libcc2rs::cout_unsafe()).put((__tmp_74));
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream),)
             {
-                (__tmp_74,) => {
-                    (( * __tmp_74 ) ).put((( ( { temporary!(__tmp_76, std_optional_int_::constructor_2(&raw mut __tmp_76, (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_13)) ) ); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::count ( LvalueRef::bind(&raw const h . __base ) , LvalueRef ::bind ( & mut __tmp_76 ) , ) } ) as u64 ) ));
-                    &raw mut (*__tmp_74)
+                (__tmp_73,) => {
+                    (( * __tmp_73 ) ).put((( ( { temporary!(__tmp_75, std_optional_int_::constructor_2(&raw mut __tmp_75, (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_13)) ) ); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::count ( LvalueRef::bind(&raw const h . __base ) , LvalueRef ::bind ( & mut __tmp_75 ) , ) } ) as u64 ) ));
+                    &raw mut (*__tmp_73)
                 }
             } as *mut Stream),)
             {
-                (__tmp_73,) => {
-                    (*__tmp_73).put(
+                (__tmp_72,) => {
+                    (*__tmp_72).put(
                         ((std_cpp2rust_optional_hash_int__void_::operator_call(
                             LvalueRef::bind(
                                 &(*(temporary!(
-                                    __tmp_77 = <std_hash_std_optional_int__>::default()
+                                    __tmp_76 = <std_hash_std_optional_int__>::default()
                                 )))
                                 .__base,
                             ),
                             LvalueRef::bind(&a),
                         )) == (std_hash_int_::operator_call(
                             LvalueRef::bind(
-                                &(*(temporary!(__tmp_78 = <std_hash_int_>::default()))),
+                                &(*(temporary!(__tmp_77 = <std_hash_int_>::default()))),
                             ),
                             3,
                         ))),
@@ -3775,10 +3775,10 @@ std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bi
     };
     match ::libcc2rs::catch::<()>(&["St19bad_optional_access"], || unsafe {
         {
-            let mut __tmp_79 = {
+            let mut __tmp_78 = {
                 (*((std_optional_int_::value_32(LvalueRef::bind(&raw mut b))).as_ptr() as *mut i32))
             };
-            (*libcc2rs::cout_unsafe()).put((__tmp_79));
+            (*libcc2rs::cout_unsafe()).put((__tmp_78));
         };
         ::libcc2rs::Flow::Next
     }) {
@@ -3790,11 +3790,11 @@ std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bi
                 let e: *const std_bad_optional_access = __thrown;
                 {
                     {
-                        let mut __tmp_80 = {
+                        let mut __tmp_79 = {
                             std_bad_optional_access::what_virtual(LvalueRef::bind(&raw const (*e)))
                         };
                         (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((__tmp_80) as *const libc::c_char)
+                            ::std::ffi::CStr::from_ptr((__tmp_79) as *const libc::c_char)
                                 .to_bytes(),
                         );
                     };
@@ -3812,28 +3812,28 @@ std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bi
         mk,
         (std_optional_std_vector_int__std_allocator_int___),
         |mk| {
-            temporary!(__tmp_82: [ i32 ; 3] = ZeroInitialization::zero_init());
-            temporary!(__tmp_81: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_81: [ i32 ; 3] = ZeroInitialization::zero_init());
+            temporary!(__tmp_80: CxxInitializerList<i32> = ZeroInitialization::zero_init());
             ({
                 temporary!(
-                    __tmp_81 = CxxInitializerList::new(
-                        (temporary!(__tmp_82 = [1, 2, 3,]) as *const i32),
+                    __tmp_80 = CxxInitializerList::new(
+                        (temporary!(__tmp_81 = [1, 2, 3,]) as *const i32),
                         3
                     )
                 );
-                make_optional_32(mk, ParameterObject::bind(&mut __tmp_81))
+                make_optional_32(mk, ParameterObject::bind(&mut __tmp_80))
             })
         }
     );
     {
-        temporary!(__tmp_87: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_86: std_optional_int_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_89: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_90: libc::c_char = ZeroInitialization::zero_init());
-        temporary!(__tmp_88: std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_86: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_85: std_optional_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_88: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_89: libc::c_char = ZeroInitialization::zero_init());
+        temporary!(__tmp_87: std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
         {
             match ((match (({
-                let mut __tmp_85 = {
+                let mut __tmp_84 = {
                     (((*(std_optional_std_vector_int__std_allocator_int___::operator_arrow_24(
                         LvalueRef::bind(&raw mut mk),
                     ))
@@ -3841,33 +3841,33 @@ std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bi
                     .size()) as u64)
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_85));
+                    (*libcc2rs::cout_unsafe()).put((__tmp_84));
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream),)
             {
-                (__tmp_84,) => {
-                    (*__tmp_84).put(
+                (__tmp_83,) => {
+                    (*__tmp_83).put(
                         (*((std_optional_int_::value_33(RvalueRef::bind(
                             &mut (*(temporary!(
-                                __tmp_86,
+                                __tmp_85,
                                 ({
-                                    temporary!(__tmp_87 = 5);
+                                    temporary!(__tmp_86 = 5);
                                     make_optional_30(
-                                        &raw mut __tmp_86,
-                                        RvalueRef::bind(&mut __tmp_87),
+                                        &raw mut __tmp_85,
+                                        RvalueRef::bind(&mut __tmp_86),
                                     )
                                 })
                             ))),
                         )))
                         .as_ptr() as *mut i32)),
                     );
-                    &raw mut (*__tmp_84)
+                    &raw mut (*__tmp_83)
                 }
             } as *mut Stream),)
             {
-                (__tmp_83,) => {
-                    (( * __tmp_83 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_88, ( { temporary!(__tmp_89 = 2 ); temporary!(__tmp_90 = ( 'z' as libc::c_char ) ); make_optional_31 ( &raw mut __tmp_88 , RvalueRef ::bind ( & mut __tmp_89 ) , RvalueRef ::bind ( & mut __tmp_90 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
+                (__tmp_82,) => {
+                    (( * __tmp_82 ) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_87, ( { temporary!(__tmp_88 = 2 ); temporary!(__tmp_89 = ( 'z' as libc::c_char ) ); make_optional_31 ( &raw mut __tmp_87 , RvalueRef ::bind ( & mut __tmp_88 ) , RvalueRef ::bind ( & mut __tmp_89 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
                 }
             };
             {
@@ -3877,7 +3877,7 @@ std_optional_int_::constructor_4(&raw mut (*&raw mut __tmp_69)[3], LvalueRef::bi
     };
     0
 }
-pub unsafe fn throwing___throw_out_of_range_39(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_40(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -3930,7 +3930,7 @@ pub unsafe fn basic_string_construct_15(
     );
     return;
 }
-pub unsafe fn basic_string_construct_38(
+pub unsafe fn basic_string_construct_39(
     __return: *mut Vec<libc::c_char>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,

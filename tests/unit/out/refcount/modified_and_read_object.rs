@@ -1356,11 +1356,11 @@ impl Node {
             )
             .is_lt()
         {
-            field!(this, name).with_mut(|__b0| {
-                let mut __s = (Ptr::<i8>::from_string_literal(b"bad")).to_c_bytes();
-                __s.push(0);
-                (*__b0) = __s;
-            });
+            {
+                let __s = (Ptr::<i8>::from_string_literal(b"bad")).to_c_bytes();
+                field!(this, name)
+                    .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+            };
         }
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Node>>) {
@@ -1399,9 +1399,8 @@ impl Node {
 pub fn test_4_25() -> i32 {
     object!(n, Node::constructor_1());
     {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"n")).to_c_bytes();
-        __s.push(0);
-        ((*n.borrow_mut()).name) = __s;
+        let __s = (Ptr::<i8>::from_string_literal(b"n")).to_c_bytes();
+        ((*n.borrow_mut()).name).replace_chars(0, usize::MAX, &__s);
     };
     {
         temporary!(__tmp_61: Value<Node > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

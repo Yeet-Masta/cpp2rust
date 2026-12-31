@@ -6,3 +6,7 @@ use libcc2rs::*;
 fn f1(a0: i32, a1: Ptr<i8>) -> Ptr<i8> {
     libcc2rs::c_setlocale(a0, a1)
 }
+
+fn f2(a0: i32) -> Ptr<i8> {
+    libcc2rs::c_nl_langinfo(a0)
+}

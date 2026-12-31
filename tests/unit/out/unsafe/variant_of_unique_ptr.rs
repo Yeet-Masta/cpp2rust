@@ -234,11 +234,11 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
 }
 static mut __copies_4: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (false) });
-static mut __moves_5: std::cell::LazyCell<bool> =
+static mut __moves_7: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_6: std::cell::LazyCell<bool> =
+static mut __copy_assigns_10: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && ((true) && (false)) });
-static mut __move_assigns_7: std::cell::LazyCell<bool> =
+static mut __move_assigns_13: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -663,7 +663,7 @@ pub unsafe fn __cpp2rust_alternative_3(
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
-pub unsafe fn get_8(
+pub unsafe fn get_16(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let v = (v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___);
@@ -678,7 +678,7 @@ pub unsafe fn get_8(
             as *mut *mut std_unique_ptr_M__std_default_delete_M__))),
     );
 }
-pub unsafe fn get_9(
+pub unsafe fn get_17(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<N> {
     let v = (v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___);
@@ -767,10 +767,10 @@ unsafe fn main_0() -> i32 {
     {
         match (({
             let mut __tmp_5 = {
-                (*((get_9(LvalueRef::bind(
+                (*((get_17(LvalueRef::bind(
                     &mut (*std_unique_ptr_M__std_default_delete_M__::operator_arrow(
                         LvalueRef::bind(
-                            &raw const (*((get_8(LvalueRef::bind(&mut f))).as_ptr()
+                            &raw const (*((get_16(LvalueRef::bind(&mut f))).as_ptr()
                                 as *mut std_unique_ptr_M__std_default_delete_M__)),
                         ),
                     ))
@@ -786,7 +786,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream),)
         {
             (__tmp_4,) => {
-                (*__tmp_4).put(((*((get_9(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v));
+                (*__tmp_4).put(((*((get_17(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v));
             }
         };
         {
@@ -798,7 +798,7 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const variant_npos_1);
     std::cell::LazyCell::force(&*&raw const __copies_4);
-    std::cell::LazyCell::force(&*&raw const __moves_5);
-    std::cell::LazyCell::force(&*&raw const __copy_assigns_6);
-    std::cell::LazyCell::force(&*&raw const __move_assigns_7);
+    std::cell::LazyCell::force(&*&raw const __moves_7);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_10);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_13);
 }

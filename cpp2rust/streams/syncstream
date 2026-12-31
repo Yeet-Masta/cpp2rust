@@ -1,0 +1,177 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [syncstream].
+#ifndef _GLIBCXX_SYNCSTREAM
+#define _GLIBCXX_SYNCSTREAM 1
+
+#include <bits/version.h>
+#include <mutex>
+#include <ostream>
+#include <string>
+
+// Not a system header, even if one includes it.
+# 16 "syncstream"
+namespace std {
+// Of all buffers, instead of one for each.
+inline mutex &__cpp2rust_syncbuf_mutex() {
+  static mutex shared;
+  return shared;
+}
+
+template <class CharT, class Traits, class Alloc>
+class basic_syncbuf : public __cpp2rust_syncbuf_base<CharT, Traits> {
+public:
+  using char_type = CharT;
+  using int_type = typename Traits::int_type;
+  using pos_type = typename Traits::pos_type;
+  using off_type = typename Traits::off_type;
+  using traits_type = Traits;
+  using allocator_type = Alloc;
+  using streambuf_type = basic_streambuf<CharT, Traits>;
+
+  basic_syncbuf() : basic_syncbuf(nullptr, Alloc()) {}
+  explicit basic_syncbuf(streambuf_type *wrapped)
+      : basic_syncbuf(wrapped, Alloc()) {}
+  basic_syncbuf(streambuf_type *wrapped, const Alloc &allocator)
+      : wrapped_(wrapped), text_(allocator), syncs_(false) {}
+  basic_syncbuf(basic_syncbuf &&other)
+      : wrapped_(other.wrapped_), text_(std::move(other.text_)),
+        syncs_(other.syncs_) {
+    this->emits_on_sync_ = other.emits_on_sync_;
+    other.__clear();
+  }
+  basic_syncbuf &operator=(basic_syncbuf &&other) {
+    emit();
+    wrapped_ = other.wrapped_;
+    text_ = std::move(other.text_);
+    syncs_ = other.syncs_;
+    this->emits_on_sync_ = other.emits_on_sync_;
+    other.__clear();
+    return *this;
+  }
+  ~basic_syncbuf() override {
+    try {
+      emit();
+    } catch (...) {
+    }
+  }
+  void swap(basic_syncbuf &other) {
+    std::swap(wrapped_, other.wrapped_);
+    text_.swap(other.text_);
+    std::swap(syncs_, other.syncs_);
+    std::swap(this->emits_on_sync_, other.emits_on_sync_);
+  }
+
+  bool emit() override {
+    if (wrapped_ == nullptr) {
+      return false;
+    }
+    bool good = true;
+    if (!text_.empty() || syncs_) {
+      lock_guard<mutex> lock(__cpp2rust_syncbuf_mutex());
+      streamsize n = static_cast<streamsize>(text_.size());
+      good = n == 0 || wrapped_->sputn(text_.data(), n) == n;
+      text_.clear();
+      if (syncs_) {
+        syncs_ = false;
+        good = wrapped_->pubsync() == 0 && good;
+      }
+    }
+    return good;
+  }
+  streambuf_type *get_wrapped() const noexcept { return wrapped_; }
+  allocator_type get_allocator() const noexcept {
+    return text_.get_allocator();
+  }
+
+protected:
+  int sync() override {
+    syncs_ = true;
+    return !this->emits_on_sync_ || emit() ? 0 : -1;
+  }
+  int_type overflow(int_type c) override {
+    if (wrapped_ == nullptr) {
+      return Traits::eof();
+    }
+    if (!Traits::eq_int_type(c, Traits::eof())) {
+      text_.push_back(Traits::to_char_type(c));
+    }
+    return Traits::not_eof(c);
+  }
+  streamsize xsputn(const CharT *chars, streamsize n) override {
+    if (wrapped_ == nullptr) {
+      return 0;
+    }
+    text_.append(chars, static_cast<size_t>(n));
+    return n;
+  }
+
+private:
+  void __clear() {
+    wrapped_ = nullptr;
+    text_.clear();
+    syncs_ = false;
+    this->emits_on_sync_ = false;
+  }
+
+  streambuf_type *wrapped_;
+  basic_string<CharT, Traits, Alloc> text_;
+  bool syncs_;
+};
+template <class C, class T, class A>
+void swap(basic_syncbuf<C, T, A> &a, basic_syncbuf<C, T, A> &b) {
+  a.swap(b);
+}
+
+template <class CharT, class Traits, class Alloc>
+class basic_osyncstream : public basic_ostream<CharT, Traits> {
+public:
+  using char_type = CharT;
+  using int_type = typename Traits::int_type;
+  using pos_type = typename Traits::pos_type;
+  using off_type = typename Traits::off_type;
+  using traits_type = Traits;
+  using allocator_type = Alloc;
+  using streambuf_type = basic_streambuf<CharT, Traits>;
+  using syncbuf_type = basic_syncbuf<CharT, Traits, Alloc>;
+
+  basic_osyncstream(streambuf_type *buffer, const Alloc &allocator)
+      : basic_ostream<CharT, Traits>(nullptr), buffer_(buffer, allocator) {
+    this->init(&buffer_);
+  }
+  explicit basic_osyncstream(streambuf_type *buffer)
+      : basic_osyncstream(buffer, Alloc()) {}
+  basic_osyncstream(basic_ostream<CharT, Traits> &out, const Alloc &allocator)
+      : basic_osyncstream(out.rdbuf(), allocator) {}
+  explicit basic_osyncstream(basic_ostream<CharT, Traits> &out)
+      : basic_osyncstream(out.rdbuf(), Alloc()) {}
+  basic_osyncstream(basic_osyncstream &&other)
+      : basic_ostream<CharT, Traits>(std::move(other)),
+        buffer_(std::move(other.buffer_)) {
+    this->set_rdbuf(&buffer_);
+  }
+  basic_osyncstream &operator=(basic_osyncstream &&other) {
+    basic_ostream<CharT, Traits>::operator=(std::move(other));
+    buffer_ = std::move(other.buffer_);
+    return *this;
+  }
+  ~basic_osyncstream() override {}
+
+  void emit() {
+    if (!buffer_.emit()) {
+      this->setstate(ios_base::failbit);
+    }
+  }
+  streambuf_type *get_wrapped() const noexcept { return buffer_.get_wrapped(); }
+  syncbuf_type *rdbuf() const noexcept {
+    return const_cast<syncbuf_type *>(&buffer_);
+  }
+
+private:
+  syncbuf_type buffer_;
+};
+} // namespace std
+
+#endif

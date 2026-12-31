@@ -1219,7 +1219,23 @@ impl SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                         temporary!(__tmp_3, {
                             (&raw mut (*&raw mut __tmp_3).v)
                                 .write(std::mem::replace((&mut (*v)), vec![0]));
+                            let _unwind = ::libcc2rs::UnwindGuard::new({
+                                let __field = &raw mut (*&raw mut __tmp_3).v;
+                                move || {
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __field.add(0),
+                                    ));
+                                }
+                            });
                             std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::constructor_6(&raw mut (*&raw mut __tmp_3).next, RvalueRef::bind(& mut ( * this ) . h_ )) ;
+                            let _unwind = ::libcc2rs::UnwindGuard::new({
+                                let __field = &raw mut (*&raw mut __tmp_3).next;
+                                move || {
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __field.add(0),
+                                    ));
+                                }
+                            });
                         });
                         make_unique_10(&raw mut __tmp_2, RvalueRef::bind(&mut __tmp_3))
                     })

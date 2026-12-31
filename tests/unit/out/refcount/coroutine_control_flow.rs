@@ -3409,6 +3409,12 @@ pub fn operator_co_await_26(__return: Ptr<OptAwait>, o: ParameterObject<std_opti
             field_ptr!(__return.clone(), o),
             LvalueRef::bind((o).clone()),
         );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let __field = field_ptr!(__return.clone(), o);
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__field.offset(0)));
+            }
+        });
     };
     return;
 }

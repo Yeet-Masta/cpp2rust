@@ -3859,15 +3859,23 @@ fn main_0() -> i32 {
         (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
     {
+        let mut _elements = ::libcc2rs::ElementsGuard::new({
+            let __first = arr.as_pointer().decay().offset(0);
+            move |__i| {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__first.offset(__i)));
+            }
+        });
         D::constructor_1(arr.as_pointer().decay().offset(0), 0);
+        _elements.constructed();
         D::constructor_1(arr.as_pointer().decay().offset(1), 0);
+        _elements.constructed();
     };
     let _dtor_arr = DestroyGuard::new(&arr);
-    field!({ (*arr.borrow())[(1) as usize].__vbase_ptr.clone() }, n).with_mut(|__b0| {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
-        __s.push(0);
-        (*__b0) = __s;
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
+        field!({ (*arr.borrow())[(1) as usize].__vbase_ptr.clone() }, n)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+    };
     {
         let __begin1: Value<Ptr<D>> = Rc::new(RefCell::new(arr.decay()));
         let __end1: Value<Ptr<D>> = Rc::new(RefCell::new(arr.decay().offset((2_i64) as isize)));

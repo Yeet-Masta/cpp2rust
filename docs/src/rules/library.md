@@ -46,6 +46,10 @@ If the program catches exceptions, a function whose name starts with
 `throwing_`, e.g., `throwing_stoi`, is preferred to the one without, and to a
 rule. It throws the exceptions that C++ does, where the others panic.
 
+A pointer to a function that has a rule, or to a member function of the library,
+such as `&std::string::size`, points to a function that calls it, which
+`MakeWrapper` adds to the program.
+
 Two more suffixes select a function by its arguments. One whose name ends in
 `_generic` is preferred if an argument is a generic lambda, and one that ends in
 `_values` if an argument is an iterator of a class whose `operator*` returns an
@@ -92,7 +96,12 @@ and the width of a character outside ASCII is an estimate, as in the standard.
 `<chrono>` has the clocks, the calendar and, in `<bits/chrono_io.h>`, the
 formats: the parts of a date or a time are collected first, whatever its type,
 and then written as the specification says. The names are those of the C locale.
-Time zones, and reading a date from a stream, are missing.
+`<bits/cpp2rust_clocks.h>` has the UTC, TAI and GPS clocks and `clock_cast`, and
+`<bits/cpp2rust_chrono_parse.h>` reads a date or a time from a stream.
+`<bits/cpp2rust_time_zone.h>` has the time zones. The translated program reads
+them from the files in `/usr/share/zoneinfo`, as the C library does: the names
+from `tzdata.zi`, and the changes of a zone from its compiled file when the zone
+is used first. The leap seconds are in the header.
 
 `<regex>` compiles an expression to an automaton, which it runs with a stack of
 its own, and `<filesystem>` calls the functions of POSIX, for which there are
@@ -118,8 +127,8 @@ itself is constructed with that of the container if this is a
 `std::pmr::polymorphic_allocator` or a `std::scoped_allocator_adaptor`.
 `<memory_resource>` has the resources, whose pools are lists of the blocks that
 they allocated. Before C++20 a `std::basic_string<char>` may only have the
-allocators of `std` and `std::pmr`, as a partial specialization for any other one
-takes a constraint.
+allocators of `std` and `std::pmr`, as a partial specialization for any other
+one takes a constraint.
 
 `<flat_map>`, `<flat_set>` and `<mdspan>` don't come with every version of
 libstdc++ that has the rest of C++23, and are written here in full. The entries
@@ -133,8 +142,38 @@ locale of the C library, in both models.
 `<iomanip>` declares the manipulators that have rules, such as `std::setw`, and
 defines the others. `std::istreambuf_iterator` calls the members of
 `std::streambuf`, which have rules. A stream buffer is the `Stream` that owns it
-in Rust, and `rdbuf` makes a stream use the buffer of another. A class that
-inherits from `std::streambuf` isn't supported.
+in Rust, and `rdbuf` makes a stream use the buffer of another.
+
+## Streams: `cpp2rust/streams`
+
+The rules for the streams take them to the class `Stream` of the runtime, which
+is short and fast, but has only one kind of buffer, and characters of type
+`char`. `cpp2rust/streams` has a second definition of the streams, in C++: the
+headers `<ios>`, `<streambuf>`, `<istream>`, `<ostream>`, `<iostream>`,
+`<sstream>`, `<fstream>`, `<iomanip>`, `<locale>`, `<codecvt>`, `<syncstream>`
+and `<spanstream>`, with all of their classes. The standard streams use the
+buffers of the C library.
+
+A program that only needs the rules doesn't use them. `CollectStreamUses`, in
+`cpp2rust/converter/stream_library.cpp`, looks for the rest in the code of the
+program: a class that inherits from a stream or a stream buffer, streams of
+other characters, a `std::locale` or a facet, `std::osyncstream`,
+`std::spanstream` or a member of a class such as `std::ios_base::failure`. So
+does `LibraryRedirector`, for a function of the streams that no rule matches.
+The program is then parsed again with this directory before the others on the
+include path, and without the rules of `rules/iostream`, `rules/sstream`,
+`rules/fstream` and `rules/iomanip`. `--streams` does this from the start.
+
+With `--dir`, all files have to use the same streams. The pass that collects the
+class hierarchy looks for the uses in all of them, and if one without a rule is
+found when part of the program is translated already, the translation starts
+again.
+
+A `std::locale` has the facets of the C library for its name, which are made
+when they are used: `std::numpunct`, `std::ctype` and the others copy what they
+need while the locale of the C library is set to it. `std::messages` has no
+catalogs. `std::format` and `std::regex` accept a locale, but always use the
+classic one.
 
 ## Headers of libstdc++
 

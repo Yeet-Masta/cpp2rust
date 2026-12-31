@@ -6036,13 +6036,13 @@ thread_local!(
     > = {
         let __static: Value<
             std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
-        > = Rc::new(RefCell::new({
+        > = {
             let __v: Value<
                 std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_1(__v.as_pointer()) ;
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+            __v
+        };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 global_values_100.with(Value::clone).as_pointer(),

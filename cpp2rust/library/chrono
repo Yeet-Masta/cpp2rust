@@ -2,7 +2,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// [time.cal]: the dates of the calendar. Time zones are missing.
+// [time.cal]: the dates of the calendar.
 #ifndef CPP2RUST_LIBRARY_CHRONO
 #define CPP2RUST_LIBRARY_CHRONO
 
@@ -1056,6 +1056,6 @@ constexpr chrono::year operator""y(unsigned long long n) noexcept {
 #endif
 } // namespace std
 #if __cplusplus >= 202002L
-#include <bits/chrono_io.h>
+#include <bits/cpp2rust_chrono_parse.h>
 #endif
 #endif

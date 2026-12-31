@@ -2024,6 +2024,25 @@ mod tests {
     }
 
     #[test]
+    fn bytes_of_a_row_reach_the_next() {
+        let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::from([
+            Box::from([1, 2]) as Box<[i32]>,
+            Box::from([3, 4]),
+        ])));
+        let copy: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::from([0; 4])));
+        copy.decay()
+            .to_any()
+            .memcpy(&m.decay().decay().to_any(), 16);
+        assert_eq!(*copy.borrow(), Box::from([1, 2, 3, 4]));
+        copy.decay().offset(3).write(9);
+        m.decay()
+            .decay()
+            .to_any()
+            .memcpy(&copy.decay().to_any(), 16);
+        assert_eq!(*m.borrow()[1], [3, 9]);
+    }
+
+    #[test]
     fn reinterpret_rows() {
         let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::from([
             Box::from([1, 2]) as Box<[i32]>,

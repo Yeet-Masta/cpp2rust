@@ -3092,6 +3092,12 @@ pub unsafe fn operator_co_await_26(__return: *mut OptAwait, o: ParameterObject<s
     let o = (o.as_ptr() as *mut std_optional_int_);
     {
         std_optional_int_::constructor_4(&raw mut (*__return).o, LvalueRef::bind(o));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let __field = &raw mut (*__return).o;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+            }
+        });
     };
     return;
 }

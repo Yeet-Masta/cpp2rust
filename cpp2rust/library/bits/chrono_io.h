@@ -8,10 +8,11 @@
 #ifndef CPP2RUST_LIBRARY_CHRONO_IO
 #define CPP2RUST_LIBRARY_CHRONO_IO
 
+#include <bits/cpp2rust_time_zone.h>
 #include <chrono>
 
 // Not a system header, even if one includes it.
-# 15 "bits/chrono_io.h"
+# 16 "bits/chrono_io.h"
 namespace std {
 namespace __format {
 // The parts of a date or a time that a conversion needs.
@@ -565,6 +566,63 @@ __format::__chrono_fields __fields(const local_time<Duration> &time) {
   return chrono::__time_point_fields(time.time_since_epoch());
 }
 template <class Duration>
+__format::__chrono_fields __fields(const utc_time<Duration> &time) {
+  const leap_second_info leap = chrono::get_leap_second_info(time);
+  // A leap second is the last one of its minute.
+  __format::__chrono_fields fields =
+      chrono::__time_point_fields(time.time_since_epoch() - leap.elapsed);
+  if (leap.is_leap_second) {
+    fields.precise_seconds.replace(0, 2, "60");
+    fields.seconds = 60;
+  }
+  fields.parts = __format::__chrono_all;
+  fields.has_abbreviation = true;
+  fields.abbreviation = "UTC";
+  fields.has_offset = true;
+  return fields;
+}
+template <class Duration>
+__format::__chrono_fields __fields(const tai_time<Duration> &time) {
+  __format::__chrono_fields fields =
+      chrono::__time_point_fields(time.time_since_epoch() - days(4383));
+  fields.parts = __format::__chrono_all;
+  fields.has_abbreviation = true;
+  fields.abbreviation = "TAI";
+  fields.has_offset = true;
+  return fields;
+}
+template <class Duration>
+__format::__chrono_fields __fields(const gps_time<Duration> &time) {
+  __format::__chrono_fields fields =
+      chrono::__time_point_fields(time.time_since_epoch() + days(3657));
+  fields.parts = __format::__chrono_all;
+  fields.has_abbreviation = true;
+  fields.abbreviation = "GPS";
+  fields.has_offset = true;
+  return fields;
+}
+inline __format::__chrono_fields __fields(const sys_info &info) {
+  __format::__chrono_fields fields;
+  fields.parts = __format::__chrono_zone;
+  fields.has_abbreviation = true;
+  fields.abbreviation = info.abbrev;
+  fields.has_offset = true;
+  fields.offset = info.offset.count();
+  return fields;
+}
+inline __format::__chrono_fields __fields(const local_info &) {
+  return __format::__chrono_fields();
+}
+template <class Duration, class Zone>
+__format::__chrono_fields __fields(const zoned_time<Duration, Zone> &time) {
+  const sys_info info = time.get_info();
+  __format::__chrono_fields fields =
+      chrono::__fields(time.get_sys_time() + info.offset);
+  fields.abbreviation = info.abbrev;
+  fields.offset = info.offset.count();
+  return fields;
+}
+template <class Duration>
 __format::__chrono_fields
 __fields(const __detail::__local_time_fmt<Duration> &time) {
   __format::__chrono_fields fields = chrono::__fields(time.time);
@@ -738,7 +796,8 @@ template <class Duration> string __text(const hh_mm_ss<Duration> &time) {
 }
 template <class Clock, class Duration>
 string __text(const time_point<Clock, Duration> &time) {
-  if constexpr (is_convertible_v<Duration, days>) {
+  if constexpr (is_convertible_v<Duration, days> &&
+                (is_same_v<Clock, system_clock> || is_same_v<Clock, local_t>)) {
     return chrono::__text(
         year_month_day(sys_days(chrono::floor<days>(time.time_since_epoch()))));
   } else {
@@ -748,6 +807,28 @@ string __text(const time_point<Clock, Duration> &time) {
 template <class Duration>
 string __text(const __detail::__local_time_fmt<Duration> &time) {
   return chrono::__text(time.time);
+}
+
+inline string __text(const sys_info &info) {
+  return '[' + chrono::__text(info.begin) + ',' + chrono::__text(info.end) +
+         ',' + chrono::__text(hh_mm_ss<seconds>(info.offset)) + ',' +
+         chrono::__text(info.save) + ',' + info.abbrev + ']';
+}
+inline string __text(const local_info &info) {
+  if (info.result == local_info::unique) {
+    return '[' + chrono::__text(info.first) + ']';
+  }
+  return string(info.result == local_info::nonexistent ? "[nonexistent"
+                                                       : "[ambiguous") +
+         " local time between " + chrono::__text(info.first) + " and " +
+         chrono::__text(info.second) + ']';
+}
+template <class Duration, class Zone>
+string __text(const zoned_time<Duration, Zone> &time) {
+  return __format::__write_chrono(chrono::__fields(time), "%F %T %Z");
+}
+template <class Duration> string __time_text(const Duration &time) {
+  return chrono::__text(local_time<Duration>(time));
 }
 
 // Whether a type is one that can be written.

@@ -63,9 +63,9 @@ pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 
 mod exception;
 pub use exception::{
-    Caught, Conversion, ExceptionPtr, Flow, NoExcept, TerminateFunction, UnwindGuard, catch,
-    current_exception, get_terminate, rethrow, rethrow_exception, set_terminate, terminate, throw,
-    throw_unsafe, uncaught_exceptions,
+    Caught, Conversion, ElementsGuard, ExceptionPtr, Flow, NoExcept, ScopeGuard, TerminateFunction,
+    UnwindGuard, catch, current_exception, get_terminate, rethrow, rethrow_exception,
+    set_terminate, terminate, throw, throw_unsafe, uncaught_exceptions,
 };
 
 pub mod coroutine;

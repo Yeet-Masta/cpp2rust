@@ -565,11 +565,10 @@ pub fn fill_1(
                 (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
                 { (value).clone() },
             ) {
-                (__tmp_47, mut __tmp_48) => __tmp_47.with_mut(|__b0| {
-                    let mut __s = (__tmp_48).to_c_bytes();
-                    __s.push(0);
-                    (*__b0) = __s;
-                }),
+                (__tmp_47, mut __tmp_48) => {
+                    let __s = (__tmp_48).to_c_bytes();
+                    __tmp_47.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+                }
             };
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
@@ -610,11 +609,11 @@ pub fn fill_n_4(
                     (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
                     { (value).clone() },
                 ) {
-                    (__tmp_49, mut __tmp_50) => __tmp_49.with_mut(|__b0| {
-                        let mut __s = (__tmp_50).to_c_bytes();
-                        __s.push(0);
-                        (*__b0) = __s;
-                    }),
+                    (__tmp_49, mut __tmp_50) => {
+                        let __s = (__tmp_50).to_c_bytes();
+                        __tmp_49
+                            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+                    }
                 };
                 PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
             }

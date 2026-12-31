@@ -123,6 +123,10 @@ std::optional<uint64_t> GetPackedAlignment(const clang::RecordDecl *decl);
 // in Rust, as no call needs it.
 bool OmitsVPtr(const clang::RecordDecl *decl);
 
+// The alignment of a type in bits, which for a packed struct is that of its
+// packing, as a struct in Rust can't be aligned to more, too.
+uint64_t GetRustAlignment(const clang::ASTContext &ctx, clang::QualType type);
+
 // The alignment that the types of the fields give to a record in Rust, where
 // that of bit-fields doesn't count.
 uint64_t GetFieldAlignment(const clang::RecordDecl *decl);
@@ -414,6 +418,11 @@ bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool UsesReturnSlot(clang::QualType type);
 
+// Whether the objects of a type may hold their own address, so that a static
+// one is constructed where it stays. This only depends on the definition of the
+// class, as other translation units may not have that of its constructors.
+bool MayHoldOwnAddress(clang::QualType type);
+
 // Whether the arguments of a function are the members of the pair that it
 // returns; see rules/pair/library.h.
 bool IsPairInPlace(const clang::FunctionDecl *function);
@@ -666,6 +675,10 @@ clang::Expr *GetCallee(clang::CallExpr *expr);
 
 std::unordered_set<const clang::ValueDecl *>
 GetAllVars(const clang::Stmt *stmt);
+
+// Calls f with the variables with static storage that stmt refers to.
+void ForEachGlobal(const clang::Stmt *stmt,
+                   llvm::function_ref<void(const clang::VarDecl *)> f);
 
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var);
 

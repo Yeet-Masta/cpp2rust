@@ -1633,10 +1633,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         __a0: ParameterObject<CxxInitializerList<(Value<i32>, Value<i32>)>>,
     ) {
         let __a0 = __a0.as_pointer();
-        {
-            temporary!(__tmp_4: Value<CxxInitializerList<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_7(field_ptr!(this, __base), ParameterObject::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(((*__a0.upgrade().deref()) ).clone() )))) )
-        };
+        std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_7(field_ptr!(this, __base), ParameterObject::bind(__a0) ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -3627,11 +3624,11 @@ fn main_0() -> i32 {
             {
                 let __p = Ptr::alloc(<MyError as ZeroInitialization>::zero_init());
                 {
-                    temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     MyError::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
-                            __tmp_5 = Rc::new(RefCell::new({
+                            __tmp_4 = Rc::new(RefCell::new({
                                 let mut __bytes =
                                     (Ptr::<i8>::from_string_literal(b"m")).to_c_bytes();
                                 __bytes.push(0);
@@ -3763,11 +3760,11 @@ fn main_0() -> i32 {
     let p: Value<ExceptionPtr> = Rc::new(RefCell::new(ExceptionPtr::default()));
     let _dtor_p = DestroyGuard::new(&p);
     {
-        temporary!(__tmp_6: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             (((*p.borrow())
-                == (*temporary!(__tmp_6 = Rc::new(RefCell::new(ExceptionPtr::default())))
+                == (*temporary!(__tmp_5 = Rc::new(RefCell::new(ExceptionPtr::default())))
                     .upgrade()
                     .deref())) as i32)
         )
@@ -3836,11 +3833,11 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     object!(f, (std_function_void__int__), |f| {
-        temporary!(__tmp_7: Value<FnPtr<fn(i32 ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<FnPtr<fn(i32 ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_function_void__int__::constructor_5_1(
             f.clone(),
             RvalueRef::bind(temporary!(
-                __tmp_7 = Rc::new(RefCell::new(FnPtr::<fn(i32)>::new(|mut x: i32| {
+                __tmp_6 = Rc::new(RefCell::new(FnPtr::<fn(i32)>::new(|mut x: i32| {
                     {
                         if (x > 1) {
                             ::libcc2rs::throw(
@@ -3886,23 +3883,23 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["c"], || {
         object!(u, (std_unique_ptr_G__std_default_delete_G__), |u| {
-            temporary!(__tmp_8: Value<G > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<G > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(
-                    __tmp_8 = Rc::new(RefCell::new(G {
+                    __tmp_7 = Rc::new(RefCell::new(G {
                         n: Ptr::<i8>::from_string_literal(b"uniq"),
                     }))
                 );
-                make_unique_17(u.clone(), RvalueRef::bind(__tmp_8.as_pointer()))
+                make_unique_17(u.clone(), RvalueRef::bind(__tmp_7.as_pointer()))
             })
         });
         object!(mut v, (CxxVector<G>), |v| CxxVector::construct((v), ()));
         {
-            temporary!(__tmp_9: Value<G > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_8: Value<G > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             CxxVector::push_back(
                 (&mut v),
                 (temporary!(
-                    __tmp_9 = Rc::new(RefCell::new(G {
+                    __tmp_8 = Rc::new(RefCell::new(G {
                         n: Ptr::<i8>::from_string_literal(b"vec"),
                     }))
                 ))
@@ -4010,9 +4007,9 @@ fn main_0() -> i32 {
         m,
         (std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___),
         |m| {
-            temporary!(__tmp_11: Value<Box<[ (Value<i32>, Value<i32>) ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-            temporary!(__tmp_10: Value<CxxInitializerList<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m.clone(), ParameterObject::bind(temporary!(__tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_11 = Rc::new(RefCell::new(Box::<[_]>::from( [ (Rc::new(RefCell::new((1 ))), Rc::new(RefCell::new((2 )))) , ] ) ))).decay() ), 1) )))) )
+            temporary!(__tmp_10: Value<Box<[ (Value<i32>, Value<i32>) ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_9: Value<CxxInitializerList<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m.clone(), ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_10 = Rc::new(RefCell::new(Box::<[_]>::from( [ (Rc::new(RefCell::new((1 ))), Rc::new(RefCell::new((2 )))) , ] ) ))).decay() ), 1) )))) )
         }
     );
     let mut total: i32 = 0;

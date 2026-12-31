@@ -2286,6 +2286,12 @@ impl std_generator_int__promise_type {
                 &raw mut (*__return).generator,
                 RvalueRef::bind((*g).range),
             );
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __field = &raw mut (*__return).generator;
+                move || {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                }
+            });
         };
         return;
     }
@@ -3140,6 +3146,12 @@ impl std_generator_const_int_ref__promise_type {
                 &raw mut (*__return).generator,
                 RvalueRef::bind((*g).range),
             );
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __field = &raw mut (*__return).generator;
+                move || {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                }
+            });
         };
         return;
     }
@@ -3178,6 +3190,12 @@ impl std_generator_const_int_ref__promise_type {
                         )
                     );
                     std_generator_const_int_ref__promise_type::elements_8_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( &raw mut (*__return).generator , ParameterObject::bind(& mut __tmp_16) , ParameterObject::bind(& mut __tmp_17) , )
+                });
+                let _unwind = ::libcc2rs::UnwindGuard::new({
+                    let __field = &raw mut (*__return).generator;
+                    move || {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__field.add(0)));
+                    }
                 });
             }
         };

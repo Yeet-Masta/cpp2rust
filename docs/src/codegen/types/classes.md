@@ -231,10 +231,19 @@ an alignment of its own gets explicit padding before it, as Rust aligns types,
 not fields. A class whose pointer to a virtual table is omitted, as no call
 needs it, gets neither, since its layout already differs from that in C++.
 
-Rust doesn't accept a struct that is both packed and aligned, and neither does
-the translation. In the refcount model fields have no addresses, and only
-`#[byte_size]` and the offsets that the byte representation uses follow the
-layout.
+Rust doesn't accept a struct that is both packed and aligned. The translation of
+one is only packed: it has the size and the offsets of the C++ struct, also in
+the structs that contain it, but its address may not be aligned.
+
+The unsafe model doesn't reuse the storage of empty bases, of members with
+`[[no_unique_address]]`, or of the padding at the end of a base that isn't an
+aggregate. Rust may write to all the bytes of a struct when it assigns to it,
+including its padding, so nothing else can be there. A class with these may be
+larger than in C++, which only matters to code that exchanges its bytes with
+other programs.
+
+In the refcount model fields have no addresses, and only `#[byte_size]` and the
+offsets that the byte representation uses follow the layout.
 
 ## Flexible array members
 

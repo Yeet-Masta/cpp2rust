@@ -114,14 +114,15 @@ impl<T: ByteRepr> FnPtrArg for crate::ParameterObject<T> {
     }
 }
 
+// A reference is one to the same type.
 macro_rules! impl_fn_ptr_arg_reference {
     ($($name:ident: $bound:path),*) => {$(
         impl<T: $bound + 'static> FnPtrArg for crate::$name<T> {
             fn to_repr(self) -> ArgRepr {
-                panic!("ub: calling through incompatible fn pointer type")
+                ArgRepr::Record(Box::new(self))
             }
-            fn from_repr(_: ArgRepr) -> Self {
-                panic!("ub: calling through incompatible fn pointer type")
+            fn from_repr(r: ArgRepr) -> Self {
+                record_from_repr(r)
             }
         }
     )*};

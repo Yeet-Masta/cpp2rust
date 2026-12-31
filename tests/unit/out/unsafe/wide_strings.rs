@@ -9577,10 +9577,10 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_87: CxxAllocator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_88: CxxAllocator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_85: [ std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ; 3] = ZeroInitialization::zero_init());
-            Constructor::construct((v), ((& mut (CxxInitializerList::new(((temporary!(__tmp_85, { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[0], [122 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_86 = CxxAllocator::zero_init() ) )) ;
-std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[1], [121 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_87 = CxxAllocator::zero_init() ) )) ;
-std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[2], [120 as i32 , 120 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_88 = CxxAllocator::zero_init() ) )) ;
-} )  as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ )), 3) )).bind_parameter_object(),))
+            Constructor::construct((v), ((& mut (CxxInitializerList::new(((temporary!(__tmp_85, { let mut _elements = ::libcc2rs::ElementsGuard::new({ let __first = &raw mut (*&raw mut __tmp_85)[0]; move |__i| { Destructible::destroy(ReferenceBinding::bind_lvalue(__first.add(__i))); } }); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[0], [122 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_86 = CxxAllocator::zero_init() ) )) ;
+_elements.constructed(); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[1], [121 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_87 = CxxAllocator::zero_init() ) )) ;
+_elements.constructed(); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut (*&raw mut __tmp_85)[2], [120 as i32 , 120 as i32 , 0 as i32 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_88 = CxxAllocator::zero_init() ) )) ;
+_elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ )), 3) )).bind_parameter_object(),))
         }
     );
     {

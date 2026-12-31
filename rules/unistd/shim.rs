@@ -74,6 +74,17 @@ pub fn c_dup(fd: i32) -> i32 {
     result
 }
 
+pub fn c_dup2(old: i32, new: i32) -> i32 {
+    if new < 0 {
+        crate::cpp2rust_errno().write(libc::EBADF);
+        return -1;
+    }
+    match c_status(FdRegistry::replace(old, new)) {
+        0 => new,
+        error => error,
+    }
+}
+
 pub fn c_fsync(fd: i32) -> i32 {
     c_status(FdRegistry::with_fd(fd, |fd| nix::unistd::fsync(fd)))
 }

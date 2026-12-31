@@ -1,0 +1,284 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [iomanip.syn].
+#ifndef _GLIBCXX_IOMANIP
+#define _GLIBCXX_IOMANIP 1
+
+#include <bits/version.h>
+#include <iosfwd>
+#include <istream>
+#include <locale>
+#include <ostream>
+#include <string>
+#if __cplusplus >= 201703L
+#include <string_view>
+#endif
+
+// Not a system header, even if one includes it.
+# 21 "iomanip"
+namespace std {
+// [std.manip]. A manipulator is an object with a function that applies it.
+#define __CPP2RUST_MANIPULATOR(Name, Stream, Operator)                         \
+  template <class C, class T>                                                  \
+  Stream<C, T> &operator Operator(Stream<C, T> &stream, const Name &value) {   \
+    value.apply(stream);                                                       \
+    return stream;                                                             \
+  }
+
+struct __cpp2rust_set_flags {
+  ios_base::fmtflags flags;
+  ios_base::fmtflags mask;
+  void apply(ios_base &stream) const { stream.setf(flags, mask); }
+};
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_flags, basic_ostream, <<)
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_flags, basic_istream, >>)
+inline __cpp2rust_set_flags setiosflags(ios_base::fmtflags mask) {
+  return {mask, mask};
+}
+inline __cpp2rust_set_flags resetiosflags(ios_base::fmtflags mask) {
+  return {ios_base::fmtflags(0), mask};
+}
+inline __cpp2rust_set_flags setbase(int base) {
+  return {base == 8    ? ios_base::oct
+          : base == 10 ? ios_base::dec
+          : base == 16 ? ios_base::hex
+                       : ios_base::fmtflags(0),
+          ios_base::basefield};
+}
+
+struct __cpp2rust_set_width {
+  int width;
+  void apply(ios_base &stream) const { stream.width(width); }
+};
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_width, basic_ostream, <<)
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_width, basic_istream, >>)
+inline __cpp2rust_set_width setw(int width) { return {width}; }
+
+struct __cpp2rust_set_precision {
+  int precision;
+  void apply(ios_base &stream) const { stream.precision(precision); }
+};
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_precision, basic_ostream, <<)
+__CPP2RUST_MANIPULATOR(__cpp2rust_set_precision, basic_istream, >>)
+inline __cpp2rust_set_precision setprecision(int precision) {
+  return {precision};
+}
+#undef __CPP2RUST_MANIPULATOR
+
+template <class C> struct __cpp2rust_set_fill {
+  C fill;
+};
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
+                                const __cpp2rust_set_fill<C> &value) {
+  out.fill(value.fill);
+  return out;
+}
+template <class C> __cpp2rust_set_fill<C> setfill(C fill) { return {fill}; }
+
+// [ext.manip].
+template <class C> struct __cpp2rust_put_time {
+  const tm *time;
+  const C *format;
+};
+template <class C>
+__cpp2rust_put_time<C> put_time(const tm *time, const C *format) {
+  return {time, format};
+}
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
+                                const __cpp2rust_put_time<C> &value) {
+  typename basic_ostream<C, T>::sentry ok(out);
+  if (ok) {
+    typedef ostreambuf_iterator<C, T> Out;
+    bool failed = false;
+    try {
+      const C *end = value.format + T::length(value.format);
+      failed =
+          use_facet<time_put<C, Out>>(out._M_getloc())
+              .put(Out(out), out, out.fill(), value.time, value.format, end)
+              .failed();
+    } catch (...) {
+      out.__set_bad();
+    }
+    if (failed) {
+      out.setstate(ios_base::badbit);
+    }
+  }
+  return out;
+}
+
+template <class C> struct __cpp2rust_get_time {
+  tm *time;
+  const C *format;
+};
+template <class C> __cpp2rust_get_time<C> get_time(tm *time, const C *format) {
+  return {time, format};
+}
+template <class C, class T>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in,
+                                const __cpp2rust_get_time<C> &value) {
+  typename basic_istream<C, T>::sentry ok(in, false);
+  if (ok) {
+    typedef istreambuf_iterator<C, T> In;
+    ios_base::iostate state = ios_base::goodbit;
+    try {
+      const C *end = value.format + T::length(value.format);
+      use_facet<time_get<C, In>>(in._M_getloc())
+          .get(In(in), In(), in, state, value.time, value.format, end);
+    } catch (...) {
+      in.__set_bad();
+    }
+    if (state != ios_base::goodbit) {
+      in.setstate(state);
+    }
+  }
+  return in;
+}
+
+template <class Money> struct __cpp2rust_put_money {
+  const Money *money;
+  bool intl;
+};
+template <class Money>
+__cpp2rust_put_money<Money> put_money(const Money &money, bool intl = false) {
+  return {&money, intl};
+}
+template <class C, class T, class Money>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
+                                const __cpp2rust_put_money<Money> &value) {
+  typename basic_ostream<C, T>::sentry ok(out);
+  if (ok) {
+    typedef ostreambuf_iterator<C, T> Out;
+    bool failed = false;
+    try {
+      failed = use_facet<money_put<C, Out>>(out._M_getloc())
+                   .put(Out(out), value.intl, out, out.fill(), *value.money)
+                   .failed();
+    } catch (...) {
+      out.__set_bad();
+    }
+    if (failed) {
+      out.setstate(ios_base::badbit);
+    }
+  }
+  return out;
+}
+
+template <class Money> struct __cpp2rust_get_money {
+  Money *money;
+  bool intl;
+};
+template <class Money>
+__cpp2rust_get_money<Money> get_money(Money &money, bool intl = false) {
+  return {&money, intl};
+}
+template <class C, class T, class Money>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in,
+                                const __cpp2rust_get_money<Money> &value) {
+  typename basic_istream<C, T>::sentry ok(in, false);
+  if (ok) {
+    typedef istreambuf_iterator<C, T> In;
+    ios_base::iostate state = ios_base::goodbit;
+    try {
+      use_facet<money_get<C, In>>(in._M_getloc())
+          .get(In(in), In(), value.intl, in, state, *value.money);
+    } catch (...) {
+      in.__set_bad();
+    }
+    if (state != ios_base::goodbit) {
+      in.setstate(state);
+    }
+  }
+  return in;
+}
+
+#if __cplusplus >= 201402L
+// [quoted.manip].
+template <class C> struct __cpp2rust_put_quoted {
+  const C *begin;
+  const C *end;
+  C delimiter;
+  C escape;
+};
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
+                                const __cpp2rust_put_quoted<C> &value) {
+  basic_string<C> quoted(1, value.delimiter);
+  for (const C *next = value.begin; next != value.end; ++next) {
+    if (*next == value.delimiter || *next == value.escape) {
+      quoted.push_back(value.escape);
+    }
+    quoted.push_back(*next);
+  }
+  quoted.push_back(value.delimiter);
+  return out.__put_text(quoted.data(), static_cast<streamsize>(quoted.size()));
+}
+template <class String> struct __cpp2rust_get_quoted {
+  typedef typename String::value_type C;
+  String *string;
+  C delimiter;
+  C escape;
+};
+template <class C, class T, class A>
+basic_ostream<C, T> &
+operator<<(basic_ostream<C, T> &out,
+           const __cpp2rust_get_quoted<basic_string<C, T, A>> &value) {
+  const C *begin = value.string->data();
+  return out << __cpp2rust_put_quoted<C>{begin, begin + value.string->size(),
+                                         value.delimiter, value.escape};
+}
+template <class C, class T, class A>
+basic_istream<C, T> &
+operator>>(basic_istream<C, T> &in,
+           const __cpp2rust_get_quoted<basic_string<C, T, A>> &value) {
+  C c = C();
+  in >> c;
+  if (!in.good()) {
+    return in;
+  }
+  if (!T::eq(c, value.delimiter)) {
+    in.unget();
+    in >> *value.string;
+    return in;
+  }
+  value.string->clear();
+  ios_base::fmtflags flags =
+      in.flags(in.flags() & ~ios_base::fmtflags(ios_base::skipws));
+  while (in >> c && !T::eq(c, value.delimiter)) {
+    if (T::eq(c, value.escape) && !(in >> c)) {
+      break;
+    }
+    value.string->push_back(c);
+  }
+  in.setf(flags);
+  return in;
+}
+template <class C>
+__cpp2rust_put_quoted<C> quoted(const C *text, C delimiter = C('"'),
+                                C escape = C('\\')) {
+  return {text, text + char_traits<C>::length(text), delimiter, escape};
+}
+template <class C, class T, class A>
+__cpp2rust_put_quoted<C> quoted(const basic_string<C, T, A> &text,
+                                C delimiter = C('"'), C escape = C('\\')) {
+  return {text.data(), text.data() + text.size(), delimiter, escape};
+}
+template <class C, class T, class A>
+__cpp2rust_get_quoted<basic_string<C, T, A>>
+quoted(basic_string<C, T, A> &text, C delimiter = C('"'), C escape = C('\\')) {
+  return {&text, delimiter, escape};
+}
+#if __cplusplus >= 201703L
+template <class C, class T>
+__cpp2rust_put_quoted<C> quoted(basic_string_view<C, T> text,
+                                C delimiter = C('"'), C escape = C('\\')) {
+  return {text.data(), text.data() + text.size(), delimiter, escape};
+}
+#endif
+#endif
+} // namespace std
+
+#endif

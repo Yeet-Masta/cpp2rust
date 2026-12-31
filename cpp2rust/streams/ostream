@@ -1,0 +1,438 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [output.streams].
+#ifndef _GLIBCXX_OSTREAM
+#define _GLIBCXX_OSTREAM 1
+
+#include <bits/version.h>
+#include <ios>
+#include <limits>
+#include <string>
+#include <type_traits>
+
+// Not a system header, even if one includes it.
+# 17 "ostream"
+namespace std {
+template <class CharT, class Traits>
+class basic_ostream : virtual public basic_ios<CharT, Traits> {
+public:
+  typedef CharT char_type;
+  typedef Traits traits_type;
+  typedef typename Traits::int_type int_type;
+  typedef typename Traits::pos_type pos_type;
+  typedef typename Traits::off_type off_type;
+  typedef num_put<CharT, ostreambuf_iterator<CharT, Traits>> __num_put_type;
+
+  explicit basic_ostream(basic_streambuf<CharT, Traits> *buffer) {
+    this->init(buffer);
+  }
+  ~basic_ostream() override {}
+
+  class sentry {
+  public:
+    explicit sentry(basic_ostream &stream) : stream_(stream), ok_(false) {
+      if (stream.tie() != nullptr && stream.good()) {
+        stream.tie()->flush();
+      }
+      if (stream.good()) {
+        ok_ = true;
+      } else if (stream.bad()) {
+        stream.setstate(ios_base::failbit);
+      }
+    }
+    ~sentry() {
+      if ((stream_.flags() & ios_base::unitbuf) != ios_base::fmtflags(0) &&
+          !uncaught_exception() && stream_.good() &&
+          stream_.rdbuf() != nullptr && stream_.rdbuf()->pubsync() == -1) {
+        stream_.__set_state(ios_base::badbit);
+      }
+    }
+    sentry(const sentry &) = delete;
+    sentry &operator=(const sentry &) = delete;
+    explicit operator bool() const { return ok_; }
+
+  private:
+    basic_ostream &stream_;
+    bool ok_;
+  };
+
+  // [ostream.formatted].
+  basic_ostream &operator<<(basic_ostream &(*manipulator)(basic_ostream &)) {
+    return manipulator(*this);
+  }
+  basic_ostream &operator<<(
+      basic_ios<CharT, Traits> &(*manipulator)(basic_ios<CharT, Traits> &)) {
+    manipulator(*this);
+    return *this;
+  }
+  basic_ostream &operator<<(ios_base &(*manipulator)(ios_base &)) {
+    manipulator(*this);
+    return *this;
+  }
+  basic_ostream &operator<<(bool value) { return __insert(value); }
+  basic_ostream &operator<<(short value) {
+    return __is_decimal() ? __insert(static_cast<long>(value))
+                          : __insert(static_cast<long>(
+                                static_cast<unsigned short>(value)));
+  }
+  basic_ostream &operator<<(unsigned short value) {
+    return __insert(static_cast<unsigned long>(value));
+  }
+  basic_ostream &operator<<(int value) {
+    return __is_decimal()
+               ? __insert(static_cast<long>(value))
+               : __insert(static_cast<long>(static_cast<unsigned>(value)));
+  }
+  basic_ostream &operator<<(unsigned value) {
+    return __insert(static_cast<unsigned long>(value));
+  }
+  basic_ostream &operator<<(long value) { return __insert(value); }
+  basic_ostream &operator<<(unsigned long value) { return __insert(value); }
+  basic_ostream &operator<<(long long value) { return __insert(value); }
+  basic_ostream &operator<<(unsigned long long value) {
+    return __insert(value);
+  }
+  basic_ostream &operator<<(float value) {
+    return __insert(static_cast<double>(value));
+  }
+  basic_ostream &operator<<(double value) { return __insert(value); }
+  basic_ostream &operator<<(long double value) { return __insert(value); }
+  basic_ostream &operator<<(const void *value) { return __insert(value); }
+#if __cplusplus >= 201703L
+  basic_ostream &operator<<(nullptr_t) { return *this << "nullptr"; }
+#endif
+#if __cplusplus > 202002L
+  basic_ostream &operator<<(const volatile void *value) {
+    return __insert(const_cast<const void *>(value));
+  }
+#endif
+  basic_ostream &operator<<(basic_streambuf<CharT, Traits> *buffer) {
+    ios_base::iostate state = ios_base::goodbit;
+    sentry ok(*this);
+    if (ok && buffer != nullptr) {
+      bool any = false;
+      try {
+        int_type c = buffer->sgetc();
+        while (
+            !Traits::eq_int_type(c, Traits::eof()) &&
+            !Traits::eq_int_type(this->rdbuf()->sputc(Traits::to_char_type(c)),
+                                 Traits::eof())) {
+          any = true;
+          c = buffer->snextc();
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (!any) {
+        state = ios_base::failbit;
+      }
+    } else if (buffer == nullptr) {
+      state = ios_base::badbit;
+    }
+    if (state != ios_base::goodbit) {
+      this->setstate(state);
+    }
+    return *this;
+  }
+
+  // [ostream.unformatted].
+  basic_ostream &put(CharT c) {
+    sentry ok(*this);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        if (Traits::eq_int_type(this->rdbuf()->sputc(c), Traits::eof())) {
+          state = ios_base::badbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+  basic_ostream &write(const CharT *chars, streamsize n) {
+    sentry ok(*this);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        if (this->rdbuf()->sputn(chars, n) != n) {
+          state = ios_base::badbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+  basic_ostream &flush() {
+    if (this->rdbuf() != nullptr) {
+      sentry ok(*this);
+      if (ok) {
+        ios_base::iostate state = ios_base::goodbit;
+        try {
+          if (this->rdbuf()->pubsync() == -1) {
+            state = ios_base::badbit;
+          }
+        } catch (...) {
+          this->__set_bad();
+        }
+        if (state != ios_base::goodbit) {
+          this->setstate(state);
+        }
+      }
+    }
+    return *this;
+  }
+
+  // [ostream.seeks].
+  pos_type tellp() {
+    return this->fail()
+               ? pos_type(-1)
+               : this->rdbuf()->pubseekoff(0, ios_base::cur, ios_base::out);
+  }
+  basic_ostream &seekp(pos_type position) {
+    if (!this->fail() && this->rdbuf()->pubseekpos(position, ios_base::out) ==
+                             pos_type(off_type(-1))) {
+      this->setstate(ios_base::failbit);
+    }
+    return *this;
+  }
+  basic_ostream &seekp(off_type offset, ios_base::seekdir from) {
+    if (!this->fail() &&
+        this->rdbuf()->pubseekoff(offset, from, ios_base::out) ==
+            pos_type(off_type(-1))) {
+      this->setstate(ios_base::failbit);
+    }
+    return *this;
+  }
+
+  // Of a string, with the width of the stream.
+  basic_ostream &__put_text(const CharT *chars, streamsize n) {
+    sentry ok(*this);
+    if (ok) {
+      bool good = true;
+      try {
+        streamsize padding = this->width() > n ? this->width() - n : 0;
+        bool left = (this->flags() & ios_base::adjustfield) == ios_base::left;
+        good = (left || __pad(padding)) &&
+               this->rdbuf()->sputn(chars, n) == n && (!left || __pad(padding));
+        this->width(0);
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (!good) {
+        this->setstate(ios_base::badbit);
+      }
+    }
+    return *this;
+  }
+
+protected:
+  basic_ostream() { this->init(nullptr); }
+  basic_ostream(const basic_ostream &) = delete;
+  basic_ostream &operator=(const basic_ostream &) = delete;
+  basic_ostream(basic_ostream &&other) : basic_ios<CharT, Traits>() {
+    basic_ios<CharT, Traits>::move(other);
+  }
+  basic_ostream(basic_iostream<CharT, Traits> &) {}
+  basic_ostream &operator=(basic_ostream &&other) {
+    swap(other);
+    return *this;
+  }
+  void swap(basic_ostream &other) { basic_ios<CharT, Traits>::swap(other); }
+
+private:
+  bool __is_decimal() const {
+    ios_base::fmtflags base = this->flags() & ios_base::basefield;
+    return base != ios_base::oct && base != ios_base::hex;
+  }
+  bool __pad(streamsize n) {
+    CharT fill = this->fill();
+    for (; n > 0; --n) {
+      if (Traits::eq_int_type(this->rdbuf()->sputc(fill), Traits::eof())) {
+        return false;
+      }
+    }
+    return true;
+  }
+  template <class T> basic_ostream &__insert(T value) {
+    sentry ok(*this);
+    if (ok) {
+      ios_base::iostate state = ios_base::goodbit;
+      try {
+        ostreambuf_iterator<CharT, Traits> out(*this);
+        if (use_facet<__num_put_type>(this->_M_getloc())
+                .put(out, *this, this->fill(), value)
+                .failed()) {
+          state = ios_base::badbit;
+        }
+      } catch (...) {
+        this->__set_bad();
+      }
+      if (state != ios_base::goodbit) {
+        this->setstate(state);
+      }
+    }
+    return *this;
+  }
+};
+
+// [ostream.inserters.character].
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out, C c) {
+  return out.__put_text(&c, 1);
+}
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out, char c) {
+  return out << out.widen(c);
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out, char c) {
+  return out.__put_text(&c, 1);
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out, signed char c) {
+  return out << static_cast<char>(c);
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out,
+                                   unsigned char c) {
+  return out << static_cast<char>(c);
+}
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out, const C *text) {
+  if (text == nullptr) {
+    out.setstate(ios_base::badbit);
+    return out;
+  }
+  return out.__put_text(text, static_cast<streamsize>(T::length(text)));
+}
+template <class C, class T>
+basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out, const char *text) {
+  if (text == nullptr) {
+    out.setstate(ios_base::badbit);
+    return out;
+  }
+  basic_string<C> wide;
+  for (; *text != '\0'; ++text) {
+    wide.push_back(out.widen(*text));
+  }
+  return out.__put_text(wide.data(), static_cast<streamsize>(wide.size()));
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out,
+                                   const char *text) {
+  if (text == nullptr) {
+    out.setstate(ios_base::badbit);
+    return out;
+  }
+  return out.__put_text(text, static_cast<streamsize>(T::length(text)));
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out,
+                                   const signed char *text) {
+  return out << reinterpret_cast<const char *>(text);
+}
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &out,
+                                   const unsigned char *text) {
+  return out << reinterpret_cast<const char *>(text);
+}
+#if __cplusplus >= 202002L
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &, wchar_t) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &, char16_t) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &, char32_t) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &,
+                                   const wchar_t *) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &,
+                                   const char16_t *) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &,
+                                   const char32_t *) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      char16_t) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      char32_t) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      const char16_t *) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      const char32_t *) = delete;
+#ifdef _GLIBCXX_USE_CHAR8_T
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &, char8_t) = delete;
+template <class T>
+basic_ostream<char, T> &operator<<(basic_ostream<char, T> &,
+                                   const char8_t *) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      char8_t) = delete;
+template <class T>
+basic_ostream<wchar_t, T> &operator<<(basic_ostream<wchar_t, T> &,
+                                      const char8_t *) = delete;
+#endif
+#endif
+
+// That of the strings, for which <string> uses a function of the library.
+#define __CPP2RUST_PUT_STRING(C)                                               \
+  template <class T, class A>                                                  \
+  basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,                    \
+                                  const basic_string<C, T, A> &text) {         \
+    return out.__put_text(text.data(), static_cast<streamsize>(text.size()));  \
+  }
+__CPP2RUST_PUT_STRING(char)
+__CPP2RUST_PUT_STRING(wchar_t)
+#undef __CPP2RUST_PUT_STRING
+
+// [ostream.manip].
+template <class C, class T>
+basic_ostream<C, T> &endl(basic_ostream<C, T> &out) {
+  return out.put(out.widen('\n')).flush();
+}
+template <class C, class T>
+basic_ostream<C, T> &ends(basic_ostream<C, T> &out) {
+  return out.put(C());
+}
+template <class C, class T>
+basic_ostream<C, T> &flush(basic_ostream<C, T> &out) {
+  return out.flush();
+}
+
+// Whether Stream is a class derived from ios_base that isn't a reference.
+template <class Stream>
+using __cpp2rust_is_stream =
+    integral_constant<bool, !is_lvalue_reference<Stream>::value &&
+                                is_base_of<ios_base, Stream>::value>;
+
+// [ostream.rvalue].
+template <class Stream, class T,
+          class = typename enable_if<__cpp2rust_is_stream<Stream>::value>::type,
+          class = decltype(std::declval<Stream &>()
+                           << std::declval<const T &>())>
+Stream &&operator<<(Stream &&out, const T &value) {
+  out << value;
+  return std::move(out);
+}
+} // namespace std
+
+#if __cplusplus >= 202002L
+#include <bits/cpp2rust_syncbuf.h>
+#endif
+
+#endif

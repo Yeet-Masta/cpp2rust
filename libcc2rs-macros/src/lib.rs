@@ -404,12 +404,12 @@ pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(Destructible, attributes(virtual_delete))]
+#[proc_macro_derive(Destructible, attributes(virtual_delete, throwing_destructor))]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
 }
 
-#[proc_macro_derive(DestructibleUnsafe, attributes(virtual_delete))]
+#[proc_macro_derive(DestructibleUnsafe, attributes(virtual_delete, throwing_destructor))]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }

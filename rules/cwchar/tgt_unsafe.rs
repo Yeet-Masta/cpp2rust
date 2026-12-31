@@ -163,11 +163,11 @@ unsafe fn f39(a0: i32, a1: *mut ::libc::FILE) -> u32 {
 }
 
 unsafe fn f40(a0: i32, a1: *mut ::libc::FILE) -> u32 {
-    libcc2rs::c_api::fputwc(a0, a1)
+    libcc2rs::c_api::putwc(a0, a1)
 }
 
 unsafe fn f41(a0: i32) -> u32 {
-    libcc2rs::c_api::fputwc(a0, c_stdout())
+    libcc2rs::c_api::putwc(a0, c_stdout())
 }
 
 unsafe fn f42(a0: *const i32, a1: *mut ::libc::FILE) -> i32 {

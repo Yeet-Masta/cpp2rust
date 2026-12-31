@@ -244,13 +244,13 @@ thread_local!(
     static __copies_4: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
 thread_local!(
-    static __moves_5: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_6: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
+    static __copy_assigns_10: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
 thread_local!(
-    static __move_assigns_7: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -720,7 +720,7 @@ pub fn __cpp2rust_alternative_3(
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
-pub fn get_8(
+pub fn get_16(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let v = v.as_pointer();
@@ -738,7 +738,7 @@ pub fn get_8(
             .read()),
     );
 }
-pub fn get_9(
+pub fn get_17(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<N> {
     let v = v.as_pointer();
@@ -833,11 +833,11 @@ fn main_0() -> i32 {
             {
                 let mut __tmp_5 = {
                     ({
-                        get_9(LvalueRef::bind(field_ptr!(
+                        get_17(LvalueRef::bind(field_ptr!(
                             ({
                                 std_unique_ptr_M__std_default_delete_M__::operator_arrow(
                                     LvalueRef::bind(
-                                        ({ get_8(LvalueRef::bind(f.as_pointer())) }).as_pointer(),
+                                        ({ get_16(LvalueRef::bind(f.as_pointer())) }).as_pointer(),
                                     ),
                                 )
                             }),
@@ -851,7 +851,7 @@ fn main_0() -> i32 {
                 libcc2rs::cout()
             },
             {
-                ({ get_9(LvalueRef::bind(e.as_pointer())) })
+                ({ get_17(LvalueRef::bind(e.as_pointer())) })
                     .as_pointer()
                     .with(|__s| __s.v)
             },
@@ -869,7 +869,7 @@ fn main_0() -> i32 {
 pub fn __cpp2rust_init_globals() {
     let _ = variant_npos_1.with(|_| ());
     let _ = __copies_4.with(|_| ());
-    let _ = __moves_5.with(|_| ());
-    let _ = __copy_assigns_6.with(|_| ());
-    let _ = __move_assigns_7.with(|_| ());
+    let _ = __moves_7.with(|_| ());
+    let _ = __copy_assigns_10.with(|_| ());
+    let _ = __move_assigns_13.with(|_| ());
 }

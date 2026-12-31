@@ -621,11 +621,11 @@ impl std_variant_int__P_ {
 }
 static mut __copies_7: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __moves_8: std::cell::LazyCell<bool> =
+static mut __moves_10: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_9: std::cell::LazyCell<bool> =
+static mut __copy_assigns_13: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_10: std::cell::LazyCell<bool> =
+static mut __move_assigns_16: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -647,13 +647,13 @@ impl std_variant_int__P_ {
             if (((*this).index_) == (0_u64 as usize)) {
                 (*this).index_ = (18446744073709551615 as usize);
                 {
-                    let __p = (*((__cpp2rust_alternative_11(LvalueRef::bind(&mut (*this).__all)))
+                    let __p = (*((__cpp2rust_alternative_19(LvalueRef::bind(&mut (*this).__all)))
                         .as_ptr() as *mut *mut i32));
                     if !__p.is_null() {
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
-                (*((__cpp2rust_alternative_11(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                (*((__cpp2rust_alternative_19(LvalueRef::bind(&mut (*this).__all))).as_ptr()
                     as *mut *mut i32)) = std::ptr::null_mut();
             } else {
                 std_variant_int__P_::__destroy_20_1(LvalueRef::bind(this));
@@ -691,18 +691,18 @@ impl Destructible for std_variant_int__P_ {
         std_variant_int__P_::__destroy_20_0(LvalueRef::bind(this));
     }
 }
-pub static mut __cpp2rust_count_12: std::cell::LazyCell<usize> =
+pub static mut __cpp2rust_count_20: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe {
         ((false as usize) as usize)
             .wrapping_add((((true as usize) as usize).wrapping_add(0_usize) as usize))
     });
 pub unsafe fn __cpp2rust_index_among_5() -> usize {
     {
-        return (1_usize).wrapping_add((__cpp2rust_index_among_13() as usize));
+        return (1_usize).wrapping_add((__cpp2rust_index_among_23() as usize));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_index_among_13() -> usize {
+pub unsafe fn __cpp2rust_index_among_23() -> usize {
     {
         return 0_usize;
     }
@@ -816,7 +816,7 @@ pub unsafe fn __cpp2rust_alternative_6(
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_1__P_);
     return LvalueRef::bind(&mut (*all).value);
 }
-pub unsafe fn __cpp2rust_alternative_11(
+pub unsafe fn __cpp2rust_alternative_19(
     all: LvalueRef<std___cpp2rust_alternatives_0__int__P_>,
 ) -> LvalueRef<*mut i32> {
     let all = (all.as_ptr() as *mut std___cpp2rust_alternatives_0__int__P_);
@@ -824,7 +824,7 @@ pub unsafe fn __cpp2rust_alternative_11(
 }
 impl std_variant_int__P_ {}
 impl std_variant_int__P_ {}
-pub unsafe fn get_14(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_24(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
     if ((std_variant_int__P_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize)) {
         std::process::abort();
@@ -834,9 +834,9 @@ pub unsafe fn get_14(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
             as *mut *mut P))),
     );
 }
-pub unsafe fn get_15(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
+pub unsafe fn get_25(v: LvalueRef<std_variant_int__P_>) -> LvalueRef<P> {
     let v = (v.as_ptr() as *mut std_variant_int__P_);
-    return LvalueRef::bind(((get_14(LvalueRef::bind(v))).as_ptr() as *mut P));
+    return LvalueRef::bind(((get_24(LvalueRef::bind(v))).as_ptr() as *mut P));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -916,8 +916,8 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
         ((*std_optional_P_::operator_arrow_24(LvalueRef::bind(&raw mut o))).x),
-        ((*((get_15(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
-        ((*((get_14(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
+        ((*((get_25(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
+        ((*((get_24(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
         ((*((any_cast_3(LvalueRef::bind(&mut a))).as_ptr() as *mut P)).y),
         ((*any_cast_2((&mut b as *mut std_any))).x),
     );
@@ -928,7 +928,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_16 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17));
+        let mut node: *mut Node_26 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_27));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -942,27 +942,27 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)) = {
-        let __p: *mut Node_16 = Box::leak(Box::new(<Node_16>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_27)) = {
+        let __p: *mut Node_26 = Box::leak(Box::new(<Node_26>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
             (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)));
+                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_27)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_27))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_16 {
+pub struct Node_26 {
     pub info: std_type_info,
-    pub next: *mut Node_16,
+    pub next: *mut Node_26,
 }
-static mut first_17: std::cell::LazyCell<*mut Node_16> =
+static mut first_27: std::cell::LazyCell<*mut Node_26> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_optional_P_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
@@ -987,8 +987,8 @@ impl MoveAssignable for std_variant_int__P_ {
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const variant_npos_4);
     std::cell::LazyCell::force(&*&raw const __copies_7);
-    std::cell::LazyCell::force(&*&raw const __moves_8);
-    std::cell::LazyCell::force(&*&raw const __copy_assigns_9);
-    std::cell::LazyCell::force(&*&raw const __move_assigns_10);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_12);
+    std::cell::LazyCell::force(&*&raw const __moves_10);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_13);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_16);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_20);
 }

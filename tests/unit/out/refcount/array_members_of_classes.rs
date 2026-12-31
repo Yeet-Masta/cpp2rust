@@ -163,11 +163,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, A::constructor_1());
-    array_elem!(a.as_pointer(), t, 0).with_mut(|__b0| {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
-        __s.push(0);
-        (*__b0) = __s;
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
+        array_elem!(a.as_pointer(), t, 0)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+    };
     object!(b, B::constructor_1());
     CxxVector::push_back(
         (array_field_ptr!(b.as_pointer(), v)
@@ -179,19 +179,18 @@ fn main_0() -> i32 {
     );
     object!(c, C::constructor_1());
     object!(d, D::constructor_1());
-    array_elem!(c.as_pointer(), t, 1).with_mut(|__b0| {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"w")).to_c_bytes();
-        __s.push(0);
-        (*__b0) = __s;
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"w")).to_c_bytes();
+        array_elem!(c.as_pointer(), t, 1)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+    };
     let loc: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(
         (0..2).map(|_| vec![0]).collect::<Box<[Vec<i8>]>>(),
     ));
     let _dtor_loc = DestroyGuard::new(&loc);
     {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"e")).to_c_bytes();
-        __s.push(0);
-        ((*loc.borrow_mut())[(1) as usize]) = __s;
+        let __s = (Ptr::<i8>::from_string_literal(b"e")).to_c_bytes();
+        ((*loc.borrow_mut())[(1) as usize]).replace_chars(0, usize::MAX, &__s);
     };
     let mut p: Ptr<B> = {
         let __n = (2_usize) as usize;
@@ -205,11 +204,11 @@ fn main_0() -> i32 {
         }
         __p
     };
-    array_elem!(p.offset((1) as isize), t, 1).with_mut(|__b0| {
-        let mut __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
-        __s.push(0);
-        (*__b0) = __s;
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
+        array_elem!(p.offset((1) as isize), t, 1)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+    };
     let e: Value<B> = Rc::new(RefCell::new((*b.borrow()).clone()));
     let _dtor_e = DestroyGuard::new(&e);
     CxxVector::push_back(

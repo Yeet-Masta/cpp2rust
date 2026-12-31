@@ -12,9 +12,15 @@
 #include "compat/platform_flags.h"
 #include "converter/converter.h"
 #include "converter/models/converter_refcount.h"
+#include "converter/stream_library.h"
 #include "frontend_action.h"
 
 namespace cpp2rust {
+namespace {
+// The headers of the streams are found before all others.
+constexpr const char *kStreamsFlag = "-I" STREAMS_INCLUDE_DIR;
+} // namespace
+
 std::string TranspileSrc(std::string_view cc_code, Model model,
                          const std::vector<std::string_view> &cxx_flags,
                          const std::string &rules_dir,
@@ -26,11 +32,22 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   tool_args.insert(tool_args.end(), end_flags.begin(), end_flags.end());
 
   std::string rs_code;
-  clang::tooling::runToolOnCodeWithArgs(
-      std::make_unique<FrontendAction>(rs_code, model, /*first=*/true,
-                                       rules_dir),
-      cc_code, tool_args, std::filesystem::path(filename).filename().string(),
-      filename.ends_with(".c") ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
+  if (UsesStreamLibrary()) {
+    tool_args.insert(tool_args.begin(), kStreamsFlag);
+  }
+  auto run = [&] {
+    clang::tooling::runToolOnCodeWithArgs(
+        std::make_unique<FrontendAction>(rs_code, model, /*first=*/true,
+                                         rules_dir),
+        cc_code, tool_args, std::filesystem::path(filename).filename().string(),
+        filename.ends_with(".c") ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
+  };
+  run();
+  if (NeedsStreamLibrary()) {
+    SelectStreamLibrary();
+    tool_args.insert(tool_args.begin(), kStreamsFlag);
+    run();
+  }
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);
@@ -71,17 +88,34 @@ std::string TranspileDir(std::string_view build_dir, Model model,
         return result;
       });
 
+  auto use_stream_library = [&] {
+    SelectStreamLibrary();
+    Tool.appendArgumentsAdjuster(clang::tooling::getInsertArgumentAdjuster(
+        kStreamsFlag, clang::tooling::ArgumentInsertPosition::BEGIN));
+  };
+  if (UsesStreamLibrary()) {
+    use_stream_library();
+  }
+
   if (files.size() > 1) {
     // The second run reports the errors.
     clang::IgnoringDiagConsumer ignore_diagnostics;
     Tool.setDiagnosticConsumer(&ignore_diagnostics);
     Tool.run(clang::tooling::newFrontendActionFactory<HierarchyAction>().get());
     Tool.setDiagnosticConsumer(nullptr);
+    if (NeedsStreamLibrary()) {
+      use_stream_library();
+    }
   }
 
   std::string rs_code;
   FrontendActionFactory factory(rs_code, model, rules_dir);
   Tool.run(&factory);
+  if (NeedsStreamLibrary() && rs_code.empty()) {
+    use_stream_library();
+    FrontendActionFactory factory(rs_code, model, rules_dir);
+    Tool.run(&factory);
+  }
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);

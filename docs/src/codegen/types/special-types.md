@@ -57,4 +57,5 @@ follows.
 `std::string` maps to a `Vec` of `char`, i.e., `Vec<libc::c_char>` in the unsafe
 model and `Vec<i8>` in the refcount model, that ends with the null character.
 The standard streams are a `Stream` of `libcc2rs`, which `rules/iostream` calls
-the methods of.
+the methods of, unless the program needs more than that has; see
+[Streams](../../rules/library.md#streams-cpp2ruststreams).

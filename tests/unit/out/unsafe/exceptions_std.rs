@@ -1584,10 +1584,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         __a0: ParameterObject<CxxInitializerList<(i32, i32)>>,
     ) {
         let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<(i32, i32)>);
-        {
-            temporary!(__tmp_4: CxxInitializerList<(i32, i32)> = ZeroInitialization::zero_init());
-            std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(temporary!(__tmp_4 = ( * __a0 ) .clone() )) )
-        };
+        std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(__a0) ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -3433,11 +3430,11 @@ unsafe fn main_0() -> i32 {
             {
                 let __p: *mut MyError = Box::leak(Box::new(<MyError>::zero_init()));
                 {
-                    temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     MyError::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_5 = std::slice::from_raw_parts(
+                            __tmp_4 = std::slice::from_raw_parts(
                                 (c"m".as_ptr()),
                                 (0..).take_while(|&i| *(c"m".as_ptr()).add(i) != 0).count() + 1
                             )
@@ -3556,10 +3553,10 @@ unsafe fn main_0() -> i32 {
     let mut p: ExceptionPtr = ExceptionPtr::default();
     let _dtor_p = DestroyGuard::new(&raw mut p);
     {
-        temporary!(__tmp_6: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: ExceptionPtr = ZeroInitialization::zero_init());
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
-            (((p) == (*temporary!(__tmp_6 = ExceptionPtr::default()))) as i32),
+            (((p) == (*temporary!(__tmp_5 = ExceptionPtr::default()))) as i32),
         )
     };
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
@@ -3626,11 +3623,11 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     object!(f, (std_function_void__int__), |f| {
-        temporary!(__tmp_7: FnPtr<fn(i32 ,)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: FnPtr<fn(i32 ,)> = ZeroInitialization::zero_init());
         std_function_void__int__::constructor_5_1(
             f,
             RvalueRef::bind(temporary!(
-                __tmp_7 = FnPtr::<fn(i32)>::new(|mut x: i32| {
+                __tmp_6 = FnPtr::<fn(i32)>::new(|mut x: i32| {
                     unsafe {
                         if ((x) > (1)) {
                             ::libcc2rs::throw_unsafe(
@@ -3676,22 +3673,22 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["c"], || unsafe {
         object!(u, (std_unique_ptr_G__std_default_delete_G__), |u| {
-            temporary!(__tmp_8: G = ZeroInitialization::zero_init());
+            temporary!(__tmp_7: G = ZeroInitialization::zero_init());
             ({
                 temporary!(
-                    __tmp_8 = G {
+                    __tmp_7 = G {
                         n: c"uniq".as_ptr(),
                     }
                 );
-                make_unique_17(u, RvalueRef::bind(&mut __tmp_8))
+                make_unique_17(u, RvalueRef::bind(&mut __tmp_7))
             })
         });
         object!(v, (CxxVector<G>), |v| Constructor::construct((v), ()));
         {
-            temporary!(__tmp_9: G = ZeroInitialization::zero_init());
+            temporary!(__tmp_8: G = ZeroInitialization::zero_init());
             CxxVector::push_back(
                 (&mut v).bind_lvalue(),
-                (temporary!(__tmp_9 = G { n: c"vec".as_ptr() })).bind_rvalue(),
+                (temporary!(__tmp_8 = G { n: c"vec".as_ptr() })).bind_rvalue(),
             )
         };
         object!(
@@ -3808,9 +3805,9 @@ unsafe fn main_0() -> i32 {
         m,
         (std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___),
         |m| {
-            temporary!(__tmp_11: [ (i32, i32) ; 1] = ZeroInitialization::zero_init());
-            temporary!(__tmp_10: CxxInitializerList<(i32, i32)> = ZeroInitialization::zero_init());
-            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m, ParameterObject::bind(temporary!(__tmp_10 = CxxInitializerList::new(((temporary!(__tmp_11 = [ ((1 ), (2 )) , ] )  as *const (i32, i32) )), 1) )) )
+            temporary!(__tmp_10: [ (i32, i32) ; 1] = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: CxxInitializerList<(i32, i32)> = ZeroInitialization::zero_init());
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m, ParameterObject::bind(temporary!(__tmp_9 = CxxInitializerList::new(((temporary!(__tmp_10 = [ ((1 ), (2 )) , ] )  as *const (i32, i32) )), 1) )) )
         }
     );
     let mut total: i32 = 0;

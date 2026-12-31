@@ -127,3 +127,7 @@ fn f30(a0: u32) -> u32 {
 fn f31() -> i32 {
     libcc2rs::pause()
 }
+
+unsafe fn f32(a0: i32, a1: i32) -> i32 {
+    libc::dup2(a0, a1)
+}

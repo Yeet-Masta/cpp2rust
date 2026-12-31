@@ -1,0 +1,160 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [iostream.objects]. As with std::ios_base::sync_with_stdio, the streams share
+// the buffers of the C library.
+#ifndef _GLIBCXX_IOSTREAM
+#define _GLIBCXX_IOSTREAM 1
+
+#include <cstdio>
+#include <cwchar>
+#include <istream>
+#include <ostream>
+
+// Not a system header, even if one includes it.
+# 17 "iostream"
+namespace std {
+template <class CharT> class __cpp2rust_stdio_buffer;
+
+template <>
+class __cpp2rust_stdio_buffer<char> final : public basic_streambuf<char> {
+public:
+  explicit __cpp2rust_stdio_buffer(FILE *file) : file_(file), last_(EOF) {}
+
+protected:
+  int sync() override { return fflush(file_) == 0 ? 0 : -1; }
+  streamsize xsgetn(char *chars, streamsize n) override {
+    streamsize read =
+        static_cast<streamsize>(fread(chars, 1, static_cast<size_t>(n), file_));
+    last_ = read > 0 ? static_cast<unsigned char>(chars[read - 1]) : EOF;
+    return read;
+  }
+  int underflow() override {
+    int c = getc(file_);
+    return c == EOF ? EOF : ungetc(c, file_);
+  }
+  int uflow() override {
+    last_ = getc(file_);
+    return last_;
+  }
+  int pbackfail(int c) override {
+    int back = c == EOF ? last_ : c;
+    last_ = EOF;
+    return back == EOF ? EOF : ungetc(back, file_);
+  }
+  streamsize xsputn(const char *chars, streamsize n) override {
+    return static_cast<streamsize>(
+        fwrite(chars, 1, static_cast<size_t>(n), file_));
+  }
+  int overflow(int c) override {
+    if (c == EOF) {
+      return fflush(file_) == 0 ? 0 : EOF;
+    }
+    return putc(c, file_);
+  }
+
+private:
+  FILE *file_;
+  int last_;
+};
+
+template <>
+class __cpp2rust_stdio_buffer<wchar_t> final : public basic_streambuf<wchar_t> {
+public:
+  explicit __cpp2rust_stdio_buffer(FILE *file) : file_(file), last_(WEOF) {}
+
+protected:
+  int sync() override { return fflush(file_) == 0 ? 0 : -1; }
+  streamsize xsgetn(wchar_t *chars, streamsize n) override {
+    streamsize read = 0;
+    while (read < n) {
+      wint_t c = uflow();
+      if (c == WEOF) {
+        break;
+      }
+      chars[read] = static_cast<wchar_t>(c);
+      ++read;
+    }
+    return read;
+  }
+  wint_t underflow() override {
+    wint_t c = getwc(file_);
+    return c == WEOF ? WEOF : ungetwc(c, file_);
+  }
+  wint_t uflow() override {
+    last_ = getwc(file_);
+    return last_;
+  }
+  wint_t pbackfail(wint_t c) override {
+    wint_t back = c == WEOF ? last_ : c;
+    last_ = WEOF;
+    return back == WEOF ? WEOF : ungetwc(back, file_);
+  }
+  streamsize xsputn(const wchar_t *chars, streamsize n) override {
+    streamsize written = 0;
+    while (written < n && putwc(chars[written], file_) != WEOF) {
+      ++written;
+    }
+    return written;
+  }
+  wint_t overflow(wint_t c) override {
+    if (c == WEOF) {
+      return fflush(file_) == 0 ? 0 : WEOF;
+    }
+    return putwc(static_cast<wchar_t>(c), file_);
+  }
+
+private:
+  FILE *file_;
+  wint_t last_;
+};
+
+inline __cpp2rust_stdio_buffer<char> __cpp2rust_cin_buffer(stdin);
+inline __cpp2rust_stdio_buffer<char> __cpp2rust_cout_buffer(stdout);
+inline __cpp2rust_stdio_buffer<char> __cpp2rust_cerr_buffer(stderr);
+inline __cpp2rust_stdio_buffer<char> __cpp2rust_clog_buffer(stderr);
+inline __cpp2rust_stdio_buffer<wchar_t> __cpp2rust_wcin_buffer(stdin);
+inline __cpp2rust_stdio_buffer<wchar_t> __cpp2rust_wcout_buffer(stdout);
+inline __cpp2rust_stdio_buffer<wchar_t> __cpp2rust_wcerr_buffer(stderr);
+inline __cpp2rust_stdio_buffer<wchar_t> __cpp2rust_wclog_buffer(stderr);
+
+template <class CharT>
+class __cpp2rust_standard_input final : public basic_istream<CharT> {
+public:
+  __cpp2rust_standard_input(basic_streambuf<CharT> *buffer,
+                            basic_ostream<CharT> *output)
+      : basic_istream<CharT>(buffer) {
+    this->tie(output);
+  }
+};
+template <class CharT>
+class __cpp2rust_standard_error final : public basic_ostream<CharT> {
+public:
+  __cpp2rust_standard_error(basic_streambuf<CharT> *buffer,
+                            basic_ostream<CharT> *output)
+      : basic_ostream<CharT>(buffer) {
+    this->tie(output);
+    this->setf(ios_base::unitbuf);
+  }
+};
+
+inline ostream cout(&__cpp2rust_cout_buffer);
+inline __cpp2rust_standard_input<char> __cpp2rust_cin(&__cpp2rust_cin_buffer,
+                                                      &cout);
+inline __cpp2rust_standard_error<char> __cpp2rust_cerr(&__cpp2rust_cerr_buffer,
+                                                       &cout);
+inline istream &cin = __cpp2rust_cin;
+inline ostream &cerr = __cpp2rust_cerr;
+inline ostream clog(&__cpp2rust_clog_buffer);
+inline wostream wcout(&__cpp2rust_wcout_buffer);
+inline __cpp2rust_standard_input<wchar_t>
+    __cpp2rust_wcin(&__cpp2rust_wcin_buffer, &wcout);
+inline __cpp2rust_standard_error<wchar_t>
+    __cpp2rust_wcerr(&__cpp2rust_wcerr_buffer, &wcout);
+inline wistream &wcin = __cpp2rust_wcin;
+inline wostream &wcerr = __cpp2rust_wcerr;
+inline wostream wclog(&__cpp2rust_wclog_buffer);
+} // namespace std
+
+#endif

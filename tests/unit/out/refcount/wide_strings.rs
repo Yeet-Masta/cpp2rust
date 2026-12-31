@@ -9848,10 +9848,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_92: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_93: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_90: Value<Box<[ std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-            CxxVector::construct((v), (((Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_90, { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(0), Ptr::<i32 >::from_string_literal(&[122 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
-std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(1), Ptr::<i32 >::from_string_literal(&[121 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_92 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
-std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(2), Ptr::<i32 >::from_string_literal(&[120 as i32 , 120 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_93 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
-} ).decay() ), 3) ))).as_pointer()).bind_parameter_object(),))
+            CxxVector::construct((v), (((Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_90, { let mut _elements = ::libcc2rs::ElementsGuard::new({ let __first = __tmp_90.as_pointer().decay().offset(0); move |__i| { Destructible::destroy(ReferenceBinding::bind_lvalue(__first.offset(__i))); } }); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(0), Ptr::<i32 >::from_string_literal(&[122 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
+_elements.constructed(); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(1), Ptr::<i32 >::from_string_literal(&[121 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_92 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
+_elements.constructed(); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_90.as_pointer().decay().offset(2), Ptr::<i32 >::from_string_literal(&[120 as i32 , 120 as i32 , 0 as i32 , ] ) , LvalueRef::bind(temporary!(__tmp_93 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ;
+_elements.constructed(); } ).decay() ), 3) ))).as_pointer()).bind_parameter_object(),))
         }
     );
     {

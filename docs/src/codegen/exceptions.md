@@ -61,6 +61,13 @@ Panics that aren't exceptions, such as those for undefined behavior, pass
 through all handlers. Destructors run during unwinding, as `object!` and
 `temporary!` have guards that destroy the object when they are dropped.
 
+If a constructor throws, the parts that are constructed are destroyed: a
+constructor has an `UnwindGuard` after each base and member, and the
+construction of an array an `ElementsGuard`, which counts its elements. A
+destructor that isn't `noexcept` destroys the members with a `ScopeGuard` for
+each, as the others have to be destroyed even if it, or the destructor of one of
+them, throws. The guards are only there if the program catches exceptions.
+
 An exception that no handler accepts calls `std::terminate`, and so does one
 that leaves a `noexcept` function. The functions of the library only throw if
 the program has a handler, and panic otherwise; see

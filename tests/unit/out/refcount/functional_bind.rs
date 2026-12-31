@@ -2768,11 +2768,8 @@ pub fn exchange_63(__return: Ptr<Vec<i8>>, object: LvalueRef<Vec<i8>>, value: Pt
     let _dtor_old = DestroyGuard::new(&old);
     {
         let mut __tmp_26 = { (value).clone() };
-        object.with_mut(|__b0| {
-            let mut __s = (__tmp_26).to_c_bytes();
-            __s.push(0);
-            (*__b0) = __s;
-        })
+        let __s = (__tmp_26).to_c_bytes();
+        object.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
     };
     __return.write((*old.borrow_mut()).take_chars());
     return;

@@ -16,10 +16,13 @@
 #include <mach-o/dyld.h>
 #endif
 
+#include <llvm/ADT/SmallVector.h>
 #include <llvm/Support/CommandLine.h>
+#include <llvm/Support/FileSystem.h>
 #include <llvm/Support/PrettyStackTrace.h>
 #include <llvm/Support/Program.h>
 
+#include "converter/stream_library.h"
 #include "cpp2rust_lib.h"
 #include "logging.h"
 
@@ -64,6 +67,13 @@ llvm::cl::list<std::string> CXXFlags("cxxflags",
                                      llvm::cl::value_desc("cxxflags"),
                                      llvm::cl::ZeroOrMore,
                                      llvm::cl::cat(cpp2rust_cmdargs));
+
+llvm::cl::opt<bool>
+    Streams("streams",
+            llvm::cl::desc("Translate the streams of the standard library too, "
+                           "instead of using those of the runtime; the default "
+                           "if the program needs it"),
+            llvm::cl::init(false), llvm::cl::cat(cpp2rust_cmdargs));
 
 } // namespace
 
@@ -171,10 +181,23 @@ int main(int argc, char *argv[]) {
     ResolveRulesDir();
   }
 
+  if (Streams) {
+    cpp2rust::SelectStreamLibrary();
+  }
+
   auto rs_code =
       BuildDir.empty()
           ? cpp2rust::TranspileSrc(cc_code, model, cxx_flags, RulesDir, CcFile)
           : cpp2rust::TranspileDir(BuildDir, model, RulesDir);
+
+  if (cpp2rust::NeedsStreamLibrary()) {
+    // The files that are translated already would differ.
+    auto executable = llvm::sys::fs::getMainExecutable(
+        argv[0], reinterpret_cast<void *>(&GetExecutableDir));
+    llvm::SmallVector<llvm::StringRef> args(argv, argv + argc);
+    args.push_back("-streams");
+    return llvm::sys::ExecuteAndWait(executable, args);
+  }
 
   if (rs_code.empty()) {
     llvm::errs() << "ERROR: empty output file\n";
