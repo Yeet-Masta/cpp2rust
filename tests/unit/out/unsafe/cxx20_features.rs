@@ -28,13 +28,15 @@ impl std_optional_int_ {
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(CppRecord)]
 pub struct std_optional_int_ {
     value_: *mut i32,
 }
 impl std_optional_int_ {
-    pub unsafe fn operator_deref_19(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut std_optional_int_);
         return LvalueRef::bind(&mut (*(*this).value_));
     }
@@ -230,7 +232,7 @@ unsafe fn main_0() -> i32 {
             std_optional_int_::constructor_5_1(o, RvalueRef::bind(temporary!(__tmp_0 = 4)))
         });
         if (std_optional_int_::to_bool(LvalueRef::bind(&raw const o)))
-            && ((*((std_optional_int_::operator_deref_19(LvalueRef::bind(&raw mut o))).as_ptr()
+            && ((*((std_optional_int_::operator_deref_24(LvalueRef::bind(&raw mut o))).as_ptr()
                 as *mut i32))
                 > (3))
         {

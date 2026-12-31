@@ -324,6 +324,14 @@ struct TypeRuleMatch {
   AstMatcher::TypeMatch match;
 };
 
+// Whether a type rule is of a member of a template, e.g., of
+// std::tuple_element<T1, std::pair<T2, T3>>::type.
+bool namesMember(const clang::NamedDecl *rule) {
+  auto *alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(rule);
+  return alias && llvm::isa<clang::DependentNameType>(
+                      alias->getTemplatedDecl()->getUnderlyingType());
+}
+
 TypeRuleMatch findType(clang::QualType use) {
   TypeRuleMatch best;
   auto &ctx = sema_->Context;
@@ -344,6 +352,13 @@ TypeRuleMatch findType(clang::QualType use) {
         if (best.rule_decl) {
           auto better = AstMatcher::MoreSpecializedType(*sema_, it->second.decl,
                                                         best.rule_decl->decl);
+          // A rule of the type itself is better than one of a member of a
+          // template that names it.
+          if (!better && namesMember(it->second.decl) !=
+                             namesMember(best.rule_decl->decl)) {
+            better = namesMember(it->second.decl) ? best.rule_decl->decl
+                                                  : it->second.decl;
+          }
           if (!better) {
             type.dump(llvm::errs(), ctx);
             it->second.decl->dump(llvm::errs());

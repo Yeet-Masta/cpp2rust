@@ -150,6 +150,9 @@ struct __cpp2rust_time_reader {
   bool afternoon = false;
   bool half_day = false;
 
+  __cpp2rust_time_reader(istream &stream, tm &time)
+      : stream(stream), time(time) {}
+
   bool read(const char *format) {
     static const char *const months[] = {
         "january", "february", "march",     "april",   "may",      "june",
@@ -277,7 +280,7 @@ inline istream &operator>>(istream &stream, const __cpp2rust_get_time &get) {
     stream.setstate(ios_base::failbit);
     return stream;
   }
-  __cpp2rust_time_reader reader{stream, *get.time};
+  __cpp2rust_time_reader reader(stream, *get.time);
   bool good = reader.read(get.format);
   if (reader.half_day && reader.afternoon) {
     get.time->tm_hour += 12;

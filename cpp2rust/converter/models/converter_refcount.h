@@ -213,6 +213,8 @@ public:
   bool ArgsMayConflict(const clang::Expr *a, const clang::Expr *b) override {
     return false;
   }
+  bool BorrowsPlaces() const override { return true; }
+
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }

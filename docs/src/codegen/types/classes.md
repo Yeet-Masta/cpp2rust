@@ -189,6 +189,52 @@ arguments (see [Naming](./naming.md)). `MyContainer<int>` and
 a complete copy of the methods specialized for its element type. Nothing is
 shared between instantiations, and Rust generics are not used.
 
+## Packed and aligned structs
+
+In the unsafe model `#[repr(C)]` lays most structs out as C++ does. Where the
+source asks for another layout, `EmitReprC` and `GetBitStorages` take it from
+Clang:
+
+```cpp
+#pragma pack(push, 1)
+struct Header {
+  uint8_t type;
+  uint32_t length;
+};
+#pragma pack(pop)
+
+struct Line {
+  char c;
+  alignas(16) int v;
+};
+```
+
+```rust
+#[repr(C, packed(1))]
+pub struct Header {
+    pub type_: u8,
+    pub length: u32,
+}
+
+#[repr(C, align(16))]
+pub struct Line {
+    pub c: libc::c_char,
+    __pad0: [u8; 15],
+    pub v: i32,
+}
+```
+
+Rust has no references to the fields of a packed struct, so these are updated
+through raw pointers, with `read_unaligned` and `write_unaligned`. A field with
+an alignment of its own gets explicit padding before it, as Rust aligns types,
+not fields. A class whose pointer to a virtual table is omitted, as no call
+needs it, gets neither, since its layout already differs from that in C++.
+
+Rust doesn't accept a struct that is both packed and aligned, and neither does
+the translation. In the refcount model fields have no addresses, and only
+`#[byte_size]` and the offsets that the byte representation uses follow the
+layout.
+
 ## Flexible array members
 
 A trailing array member of size 0, 1, or `[]` that C code over-indexes into

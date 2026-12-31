@@ -991,6 +991,18 @@ pub struct std___cpp2rust_time_reader {
     pub half_day: bool,
 }
 impl std___cpp2rust_time_reader {
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        stream: LvalueRef<Stream>,
+        time: LvalueRef<::libc::tm>,
+    ) {
+        let stream = (stream.as_ptr() as *mut Stream);
+        let time = (time.as_ptr() as *mut ::libc::tm);
+        (&raw mut (*this).stream).write(stream);
+        (&raw mut (*this).time).write(time);
+        (&raw mut (*this).afternoon).write(false);
+        (&raw mut (*this).half_day).write(false);
+    }
     pub unsafe fn read(this: LvalueRef<Self>, mut format: *const libc::c_char) -> bool {
         let this = (this.as_ptr() as *mut std___cpp2rust_time_reader);
         let mut value: i32 = 0;
@@ -1276,12 +1288,13 @@ pub unsafe fn operator_shr_15(
         (*stream).set_state((Stream::FAIL));
         return LvalueRef::bind(stream);
     }
-    let mut reader: std___cpp2rust_time_reader = std___cpp2rust_time_reader {
-        stream: stream,
-        time: &mut (*(*get).time),
-        afternoon: false,
-        half_day: false,
-    };
+    object!(
+        reader,
+        std___cpp2rust_time_reader::constructor_1(
+            LvalueRef::bind(stream),
+            LvalueRef::bind(&mut (*(*get).time))
+        )
+    );
     let mut good: bool =
         std___cpp2rust_time_reader::read(LvalueRef::bind(&raw mut reader), (*get).format);
     if (reader.half_day) && (reader.afternoon) {

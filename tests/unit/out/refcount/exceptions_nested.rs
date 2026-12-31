@@ -2142,7 +2142,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<AnyPtr>>("Dn") {
                 let p: Value<AnyPtr> = Rc::new(RefCell::new((__thrown.read())));
-                printf!(b"null %d\n", (((AnyPtr::default()).is_null()) as i32));
+                printf!(b"null %d\n", ((true) as i32));
             } else {
                 unreachable!()
             }
@@ -2504,14 +2504,14 @@ impl Constructor<(RvalueRef<Self>,)> for Resource {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write({ (*args.upgrade().deref()).clone() });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Resource {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write({ (*args.upgrade().deref()).clone() });
     }
 }
 pub fn __cpp2rust_init_globals() {}

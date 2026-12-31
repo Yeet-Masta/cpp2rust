@@ -152,3 +152,55 @@ fn f28(a0: &Stream) -> Vec<libc::c_char> {
 fn f29(a0: &mut Stream, a1: &Vec<libc::c_char>) {
     a0.set_contents(string_bytes(a1))
 }
+
+fn f33<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f34(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f35(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f36<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f37(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f38(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f39<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f40(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f41(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f42<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f43(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f44(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}

@@ -506,7 +506,7 @@ impl std_nullopt_t {
     }
 }
 impl std_optional_P_ {
-    pub unsafe fn constructor_7_1(
+    pub unsafe fn constructor_8_1(
         this: *mut Self,
         mut _a0: Tag<()>,
         args_1: RvalueRef<i32>,
@@ -523,13 +523,14 @@ impl std_optional_P_ {
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct std_optional_P_ {
     value_: *mut P,
 }
 impl std_optional_P_ {
-    pub unsafe fn operator_arrow_17(this: LvalueRef<Self>) -> *mut P {
+    pub unsafe fn operator_arrow_22(this: LvalueRef<Self>) -> *mut P {
         let this = (this.as_ptr() as *mut std_optional_P_);
         return (*this).value_;
     }
@@ -816,7 +817,7 @@ unsafe fn main_0() -> i32 {
     object!(o, (std_optional_P_), |o| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        std_optional_P_::constructor_7_1(
+        std_optional_P_::constructor_8_1(
             o,
             Tag::new(),
             RvalueRef::bind(temporary!(__tmp_0 = 1)),
@@ -868,7 +869,7 @@ unsafe fn main_0() -> i32 {
     });
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        ((*std_optional_P_::operator_arrow_17(LvalueRef::bind(&raw mut o))).x),
+        ((*std_optional_P_::operator_arrow_22(LvalueRef::bind(&raw mut o))).x),
         ((*((get_10(LvalueRef::bind(&mut v))).as_ptr() as *mut P)).y),
         ((*((get_9(LvalueRef::bind(&mut w))).as_ptr() as *mut P)).x),
         ((*((any_cast_3(LvalueRef::bind(&mut a))).as_ptr() as *mut P)).y),

@@ -3531,47 +3531,9 @@ impl<T> crate::SwappableUnsafe for Vec<T> {
     }
 }
 
-impl<T> AssignableFrom<RvalueRef<Self>> for Vec<T>
-where
-    Self: crate::MoveAssignable + ByteRepr,
-{
-    fn assign_from(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
-        crate::MoveAssignable::move_assign(this, src)
-    }
-}
-
-impl<T> AssignableFromUnsafe<RvalueRefUnsafe<Self>> for Vec<T>
-where
-    Self: crate::MoveAssignableUnsafe,
-{
-    unsafe fn assign_from(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
-        unsafe { crate::MoveAssignableUnsafe::move_assign(this, src) }
-    }
-}
-
-impl<T, M: crate::Cv<Object = Self>> AssignableFrom<LvalueRef<M>> for Vec<T>
-where
-    Self: CopyAssignable + ByteRepr,
-{
-    fn assign_from(this: LvalueRef<Self>, src: LvalueRef<M>) -> LvalueRef<Self> {
-        CopyAssignable::copy_assign(this, LvalueRef::bind(src.const_cast()))
-    }
-}
-
-impl<T, M: crate::CvUnsafe<Object = Self>> AssignableFromUnsafe<LvalueRefUnsafe<M>> for Vec<T>
-where
-    Self: CopyAssignableUnsafe,
-{
-    unsafe fn assign_from(
-        this: LvalueRefUnsafe<Self>,
-        src: LvalueRefUnsafe<M>,
-    ) -> LvalueRefUnsafe<Self> {
-        let src = LvalueRefUnsafe::bind(src.as_ptr().cast::<Self>().cast_const());
-        unsafe { CopyAssignableUnsafe::copy_assign(this, src) }
-    }
+crate::constructor::copy_and_move_from_references! {
+    [T: ByteRepr] Vec<T>, [T] Vec<T>;
+    [T: ByteRepr, A: ByteRepr] CxxVector<T, A>, [T, A] CxxVectorUnsafe<T, A>;
 }
 
 // TODO: destroy the elements; this destructor does nothing.

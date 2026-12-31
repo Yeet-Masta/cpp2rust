@@ -48,7 +48,7 @@ pub unsafe fn is_null_7(mut p: *mut i32) -> bool {
     return (p).is_null();
 }
 pub unsafe fn is_null_8(mut p: *mut ::libc::c_void) -> bool {
-    return (std::ptr::null_mut::<::libc::c_void>()).is_null();
+    return true;
 }
 pub fn main() {
     unsafe {

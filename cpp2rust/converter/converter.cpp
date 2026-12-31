@@ -387,7 +387,7 @@ std::string Converter::ConvertFreshObject(clang::Expr *expr) {
 std::string Converter::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view param_type,
     std::optional<clang::QualType> implicit_convert_to) {
-  auto ptr = clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())
+  auto ptr = GetBoundTemporary(arg)
                  ? CreateTemporary(
                        arg, ctx_.getLValueReferenceType(
                                 implicit_convert_to.value_or(arg->getType())))
@@ -449,8 +449,17 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
         std::format("temporary!({}, {})", name, std::move(buf).str());
   } else {
     auto storage_type = TemporaryType(type);
-    auto value = inline_value ? std::move(*inline_value)
-                              : TemporaryValue(init, bound_type);
+    std::string value;
+    if (inline_value) {
+      value = std::move(*inline_value);
+    } else if (is_static) {
+      // The initializer of the static variable has temporaries of its own.
+      Buffer buf(*this);
+      ConvertFullExpression([&] { StrCat(TemporaryValue(init, bound_type)); });
+      value = std::move(buf).str();
+    } else {
+      value = TemporaryValue(init, bound_type);
+    }
     std::string static_mut = *keyword_mut_ ? "mut " : "";
     if (is_static && type.isDestructedType()) {
       value =
@@ -884,6 +893,7 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method,
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression([&] {
     if (storage) {
+      ScopedValue borrows(gives_back_borrows_, CopiesBorrowedObject(expr));
       InitializeReturnSlot(result, expr);
       return;
     }
@@ -1901,9 +1911,14 @@ bool Converter::HasEmptyField(const clang::RecordDecl *decl) const {
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
-  if (decl->hasAttr<clang::AlignedAttr>() || !GetBitStorages(decl).empty()) {
-    StrCat(std::format("#[repr(C, align({}))]",
-                       ctx_.getTypeAlign(ctx_.getCanonicalTagType(decl)) / 8));
+  if (auto alignment = GetPackedAlignment(decl)) {
+    StrCat(std::format("#[repr(C, packed({}))]", *alignment));
+    return;
+  }
+  auto alignment = ctx_.getTypeAlign(ctx_.getCanonicalTagType(decl)) / 8;
+  if (decl->hasAttr<clang::AlignedAttr>() ||
+      (alignment > GetFieldAlignment(decl) && !OmitsVPtr(decl))) {
+    StrCat(std::format("#[repr(C, align({}))]", alignment));
     return;
   }
   StrCat("#[repr(C)]");
@@ -2772,6 +2787,7 @@ void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
       StrCat(GetReferenceMarker(type->isRValueReferenceType()), "::bind");
     }
     PushParen bind(*this, type->isReferenceType());
+    PushBrace borrows(*this, gives_back_borrows_);
     ConvertVarInit(type, value);
   }
   StrCat(token::kSemiColon);
@@ -4531,6 +4547,14 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       break;
     }
     bool dest_pointee_const = type->getPointeeType().isConstQualified();
+    if (IsUnalignedField(sub_expr)) {
+      StrCat(ConvertUnalignedPointer(sub_expr, dest_pointee_const));
+      StrCat(
+          std::format(".cast::<{}>()",
+                      ToString(type->getPointeeType().getUnqualifiedType())));
+      MarkFresh();
+      break;
+    }
     {
       PushExprKind push(*this, ExprKind::LValue);
       Convert(sub_expr);
@@ -4992,8 +5016,8 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
                         : ConvertFreshRValue(rhs, lhs->getType());
   auto right = NewTempName();
   EmitUpdateOnce(lhs, value, right, [&](const std::string &object) {
-    auto read = ReadBitField(lhs, object);
-    auto body = WriteBitField(
+    auto read = ReadUpdated(lhs, object);
+    auto body = WriteUpdated(
         lhs, object,
         compound ? ConvertCompoundAssignValue(compound, read, right) : right);
     if (!isVoid() && TypeIsCopyable(lhs->getType())) {
@@ -5016,7 +5040,8 @@ void Converter::EmitUpdateOnce(
   if (borrow) {
     ScopedValue storage(converts_bit_storage_,
                         GetPackedBitField(lhs) != nullptr);
-    place = std::format("&mut ({})", ConvertLValue(lhs));
+    place = std::format("&{}mut ({})", IsUnalignedField(lhs) ? "raw " : "",
+                        ConvertLValue(lhs));
   } else {
     // A pointer stored in a place is borrowed, unless the borrows made to find
     // the place may be of the object. A pointer moved out of a block ends them.
@@ -5073,11 +5098,11 @@ bool Converter::ConvertBitFieldIncAndDec(clang::UnaryOperator *expr) {
   bool block = !*keyword_unsafe_;
   PushBrace brace(*this, block);
   EmitUpdateOnce(lhs, "", "_", [&](const std::string &object) {
-    auto read = ReadBitField(lhs, object);
+    auto read = ReadUpdated(lhs, object);
     auto update =
-        WriteBitField(lhs, object,
-                      std::format("{}.wrapping_{}(1)", read,
-                                  expr->isIncrementOp() ? "add" : "sub"));
+        WriteUpdated(lhs, object,
+                     std::format("{}.wrapping_{}(1)", read,
+                                 expr->isIncrementOp() ? "add" : "sub"));
     if (isVoid()) {
       return update;
     }
@@ -5377,6 +5402,18 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
   const char *method = GetIncDecMethod(expr->getOpcode());
   if (!method) {
     return false;
+  }
+  if (IsUnalignedField(expr->getSubExpr())) {
+    auto ptr = NewTempName();
+    auto value = NewTempName();
+    StrCat(std::format("match {0} {{ {1} => {{ let mut {2} = "
+                       "{1}.read_unaligned(); let __result = {3}{2}.{4}(); "
+                       "{1}.write_unaligned({2}); {5} }} }}",
+                       ConvertUnalignedPointer(expr->getSubExpr(), false), ptr,
+                       value, expr->isPrefix() ? "*" : "", method,
+                       expr->isPrefix() && isAddrOf() ? ptr : "__result"));
+    MarkFresh();
+    return true;
   }
   if (expr->isPrefix() && isAddrOf()) {
     auto ptr = ConvertFreshObject(expr->getSubExpr());
@@ -5883,8 +5920,13 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
     if (is_reference_type || RuleRegistry::ReturnsPointer(ctx_, expr)) {
       MarkNotFresh();
     } else {
-      StrCat(token::kRef,
-             expr->getType().isConstQualified() ? "" : keyword_mut_);
+      if (IsUnalignedField(expr)) {
+        StrCat("&raw", expr->getType().isConstQualified() ? keyword::kConst
+                                                          : keyword_mut_);
+      } else {
+        StrCat(token::kRef,
+               expr->getType().isConstQualified() ? "" : keyword_mut_);
+      }
       MarkFresh();
     }
     StrCat(str);
@@ -6047,15 +6089,32 @@ std::string Converter::WriteBitFieldOf(const std::string &receiver,
                      GetBitStorage(field).name, GetBitsArgs(field), value);
 }
 
-std::string Converter::ReadBitField(const clang::Expr *expr,
-                                    const std::string &object) {
+bool Converter::IsUnalignedField(const clang::Expr *expr) const {
+  return EmitsReprCForRecords() && !expr->getSourceBitField() &&
+         IsUnalignedPlace(ctx_, expr);
+}
+
+std::string Converter::ConvertUnalignedPointer(clang::Expr *expr,
+                                               bool is_const) {
+  return std::format("(&raw {} ({}))", is_const ? "const" : "mut",
+                     ConvertLValue(expr));
+}
+
+std::string Converter::ReadUpdated(const clang::Expr *expr,
+                                   const std::string &object) {
+  if (IsUnalignedField(expr)) {
+    return std::format("(&raw const {}).read_unaligned()", object);
+  }
   auto *field = GetPackedBitField(expr);
   return field ? std::format("{}.bits{})", object, GetBitsArgs(field)) : object;
 }
 
-std::string Converter::WriteBitField(const clang::Expr *expr,
-                                     const std::string &object,
-                                     const std::string &value) {
+std::string Converter::WriteUpdated(const clang::Expr *expr,
+                                    const std::string &object,
+                                    const std::string &value) {
+  if (IsUnalignedField(expr)) {
+    return std::format("(&raw mut {}).write_unaligned({});", object, value);
+  }
   auto *field = GetPackedBitField(expr);
   return field
              ? std::format("{}.set_bits{}, {});", object, GetBitsArgs(field),
@@ -6564,6 +6623,13 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   return false;
 }
 
+bool Converter::CopiesBorrowedObject(const clang::Expr *init) const {
+  auto *copy = clang::dyn_cast<clang::CXXConstructExpr>(init->IgnoreImplicit());
+  return BorrowsPlaces() && copy &&
+         copy->getConstructor()->isCopyConstructor() &&
+         !copy->getConstructor()->isTrivial();
+}
+
 bool Converter::ConvertNewInStorage(clang::CXXNewExpr *expr) {
   auto *init = expr->getInitializer();
   if (!IsPlacementNew(expr) &&
@@ -6574,6 +6640,8 @@ bool Converter::ConvertNewInStorage(clang::CXXNewExpr *expr) {
   PushBrace block(*this);
   StrCat(CreateNewStorage(expr));
   if (init) {
+    ScopedValue borrows(gives_back_borrows_,
+                        IsPlacementNew(expr) && CopiesBorrowedObject(init));
     ConvertFullExpression([&] {
       BuildOrWriteIntoStorage(expr->getAllocatedType().getUnqualifiedType(),
                               init, GetReturnSlotReceiver("__p"));
@@ -6788,7 +6856,7 @@ void Converter::BuildOrWriteIntoStorage(clang::QualType type, clang::Expr *expr,
     ConvertStoredValue(type, expr);
     value = std::move(buf).str();
   }
-  if (self_reading_var_) {
+  if (self_reading_var_ || gives_back_borrows_) {
     // What it borrows is given back before the write.
     value = std::format("{{ {} }}", value);
   }
@@ -7703,13 +7771,13 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
   }
   if (qual_type->isReferenceType() && !IsReferenceType(expr)) {
     // A reference to a temporary is a pointer to the temporary's owner.
-    auto *temp = expr->IgnoreImpCasts();
-    if (IsExtendedTemporary(temp)) {
+    auto *temp = GetBoundTemporary(expr);
+    if (temp && IsExtendedTemporary(temp)) {
       PushExprKind push(*this, ExprKind::AddrOf);
       Convert(temp);
       return;
     }
-    if (llvm::isa<clang::MaterializeTemporaryExpr>(temp)) {
+    if (temp) {
       StrCat(CreateTemporary(expr, qual_type).Expression());
       return;
     }
@@ -7752,7 +7820,24 @@ void Converter::ConvertUnsignedArithOperand(clang::Expr *expr,
   }
 }
 
+// A null pointer constant has no pointee, and equals any other.
+void Converter::ConvertNullPtrEquality(clang::Expr *expr) {
+  if (!expr->HasSideEffects(ctx_)) {
+    StrCat("true");
+  } else {
+    PushBrace brace(*this);
+    StrCat(keyword::kLet, "_: ", ToString(ctx_.VoidPtrTy), token::kAssign);
+    Convert(expr);
+    StrCat("; true");
+  }
+  MarkFresh();
+}
+
 void Converter::ConvertEqualsNullPtr(clang::Expr *expr) {
+  if (expr->getType()->isNullPtrType()) {
+    ConvertNullPtrEquality(expr);
+    return;
+  }
   StrCat('(');
   Convert(expr);
   EmitFresh(expr->getType()->isFunctionPointerType() ? ").is_none()"
@@ -8812,7 +8897,7 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
     Convert(expr);
   } else {
     bool is_const = pointer_type->getPointeeType().isConstQualified();
-    if (IsGlobalVar(expr)) {
+    if (IsGlobalVar(expr) || IsUnalignedField(expr)) {
       StrCat("&raw", is_const ? keyword::kConst : keyword_mut_);
     } else {
       StrCat(token::kRef, is_const ? "" : keyword_mut_);

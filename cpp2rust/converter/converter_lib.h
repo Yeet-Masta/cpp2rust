@@ -111,7 +111,24 @@ clang::FieldDecl *GetBaseField(const clang::CXXRecordDecl *decl,
 // the order of their construction.
 std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl);
 
-// The bytes of adjacent bit-fields, and of the padding between them.
+// The alignment that the packed attribute, or #pragma pack, gives to the fields
+// of a struct that would have a larger one.
+std::optional<uint64_t> GetPackedAlignment(const clang::RecordDecl *decl);
+
+// Whether objects of a class have a pointer to a virtual table in C++, but not
+// in Rust, as no call needs it.
+bool OmitsVPtr(const clang::RecordDecl *decl);
+
+// The alignment that the types of the fields give to a record in Rust, where
+// that of bit-fields doesn't count.
+uint64_t GetFieldAlignment(const clang::RecordDecl *decl);
+
+// Whether expr is in a packed struct, and may not have the alignment of its
+// type, so that there are no references to it in Rust.
+bool IsUnalignedPlace(const clang::ASTContext &ctx, const clang::Expr *expr);
+
+// The bytes of adjacent bit-fields, and of the padding between them, or only of
+// the padding before a field with an alignment of its own.
 struct BitStorage {
   std::string name;
   // In bytes, in the record.
@@ -136,6 +153,10 @@ uint64_t GetByteSize(clang::ASTContext &ctx, clang::QualType type);
 // between them. Empty if a base on the way has no field.
 using BasePath = std::vector<clang::FieldDecl *>;
 BasePath GetBasePath(const clang::CastExpr *expr);
+
+// The temporary that a reference to expr binds to, or null. A reference to a
+// base class of a temporary binds to a part of it instead.
+clang::Expr *GetBoundTemporary(clang::Expr *expr);
 
 // The path from decl to its base, or the first one if there are more.
 BasePath GetPathToBase(const clang::CXXRecordDecl *decl,

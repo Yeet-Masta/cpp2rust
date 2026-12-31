@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0() -> LvalueRef<Const<i32>> {
-    {
+    return LvalueRef::bind::<Ptr<i32>>({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        return LvalueRef::bind::<Ptr<i32>>(temporary!(__tmp_0 = Rc::new(RefCell::new(5))));
-    };
+        temporary!(__tmp_0 = Rc::new(RefCell::new(5)))
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();

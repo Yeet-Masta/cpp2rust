@@ -470,7 +470,8 @@ bool HasEmptyBody(const clang::FunctionDecl *fn) {
   return !fn->isUserProvided() || (body && body->body_empty());
 }
 
-// Whether decl only has virtual methods, such that it can be a trait.
+// Whether decl only has virtual methods, such that it can be a trait. The names
+// of overloaded ones depend on the class, so they need virtual tables.
 bool IsInterface(const clang::CXXRecordDecl *decl) {
   return decl->isAbstract() && decl->field_empty() &&
          decl->getNumBases() == 0 &&
@@ -479,7 +480,8 @@ bool IsInterface(const clang::CXXRecordDecl *decl) {
                    method)) {
              return HasEmptyBody(method);
            }
-           return method->isImplicit() || method->isVirtual();
+           return method->isImplicit() ||
+                  (method->isVirtual() && !IsOverloadedMethod(method));
          });
 }
 
@@ -495,7 +497,8 @@ bool IsImplementor(const clang::CXXRecordDecl *decl) {
          llvm::all_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
            return !method->isVirtual() ||
                   clang::isa<clang::CXXDestructorDecl>(method) ||
-                  method->size_overridden_methods() != 0;
+                  (method->size_overridden_methods() != 0 &&
+                   !IsOverloadedMethod(method));
          });
 }
 
@@ -983,6 +986,92 @@ std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl) {
   return fields;
 }
 
+// Whether objects of a type have the bases of a class with virtual bases more
+// than once, unlike in C++, as each such class has storage for them.
+static bool HasStorageOfVirtualBases(clang::QualType type) {
+  auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
+  if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record)) {
+    return false;
+  }
+  return record->getNumVBases() != 0 ||
+         llvm::any_of(GetAllFields(record), [](const auto *field) {
+           return HasStorageOfVirtualBases(field->getType());
+         });
+}
+
+std::optional<uint64_t> GetPackedAlignment(const clang::RecordDecl *decl) {
+  auto &ctx = decl->getASTContext();
+  auto *pack = decl->getAttr<clang::MaxFieldAlignmentAttr>();
+  if (!decl->hasAttr<clang::PackedAttr>() && !pack) {
+    return std::nullopt;
+  }
+  uint64_t alignment = decl->hasAttr<clang::PackedAttr>()
+                           ? 1
+                           : pack->getAlignment() / ctx.getCharWidth();
+  bool packs = llvm::any_of(decl->fields(), [&](const auto *field) {
+    return ctx.getTypeAlignInChars(field->getType()).getQuantity() >
+           static_cast<int64_t>(alignment);
+  });
+  return packs ? std::optional(alignment) : std::nullopt;
+}
+
+bool OmitsVPtr(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  if (!cxx || !cxx->isDynamicClass()) {
+    return false;
+  }
+  return !HasVPtr(cxx) &&
+         llvm::none_of(GetBaseFields(cxx), [](const auto *base) {
+           auto *record = base->getType()->getAsCXXRecordDecl();
+           return record->isDynamicClass() && !OmitsVPtr(record);
+         });
+}
+
+uint64_t GetFieldAlignment(const clang::RecordDecl *decl) {
+  auto &ctx = decl->getASTContext();
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  uint64_t alignment =
+      cxx && HasVPtr(cxx) ? ctx.getTypeAlign(ctx.VoidPtrTy) : uint64_t{8};
+  for (auto *field : GetAllFields(decl)) {
+    if (!field->isBitField() || decl->isUnion()) {
+      alignment = std::max<uint64_t>(alignment,
+                                     field->getType()->isReferenceType()
+                                         ? ctx.getTypeAlign(ctx.VoidPtrTy)
+                                         : ctx.getTypeAlign(field->getType()));
+    }
+  }
+  return alignment / 8;
+}
+
+bool IsUnalignedPlace(const clang::ASTContext &ctx, const clang::Expr *expr) {
+  auto alignment = ctx.getTypeAlignInChars(expr->getType()).getQuantity();
+  for (;;) {
+    expr = expr->IgnoreParenNoopCasts(ctx);
+    if (auto *subscript = clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+      expr = subscript->getBase()->IgnoreParenImpCasts();
+      if (!expr->getType()->isArrayType()) {
+        return false;
+      }
+      continue;
+    }
+    auto *member = clang::dyn_cast<clang::MemberExpr>(expr);
+    auto *field =
+        member ? clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl())
+               : nullptr;
+    if (!field || field->getType()->isReferenceType()) {
+      return false;
+    }
+    if (auto packed = GetPackedAlignment(field->getParent());
+        packed && static_cast<int64_t>(*packed) < alignment) {
+      return true;
+    }
+    if (member->isArrow()) {
+      return false;
+    }
+    expr = member->getBase();
+  }
+}
+
 std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
   std::vector<BitStorage> storages;
   if (decl->isUnion()) {
@@ -1000,6 +1089,8 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
                               ctx.getTypeSize(base->getType()));
     }
   }
+  bool pads = !OmitsVPtr(decl) &&
+              !HasStorageOfVirtualBases(ctx.getCanonicalTagType(decl));
   BitStorage *open = nullptr;
   for (auto *field : decl->fields()) {
     uint64_t offset = layout.getFieldOffset(field->getFieldIndex());
@@ -1011,6 +1102,16 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
           open->before = field;
         }
         open = nullptr;
+      } else if (auto packed = GetPackedAlignment(decl); pads) {
+        // The alignment of the field may be larger than that of its type.
+        uint64_t alignment = ctx.getTypeAlign(field->getType());
+        if (packed) {
+          alignment = std::min(alignment, *packed * 8);
+        }
+        if (auto natural = llvm::alignTo(end, alignment); natural < offset) {
+          storages.push_back(BitStorage{std::format("__pad{}", storages.size()),
+                                        end / 8, (offset - end) / 8, field});
+        }
       }
       end = offset + ctx.getTypeSize(field->getType());
       continue;
@@ -1026,20 +1127,10 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
     open->size =
         llvm::divideCeil(offset + field->getBitWidthValue(), 8) - open->offset;
   }
-  return storages;
-}
-
-// Whether objects of a type have the bases of a class with virtual bases more
-// than once, unlike in C++, as each such class has storage for them.
-static bool HasStorageOfVirtualBases(clang::QualType type) {
-  auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-  if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record)) {
-    return false;
+  if (open && GetPackedAlignment(decl)) {
+    open->size = layout.getSize().getQuantity() - open->offset;
   }
-  return record->getNumVBases() != 0 ||
-         llvm::any_of(GetAllFields(record), [](const auto *field) {
-           return HasStorageOfVirtualBases(field->getType());
-         });
+  return storages;
 }
 
 // The offset of the end of record, or of one of its fields, in the layout of a
@@ -1118,6 +1209,19 @@ BasePath GetBasePath(const clang::CastExpr *expr) {
     record = base->getType()->getAsCXXRecordDecl();
   }
   return fields;
+}
+
+clang::Expr *GetBoundTemporary(clang::Expr *expr) {
+  expr = expr->IgnoreParens();
+  while (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr)) {
+    if ((cast->getCastKind() == clang::CK_DerivedToBase ||
+         cast->getCastKind() == clang::CK_UncheckedDerivedToBase) &&
+        !GetBasePath(cast).empty()) {
+      return nullptr;
+    }
+    expr = cast->getSubExpr()->IgnoreParens();
+  }
+  return clang::isa<clang::MaterializeTemporaryExpr>(expr) ? expr : nullptr;
 }
 
 bool ExprHasUserDefinedDecl(const clang::Expr *expr) {

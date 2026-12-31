@@ -379,7 +379,7 @@ pub fn __allocator_construct_12(
     let args = args.const_cast();
     {
         let __p = ((object).to_any()).reinterpret_cast::<Vec<i8>>();
-        (__p.clone()).write((*args.upgrade().deref()).clone());
+        (__p.clone()).write({ (*args.upgrade().deref()).clone() });
         __p
     };
 }

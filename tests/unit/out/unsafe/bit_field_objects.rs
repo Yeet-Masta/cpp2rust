@@ -99,7 +99,7 @@ pub unsafe fn make_unique_0(
     );
     return;
 }
-#[repr(C, align(8))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -154,7 +154,7 @@ impl Item {
         (&raw mut (*this).note).write(std::mem::replace((&mut (*_a0).note), vec![0]));
     }
 }
-#[repr(C, align(8))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -204,7 +204,7 @@ pub struct Outer {
     pub in_: [Outer_In; 2],
     pub next: *mut Outer_In,
 }
-#[repr(C, align(4))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

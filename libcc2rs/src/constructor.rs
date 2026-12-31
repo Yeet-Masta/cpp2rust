@@ -723,6 +723,110 @@ macro_rules! impl_trivial_copy_move {
 }
 pub(crate) use impl_trivial_copy_move;
 
+// The copies and moves from the other kinds of references to an object, with the
+// constructors and assignments from a const lvalue and from an rvalue.
+macro_rules! copy_and_move_from_references {
+    ($([$($params:tt)*] $ty:ty, [$($params_unsafe:tt)*] $ty_unsafe:ty;)*) => {$(
+        $crate::constructor::copy_and_move_from_references!(@copy
+            [$($params)*] $ty, $crate::LvalueRef<Self>,
+            [$($params_unsafe)*] $ty_unsafe, $crate::LvalueRefUnsafe<Self>);
+        $crate::constructor::copy_and_move_from_references!(@copy
+            [$($params)*] $ty, $crate::RvalueRef<$crate::Const<Self>>,
+            [$($params_unsafe)*] $ty_unsafe, $crate::RvalueRefUnsafe<$crate::Const<Self>>);
+        $crate::constructor::copy_and_move_from_references!(@assign
+            [$($params)*] $ty, $crate::LvalueRef<Self>,
+            [$($params_unsafe)*] $ty_unsafe, $crate::LvalueRefUnsafe<Self>);
+        $crate::constructor::copy_and_move_from_references!(@assign
+            [$($params)*] $ty, $crate::LvalueRef<$crate::Const<Self>>,
+            [$($params_unsafe)*] $ty_unsafe, $crate::LvalueRefUnsafe<$crate::Const<Self>>);
+        $crate::constructor::copy_and_move_from_references!(@assign
+            [$($params)*] $ty, $crate::RvalueRef<$crate::Const<Self>>,
+            [$($params_unsafe)*] $ty_unsafe, $crate::RvalueRefUnsafe<$crate::Const<Self>>);
+
+        impl<$($params)*> $crate::AssignableFrom<$crate::RvalueRef<Self>> for $ty
+        where
+            Self: $crate::MoveAssignable + $crate::ByteRepr,
+        {
+            fn assign_from(
+                this: $crate::LvalueRef<Self>,
+                src: $crate::RvalueRef<Self>,
+            ) -> $crate::LvalueRef<Self> {
+                $crate::MoveAssignable::move_assign(this, src)
+            }
+        }
+
+        impl<$($params_unsafe)*> $crate::AssignableFromUnsafe<$crate::RvalueRefUnsafe<Self>>
+            for $ty_unsafe
+        where
+            Self: $crate::MoveAssignableUnsafe,
+        {
+            unsafe fn assign_from(
+                this: $crate::LvalueRefUnsafe<Self>,
+                src: $crate::RvalueRefUnsafe<Self>,
+            ) -> $crate::LvalueRefUnsafe<Self> {
+                unsafe { $crate::MoveAssignableUnsafe::move_assign(this, src) }
+            }
+        }
+    )*};
+    (@copy [$($params:tt)*] $ty:ty, $source:ty,
+        [$($params_unsafe:tt)*] $ty_unsafe:ty, $source_unsafe:ty) => {
+        impl<$($params)*> $crate::Constructor<($source,)> for $ty
+        where
+            Self: $crate::Constructor<($crate::LvalueRef<$crate::Const<Self>>,)> + $crate::ByteRepr,
+        {
+            fn construct(this: $crate::Ptr<Self>, (src,): ($source,)) {
+                let src = $crate::LvalueRef::<$crate::Const<Self>>::bind(src.const_cast());
+                $crate::Constructor::construct(this, (src,));
+            }
+        }
+
+        impl<$($params_unsafe)*> $crate::ConstructorUnsafe<($source_unsafe,)> for $ty_unsafe
+        where
+            Self: $crate::ConstructorUnsafe<($crate::LvalueRefUnsafe<$crate::Const<Self>>,)>,
+        {
+            unsafe fn construct(this: *mut Self, (src,): ($source_unsafe,)) {
+                let src = src.as_ptr().cast::<Self>().cast_const();
+                let src = $crate::LvalueRefUnsafe::<$crate::Const<Self>>::bind(src);
+                unsafe { $crate::ConstructorUnsafe::construct(this, (src,)) }
+            }
+        }
+    };
+    (@assign [$($params:tt)*] $ty:ty, $source:ty,
+        [$($params_unsafe:tt)*] $ty_unsafe:ty, $source_unsafe:ty) => {
+        impl<$($params)*> $crate::AssignableFrom<$source> for $ty
+        where
+            Self: $crate::CopyAssignable + $crate::ByteRepr,
+        {
+            fn assign_from(
+                this: $crate::LvalueRef<Self>,
+                src: $source,
+            ) -> $crate::LvalueRef<Self> {
+                let src = $crate::LvalueRef::bind(src.const_cast());
+                $crate::CopyAssignable::copy_assign(this, src)
+            }
+        }
+
+        impl<$($params_unsafe)*> $crate::AssignableFromUnsafe<$source_unsafe> for $ty_unsafe
+        where
+            Self: $crate::CopyAssignableUnsafe,
+        {
+            unsafe fn assign_from(
+                this: $crate::LvalueRefUnsafe<Self>,
+                src: $source_unsafe,
+            ) -> $crate::LvalueRefUnsafe<Self> {
+                let src = src.as_ptr().cast::<Self>().cast_const();
+                let src = $crate::LvalueRefUnsafe::bind(src);
+                unsafe { $crate::CopyAssignableUnsafe::copy_assign(this, src) }
+            }
+        }
+    };
+}
+pub(crate) use copy_and_move_from_references;
+
+copy_and_move_from_references! {
+    [T: ByteRepr] Box<[T]>, [T, const N: usize] [T; N];
+}
+
 macro_rules! impl_default_by_zeroed {
     ($($ty:ty),* $(,)?) => {$(
         impl $crate::ConstructorUnsafe<()> for $ty {

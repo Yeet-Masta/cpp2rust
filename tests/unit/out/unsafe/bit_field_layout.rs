@@ -23,7 +23,7 @@ pub const Kind_C: Kind = 2;
 pub struct Flags {
     __bits0: [u8; 3],
 }
-#[repr(C, align(2))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -45,7 +45,7 @@ pub struct Mixed {
     pub s: i16,
     __bits1: [u8; 13],
 }
-#[repr(C, align(1))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -129,7 +129,7 @@ impl Reg {
                 == ((*_a0).__bits0.bits::<u32>(4, 4) as i32));
     }
 }
-#[repr(C, align(8))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -206,7 +206,7 @@ impl Base {
         (*this).__bits0.set_bits::<i32>(0, 3, 0_i32);
     }
 }
-#[repr(C, align(8))]
+#[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

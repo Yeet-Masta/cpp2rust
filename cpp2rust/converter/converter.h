@@ -866,6 +866,12 @@ public:
     return ReferToCommonVar(a, b) || (ReferencesThis(a) && ReferencesThis(b));
   }
 
+  // Whether reading an object borrows it, or the array that it is in.
+  virtual bool BorrowsPlaces() const { return false; }
+  // Whether init copies an object that it borrows: one that may be in the same
+  // array as the storage that the copy is written to.
+  bool CopiesBorrowedObject(const clang::Expr *init) const;
+
   // Whether a Rust reference to the object that expr designates can be made.
   virtual bool CanBorrowPlace(const clang::Expr *expr) const { return true; }
   // Whether pointers to var may be made.
@@ -936,10 +942,15 @@ public:
   // The type and first arguments of a method of BitStorage for a bit-field.
   std::string GetBitsArgs(const clang::FieldDecl *field);
 
-  // Reads, or writes, a bit-field of an object, or of storage if packed.
-  std::string ReadBitField(const clang::Expr *expr, const std::string &object);
-  std::string WriteBitField(const clang::Expr *expr, const std::string &object,
-                            const std::string &value);
+  // Whether expr is a field, or in one, that only raw pointers can point to.
+  bool IsUnalignedField(const clang::Expr *expr) const;
+  std::string ConvertUnalignedPointer(clang::Expr *expr, bool is_const);
+
+  // Reads, or writes, what is updated once: a bit-field of an object, or of
+  // storage if packed, a field that may not be aligned, or any other object.
+  std::string ReadUpdated(const clang::Expr *expr, const std::string &object);
+  std::string WriteUpdated(const clang::Expr *expr, const std::string &object,
+                           const std::string &value);
 
   // The values of the fields of record in a struct expression.
   void ConvertFieldValues(
@@ -1269,6 +1280,7 @@ protected:
                                            clang::QualType type);
 
   virtual void ConvertEqualsNullPtr(clang::Expr *expr);
+  void ConvertNullPtrEquality(clang::Expr *expr);
 
   virtual void ConvertPointerSubscript(clang::ArraySubscriptExpr *expr);
 
@@ -1590,6 +1602,8 @@ protected:
   std::unordered_set<const clang::VarDecl *> hoisted_decls_;
   // The variable whose initializer, which reads it, is being converted.
   const clang::VarDecl *self_reading_var_ = nullptr;
+  // Whether a value gives back what it borrows before it is written.
+  bool gives_back_borrows_ = false;
 
   // A call whose result a field is read from, e.g., `f(g()).x`, and the
   // bindings of the temporaries of its arguments, which the read is in the

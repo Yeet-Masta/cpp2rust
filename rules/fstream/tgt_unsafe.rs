@@ -219,3 +219,42 @@ fn f47(a0: &mut Stream, a1: *mut Stream) -> &mut Stream {
     a0.get_buffer(&a1);
     a0
 }
+
+fn f50<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f51(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f52(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f53<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f54(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f55(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f56<'a>(a0: &'a mut Stream, a1: &mut Stream) -> &'a mut Stream {
+    *a0 = a1.take();
+    a0
+}
+
+fn f57(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}
+
+fn f58(a0: &mut Stream, a1: &mut Stream) {
+    ::std::mem::swap(a0, a1)
+}

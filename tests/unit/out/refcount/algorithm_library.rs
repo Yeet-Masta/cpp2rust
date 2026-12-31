@@ -4015,7 +4015,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for P {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write({ (*args.upgrade().deref()).clone() });
     }
 }
 impl Constructor<(RvalueRef<Self>,)>

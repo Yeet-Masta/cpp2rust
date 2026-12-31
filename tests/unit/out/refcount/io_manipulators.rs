@@ -1022,6 +1022,18 @@ pub struct std___cpp2rust_time_reader {
     pub half_day: bool,
 }
 impl std___cpp2rust_time_reader {
+    pub fn constructor_1(
+        this: Ptr<Self>,
+        stream: LvalueRef<Stream>,
+        time: LvalueRef<libcc2rs::Tm>,
+    ) {
+        let stream = stream.as_pointer();
+        let time = time.as_pointer();
+        field!(this, stream).write((stream).clone());
+        field!(this, time).write((time).clone());
+        field!(this, afternoon).write(false);
+        field!(this, half_day).write(false);
+    }
     pub fn read(this: LvalueRef<Self>, mut format: Ptr<i8>) -> bool {
         let this = this.as_pointer();
         let value: Value<i32> = Rc::new(RefCell::new(0));
@@ -1355,13 +1367,13 @@ pub fn operator_shr_15(
         stream.with_mut(|__v: &mut Stream| __v.set_state((Stream::FAIL)));
         return LvalueRef::bind((stream).clone());
     }
-    let reader: Value<std___cpp2rust_time_reader> =
-        Rc::new(RefCell::new(std___cpp2rust_time_reader {
-            stream: (stream).clone(),
-            time: get.with(|__s| __s.time.clone()),
-            afternoon: false,
-            half_day: false,
-        }));
+    object!(
+        reader,
+        std___cpp2rust_time_reader::constructor_1(
+            LvalueRef::bind((stream).clone()),
+            LvalueRef::bind(get.with(|__s| __s.time.clone()))
+        )
+    );
     let mut good: bool = ({
         std___cpp2rust_time_reader::read(
             LvalueRef::bind(reader.as_pointer()),

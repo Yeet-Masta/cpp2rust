@@ -576,6 +576,7 @@ impl std_optional_std_basic_string_char__ {
     }
 }
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 #[byte_size(8)]
@@ -596,7 +597,7 @@ impl std_optional_std_basic_string_char__ {
             ));
         }
     }
-    pub fn operator_arrow_17(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
+    pub fn operator_arrow_22(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
         return this.with(|__s| __s.value_.clone());
     }
@@ -851,7 +852,7 @@ fn main_0() -> i32 {
         {
             let mut __tmp_13 = {
                 (((*({
-                    std_optional_std_basic_string_char__::operator_arrow_17(LvalueRef::bind(
+                    std_optional_std_basic_string_char__::operator_arrow_22(LvalueRef::bind(
                         o.as_pointer(),
                     ))
                 })

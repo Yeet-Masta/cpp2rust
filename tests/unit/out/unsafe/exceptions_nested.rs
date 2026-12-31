@@ -2016,7 +2016,7 @@ unsafe fn main_0() -> i32 {
                 let mut p: *mut ::libc::c_void = (*__thrown);
                 libc::printf(
                     c"null %d\n".as_ptr() as *const libc::c_char,
-                    (((std::ptr::null_mut::<::libc::c_void>()).is_null()) as i32),
+                    ((true) as i32),
                 );
             } else {
                 unreachable!()

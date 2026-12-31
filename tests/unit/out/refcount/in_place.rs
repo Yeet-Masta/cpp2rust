@@ -524,7 +524,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 impl std_optional_P_ {
-    pub fn constructor_7_1(
+    pub fn constructor_8_1(
         this: Ptr<Self>,
         _a0: Tag<()>,
         args_1: RvalueRef<i32>,
@@ -541,6 +541,7 @@ impl std_optional_P_ {
     }
 }
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 #[byte_size(8)]
@@ -550,7 +551,7 @@ pub struct std_optional_P_ {
     value_: Ptr<P>,
 }
 impl std_optional_P_ {
-    pub fn operator_arrow_17(this: LvalueRef<Self>) -> Ptr<P> {
+    pub fn operator_arrow_22(this: LvalueRef<Self>) -> Ptr<P> {
         let this = this.as_pointer();
         return this.with(|__s| __s.value_.clone());
     }
@@ -872,7 +873,7 @@ fn main_0() -> i32 {
     object!(o, (std_optional_P_), |o| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        std_optional_P_::constructor_7_1(
+        std_optional_P_::constructor_8_1(
             o.clone(),
             Tag::new(),
             RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(1)))),
@@ -924,7 +925,7 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d %d %d %d %d\n",
-        ({ std_optional_P_::operator_arrow_17(LvalueRef::bind(o.as_pointer()),) })
+        ({ std_optional_P_::operator_arrow_22(LvalueRef::bind(o.as_pointer()),) })
             .with(|__s| __s.x),
         ({ get_10(LvalueRef::bind(v.as_pointer()),) })
             .as_pointer()

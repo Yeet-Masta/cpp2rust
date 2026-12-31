@@ -31,7 +31,7 @@ template <class Value> struct __cpp2rust_hash_node : __cpp2rust_hash_link {
   __cpp2rust_hash_node(__cpp2rust_mapped, K &&key, Args &&...args)
       : code(0),
         value(std::__cpp2rust_pair_in_place<typename Value::first_type,
-                                   typename Value::second_type>(
+                                            typename Value::second_type>(
             typename Value::first_type(std::forward<K>(key)),
             typename Value::second_type(std::forward<Args>(args)...))) {}
 };
@@ -422,15 +422,7 @@ public:
   bool contains(const Key &key) const {
     return __find(key, hash_(key)) != nullptr;
   }
-  size_type count(const Key &key) const {
-    Link *link = __find(key, hash_(key));
-    size_type count = 0;
-    while (link != nullptr && equal_(key, __key(link))) {
-      ++count;
-      link = link->next;
-    }
-    return count;
-  }
+  size_type count(const Key &key) const { return __count(key); }
   pair<iterator, iterator> equal_range(const Key &key) {
     Link *first = __find(key, hash_(key));
     return pair<iterator, iterator>(iterator(first),
@@ -441,6 +433,50 @@ public:
     return pair<const_iterator, const_iterator>(
         const_iterator(first), const_iterator(__after_equal(key, first)));
   }
+
+#if __cplusplus >= 202002L
+  // With a transparent hash function and comparison, keys of other types.
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  iterator find(const K &key) {
+    return iterator(__find(key, hash_(key)));
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  const_iterator find(const K &key) const {
+    return const_iterator(__find(key, hash_(key)));
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  bool contains(const K &key) const {
+    return __find(key, hash_(key)) != nullptr;
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  size_type count(const K &key) const {
+    return __count(key);
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  pair<iterator, iterator> equal_range(const K &key) {
+    Link *first = __find(key, hash_(key));
+    return pair<iterator, iterator>(iterator(first),
+                                    iterator(__after_equal(key, first)));
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  pair<const_iterator, const_iterator> equal_range(const K &key) const {
+    Link *first = __find(key, hash_(key));
+    return pair<const_iterator, const_iterator>(
+        const_iterator(first), const_iterator(__after_equal(key, first)));
+  }
+#endif
 
   size_type bucket_count() const noexcept { return bucket_count_; }
   size_type max_bucket_count() const noexcept { return max_size(); }
@@ -541,7 +577,17 @@ protected:
     return static_cast<double>(buckets) < count ? buckets + 1 : buckets;
   }
 
-  Node *__find(const Key &key, size_t code) const {
+  template <class K> size_type __count(const K &key) const {
+    Link *link = __find(key, hash_(key));
+    size_type count = 0;
+    while (link != nullptr && equal_(key, __key(link))) {
+      ++count;
+      link = link->next;
+    }
+    return count;
+  }
+
+  template <class K> Node *__find(const K &key, size_t code) const {
     size_type bucket = code % bucket_count_;
     if (buckets_[bucket] == nullptr) {
       return nullptr;
@@ -556,7 +602,7 @@ protected:
     }
     return nullptr;
   }
-  Link *__after_equal(const Key &key, Link *link) const {
+  template <class K> Link *__after_equal(const K &key, Link *link) const {
     while (link != nullptr && equal_(key, __key(link))) {
       link = link->next;
     }

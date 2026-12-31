@@ -413,7 +413,7 @@ std::string ConverterRefCount::AsPointerMethod(clang::QualType type) {
 std::string ConverterRefCount::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view,
     std::optional<clang::QualType> implicit_convert_to) {
-  if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
+  if (GetBoundTemporary(arg)) {
     return Converter::ConvertPointerReceiver(arg, "", implicit_convert_to);
   }
   if (arg->getType()->isArrayType()) {
@@ -1580,7 +1580,8 @@ std::string ConverterRefCount::ConvertMemberFunctionPtrCast(
 }
 
 void ConverterRefCount::ConvertEqualsNullPtr(clang::Expr *expr) {
-  if (expr->getType()->isMemberPointerType()) {
+  if (expr->getType()->isMemberPointerType() ||
+      expr->getType()->isNullPtrType()) {
     Converter::ConvertEqualsNullPtr(expr);
     return;
   }
@@ -2613,11 +2614,9 @@ ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
 
 std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
                                                    clang::Expr *expr) {
-  auto *temporary = expr->IgnoreImpCasts();
-  bool binds_temporary =
-      qual_type->isReferenceType() &&
-      llvm::isa<clang::MaterializeTemporaryExpr>(temporary) &&
-      !IsExtendedTemporary(temporary);
+  auto *temporary = GetBoundTemporary(expr);
+  bool binds_temporary = qual_type->isReferenceType() && temporary &&
+                         !IsExtendedTemporary(temporary);
   if (auto lambda = clang::dyn_cast<clang::LambdaExpr>(
           expr->IgnoreUnlessSpelledInSource());
       lambda && !binds_temporary) {
@@ -2628,9 +2627,7 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
 
   ScopedPush init_type(curr_init_type_, qual_type);
   if (qual_type->isReferenceType() || qual_type->isFunctionPointerType()) {
-    if (auto *temp = expr->IgnoreImpCasts();
-        llvm::isa<clang::MaterializeTemporaryExpr>(temp) &&
-        !IsExtendedTemporary(temp)) {
+    if (temporary && !IsExtendedTemporary(temporary)) {
       return CreateTemporary(expr, qual_type).Expression();
     }
     if (auto pointee = qual_type.getNonReferenceType();
@@ -3400,10 +3397,13 @@ bool ConverterRefCount::IsReferenceType(const clang::Expr *expr) const {
 }
 
 std::string ConverterRefCount::ConvertBorrowMut(clang::Expr *arg) {
+  // The receivers and arguments of the calls in arg aren't the receiver.
+  bool in_receiver = std::exchange(in_receiver_, false);
   auto lvalue = ConvertLValue(arg);
+  in_receiver_ = in_receiver;
   // An object reached through a pointer is borrowed through it, unless it is
   // the receiver of a method call, which is borrowed by the call.
-  if (!pending_deref_.empty() && !in_receiver_) {
+  if (!pending_deref_.empty() && !in_receiver) {
     auto name = std::format("__b{}", mut_borrows_.size());
     mut_borrows_.emplace_back(pending_deref_.take(), name);
     MarkNotFresh();

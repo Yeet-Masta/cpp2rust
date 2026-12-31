@@ -51,7 +51,7 @@ pub fn is_null_7(mut p: Ptr<i32>) -> bool {
 }
 pub fn is_null_8(p: AnyPtr) -> bool {
     let p: Value<AnyPtr> = Rc::new(RefCell::new(p));
-    return (AnyPtr::default()).is_null();
+    return true;
 }
 pub fn main() {
     __cpp2rust_init_globals();

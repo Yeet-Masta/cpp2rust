@@ -22,7 +22,9 @@ impl std_optional_int_ {
     }
 }
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(CppRecord)]
 #[byte_size(8)]
 pub struct std_optional_int_ {
@@ -31,7 +33,7 @@ pub struct std_optional_int_ {
     value_: Ptr<i32>,
 }
 impl std_optional_int_ {
-    pub fn operator_deref_19(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
     }
@@ -254,7 +256,7 @@ fn main_0() -> i32 {
             )
         });
         if ({ std_optional_int_::to_bool(LvalueRef::bind(o.as_pointer())) })
-            && ((({ std_optional_int_::operator_deref_19(LvalueRef::bind(o.as_pointer())) })
+            && ((({ std_optional_int_::operator_deref_24(LvalueRef::bind(o.as_pointer())) })
                 .as_pointer()
                 .read())
                 > 3)

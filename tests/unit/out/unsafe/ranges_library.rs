@@ -88,7 +88,7 @@ impl std_ranges___swap__Swap {
     unsafe fn _S_noexcept_1_struct_std_ranges_join_view_class_std_ranges_ref_view_class_std_vector_class_std_vector_int_________Iterator_true__ref_struct_std_ranges_join_view_class_std_ranges_ref_view_class_std_vector_class_std_vector_int_________Iterator_true__ref()
     -> bool {
         {
-            return (false) && (false);
+            return (true) && (true);
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -483,7 +483,7 @@ impl std_ranges___swap__Swap {
     unsafe fn _S_noexcept_1_struct_std_ranges_join_view_class_std_ranges_ref_view_class_std_vector_class_std_vector_int_________Iterator_false__ref_struct_std_ranges_join_view_class_std_ranges_ref_view_class_std_vector_class_std_vector_int_________Iterator_false__ref()
     -> bool {
         {
-            return (false) && (false);
+            return (true) && (true);
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -9190,7 +9190,9 @@ impl std_nullopt_t {
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(CppRecord)]
 pub struct std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ {
     value_: *mut RandomAccessIterator<i32>,
@@ -9241,13 +9243,13 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         };
         (*this).value_ = std::ptr::null_mut();
     }
-    pub unsafe fn operator_deref_18(
+    pub unsafe fn operator_deref_23(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
         let this = (this.as_ptr() as *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
         return LvalueRef::bind(&(*(*this).value_));
     }
-    pub unsafe fn operator_deref_19(this: LvalueRef<Self>) -> LvalueRef<RandomAccessIterator<i32>> {
+    pub unsafe fn operator_deref_24(this: LvalueRef<Self>) -> LvalueRef<RandomAccessIterator<i32>> {
         let this = (this.as_ptr() as *mut std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
         return LvalueRef::bind(&mut (*(*this).value_));
     }
@@ -9255,7 +9257,7 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         let this = (this.as_ptr() as *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
         return !(((*this).value_).is_null());
     }
-    pub unsafe fn operator_assign_12_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0(
+    pub unsafe fn operator_assign_14_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0(
         this: LvalueRef<Self>,
         value: RvalueRef<RandomAccessIterator<i32>>,
     ) -> LvalueRef<
@@ -9381,11 +9383,9 @@ pub unsafe fn operator_eq_142(
 ) -> bool {
     let a = (a.as_ptr() as *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
     let b = (b.as_ptr() as *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
-    if ( ( ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) as i32 ) ) != ( ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * b ) ) , ) as i32 ) ) ) { return false ;
+    return ( ( ( ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) as i32 ) ) == ( ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * b ) ) , ) as i32 ) ) ) ) && ( ( ( ! ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) ) || ( Cpp17EqualityComparable::is_equal((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const(), (((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const()) ) ) ) ;
 }
-    return ( ! ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) ) || ( Cpp17EqualityComparable::is_equal((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const(), (((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const()) ) ;
-}
-pub unsafe fn operator_eq_143(
+pub unsafe fn operator_ne_143(
     a: LvalueRef<
         Const<
             std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____,
@@ -9395,7 +9395,7 @@ pub unsafe fn operator_eq_143(
 ) -> bool {
     let a = (a.as_ptr() as *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
     let b = (b.as_ptr() as *const RandomAccessIterator<i32>);
-    return ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) && ( Cpp17EqualityComparable::is_equal((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const(), (b ).bind_lvalue_const()) ) ;
+    return ( ! ( std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) ) || ( NotEqualComparable::is_not_equal((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const(), (b ).bind_lvalue_const()) ) ;
 }
 pub static mut dynamic_extent_144: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
@@ -13129,10 +13129,11 @@ pub unsafe fn iter_move_234(
     >,
 ) -> RvalueRef<i32> {
     let i_ = (i_.as_ptr() as *const std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ );
-    return RvalueRef ::bind ( & mut ( * ((std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iter_move_2)) ) , LvalueRef ::bind ( & ( * ((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * i_ ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ) ) , ) ).as_ptr() as *mut i32 ) ) ) ;
+    return RvalueRef ::bind ( & mut ( * ((std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iter_move_2)) ) , LvalueRef ::bind ( & ( * ((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * i_ ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ) ) , ) ).as_ptr() as *mut i32 ) ) ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
@@ -13188,12 +13189,12 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
                                 LvalueRef::bind(inner_),
                             )
                         );
-                        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_assign_12_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , RvalueRef ::bind ( & mut __tmp_121 ) , )
+                        std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_assign_14_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____0 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , RvalueRef ::bind ( & mut __tmp_121 ) , )
                     })
                 };
                 if {
                     temporary!(__tmp_122: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-                    !({
+                    ({
                         let _a: *const std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  = & ( * this ) . _M_inner ;
                         temporary!(
                             __tmp_122,
@@ -13207,7 +13208,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
                                 LvalueRef::bind(inner_),
                             )
                         );
-                        operator_eq_143(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_122))
+                        operator_ne_143(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_122))
                     })
                 } {
                     return;
@@ -13254,7 +13255,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *const std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ );
-        return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
+        return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
     }
     pub unsafe fn operator_inc_11(
         this: LvalueRef<Self>,
@@ -13267,7 +13268,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
 } panic!("ub: non-void function does not return a value") } ) .call ( ) ).as_ptr() as *mut CxxVector<i32> ) ) ;
         if {
             temporary!(__tmp_123: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_19 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ).as_ptr() as *mut RandomAccessIterator<i32> ) ).bind_lvalue()).as_ptr() ).bind_lvalue_const(), (temporary!(__tmp_123, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_24)) ) , &raw mut __tmp_123 , LvalueRef ::bind ( inner_range_ ) , ) )).bind_lvalue_const())
+            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ).as_ptr() as *mut RandomAccessIterator<i32> ) ).bind_lvalue()).as_ptr() ).bind_lvalue_const(), (temporary!(__tmp_123, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_24)) ) , &raw mut __tmp_123 , LvalueRef ::bind ( inner_range_ ) , ) )).bind_lvalue_const())
         } {
             PrefixIncrement::prefix_increment((((std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ :: _M_get_outer_3 ( LvalueRef::bind(this ) , ) ).as_ptr() as *mut RandomAccessIterator<CxxVector<i32>> ) ).bind_lvalue()).as_ptr() ;
             std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ :: _M_satisfy ( LvalueRef::bind(this ) , ) ;
@@ -13316,6 +13317,7 @@ static mut _S_ref_is_glvalue_235: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
@@ -13358,7 +13360,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *const std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_false_ );
-        return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_18 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
+        return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((((std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_23 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
     }
     pub unsafe fn constructor_6(
         this: *mut Self,

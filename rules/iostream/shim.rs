@@ -1041,8 +1041,14 @@ impl Stream {
         }
     }
 
+    /// The stream, which is moved from: a string stream becomes an empty one,
+    /// and a file stream a closed one.
     pub fn take(&mut self) -> Self {
-        std::mem::replace(self, Self::closed())
+        let empty = match self.source {
+            Source::String => Self::from_bytes(Vec::new(), self.mode),
+            _ => Self::closed(),
+        };
+        std::mem::replace(self, empty)
     }
 }
 
@@ -1241,6 +1247,51 @@ impl StreamGet for SetWidth {
 }
 
 impl crate::ByteRepr for Stream {}
+
+impl crate::IsNothrowMoveConstructible for Stream {
+    type Type = crate::FalseType;
+}
+
+impl crate::IsCopyConstructible for Stream {
+    type Type = crate::FalseType;
+}
+
+impl crate::Constructor<(crate::RvalueRef<Self>,)> for Stream {
+    fn construct(this: crate::Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
+        let stream = src.as_pointer().with_mut(Self::take);
+        this.write(stream);
+    }
+}
+
+impl crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for Stream {
+    unsafe fn construct(this: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
+        unsafe { std::ptr::write(this, (*src.as_ptr()).take()) }
+    }
+}
+
+impl crate::MoveAssignable for Stream {
+    fn move_assign(
+        this: crate::LvalueRef<Self>,
+        src: crate::RvalueRef<Self>,
+    ) -> crate::LvalueRef<Self> {
+        let stream = src.as_pointer().with_mut(Self::take);
+        let old = this
+            .as_pointer()
+            .with_mut(|this| std::mem::replace(this, stream));
+        drop(old);
+        this
+    }
+}
+
+impl crate::MoveAssignableUnsafe for Stream {
+    unsafe fn move_assign(
+        this: crate::LvalueRefUnsafe<Self>,
+        src: crate::RvalueRefUnsafe<Self>,
+    ) -> crate::LvalueRefUnsafe<Self> {
+        unsafe { *this.as_ptr() = (*src.as_ptr()).take() };
+        this
+    }
+}
 
 impl crate::Destructible for Stream {
     fn destroy(this: crate::LvalueRef<Self>) {

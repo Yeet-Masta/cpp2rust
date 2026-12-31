@@ -80,3 +80,41 @@ std::istringstream f31(std::ios_base::openmode a0) {
 std::stringstream f32(std::ios_base::openmode a0) {
   return std::stringstream(a0);
 }
+
+std::ostringstream &f33(std::ostringstream &a0, std::ostringstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f34(std::ostringstream &a0, std::ostringstream &a1) { return a0.swap(a1); }
+
+void f35(std::ostringstream &a0, std::ostringstream &a1) {
+  return std::swap(a0, a1);
+}
+
+std::istringstream &f36(std::istringstream &a0, std::istringstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f37(std::istringstream &a0, std::istringstream &a1) { return a0.swap(a1); }
+
+void f38(std::istringstream &a0, std::istringstream &a1) {
+  return std::swap(a0, a1);
+}
+
+std::stringstream &f39(std::stringstream &a0, std::stringstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f40(std::stringstream &a0, std::stringstream &a1) { return a0.swap(a1); }
+
+void f41(std::stringstream &a0, std::stringstream &a1) {
+  return std::swap(a0, a1);
+}
+
+std::stringbuf &f42(std::stringbuf &a0, std::stringbuf &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f43(std::stringbuf &a0, std::stringbuf &a1) { return a0.swap(a1); }
+
+void f44(std::stringbuf &a0, std::stringbuf &a1) { return std::swap(a0, a1); }

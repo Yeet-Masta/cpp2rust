@@ -548,6 +548,7 @@ impl std_optional_std_basic_string_char__ {
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct std_optional_std_basic_string_char__ {
@@ -567,7 +568,7 @@ impl std_optional_std_basic_string_char__ {
             ))) as *mut Vec<libc::c_char>);
         }
     }
-    pub unsafe fn operator_arrow_17(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
+    pub unsafe fn operator_arrow_22(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
         let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__);
         return (*this).value_;
     }
@@ -809,7 +810,7 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_4 = {
-                (((*(std_optional_std_basic_string_char__::operator_arrow_17(LvalueRef::bind(
+                (((*(std_optional_std_basic_string_char__::operator_arrow_22(LvalueRef::bind(
                     &raw mut o,
                 )))
                 .cast_const())

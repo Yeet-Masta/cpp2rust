@@ -127,3 +127,27 @@ std::streamsize f45(std::streambuf &a0) { return a0.in_avail(); }
 std::ostream &f46(std::ostream &a0, std::streambuf *a1) { return a0 << a1; }
 
 std::istream &f47(std::istream &a0, std::streambuf *a1) { return a0 >> a1; }
+
+std::ifstream &f50(std::ifstream &a0, std::ifstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f51(std::ifstream &a0, std::ifstream &a1) { return a0.swap(a1); }
+
+void f52(std::ifstream &a0, std::ifstream &a1) { return std::swap(a0, a1); }
+
+std::ofstream &f53(std::ofstream &a0, std::ofstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f54(std::ofstream &a0, std::ofstream &a1) { return a0.swap(a1); }
+
+void f55(std::ofstream &a0, std::ofstream &a1) { return std::swap(a0, a1); }
+
+std::fstream &f56(std::fstream &a0, std::fstream &&a1) {
+  return a0 = std::move(a1);
+}
+
+void f57(std::fstream &a0, std::fstream &a1) { return a0.swap(a1); }
+
+void f58(std::fstream &a0, std::fstream &a1) { return std::swap(a0, a1); }

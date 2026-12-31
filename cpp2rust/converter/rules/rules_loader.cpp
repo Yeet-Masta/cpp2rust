@@ -1245,6 +1245,11 @@ public:
     return true;
   }
 
+  // Its operand isn't evaluated.
+  bool TraverseDecltypeTypeLoc(clang::DecltypeTypeLoc, bool = true) {
+    return true;
+  }
+
   bool VisitVarDecl(clang::VarDecl *var) {
     if (!rules_loaded_) {
       return true;
