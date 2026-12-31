@@ -1937,6 +1937,24 @@ std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____st
 pub struct std_from_range_t {
     __empty: u8,
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub unsafe fn constructor_5_1(
         this: *mut Self,
@@ -1955,8 +1973,8 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         );
     }
 }
-pub static mut npos_41: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_41: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2590,16 +2608,16 @@ impl std_out_of_range {
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-pub static mut empty_45: std::cell::LazyCell<std_ranges_empty_view_std_tuple___> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_empty_view_std_tuple___>::default() });
-pub static mut elements_46: std::cell::LazyCell<std_ranges_views__Elements_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
-pub static mut elements_47: std::cell::LazyCell<std_ranges_views__Elements_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
-pub static mut adjacent_48: std::cell::LazyCell<std_ranges_views__Adjacent_2_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Adjacent_2_>::default() });
-pub static mut adjacent_transform_49: std::cell::LazyCell<std_ranges_views__AdjacentTransform_2_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__AdjacentTransform_2_>::default() });
+pub static mut empty_45: libcc2rs::LazyStatic<std_ranges_empty_view_std_tuple___> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_empty_view_std_tuple___>::default() });
+pub static mut elements_46: libcc2rs::LazyStatic<std_ranges_views__Elements_0_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
+pub static mut elements_47: libcc2rs::LazyStatic<std_ranges_views__Elements_1_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
+pub static mut adjacent_48: libcc2rs::LazyStatic<std_ranges_views__Adjacent_2_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Adjacent_2_>::default() });
+pub static mut adjacent_transform_49: libcc2rs::LazyStatic<std_ranges_views__AdjacentTransform_2_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__AdjacentTransform_2_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2608,8 +2626,8 @@ pub static mut adjacent_transform_49: std::cell::LazyCell<std_ranges_views__Adja
 pub struct std_sorted_unique_t {
     __empty: u8,
 }
-pub static mut sorted_unique_50: std::cell::LazyCell<std_sorted_unique_t> =
-    std::cell::LazyCell::new(|| unsafe { <std_sorted_unique_t>::default() });
+pub static mut sorted_unique_50: libcc2rs::LazyStatic<std_sorted_unique_t> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_sorted_unique_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -6276,7 +6294,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_205: std_less_int_ = ZeroInitialization::zero_init());
             std_flat_set_int__std_less_int___std_vector_int__std_allocator_int___::constructor_13(
                 t,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut sorted_unique_50)),
+                (*libcc2rs::LazyStatic::get(&raw mut sorted_unique_50)),
                 ParameterObject::bind(temporary!(
                     __tmp_203 = CxxInitializerList::new(
                         (temporary!(__tmp_204 = [1, 2, 3,]) as *const i32),
@@ -6509,11 +6527,11 @@ pub struct std_ranges_empty_view_std_tuple___;
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_ranges_views__Adjacent_2_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_41);
-    std::cell::LazyCell::force(&*&raw const empty_45);
-    std::cell::LazyCell::force(&*&raw const elements_46);
-    std::cell::LazyCell::force(&*&raw const elements_47);
-    std::cell::LazyCell::force(&*&raw const adjacent_48);
-    std::cell::LazyCell::force(&*&raw const adjacent_transform_49);
-    std::cell::LazyCell::force(&*&raw const sorted_unique_50);
+    libcc2rs::LazyStatic::get(&raw mut npos_41);
+    libcc2rs::LazyStatic::get(&raw mut empty_45);
+    libcc2rs::LazyStatic::get(&raw mut elements_46);
+    libcc2rs::LazyStatic::get(&raw mut elements_47);
+    libcc2rs::LazyStatic::get(&raw mut adjacent_48);
+    libcc2rs::LazyStatic::get(&raw mut adjacent_transform_49);
+    libcc2rs::LazyStatic::get(&raw mut sorted_unique_50);
 }

@@ -9,6 +9,7 @@ when the running thread
 
 - waits for something, such as a mutex, a condition variable, or the end of
   another thread,
+- calls a function that may block, such as `read`, `poll`, or `waitpid`,
 - sleeps or calls `sched_yield`,
 - loads an atomic object, so that a loop that waits for a value ends.
 
@@ -26,6 +27,8 @@ ends.
 | `notify_threads()`           | Makes the waiting threads check their condition.     |
 | `exit_thread()`              | Ends the thread, as `pthread_exit` does.             |
 | `register_thread_destructor` | Registers the destructor of a `thread_local` object. |
+
+`fork` copies only the thread that calls it, which has the turn in the child.
 
 The synchronization objects of `rules/pthread` are plain values in this model: a
 mutex is locked by waiting until it is unlocked and then writing its owner.
@@ -73,12 +76,18 @@ them are in `rules/signal/shim.rs`. `raise` calls the handler itself, so that
 the handler can leave it with `siglongjmp` or an exception; neither can leave a
 handler that interrupted other code.
 
-In the refcount model, the handler accesses the objects of the thread that
-installed it. A signal that arrives during an access of a `volatile` or atomic
-object is handled when the access ends, as the handler may access the same one.
-For that, such an access is made while a `libcc2rs::VolatileAccess` exists. The
-program ends if the handler accesses another object that the signal interrupted
-a write of, which is undefined in C.
+In the refcount model, a handler needs the turn, as other code does. One that
+interrupts a function that blocks waits for the turn first, and one that
+interrupts `wait_until` runs when the thread has the turn again. A signal that
+arrives during an access of a `volatile` or atomic object is handled when the
+access ends, as the handler may access the same one. For that, such an access is
+made while a `libcc2rs::VolatileAccess` exists. The program ends if the handler
+accesses another object that the signal interrupted a write of, which is
+undefined in C.
+
+The program may also wait for signals with `sigsuspend`, `sigwaitinfo`,
+`signalfd`, `ppoll`, and `pselect`. A timer or an operation of `<aio.h>` that
+notifies the program with `SIGEV_THREAD` calls the function in a new thread.
 
 `<fenv.h>` calls the functions of C. Like a C compiler without
 `#pragma STDC FENV_ACCESS ON`, Rust may compute the operations on objects that

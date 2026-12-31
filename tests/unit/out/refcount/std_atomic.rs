@@ -13,23 +13,23 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_relaxed_0: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_relaxed));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_acquire_1: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_acquire));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_release_2: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_release));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_acq_rel_3: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_acq_rel));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_seq_cst_4: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -331,7 +331,7 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         );
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_always_lock_free_9: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -2277,6 +2277,38 @@ pub fn atomic_fetch_add_16(mut a: Ptr<std_atomic_unsigned_long_>, mut n: u64) ->
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -2755,25 +2787,25 @@ impl P {
 pub type E = i32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
-thread_local!(
+libcc2rs::shared_static!(
     pub static g_18: Value<std_atomic_int_> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_atomic_int_::constructor_2(__v.as_pointer(), 1);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static flag_19: Value<std_atomic_bool_> =
         Rc::new(RefCell::new(<std_atomic_bool_>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static fl_20: Value<std_atomic_flag> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_flag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_atomic_flag::constructor_2(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static ul_21: Value<std_atomic_unsigned_long_> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_unsigned_long_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3160,9 +3192,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , memory_order_seq_cst_4 .with(
     );
     0
 }
-thread_local!(
+libcc2rs::shared_static!(
     static cnt_22: Value<std_atomic_int_> = Rc::new(RefCell::new(<std_atomic_int_>::default()));
 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_shared_ptr_std_atomic_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_std_atomic_int__::copy_assign is never defined")

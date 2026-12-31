@@ -1170,9 +1170,11 @@ bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr) {
   const auto *ref =
       clang::dyn_cast<clang::DeclRefExpr>(expr->IgnoreParenImpCasts());
   const auto *decl = ref != nullptr ? ref->getDecl() : nullptr;
-  return decl != nullptr &&
-         decl->getASTContext().getSourceManager().isInSystemHeader(
-             decl->getLocation());
+  // The program may have a declaration of its own, too.
+  return decl != nullptr && llvm::any_of(decl->redecls(), [&](auto *redecl) {
+           return ctx.getSourceManager().isInSystemHeader(
+               redecl->getLocation());
+         });
 }
 
 } // namespace cpp2rust::RuleRegistry

@@ -253,3 +253,19 @@ pub fn c_time_text(text: Ptr<i8>, buffer: Ptr<i8>) -> Ptr<i8> {
     buffer.write_c_bytes(&bytes);
     buffer
 }
+
+pub fn c_nanosleep(time: Ptr<Timespec>, rest: Ptr<Timespec>) -> i32 {
+    let time = time.with(|time| libc::timespec {
+        tv_sec: time.tv_sec as _,
+        tv_nsec: time.tv_nsec as _,
+    });
+    let mut left = time;
+    let result = crate::without_foreign_turn(|| unsafe { libc::nanosleep(&time, &mut left) });
+    if result != 0 && !rest.is_null() {
+        rest.with_mut(|rest| {
+            rest.tv_sec = left.tv_sec as _;
+            rest.tv_nsec = left.tv_nsec as _;
+        });
+    }
+    result
+}

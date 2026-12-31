@@ -74,17 +74,11 @@ pub fn regexes_1() {
 pub fn maps_2() {
     let name: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"/tmp/mapXXXXXX\0")));
     let mut fd: i32 = libcc2rs::c_mkstemp((name.decay()));
-    if (match FdRegistry::with_fd((fd), |__fd| {
-        ((Ptr::<i8>::from_string_literal(b"hello world")).to_any())
-            .reinterpret_cast::<u8>()
-            .with_slice((11_usize), |__buf| nix::unistd::write(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    } != 11_isize)
+    if (libcc2rs::c_write(
+        (fd),
+        ((Ptr::<i8>::from_string_literal(b"hello world")).to_any()),
+        (11_usize),
+    ) != 11_isize)
     {
         return;
     }
@@ -202,7 +196,7 @@ pub fn processes_3() {
     ));
     libcc2rs::c_fflush((libcc2rs::c_stdout()));
     let st: Value<i32> = Rc::new(RefCell::new(0_i32));
-    let mut pid: i32 = ({ fork_foreign() });
+    let mut pid: i32 = libcc2rs::c_fork();
     if (pid == 0) {
         let args: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
             Ptr::<i8>::from_string_literal(b"sh"),
@@ -237,7 +231,7 @@ pub fn processes_3() {
     if (libcc2rs::c_pipe2((p.decay()), (::libc::O_CLOEXEC)) != 0) {
         return;
     }
-    if (({ fork_foreign() }) == 0) {
+    if (libcc2rs::c_fork() == 0) {
         libcc2rs::c_dup2(({ (*p.borrow())[(1) as usize] }), (1));
         libcc2rs::c_execl(
             (Ptr::<i8>::from_string_literal(b"/bin/echo")),
@@ -254,26 +248,17 @@ pub fn processes_3() {
     }
     FdRegistry::close(({ (*p.borrow())[(1) as usize] }));
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
-    let mut n: isize = {
-        let mut __tmp_1 = { (b.decay()).to_any() };
-        match FdRegistry::with_fd(({ (*p.borrow())[(0) as usize] }), |__fd| {
-            (__tmp_1)
-                .reinterpret_cast::<u8>()
-                .with_slice_mut((16_usize), |__buf| nix::unistd::read(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut n: isize = libcc2rs::c_read(
+        ({ (*p.borrow())[(0) as usize] }),
+        ((b.decay()).to_any()),
+        (16_usize),
+    );
     printf!(b"%.*s", (n as i32), b.decay());
     libcc2rs::c_waitpid(-1, (st.as_pointer()), 0);
     printf!(b"%d\n", (*st.borrow()));
     libcc2rs::c_fflush((libcc2rs::c_stdout()));
     FdRegistry::close(({ (*p.borrow())[(0) as usize] }));
-    if (({ fork_foreign() }) == 0) {
+    if (libcc2rs::c_fork() == 0) {
         let env: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
             Ptr::<i8>::from_string_literal(b"Y=why"),
             Ptr::<i8>::null(),
@@ -293,7 +278,7 @@ pub fn processes_3() {
         libcc2rs::cpp2rust_quick_exit((9));
     }
     libcc2rs::c_waitpid(-1, (Ptr::<i32>::null()), 0);
-    if (({ fork_foreign() }) == 0) {
+    if (libcc2rs::c_fork() == 0) {
         libcc2rs::send_signal((::std::process::id() as i32), (9));
     }
     libcc2rs::c_waitpid(-1, (st.as_pointer()), 0);
@@ -329,25 +314,12 @@ pub fn globs_4() {
     if !(!(libcc2rs::c_mkdtemp((dir.decay()))).is_null()) {
         return;
     }
-    let mut d: i32 = {
-        let __mode = match Box::<[VaArg]>::from([]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (dir.decay()).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY | 65536)),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut d: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (dir.decay()),
+        (::libc::O_RDONLY | 65536),
+        &Box::<[VaArg]>::from([]),
+    );
     let mut names: [Ptr<i8>; 3] = [
         Ptr::<i8>::from_string_literal(b"b.c"),
         Ptr::<i8>::from_string_literal(b"a.c"),
@@ -395,14 +367,14 @@ pub fn globs_4() {
     );
     let pat: Value<Box<[i8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
-        let mut __tmp_2 = { pat.decay() };
+        let mut __tmp_1 = { pat.decay() };
         let __b = (Ptr::<i8>::from_string_literal(b"%s/*.c")).with_c_bytes(|__fmt| {
             libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(dir.decay()).into()]))
         });
         if (64_usize) > 0 {
             let __n = ::std::cmp::min(__b.len(), (64_usize) - 1);
-            (__tmp_2).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_2), __n).write(0);
+            (__tmp_1).write_c_bytes(&__b[..__n]);
+            elem!((__tmp_1), __n).write(0);
         }
         __b.len() as i32
     };
@@ -419,14 +391,14 @@ pub fn globs_4() {
         { (*g.borrow()).gl_pathc }
     );
     {
-        let mut __tmp_3 = { pat.decay() };
+        let mut __tmp_2 = { pat.decay() };
         let __b = (Ptr::<i8>::from_string_literal(b"%s/*.h")).with_c_bytes(|__fmt| {
             libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(dir.decay()).into()]))
         });
         if (64_usize) > 0 {
             let __n = ::std::cmp::min(__b.len(), (64_usize) - 1);
-            (__tmp_3).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_3), __n).write(0);
+            (__tmp_2).write_c_bytes(&__b[..__n]);
+            elem!((__tmp_2), __n).write(0);
         }
         __b.len() as i32
     };
@@ -445,7 +417,7 @@ pub fn globs_4() {
         'loop_: while (i < { (*g.borrow()).gl_pathc }) {
             'for_body: {
                 printf!(b"%s\n", {
-                    let mut __tmp_4 = {
+                    let mut __tmp_3 = {
                         (elem!(
                             { (*g.borrow()).gl_pathv.clone() },
                             (i).wrapping_add(1_usize)
@@ -453,16 +425,16 @@ pub fn globs_4() {
                         .read())
                     };
                     let __t = ('/' as i32) as i8;
-                    match (__tmp_4)
+                    match (__tmp_3)
                         .to_c_string_iterator()
                         .enumerate()
                         .filter(|__e| __e.1 == __t)
                         .last()
                     {
-                        Some((__i, _)) => (__tmp_4).offset(__i),
+                        Some((__i, _)) => (__tmp_3).offset(__i),
                         None => {
                             if __t == 0 {
-                                (__tmp_4).offset((__tmp_4).to_c_string_iterator().count())
+                                (__tmp_3).offset((__tmp_3).to_c_string_iterator().count())
                             } else {
                                 Ptr::null()
                             }
@@ -520,6 +492,5 @@ fn main_0() -> i32 {
     ({ processes_3() });
     return 0;
 }
-::libcc2rs::foreign_function!(fork_foreign = fork() -> i32 );
 ::libcc2rs::foreign_function!(unlinkat_foreign = unlinkat(a0: i32 , a1: Ptr< i8 > , a2: i32 , ) -> i32 );
 pub fn __cpp2rust_init_globals() {}

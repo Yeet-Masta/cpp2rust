@@ -6,6 +6,38 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn last_0(s: LvalueRef<Vec<i8>>) -> i8 {
     let s = s.as_pointer();
     {
@@ -115,7 +147,7 @@ impl A {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static a_1: Value<A> = {
         let __static: Value<A> = Rc::new(RefCell::new({
             let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -144,13 +176,15 @@ impl P {
         );
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static p_2: Value<P> = Rc::new(RefCell::new({
         let __v: Value<P> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         P::constructor_1(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = a_1.with(|_| ());
     let _ = p_2.with(|_| ());

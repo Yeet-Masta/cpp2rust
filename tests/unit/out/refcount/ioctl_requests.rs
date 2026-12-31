@@ -31,17 +31,11 @@ fn main_0() -> i32 {
     {
         return 1;
     }
-    match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
-        ((Ptr::<i8>::from_string_literal(b"hello")).to_any())
-            .reinterpret_cast::<u8>()
-            .with_slice((5_usize), |__buf| nix::unistd::write(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    };
+    libcc2rs::c_write(
+        ({ (*fds.borrow())[(1) as usize] }),
+        ((Ptr::<i8>::from_string_literal(b"hello")).to_any()),
+        (5_usize),
+    );
     printf!(
         b"%d ",
         libcc2rs::c_ioctl(

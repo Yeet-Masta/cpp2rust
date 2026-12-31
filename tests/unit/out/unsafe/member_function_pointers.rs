@@ -1762,8 +1762,8 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 pub struct std___cpp2rust_placeholder_1_ {
     __empty: u8,
 }
-pub static mut _1_23: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
+pub static mut _1_23: libcc2rs::LazyStatic<std___cpp2rust_placeholder_1_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
 impl std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>> > >, bound: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let f = (f.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>> > ); let bound = (bound.as_ptr() as *const std___cpp2rust_placeholder_1_ ); (&raw mut (*this).f_).write(( * f ) ); std_tuple_std___cpp2rust_placeholder_1__::constructor_2_1(&raw mut (*this).bound_, LvalueRef::bind(bound )) ;
 } }
 #[repr(C)]
@@ -2456,6 +2456,24 @@ return ;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_P_ {
     __empty: u8,
 }
@@ -2885,7 +2903,7 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *const Vec<libc::c_char>))
             .as_ptr()),
     );
-    let mut bound : std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_21: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>> > = ZeroInitialization::zero_init());( { temporary!(__tmp_21 = MemberFunctionPointer::new ( Some(P::get as unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>) ) ); bind_25 ( RvalueRef ::bind ( & mut __tmp_21 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_23)) ) , ) } ) } ;
+    let mut bound : std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_21: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>> > = ZeroInitialization::zero_init());( { temporary!(__tmp_21 = MemberFunctionPointer::new ( Some(P::get as unsafe fn(LvalueRef<Const<P >>,) -> LvalueRef<Const<Vec<libc::c_char> >>) ) ); bind_25 ( RvalueRef ::bind ( & mut __tmp_21 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_23)) ) , ) } ) } ;
     libc:: printf ( c"%s\n" .as_ptr() as *const libc::c_char , ( (( * ((std___cpp2rust_bind_const_std_basic_string_char__ref_P_ptr____const__std___cpp2rust_placeholder_1__ :: operator_call_2_struct_P_ref ( LvalueRef::bind(&raw mut bound ) , LvalueRef ::bind ( & mut q ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ).as_ptr() ) , ) ;
     object!(fn_, (std_function_void__P_ptr__int__), |fn_| {
         temporary!(__tmp_22: MemberFunctionPointer< Option<unsafe fn(LvalueRef<P >,i32 ,)> > = ZeroInitialization::zero_init());
@@ -2938,7 +2956,7 @@ pub unsafe fn type_info_of_11(mut name: *const libc::c_char) -> LvalueRef<Const<
         std::process::abort();
     }
     {
-        let mut node: *mut Node_37 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_38));
+        let mut node: *mut Node_37 = (*libcc2rs::LazyStatic::get(&raw mut first_38));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -2952,16 +2970,15 @@ pub unsafe fn type_info_of_11(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_38)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_38)) = {
         let __p: *mut Node_37 = Box::leak(Box::new(<Node_37>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_38)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_38)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_38))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_38))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2972,8 +2989,8 @@ pub struct Node_37 {
     pub info: std_type_info,
     pub next: *mut Node_37,
 }
-static mut first_38: std::cell::LazyCell<*mut Node_37> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_38: libcc2rs::LazyStatic<*mut Node_37> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___void__P_ptr__int____false_ { unsafe fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t = (t.as_ptr() as *mut Self ); let u = (u.as_ptr() as *mut Self ); swap((t ).bind_lvalue(), (u ).bind_lvalue()) ;
 } }
 impl Indirection<LvalueRef<Const<Self >>> for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___void__P_ptr__int____false_ { type IndirectionResult = LvalueRef<(Vec<libc::c_char>, MemberFunctionPointer< Option<unsafe fn(LvalueRef<P >,i32 ,)> >) >; unsafe fn indirection ( a: LvalueRef<Const<Self >>, ) -> LvalueRef<(Vec<libc::c_char>, MemberFunctionPointer< Option<unsafe fn(LvalueRef<P >,i32 ,)> >) > { let a = (a.as_ptr() as *const Self ); LvalueRef ::bind ( & mut ( * ((Self :: operator_deref ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, MemberFunctionPointer< Option<unsafe fn(LvalueRef<P >,i32 ,)> >) ) ) ) } }
@@ -3034,5 +3051,5 @@ impl MoveAssignable for std_unique_ptr_P__std_default_delete_P__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const _1_23);
+    libcc2rs::LazyStatic::get(&raw mut _1_23);
 }

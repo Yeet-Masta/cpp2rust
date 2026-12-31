@@ -30,30 +30,20 @@ pub fn to_list_1(format: Ptr<i8>, __args: Box<[VaArg]>) {
 pub fn show_2(mut fd: i32) {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..256).map(|_| 0_i8).collect::<Box<[i8]>>()));
-    let mut size: isize = {
-        let mut __tmp_0 = { (text.decay()).to_any() };
-        match FdRegistry::with_fd((fd), |__fd| {
-            (__tmp_0).reinterpret_cast::<u8>().with_slice_mut(
-                ((::std::mem::size_of::<[i8; 256]>() as usize).wrapping_sub(1_usize)),
-                |__buf| nix::unistd::read(__fd, __buf),
-            )
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut size: isize = libcc2rs::c_read(
+        (fd),
+        ((text.decay()).to_any()),
+        ((::std::mem::size_of::<[i8; 256]>() as usize).wrapping_sub(1_usize)),
+    );
     (*text.borrow_mut())[(size) as usize] = (('\0' as i32) as i8);
     printf!(b"%s", {
-        let mut __tmp_1 = { text.decay() };
+        let mut __tmp_0 = { text.decay() };
         let __t = (':' as i32) as i8;
-        match (__tmp_1).to_c_string_iterator().position(|__c| __c == __t) {
-            Some(__i) => (__tmp_1).offset(__i),
+        match (__tmp_0).to_c_string_iterator().position(|__c| __c == __t) {
+            Some(__i) => (__tmp_0).offset(__i),
             None => {
                 if __t == 0 {
-                    (__tmp_1).offset((__tmp_1).to_c_string_iterator().count())
+                    (__tmp_0).offset((__tmp_0).to_c_string_iterator().count())
                 } else {
                     Ptr::null()
                 }
@@ -69,11 +59,11 @@ fn main_0() -> i32 {
     let fds: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     if (({
-        let mut __tmp_2 = { fds.decay() };
+        let mut __tmp_1 = { fds.decay() };
         match nix::unistd::pipe() {
             Ok((__r, __w)) => {
-                (__tmp_2).write(FdRegistry::register(__r));
-                elem!((__tmp_2), 1).write(FdRegistry::register(__w));
+                (__tmp_1).write(FdRegistry::register(__r));
+                elem!((__tmp_1), 1).write(FdRegistry::register(__w));
                 0
             }
             Err(__e) => {

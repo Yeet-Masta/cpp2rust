@@ -45,23 +45,24 @@ pub unsafe fn test_0() {
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
-pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut object_stamp_2: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut member_stamp_3: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_first_HasValue> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut sequence_1: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut object_stamp_2: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut member_stamp_3: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut object_4: libcc2rs::LazyStatic<p4_object_expression_sequenced_first_HasValue> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         p4_object_expression_sequenced_first_HasValue { value: 7 }
     });
 pub unsafe fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4)));
+    (*libcc2rs::LazyStatic::get(&raw mut object_stamp_2)) =
+        (*(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc());
+    return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut object_4)));
 }
 pub unsafe fn select_member_6() -> DataMemberPointer {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
+    (*libcc2rs::LazyStatic::get(&raw mut member_stamp_3)) =
+        (*(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc());
     return DataMemberPointer::from_offset(::std::mem::offset_of!(
         p4_object_expression_sequenced_first_HasValue,
         value
@@ -74,8 +75,8 @@ pub unsafe fn test_7() {
             .cast::<i32>())
             == (7))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut object_stamp_2)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -109,8 +110,8 @@ pub unsafe fn test_8() {
     assert!(((obj.second) == (5)));
     assert!(((obj.first) == (3)));
 }
-pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copyCount_9: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut moveCount_10: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -125,7 +126,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (&raw mut (*this).__empty).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut copyCount_9)).prefix_inc();
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
@@ -133,7 +134,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (&raw mut (*this).__empty).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut moveCount_10)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -180,8 +181,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (0)));
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
@@ -190,8 +191,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (1)));
 }
 pub fn main() {
     unsafe {
@@ -206,11 +207,29 @@ unsafe fn main_0() -> i32 {
     test_11();
     return 0;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const sequence_1);
-    std::cell::LazyCell::force(&*&raw const object_stamp_2);
-    std::cell::LazyCell::force(&*&raw const member_stamp_3);
-    std::cell::LazyCell::force(&*&raw const object_4);
-    std::cell::LazyCell::force(&*&raw const copyCount_9);
-    std::cell::LazyCell::force(&*&raw const moveCount_10);
+    libcc2rs::LazyStatic::get(&raw mut sequence_1);
+    libcc2rs::LazyStatic::get(&raw mut object_stamp_2);
+    libcc2rs::LazyStatic::get(&raw mut member_stamp_3);
+    libcc2rs::LazyStatic::get(&raw mut object_4);
+    libcc2rs::LazyStatic::get(&raw mut copyCount_9);
+    libcc2rs::LazyStatic::get(&raw mut moveCount_10);
 }

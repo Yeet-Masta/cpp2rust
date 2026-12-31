@@ -11,6 +11,24 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct B {
@@ -835,7 +853,7 @@ unsafe fn main_0() -> i32 {
             .__base
         };
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const st_6);
+        libcc2rs::LazyStatic::get(&raw mut st_6);
     });
     {
         temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -846,9 +864,7 @@ unsafe fn main_0() -> i32 {
                         __tmp_36,
                         B::n_virtual(
                             LvalueRef::bind(
-                                &raw const (*(*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut st_6
-                                )))
+                                &raw const (*(*libcc2rs::LazyStatic::get(&raw mut st_6)))
                             ),
                             &raw mut __tmp_36,
                         )
@@ -909,7 +925,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut st_6: std::cell::LazyCell<*const B> =
-    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
+static mut st_6: libcc2rs::LazyStatic<*const B> =
+    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
 static st_6_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1123,6 +1123,24 @@ pub unsafe fn any_cast_7(any: LvalueRef<std_any>) -> LvalueRef<Const<f64>> {
     }
     return LvalueRef::bind(&(*value));
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -1187,7 +1205,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
+        let mut node: *mut Node_8 = (*libcc2rs::LazyStatic::get(&raw mut first_9));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -1201,15 +1219,15 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_9)) = {
         let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_9)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_9))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1220,6 +1238,6 @@ pub struct Node_8 {
     pub info: std_type_info,
     pub next: *mut Node_8,
 }
-static mut first_9: std::cell::LazyCell<*mut Node_8> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_9: libcc2rs::LazyStatic<*mut Node_8> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn __cpp2rust_init_globals() {}

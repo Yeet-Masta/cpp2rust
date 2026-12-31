@@ -6,6 +6,41 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(56)]
+pub struct msghdr {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub msg_name: AnyPtr,
+    #[offset(8)]
+    pub msg_namelen: libc::socklen_t,
+    #[offset(16)]
+    #[byte_size(8)]
+    pub msg_iov: Ptr<libcc2rs::Iovec>,
+    #[offset(24)]
+    pub msg_iovlen: usize,
+    #[offset(32)]
+    #[byte_size(8)]
+    pub msg_control: AnyPtr,
+    #[offset(40)]
+    pub msg_controllen: usize,
+    #[offset(48)]
+    pub msg_flags: i32,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct cmsghdr {
+    #[offset(0)]
+    pub cmsg_len: usize,
+    #[offset(8)]
+    pub cmsg_level: i32,
+    #[offset(12)]
+    pub cmsg_type: i32,
+    #[offset(16)]
+    #[byte_size(0)]
+    #[array_len(0)]
+    pub __cmsg_data: Box<[u8]>,
+}
 pub fn check_buf_0(
     mut fd: i32,
     mut buf: Ptr<u8>,
@@ -21,20 +56,11 @@ pub fn check_buf_0(
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new(cap));
     assert!(
-        ({
-            let mut __tmp_1 = { buf.reinterpret_cast::<libcc2rs::Sockaddr>() };
-            let mut __tmp_2 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
-                Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &(__tmp_1), &(__tmp_2));
-                    0
-                }
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 0)
+        (libcc2rs::c_getsockname(
+            (fd),
+            (buf.reinterpret_cast::<libcc2rs::Sockaddr>()),
+            (len.as_pointer())
+        ) == 0)
     );
     let mut copied: u32 = (if (cap < actual) { cap } else { actual } as u32);
     assert!((((buf).to_any()).memcmp(&(full), (copied as usize)) == 0));
@@ -49,56 +75,21 @@ pub fn check_buf_0(
     }
 }
 pub fn check_name_1(mut family: i32) {
-    let mut fd: i32 = {
-        let __family = match (family) {
-            ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
-            ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
-            ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
-            __d => panic!("socket: unsupported domain {__d}"),
-        };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_DGRAM));
-        let __ty = match (libc::SOCK_DGRAM) & !nix::sys::socket::SockFlag::all().bits() {
-            ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
-            ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
-            __t => panic!("socket: unsupported type {__t}"),
-        };
-        let __proto = match (0) {
-            0 => None,
-            ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
-            ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
-            __p => panic!("socket: unsupported protocol {__p}"),
-        };
-        match nix::sys::socket::socket(__family, __ty, __flags, __proto) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_socket((family), (libc::SOCK_DGRAM), (0));
     assert!((fd >= 0));
     let full: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
-        let mut __tmp_3 = { (full.as_pointer()).to_any() };
-        (__tmp_3).memset((165) as u8, (128usize));
-        ((__tmp_3).clone())
+        let mut __tmp_1 = { (full.as_pointer()).to_any() };
+        (__tmp_1).memset((165) as u8, (128usize));
+        ((__tmp_1).clone())
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
     assert!(
-        ({
-            let mut __tmp_4 = { (full.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
-            let mut __tmp_5 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
-                Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &(__tmp_4), &(__tmp_5));
-                    0
-                }
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 0)
+        (libcc2rs::c_getsockname(
+            (fd),
+            ((full.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
+            (len.as_pointer())
+        ) == 0)
     );
     assert!((({ (*full.borrow()).ss_family } as i32) == family));
     let mut actual: libc::socklen_t = (if (family == libc::AF_INET) {
@@ -167,4 +158,5 @@ fn main_0() -> i32 {
     ({ check_name_1(libc::AF_INET6) });
     return 0;
 }
+libcc2rs::foreign_struct!(cmsghdr);
 pub fn __cpp2rust_init_globals() {}

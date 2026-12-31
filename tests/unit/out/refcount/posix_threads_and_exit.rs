@@ -6,6 +6,32 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn before_0() {
     printf!(b"before\n");
     libcc2rs::c_fflush((libcc2rs::c_stdout()));
@@ -159,7 +185,7 @@ fn main_0() -> i32 {
         (FnPtr::<fn()>::new(child_3)),
     );
     libcc2rs::c_fflush((libcc2rs::c_stdout()));
-    let mut p: i32 = ({ fork_foreign() });
+    let mut p: i32 = libcc2rs::c_fork();
     let status: Value<i32> = Rc::new(RefCell::new(0_i32));
     libcc2rs::c_waitpid((p), (status.as_pointer()), (0));
     printf!(b"%d\n", (((*status.borrow()) & 65280) >> 8));
@@ -168,5 +194,6 @@ fn main_0() -> i32 {
     libcc2rs::c_quick_exit((0));
     0
 }
-::libcc2rs::foreign_function!(fork_foreign = fork() -> i32 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {}

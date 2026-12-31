@@ -30,3 +30,29 @@ fn f5(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64) -> isize {
 fn f6(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64) -> isize {
     libcc2rs::c_pwritev(a0, a1, a2, a3)
 }
+
+fn f7(
+    a0: i32,
+    a1: AnyPtr,
+    a2: u32,
+    a3: Ptr<Iovec>,
+    a4: usize,
+    a5: AnyPtr,
+    a6: usize,
+    a7: i32,
+) -> isize {
+    libcc2rs::c_sendmsg(a0, (a1, a2), (a3, a4), (a5, a6), a7)
+}
+
+fn f8(
+    a0: i32,
+    a1: AnyPtr,
+    a2: Ptr<u32>,
+    a3: Ptr<Iovec>,
+    a4: usize,
+    a5: AnyPtr,
+    a6: Ptr<usize>,
+    a7: Ptr<i32>,
+) -> isize {
+    libcc2rs::c_recvmsg(a0, (a1, a2), (a3, a4), (a5, a6), a7)
+}

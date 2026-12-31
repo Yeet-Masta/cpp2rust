@@ -6,56 +6,51 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(56)]
+pub struct msghdr {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub msg_name: AnyPtr,
+    #[offset(8)]
+    pub msg_namelen: libc::socklen_t,
+    #[offset(16)]
+    #[byte_size(8)]
+    pub msg_iov: Ptr<libcc2rs::Iovec>,
+    #[offset(24)]
+    pub msg_iovlen: usize,
+    #[offset(32)]
+    #[byte_size(8)]
+    pub msg_control: AnyPtr,
+    #[offset(40)]
+    pub msg_controllen: usize,
+    #[offset(48)]
+    pub msg_flags: i32,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct cmsghdr {
+    #[offset(0)]
+    pub cmsg_len: usize,
+    #[offset(8)]
+    pub cmsg_level: i32,
+    #[offset(12)]
+    pub cmsg_type: i32,
+    #[offset(16)]
+    #[byte_size(0)]
+    #[array_len(0)]
+    pub __cmsg_data: Box<[u8]>,
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: i32 = {
-        let __family = match (libc::AF_INET) {
-            ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
-            ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
-            ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
-            __d => panic!("socket: unsupported domain {__d}"),
-        };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_STREAM));
-        let __ty = match (libc::SOCK_STREAM) & !nix::sys::socket::SockFlag::all().bits() {
-            ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
-            ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
-            __t => panic!("socket: unsupported type {__t}"),
-        };
-        let __proto = match (0) {
-            0 => None,
-            ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
-            ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
-            __p => panic!("socket: unsupported protocol {__p}"),
-        };
-        match nix::sys::socket::socket(__family, __ty, __flags, __proto) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut s: i32 = libcc2rs::c_socket((libc::AF_INET), (libc::SOCK_STREAM), (0));
     assert!((s >= 0));
-    assert!(
-        (match nix::sys::socket::Backlog::new((5)) {
-            Ok(__b) =>
-                match FdRegistry::with_fd((s), |__fd| nix::sys::socket::listen(&__fd, __b)) {
-                    Ok(()) => 0,
-                    Err(__e) => {
-                        libcc2rs::cpp2rust_errno().write(__e as i32);
-                        -1
-                    }
-                },
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        } == 0)
-    );
+    assert!((libcc2rs::c_listen((s), (5)) == 0));
     assert!((FdRegistry::close((s)) == 0));
     return 0;
 }
+libcc2rs::foreign_struct!(cmsghdr);
 pub fn __cpp2rust_init_globals() {}

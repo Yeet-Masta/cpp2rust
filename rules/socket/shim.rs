@@ -1,11 +1,12 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, CChar, In6Addr, InAddr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 use crate::{
-    CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
-    TriviallyDefaultConstructible,
+    AnyPtr, CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
+    TriviallyDefaultConstructible, read_blocking, with_foreign_errno, without_foreign_turn,
+    write_blocking,
 };
+use crate::{ByteRepr, In6Addr, InAddr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 
 // The fields are at the offsets of the byte representation below.
 #[derive(
@@ -245,179 +246,232 @@ impl ByteRepr for ::libc::sockaddr_in6 {}
 impl ByteRepr for ::libc::sockaddr_un {}
 impl ByteRepr for ::libc::sockaddr_storage {}
 
-impl Sockaddr {
-    pub fn decode(
-        addr: &Ptr<Sockaddr>,
-        _len: u32,
-    ) -> Option<Box<dyn nix::sys::socket::SockaddrLike>> {
-        let family = addr.reinterpret_cast::<u16>().read();
-        if family == ::libc::AF_INET as u16 {
-            let m = addr.reinterpret_cast::<SockaddrIn>().read();
-            Some(Box::new(nix::sys::socket::SockaddrIn::from(m.to_libc())))
-        } else if family == ::libc::AF_INET6 as u16 {
-            let m = addr.reinterpret_cast::<SockaddrIn6>().read();
-            Some(Box::new(nix::sys::socket::SockaddrIn6::from(m.to_libc())))
-        } else if family == ::libc::AF_UNIX as u16 {
-            let m = addr.reinterpret_cast::<SockaddrUn>().read();
-            let path = &m.sun_path;
-            let end = path.iter().position(|&c| c == 0).unwrap_or(path.len());
-            CChar::with_u8_slice(&path[..end], nix::sys::socket::UnixAddr::new)
-                .ok()
-                .map(|u| Box::new(u) as Box<dyn nix::sys::socket::SockaddrLike>)
+// The bytes of an address for the system. Only macOS has them in another order.
+fn swap_family(bytes: &mut [u8], to_system: bool) {
+    if cfg!(target_os = "macos") && bytes.len() >= 2 {
+        let size = bytes.len() as u8;
+        if to_system {
+            bytes[1] = bytes[0];
+            bytes[0] = size;
         } else {
-            None
+            bytes[0] = bytes[1];
+            bytes[1] = 0;
         }
-    }
-
-    pub fn encode(ss: &nix::sys::socket::SockaddrStorage, out: &Ptr<Sockaddr>, out_len: &Ptr<u32>) {
-        use nix::sys::socket::{AddressFamily, SockaddrLike};
-        let write = |bytes: &[u8]| {
-            let len = (out_len.read() as usize).min(bytes.len());
-            if len != 0 {
-                out.reinterpret_cast::<u8>()
-                    .with_slice_mut(len, |buf| buf.copy_from_slice(&bytes[..len]));
-            }
-        };
-        let len = match ss.family() {
-            Some(AddressFamily::Inet) => {
-                let l = ::libc::sockaddr_in::from(*ss.as_sockaddr_in().unwrap());
-                let mut bytes = [0; ::std::mem::size_of::<::libc::sockaddr_in>()];
-                SockaddrIn::from_libc(&l).to_bytes(&mut bytes);
-                write(&bytes);
-                ::std::mem::size_of_val(&l) as u32
-            }
-            Some(AddressFamily::Inet6) => {
-                let l = ::libc::sockaddr_in6::from(*ss.as_sockaddr_in6().unwrap());
-                let mut bytes = [0; ::std::mem::size_of::<::libc::sockaddr_in6>()];
-                SockaddrIn6::from_libc(&l).to_bytes(&mut bytes);
-                write(&bytes);
-                ::std::mem::size_of_val(&l) as u32
-            }
-            Some(AddressFamily::Unix) => {
-                if let Some(addr) = ss.as_unix_addr() {
-                    let l: &::libc::sockaddr_un = addr.as_ref();
-                    let len = out_len.read().min(ss.len()) as usize;
-                    if len != 0 {
-                        let bytes = (::libc::AF_UNIX as u16)
-                            .to_ne_bytes()
-                            .into_iter()
-                            .chain(l.sun_path.iter().map(|&b| b as u8));
-                        out.reinterpret_cast::<u8>().with_slice_mut(len, |buf| {
-                            for (dst, src) in buf.iter_mut().zip(bytes) {
-                                *dst = src;
-                            }
-                        });
-                    }
-                }
-                ss.len()
-            }
-            _ => panic!("unsupported socket address family"),
-        };
-        out_len.write(len);
     }
 }
 
-pub fn c_setsockopt(fd: i32, level: i32, optname: i32, optval: crate::AnyPtr) -> i32 {
-    let res = match (level, optname) {
-        (::libc::IPPROTO_TCP, ::libc::TCP_NODELAY) => {
-            let v = optval.reinterpret_cast::<i32>().read() != 0;
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::TcpNoDelay, &v)
-            })
-        }
-        (::libc::SOL_SOCKET, ::libc::SO_KEEPALIVE) => {
-            let v = optval.reinterpret_cast::<i32>().read() != 0;
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::KeepAlive, &v)
-            })
-        }
-        (::libc::IPPROTO_TCP, ::libc::TCP_KEEPINTVL) => {
-            let v = optval.reinterpret_cast::<u32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(
-                    &borrowed,
-                    nix::sys::socket::sockopt::TcpKeepInterval,
-                    &v,
-                )
-            })
-        }
-        (::libc::IPPROTO_TCP, ::libc::TCP_KEEPCNT) => {
-            let v = optval.reinterpret_cast::<u32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::TcpKeepCount, &v)
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::IPPROTO_IP, ::libc::IP_TOS) => {
-            let v = optval.reinterpret_cast::<i32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::Ipv4Tos, &v)
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::IPPROTO_IPV6, ::libc::IPV6_TCLASS) => {
-            let v = optval.reinterpret_cast::<i32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::Ipv6TClass, &v)
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::IPPROTO_TCP, ::libc::TCP_KEEPIDLE) => {
-            let v = optval.reinterpret_cast::<u32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::TcpKeepIdle, &v)
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::SOL_SOCKET, ::libc::SO_BINDTODEVICE) => {
-            let v = optval
-                .reinterpret_cast::<u8>()
-                .with_c_os_str(::std::ffi::OsStr::to_os_string);
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::BindToDevice, &v)
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::IPPROTO_IP, ::libc::IP_BIND_ADDRESS_NO_PORT) => {
-            let v = optval.reinterpret_cast::<i32>().read() != 0;
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(
-                    &borrowed,
-                    nix::sys::socket::sockopt::IpBindAddressNoPort,
-                    &v,
-                )
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::IPPROTO_TCP, ::libc::TCP_FASTOPEN_CONNECT) => {
-            let v = optval.reinterpret_cast::<i32>().read() != 0;
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(
-                    &borrowed,
-                    nix::sys::socket::sockopt::TcpFastOpenConnect,
-                    &v,
-                )
-            })
-        }
-        #[cfg(target_os = "linux")]
-        (::libc::SOL_SOCKET, ::libc::SO_PRIORITY) => {
-            let v = optval.reinterpret_cast::<i32>().read();
-            crate::FdRegistry::with_fd(fd, |borrowed| {
-                nix::sys::socket::setsockopt(&borrowed, nix::sys::socket::sockopt::Priority, &v)
-            })
-        }
-        (l, o) => panic!(
-            "setsockopt: unsupported option (level={}, optname={})",
-            l, o
-        ),
-    };
-    match res {
-        Ok(()) => 0,
-        Err(e) => {
-            crate::cpp2rust_errno().write(e as i32);
-            -1
+fn address_bytes(address: &Ptr<Sockaddr>, size: u32) -> Vec<u8> {
+    if address.is_null() || size == 0 {
+        return Vec::new();
+    }
+    let bytes = address.reinterpret_cast::<u8>();
+    let mut bytes = bytes.with_slice(size as usize, <[u8]>::to_vec);
+    swap_family(&mut bytes, true);
+    bytes
+}
+
+/// Calls a function with an address, which may be null.
+pub(crate) fn with_address(
+    address: Ptr<Sockaddr>,
+    size: u32,
+    call: impl FnOnce(*const libc::sockaddr, u32) -> i32,
+) -> i32 {
+    let bytes = address_bytes(&address, size);
+    without_foreign_turn(|| call(pointer_to(&bytes), size))
+}
+
+fn pointer_to(bytes: &[u8]) -> *const libc::sockaddr {
+    if bytes.is_empty() {
+        std::ptr::null()
+    } else {
+        bytes.as_ptr().cast()
+    }
+}
+
+// The buffer for an address that a function returns, unless it is null.
+struct AddressBuffer {
+    bytes: Vec<u8>,
+    size: u32,
+}
+
+impl AddressBuffer {
+    fn new(address: &Ptr<Sockaddr>, size: &Ptr<u32>) -> Self {
+        let size = if address.is_null() { 0 } else { size.read() };
+        AddressBuffer {
+            bytes: vec![0; size as usize],
+            size,
         }
     }
+
+    fn pointers(&mut self, address: &Ptr<Sockaddr>) -> (*mut libc::sockaddr, *mut u32) {
+        if address.is_null() {
+            (std::ptr::null_mut(), std::ptr::null_mut())
+        } else {
+            (self.bytes.as_mut_ptr().cast(), &mut self.size)
+        }
+    }
+
+    fn write_to(mut self, address: Ptr<Sockaddr>, size: Ptr<u32>) {
+        if address.is_null() {
+            return;
+        }
+        let count = self.bytes.len().min(self.size as usize);
+        let bytes = &mut self.bytes[..count];
+        swap_family(bytes, false);
+        if count > 0 {
+            let address = address.reinterpret_cast::<u8>();
+            address.with_slice_mut(count, |to| to.copy_from_slice(bytes));
+        }
+        size.write(self.size);
+    }
+}
+
+/// Calls a function that returns an address.
+pub(crate) fn with_new_address(
+    address: Ptr<Sockaddr>,
+    size: Ptr<u32>,
+    call: impl FnOnce(*mut libc::sockaddr, *mut u32) -> i32,
+) -> i32 {
+    let mut buffer = AddressBuffer::new(&address, &size);
+    let (to, to_size) = buffer.pointers(&address);
+    let result = without_foreign_turn(|| call(to, to_size));
+    if result >= 0 {
+        buffer.write_to(address, size);
+    }
+    result
+}
+
+pub fn c_socket(domain: i32, kind: i32, protocol: i32) -> i32 {
+    with_foreign_errno(|| unsafe { libc::socket(domain, kind, protocol) })
+}
+
+pub fn c_listen(fd: i32, backlog: i32) -> i32 {
+    with_foreign_errno(|| unsafe { libc::listen(fd, backlog) })
+}
+
+pub fn c_socketpair(domain: i32, kind: i32, protocol: i32, fds: Ptr<i32>) -> i32 {
+    let mut pair = [0; 2];
+    let result = with_foreign_errno(|| unsafe {
+        libc::socketpair(domain, kind, protocol, pair.as_mut_ptr())
+    });
+    if result == 0 {
+        fds.write(pair[0]);
+        fds.offset(1).write(pair[1]);
+    }
+    result
+}
+
+pub fn c_connect(fd: i32, address: Ptr<Sockaddr>, size: u32) -> i32 {
+    with_address(address, size, |address, size| unsafe {
+        libc::connect(fd, address, size)
+    })
+}
+
+pub fn c_bind(fd: i32, address: Ptr<Sockaddr>, size: u32) -> i32 {
+    with_address(address, size, |address, size| unsafe {
+        libc::bind(fd, address, size)
+    })
+}
+
+pub fn c_getsockname(fd: i32, address: Ptr<Sockaddr>, size: Ptr<u32>) -> i32 {
+    with_new_address(address, size, |address, size| unsafe {
+        libc::getsockname(fd, address, size)
+    })
+}
+
+pub fn c_getpeername(fd: i32, address: Ptr<Sockaddr>, size: Ptr<u32>) -> i32 {
+    with_new_address(address, size, |address, size| unsafe {
+        libc::getpeername(fd, address, size)
+    })
+}
+
+pub fn c_accept(fd: i32, address: Ptr<Sockaddr>, size: Ptr<u32>) -> i32 {
+    with_new_address(address, size, |address, size| unsafe {
+        libc::accept(fd, address, size)
+    })
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_accept4(fd: i32, address: Ptr<Sockaddr>, size: Ptr<u32>, flags: i32) -> i32 {
+    with_new_address(address, size, |address, size| unsafe {
+        libc::accept4(fd, address, size, flags)
+    })
+}
+
+pub fn c_recv(fd: i32, to: AnyPtr, size: usize, flags: i32) -> isize {
+    read_blocking(to.reinterpret_cast(), size, |to, size| unsafe {
+        libc::recv(fd, to, size, flags)
+    })
+}
+
+pub fn c_send(fd: i32, from: AnyPtr, size: usize, flags: i32) -> isize {
+    write_blocking(from.reinterpret_cast(), size, |from, size| unsafe {
+        libc::send(fd, from, size, flags)
+    })
+}
+
+pub fn c_recvfrom(
+    fd: i32,
+    to: AnyPtr,
+    size: usize,
+    flags: i32,
+    address: Ptr<Sockaddr>,
+    address_size: Ptr<u32>,
+) -> isize {
+    let mut buffer = AddressBuffer::new(&address, &address_size);
+    let (from, from_size) = buffer.pointers(&address);
+    let result = read_blocking(to.reinterpret_cast(), size, |to, size| unsafe {
+        libc::recvfrom(fd, to, size, flags, from, from_size)
+    });
+    if result >= 0 {
+        buffer.write_to(address, address_size);
+    }
+    result
+}
+
+pub fn c_sendto(
+    fd: i32,
+    from: AnyPtr,
+    size: usize,
+    flags: i32,
+    address: Ptr<Sockaddr>,
+    address_size: u32,
+) -> isize {
+    let bytes = address_bytes(&address, address_size);
+    write_blocking(from.reinterpret_cast(), size, |from, size| unsafe {
+        libc::sendto(fd, from, size, flags, pointer_to(&bytes), address_size)
+    })
+}
+
+pub fn c_setsockopt(fd: i32, level: i32, name: i32, value: AnyPtr, size: u32) -> i32 {
+    let mut bytes = Vec::new();
+    if !value.is_null() && size > 0 {
+        let value = value.reinterpret_cast::<u8>();
+        bytes = value.with_slice(size as usize, <[u8]>::to_vec);
+    }
+    let pointer = if bytes.is_empty() {
+        std::ptr::null()
+    } else {
+        bytes.as_ptr().cast()
+    };
+    with_foreign_errno(|| unsafe { libc::setsockopt(fd, level, name, pointer, size) })
+}
+
+pub fn c_getsockopt(fd: i32, level: i32, name: i32, value: AnyPtr, size: Ptr<u32>) -> i32 {
+    let mut found = size.read();
+    let mut bytes = vec![0_u8; found as usize];
+    let result = with_foreign_errno(|| unsafe {
+        libc::getsockopt(fd, level, name, bytes.as_mut_ptr().cast(), &mut found)
+    });
+    if result == 0 {
+        let count = bytes.len().min(found as usize);
+        if count > 0 {
+            let value = value.reinterpret_cast::<u8>();
+            value.with_slice_mut(count, |to| to.copy_from_slice(&bytes[..count]));
+        }
+        size.write(found);
+    }
+    result
 }
 
 crate::constructor::impl_trivial_copy_move!(

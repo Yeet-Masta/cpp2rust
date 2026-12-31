@@ -12,6 +12,24 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ {
     __empty: u8,
 }
@@ -59,7 +77,7 @@ impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std
 impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut CxxVector<u8>  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
 } ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 } }
-pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::new(|| unsafe {
+pub static mut g_0: libcc2rs::LazyStatic<CxxVector<u8>> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: CxxVector<u8> = {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
@@ -67,15 +85,15 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut g_0),
-            ))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                &raw mut g_0,
+            )))
         });
         __static
     }
 });
 pub unsafe fn get_1() -> LvalueRef<CxxVector<u8>> {
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0)));
+    return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut g_0)));
 }
 pub fn main() {
     unsafe {
@@ -94,5 +112,5 @@ __p } ));
 }
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const g_0);
+    libcc2rs::LazyStatic::get(&raw mut g_0);
 }

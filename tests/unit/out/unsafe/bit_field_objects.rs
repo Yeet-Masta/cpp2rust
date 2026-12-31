@@ -12,6 +12,24 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Agg_ {
     __empty: u8,
 }
@@ -283,10 +301,10 @@ impl Cmp {
             && (((*this).__bits0.bits::<i32>(2, 6)) == ((*_a0).__bits0.bits::<i32>(2, 6)));
     }
 }
-pub static mut side_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut side_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn pick_2(i: LvalueRef<Item>) -> LvalueRef<Item> {
     let i = (i.as_ptr() as *mut Item);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_1)).prefix_inc();
+    (*libcc2rs::LazyStatic::get(&raw mut side_1)).prefix_inc();
     return LvalueRef::bind(i);
 }
 pub fn main() {
@@ -346,7 +364,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     match (
-        { ((*std::cell::LazyCell::force_mut(&mut *&raw mut side_1)) > (5)) },
+        { ((*libcc2rs::LazyStatic::get(&raw mut side_1)) > (5)) },
         &mut ((*((pick_2(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
         (__tmp_5, __tmp_6) => {
@@ -357,7 +375,7 @@ unsafe fn main_0() -> i32 {
         c"%u %d %d\n".as_ptr() as *const libc::c_char,
         (i.__bits0.bits::<u32>(0, 10) as i32),
         (i.__bits0.bits::<bool>(10, 1) as i32),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut side_1)),
+        (*libcc2rs::LazyStatic::get(&raw mut side_1)),
     );
     let mut a: Agg = Agg {
         s: std::slice::from_raw_parts(
@@ -644,14 +662,14 @@ unsafe fn main_0() -> i32 {
         (a.__bits0.bits::<u32>(0, 3) as i32),
         (a.__bits0.bits::<u32>(3, 13) as i32),
     );
-    std::cell::LazyCell::force(&*&raw const sw_4);
+    libcc2rs::LazyStatic::get(&raw mut sw_4);
     match (
         {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut k_5))
+            ((*libcc2rs::LazyStatic::get(&raw mut k_5))
                 .__bits0
                 .bits::<i32>(2, 6) as u64)
         },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut sw_4)).__bits0),
+        &mut ((*libcc2rs::LazyStatic::get(&raw mut sw_4)).__bits0),
     ) {
         (__tmp_36, __tmp_37) => {
             (*__tmp_37).set_bits::<u64>(64, 33, __tmp_36);
@@ -659,15 +677,15 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut sw_4))
+        ((*libcc2rs::LazyStatic::get(&raw mut sw_4))
             .__bits0
             .bits::<u64>(64, 33) as i32),
     );
     0
 }
-static mut sw_4: std::cell::LazyCell<Wide> =
-    std::cell::LazyCell::new(|| unsafe { <Wide>::default() });
-static mut k_5: std::cell::LazyCell<Cmp> = std::cell::LazyCell::new(|| unsafe {
+static mut sw_4: libcc2rs::LazyStatic<Wide> =
+    libcc2rs::LazyStatic::new(|| unsafe { <Wide>::default() });
+static mut k_5: libcc2rs::LazyStatic<Cmp> = libcc2rs::LazyStatic::new(|| unsafe {
     Cmp {
         __bits0: [0u8; 1]
             .with_bits::<u32>(0, 2, 3_u32)
@@ -733,5 +751,5 @@ impl MoveAssignable for std_unique_ptr_Agg__std_default_delete_Agg__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const side_1);
+    libcc2rs::LazyStatic::get(&raw mut side_1);
 }

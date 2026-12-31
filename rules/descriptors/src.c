@@ -35,4 +35,10 @@ int f9(void) { return inotify_init(); }
 int f10(int a0) { return inotify_init1(a0); }
 
 int f11(const char *a0, unsigned a1) { return memfd_create(a0, a1); }
+
+#include <sys/signalfd.h>
+
+int f12(int a0, unsigned long a1, int a2) {
+  return __cpp2rust_signalfd(a0, a1, a2);
+}
 #endif

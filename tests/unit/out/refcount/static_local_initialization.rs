@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(8)]
@@ -47,7 +79,7 @@ pub fn use_1() -> LvalueRef<T> {
     printf!(b"body ");
     return LvalueRef::bind(t_2.with(|v| v.as_pointer()));
 }
-thread_local!(
+libcc2rs::shared_static!(
     static t_2: Value<T> = {
         let __static: Value<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -76,7 +108,7 @@ pub fn unused_3() {
     });
     printf!(b"in ");
 }
-thread_local!(
+libcc2rs::shared_static!(
     static t_4: Value<T> = {
         let __static: Value<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -88,7 +120,7 @@ thread_local!(
     };
 );
 static t_4_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-thread_local!(
+libcc2rs::shared_static!(
     static x_5: Value<i32> = libcc2rs::take_static_value();
 );
 static x_5_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -120,7 +152,7 @@ pub fn order_6(mut b: bool) {
     }
     printf!(b"end ");
 }
-thread_local!(
+libcc2rs::shared_static!(
     static a_7: Value<T> = {
         let __static: Value<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -132,7 +164,7 @@ thread_local!(
     };
 );
 static a_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-thread_local!(
+libcc2rs::shared_static!(
     static c_8: Value<T> = {
         let __static: Value<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -177,7 +209,7 @@ pub fn chain_9(mut start: i32) -> i32 {
         }) as i32)
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static n_10: Value<Node> = <Value<Node> as ZeroInitialization>::zero_init();
 );
 static n_10_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -207,7 +239,7 @@ pub struct anon_12 {
     #[offset(8)]
     pub k: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static q_13: Value<anon_12> = <Value<anon_12> as ZeroInitialization>::zero_init();
 );
 static q_13_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -238,10 +270,10 @@ pub fn thr_14() {
     });
     printf!(b"%s ", { (*t_16.with(Value::clone).borrow()).n.clone() });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static n_15: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static t_16: Value<T> = {
         let __static: Value<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -271,7 +303,7 @@ pub fn loop_17() -> i32 {
     }
     return r;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_18: Value<i32> = libcc2rs::take_static_value();
 );
 static first_18_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -307,4 +339,6 @@ fn main_0() -> i32 {
     printf!(b"%d\n", ({ loop_17() }));
     0
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {}

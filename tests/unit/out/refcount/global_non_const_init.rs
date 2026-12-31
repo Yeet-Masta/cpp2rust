@@ -6,29 +6,61 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn next_0() -> i32 {
     return (*(*counter_1.with(Value::clone).borrow_mut()).prefix_inc());
 }
-thread_local!(
+libcc2rs::shared_static!(
     static counter_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn marker_2(mut tag: u8) -> u8 {
     return ((((tag as i32) << 3) | 2) as u8);
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ({ marker_2(1_u8) }),
         4_u8,
         (('B' as i8) as u8),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static single_4: Value<u8> = Rc::new(RefCell::new(({ marker_2(2_u8) })));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static from_call_5: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
 );
@@ -54,17 +86,17 @@ impl Default for Ctor {
         { Ctor { v: ({ next_0() }) } }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 7);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static str_9: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
@@ -79,7 +111,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 5);
@@ -92,7 +124,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Holder {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static member_10: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
 pub fn local_static_12() -> i32 {
@@ -100,10 +132,10 @@ pub fn local_static_12() -> i32 {
     let _ = local_ctor_14.with(|_| ());
     return (once_13.with(|rc| *rc.borrow()) + { local_ctor_14.with(|rc| *rc.borrow()).v });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static once_13: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 3);
@@ -133,7 +165,7 @@ impl Default for Singleton {
         { Singleton { hits: 0 } }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::default()));
 );
 pub fn main() {
@@ -186,6 +218,8 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = signature_3.with(|_| ());
     let _ = single_4.with(|_| ());

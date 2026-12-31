@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         (((b.decay()).to_c_string_iterator().count()) as i32)
     );
     match (Ptr::<i8>::from_string_literal(b"xyzxyzxyzxyz"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
         (Ptr::<i8>::from_string_literal(b"a+")),
     );
     match (Ptr::<i8>::from_string_literal(b"de"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (b.decay()).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -114,7 +114,7 @@ fn main_0() -> i32 {
         (Ptr::<i8>::from_string_literal(b"w+")),
     );
     match (Ptr::<i8>::from_string_literal(b"hello"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -128,21 +128,20 @@ fn main_0() -> i32 {
             let __max = ((16) - 1) as usize;
             let mut __dst = (__tmp_1).clone();
             let mut __count: usize = 0;
-            let __failed = (f).with_mut(|__f| {
-                let __prev_err = __f.err;
-                __f.err = false;
-                while __count < __max {
-                    let __c = __f.getc();
-                    if __c < 0 {
-                        break;
-                    }
-                    __dst.write(__c as i8);
-                    __dst += 1;
-                    __count += 1;
-                    if __c as u8 == b'\n' {
-                        break;
-                    }
+            let __prev_err = (f).with_mut(|__f| ::std::mem::take(&mut __f.err));
+            while __count < __max {
+                let __c = (f).getc();
+                if __c < 0 {
+                    break;
                 }
+                __dst.write(__c as i8);
+                __dst += 1;
+                __count += 1;
+                if __c as u8 == b'\n' {
+                    break;
+                }
+            }
+            let __failed = (f).with_mut(|__f| {
                 let __read_err = __f.err;
                 __f.err |= __prev_err;
                 __read_err
@@ -168,7 +167,7 @@ fn main_0() -> i32 {
     libcc2rs::c_fflush(((f).clone()));
     printf!(b"%s %zu\n", (*p.borrow()).clone(), (*n.borrow()));
     match (Ptr::<i8>::from_string_literal(b"more"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,

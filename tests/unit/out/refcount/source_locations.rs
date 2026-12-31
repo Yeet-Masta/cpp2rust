@@ -73,6 +73,38 @@ impl std_source_location {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
@@ -107,7 +139,7 @@ impl Entry_ {
         std_source_location::constructor_1(field_ptr!(this, where_));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static entries_0: Value<CxxVector<Entry_>> = {
         let __static: Value<CxxVector<Entry_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<Entry_>> =
@@ -370,7 +402,7 @@ pub fn fails_6() {
         [("5Error", |__p| Box::new(__p))],
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_7: Value<std_source_location> = {
         temporary!(__tmp_6: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Rc::new(RefCell::new(
@@ -588,6 +620,8 @@ impl Constructor<(RvalueRef<Self>,)> for Entry_ {
         Entry_::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = entries_0.with(|_| ());
     let _ = global_7.with(|_| ());

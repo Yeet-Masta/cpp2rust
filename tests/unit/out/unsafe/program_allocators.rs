@@ -235,6 +235,24 @@ pub struct __pthread_mutex_s {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_type_info {
     name_: *const libc::c_char,
@@ -1952,7 +1970,7 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_4 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_5));
+        let mut node: *mut Node_4 = (*libcc2rs::LazyStatic::get(&raw mut first_5));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -1966,15 +1984,15 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_5)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_5)) = {
         let __p: *mut Node_4 = Box::leak(Box::new(<Node_4>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_5)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_5)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_5))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_5))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1985,8 +2003,8 @@ pub struct Node_4 {
     pub info: std_type_info,
     pub next: *mut Node_4,
 }
-static mut first_5: std::cell::LazyCell<*mut Node_4> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_5: libcc2rs::LazyStatic<*mut Node_4> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__
 {

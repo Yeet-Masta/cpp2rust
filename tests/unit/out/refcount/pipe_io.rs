@@ -30,17 +30,11 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"ab")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((2_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        } == 2_isize)
+        (libcc2rs::c_write(
+            ({ (*fds.borrow())[(1) as usize] }),
+            ((Ptr::<i8>::from_string_literal(b"ab")).to_any()),
+            (2_usize)
+        ) == 2_isize)
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
@@ -49,22 +43,11 @@ fn main_0() -> i32 {
         ((__tmp_1).clone())
     };
     assert!(
-        ({
-            let mut __tmp_2 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
-                (__tmp_2)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((::std::mem::size_of::<[i8; 4]>()), |__buf| {
-                        nix::unistd::read(__fd, __buf)
-                    })
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 2_isize)
+        (libcc2rs::c_read(
+            ({ (*fds.borrow())[(0) as usize] }),
+            ((buf.decay()).to_any()),
+            (::std::mem::size_of::<[i8; 4]>())
+        ) == 2_isize)
     );
     assert!(
         ({
@@ -84,22 +67,11 @@ fn main_0() -> i32 {
     );
     assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
     assert!(
-        ({
-            let mut __tmp_3 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
-                (__tmp_3)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((::std::mem::size_of::<[i8; 4]>()), |__buf| {
-                        nix::unistd::read(__fd, __buf)
-                    })
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 0_isize)
+        (libcc2rs::c_read(
+            ({ (*fds.borrow())[(0) as usize] }),
+            ((buf.decay()).to_any()),
+            (::std::mem::size_of::<[i8; 4]>())
+        ) == 0_isize)
     );
     assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
     return 0;

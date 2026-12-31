@@ -207,10 +207,9 @@ pub fn c_system(command: Ptr<i8>) -> i32 {
     if command.is_null() {
         return 1;
     }
-    let status = command.with_c_os_str(|command| {
-        let mut shell = std::process::Command::new("/bin/sh");
-        shell.arg("-c").arg(command).status()
-    });
+    let mut shell = std::process::Command::new("/bin/sh");
+    command.with_c_os_str(|command| shell.arg("-c").arg(command));
+    let status = crate::without_turn(|| shell.status());
     match status {
         Ok(status) => status.into_raw(),
         Err(error) => {

@@ -103,7 +103,8 @@ thread_local!(
                 .collect::<Box<[FnPtr<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>]>>(),
         ));
 );
-pub fn __cpp2rust_handle_info_2(
+pub fn __cpp2rust_set_info_2(
+    mut info: Ptr<siginfo_t_struct>,
     mut sig: i32,
     mut code: i32,
     mut error: i32,
@@ -114,20 +115,57 @@ pub fn __cpp2rust_handle_info_2(
     mut fd: i32,
     mut value: u64,
 ) {
-    let info: Value<siginfo_t_struct> = Rc::new(RefCell::new(<siginfo_t_struct>::default()));
-    (*info.borrow_mut()).si_signo = sig;
-    (*info.borrow_mut()).si_code = code;
-    (*info.borrow_mut()).si_errno = error;
-    (*info.borrow_mut()).si_pid = pid;
-    (*info.borrow_mut()).si_uid = (uid as ::libc::uid_t);
-    (*info.borrow_mut()).si_status = status;
-    (*info.borrow_mut()).si_band = band;
-    (*info.borrow_mut()).si_fd = fd;
-    if (code < 0) {
-        sigval::sival_int(field_ptr!(info.as_pointer(), si_value)).write((value as i32));
+    info.write(<siginfo_t_struct>::default());
+    field!(info, si_signo).write(sig);
+    field!(info, si_code).write(code);
+    field!(info, si_errno).write(error);
+    if ((code > 0) && (sig == 29)) {
+        field!(info, si_band).write(band);
+        field!(info, si_fd).write(fd);
+    } else if ((code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)))
+    {
+        field!(info, si_addr).write(<AnyPtr>::from_int((value) as usize));
     } else {
-        (*info.borrow_mut()).si_addr = <AnyPtr>::from_int((value) as usize);
+        field!(info, si_pid).write(pid);
+        field!(info, si_uid).write((uid as ::libc::uid_t));
+        if (code < 0) {
+            if ((value >> 32) != 0) {
+                sigval::sival_ptr(field_ptr!(info, si_value))
+                    .write(<AnyPtr>::from_int((value) as usize));
+            } else {
+                sigval::sival_int(field_ptr!(info, si_value)).write((value as i32));
+            }
+        } else {
+            field!(info, si_status).write(status);
+        }
     }
+}
+pub fn __cpp2rust_handle_info_3(
+    mut sig: i32,
+    mut code: i32,
+    mut error: i32,
+    mut pid: i32,
+    mut uid: u32,
+    mut status: i32,
+    mut band: i64,
+    mut fd: i32,
+    mut value: u64,
+) {
+    let info: Value<siginfo_t_struct> = <Value<siginfo_t_struct>>::default();
+    ({
+        __cpp2rust_set_info_2(
+            (info.as_pointer()),
+            sig,
+            code,
+            error,
+            pid,
+            uid,
+            status,
+            band,
+            fd,
+            value,
+        )
+    });
     ({
         ({
             let __idx0 = (sig) as usize;
@@ -136,7 +174,7 @@ pub fn __cpp2rust_handle_info_2(
         .call(sig, (info.as_pointer()), AnyPtr::default())
     });
 }
-pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
+pub fn sigemptyset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ({ (i as usize) } < {
@@ -151,7 +189,7 @@ pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
     }
     return 0;
 }
-pub fn sigfillset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
+pub fn sigfillset_5(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ({ (i as usize) } < {
@@ -167,7 +205,7 @@ pub fn sigfillset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
     array_elem!(set, __val, 0).write(!(3_u64 << 31));
     return 0;
 }
-pub fn sigaddset_5(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
+pub fn sigaddset_6(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
     if ((sig < 1) || (sig > 64) || (sig == 32) || (sig == 33)) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
@@ -177,14 +215,14 @@ pub fn sigaddset_5(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
     };
     return 0;
 }
-pub fn sigismember_6(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
+pub fn sigismember_7(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
     if ((sig < 1) || (sig > 64)) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
     return ((({ (array_elem!(set, __val, 0).read()) } >> { (sig - 1) }) & 1_u64) as i32);
 }
-pub fn pthread_sigmask_7(
+pub fn pthread_sigmask_8(
     mut how: i32,
     mut set: Ptr<__sigset_t_struct>,
     mut old: Ptr<__sigset_t_struct>,
@@ -203,40 +241,40 @@ pub fn pthread_sigmask_7(
         __mask
     };
     if ((!((*error.borrow()) != 0)) && (!(old).is_null())) {
-        ({ sigemptyset_3((old).clone()) });
+        ({ sigemptyset_4((old).clone()) });
         array_elem!(old, __val, 0).write(mask);
     }
     return (*error.borrow());
 }
-pub fn sigprocmask_8(
+pub fn sigprocmask_9(
     mut how: i32,
     mut set: Ptr<__sigset_t_struct>,
     mut old: Ptr<__sigset_t_struct>,
 ) -> i32 {
-    let mut error: i32 = ({ pthread_sigmask_7(how, (set).clone(), (old).clone()) });
+    let mut error: i32 = ({ pthread_sigmask_8(how, (set).clone(), (old).clone()) });
     if (error != 0) {
         libcc2rs::cpp2rust_errno().write(error);
         return -1_i32;
     }
     return 0;
 }
-pub fn sigpending_9(mut set: Ptr<__sigset_t_struct>) -> i32 {
-    ({ sigemptyset_3((set).clone()) });
+pub fn sigpending_10(mut set: Ptr<__sigset_t_struct>) -> i32 {
+    ({ sigemptyset_4((set).clone()) });
     let __rhs = libcc2rs::pending_signals();
     array_elem!(set, __val, 0).write(__rhs);
     return 0;
 }
-pub fn sigsuspend_10(mut set: Ptr<__sigset_t_struct>) -> i32 {
+pub fn sigsuspend_11(mut set: Ptr<__sigset_t_struct>) -> i32 {
     return libcc2rs::wait_until_signal(Some((array_elem!(set, __val, 0).read())));
 }
-pub fn sigwait_11(mut set: Ptr<__sigset_t_struct>, mut sig: Ptr<i32>) -> i32 {
+pub fn sigwait_12(mut set: Ptr<__sigset_t_struct>, mut sig: Ptr<i32>) -> i32 {
     return {
         let (__signal, __error) = libcc2rs::wait_for_signal((array_elem!(set, __val, 0).read()));
         (sig).write(__signal);
         __error
     };
 }
-pub fn sigaction_12(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
+pub fn sigaction_13(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
         act.with(|__s| __s.sa_flags)
     } else {
@@ -264,7 +302,7 @@ pub fn sigaction_12(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
         }
         libcc2rs::set_siginfo_handler(
             (FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(
-                __cpp2rust_handle_info_2,
+                __cpp2rust_handle_info_3,
             )),
         );
     } else if !(act).is_null() {
@@ -285,7 +323,7 @@ pub fn sigaction_12(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
     }
     if !(old).is_null() {
         field!(old, sa_flags).write({ (*flags.borrow()) });
-        ({ sigemptyset_3((field_ptr!(old, sa_mask))) });
+        ({ sigemptyset_4((field_ptr!(old, sa_mask))) });
         array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ (*mask.borrow()) });
         if (((*flags.borrow()) & 4) != 0) {
             anon_0::sa_sigaction(field_ptr!(old, __sigaction_handler)).write((previous).clone());
@@ -296,34 +334,34 @@ pub fn sigaction_12(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
     return 0;
 }
 thread_local!(
-    pub static n_13: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static n_14: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static code_14: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static code_15: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static ok_15: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static ok_16: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static value_16: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_17: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn h_17(mut s: i32) {
+pub fn h_18(mut s: i32) {
     {
         let __rhs = ::std::hint::black_box(s);
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_13.with(|rc| *rc.borrow_mut() += __rhs)
+        n_14.with(|rc| *rc.borrow_mut() += __rhs)
     };
 }
-pub fn info_18(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
+pub fn info_19(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
     {
         let __rhs = ::std::hint::black_box(s);
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_13.with(|rc| *rc.borrow_mut() = __rhs)
+        n_14.with(|rc| *rc.borrow_mut() = __rhs)
     };
     {
         let __rhs = ::std::hint::black_box(i.with(|__s| __s.si_code));
         let __access = ::libcc2rs::VolatileAccess::new();
-        code_14.with(|rc| *rc.borrow_mut() = __rhs)
+        code_15.with(|rc| *rc.borrow_mut() = __rhs)
     };
     {
         let __rhs = ::std::hint::black_box(
@@ -332,12 +370,12 @@ pub fn info_18(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
                 && ({ i.with(|__s| __s.si_signo) } == { s })) as i32),
         );
         let __access = ::libcc2rs::VolatileAccess::new();
-        ok_15.with(|rc| *rc.borrow_mut() = __rhs)
+        ok_16.with(|rc| *rc.borrow_mut() = __rhs)
     };
     {
         let __rhs = ::std::hint::black_box((sigval::sival_int(field_ptr!(i, si_value)).read()));
         let __access = ::libcc2rs::VolatileAccess::new();
-        value_16.with(|rc| *rc.borrow_mut() = __rhs)
+        value_17.with(|rc| *rc.borrow_mut() = __rhs)
     };
 }
 pub fn main() {
@@ -353,13 +391,13 @@ fn main_0() -> i32 {
         ((__tmp_0).clone())
     };
     anon_0::sa_handler(field_ptr!(sa.as_pointer(), __sigaction_handler))
-        .write(FnPtr::<fn(i32)>::new(h_17));
-    ({ sigemptyset_3((field_ptr!(sa.as_pointer(), sa_mask))) });
-    ({ sigaddset_5((field_ptr!(sa.as_pointer(), sa_mask)), 12) });
+        .write(FnPtr::<fn(i32)>::new(h_18));
+    ({ sigemptyset_4((field_ptr!(sa.as_pointer(), sa_mask))) });
+    ({ sigaddset_6((field_ptr!(sa.as_pointer(), sa_mask)), 12) });
     (*sa.borrow_mut()).sa_flags = 268435456;
     printf!(
         b"%d\n",
-        ({ sigaction_12(10, (sa.as_pointer()), (old.as_pointer()),) })
+        ({ sigaction_13(10, (sa.as_pointer()), (old.as_pointer()),) })
     );
     printf!(
         b"%d\n",
@@ -369,16 +407,16 @@ fn main_0() -> i32 {
     libcc2rs::raise_signal((10));
     printf!(
         b"%d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }) == 10) as i32)
+        ((::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }) == 10) as i32)
     );
-    ({ sigaction_12(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
+    ({ sigaction_13(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
     printf!(
         b"%d %d %d\n",
         (({ (anon_0::sa_handler(field_ptr!(old.as_pointer(), __sigaction_handler)).read()) } == {
-            FnPtr::<fn(i32)>::new(h_17)
+            FnPtr::<fn(i32)>::new(h_18)
         }) as i32),
-        ({ sigismember_6((field_ptr!(old.as_pointer(), sa_mask)), 12,) }),
-        ({ sigismember_6((field_ptr!(old.as_pointer(), sa_mask)), 2,) })
+        ({ sigismember_7((field_ptr!(old.as_pointer(), sa_mask)), 12,) }),
+        ({ sigismember_7((field_ptr!(old.as_pointer(), sa_mask)), 2,) })
     );
     let si: Value<sigaction> = Rc::new(RefCell::new(sigaction {
         __sigaction_handler: {
@@ -386,106 +424,106 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(<anon_0 as ZeroInitialization>::zero_init()));
             anon_0::sa_sigaction(__u.as_pointer()).write(FnPtr::<
                 fn(i32, Ptr<siginfo_t_struct>, AnyPtr),
-            >::new(info_18));
+            >::new(info_19));
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         },
         sa_mask: <__sigset_t_struct>::default(),
         sa_flags: 4,
         sa_restorer: FnPtr::<fn()>::null(),
     }));
-    ({ sigemptyset_3((field_ptr!(si.as_pointer(), sa_mask))) });
-    ({ sigaction_12(10, (si.as_pointer()), (old.as_pointer())) });
+    ({ sigemptyset_4((field_ptr!(si.as_pointer(), sa_mask))) });
+    ({ sigaction_13(10, (si.as_pointer()), (old.as_pointer())) });
     printf!(
         b"%d\n",
         (({ (anon_0::sa_handler(field_ptr!(old.as_pointer(), __sigaction_handler)).read()) } == {
-            FnPtr::<fn(i32)>::new(h_17)
+            FnPtr::<fn(i32)>::new(h_18)
         }) as i32)
     );
     libcc2rs::send_signal((::std::process::id() as i32), (10));
     printf!(
         b"%d %d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }) == 10) as i32),
-        ((::libcc2rs::VolatileAccess::new().get({ code_14.with(|rc| *rc.borrow()) }) == (0_i32))
+        ((::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }) == 10) as i32),
+        ((::libcc2rs::VolatileAccess::new().get({ code_15.with(|rc| *rc.borrow()) }) == (0_i32))
             as i32),
-        ::libcc2rs::VolatileAccess::new().get({ ok_15.with(|rc| *rc.borrow()) })
+        ::libcc2rs::VolatileAccess::new().get({ ok_16.with(|rc| *rc.borrow()) })
     );
-    ({ sigaction_12(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
+    ({ sigaction_13(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
     printf!(
         b"%d %d\n",
         (({ (anon_0::sa_sigaction(field_ptr!(old.as_pointer(), __sigaction_handler)).read()) } == {
-            FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::new(info_18)
+            FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::new(info_19)
         }) as i32),
         ((({ (*old.borrow()).sa_flags } & 4) != 0) as i32)
     );
     let set: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
     let prev: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
     let pend: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
-    ({ sigemptyset_3((set.as_pointer())) });
-    ({ sigaddset_5((set.as_pointer()), 12) });
-    libcc2rs::set_signal_handler((12), (FnPtr::<fn(i32)>::new(h_17)));
-    ({ sigprocmask_8(0, (set.as_pointer()), (prev.as_pointer())) });
+    ({ sigemptyset_4((set.as_pointer())) });
+    ({ sigaddset_6((set.as_pointer()), 12) });
+    libcc2rs::set_signal_handler((12), (FnPtr::<fn(i32)>::new(h_18)));
+    ({ sigprocmask_9(0, (set.as_pointer()), (prev.as_pointer())) });
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_13.with(|rc| *rc.borrow_mut() = 0)
+        n_14.with(|rc| *rc.borrow_mut() = 0)
     };
     libcc2rs::raise_signal((12));
-    ({ sigpending_9((pend.as_pointer())) });
+    ({ sigpending_10((pend.as_pointer())) });
     printf!(
         b"%d %d\n",
-        ::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }),
-        ({ sigismember_6((pend.as_pointer()), 12,) })
+        ::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }),
+        ({ sigismember_7((pend.as_pointer()), 12,) })
     );
-    ({ sigprocmask_8(2, (prev.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
+    ({ sigprocmask_9(2, (prev.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
     printf!(
         b"%d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }) == 12) as i32)
+        ((::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }) == 12) as i32)
     );
-    ({ sigprocmask_8(0, (set.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
+    ({ sigprocmask_9(0, (set.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
     libcc2rs::send_signal((::std::process::id() as i32), (12));
     let got: Value<i32> = Rc::new(RefCell::new(0));
-    ({ sigwait_11((set.as_pointer()), (got.as_pointer())) });
+    ({ sigwait_12((set.as_pointer()), (got.as_pointer())) });
     printf!(b"%d\n", (((*got.borrow()) == 12) as i32));
     libcc2rs::send_signal((::std::process::id() as i32), (12));
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_13.with(|rc| *rc.borrow_mut() = 0)
+        n_14.with(|rc| *rc.borrow_mut() = 0)
     };
     let none: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
-    ({ sigemptyset_3((none.as_pointer())) });
+    ({ sigemptyset_4((none.as_pointer())) });
     printf!(
         b"%d %d %d\n",
-        ({ sigsuspend_10((none.as_pointer()),) }),
+        ({ sigsuspend_11((none.as_pointer()),) }),
         (((libcc2rs::cpp2rust_errno().read()) == libc::EINTR) as i32),
-        ((::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }) == 12) as i32)
+        ((::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }) == 12) as i32)
     );
     (*sa.borrow_mut()).sa_flags = -2147483648_i32;
-    ({ sigaction_12(10, (sa.as_pointer()), Ptr::<sigaction>::null()) });
+    ({ sigaction_13(10, (sa.as_pointer()), Ptr::<sigaction>::null()) });
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_13.with(|rc| *rc.borrow_mut() = 0)
+        n_14.with(|rc| *rc.borrow_mut() = 0)
     };
     libcc2rs::raise_signal((10));
-    ({ sigaction_12(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
+    ({ sigaction_13(10, Ptr::<sigaction>::null(), (old.as_pointer())) });
     printf!(
         b"%d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ n_13.with(|rc| *rc.borrow()) }) == 10) as i32),
+        ((::libcc2rs::VolatileAccess::new().get({ n_14.with(|rc| *rc.borrow()) }) == 10) as i32),
         (((anon_0::sa_handler(field_ptr!(old.as_pointer(), __sigaction_handler)).read()).is_null())
             as i32)
     );
     printf!(
         b"%d %d\n",
-        ({ sigaction_12(9, (sa.as_pointer()), Ptr::<sigaction>::null(),) }),
+        ({ sigaction_13(9, (sa.as_pointer()), Ptr::<sigaction>::null(),) }),
         (((libcc2rs::cpp2rust_errno().read()) == libc::EINVAL) as i32)
     );
     printf!(
         b"%d %d\n",
-        ({ sigaddset_5((set.as_pointer()), 99,) }),
+        ({ sigaddset_6((set.as_pointer()), 99,) }),
         (((libcc2rs::cpp2rust_errno().read()) == libc::EINVAL) as i32)
     );
-    ({ sigfillset_4((set.as_pointer())) });
+    ({ sigfillset_5((set.as_pointer())) });
     printf!(
         b"%d %zu %zu\n",
-        ({ sigismember_6((set.as_pointer()), 15,) }),
+        ({ sigismember_7((set.as_pointer()), 15,) }),
         128usize,
         152usize
     );
@@ -493,8 +531,8 @@ fn main_0() -> i32 {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = __cpp2rust_actions_1.with(|_| ());
-    let _ = n_13.with(|_| ());
-    let _ = code_14.with(|_| ());
-    let _ = ok_15.with(|_| ());
-    let _ = value_16.with(|_| ());
+    let _ = n_14.with(|_| ());
+    let _ = code_15.with(|_| ());
+    let _ = ok_16.with(|_| ());
+    let _ = value_17.with(|_| ());
 }

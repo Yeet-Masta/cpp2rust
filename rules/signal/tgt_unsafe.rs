@@ -55,3 +55,13 @@ unsafe fn f9(a0: u64, a1: *mut i32) -> i32 {
 unsafe fn f10(a0: libc::pid_t, a1: i32) -> i32 {
     libc::killpg(a0, a1)
 }
+
+unsafe fn f11(a0: u64, a1: i64, a2: i64, a3: *mut i64) -> i32 {
+    let (__fields, __signal) = libcc2rs::wait_for_signal_info(a0, a1, a2);
+    a3.cast::<[i64; 8]>().write(__fields);
+    __signal
+}
+
+fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
+    libcc2rs::queue_signal(a0, a1, a2)
+}

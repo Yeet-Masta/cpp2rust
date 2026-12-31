@@ -464,6 +464,24 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_basic_string_view_char__std_char_traits_char__ {
@@ -568,8 +586,8 @@ pub unsafe fn operator_shl_25(
         })
     });
 }
-pub static mut npos_26: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_26: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 pub unsafe fn operator_cmp_27(
     a: LvalueRef<Const<std_basic_string_char__std_char_traits_char___A_char__>>,
     b: LvalueRef<Const<std_basic_string_char__std_char_traits_char___A_char__>>,
@@ -1605,8 +1623,8 @@ impl std_map_int__int__std_less_int___A_std_pair_const_int__int___ {
         return;
     }
 }
-pub static mut live_41: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut total_42: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut live_41: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut total_42: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1621,15 +1639,15 @@ impl A_int_ {
     }
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut A_int_);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut total_42)).postfix_inc();
         return ((c_malloc(
             ((n as u64).wrapping_mul((::std::mem::size_of::<i32>() as u64)) as usize),
         )) as *mut i32);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut _a1: usize) {
         let this = (this.as_ptr() as *mut A_int_);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_dec();
         c_free((p as *mut ::libc::c_void));
     }
 }
@@ -1655,15 +1673,15 @@ impl A_std_pair_const_int__int__ {
     }
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut (i32, i32) {
         let this = (this.as_ptr() as *mut A_std_pair_const_int__int__);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut total_42)).postfix_inc();
         return ((c_malloc(
             ((n as u64).wrapping_mul((::std::mem::size_of::<(i32, i32)>() as u64)) as usize),
         )) as *mut (i32, i32));
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut (i32, i32), mut _a1: usize) {
         let this = (this.as_ptr() as *mut A_std_pair_const_int__int__);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_dec();
         c_free((p as *mut ::libc::c_void));
     }
 }
@@ -1681,15 +1699,15 @@ impl A_char_ {
     }
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut libc::c_char {
         let this = (this.as_ptr() as *mut A_char_);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut total_42)).postfix_inc();
         return ((c_malloc(
             ((n as u64).wrapping_mul((::std::mem::size_of::<libc::c_char>() as u64)) as usize),
         )) as *mut libc::c_char);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut libc::c_char, mut _a1: usize) {
         let this = (this.as_ptr() as *mut A_char_);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_dec();
         c_free((p as *mut ::libc::c_void));
     }
 }
@@ -1713,8 +1731,8 @@ impl A_std___cpp2rust_list_node_int__ {
         mut n: usize,
     ) -> *mut std___cpp2rust_list_node_int_ {
         let this = (this.as_ptr() as *mut A_std___cpp2rust_list_node_int__);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut total_42)).postfix_inc();
         return ((c_malloc(
             ((n as u64)
                 .wrapping_mul((::std::mem::size_of::<std___cpp2rust_list_node_int_>() as u64))
@@ -1727,7 +1745,7 @@ impl A_std___cpp2rust_list_node_int__ {
         mut _a1: usize,
     ) {
         let this = (this.as_ptr() as *mut A_std___cpp2rust_list_node_int__);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_dec();
         c_free((p as *mut ::libc::c_void));
     }
 }
@@ -1754,8 +1772,8 @@ impl A_std___cpp2rust_tree_node_std_pair_const_int__int___ {
         mut n: usize,
     ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__int__ {
         let this = (this.as_ptr() as *mut A_std___cpp2rust_tree_node_std_pair_const_int__int___);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut total_42)).postfix_inc();
         return ((c_malloc(
             ((n as u64).wrapping_mul(
                 (::std::mem::size_of::<std___cpp2rust_tree_node_std_pair_const_int__int__>()
@@ -1769,7 +1787,7 @@ impl A_std___cpp2rust_tree_node_std_pair_const_int__int___ {
         mut _a1: usize,
     ) {
         let this = (this.as_ptr() as *mut A_std___cpp2rust_tree_node_std_pair_const_int__int___);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_41)).postfix_dec();
         c_free((p as *mut ::libc::c_void));
     }
 }
@@ -1802,7 +1820,7 @@ unsafe fn main_0() -> i32 {
                     };
                     {
                         (*libcc2rs::cout_unsafe())
-                            .put((*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)));
+                            .put((*libcc2rs::LazyStatic::get(&raw mut live_41)));
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream),)
@@ -1853,7 +1871,7 @@ unsafe fn main_0() -> i32 {
                 };
                 {
                     (*libcc2rs::cout_unsafe())
-                        .put(((*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)) > (0)));
+                        .put(((*libcc2rs::LazyStatic::get(&raw mut live_41)) > (0)));
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream),)
@@ -1895,7 +1913,7 @@ unsafe fn main_0() -> i32 {
                 };
                 {
                     (*libcc2rs::cout_unsafe())
-                        .put(((*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)) > (0)));
+                        .put(((*libcc2rs::LazyStatic::get(&raw mut live_41)) > (0)));
                 }
             };
             {
@@ -1926,7 +1944,7 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *mut Stream) as *mut Stream),)
         {
             (__tmp_18,) => {
-                (*__tmp_18).put(((*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)) > (0)));
+                (*__tmp_18).put(((*libcc2rs::LazyStatic::get(&raw mut live_41)) > (0)));
                 &raw mut (*__tmp_18)
             }
         } as *mut Stream),)
@@ -1939,12 +1957,11 @@ unsafe fn main_0() -> i32 {
     {
         {
             {
-                (*libcc2rs::cout_unsafe())
-                    .put((*std::cell::LazyCell::force_mut(&mut *&raw mut live_41)));
+                (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_41)));
             };
             {
                 (*libcc2rs::cout_unsafe())
-                    .put(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_42)) > (0)));
+                    .put(((*libcc2rs::LazyStatic::get(&raw mut total_42)) > (0)));
             }
         };
         {
@@ -2367,7 +2384,7 @@ impl MoveAssignable for std_list_int__A_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_26);
-    std::cell::LazyCell::force(&*&raw const live_41);
-    std::cell::LazyCell::force(&*&raw const total_42);
+    libcc2rs::LazyStatic::get(&raw mut npos_26);
+    libcc2rs::LazyStatic::get(&raw mut live_41);
+    libcc2rs::LazyStatic::get(&raw mut total_42);
 }

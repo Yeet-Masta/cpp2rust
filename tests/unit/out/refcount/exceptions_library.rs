@@ -1478,6 +1478,38 @@ impl std_hash_int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_equal_to_int_ {}
@@ -3343,13 +3375,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else { ( { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     static small_25: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static primes_26: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -4849,7 +4881,7 @@ impl std_bad_variant_access {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_variant_access::__VTABLE_0));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static variant_npos_39: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_variant_int__char_ {
@@ -4862,16 +4894,16 @@ impl std_variant_int__char_ {
             .write(Ptr::alloc(0_i32));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_41: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_44: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_47: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_50: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -7066,7 +7098,7 @@ pub struct Node_96 {
     #[byte_size(8)]
     pub next: Ptr<Node_96>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_97: Value<Ptr<Node_96>> = Rc::new(RefCell::new(Ptr::<Node_96>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
@@ -7197,6 +7229,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_void____ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_void____::copy_assign is never defined")

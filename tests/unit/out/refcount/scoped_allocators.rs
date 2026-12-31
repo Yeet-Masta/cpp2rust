@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_vector_int__Arena_int____false__ {
@@ -102,7 +134,7 @@ pub struct std_piecewise_construct_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static allocator_arg_0: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
@@ -3823,6 +3855,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_scoped_allocator_adaptor_std_alloca
         );
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {

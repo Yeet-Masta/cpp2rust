@@ -151,7 +151,7 @@ pub struct std___cpp2rust_elements_tag {
 pub struct std___cpp2rust_indices_0__1_ {
     __empty: u8,
 }
-pub static mut value_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 2 });
+pub static mut value_0: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1196,6 +1196,24 @@ pub unsafe fn operator_cmp_49(
     let a = (a.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ );
     let b = (b.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ );
     return __cpp2rust_compare_45(LvalueRef::bind(a), LvalueRef::bind(b));
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -8365,5 +8383,5 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_list_iterator_int__true_
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const value_0);
+    libcc2rs::LazyStatic::get(&raw mut value_0);
 }

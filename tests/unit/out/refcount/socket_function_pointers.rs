@@ -6,6 +6,50 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(56)]
+pub struct msghdr {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub msg_name: AnyPtr,
+    #[offset(8)]
+    pub msg_namelen: libc::socklen_t,
+    #[offset(16)]
+    #[byte_size(8)]
+    pub msg_iov: Ptr<libcc2rs::Iovec>,
+    #[offset(24)]
+    pub msg_iovlen: usize,
+    #[offset(32)]
+    #[byte_size(8)]
+    pub msg_control: AnyPtr,
+    #[offset(40)]
+    pub msg_controllen: usize,
+    #[offset(48)]
+    pub msg_flags: i32,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct cmsghdr {
+    #[offset(0)]
+    pub cmsg_len: usize,
+    #[offset(8)]
+    pub cmsg_level: i32,
+    #[offset(12)]
+    pub cmsg_type: i32,
+    #[offset(16)]
+    #[byte_size(0)]
+    #[array_len(0)]
+    pub __cmsg_data: Box<[u8]>,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(64)]
+pub struct mmsghdr {
+    #[offset(0)]
+    #[byte_size(56)]
+    pub msg_hdr: msghdr,
+    #[offset(56)]
+    pub msg_len: u32,
+}
 thread_local!(
     pub static do_bind_0: Value<FnPtr<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>> =
         Rc::new(RefCell::new(FnPtr::<
@@ -55,33 +99,7 @@ fn main_0() -> i32 {
             -1
         }
     };
-    let mut s: i32 = {
-        let __family = match (1) {
-            ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
-            ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
-            ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
-            __d => panic!("socket: unsupported domain {__d}"),
-        };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_STREAM));
-        let __ty = match (libc::SOCK_STREAM) & !nix::sys::socket::SockFlag::all().bits() {
-            ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
-            ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
-            __t => panic!("socket: unsupported type {__t}"),
-        };
-        let __proto = match (0) {
-            0 => None,
-            ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
-            ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
-            __p => panic!("socket: unsupported protocol {__p}"),
-        };
-        match nix::sys::socket::socket(__family, __ty, __flags, __proto) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut s: i32 = libcc2rs::c_socket((1), (libc::SOCK_STREAM), (0));
     printf!(
         b"%d\n",
         ({
@@ -92,50 +110,8 @@ fn main_0() -> i32 {
             )
         })
     );
-    printf!(
-        b"%d\n",
-        match nix::sys::socket::Backlog::new((1)) {
-            Ok(__b) =>
-                match FdRegistry::with_fd((s), |__fd| nix::sys::socket::listen(&__fd, __b)) {
-                    Ok(()) => 0,
-                    Err(__e) => {
-                        libcc2rs::cpp2rust_errno().write(__e as i32);
-                        -1
-                    }
-                },
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    );
-    let mut c: i32 = {
-        let __family = match (1) {
-            ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
-            ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
-            ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
-            __d => panic!("socket: unsupported domain {__d}"),
-        };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_STREAM));
-        let __ty = match (libc::SOCK_STREAM) & !nix::sys::socket::SockFlag::all().bits() {
-            ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
-            ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
-            __t => panic!("socket: unsupported type {__t}"),
-        };
-        let __proto = match (0) {
-            0 => None,
-            ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
-            ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
-            __p => panic!("socket: unsupported protocol {__p}"),
-        };
-        match nix::sys::socket::socket(__family, __ty, __flags, __proto) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    printf!(b"%d\n", libcc2rs::c_listen((s), (1)));
+    let mut c: i32 = libcc2rs::c_socket((1), (libc::SOCK_STREAM), (0));
     printf!(
         b"%d\n",
         ({
@@ -177,58 +153,23 @@ pub fn bind_pointer_1(
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: libc::socklen_t,
 ) -> i32 {
-    return match Sockaddr::decode(&((arg1).clone()), (arg2)) {
-        Some(__addr) => match nix::sys::socket::bind((arg0), &*__addr) {
-            Ok(()) => 0,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        },
-        None => {
-            libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
-            -1
-        }
-    };
+    return libcc2rs::c_bind((arg0), ((arg1).clone()), (arg2));
 }
 pub fn connect_pointer_3(
     mut arg0: i32,
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: libc::socklen_t,
 ) -> i32 {
-    return match Sockaddr::decode(&((arg1).clone()), (arg2)) {
-        Some(__addr) => match nix::sys::socket::connect((arg0), &*__addr) {
-            Ok(()) => 0,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        },
-        None => {
-            libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
-            -1
-        }
-    };
+    return libcc2rs::c_connect((arg0), ((arg1).clone()), (arg2));
 }
 pub fn getsockname_pointer_5(
     mut arg0: i32,
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: Ptr<libc::socklen_t>,
 ) -> i32 {
-    return {
-        let mut __tmp_2 = { (arg1).clone() };
-        match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((arg0)) {
-            Ok(__ss) => {
-                Sockaddr::encode(&__ss, &(__tmp_2), &(arg2));
-                0
-            }
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    return libcc2rs::c_getsockname((arg0), ((arg1).clone()), ((arg2).clone()));
 }
+libcc2rs::foreign_struct!(cmsghdr);
 pub fn __cpp2rust_init_globals() {
     let _ = do_bind_0.with(|_| ());
     let _ = do_connect_2.with(|_| ());

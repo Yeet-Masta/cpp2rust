@@ -12,7 +12,7 @@ use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_piecewise_construct_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static piecewise_construct_0: Value<std_piecewise_construct_t> =
         Rc::new(RefCell::new(<std_piecewise_construct_t>::default()));
 );
@@ -1556,6 +1556,38 @@ return ;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_hash_int_ {}
@@ -1947,13 +1979,13 @@ this .with(|__s| __s . buckets_ .clone()) .delete() ;
 this .with(|__s| __s . head_ .clone()) .delete() ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
 } }
-thread_local!(
+libcc2rs::shared_static!(
     static small_36: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static primes_37: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -2740,6 +2772,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_::copy_assign is never defined") } }
 impl CopyAssignable for std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::copy_assign is never defined") } }
 impl CopyAssignable for std_tuple_const_char__ref_arr2arr_ {

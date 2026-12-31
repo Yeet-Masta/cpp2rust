@@ -19,7 +19,7 @@ pub fn test_fputc_fputs_0() {
     assert!(
         ({
             let __c = ('A' as i32) as u8;
-            match (fp).with_mut(|__f| __f.write(&[__c])) {
+            match (fp).write_stream(&[__c]) {
                 1 => __c as i32,
                 _ => -1,
             }
@@ -27,7 +27,7 @@ pub fn test_fputc_fputs_0() {
     );
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"BCD\n"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -94,7 +94,7 @@ pub fn test_puts_1() {
         ({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"hello from puts")).to_c_u8_bytes();
             __bytes.push(b'\n');
-            match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                 true => 0,
                 false => -1,
             }
@@ -113,7 +113,7 @@ pub fn test_fgets_getc_2() {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"line1\nline2\n"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -138,21 +138,20 @@ pub fn test_fgets_getc_2() {
                 let __max = ((8) - 1) as usize;
                 let mut __dst = (__tmp_0).clone();
                 let mut __count: usize = 0;
-                let __failed = (fp).with_mut(|__f| {
-                    let __prev_err = __f.err;
-                    __f.err = false;
-                    while __count < __max {
-                        let __c = __f.getc();
-                        if __c < 0 {
-                            break;
-                        }
-                        __dst.write(__c as i8);
-                        __dst += 1;
-                        __count += 1;
-                        if __c as u8 == b'\n' {
-                            break;
-                        }
+                let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                while __count < __max {
+                    let __c = (fp).getc();
+                    if __c < 0 {
+                        break;
                     }
+                    __dst.write(__c as i8);
+                    __dst += 1;
+                    __count += 1;
+                    if __c as u8 == b'\n' {
+                        break;
+                    }
+                }
+                let __failed = (fp).with_mut(|__f| {
                     let __read_err = __f.err;
                     __f.err |= __prev_err;
                     __read_err
@@ -173,7 +172,7 @@ pub fn test_fgets_getc_2() {
             (7_usize)
         ) == 0)
     );
-    assert!(((fp).with_mut(|__f| __f.getc()) == ('l' as i32)));
+    assert!(((fp).getc() == ('l' as i32)));
     assert!(
         (!(({
             let mut __tmp_1 = { buf.decay() };
@@ -183,21 +182,20 @@ pub fn test_fgets_getc_2() {
                 let __max = ((4) - 1) as usize;
                 let mut __dst = (__tmp_1).clone();
                 let mut __count: usize = 0;
-                let __failed = (fp).with_mut(|__f| {
-                    let __prev_err = __f.err;
-                    __f.err = false;
-                    while __count < __max {
-                        let __c = __f.getc();
-                        if __c < 0 {
-                            break;
-                        }
-                        __dst.write(__c as i8);
-                        __dst += 1;
-                        __count += 1;
-                        if __c as u8 == b'\n' {
-                            break;
-                        }
+                let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                while __count < __max {
+                    let __c = (fp).getc();
+                    if __c < 0 {
+                        break;
                     }
+                    __dst.write(__c as i8);
+                    __dst += 1;
+                    __count += 1;
+                    if __c as u8 == b'\n' {
+                        break;
+                    }
+                }
+                let __failed = (fp).with_mut(|__f| {
                     let __read_err = __f.err;
                     __f.err |= __prev_err;
                     __read_err
@@ -227,21 +225,20 @@ pub fn test_fgets_getc_2() {
                 let __max = ((8) - 1) as usize;
                 let mut __dst = (__tmp_2).clone();
                 let mut __count: usize = 0;
-                let __failed = (fp).with_mut(|__f| {
-                    let __prev_err = __f.err;
-                    __f.err = false;
-                    while __count < __max {
-                        let __c = __f.getc();
-                        if __c < 0 {
-                            break;
-                        }
-                        __dst.write(__c as i8);
-                        __dst += 1;
-                        __count += 1;
-                        if __c as u8 == b'\n' {
-                            break;
-                        }
+                let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                while __count < __max {
+                    let __c = (fp).getc();
+                    if __c < 0 {
+                        break;
                     }
+                    __dst.write(__c as i8);
+                    __dst += 1;
+                    __count += 1;
+                    if __c as u8 == b'\n' {
+                        break;
+                    }
+                }
+                let __failed = (fp).with_mut(|__f| {
                     let __read_err = __f.err;
                     __f.err |= __prev_err;
                     __read_err
@@ -271,21 +268,20 @@ pub fn test_fgets_getc_2() {
                 let __max = ((8) - 1) as usize;
                 let mut __dst = (__tmp_3).clone();
                 let mut __count: usize = 0;
-                let __failed = (fp).with_mut(|__f| {
-                    let __prev_err = __f.err;
-                    __f.err = false;
-                    while __count < __max {
-                        let __c = __f.getc();
-                        if __c < 0 {
-                            break;
-                        }
-                        __dst.write(__c as i8);
-                        __dst += 1;
-                        __count += 1;
-                        if __c as u8 == b'\n' {
-                            break;
-                        }
+                let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                while __count < __max {
+                    let __c = (fp).getc();
+                    if __c < 0 {
+                        break;
                     }
+                    __dst.write(__c as i8);
+                    __dst += 1;
+                    __count += 1;
+                    if __c as u8 == b'\n' {
+                        break;
+                    }
+                }
+                let __failed = (fp).with_mut(|__f| {
                     let __read_err = __f.err;
                     __f.err |= __prev_err;
                     __read_err
@@ -311,14 +307,14 @@ pub fn test_fgets_getc_2() {
     assert!(
         ({
             let __c = (255) as u8;
-            match (writer).with_mut(|__f| __f.write(&[__c])) {
+            match (writer).write_stream(&[__c]) {
                 1 => __c as i32,
                 _ => -1,
             }
         } == 255)
     );
     assert!((libcc2rs::c_fclose(((writer).clone())) == 0));
-    assert!(((fp).with_mut(|__f| __f.getc()) == (-1_i32)));
+    assert!(((fp).getc() == (-1_i32)));
     (*buf.borrow_mut())[(0) as usize] = (('x' as i32) as i8);
     assert!(
         (libcc2rs::c_fread(
@@ -338,7 +334,7 @@ pub fn test_fgets_getc_2() {
         } == 0)
     );
     assert!((!((fp).with(|__f| __f.eof) as i32 != 0)));
-    assert!(((fp).with_mut(|__f| __f.getc()) == 255));
+    assert!(((fp).getc() == 255));
     assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
@@ -362,7 +358,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"line1\n"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -389,21 +385,20 @@ pub fn test_fgets_size_one_and_error_flag_3() {
                     let __max = ((1) - 1) as usize;
                     let mut __dst = (__tmp_4).clone();
                     let mut __count: usize = 0;
-                    let __failed = (fp).with_mut(|__f| {
-                        let __prev_err = __f.err;
-                        __f.err = false;
-                        while __count < __max {
-                            let __c = __f.getc();
-                            if __c < 0 {
-                                break;
-                            }
-                            __dst.write(__c as i8);
-                            __dst += 1;
-                            __count += 1;
-                            if __c as u8 == b'\n' {
-                                break;
-                            }
+                    let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                    while __count < __max {
+                        let __c = (fp).getc();
+                        if __c < 0 {
+                            break;
                         }
+                        __dst.write(__c as i8);
+                        __dst += 1;
+                        __count += 1;
+                        if __c as u8 == b'\n' {
+                            break;
+                        }
+                    }
+                    let __failed = (fp).with_mut(|__f| {
                         let __read_err = __f.err;
                         __f.err |= __prev_err;
                         __read_err
@@ -421,7 +416,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     assert!(({ (((*buf.borrow())[(0) as usize] as i32) == ('\0' as i32)) }));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"x"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -438,21 +433,20 @@ pub fn test_fgets_size_one_and_error_flag_3() {
                     let __max = ((8) - 1) as usize;
                     let mut __dst = (__tmp_5).clone();
                     let mut __count: usize = 0;
-                    let __failed = (fp).with_mut(|__f| {
-                        let __prev_err = __f.err;
-                        __f.err = false;
-                        while __count < __max {
-                            let __c = __f.getc();
-                            if __c < 0 {
-                                break;
-                            }
-                            __dst.write(__c as i8);
-                            __dst += 1;
-                            __count += 1;
-                            if __c as u8 == b'\n' {
-                                break;
-                            }
+                    let __prev_err = (fp).with_mut(|__f| ::std::mem::take(&mut __f.err));
+                    while __count < __max {
+                        let __c = (fp).getc();
+                        if __c < 0 {
+                            break;
                         }
+                        __dst.write(__c as i8);
+                        __dst += 1;
+                        __count += 1;
+                        if __c as u8 == b'\n' {
+                            break;
+                        }
+                    }
+                    let __failed = (fp).with_mut(|__f| {
                         let __read_err = __f.err;
                         __f.err |= __prev_err;
                         __read_err
@@ -497,7 +491,7 @@ pub fn test_freopen_4() {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"hello"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -561,7 +555,7 @@ pub fn test_fseeko_5() {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"hello world"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -603,14 +597,14 @@ pub fn test_fseeko_5() {
             _ => 0,
         } == 0)
     );
-    assert!(((fp).with_mut(|__f| __f.getc()) == ('w' as i32)));
+    assert!(((fp).getc() == ('w' as i32)));
     assert!(
         (match (fp).with_mut(|__f| __f.seek((1 as ::libc::off_t), (::libc::SEEK_CUR))) {
             -1 => -1,
             _ => 0,
         } == 0)
     );
-    assert!(((fp).with_mut(|__f| __f.getc()) == ('r' as i32)));
+    assert!(((fp).getc() == ('r' as i32)));
     assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
     assert!(
         (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
@@ -635,7 +629,7 @@ pub fn test_rename_6() {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"data"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -706,7 +700,7 @@ pub fn test_setvbuf_7() {
     assert!((0 == 0));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"x"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,

@@ -12,17 +12,5 @@ fn f1(a0: i32, a1: i32, va: Box<[VaArg]>) -> i32 {
 }
 
 fn f2(a0: Ptr<i8>, a1: i32, va: Box<[VaArg]>) -> i32 {
-    let __mode = match va.first() {
-        Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-        None => nix::sys::stat::Mode::empty(),
-    };
-    match a0.with_c_bytes(|__path| {
-        nix::fcntl::open(__path, nix::fcntl::OFlag::from_bits_retain(a1), __mode)
-    }) {
-        Ok(__ofd) => FdRegistry::register(__ofd),
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    }
+    libcc2rs::c_openat(::libc::AT_FDCWD, a0, a1, &va)
 }

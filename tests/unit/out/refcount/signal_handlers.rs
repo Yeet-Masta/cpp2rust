@@ -108,7 +108,7 @@ fn main_0() -> i32 {
         flag_0.with(|rc| *rc.borrow_mut() = 0)
     };
     libcc2rs::alarm((1_u32));
-    let mut left: u32 = libcc2rs::sleep((5_u32));
+    let mut left: u32 = libcc2rs::without_turn(|| libcc2rs::sleep((5_u32)));
     printf!(
         b"%d %d\n",
         ((left >= 3_u32) as i32),

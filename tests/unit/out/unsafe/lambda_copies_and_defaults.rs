@@ -716,6 +716,24 @@ impl std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocato
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct T {
@@ -809,12 +827,12 @@ unsafe fn main_0() -> i32 {
     }
     let mut counter: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_15)).prefix_inc());
+            return (*(*libcc2rs::LazyStatic::get(&raw mut n_15)).prefix_inc());
         }
     });
     let mut other: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_15)).prefix_inc());
+            return (*(*libcc2rs::LazyStatic::get(&raw mut n_15)).prefix_inc());
         }
     });
     libc::printf(
@@ -886,7 +904,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-static mut n_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+static mut n_15: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 impl Swappable for std___cpp2rust_tree_iterator_int__true_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);

@@ -74,10 +74,42 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static disable_sized_range_0: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::shared_static!(
     pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_span_const_int__18446744073709551615_ {
@@ -192,7 +224,7 @@ pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {
 pub fn sq_8(mut x: i32) -> i32 {
     return (x * x);
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static gg_9: Value<i32> = Rc::new(RefCell::new(({ sq_8(4) })));
 );
 pub type E = i32;
@@ -323,6 +355,8 @@ pub fn accumulate_7(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i
     }
     return init;
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_optional_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_optional_int_::copy_assign is never defined")

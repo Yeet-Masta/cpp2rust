@@ -9,50 +9,49 @@ use std::rc::{Rc, Weak};
 pub fn test_fputc_0() {
     {
         let __c = ('H' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
     };
     {
         let __c = ('i' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
     };
     {
         let __c = ('\n' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
     };
 }
 pub fn test_fputs_1() {
-    match (Ptr::<i8>::from_string_literal(b"hello")).with_c_bytes(|__bytes| {
-        (libcc2rs::c_stdout()).with_mut(|__f| __f.write(__bytes)) == __bytes.len()
-    }) {
+    match (Ptr::<i8>::from_string_literal(b"hello"))
+        .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
+    {
         true => 0,
         false => -1,
     };
     {
         let __c = ('\n' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
     };
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"from variable");
-    match (s).with_c_bytes(|__bytes| {
-        (libcc2rs::c_stdout()).with_mut(|__f| __f.write(__bytes)) == __bytes.len()
-    }) {
+    match (s).with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
+    {
         true => 0,
         false => -1,
     };
     {
         let __c = ('\n' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
@@ -63,15 +62,15 @@ pub fn test_fputs_1() {
         (('f' as i32) as i8),
         (('\0' as i32) as i8),
     ])));
-    match (buf.decay()).with_c_bytes(|__bytes| {
-        (libcc2rs::c_stdout()).with_mut(|__f| __f.write(__bytes)) == __bytes.len()
-    }) {
+    match (buf.decay())
+        .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
+    {
         true => 0,
         false => -1,
     };
     {
         let __c = ('\n' as i32) as u8;
-        match (libcc2rs::c_stdout()).with_mut(|__f| __f.write(&[__c])) {
+        match (libcc2rs::c_stdout()).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
@@ -81,7 +80,7 @@ pub fn test_puts_2() {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"puts hello")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -90,7 +89,7 @@ pub fn test_puts_2() {
     {
         let mut __bytes = (s).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }

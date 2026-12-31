@@ -1401,6 +1401,38 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -8298,7 +8330,7 @@ impl lang_Printer {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static p_49 : Value<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = { let __static: Value<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = libcc2rs::take_static_value() ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(p_49.with(Value::clone).as_pointer()))); __static } ;
 );
 static p_49_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -8983,7 +9015,7 @@ pub struct Node_53 {
     #[byte_size(8)]
     pub next: Ptr<Node_53>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_54: Value<Ptr<Node_53>> = Rc::new(RefCell::new(Ptr::<Node_53>::null()));
 );
 impl Swappable
@@ -9138,6 +9170,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_double__const_std_vector_double__std_allocator_double___ref__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(

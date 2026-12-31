@@ -76,53 +76,26 @@ fn main_0() -> i32 {
         }
     });
     libcc2rs::c_free(((own).to_any()));
-    let mut fd: i32 = {
-        let __mode = match Box::<[VaArg]>::from([(420).into()]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (Ptr::<i8>::from_string_literal(b"a")).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain(
-                    ((::libc::O_CREAT | ::libc::O_RDWR) | ::libc::O_TRUNC),
-                ),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
-    match FdRegistry::with_fd((fd), |__fd| {
-        ((Ptr::<i8>::from_string_literal(b"hello world")).to_any())
-            .reinterpret_cast::<u8>()
-            .with_slice((11_usize), |__buf| nix::unistd::write(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (Ptr::<i8>::from_string_literal(b"a")),
+        ((::libc::O_CREAT | ::libc::O_RDWR) | ::libc::O_TRUNC),
+        &Box::<[VaArg]>::from([(420).into()]),
+    );
+    libcc2rs::c_write(
+        (fd),
+        ((Ptr::<i8>::from_string_literal(b"hello world")).to_any()),
+        (11_usize),
+    );
     let mut copy: i32 = libcc2rs::c_dup((fd));
     printf!(
         b"%d %d\n",
         ((copy != fd) as i32),
-        ((match FdRegistry::with_fd((copy), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"!")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((1_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }) as i32)
+        ((libcc2rs::c_write(
+            (copy),
+            ((Ptr::<i8>::from_string_literal(b"!")).to_any()),
+            (1_usize)
+        )) as i32)
     );
     FdRegistry::close((copy));
     printf!(b"%d\n", libcc2rs::c_fsync((fd)));

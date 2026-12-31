@@ -35,3 +35,11 @@ int f8(unsigned long a0) { return __cpp2rust_sigsuspend(a0); }
 int f9(unsigned long a0, int *a1) { return __cpp2rust_sigwait(a0, a1); }
 
 int f10(int a0, int a1) { return killpg(a0, a1); }
+
+int f11(unsigned long a0, long a1, long a2, long *a3) {
+  return __cpp2rust_sigtimedwait(a0, a1, a2, a3);
+}
+
+int f12(int a0, int a1, unsigned long a2) {
+  return __cpp2rust_sigqueue(a0, a1, a2);
+}

@@ -630,7 +630,7 @@ pub struct std_piecewise_construct_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static allocator_arg_0: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
@@ -3898,6 +3898,38 @@ pub struct __pthread_mutex_s {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
@@ -4055,7 +4087,7 @@ pub fn operator_shl_89(
         (out).clone()
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_90: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_eq_84(
@@ -4765,7 +4797,7 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_seq_cst_100: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -5673,15 +5705,15 @@ pub fn operator_eq_65(
         )
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static resource_104: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
 static resource_104_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-thread_local!(
+libcc2rs::shared_static!(
     static resource_106: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
 static resource_106_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-thread_local!(
+libcc2rs::shared_static!(
     static resource_108: Value<std_atomic_std_pmr_memory_resource_ptr_> = {
         let __v: Value<std_atomic_std_pmr_memory_resource_ptr_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -7466,7 +7498,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static category_113: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -7482,7 +7514,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static category_114: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -9907,7 +9939,7 @@ impl Default for std_pmr_pool_options {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __max_pools_126: Value<usize> = Rc::new(RefCell::new(20_usize));
 );
 #[derive(TypeTraits)]
@@ -11194,13 +11226,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else { ( { std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     static small_128: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static primes_129: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -13530,6 +13562,8 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_forward_iterator_int__fa
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_deque_int__std_pmr_polymorphic_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(

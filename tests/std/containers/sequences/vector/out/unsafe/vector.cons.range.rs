@@ -48,6 +48,24 @@ impl IteratorTraits
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
     __empty: u8,
 }
@@ -834,9 +852,9 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         return;
     }
 }
-pub static mut constructions_17: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut constructions_17: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut moves_18: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -849,28 +867,28 @@ pub struct Foo {
 impl Foo {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut constructions_17)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, kv: LvalueRef<Const<(i32, i32)>>) {
         let kv = (kv.as_ptr() as *const (i32, i32));
         (&raw mut (*this).v).write((*kv).1);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut constructions_17)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, other: LvalueRef<Const<Foo>>) {
         let other = (other.as_ptr() as *const Foo);
         (&raw mut (*this).v).write((*other).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut constructions_17)).prefix_inc();
     }
     pub unsafe fn constructor_4(this: *mut Self, other: RvalueRef<Foo>) {
         let other = (other.as_ptr() as *mut Foo);
         (&raw mut (*this).v).write((*other).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_18)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut moves_18)).prefix_inc();
     }
 }
 pub unsafe fn test_19() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_18)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut constructions_17)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut moves_18)) = 0;
     object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_5: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_6: *mut i32 = ZeroInitialization::zero_init());
@@ -891,8 +909,8 @@ pub unsafe fn test_19() {
             && (((*(v).element((0_usize))).v) == (1))
             && (((*(v).element((4_usize))).v) == (5)))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_18)) == (0)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut constructions_17)) == (5)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut moves_18)) == (0)));
 }
 pub unsafe fn test_20() {
     object!(
@@ -908,8 +926,8 @@ pub unsafe fn test_20() {
             k.prefix_inc();
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_18)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut constructions_17)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut moves_18)) = 0;
     object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_7: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_8: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
@@ -924,8 +942,8 @@ pub unsafe fn test_20() {
             && (((*(v).element((0_usize))).v) == (10))
             && (((*(v).element((4_usize))).v) == (50)))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_18)) == (0)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut constructions_17)) == (5)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut moves_18)) == (0)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -980,7 +998,7 @@ impl IteratorTraits for p10_input_iterators_Input {
 }
 pub unsafe fn test_21() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut constructions_17)) = 0;
     object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_9: p10_input_iterators_Input = ZeroInitialization::zero_init());
         temporary!(__tmp_10: p10_input_iterators_Input = ZeroInitialization::zero_init());
@@ -1010,9 +1028,9 @@ pub unsafe fn test_21() {
             && (((*(v).element((0_usize))).v) == (1))
             && (((*(v).element((4_usize))).v) == (5)))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_17)) == (5)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut constructions_17)) == (5)));
 }
-pub static mut live_22: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut live_22: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -1024,7 +1042,7 @@ pub struct p10_non_trivial_input_iterators_Input {
 impl p10_non_trivial_input_iterators_Input {
     pub unsafe fn constructor_1(this: *mut Self, mut p: *mut i32) {
         (&raw mut (*this).p).write(p);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_22)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_22)).prefix_inc();
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -1032,7 +1050,7 @@ impl p10_non_trivial_input_iterators_Input {
     ) {
         let other = (other.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         (&raw mut (*this).p).write((*other).p);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_22)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_22)).prefix_inc();
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *const p10_non_trivial_input_iterators_Input);
@@ -1079,7 +1097,7 @@ impl p10_non_trivial_input_iterators_Input {
 impl Destructible for p10_non_trivial_input_iterators_Input {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_22)).prefix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_22)).prefix_dec();
     }
 }
 impl IteratorTraits for p10_non_trivial_input_iterators_Input {
@@ -1136,7 +1154,7 @@ pub unsafe fn test_23() {
         (((first.p) == (src.as_mut_ptr()))
             && ((last.p) == (src.as_mut_ptr().offset((3) as isize))))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut live_22)) == (2)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut live_22)) == (2)));
 }
 pub fn main() {
     unsafe {
@@ -1404,7 +1422,7 @@ impl Constructor<(RvalueRef<Self>,)> for p10_non_trivial_input_iterators_Input {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const constructions_17);
-    std::cell::LazyCell::force(&*&raw const moves_18);
-    std::cell::LazyCell::force(&*&raw const live_22);
+    libcc2rs::LazyStatic::get(&raw mut constructions_17);
+    libcc2rs::LazyStatic::get(&raw mut moves_18);
+    libcc2rs::LazyStatic::get(&raw mut live_22);
 }

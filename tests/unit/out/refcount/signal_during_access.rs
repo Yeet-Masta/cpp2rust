@@ -103,7 +103,8 @@ thread_local!(
                 .collect::<Box<[FnPtr<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>]>>(),
         ));
 );
-pub fn __cpp2rust_handle_info_2(
+pub fn __cpp2rust_set_info_2(
+    mut info: Ptr<siginfo_t_struct>,
     mut sig: i32,
     mut code: i32,
     mut error: i32,
@@ -114,20 +115,57 @@ pub fn __cpp2rust_handle_info_2(
     mut fd: i32,
     mut value: u64,
 ) {
-    let info: Value<siginfo_t_struct> = Rc::new(RefCell::new(<siginfo_t_struct>::default()));
-    (*info.borrow_mut()).si_signo = sig;
-    (*info.borrow_mut()).si_code = code;
-    (*info.borrow_mut()).si_errno = error;
-    (*info.borrow_mut()).si_pid = pid;
-    (*info.borrow_mut()).si_uid = (uid as ::libc::uid_t);
-    (*info.borrow_mut()).si_status = status;
-    (*info.borrow_mut()).si_band = band;
-    (*info.borrow_mut()).si_fd = fd;
-    if (code < 0) {
-        sigval::sival_int(field_ptr!(info.as_pointer(), si_value)).write((value as i32));
+    info.write(<siginfo_t_struct>::default());
+    field!(info, si_signo).write(sig);
+    field!(info, si_code).write(code);
+    field!(info, si_errno).write(error);
+    if ((code > 0) && (sig == 29)) {
+        field!(info, si_band).write(band);
+        field!(info, si_fd).write(fd);
+    } else if ((code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)))
+    {
+        field!(info, si_addr).write(<AnyPtr>::from_int((value) as usize));
     } else {
-        (*info.borrow_mut()).si_addr = <AnyPtr>::from_int((value) as usize);
+        field!(info, si_pid).write(pid);
+        field!(info, si_uid).write((uid as ::libc::uid_t));
+        if (code < 0) {
+            if ((value >> 32) != 0) {
+                sigval::sival_ptr(field_ptr!(info, si_value))
+                    .write(<AnyPtr>::from_int((value) as usize));
+            } else {
+                sigval::sival_int(field_ptr!(info, si_value)).write((value as i32));
+            }
+        } else {
+            field!(info, si_status).write(status);
+        }
     }
+}
+pub fn __cpp2rust_handle_info_3(
+    mut sig: i32,
+    mut code: i32,
+    mut error: i32,
+    mut pid: i32,
+    mut uid: u32,
+    mut status: i32,
+    mut band: i64,
+    mut fd: i32,
+    mut value: u64,
+) {
+    let info: Value<siginfo_t_struct> = <Value<siginfo_t_struct>>::default();
+    ({
+        __cpp2rust_set_info_2(
+            (info.as_pointer()),
+            sig,
+            code,
+            error,
+            pid,
+            uid,
+            status,
+            band,
+            fd,
+            value,
+        )
+    });
     ({
         ({
             let __idx0 = (sig) as usize;
@@ -136,7 +174,7 @@ pub fn __cpp2rust_handle_info_2(
         .call(sig, (info.as_pointer()), AnyPtr::default())
     });
 }
-pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
+pub fn sigemptyset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ({ (i as usize) } < {
@@ -151,7 +189,7 @@ pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
     }
     return 0;
 }
-pub fn sigaction_4(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
+pub fn sigaction_5(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
         act.with(|__s| __s.sa_flags)
     } else {
@@ -179,7 +217,7 @@ pub fn sigaction_4(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
         }
         libcc2rs::set_siginfo_handler(
             (FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(
-                __cpp2rust_handle_info_2,
+                __cpp2rust_handle_info_3,
             )),
         );
     } else if !(act).is_null() {
@@ -200,7 +238,7 @@ pub fn sigaction_4(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
     }
     if !(old).is_null() {
         field!(old, sa_flags).write({ (*flags.borrow()) });
-        ({ sigemptyset_3((field_ptr!(old, sa_mask))) });
+        ({ sigemptyset_4((field_ptr!(old, sa_mask))) });
         array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ (*mask.borrow()) });
         if (((*flags.borrow()) & 4) != 0) {
             anon_0::sa_sigaction(field_ptr!(old, __sigaction_handler)).write((previous).clone());
@@ -211,28 +249,28 @@ pub fn sigaction_4(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
     return 0;
 }
 thread_local!(
-    pub static n_5: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static n_6: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static total_6: Value<i64> = Rc::new(RefCell::new(0_i64));
+    pub static total_7: Value<i64> = Rc::new(RefCell::new(0_i64));
 );
-pub fn h_7(mut s: i32) {
+pub fn h_8(mut s: i32) {
     ::libcc2rs::VolatileAccess::new().get({
-        (*n_5.with(Value::clone).borrow_mut()).postfix_inc();
+        (*n_6.with(Value::clone).borrow_mut()).postfix_inc();
     });
     {
         let __rhs = ::std::hint::black_box(
-            (::libcc2rs::VolatileAccess::new().get({ total_6.with(|rc| *rc.borrow()) }) + 1_i64),
+            (::libcc2rs::VolatileAccess::new().get({ total_7.with(|rc| *rc.borrow()) }) + 1_i64),
         );
         let __access = ::libcc2rs::VolatileAccess::new();
-        total_6.with(|rc| *rc.borrow_mut() = __rhs)
+        total_7.with(|rc| *rc.borrow_mut() = __rhs)
     };
 }
-pub fn info_8(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
+pub fn info_9(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
     {
         let __rhs = ::std::hint::black_box((({ i.with(|__s| __s.si_signo) } == { s }) as i32));
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_5.with(|rc| *rc.borrow_mut() += __rhs)
+        n_6.with(|rc| *rc.borrow_mut() += __rhs)
     };
 }
 pub fn main() {
@@ -252,10 +290,10 @@ fn main_0() -> i32 {
         sa_restorer: FnPtr::<fn()>::null(),
     }));
     anon_0::sa_handler(field_ptr!(sa.as_pointer(), __sigaction_handler))
-        .write(FnPtr::<fn(i32)>::new(h_7));
+        .write(FnPtr::<fn(i32)>::new(h_8));
     (*sa.borrow_mut()).sa_flags = 268435456;
-    ({ sigemptyset_3((field_ptr!(sa.as_pointer(), sa_mask))) });
-    ({ sigaction_4(14, (sa.as_pointer()), Ptr::<sigaction>::null()) });
+    ({ sigemptyset_4((field_ptr!(sa.as_pointer(), sa_mask))) });
+    ({ sigaction_5(14, (sa.as_pointer()), Ptr::<sigaction>::null()) });
     let sb: Value<sigaction> = Rc::new(RefCell::new(sigaction {
         __sigaction_handler: {
             let __u: Value<anon_0> =
@@ -268,17 +306,17 @@ fn main_0() -> i32 {
         sa_restorer: FnPtr::<fn()>::null(),
     }));
     anon_0::sa_sigaction(field_ptr!(sb.as_pointer(), __sigaction_handler))
-        .write(FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::new(info_8));
+        .write(FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::new(info_9));
     (*sb.borrow_mut()).sa_flags = 4;
-    ({ sigemptyset_3((field_ptr!(sb.as_pointer(), sa_mask))) });
-    ({ sigaction_4(10, (sb.as_pointer()), Ptr::<sigaction>::null()) });
+    ({ sigemptyset_4((field_ptr!(sb.as_pointer(), sa_mask))) });
+    ({ sigaction_5(10, (sb.as_pointer()), Ptr::<sigaction>::null()) });
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
                 ({ ualarm_foreign(200_u32, 200_u32) });
                 'loop_: while (::libcc2rs::VolatileAccess::new()
-                    .get({ n_5.with(|rc| *rc.borrow()) })
+                    .get({ n_6.with(|rc| *rc.borrow()) })
                     < (300 * (i + 1)))
                 {}
                 ({ ualarm_foreign(0_u32, 0_u32) });
@@ -287,26 +325,26 @@ fn main_0() -> i32 {
         }
     }
     let mut before: i64 =
-        ::libcc2rs::VolatileAccess::new().get({ total_6.with(|rc| *rc.borrow()) });
+        ::libcc2rs::VolatileAccess::new().get({ total_7.with(|rc| *rc.borrow()) });
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        total_6.with(|rc| *rc.borrow_mut() = 0_i64)
+        total_7.with(|rc| *rc.borrow_mut() = 0_i64)
     };
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        total_6.with(|rc| *rc.borrow_mut() += 5_i64)
+        total_7.with(|rc| *rc.borrow_mut() += 5_i64)
     };
     ::libcc2rs::VolatileAccess::new().get({
-        (*total_6.with(Value::clone).borrow_mut()).prefix_inc();
+        (*total_7.with(Value::clone).borrow_mut()).prefix_inc();
     });
     printf!(
         b"%d %ld\n",
         ((before >= 900_i64) as i32),
-        ::libcc2rs::VolatileAccess::new().get({ total_6.with(|rc| *rc.borrow()) })
+        ::libcc2rs::VolatileAccess::new().get({ total_7.with(|rc| *rc.borrow()) })
     );
     {
         let __access = ::libcc2rs::VolatileAccess::new();
-        n_5.with(|rc| *rc.borrow_mut() = 0)
+        n_6.with(|rc| *rc.borrow_mut() = 0)
     };
     {
         let mut i: i32 = 0;
@@ -319,13 +357,13 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d\n",
-        ::libcc2rs::VolatileAccess::new().get({ n_5.with(|rc| *rc.borrow()) })
+        ::libcc2rs::VolatileAccess::new().get({ n_6.with(|rc| *rc.borrow()) })
     );
     0
 }
 ::libcc2rs::foreign_function!(ualarm_foreign = ualarm(a0: u32 , a1: u32 , ) -> u32 );
 pub fn __cpp2rust_init_globals() {
     let _ = __cpp2rust_actions_1.with(|_| ());
-    let _ = n_5.with(|_| ());
-    let _ = total_6.with(|_| ());
+    let _ = n_6.with(|_| ());
+    let _ = total_7.with(|_| ());
 }

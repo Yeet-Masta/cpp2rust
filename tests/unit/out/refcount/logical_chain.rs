@@ -32,7 +32,7 @@ fn main_0(c: i32, v: Ptr<Ptr<i8>>) -> i32 {
         {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_u8_bytes();
             __bytes.push(b'\n');
-            match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                 true => 0,
                 false => -1,
             }

@@ -11,6 +11,24 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
     base_: *const i32,
@@ -69,8 +87,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_1: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_1: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 pub type anon_2 = usize;
 pub const anon_2___local: anon_2 = 3;
 #[repr(C)]
@@ -612,7 +630,7 @@ pub unsafe fn f0_3() -> i32 {
     };
     return 0;
 }
-pub static mut g0_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { f0_3() });
+pub static mut g0_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { f0_3() });
 impl Constructor<()> for S0 {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -668,6 +686,6 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_1);
-    std::cell::LazyCell::force(&*&raw const g0_4);
+    libcc2rs::LazyStatic::get(&raw mut npos_1);
+    libcc2rs::LazyStatic::get(&raw mut g0_4);
 }

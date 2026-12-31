@@ -35,6 +35,24 @@ pub struct __pthread_mutex_s {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_exception {
@@ -1015,12 +1033,12 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_0() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_3);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_3)).__base);
+    libcc2rs::LazyStatic::get(&raw mut category_3);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_3)).__base);
 }
 pub unsafe fn system_category_1() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_4);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_4)).__base);
+    libcc2rs::LazyStatic::get(&raw mut category_4);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_4)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1272,8 +1290,8 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_3: std::cell::LazyCell<std___cpp2rust_generic_category> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut category_3: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
@@ -1281,15 +1299,15 @@ static mut category_3: std::cell::LazyCell<std___cpp2rust_generic_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_3),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_3,
+                )))
             });
             __static
         }
     });
-static mut category_4: std::cell::LazyCell<std___cpp2rust_system_category> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
                 let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
@@ -1297,9 +1315,9 @@ static mut category_4: std::cell::LazyCell<std___cpp2rust_system_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_4),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_4,
+                )))
             });
             __static
         }
@@ -1545,8 +1563,8 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_7: std::cell::LazyCell<std_nullopt_t> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut nullopt_7: libcc2rs::LazyStatic<std_nullopt_t> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -1987,7 +2005,7 @@ unsafe fn main_0() -> i32 {
     };
     std_optional_std_unique_ptr_int__std_default_delete_int___::operator_assign_12(
         LvalueRef::bind(&raw mut m.p),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_7)),
+        (*libcc2rs::LazyStatic::get(&raw mut nullopt_7)),
     );
     let mut mu: std_optional_std_mutex_ = <std_optional_std_mutex_>::default();
     let _dtor_mu = DestroyGuard::new(&raw mut mu);
@@ -2091,5 +2109,5 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const nullopt_7);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_7);
 }

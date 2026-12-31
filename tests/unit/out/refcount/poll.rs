@@ -30,17 +30,11 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"x")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((1_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        } == 1_isize)
+        (libcc2rs::c_write(
+            ({ (*fds.borrow())[(1) as usize] }),
+            ((Ptr::<i8>::from_string_literal(b"x")).to_any()),
+            (1_usize)
+        ) == 1_isize)
     );
     let pfd: Value<Box<[libcc2rs::Pollfd]>> = Rc::new(RefCell::new(
         (0..2)
@@ -53,68 +47,16 @@ fn main_0() -> i32 {
     (*pfd.borrow_mut())[(1) as usize].fd = -1_i32;
     (*pfd.borrow_mut())[(1) as usize].events = 1_i16;
     (*pfd.borrow_mut())[(1) as usize].revents = 42_i16;
-    assert!(
-        ({
-            let mut __tmp_1 = { pfd.decay() };
-            let __timeout = nix::poll::PollTimeout::try_from((0).max(-1))
-                .unwrap_or(nix::poll::PollTimeout::NONE);
-            let mut __idx = Vec::new();
-            let mut __wanted = Vec::new();
-            let mut __events = Vec::new();
-            for __i in 0..((2 as ::libc::nfds_t) as usize) {
-                let (__fd, __ev) = (__tmp_1).offset(__i).with(|__e| (__e.fd, __e.events));
-                (__tmp_1).offset(__i).with_mut(|__e| __e.revents = 0);
-                if __fd >= 0 {
-                    __idx.push(__i);
-                    __wanted.push(__fd);
-                    __events.push(__ev);
-                }
-            }
-            FdRegistry::with_fds(&__wanted, |__b| {
-                let mut __pfds: Vec<nix::poll::PollFd> = __b
-                    .iter()
-                    .zip(&__events)
-                    .map(|(&__fd, &__ev)| {
-                        nix::poll::PollFd::new(__fd, nix::poll::PollFlags::from_bits_truncate(__ev))
-                    })
-                    .collect();
-                match nix::poll::poll(&mut __pfds, __timeout) {
-                    Ok(__count) => {
-                        for (__slot, &__i) in __pfds.iter().zip(&__idx) {
-                            let __rev = match __slot.revents() {
-                                Some(__r) => __r.bits(),
-                                None => 0,
-                            };
-                            (__tmp_1).offset(__i).with_mut(|__e| __e.revents = __rev);
-                        }
-                        __count
-                    }
-                    Err(__e) => {
-                        libcc2rs::cpp2rust_errno().write(__e as i32);
-                        -1
-                    }
-                }
-            })
-        } == 1)
-    );
+    assert!((libcc2rs::c_poll((pfd.decay()), (2 as ::libc::nfds_t), (0)) == 1));
     assert!(((({ (*pfd.borrow())[(0) as usize].revents } as i32) & 1) != 0));
     assert!((({ (*pfd.borrow())[(1) as usize].revents } as i32) == 0));
     let ch: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
-        ({
-            let mut __tmp_2 = { (ch.as_pointer()).to_any() };
-            match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
-                (__tmp_2)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((1_usize), |__buf| nix::unistd::read(__fd, __buf))
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 1_isize)
+        (libcc2rs::c_read(
+            ({ (*fds.borrow())[(0) as usize] }),
+            ((ch.as_pointer()).to_any()),
+            (1_usize)
+        ) == 1_isize)
     );
     assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
     assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));

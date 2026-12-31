@@ -58,7 +58,8 @@ pub fn c_fcntl(fd: i32, cmd: i32, va: &[VaArg]) -> i32 {
     let lock = || Ptr::<Flock>::get(&va[0]);
     let call = |arg: FcntlArg| {
         let mut result = -1;
-        c_status(FdRegistry::with_fd(fd, |fd| nix::fcntl::fcntl(fd, arg)).map(|r| result = r));
+        let call = || FdRegistry::with_fd(fd, |fd| nix::fcntl::fcntl(fd, arg));
+        c_status(crate::without_turn(call).map(|r| result = r));
         result
     };
     match cmd {

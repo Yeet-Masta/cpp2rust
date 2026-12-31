@@ -106,10 +106,19 @@ If the function returns a `char *`, it is a pointer to the same place of the
 argument, or else to a copy of the string.
 
 The rest needs rules: the functions with variadic arguments, those that call a
-function of the program or keep a pointer, and in the refcount model those that
-make a file descriptor, which has to be registered, and those of threads, which
-have identifiers of the runtime. `ConverterRefCount::IsForeignFunction` has the
-names of the functions that the types don't tell apart.
+function of the program or keep a pointer, and in the refcount model those of
+threads, which have identifiers of the runtime.
+`ConverterRefCount::IsForeignFunction` has the names of the functions that the
+types don't tell apart.
+
+In the refcount model the other threads run during the call, as it may block.
+
+The structs with pointers in them, like `struct msghdr`, `struct sigevent`, and
+`struct aiocb`, are translated too, but no function of C can use them then. The
+headers in `cpp2rust/library` that replace `<sys/socket.h>`, `<aio.h>`,
+`<spawn.h>`, `<time.h>`, and others have versions of these functions in C, which
+[are translated](../rules/library.md#classes-cpp2rustlibrary) with the program
+and pass the members to a rule one by one.
 
 A rule that only `tgt_refcount.rs` has a version of, like those of `<regex.h>`,
 isn't used by the unsafe model, which calls the function directly.
@@ -127,9 +136,8 @@ a file not at all. `mprotect` has no effect.
 nix has its own `FdSet`, but it is stricter than the C one: it ties the set to
 the lifetimes of the descriptors it holds. A C `fd_set` is just a set of
 integers that accepts anything; whether the descriptors are valid is only
-checked by the `select` call that eventually receives the set. `CFdSet` keeps
-the C behavior by storing plain integers, and the `select` rule builds the nix
-`FdSet` from it at call time.
+checked by the `select` call that eventually receives the set. `CFdSet` has the
+128 bytes of the `fd_set` of C, which `select` gets a copy of.
 
 ## The sockaddr family
 
@@ -143,27 +151,12 @@ remaining members at their C offsets. A cast in the source program becomes a
 the struct through that byte layout as the target type, so any member of the
 family can be viewed as any other, exactly as in C.
 
-The call boundary works the same way. `Sockaddr::decode` reads the family from
-the first two bytes and reinterprets the pointer as the concrete type before
-handing nix a typed address:
-
-```rust
-pub fn decode(
-    addr: &Ptr<Sockaddr>,
-    _len: u32,
-) -> Option<Box<dyn SockaddrLike>> {
-    let family = addr.reinterpret_cast::<u16>().read();
-    if family == libc::AF_INET as u16 {
-        let m = addr.reinterpret_cast::<SockaddrIn>().read();
-        Some(Box::new(nix::sys::socket::SockaddrIn::from(m.to_libc())))
-    }
-    // ... AF_INET6 and AF_UNIX in the same way ...
-}
-```
-
-`Sockaddr::encode` goes the other way, writing an address returned by nix into
-the caller's buffer through the concrete shim. `Ifaddrs` hands out its addresses
-as `Ptr<Sockaddr>` values ready to be reinterpreted.
+The call boundary works the same way. The functions of `rules/socket/shim.rs`
+copy as many bytes as the length says from the pointer to the native address,
+and write the bytes of an address that the function returns back, as many as fit
+in the buffer of the caller. Hence, addresses of any family can be used, and
+those that are too short fail as in C. `Ifaddrs` hands out its addresses as
+`Ptr<Sockaddr>` values ready to be reinterpreted.
 
 ## Non-uniform fields
 

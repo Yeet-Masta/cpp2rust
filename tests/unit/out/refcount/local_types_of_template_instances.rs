@@ -1060,6 +1060,38 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(32)]
 pub struct std___cpp2rust_tree_link {
@@ -2689,10 +2721,10 @@ pub fn dbl_26(mut x: i32) -> i32 {
 pub fn neg_27(mut x: i32) -> i32 {
     return -x;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static P1_28: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"p1\0")));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static P2_29: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"p2\0")));
 );
 pub fn counter_30(__return: Ptr<std_shared_ptr_std_function_int_____>) {
@@ -3193,7 +3225,7 @@ pub struct Node_32 {
     #[byte_size(8)]
     pub next: Ptr<Node_32>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_33: Value<Ptr<Node_32>> = Rc::new(RefCell::new(Ptr::<Node_32>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____std_vector_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref____std_allocator_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_______false_ { fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t = t.as_pointer(); let u = u.as_pointer(); swap(((t ).clone()).bind_lvalue(), ((u ).clone()).bind_lvalue()) ;
@@ -3222,6 +3254,8 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_
 } }
 impl Constructor<(LvalueRef<Const<Self >>,)> for std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__::constructor_3(__return.clone(), LvalueRef::bind((args ).clone() )) ;
 } }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_double____ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_double____::copy_assign is never defined")

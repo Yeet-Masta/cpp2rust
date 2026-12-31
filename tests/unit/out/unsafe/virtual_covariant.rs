@@ -831,6 +831,24 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Node {
@@ -907,8 +925,8 @@ impl Node {
 impl Node {
     pub unsafe fn label(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<libc::c_char>>> {
         let this = (this.as_ptr() as *const Node);
-        std::cell::LazyCell::force(&*&raw const s_16);
-        return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut s_16)));
+        libcc2rs::LazyStatic::get(&raw mut s_16);
+        return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut s_16)));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Node>>) {
         let _a0 = (_a0.as_ptr() as *const Node);
@@ -927,7 +945,7 @@ impl Destructible for Node {
         Self::delete_virtual(this)
     }
 }
-static mut s_16: std::cell::LazyCell<Vec<libc::c_char>> = std::cell::LazyCell::new(|| unsafe {
+static mut s_16: libcc2rs::LazyStatic<Vec<libc::c_char>> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
             (c"node".as_ptr()),
@@ -938,9 +956,9 @@ static mut s_16: std::cell::LazyCell<Vec<libc::c_char>> = std::cell::LazyCell::n
         )
         .to_vec();
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut s_16),
-            ))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                &raw mut s_16,
+            )))
         });
         __static
     }
@@ -2346,12 +2364,12 @@ impl Log {
 impl Log {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Log>>) {
         let _a0 = (_a0.as_ptr() as *const Log);
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_inc();
     }
     pub unsafe fn id(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Log);
@@ -2362,13 +2380,13 @@ impl Destructible for Log {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Log);
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_dec();
     }
     unsafe fn delete_object(this: *mut Self) {
         Self::delete_virtual(this)
     }
 }
-pub static mut cnt_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut cnt_18: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -2629,7 +2647,7 @@ unsafe fn main_0() -> i32 {
         let mut p: *mut Log = (&mut l.__base as *mut Log);
         libc::printf(
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)),
+            (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
             (Log::id_virtual(LvalueRef::bind(&raw mut (*p)))),
             (Log::id(LvalueRef::bind(&raw mut m))),
         );
@@ -2641,13 +2659,13 @@ unsafe fn main_0() -> i32 {
         let z: *mut Log = &mut arr[(1) as usize].__base;
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)),
+            (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
             (Log::id_virtual(LvalueRef::bind(&raw mut (*z)))),
         );
     }
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_18)),
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
     );
     object!(mm, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___::constructor_1());
     {
@@ -2730,5 +2748,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const cnt_18);
+    libcc2rs::LazyStatic::get(&raw mut cnt_18);
 }

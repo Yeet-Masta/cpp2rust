@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_expect_0() {
     let mut x: i32 = 42;
-    assert!((((((x) == (42)) as i32) as i64) != 0));
+    assert!(((((((x) == (42)) as i32) as i64) as usize) != 0));
 }
 pub unsafe fn test_ctz_1() {
     assert!((((8_u32).trailing_zeros() as i32) == (3)));

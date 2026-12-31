@@ -10,7 +10,7 @@ pub fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
     let value = value.const_cast();
     return (value.read());
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static selected_1: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -25,13 +25,13 @@ thread_local!(
         })
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static x_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static y_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static assigned_4: Value<i32> = Rc::new(RefCell::new(
         ({
             {
@@ -42,7 +42,7 @@ thread_local!(
         }),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static accumulated_5: Value<i32> = Rc::new(RefCell::new(
         ({
             {
@@ -53,7 +53,7 @@ thread_local!(
         }),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static call_assigned_6: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
@@ -85,7 +85,7 @@ pub fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
     let value = value.const_cast();
     return value.with(|__s| __s.value);
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static aggregate_selected_9: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_4: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -104,13 +104,13 @@ thread_local!(
         }))
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static left_10: Value<u64> = Rc::new(RefCell::new(3_u64));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static right_11: Value<usize> = Rc::new(RefCell::new(7_usize));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static mapped_selected_12: Value<usize> = Rc::new(RefCell::new(
         ((libcc2rs::min(
             (left_10.with(|rc| *rc.borrow())),
@@ -122,7 +122,7 @@ pub fn get_13() -> usize {
     let _ = value_14.with(|_| ());
     return value_14.with(|rc| *rc.borrow());
 }
-thread_local!(
+libcc2rs::shared_static!(
     static value_14: Value<usize> = Rc::new(RefCell::new(
         ((libcc2rs::max(
             (left_10.with(|rc| *rc.borrow())),
@@ -191,7 +191,7 @@ fn main_0() -> i32 {
     }
     return 0;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static aggregate_static_16: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_6: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -210,6 +210,40 @@ thread_local!(
         }))
     }));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = selected_1.with(|_| ());
     let _ = x_2.with(|_| ());

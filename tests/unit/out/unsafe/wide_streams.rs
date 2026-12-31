@@ -13,6 +13,18 @@ pub struct __mbstate_t_struct {
     pub __count: i32,
     pub __value: u32,
 }
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn mbrtowc_0(
     mut to: *mut i32,
     mut from: *const libc::c_char,
@@ -20,8 +32,8 @@ pub unsafe fn mbrtowc_0(
     mut ps: *mut __mbstate_t_struct,
 ) -> usize {
     if ((ps).is_null()) {
-        ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_1))
-            as *mut __mbstate_t_struct);
+        ps =
+            (&raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_1)) as *mut __mbstate_t_struct);
     }
     if ((from).is_null()) {
         to = std::ptr::null_mut();
@@ -57,8 +69,8 @@ pub unsafe fn mbrtowc_0(
     }
     return (-2_i32 as usize);
 }
-static mut internal_1: std::cell::LazyCell<__mbstate_t_struct> =
-    std::cell::LazyCell::new(|| unsafe { <__mbstate_t_struct>::default() });
+static mut internal_1: libcc2rs::LazyStatic<__mbstate_t_struct> =
+    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t_struct>::default() });
 pub unsafe fn wcrtomb_2(
     mut to: *mut libc::c_char,
     mut c: i32,
@@ -96,8 +108,8 @@ pub unsafe fn mbsnrtowcs_3(
     mut ps: *mut __mbstate_t_struct,
 ) -> usize {
     if ((ps).is_null()) {
-        ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_4))
-            as *mut __mbstate_t_struct);
+        ps =
+            (&raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_4)) as *mut __mbstate_t_struct);
     }
     let mut state: __mbstate_t_struct = (*ps);
     let mut next: *const libc::c_char = (*from);
@@ -137,8 +149,8 @@ pub unsafe fn mbsnrtowcs_3(
     }
     return count;
 }
-static mut internal_4: std::cell::LazyCell<__mbstate_t_struct> =
-    std::cell::LazyCell::new(|| unsafe { <__mbstate_t_struct>::default() });
+static mut internal_4: libcc2rs::LazyStatic<__mbstate_t_struct> =
+    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t_struct>::default() });
 pub unsafe fn mbsrtowcs_5(
     mut to: *mut i32,
     mut from: *mut *const libc::c_char,
@@ -154,7 +166,7 @@ pub unsafe fn mbsrtowcs_5(
             _bytes,
             size,
             if ((ps).is_null()) {
-                (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_6))
+                (&raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_6))
                     as *mut __mbstate_t_struct)
             } else {
                 ps
@@ -162,8 +174,8 @@ pub unsafe fn mbsrtowcs_5(
         )
     });
 }
-static mut internal_6: std::cell::LazyCell<__mbstate_t_struct> =
-    std::cell::LazyCell::new(|| unsafe { <__mbstate_t_struct>::default() });
+static mut internal_6: libcc2rs::LazyStatic<__mbstate_t_struct> =
+    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t_struct>::default() });
 pub unsafe fn wcsnrtombs_7(
     mut to: *mut libc::c_char,
     mut from: *mut *const i32,

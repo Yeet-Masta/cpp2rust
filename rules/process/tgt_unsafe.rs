@@ -47,3 +47,9 @@ unsafe fn f9(a0: *const libc::c_char, a1: *const libc::c_char, va: Box<[VaArg]>)
 unsafe fn f10() -> i32 {
     libc::fork()
 }
+
+unsafe fn f12(a0: i32, a1: u32, a2: *mut i32, a3: i32) -> i32 {
+    let (__fields, __result) = libcc2rs::wait_for_child(a0, a1, a3);
+    a2.cast::<[i32; 5]>().write(__fields);
+    __result
+}

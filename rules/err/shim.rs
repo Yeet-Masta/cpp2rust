@@ -30,7 +30,7 @@ fn write(format: Ptr<i8>, va: impl VaArgs, error: Option<i32>) {
     } else {
         format.with_c_bytes(|format| message(Some(format), va, error))
     };
-    crate::c_stderr().with_mut(|file| file.write(&line));
+    crate::c_stderr().write_stream(&line);
 }
 
 pub fn c_warn(format: Ptr<i8>, va: impl VaArgs) {

@@ -336,13 +336,31 @@ impl Un {
         Unused_int_::constructor_1(&raw mut (*this).a, 3);
     }
 }
-pub static mut un_3: std::cell::LazyCell<Un> = std::cell::LazyCell::new(|| unsafe {
+pub static mut un_3: libcc2rs::LazyStatic<Un> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: Un = ZeroInitialization::zero_init();
         Un::constructor_1(&raw mut __v);
         __v
     }
 });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn exchange_0(
     object: LvalueRef<*mut i64>,
     value: RvalueRef<*mut ::libc::c_void>,
@@ -364,5 +382,5 @@ pub unsafe fn exchange_1(
     return old;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const un_3);
+    libcc2rs::LazyStatic::get(&raw mut un_3);
 }

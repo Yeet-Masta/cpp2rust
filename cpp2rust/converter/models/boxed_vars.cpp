@@ -39,7 +39,8 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
     return true;
   }
   auto type = GetConvertedVarType(decl);
-  if (TypeNeedsDestruction(type)) {
+  // The function of the attribute takes its address, too.
+  if (TypeNeedsDestruction(type) || decl->hasAttr<clang::CleanupAttr>()) {
     return false;
   }
   if (type->isConstantArrayType()) {

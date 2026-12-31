@@ -5,7 +5,11 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
 
-use crate::{FnPtr, Ptr, cpp2rust_errno, cpp2rust_errno_unsafe, defer_signal, is_accessing};
+use crate::thread::{is_blocked, run_handler_in_turn, runtime_static};
+use crate::{
+    FnPtr, Ptr, cpp2rust_errno, cpp2rust_errno_unsafe, defer_signal, is_accessing, use_handlers,
+    without_foreign_turn, without_turn,
+};
 
 // The first is that of no signal.
 const SIGNALS: usize = 65;
@@ -60,21 +64,26 @@ impl HandlerTable for UnsafeTable {
     }
 }
 
-thread_local! {
+runtime_static! {
     static FUNCTIONS: RefCell<HashMap<i32, Handler>> = RefCell::default();
 }
 
-// Runs in the thread that set the handler, whose objects it can access. As in
-// any signal handler, it is an error to access one that is being written,
-// unless it is volatile or atomic.
+// Runs in the turn of the thread. As in any signal handler, it is an error to
+// access an object that is being written, unless it is volatile or atomic.
 extern "C" fn run_safe(signal: i32) {
-    let handler = FUNCTIONS.with(|functions| functions.borrow().get(&signal).cloned());
-    if let Some(handler) = handler {
-        run_after_access(signal, move || handler.call(signal));
-    }
+    run_after_access(signal, move || {
+        let handler = FUNCTIONS.with(|functions| functions.borrow().get(&signal).cloned());
+        if let Some(handler) = handler {
+            handler.call(signal);
+        }
+    });
 }
 
 fn run_after_access(signal: i32, handler: impl FnOnce() + 'static) {
+    if is_blocked() {
+        run_handler_in_turn(handler);
+        return;
+    }
     if !is_accessing() {
         handler();
         return;
@@ -174,6 +183,7 @@ fn change_action<T: HandlerTable>(
     let mut old = unsafe { std::mem::zeroed::<libc::sigaction>() };
     let mut old_function = T::from_address(DEFAULT);
     let result = if let Some(action) = &action {
+        use_handlers();
         let address = T::address(&action.handler);
         let with_info = action.flags & libc::SA_SIGINFO != 0;
         let is_function = !with_info && address != DEFAULT && address != IGNORE;
@@ -316,8 +326,8 @@ type InfoHandler = FnPtr<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>;
 
 static INFO_HANDLER: AtomicUsize = AtomicUsize::new(0);
 
-thread_local! {
-    static INFO_FUNCTION: RefCell<Option<InfoHandler>> = const { RefCell::new(None) };
+runtime_static! {
+    static INFO_FUNCTION: RefCell<Option<InfoHandler>> = RefCell::new(None);
 }
 
 struct Info {
@@ -383,14 +393,14 @@ extern "C" fn run_info_unsafe(signal: i32, info: *mut libc::siginfo_t, _: *mut l
 }
 
 extern "C" fn run_info_safe(signal: i32, info: *mut libc::siginfo_t, _: *mut libc::c_void) {
-    if let Some(handler) = INFO_FUNCTION.with(|handler| handler.borrow().clone()) {
-        let i = Info::new(signal, info);
-        run_after_access(signal, move || {
+    let i = Info::new(signal, info);
+    run_after_access(signal, move || {
+        if let Some(handler) = INFO_FUNCTION.with(|handler| handler.borrow().clone()) {
             handler.call(
                 signal, i.code, i.error, i.pid, i.uid, i.status, i.band, i.fd, i.value,
             )
-        });
-    }
+        }
+    });
 }
 
 /// # Safety
@@ -402,7 +412,7 @@ pub unsafe fn set_siginfo_handler_unsafe(handler: UnsafeInfoHandler) {
 
 pub fn set_siginfo_handler(handler: InfoHandler) {
     let _blocked = BlockedSignals::new(u64::MAX);
-    INFO_FUNCTION.set(Some(handler));
+    INFO_FUNCTION.with(|function| function.replace(Some(handler)));
 }
 
 // The previous mask and the error. Doesn't change it if how is -1.
@@ -418,14 +428,54 @@ pub fn pending_signals() -> u64 {
 }
 
 pub fn suspend_until_signal(mask: u64) -> i32 {
-    unsafe { libc::sigsuspend(&from_mask(mask)) }
+    without_turn(|| unsafe { libc::sigsuspend(&from_mask(mask)) })
 }
 
 // The signal and the error.
 pub fn wait_for_signal(mask: u64) -> (i32, i32) {
     let mut signal = 0;
-    let error = unsafe { libc::sigwait(&from_mask(mask), &mut signal) };
+    let error = without_turn(|| unsafe { libc::sigwait(&from_mask(mask), &mut signal) });
     (signal, error)
+}
+
+/// Waits for one of the signals, for ever if the time is negative. Gives the
+/// arguments of a handler with SA_SIGINFO, and the signal or -1.
+pub fn wait_for_signal_info(mask: u64, sec: i64, nsec: i64) -> ([i64; 8], i32) {
+    let mut info = unsafe { std::mem::zeroed::<libc::siginfo_t>() };
+    let time = libc::timespec {
+        tv_sec: sec as _,
+        tv_nsec: nsec as _,
+    };
+    let time = if sec < 0 {
+        std::ptr::null()
+    } else {
+        std::ptr::from_ref(&time)
+    };
+    let signal = unsafe { libc::sigtimedwait(&from_mask(mask), &mut info, time) };
+    let i = Info::new(signal, &info);
+    let fields = [
+        i.code.into(),
+        i.error.into(),
+        i.pid.into(),
+        i.uid.into(),
+        i.status.into(),
+        i.band,
+        i.fd.into(),
+        i.value as i64,
+    ];
+    (fields, signal)
+}
+
+pub fn queue_signal(process: libc::pid_t, signal: i32, value: u64) -> i32 {
+    let value = libc::sigval {
+        sival_ptr: std::ptr::without_provenance_mut(value as usize),
+    };
+    unsafe { libc::sigqueue(process, signal, value) }
+}
+
+pub(crate) fn with_mask<R>(mask: Option<u64>, f: impl FnOnce(*const libc::sigset_t) -> R) -> R {
+    let mask = mask.map(from_mask);
+    f(mask.as_ref().map_or(std::ptr::null(), std::ptr::from_ref))
 }
 
 // Calls the handler of the program, unless the kernel has to do more than that,
@@ -458,30 +508,54 @@ pub unsafe fn raise_signal_unsafe(signal: i32) -> i32 {
     })
 }
 
+/// The functions of the unsafe model that take a set of signals.
+pub mod unsafe_signal {
+    use super::with_mask;
+
+    /// # Safety
+    /// Same contract as C's `ppoll`.
+    #[cfg(target_os = "linux")]
+    pub unsafe fn ppoll(
+        fds: *mut libc::pollfd,
+        count: u64,
+        time: *const libc::timespec,
+        mask: Option<u64>,
+    ) -> i32 {
+        with_mask(mask, |mask| unsafe { libc::ppoll(fds, count, time, mask) })
+    }
+
+    /// # Safety
+    /// Same contract as C's `pselect`.
+    pub unsafe fn pselect(
+        count: i32,
+        sets: [*mut libc::fd_set; 3],
+        time: *const libc::timespec,
+        mask: Option<u64>,
+    ) -> i32 {
+        let [read, write, except] = sets;
+        with_mask(mask, |mask| unsafe {
+            libc::pselect(count, read, write, except, time, mask)
+        })
+    }
+}
+
 pub fn raise_signal(signal: i32) -> i32 {
     raise::<SafeTable>(signal, |handler| handler.call(signal))
 }
 
 // Functions of the refcount model, whose errno isn't the one of C.
 
-fn with_errno(result: i32) -> i32 {
-    if result == -1 {
-        cpp2rust_errno().write(last_error());
-    }
-    result
-}
-
 pub fn send_signal(process: libc::pid_t, signal: i32) -> i32 {
-    with_errno(unsafe { libc::kill(process, signal) })
+    without_foreign_turn(|| unsafe { libc::kill(process, signal) })
 }
 
 pub fn send_signal_to_group(group: libc::pid_t, signal: i32) -> i32 {
-    with_errno(unsafe { libc::killpg(group, signal) })
+    without_foreign_turn(|| unsafe { libc::killpg(group, signal) })
 }
 
 pub fn wait_until_signal(mask: Option<u64>) -> i32 {
-    with_errno(match mask {
-        Some(mask) => suspend_until_signal(mask),
+    without_foreign_turn(|| match mask {
+        Some(mask) => unsafe { libc::sigsuspend(&from_mask(mask)) },
         None => pause(),
     })
 }

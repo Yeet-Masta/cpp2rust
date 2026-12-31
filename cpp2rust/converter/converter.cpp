@@ -1994,7 +1994,8 @@ bool Converter::NeedsScopedDestructor(const clang::VarDecl *decl) const {
   if (!decl->isLocalVarDecl() || IsGlobalVar(decl)) {
     return false;
   }
-  return VarTypeNeedsDestructor(decl->getType());
+  return VarTypeNeedsDestructor(decl->getType()) ||
+         decl->hasAttr<clang::CleanupAttr>();
 }
 
 bool Converter::NeedsStaticDestructor(const clang::VarDecl *decl) const {
@@ -2025,13 +2026,47 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
     return;
   }
   auto name = GetNamedDeclAsString(decl);
+  auto guard = GetScopeGuard(decl);
   StrCat(token::kSemiColon);
   if (hoisted_guards_.contains(decl)) {
-    StrCat(std::format("_dtor_{} = Some({})", name, DestructorGuard(name)));
+    StrCat(std::format("_dtor_{} = Some({})", name, guard));
     scoped_objects_.push_back(decl);
     return;
   }
-  StrCat(std::format("let _dtor_{} = {}", name, DestructorGuard(name)));
+  StrCat(std::format("let _dtor_{} = {}", name, guard));
+}
+
+std::string Converter::GetScopeGuard(const clang::VarDecl *decl) {
+  auto name = GetNamedDeclAsString(decl);
+  auto *cleanup = decl->getAttr<clang::CleanupAttr>();
+  if (!cleanup) {
+    return DestructorGuard(name);
+  }
+  // The function is called with the address of the variable, before the
+  // destructor.
+  auto *function = cleanup->getFunctionDecl();
+  auto type = decl->getType();
+  auto *var = const_cast<clang::VarDecl *>(decl);
+  auto loc = decl->getLocation();
+  auto *ref = clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc, type,
+                                         clang::VK_LValue);
+  clang::Expr *address = clang::UnaryOperator::Create(
+      ctx_, ref, clang::UO_AddrOf, ctx_.getPointerType(type), clang::VK_PRValue,
+      clang::OK_Ordinary, loc, false, {});
+  auto param = function->getParamDecl(0)->getType();
+  if (!ctx_.hasSameUnqualifiedType(param, address->getType())) {
+    address =
+        clang::ImplicitCastExpr::Create(ctx_, param, clang::CK_BitCast, address,
+                                        nullptr, clang::VK_PRValue, {});
+  }
+  bool destroys = VarTypeNeedsDestructor(type);
+  auto guard = std::format(
+      "{{ let __address = {}; ScopeGuard::new(move || {} {{ {}({}); }}) }}",
+      ConvertFreshRValue(address), keyword_unsafe_,
+      GetNamedDeclAsString(function->getCanonicalDecl()),
+      *keyword_unsafe_ ? "__address" : "__address.clone()");
+  return destroys ? std::format("({}, {})", guard, DestructorGuard(name))
+                  : guard;
 }
 
 std::string Converter::DestructorGuard(std::string_view name) {
@@ -3895,12 +3930,29 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
     temps = ConvertCallExpr(expr);
     str = std::move(buf).str();
   }
+  if (*keyword_unsafe_ && UsesCancellation()) {
+    str = AddCancellationPoint(expr, std::move(str));
+  }
   if (!isVoid() && CallReturnsReferenceMarker(expr)) {
     str = GetReferredObjectPointer(std::format("({})", str),
                                    GetReturnTypeOfFunction(expr));
   }
   EmitCallResult(expr, std::move(str), temps ? &*temps : nullptr);
   return false;
+}
+
+std::string Converter::AddCancellationPoint(clang::CallExpr *expr,
+                                            std::string call) {
+  auto *callee = expr->getDirectCallee();
+  if (!callee || !IsCancellationPoint(callee) || IsUserDefinedDecl(callee)) {
+    return call;
+  }
+  if (callee->getName().starts_with("pthread_cond_")) {
+    auto cond = ConvertFreshRValue(expr->getArg(0));
+    return std::format("libcc2rs::cancellable_wait({}, || unsafe {{ {} }})",
+                       cond, call);
+  }
+  return std::format("libcc2rs::cancellable(|| unsafe {{ {} }})", call);
 }
 
 bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
@@ -7195,7 +7247,7 @@ void Converter::ConvertLibraryRecordInitList(clang::InitListExpr *expr) {
       return;
     }
     StrCat(std::format("__record.{} =", GetNamedDeclAsString(field)));
-    ConvertVarInit(field->getType(), init);
+    ConvertLibraryFieldInit(field->getType(), init);
     StrCat(token::kSemiColon);
   };
   if (type->isUnionType()) {
@@ -10119,6 +10171,19 @@ void Converter::PlaceholderCtx::dump() const {
                << ", materialize_idx: " << materialize_idx << '\n';
 }
 
+std::string Converter::GetWordCast(clang::Expr *expr, unsigned index) {
+  auto type = GetParamType(expr, index);
+  if (!type || !(*type)->isIntegerType()) {
+    return "";
+  }
+  auto is_word = [](llvm::StringRef type) {
+    return type == "usize" || type == "u64";
+  };
+  auto from = Mapper::Map(*this, *type);
+  auto to = Mapper::GetParamType(*this, expr, index);
+  return from != to && is_word(from) && is_word(to) ? to : "";
+}
+
 std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
                                           const PlaceholderCtx &ph_ctx) {
   bool is_call = clang::isa<clang::CallExpr, clang::CXXConstructExpr>(expr);
@@ -11004,6 +11069,9 @@ std::string Converter::ConvertIRFragment(
         borrows_ = false;
       }
       borrows_ |= outer_borrows;
+      if (auto cast = GetWordCast(expr, arg_idx); !cast.empty()) {
+        value = std::format("({} as {})", value, cast);
+      }
       if (auto marker =
               RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx);
           marker && passes_pointer) {

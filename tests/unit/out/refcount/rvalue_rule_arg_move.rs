@@ -6,10 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
+libcc2rs::shared_static!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -97,6 +97,38 @@ fn main_0() -> i32 {
     );
     return if ok { 0 } else { 1 };
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -111,6 +143,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
         Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());
     let _ = moves_1.with(|_| ());

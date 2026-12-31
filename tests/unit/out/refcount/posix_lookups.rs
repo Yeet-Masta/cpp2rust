@@ -55,7 +55,7 @@ pub fn trees_3() {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -114,7 +114,7 @@ pub fn trees_3() {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -194,9 +194,7 @@ pub fn tables_5() {
                     {
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"full")).to_c_u8_bytes();
                         __bytes.push(b'\n');
-                        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
-                            == __bytes.len()
-                        {
+                        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                             true => 0,
                             false => -1,
                         }
@@ -338,7 +336,7 @@ pub fn dirs_8() {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -642,25 +640,12 @@ pub fn system__13() {
         Box::<[VaArg]>::from([(Ptr::<i8>::from_string_literal(b"x")).into(), (3).into()]).iter(),
     );
     ({ closelog_foreign() });
-    let mut fd: i32 = {
-        let __mode = match Box::<[VaArg]>::from([]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (Ptr::<i8>::from_string_literal(b"/dev/null")).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDWR)),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (Ptr::<i8>::from_string_literal(b"/dev/null")),
+        (::libc::O_RDWR),
+        &Box::<[VaArg]>::from([]),
+    );
     printf!(b"%d ", libcc2rs::c_dup3((fd), (20), (::libc::O_CLOEXEC)));
     printf!(
         b"%d\n",

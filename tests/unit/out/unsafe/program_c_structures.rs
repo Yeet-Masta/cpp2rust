@@ -9,6 +9,18 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct list_head {
     pub next: *mut list_head,
     pub prev: *mut list_head,
@@ -183,11 +195,11 @@ pub union anon_14 {
     pub f: f32,
     pub u: u32,
 }
-pub static mut pun_15: std::cell::LazyCell<anon_14> =
-    std::cell::LazyCell::new(|| unsafe { <anon_14>::default() });
-pub static mut cmps_16: std::cell::LazyCell<
+pub static mut pun_15: libcc2rs::LazyStatic<anon_14> =
+    libcc2rs::LazyStatic::new(|| unsafe { <anon_14>::default() });
+pub static mut cmps_16: libcc2rs::LazyStatic<
     [Option<unsafe fn(*const libc::c_char, *const libc::c_char) -> i32>; 2],
-> = std::cell::LazyCell::new(|| unsafe {
+> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         Some(strcmp_pointer_17 as unsafe fn(*const libc::c_char, *const libc::c_char) -> i32),
         Some(strcasecmp_like_13 as unsafe fn(*const libc::c_char, *const libc::c_char) -> i32),
@@ -317,16 +329,14 @@ unsafe fn main_0() -> i32 {
                 (b.len),
             );
             c_free((b.b as *mut ::libc::c_void));
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut pun_15)).f = 1.5_f32;
+            (*libcc2rs::LazyStatic::get(&raw mut pun_15)).f = 1.5_f32;
             libc::printf(
                 (c"%#x %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut pun_15)).u),
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut cmps_16))[(0) as usize])
-                    .unwrap()(
+                ((*libcc2rs::LazyStatic::get(&raw mut pun_15)).u),
+                ((((*libcc2rs::LazyStatic::get(&raw mut cmps_16))[(0) as usize]).unwrap()(
                     (c"a".as_ptr().cast_mut()).cast_const(),
                     (c"a".as_ptr().cast_mut()).cast_const(),
-                )) + (((*std::cell::LazyCell::force_mut(&mut *&raw mut cmps_16))[(1) as usize])
-                    .unwrap()(
+                )) + (((*libcc2rs::LazyStatic::get(&raw mut cmps_16))[(1) as usize]).unwrap()(
                     (c"A".as_ptr().cast_mut()).cast_const(),
                     (c"a".as_ptr().cast_mut()).cast_const(),
                 ))),
@@ -337,16 +347,16 @@ unsafe fn main_0() -> i32 {
                 'loop_: while ((i) < (20)) {
                     'for_body: {
                         fibn = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut memo_18))
-                                [(i) as usize] = if ((i) < (2)) {
-                                i
-                            } else {
-                                (((*std::cell::LazyCell::force_mut(&mut *&raw mut memo_18))
-                                    [((i) - (1)) as usize])
-                                    + ((*std::cell::LazyCell::force_mut(&mut *&raw mut memo_18))
-                                        [((i) - (2)) as usize]))
-                            };
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut memo_18))[(i) as usize]
+                            (*libcc2rs::LazyStatic::get(&raw mut memo_18))[(i) as usize] =
+                                if ((i) < (2)) {
+                                    i
+                                } else {
+                                    (((*libcc2rs::LazyStatic::get(&raw mut memo_18))
+                                        [((i) - (1)) as usize])
+                                        + ((*libcc2rs::LazyStatic::get(&raw mut memo_18))
+                                            [((i) - (2)) as usize]))
+                                };
+                            (*libcc2rs::LazyStatic::get(&raw mut memo_18))[(i) as usize]
                         };
                     }
                     i.postfix_inc();
@@ -373,8 +383,8 @@ unsafe fn main_0() -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-static mut memo_18: std::cell::LazyCell<[i32; 20]> =
-    std::cell::LazyCell::new(|| unsafe { [0_i32; 20] });
+static mut memo_18: libcc2rs::LazyStatic<[i32; 20]> =
+    libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 20] });
 pub unsafe fn strcmp_pointer_17(
     mut arg0: *const libc::c_char,
     mut arg1: *const libc::c_char,
@@ -382,6 +392,6 @@ pub unsafe fn strcmp_pointer_17(
     return libc::strcmp((arg0), (arg1));
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const pun_15);
-    std::cell::LazyCell::force(&*&raw const cmps_16);
+    libcc2rs::LazyStatic::get(&raw mut pun_15);
+    libcc2rs::LazyStatic::get(&raw mut cmps_16);
 }

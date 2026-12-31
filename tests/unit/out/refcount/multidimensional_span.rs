@@ -12,6 +12,38 @@ use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     const _: () = assert!(true, "__is_standard_integer<_Tp>::value");;
     const _: () = assert!(true, "__is_standard_integer<_Up>::value");;
@@ -20,7 +52,7 @@ pub fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
@@ -1057,7 +1089,7 @@ impl Default for std_extents_int_ {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_static_size_4: Value<usize> =
         Rc::new(RefCell::new((18446744073709551615 as usize)));
 );
@@ -3208,6 +3240,8 @@ fn main_0() -> i32 {
     };
     0
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = dynamic_extent_1.with(|_| ());
     let _ = __cpp2rust_static_size_4.with(|_| ());

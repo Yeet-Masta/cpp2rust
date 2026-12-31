@@ -5430,6 +5430,38 @@ return ;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_delete_Temporary_ {}
@@ -5851,10 +5883,10 @@ pub fn make_unique_92(__return: Ptr<std_unique_ptr_Noncopy__std_default_delete_N
     );
     return;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static made_93: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static visits_94: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -5898,7 +5930,7 @@ pub fn place_96(n: LvalueRef<i32>) -> LvalueRef<i32> {
     (*visits_94.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((n).clone());
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static temporary_calls_97: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -6030,7 +6062,7 @@ impl Default for Held {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_values_100: Value<
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
     > = {
@@ -6051,25 +6083,25 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_key_101: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static conditional_key_102: Value<i32> = Rc::new(RefCell::new(1));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static owned_key_103: Value<i32> = Rc::new(RefCell::new(2));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_a_104: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_b_105: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_choose_106: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_temporary_107: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -6087,7 +6119,7 @@ thread_local!(
         }
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_conditional_108: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -6102,7 +6134,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_owned_109: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -7665,6 +7697,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int____std___cpp2rust_key_of_map_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int____std_less_int___std_allocator_std_pair_const_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int_____true_ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std___cpp2rust_tree_int__std_pair_const_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int____std___cpp2rust_key_of_map_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int____std_less_int___std_allocator_std_pair_const_int__std_pair_std_unique_ptr_Noncopy__std_default_delete_Noncopy____int_____true_::copy_assign is never defined") } }
 impl MoveAssignable for std_unique_ptr_Nested__std_default_delete_Nested__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {

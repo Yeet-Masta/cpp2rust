@@ -482,6 +482,38 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(this, f_).write({ (*_a0.upgrade().deref()).f_.clone() });
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, MoveAssignable)]
 #[virtual_delete]
 #[memberwise(copy_assign)]
@@ -819,7 +851,7 @@ impl Reg {
         CxxVector::push_back((({ Reg::all() }).as_pointer()).bind_lvalue(), ((f).clone()));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static v_4: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> = {
         let __static: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> =
             Rc::new(RefCell::new({
@@ -836,7 +868,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static r1_5: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
@@ -846,7 +878,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static r2_6: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
@@ -889,7 +921,7 @@ pub struct W {
     #[offset(0)]
     pub v: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static swaps_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn swap_10(a: LvalueRef<W>, b: LvalueRef<W>) {
@@ -1177,7 +1209,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -1317,7 +1349,7 @@ pub struct Node_14 {
     #[byte_size(8)]
     pub next: Ptr<Node_14>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_15: Value<Ptr<Node_14>> = Rc::new(RefCell::new(Ptr::<Node_14>::null()));
 );
 impl Constructor<(LvalueRef<Const<Self>>,)> for W {
@@ -1334,6 +1366,8 @@ impl Constructor<(RvalueRef<Self>,)> for W {
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_int__Base_ref__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__Base_ref__int__::copy_assign is never defined")

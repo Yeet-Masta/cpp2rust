@@ -11,6 +11,24 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct P {
@@ -275,7 +293,7 @@ pub unsafe fn sum_1(o: LvalueRef<Const<Out>>) -> i32 {
     let o = (o.as_ptr() as *const Out);
     return (*o).s;
 }
-pub static mut g_2: std::cell::LazyCell<Out> = std::cell::LazyCell::new(|| unsafe {
+pub static mut g_2: libcc2rs::LazyStatic<Out> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: Out = ZeroInitialization::zero_init();
         {
@@ -637,7 +655,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: M = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut g_2)).s),
+            ((*libcc2rs::LazyStatic::get(&raw mut g_2)).s),
             (M::mk(LvalueRef::bind(&mut (*(temporary!(__tmp_11 = M { z: 3 }))))).s),
         )
     };
@@ -759,5 +777,5 @@ impl Constructor<(RvalueRef<Self>,)> for P {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const g_2);
+    libcc2rs::LazyStatic::get(&raw mut g_2);
 }

@@ -15,6 +15,38 @@ pub struct std_allocator_arg_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -1281,7 +1313,7 @@ fn main_0() -> i32 {
         ({
             open_17(
                 ({
-                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7, ( { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() { true => 0, false => -1, }} ;
+                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7, ( { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
 p .delete() ;
 } } ) ))); out_ptr_15 ( __tmp_7.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) } ) )) , )
                 }),
@@ -1353,9 +1385,11 @@ pub struct Node_19 {
     #[byte_size(8)]
     pub next: Ptr<Node_19>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_20: Value<Ptr<Node_19>> = Rc::new(RefCell::new(Ptr::<Node_19>::null()));
 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_shared_ptr_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_int_::copy_assign is never defined")

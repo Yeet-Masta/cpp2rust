@@ -18,11 +18,11 @@ pub struct std_ranges___access__Begin {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___access__End {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static begin_0: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static end_1: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
@@ -32,7 +32,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static advance_2: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
@@ -42,7 +42,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___next_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static next_3: Value<std_ranges___next_fn> =
         Rc::new(RefCell::new(<std_ranges___next_fn>::default()));
 );
@@ -67,7 +67,7 @@ impl std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char_
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___copy_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static copy_4: Value<std_ranges___copy_fn> =
         Rc::new(RefCell::new(<std_ranges___copy_fn>::default()));
 );
@@ -77,7 +77,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___copy_n_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static copy_n_5: Value<std_ranges___copy_n_fn> =
         Rc::new(RefCell::new(<std_ranges___copy_n_fn>::default()));
 );
@@ -87,10 +87,42 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___fill_n_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static fill_n_6: Value<std_ranges___fill_n_fn> =
         Rc::new(RefCell::new(<std_ranges___fill_n_fn>::default()));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -214,7 +246,7 @@ impl std_ranges___destroy_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static destroy_10: Value<std_ranges___destroy_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_fn>::default()));
 );
@@ -273,7 +305,7 @@ impl std_ranges___uninitialized_default_construct_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static uninitialized_default_construct_11: Value<
         std_ranges___uninitialized_default_construct_fn,
     > = Rc::new(RefCell::new(
@@ -338,7 +370,7 @@ impl std_ranges___uninitialized_copy_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static uninitialized_copy_12: Value<std_ranges___uninitialized_copy_fn> =
         Rc::new(RefCell::new(<std_ranges___uninitialized_copy_fn>::default()));
 );
@@ -386,7 +418,7 @@ impl std_ranges___uninitialized_fill_n_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static uninitialized_fill_n_13: Value<std_ranges___uninitialized_fill_n_fn> = Rc::new(
         RefCell::new(<std_ranges___uninitialized_fill_n_fn>::default()),
     );
@@ -416,7 +448,7 @@ impl std_ranges___construct_at_fn {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static construct_at_15: Value<std_ranges___construct_at_fn> =
         Rc::new(RefCell::new(<std_ranges___construct_at_fn>::default()));
 );
@@ -437,7 +469,7 @@ impl std_ranges___destroy_at_fn {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static destroy_at_9: Value<std_ranges___destroy_at_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_at_fn>::default()));
 );
@@ -472,15 +504,15 @@ impl std_ranges___destroy_n_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static destroy_n_16: Value<std_ranges___destroy_n_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_n_fn>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static elements_17: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static elements_18: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
@@ -718,6 +750,8 @@ pub fn construct_at_14(
     }
     panic!("ub: non-void function does not return a value")
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 #[derive(
     Clone,
     Copy,

@@ -53,7 +53,7 @@ mod foreign;
 pub use foreign::*;
 
 mod handlers;
-pub use handlers::{VolatileAccess, defer_signal, is_accessing};
+pub use handlers::{VolatileAccess, defer_signal, is_accessing, use_handlers};
 
 mod jump;
 pub use jump::{JumpFrame, long_jump};

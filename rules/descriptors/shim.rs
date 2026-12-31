@@ -1,17 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{FdRegistry, Ptr, VaArg, VaArgGet, c_status, cpp2rust_errno, with_foreign_errno};
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-
-/// Registers the descriptor that a function of C makes.
-fn new_fd(create: impl FnOnce() -> i32) -> i32 {
-    let fd = with_foreign_errno(create);
-    if fd < 0 {
-        return fd;
-    }
-    FdRegistry::register(unsafe { OwnedFd::from_raw_fd(fd) })
-}
+use crate::{
+    FdRegistry, Ptr, VaArg, VaArgGet, c_status, cpp2rust_errno, with_mask, without_foreign_turn,
+};
+use std::os::fd::AsRawFd;
 
 /// Calls the function with the descriptor of a directory, or AT_FDCWD.
 pub(crate) fn with_directory<R>(fd: i32, f: impl FnOnce(i32) -> R) -> R {
@@ -25,7 +18,7 @@ pub(crate) fn with_directory<R>(fd: i32, f: impl FnOnce(i32) -> R) -> R {
 pub fn c_openat(directory: i32, path: Ptr<i8>, flags: i32, va: &[VaArg]) -> i32 {
     let mode = va.first().map_or(0, i32::get);
     let path = std::ffi::CString::new(path.to_c_u8_bytes()).expect("no zero is in a C string");
-    new_fd(|| {
+    without_foreign_turn(|| {
         with_directory(directory, |fd| unsafe {
             libc::openat(fd, path.as_ptr(), flags, mode)
         })
@@ -56,14 +49,14 @@ pub fn c_dup3(old: i32, new: i32, flags: i32) -> i32 {
 }
 
 pub fn c_posix_openpt(flags: i32) -> i32 {
-    new_fd(|| unsafe { libc::posix_openpt(flags) })
+    without_foreign_turn(|| unsafe { libc::posix_openpt(flags) })
 }
 
 macro_rules! linux_descriptors {
     ($($wrapper:ident = $name:ident($($arg:ident),*);)*) => {$(
         #[cfg(target_os = "linux")]
         pub fn $wrapper($($arg: i32),*) -> i32 {
-            new_fd(|| unsafe { libc::$name($($arg),*) })
+            without_foreign_turn(|| unsafe { libc::$name($($arg),*) })
         }
     )*};
 }
@@ -78,5 +71,12 @@ linux_descriptors! {
 #[cfg(target_os = "linux")]
 pub fn c_memfd_create(name: Ptr<i8>, flags: u32) -> i32 {
     let name = std::ffi::CString::new(name.to_c_u8_bytes()).expect("no zero is in a C string");
-    new_fd(|| unsafe { libc::memfd_create(name.as_ptr(), flags) })
+    without_foreign_turn(|| unsafe { libc::memfd_create(name.as_ptr(), flags) })
+}
+
+#[cfg(target_os = "linux")]
+pub fn new_signalfd(fd: i32, mask: u64, flags: i32) -> i32 {
+    with_mask(Some(mask), |mask| unsafe {
+        libc::signalfd(fd, mask, flags)
+    })
 }

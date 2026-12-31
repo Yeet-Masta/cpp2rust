@@ -1544,6 +1544,38 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -1918,7 +1950,7 @@ pub struct std_nullopt_t {}
 impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static nullopt_20: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);
@@ -3659,7 +3691,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -3740,9 +3772,7 @@ fn main_0() -> i32 {
                     {
                         let mut __bytes = (w.decay()).to_c_u8_bytes();
                         __bytes.push(b'\n');
-                        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
-                            == __bytes.len()
-                        {
+                        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                             true => 0,
                             false => -1,
                         }
@@ -3764,8 +3794,7 @@ fn main_0() -> i32 {
                         ({ std_exception::what_virtual(LvalueRef::bind((e).clone())) })
                             .to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -4148,6 +4177,8 @@ return ::libcc2rs::Flow::Return ( () ) ;
     ({ Scheduler::run(LvalueRef::bind(s.as_pointer())) });
     0
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_char__int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_char__int_::copy_assign is never defined")

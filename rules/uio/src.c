@@ -30,3 +30,15 @@ ssize_t f5(int a0, const struct iovec *a1, int a2, off_t a3) {
 ssize_t f6(int a0, const struct iovec *a1, int a2, off_t a3) {
   return pwritev(a0, a1, a2, a3);
 }
+
+#include <sys/socket.h>
+
+ssize_t f7(int a0, void *a1, socklen_t a2, const struct iovec *a3, size_t a4,
+           void *a5, size_t a6, int a7) {
+  return __cpp2rust_sendmsg(a0, a1, a2, a3, a4, a5, a6, a7);
+}
+
+ssize_t f8(int a0, void *a1, socklen_t *a2, const struct iovec *a3, size_t a4,
+           void *a5, size_t *a6, int *a7) {
+  return __cpp2rust_recvmsg(a0, a1, a2, a3, a4, a5, a6, a7);
+}

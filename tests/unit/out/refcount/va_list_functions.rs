@@ -6,6 +6,32 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn out_0(fmt: Ptr<i8>, __args: Box<[VaArg]>) {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let fmt: Value<Ptr<i8>> = Rc::new(RefCell::new(fmt));
@@ -44,7 +70,7 @@ pub fn vlog_2(mut to: Ptr<CFile>, mut level: Ptr<i8>, mut f: Ptr<i8>, ap: Ptr<Va
     libcc2rs::c_vfprintf(((to).clone()), ((f).clone()), ({ (*ap.borrow()).clone() }));
     {
         let __c = ('\n' as i32) as u8;
-        match (to).with_mut(|__f| __f.write(&[__c])) {
+        match (to).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
@@ -249,7 +275,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (*text.borrow()).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -269,7 +295,7 @@ fn main_0() -> i32 {
         {
             let mut __bytes = (*text.borrow()).to_c_u8_bytes();
             __bytes.push(b'\n');
-            match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                 true => 0,
                 false => -1,
             }
@@ -327,7 +353,7 @@ fn main_0() -> i32 {
     );
     let mut f: Ptr<CFile> = libcc2rs::c_tmpfile();
     match (Ptr::<i8>::from_string_literal(b"7,8"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -357,4 +383,6 @@ fn main_0() -> i32 {
     });
     return 0;
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {}

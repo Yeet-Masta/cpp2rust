@@ -7,7 +7,25 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-static mut kWords_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+static mut kWords_0: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
     (if ((10_u64) == (0_u64)) {
         1_u64
     } else {
@@ -592,7 +610,7 @@ impl Default for std_bitset_10_ {
         unsafe { std_bitset_10_ { words_: [0_u64] } }
     }
 }
-static mut kWords_1: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+static mut kWords_1: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
     (if ((70_u64) == (0_u64)) {
         1_u64
     } else {
@@ -955,7 +973,7 @@ impl Default for std_bitset_70_ {
         unsafe { std_bitset_70_ { words_: [0_u64; 2] } }
     }
 }
-static mut kWords_2: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+static mut kWords_2: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
     (if ((8_u64) == (0_u64)) {
         1_u64
     } else {
@@ -1385,7 +1403,7 @@ impl CopyAssignable for std_bitset_8__reference {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const kWords_0);
-    std::cell::LazyCell::force(&*&raw const kWords_1);
-    std::cell::LazyCell::force(&*&raw const kWords_2);
+    libcc2rs::LazyStatic::get(&raw mut kWords_0);
+    libcc2rs::LazyStatic::get(&raw mut kWords_1);
+    libcc2rs::LazyStatic::get(&raw mut kWords_2);
 }

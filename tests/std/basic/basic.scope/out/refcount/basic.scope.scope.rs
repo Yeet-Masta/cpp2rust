@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
+libcc2rs::shared_static!(
     pub static level_0: Value<i32> = Rc::new(RefCell::new(11));
 );
 pub fn test_1() {
@@ -19,7 +19,7 @@ pub fn test_1() {
     assert!((level == 22));
     assert!((level_0.with(|rc| *rc.borrow()) == 33));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static function_calls_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn test_3() {
@@ -79,7 +79,7 @@ pub fn test_5() {
     );
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static count_6: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -120,7 +120,7 @@ impl anon_8 {
         this.reinterpret_cast()
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
 #[derive(TypeTraits)]
@@ -270,10 +270,10 @@ pub fn test_12() {
     assert!(({ (*object.borrow()).plain_calls } == 1));
     assert!(({ (*object.borrow()).const_calls } == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static explicit_calls_13: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static rvalue_calls_14: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -341,10 +341,10 @@ pub fn test_15() {
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static lvalue_calls_16: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static rvalue_calls_17: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -467,10 +467,10 @@ pub fn test_19() {
     assert!(({ (*object.borrow()).plain_calls } == 1));
     assert!(({ (*object.borrow()).const_calls } == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static lvalue_calls_20: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static rvalue_calls_21: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -518,7 +518,7 @@ pub fn test_22() {
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 2));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static friend_calls_23: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
@@ -541,10 +541,10 @@ pub fn test_25() {
     assert!((({ shared_friend_24() }) == 7));
     assert!((friend_calls_23.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static library_calls_26: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static local_calls_27: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_28(mut amount: i32) -> i32 {
@@ -563,7 +563,7 @@ pub fn test_30() {
     assert!((library_calls_26.with(|rc| *rc.borrow()) == 1));
     assert!((local_calls_27.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static function_calls_31: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
@@ -596,7 +596,7 @@ pub struct p4_2_class_and_variable_share_name_Limit {
     #[offset(0)]
     pub value: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static Limit_34: Value<i32> = Rc::new(RefCell::new(12));
 );
 pub fn test_35() {
@@ -608,10 +608,10 @@ pub fn test_35() {
     assert!((Limit_34.with(|rc| *rc.borrow()) == 15));
     assert!((limit.value == 3));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static int_calls_36: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static unit_calls_37: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub type p4_3_1_typedef_parameter_redeclares_function_Unit = i32;
@@ -633,10 +633,10 @@ pub fn describe_40(mut amount: i32) -> i32 {
     (*int_calls_36.with(Value::clone).borrow_mut()).prefix_inc();
     return (amount + 10);
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static value_calls_41: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static pointer_calls_42: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_43(mut renamed: i32) -> i32 {
@@ -656,10 +656,10 @@ pub fn test_45() {
     assert!((value_calls_41.with(|rc| *rc.borrow()) == 1));
     assert!((pointer_calls_42.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static value_calls_46: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static pointer_calls_47: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_48(mut value: i32) -> i32 {
@@ -679,10 +679,10 @@ pub fn test_50() {
     assert!((value_calls_46.with(|rc| *rc.borrow()) == 1));
     assert!((pointer_calls_47.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static type_parameter_calls_51: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static value_parameter_calls_52: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_53(mut value: i32) -> i32 {
@@ -701,14 +701,14 @@ pub fn test_55() {
     assert!((type_parameter_calls_51.with(|rc| *rc.borrow()) == 1));
     assert!((value_parameter_calls_52.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static version_calls_56: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn version_58() -> i32 {
     (*version_calls_56.with(Value::clone).borrow_mut()).prefix_inc();
     return 2;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static revision_57: Value<i32> = Rc::new(RefCell::new(40));
 );
 pub fn test_59() {
@@ -733,10 +733,10 @@ pub fn test_64() {
     assert!((({ next_id_60() }) == 3));
     assert!((({ next_id_62() }) == 2));
 }
-thread_local!(
+libcc2rs::shared_static!(
     static last_61: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static last_63: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
@@ -766,6 +766,40 @@ fn main_0() -> i32 {
     ({ test_64() });
     return 0;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = level_0.with(|_| ());
     let _ = function_calls_2.with(|_| ());

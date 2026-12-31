@@ -82,10 +82,28 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub static mut disable_sized_range_0: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut dynamic_extent_1: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut disable_sized_range_0: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+pub static mut dynamic_extent_1: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_7_1(this: *mut Self, range: LvalueRef<CxxVector<i32>>) {
         let range = (range.as_ptr() as *mut CxxVector<i32>);
@@ -185,7 +203,7 @@ pub unsafe fn total_6(mut s: std_span_const_int__18446744073709551615_) -> i32 {
 pub unsafe fn sq_8(mut x: i32) -> i32 {
     return ((x) * (x));
 }
-pub static mut gg_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { sq_8(4) });
+pub static mut gg_9: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { sq_8(4) });
 pub type E = i32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
@@ -228,7 +246,7 @@ unsafe fn main_0() -> i32 {
             );
             __v
         })),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut gg_9)),
+        (*libcc2rs::LazyStatic::get(&raw mut gg_9)),
     );
     let mut e: E = E_B;
     libc::printf(
@@ -306,7 +324,7 @@ impl MoveAssignable for std_optional_int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_0);
-    std::cell::LazyCell::force(&*&raw const dynamic_extent_1);
-    std::cell::LazyCell::force(&*&raw const gg_9);
+    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_0);
+    libcc2rs::LazyStatic::get(&raw mut dynamic_extent_1);
+    libcc2rs::LazyStatic::get(&raw mut gg_9);
 }

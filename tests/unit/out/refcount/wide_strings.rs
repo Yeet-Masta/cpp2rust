@@ -2433,6 +2433,38 @@ return ;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_hash_std_basic_string_char__ {}
@@ -2562,7 +2594,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_68: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_add_69(
@@ -4306,7 +4338,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_80: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_add_81(
@@ -5800,7 +5832,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_90: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_add_91(
@@ -8160,13 +8192,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else { ( { std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     static small_101: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static primes_102: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -8963,8 +8995,7 @@ pub fn test_108(mut abc: Ptr<i32>, mut cd: Ptr<i32>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -8996,8 +9027,7 @@ pub fn test_108(mut abc: Ptr<i32>, mut cd: Ptr<i32>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -9367,8 +9397,7 @@ pub fn test_111(mut abc: Ptr<u16>, mut cd: Ptr<u16>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -9400,8 +9429,7 @@ pub fn test_111(mut abc: Ptr<u16>, mut cd: Ptr<u16>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -9771,8 +9799,7 @@ pub fn test_114(mut abc: Ptr<u32>, mut cd: Ptr<u32>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -9804,8 +9831,7 @@ pub fn test_114(mut abc: Ptr<u32>, mut cd: Ptr<u32>) {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -10359,6 +10385,8 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_
 } }
 impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___false_ { fn construct ( __return: Ptr< Self > , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = npos_68.with(|_| ());
     let _ = npos_80.with(|_| ());

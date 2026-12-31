@@ -152,6 +152,38 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -1470,7 +1502,7 @@ impl std_runtime_error {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static kWords_27: Value<usize> = Rc::new(RefCell::new(
         (if (8_u64 == 0_u64) {
             1_u64
@@ -3135,7 +3167,7 @@ pub fn operator_shl_42(os: LvalueRef<Stream>, mut o: Op) -> LvalueRef<Stream> {
         (os).clone()
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static n_43: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"push"),
         Ptr::<i8>::from_string_literal(b"add"),
@@ -3660,7 +3692,7 @@ impl Vm {
         };
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static table__44: Value<Box<[MemberFunctionPointer<FnPtr<fn(LvalueRef<Vm>, i32)>>]>> =
         Rc::new(RefCell::new(Box::<
             [MemberFunctionPointer<FnPtr<fn(LvalueRef<Vm>, i32)>>],
@@ -4148,7 +4180,7 @@ pub fn crc_52(s: LvalueRef<Const<Vec<i8>>>) -> u32 {
     }
     return !c;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static t_53: Value<Box<[u32]>> = Rc::new(RefCell::new({
         let __v: Value<Box<[u32]>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({
@@ -4849,7 +4881,7 @@ pub struct Node_54 {
     #[byte_size(8)]
     pub next: Ptr<Node_54>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_55: Value<Ptr<Node_54>> = Rc::new(RefCell::new(Ptr::<Node_54>::null()));
 );
 pub struct OrphanRuleMarker;
@@ -4948,6 +4980,8 @@ impl Constructor<(RvalueRef<Self>,)> for Insn {
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_bitset_8__reference {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_bitset_8__reference::copy_assign is never defined")

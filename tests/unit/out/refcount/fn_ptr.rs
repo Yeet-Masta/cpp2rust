@@ -6,6 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
 pub fn my_foo_0(mut p: AnyPtr) -> i32 {
     return (p.reinterpret_cast::<i32>().read());
 }
@@ -45,7 +58,7 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         field!(this, h).write((h.read()));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn add_to_total_8(mut x: i32) {
@@ -200,6 +213,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = total_7.with(|_| ());
 }

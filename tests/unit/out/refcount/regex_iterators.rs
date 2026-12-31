@@ -285,6 +285,38 @@ impl Destructible for std_exception {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -676,7 +708,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_19: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_eq_20(
@@ -3819,57 +3851,57 @@ pub const std_regex_constants_syntax_option_type___cpp2rust_polynomial:
     std_regex_constants_syntax_option_type = 1024;
 pub const std_regex_constants_syntax_option_type___cpp2rust_multiline:
     std_regex_constants_syntax_option_type = 2048;
-thread_local!(
+libcc2rs::shared_static!(
     pub static icase_39: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_icase,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static nosubs_40: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_nosubs,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static collate_41: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_collate,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static ECMAScript_42: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_ECMAScript),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static basic_43: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_basic,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static extended_44: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_extended,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static awk_45: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_awk,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static grep_46: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_grep,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static egrep_47: Value<std_regex_constants_syntax_option_type> = Rc::new(RefCell::new(
         std_regex_constants_syntax_option_type___cpp2rust_egrep,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __multiline_48: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_multiline),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __polynomial_49: Value<std_regex_constants_syntax_option_type> = Rc::new(
         RefCell::new(std_regex_constants_syntax_option_type___cpp2rust_polynomial),
     );
@@ -3911,62 +3943,62 @@ pub const std_regex_constants_match_flag_type___cpp2rust_no_copy:
     std_regex_constants_match_flag_type = 512;
 pub const std_regex_constants_match_flag_type___cpp2rust_first_only:
     std_regex_constants_match_flag_type = 1024;
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_default_52: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_default),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_not_bol_53: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_bol),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_not_eol_54: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_eol),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_not_bow_55: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_bow),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_not_eow_56: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_eow),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_not_null_57: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_not_null),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_continuous_58: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_continuous),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static match_prev_avail_59: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_prev_avail),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static format_default_60: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_default),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static format_sed_61: Value<std_regex_constants_match_flag_type> = Rc::new(RefCell::new(
         std_regex_constants_match_flag_type___cpp2rust_sed,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static format_no_copy_62: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_no_copy),
     );
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static format_first_only_63: Value<std_regex_constants_match_flag_type> = Rc::new(
         RefCell::new(std_regex_constants_match_flag_type___cpp2rust_first_only),
     );
@@ -4040,67 +4072,67 @@ pub const std_regex_constants_error_type___cpp2rust_error_stack: std_regex_const
 pub const std_regex_constants_error_type___cpp2rust_error_null: std_regex_constants_error_type = 13;
 pub const std_regex_constants_error_type___cpp2rust_error_grammar: std_regex_constants_error_type =
     14;
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_collate_69: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_collate,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_ctype_70: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_ctype,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_escape_71: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_escape,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_backref_72: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_backref,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_brack_73: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_brack,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_paren_74: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_paren,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_brace_75: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_brace,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_badbrace_76: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_badbrace,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_range_77: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_range,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_space_78: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_space,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_badrepeat_79: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_badrepeat,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_complexity_80: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_complexity,
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static error_stack_81: Value<std_regex_constants_error_type> = Rc::new(RefCell::new(
         std_regex_constants_error_type___cpp2rust_error_stack,
     ));
@@ -4344,43 +4376,43 @@ impl std_regex_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_ });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static upper_83: Value<u32> = Rc::new(RefCell::new(1_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static lower_84: Value<u32> = Rc::new(RefCell::new(2_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static alpha_85: Value<u32> = Rc::new(RefCell::new(4_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static digit_86: Value<u32> = Rc::new(RefCell::new(8_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static xdigit_87: Value<u32> = Rc::new(RefCell::new(16_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static space_88: Value<u32> = Rc::new(RefCell::new(32_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static print_89: Value<u32> = Rc::new(RefCell::new(64_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static graph_90: Value<u32> = Rc::new(RefCell::new(128_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cntrl_91: Value<u32> = Rc::new(RefCell::new(256_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static punct_92: Value<u32> = Rc::new(RefCell::new(512_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static alnum_93: Value<u32> = Rc::new(RefCell::new(1024_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static blank_94: Value<u32> = Rc::new(RefCell::new(2048_u32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static underscore_95: Value<u32> = Rc::new(RefCell::new(4096_u32));
 );
 #[derive(TypeTraits)]
@@ -13346,7 +13378,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         );
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static icase_110: Value<std_regex_constants_syntax_option_type> =
         Rc::new(RefCell::new((1 as std_regex_constants_syntax_option_type)));
 );
@@ -20053,7 +20085,7 @@ pub fn regex_replace_183(
     __return.write((*result.borrow_mut()).take_chars());
     return;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static names_98: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"NUL"),
         Ptr::<i8>::from_string_literal(b"SOH"),
@@ -20122,7 +20154,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"commercial-at"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static more_names_99: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-square-bracket"),
         Ptr::<i8>::from_string_literal(b"backslash"),
@@ -20132,7 +20164,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"grave-accent"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static last_names_100: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-curly-bracket"),
         Ptr::<i8>::from_string_literal(b"vertical-line"),
@@ -20141,7 +20173,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"DEL"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static names_101: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"d"),
         Ptr::<i8>::from_string_literal(b"w"),
@@ -20160,7 +20192,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"xdigit"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static masks_102: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
@@ -20179,7 +20211,7 @@ thread_local!(
         (16 as u32),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static names_103: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"NUL"),
         Ptr::<i8>::from_string_literal(b"SOH"),
@@ -20248,7 +20280,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"commercial-at"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static more_names_104: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-square-bracket"),
         Ptr::<i8>::from_string_literal(b"backslash"),
@@ -20258,7 +20290,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"grave-accent"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static last_names_105: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"left-curly-bracket"),
         Ptr::<i8>::from_string_literal(b"vertical-line"),
@@ -20267,7 +20299,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"DEL"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static names_106: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"d"),
         Ptr::<i8>::from_string_literal(b"w"),
@@ -20286,7 +20318,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"xdigit"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static masks_107: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
@@ -22594,6 +22626,8 @@ pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Vec<i8>> , (LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >>,), OrphanRuleMarker> for Vec<i8> { fn emplace_construct ( a: LvalueRef<CxxAllocator<Vec<i8>> >, p: Ptr< Vec<i8> > , __args: (LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); & ( { let __p = ((p ).to_any() ).reinterpret_cast::<Vec<i8> >(); ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::to_Veci8 ( LvalueRef::bind((args ).clone()) , __p.clone() , ) } ) ;
 __p } ) ;
 } }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_list_char__std_allocator_char__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_list_char__std_allocator_char__::copy_assign is never defined")

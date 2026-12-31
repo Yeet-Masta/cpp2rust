@@ -6,6 +6,38 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -648,7 +680,7 @@ impl Destructible for Fn_int__int__ {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static o_0: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
             call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
@@ -684,7 +716,7 @@ thread_local!(
             }),
         }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static o_1: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
@@ -718,7 +750,7 @@ thread_local!(
         }),
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static o_2: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
@@ -1083,6 +1115,8 @@ impl std_aligned_storage_48__16__type {
         this.reinterpret_cast()
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(std_aligned_storage_48__16__type);
 libcc2rs::foreign_struct!(anon_3);
 pub fn __cpp2rust_init_globals() {}

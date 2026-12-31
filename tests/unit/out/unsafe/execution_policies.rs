@@ -52,6 +52,24 @@ impl std_greater_void_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_execution_sequenced_policy {
     __empty: u8,
 }
@@ -71,16 +89,16 @@ pub struct std_execution_parallel_policy {
 pub struct std_execution_parallel_unsequenced_policy {
     __empty: u8,
 }
-pub static mut seq_0: std::cell::LazyCell<std_execution_sequenced_policy> =
-    std::cell::LazyCell::new(|| unsafe { <std_execution_sequenced_policy>::default() });
-pub static mut par_1: std::cell::LazyCell<std_execution_parallel_policy> =
-    std::cell::LazyCell::new(|| unsafe { <std_execution_parallel_policy>::default() });
-pub static mut par_unseq_2: std::cell::LazyCell<std_execution_parallel_unsequenced_policy> =
-    std::cell::LazyCell::new(|| unsafe { <std_execution_parallel_unsequenced_policy>::default() });
-pub static mut is_execution_policy_v_3: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut is_execution_policy_v_5: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut seq_0: libcc2rs::LazyStatic<std_execution_sequenced_policy> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_execution_sequenced_policy>::default() });
+pub static mut par_1: libcc2rs::LazyStatic<std_execution_parallel_policy> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_execution_parallel_policy>::default() });
+pub static mut par_unseq_2: libcc2rs::LazyStatic<std_execution_parallel_unsequenced_policy> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_execution_parallel_unsequenced_policy>::default() });
+pub static mut is_execution_policy_v_3: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut is_execution_policy_v_5: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 pub unsafe fn any_of_7(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -669,7 +687,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_35 = (v).begin());
             temporary!(__tmp_36 = (v).end());
             for_each_30(
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                 ParameterObject::bind(&mut __tmp_35),
                 ParameterObject::bind(&mut __tmp_36),
                 FnPtr::<fn(LvalueRef<i32>)>::new(|x: LvalueRef<i32>| unsafe {
@@ -688,7 +706,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_38 = (v).end());
             temporary!(__tmp_39 = <std_greater_void_>::default());
             sort_17(
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_unseq_2))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_unseq_2))),
                 RvalueRef::bind(&mut __tmp_37),
                 RvalueRef::bind(&mut __tmp_38),
                 RvalueRef::bind(&mut __tmp_39),
@@ -736,7 +754,7 @@ unsafe fn main_0() -> i32 {
             );
             transform_21(
                 end,
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_40),
                 RvalueRef::bind(&mut __tmp_41),
                 RvalueRef::bind(&mut __tmp_42),
@@ -777,9 +795,7 @@ unsafe fn main_0() -> i32 {
                                     temporary!(__tmp_49 = (w).end());
                                     reduce_26(
                                         LvalueRef::bind(
-                                            &(*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut par_1,
-                                            )),
+                                            &(*libcc2rs::LazyStatic::get(&raw mut par_1)),
                                         ),
                                         RvalueRef::bind(&mut __tmp_48),
                                         RvalueRef::bind(&mut __tmp_49),
@@ -802,9 +818,7 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_52 = (w).begin());
                                 temporary!(__tmp_53 = 0);
                                 transform_reduce_28(
-                                    LvalueRef::bind(
-                                        &(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_0)),
-                                    ),
+                                    LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut seq_0))),
                                     RvalueRef::bind(&mut __tmp_50),
                                     RvalueRef::bind(&mut __tmp_51),
                                     RvalueRef::bind(&mut __tmp_52),
@@ -833,9 +847,7 @@ unsafe fn main_0() -> i32 {
                                 })
                             );
                             count_if_10(
-                                LvalueRef::bind(
-                                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
-                                ),
+                                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                                 RvalueRef::bind(&mut __tmp_54),
                                 RvalueRef::bind(&mut __tmp_55),
                                 RvalueRef::bind(&mut __tmp_56),
@@ -861,7 +873,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_59 = (w).begin());
                 inclusive_scan_24(
                     &raw mut __v,
-                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_0))),
+                    LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut seq_0))),
                     RvalueRef::bind(&mut __tmp_57),
                     RvalueRef::bind(&mut __tmp_58),
                     RvalueRef::bind(&mut __tmp_59),
@@ -910,9 +922,7 @@ unsafe fn main_0() -> i32 {
                                 let _args_3: *mut i32 = &mut (*(w).element((3_usize)));
                                 find_15(
                                     &raw mut __tmp_64,
-                                    LvalueRef::bind(
-                                        &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
-                                    ),
+                                    LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                                     RvalueRef::bind(&mut __tmp_65),
                                     RvalueRef::bind(&mut __tmp_66),
                                     LvalueRef::bind(_args_3),
@@ -949,9 +959,7 @@ unsafe fn main_0() -> i32 {
                                     max_element_16(
                                         &raw mut __tmp_68,
                                         LvalueRef::bind(
-                                            &(*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut seq_0,
-                                            )),
+                                            &(*libcc2rs::LazyStatic::get(&raw mut seq_0)),
                                         ),
                                         RvalueRef::bind(&mut __tmp_69),
                                         RvalueRef::bind(&mut __tmp_70),
@@ -979,9 +987,7 @@ unsafe fn main_0() -> i32 {
                                 })
                             );
                             any_of_7(
-                                LvalueRef::bind(
-                                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
-                                ),
+                                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                                 RvalueRef::bind(&mut __tmp_71),
                                 RvalueRef::bind(&mut __tmp_72),
                                 RvalueRef::bind(&mut __tmp_73),
@@ -1041,7 +1047,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_75 = (s).begin());
             temporary!(__tmp_76 = (s).end());
             stable_sort_19(
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_75),
                 RvalueRef::bind(&mut __tmp_76),
             )
@@ -1066,9 +1072,7 @@ unsafe fn main_0() -> i32 {
                             temporary!(__tmp_80 = (s).end());
                             unique_23(
                                 &raw mut __tmp_78,
-                                LvalueRef::bind(
-                                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1)),
-                                ),
+                                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                                 RvalueRef::bind(&mut __tmp_79),
                                 RvalueRef::bind(&mut __tmp_80),
                             )
@@ -1103,7 +1107,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_84 = (t).begin());
                 copy_9(
                     &raw mut __v,
-                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
+                    LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                     RvalueRef::bind(&mut __tmp_82),
                     RvalueRef::bind(&mut __tmp_83),
                     RvalueRef::bind(&mut __tmp_84),
@@ -1143,9 +1147,7 @@ unsafe fn main_0() -> i32 {
                                     temporary!(__tmp_90 = (t).begin());
                                     equal_12(
                                         LvalueRef::bind(
-                                            &(*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut seq_0,
-                                            )),
+                                            &(*libcc2rs::LazyStatic::get(&raw mut seq_0)),
                                         ),
                                         RvalueRef::bind(&mut __tmp_88),
                                         RvalueRef::bind(&mut __tmp_89),
@@ -1177,7 +1179,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_92 = (w).end());
             temporary!(__tmp_93 = 3);
             fill_14(
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_1))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut par_1))),
                 RvalueRef::bind(&mut __tmp_91),
                 RvalueRef::bind(&mut __tmp_92),
                 RvalueRef::bind(&mut __tmp_93),
@@ -1523,9 +1525,9 @@ impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for std_greater_void_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const seq_0);
-    std::cell::LazyCell::force(&*&raw const par_1);
-    std::cell::LazyCell::force(&*&raw const par_unseq_2);
-    std::cell::LazyCell::force(&*&raw const is_execution_policy_v_3);
-    std::cell::LazyCell::force(&*&raw const is_execution_policy_v_5);
+    libcc2rs::LazyStatic::get(&raw mut seq_0);
+    libcc2rs::LazyStatic::get(&raw mut par_1);
+    libcc2rs::LazyStatic::get(&raw mut par_unseq_2);
+    libcc2rs::LazyStatic::get(&raw mut is_execution_policy_v_3);
+    libcc2rs::LazyStatic::get(&raw mut is_execution_policy_v_5);
 }

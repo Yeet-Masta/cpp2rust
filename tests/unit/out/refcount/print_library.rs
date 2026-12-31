@@ -1815,6 +1815,38 @@ pub fn to_chars_34(
 ) -> std_to_chars_result {
     return ({ __charconv_to_chars_25(first, last, value, format, precision) });
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub fn constructor_5_1(this: Ptr<Self>, mut first: Ptr<i8>, mut last: Ptr<i8>) {
         field!(this, data_).write(if ({ (first).clone() } == { (last).clone() }) {
@@ -1825,7 +1857,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write(((((last).clone() - (first).clone()) as i64) as usize));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_35: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 #[derive(TypeTraits)]
@@ -2094,7 +2126,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_41: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_cmp_42(
@@ -4567,7 +4599,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static category_48: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -4583,7 +4615,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static category_49: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -5752,10 +5784,10 @@ impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_
 return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_monostate >::default() , ) } ) ;
 } }
 impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { fn default() -> Self { { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { _M_kind : std___format___kind_none , _M_char : 0_i32 , _M_signed : 0_i128 , _M_unsigned : 0_u128 , _M_real : 0_f64 , _M_text : <std_basic_string_view_wchar_t__std_char_traits_wchar_t__ >::default() , _M_pointer : AnyPtr::default() , _M_handle : <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle >::default() , } } } }
-thread_local!(
+libcc2rs::shared_static!(
     static _S_is_string_55: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static _S_is_string_56: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -11112,6 +11144,8 @@ pub fn throwing_basic_string_insert_75(
         ({ basic_string_insert_109(LvalueRef::bind((self_).clone()), pos, n, c) }).as_pointer(),
     );
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable
     for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
 {

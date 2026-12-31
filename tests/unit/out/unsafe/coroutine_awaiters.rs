@@ -345,15 +345,15 @@ impl Downcast<std___cpp2rust_hash_node_std_coroutine_handle_void__> for std___cp
 }
 pub unsafe fn __cpp2rust_next_bucket_count_10(mut n: usize) -> usize {
     if ((n) < (14_usize)) {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut small_11))[(n)] as usize);
+        return ((*libcc2rs::LazyStatic::get(&raw mut small_11))[(n)] as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div((::std::mem::size_of::<u32>() as usize));
     let mut first: usize = 0_usize;
     'loop_: while ((count) > (0_usize)) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_12))
-            [((first).wrapping_add(half))] as usize)
+        if (((*libcc2rs::LazyStatic::get(&raw mut primes_12))[((first).wrapping_add(half))]
+            as usize)
             < (n))
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -366,7 +366,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_10(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_12))[(first)] as usize)
+        ((*libcc2rs::LazyStatic::get(&raw mut primes_12))[(first)] as usize)
     } else {
         ((n) | (1_usize))
     };
@@ -672,13 +672,13 @@ std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void_
 } else { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_11: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
+static mut small_11: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_12: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
+static mut primes_12: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -1023,7 +1023,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
         let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
         return LvalueRef::bind(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_noop_promise_14)),
+            &mut (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_14)),
         );
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
@@ -1158,8 +1158,8 @@ pub unsafe fn operator_eq_0(
 pub struct std_noop_coroutine_promise {
     __empty: u8,
 }
-pub static mut __cpp2rust_noop_promise_14: std::cell::LazyCell<std_noop_coroutine_promise> =
-    std::cell::LazyCell::new(|| unsafe { <std_noop_coroutine_promise>::default() });
+pub static mut __cpp2rust_noop_promise_14: libcc2rs::LazyStatic<std_noop_coroutine_promise> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_noop_coroutine_promise>::default() });
 pub unsafe fn noop_coroutine_15() -> std_coroutine_handle_std_noop_coroutine_promise_ {
     return <std_coroutine_handle_std_noop_coroutine_promise_>::default();
 }
@@ -1202,6 +1202,24 @@ impl std_suspend_never {
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const std_suspend_never);
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1379,8 +1397,8 @@ impl Fire_promise_type {
 pub struct Fire {
     __empty: u8,
 }
-pub static mut queue_17: std::cell::LazyCell<CxxVector<std_coroutine_handle_void_>> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut queue_17: libcc2rs::LazyStatic<CxxVector<std_coroutine_handle_void_>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: CxxVector<std_coroutine_handle_void_> = {
                 let mut __v: CxxVector<std_coroutine_handle_void_> =
@@ -1389,9 +1407,9 @@ pub static mut queue_17: std::cell::LazyCell<CxxVector<std_coroutine_handle_void
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut queue_17),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut queue_17,
+                )))
             });
             __static
         }
@@ -1413,7 +1431,7 @@ impl Yield {
         let this = (this.as_ptr() as *mut Yield);
         if (*this).really {
             CxxVector::push_back(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut queue_17))).bind_lvalue(),
+                (&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_lvalue(),
                 (h),
             );
         }
@@ -1462,7 +1480,7 @@ impl Str {
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut h: std_coroutine_handle_void_) {
         let this = (this.as_ptr() as *mut Str);
         CxxVector::push_back(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut queue_17))).bind_lvalue(),
+            (&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_lvalue(),
             (h),
         );
     }
@@ -1786,16 +1804,14 @@ impl Default for Obj {
     }
 }
 pub unsafe fn drain_19() {
-    'loop_: while !((*std::cell::LazyCell::force_mut(&mut *&raw mut queue_17)).empty()) {
+    'loop_: while !((*libcc2rs::LazyStatic::get(&raw mut queue_17)).empty()) {
         object!(q, (CxxVector<std_coroutine_handle_void_>), |q| {
             Constructor::construct(
                 (q),
-                ((&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut queue_17))).bind_rvalue(),),
+                ((&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_rvalue(),),
             )
         });
-        CxxVector::clear(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut queue_17))).bind_lvalue(),
-        );
+        CxxVector::clear((&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_lvalue());
         {
             let mut __begin2: RandomAccessIterator<std_coroutine_handle_void_> = (q).begin();
             let mut __end2: RandomAccessIterator<std_coroutine_handle_void_> = (q).end();
@@ -2341,6 +2357,6 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_noop_promise_14);
-    std::cell::LazyCell::force(&*&raw const queue_17);
+    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_14);
+    libcc2rs::LazyStatic::get(&raw mut queue_17);
 }

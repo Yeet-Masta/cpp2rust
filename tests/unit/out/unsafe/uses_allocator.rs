@@ -35,6 +35,24 @@ pub struct __pthread_mutex_s {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_exception {
@@ -438,8 +456,8 @@ impl std_less_int_ {
 pub struct std_piecewise_construct_t {
     __empty: u8,
 }
-pub static mut piecewise_construct_0: std::cell::LazyCell<std_piecewise_construct_t> =
-    std::cell::LazyCell::new(|| unsafe { <std_piecewise_construct_t>::default() });
+pub static mut piecewise_construct_0: libcc2rs::LazyStatic<std_piecewise_construct_t> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_piecewise_construct_t>::default() });
 pub unsafe fn __invoke_1(
     f: RvalueRef<FnPtr<Generic>>,
     args_1: RvalueRef<std_allocator_arg_t>,
@@ -473,8 +491,8 @@ pub unsafe fn __invoke_1(
 pub struct std_allocator_arg_t {
     __empty: u8,
 }
-pub static mut allocator_arg_2: std::cell::LazyCell<std_allocator_arg_t> =
-    std::cell::LazyCell::new(|| unsafe { <std_allocator_arg_t>::default() });
+pub static mut allocator_arg_2: libcc2rs::LazyStatic<std_allocator_arg_t> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
 impl std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut tag: std_allocator_arg_t , allocator: LvalueRef<Const<CxxAllocator<i32> >>, first: RvalueRef<i32 >, rest: *const [ libc::c_char ; 2] , ) { let allocator = (allocator.as_ptr() as *const CxxAllocator<i32> ); let first = (first.as_ptr() as *mut i32 ); std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_4_1(&raw mut (*this).__base, tag , LvalueRef::bind(allocator ), rest ) ;
 (&raw mut (*this).element).write(std___cpp2rust_tuple_element_int_::make_1_class_std_allocator_int__int ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ); } }
 #[repr(C)]
@@ -1456,13 +1474,13 @@ pub struct std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_cha
 {
     __empty: u8,
 }
-impl std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_const_char_ptr_ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<std_tuple_const_char_ptr_ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); let args = (args.as_ptr() as *mut std_tuple_const_char_ptr_ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_1(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
+impl std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_const_char_ptr_ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<std_tuple_const_char_ptr_ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); let args = (args.as_ptr() as *mut std_tuple_const_char_ptr_ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_1(__return, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
 return ;
 ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); let args = (args.as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_2(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); let args = (args.as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_2(__return, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
 return ;
 ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char_ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_10_3(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(allocator )) ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char_ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_ ); { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_10_3(__return, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(allocator )) ;
 return ;
 ;
 } } panic!("ub: non-void function does not return a value") } }
@@ -1518,7 +1536,7 @@ pub struct std___cpp2rust_indices_0_ {
 pub struct std___cpp2rust_indices_0__1_ {
     __empty: u8,
 }
-pub static mut value_3: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 1 });
+pub static mut value_3: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 1 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2446,10 +2464,10 @@ pub struct std___cpp2rust_using_allocator_std_tuple_int__std_basic_string_char__
 {
     __empty: u8,
 }
-impl std___cpp2rust_using_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________int_const_char__ref_arr2arr ( __return: *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, args_1: RvalueRef<i32 >, args_2 : *const [ libc::c_char ; 2] , ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ); let args_1 = (args_1.as_ptr() as *mut i32 ); { { std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_12_1(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args_1 ), args_2 ) ;
+impl std___cpp2rust_using_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________int_const_char__ref_arr2arr ( __return: *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, args_1: RvalueRef<i32 >, args_2 : *const [ libc::c_char ; 2] , ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ); let args_1 = (args_1.as_ptr() as *mut i32 ); { { std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_12_1(__return, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args_1 ), args_2 ) ;
 return ;
 ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( __return: *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, args: RvalueRef<std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ); let args = (args.as_ptr() as *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ ); { { std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_2(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( __return: *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, args: RvalueRef<std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator = (allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ); let args = (args.as_ptr() as *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ ); { { std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_2(__return, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
 return ;
 ;
 } } panic!("ub: non-void function does not return a value") } }pub unsafe fn __cpp2rust_new_node_65 ( allocator: LvalueRef<Const<CxxAllocator<(i32, Vec<libc::c_char>)> >>, args_1: LvalueRef<Const<std_piecewise_construct_t >>, args_2: RvalueRef<std_tuple_int_refref_ >, args_3: RvalueRef<std_tuple_int_refref__char_refref_ >, ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char____{
@@ -2737,8 +2755,8 @@ pub unsafe fn operator_shl_85(
         })
     });
 }
-pub static mut npos_86: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_86: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 pub unsafe fn operator_cmp_61(
     a: LvalueRef<
         Const<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__>,
@@ -3287,8 +3305,8 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-pub static mut memory_order_seq_cst_93: std::cell::LazyCell<std_memory_order> =
-    std::cell::LazyCell::new(|| unsafe { std_memory_order_seq_cst });
+pub static mut memory_order_seq_cst_93: libcc2rs::LazyStatic<std_memory_order> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_memory_order_seq_cst });
 impl std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__ { pub unsafe fn constructor_2_1(this: *mut Self, value: LvalueRef<*mut std_pmr_memory_resource >, ) { let value = (value.as_ptr() as *mut *mut std_pmr_memory_resource ); std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(value )) ;
 } }
 #[repr(C)]
@@ -3804,18 +3822,16 @@ impl std_pmr___cpp2rust_new_delete_resource {
     }
 }
 pub unsafe fn new_delete_resource_96() -> *mut std_pmr_memory_resource {
-    std::cell::LazyCell::force(&*&raw const resource_97);
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut resource_97));
+    libcc2rs::LazyStatic::get(&raw mut resource_97);
+    return (*libcc2rs::LazyStatic::get(&raw mut resource_97));
 }
 pub unsafe fn __cpp2rust_default_resource_98() -> LvalueRef<std_atomic_std_pmr_memory_resource_ptr_>
 {
-    std::cell::LazyCell::force(&*&raw const resource_99);
-    return LvalueRef::bind(
-        &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut resource_99)),
-    );
+    &mut **libcc2rs::LazyStatic::get(&raw mut resource_99);
+    return LvalueRef::bind(&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut resource_99)));
 }
 pub unsafe fn get_default_resource_100() -> *mut std_pmr_memory_resource {
-    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::load ( LvalueRef::bind(&raw const ( * ((__cpp2rust_default_resource_98 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) , (*std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_93)) , ) ;
+    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::load ( LvalueRef::bind(&raw const ( * ((__cpp2rust_default_resource_98 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) , (*libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_93)) , ) ;
 }
 impl std_pmr_polymorphic_allocator_char_ {
     pub unsafe fn constructor_4_1(
@@ -3950,8 +3966,8 @@ pub unsafe fn operator_eq_73(
         operator_eq_95(LvalueRef::bind(_a), LvalueRef::bind(_b))
     });
 }
-static mut resource_97: std::cell::LazyCell<*mut std_pmr_memory_resource> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut resource_97: libcc2rs::LazyStatic<*mut std_pmr_memory_resource> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         (base_ptr!(
             {
                 let __p: *mut std_pmr___cpp2rust_new_delete_resource = Box::leak(Box::new(
@@ -3963,8 +3979,8 @@ static mut resource_97: std::cell::LazyCell<*mut std_pmr_memory_resource> =
             __base
         ) as *mut std_pmr_memory_resource)
     });
-static mut resource_99: std::cell::LazyCell<Box<std_atomic_std_pmr_memory_resource_ptr_>> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut resource_99: libcc2rs::LazyStatic<Box<std_atomic_std_pmr_memory_resource_ptr_>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: Box<std_atomic_std_pmr_memory_resource_ptr_> =
                 Box::new(ZeroInitialization::zero_init());
@@ -4459,7 +4475,7 @@ pub unsafe fn uses_allocator_construction_args_109(
         {
             return {
                 let mut __v: std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_  = ZeroInitialization::zero_init();
-                std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_::constructor_3_1(&raw mut __v, LvalueRef::bind(& (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) ), LvalueRef::bind(a_ ), RvalueRef::bind(args_ )) ;
+                std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_::constructor_3_1(&raw mut __v, LvalueRef::bind(& (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) ), LvalueRef::bind(a_ ), RvalueRef::bind(args_ )) ;
                 __v
             };
         }
@@ -4524,9 +4540,7 @@ pub unsafe fn uses_allocator_construction_args_111(
                     uses_allocator_construction_args_109(LvalueRef::bind(a_), RvalueRef::bind(v_),)
             );
             make_tuple_47(
-                LvalueRef::bind(
-                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)),
-                ),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0))),
                 RvalueRef::bind(&mut __tmp_12),
                 RvalueRef::bind(&mut __tmp_13),
             )
@@ -4686,7 +4700,7 @@ unsafe fn main_0() -> i32 {
     object!(
         t,
         T::constructor_1(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)),
+            (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)),
             LvalueRef::bind(&a),
             3
         )
@@ -4704,7 +4718,7 @@ unsafe fn main_0() -> i32 {
         (std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |q| {
             temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
-            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(q, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(temporary!(__tmp_19 = 1 ) ), & std::mem::transmute(*b"x\0") )
+            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(q, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(temporary!(__tmp_19 = 1 ) ), & std::mem::transmute(*b"x\0") )
         }
     );
     {
@@ -4743,7 +4757,7 @@ unsafe fn main_0() -> i32 {
                         )
                     })
                 );
-                std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_20 ) , RvalueRef ::bind ( & mut __tmp_22 ) , )
+                std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_20 ) , RvalueRef ::bind ( & mut __tmp_22 ) , )
             });
         }
     };
@@ -5270,14 +5284,14 @@ pub unsafe fn more_118() {
             (&mut r.__base as *mut std_pmr_memory_resource)
         )
     );
-    object!(t, (std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ), |t| { temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());temporary!(__tmp_34: std_tuple_const_char_ptr_ = ZeroInitialization::zero_init());std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_12_2(t, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(temporary!(__tmp_33 = 1 ) ), & std::mem::transmute(*b"two\0") , RvalueRef::bind(temporary!(__tmp_34 = make_tuple_48 ( & std::mem::transmute(*b"three\0") , ) ) ))  });
+    object!(t, (std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ ), |t| { temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());temporary!(__tmp_34: std_tuple_const_char_ptr_ = ZeroInitialization::zero_init());std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_12_2(t, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(temporary!(__tmp_33 = 1 ) ), & std::mem::transmute(*b"two\0") , RvalueRef::bind(temporary!(__tmp_34 = make_tuple_48 ( & std::mem::transmute(*b"three\0") , ) ) ))  });
     {
         temporary!(__tmp_38: std_pmr_polymorphic_allocator_char_ = ZeroInitialization::zero_init());
         temporary!(__tmp_39: std_pmr_polymorphic_allocator_char_ = ZeroInitialization::zero_init());
         match ((match ((match ((((( { let _os: *mut Stream  = & mut (*libcc2rs::cout_unsafe()) ; operator_shl_87 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( ((get_30 ( LvalueRef ::bind ( & mut t ) , ) ).as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ ) ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_37,) => { {(( * __tmp_37 ) ).put((( ( { temporary!(__tmp_38 = std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::get_allocator ( LvalueRef::bind(&raw const ( * ((get_30 ( LvalueRef ::bind ( & mut t ) , ) ).as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ ) ) ) , ) ); operator_eq_73 ( LvalueRef ::bind ( & mut __tmp_38 ) , LvalueRef ::bind ( & a ) , ) } ) ) ));&raw mut (( * __tmp_37 ) )} } }  as *mut Stream ),) { (__tmp_36,) => { {(( * __tmp_36 ) ).put((( ( { temporary!(__tmp_39 = std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::get_allocator ( LvalueRef::bind(&raw const ( * ((get_32 ( LvalueRef ::bind ( ((get_31 ( LvalueRef ::bind ( & mut t ) , ) ).as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ ) ) , ) ).as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ ) ) ) , ) ); operator_eq_73 ( LvalueRef ::bind ( & mut __tmp_39 ) , LvalueRef ::bind ( & a ) , ) } ) ) ));&raw mut (( * __tmp_36 ) )} } }  as *mut Stream ),) { (__tmp_35,) => { {(( * __tmp_35 ) ).put((( '\n' as libc::c_char ) ));} } }
     };
-    object!(u, std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_14_3((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(& mut t )));
-    object!(v, std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_10_1((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_2)) , LvalueRef::bind(& a )));
+    object!(u, std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_14_3((*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(& a ), RvalueRef::bind(& mut t )));
+    object!(v, std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_10_1((*libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)) , LvalueRef::bind(& a )));
     match ((match ((match ((((( { let _os: *mut Stream  = & mut (*libcc2rs::cout_unsafe()) ; operator_shl_87 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( ((get_30 ( LvalueRef ::bind ( & mut u ) , ) ).as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ ) ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_42,) => { {(( * __tmp_42 ) ).put((( * ((get_33 ( LvalueRef ::bind ( & mut v ) , ) ).as_ptr() as *mut i32 ) ) ));&raw mut (( * __tmp_42 ) )} } }  as *mut Stream ),) { (__tmp_41,) => { {(( * __tmp_41 ) ).put((( std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::size ( LvalueRef::bind(&raw const ( * ((get_30 ( LvalueRef ::bind ( & mut v ) , ) ).as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ ) ) ) , ) as u64 ) ));&raw mut (( * __tmp_41 ) )} } }  as *mut Stream ),) { (__tmp_40,) => { {(( * __tmp_40 ) ).put((( '\n' as libc::c_char ) ));} } } ;
     object!(w, (CxxVector<std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___, std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____> ), |w| { temporary!(__tmp_43: std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ = ZeroInitialization::zero_init());Constructor::construct((w), ((temporary!(__tmp_43, std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_2(&raw mut __tmp_43, ( & mut r . __base as *mut std_pmr_memory_resource ) ) )).bind_lvalue_const(),))  });
     &mut *CxxVector::emplace_back(
@@ -5639,9 +5653,9 @@ impl MoveAssignable for std_tuple_std_allocator_arg_t__const_std_allocator_int__
 impl CopyAssignable for std_tuple_std_piecewise_construct_t__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_piecewise_construct_t__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_piecewise_construct_t__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_piecewise_construct_t__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const piecewise_construct_0);
-    std::cell::LazyCell::force(&*&raw const allocator_arg_2);
-    std::cell::LazyCell::force(&*&raw const value_3);
-    std::cell::LazyCell::force(&*&raw const npos_86);
-    std::cell::LazyCell::force(&*&raw const memory_order_seq_cst_93);
+    libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0);
+    libcc2rs::LazyStatic::get(&raw mut allocator_arg_2);
+    libcc2rs::LazyStatic::get(&raw mut value_3);
+    libcc2rs::LazyStatic::get(&raw mut npos_86);
+    libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_93);
 }

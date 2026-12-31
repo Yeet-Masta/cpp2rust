@@ -51,7 +51,7 @@ macro_rules! foreign_function {
                 ) -> <$result as $crate::ForeignResult>::Type;
             }
             $(let $arg = $crate::foreign_argument!($arg $(, $extent)?);)*
-            let result = $crate::with_foreign_errno(|| unsafe {
+            let result = $crate::without_foreign_turn(|| unsafe {
                 $function($(<$type as $crate::ForeignArg>::get_foreign(&$arg)),*)
             });
             let find = |_address| {
@@ -240,6 +240,7 @@ macro_rules! foreign_struct {
     };
 }
 
+foreign_struct!(crate::CFdSet);
 foreign_struct!(crate::In6Addr);
 foreign_struct!(crate::InAddr);
 foreign_struct!(crate::Pollfd);
@@ -352,12 +353,17 @@ impl Drop for ForeignCopy {
     }
 }
 
-// The refcount model has an errno of its own.
-pub fn with_foreign_errno<R>(call: impl FnOnce() -> R) -> R {
+// Returns the error that the function sets, or 0.
+pub(crate) fn errno_of<R>(call: impl FnOnce() -> R) -> (R, i32) {
     let errno = unsafe { cpp2rust_errno_unsafe() };
     unsafe { errno.write(0) };
     let result = call();
-    let error = unsafe { errno.read() };
+    (result, unsafe { errno.read() })
+}
+
+// The refcount model has an errno of its own.
+pub fn with_foreign_errno<R>(call: impl FnOnce() -> R) -> R {
+    let (result, error) = errno_of(call);
     if error != 0 {
         cpp2rust_errno().write(error);
     }

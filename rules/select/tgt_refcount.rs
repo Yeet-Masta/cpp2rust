@@ -24,103 +24,17 @@ fn f5(a0: Ptr<CFdSet>) {
 }
 
 fn f1(a0: i32, a1: Ptr<CFdSet>, a2: Ptr<CFdSet>, a3: Ptr<CFdSet>, a4: Ptr<Timeval>) -> i32 {
-    let __r_fds: Vec<i32> = match a1.is_null() {
-        true => Vec::new(),
-        false => a1.with(|__s| (0..a0).filter(|&__fd| __s.isset(__fd)).collect()),
-    };
-    let __w_fds: Vec<i32> = match a2.is_null() {
-        true => Vec::new(),
-        false => a2.with(|__s| (0..a0).filter(|&__fd| __s.isset(__fd)).collect()),
-    };
-    let __e_fds: Vec<i32> = match a3.is_null() {
-        true => Vec::new(),
-        false => a3.with(|__s| (0..a0).filter(|&__fd| __s.isset(__fd)).collect()),
-    };
-    let mut __wanted = Vec::new();
-    __wanted.extend(&__r_fds);
-    __wanted.extend(&__w_fds);
-    __wanted.extend(&__e_fds);
-    FdRegistry::with_fds(&__wanted, |__b| {
-        let __rn = __r_fds.len();
-        let __wn = __w_fds.len();
-        let mut __rs = nix::sys::select::FdSet::new();
-        let mut __ws = nix::sys::select::FdSet::new();
-        let mut __es = nix::sys::select::FdSet::new();
-        for __bfd in &__b[..__rn] {
-            __rs.insert(*__bfd);
-        }
-        for __bfd in &__b[__rn..__rn + __wn] {
-            __ws.insert(*__bfd);
-        }
-        for __bfd in &__b[__rn + __wn..] {
-            __es.insert(*__bfd);
-        }
-        let mut __tv = match a4.is_null() {
-            true => None,
-            false => {
-                Some(a4.with(|__t| nix::sys::time::TimeVal::new(__t.tv_sec as _, __t.tv_usec as _)))
-            }
-        };
-        match nix::sys::select::select(
-            a0,
-            match a1.is_null() {
-                true => None,
-                false => Some(&mut __rs),
-            },
-            match a2.is_null() {
-                true => None,
-                false => Some(&mut __ws),
-            },
-            match a3.is_null() {
-                true => None,
-                false => Some(&mut __es),
-            },
-            __tv.as_mut(),
-        ) {
-            Ok(__n) => {
-                if !a1.is_null() {
-                    a1.with_mut(|__s| {
-                        __s.zero();
-                        for (__fd, __bfd) in __r_fds.iter().zip(&__b[..__rn]) {
-                            if __rs.contains(*__bfd) {
-                                __s.set(*__fd);
-                            }
-                        }
-                    });
-                }
-                if !a2.is_null() {
-                    a2.with_mut(|__s| {
-                        __s.zero();
-                        for (__fd, __bfd) in __w_fds.iter().zip(&__b[__rn..__rn + __wn]) {
-                            if __ws.contains(*__bfd) {
-                                __s.set(*__fd);
-                            }
-                        }
-                    });
-                }
-                if !a3.is_null() {
-                    a3.with_mut(|__s| {
-                        __s.zero();
-                        for (__fd, __bfd) in __e_fds.iter().zip(&__b[__rn + __wn..]) {
-                            if __es.contains(*__bfd) {
-                                __s.set(*__fd);
-                            }
-                        }
-                    });
-                }
-                match (a4.is_null(), __tv.as_ref()) {
-                    (false, Some(__t)) => a4.with_mut(|__dst| {
-                        __dst.tv_sec = __t.tv_sec() as i64;
-                        __dst.tv_usec = __t.tv_usec() as i64;
-                    }),
-                    _ => {}
-                }
-                __n
-            }
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    })
+    libcc2rs::c_select(a0, [a1, a2, a3], a4)
+}
+
+fn f6(
+    a0: i32,
+    a1: Ptr<CFdSet>,
+    a2: Ptr<CFdSet>,
+    a3: Ptr<CFdSet>,
+    a4: Ptr<Timespec>,
+    a5: i32,
+    a6: u64,
+) -> i32 {
+    libcc2rs::c_pselect(a0, [a1, a2, a3], a4, (a5 != 0).then_some(a6))
 }

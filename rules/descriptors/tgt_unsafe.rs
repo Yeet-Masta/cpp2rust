@@ -23,3 +23,8 @@ unsafe extern "C" {
     fn f10(a0: i32) -> i32;
     fn f11(a0: *const libc::c_char, a1: u32) -> i32;
 }
+
+#[cfg(target_os = "linux")]
+fn f12(a0: i32, a1: u64, a2: i32) -> i32 {
+    libcc2rs::new_signalfd(a0, a1, a2)
+}

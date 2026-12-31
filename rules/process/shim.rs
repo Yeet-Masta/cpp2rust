@@ -1,12 +1,12 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{Ptr, VaArg, VaArgGet, with_foreign_errno};
+use crate::{Ptr, VaArg, VaArgGet, with_foreign_errno, without_foreign_turn};
 use std::ffi::{CString, c_char};
 
 pub fn c_waitpid(pid: i32, status: Ptr<i32>, options: i32) -> i32 {
     let mut value = 0;
-    let result = with_foreign_errno(|| unsafe { libc::waitpid(pid, &mut value, options) });
+    let result = without_foreign_turn(|| unsafe { libc::waitpid(pid, &mut value, options) });
     if result > 0 && !status.is_null() {
         status.write(value);
     }
@@ -107,7 +107,17 @@ pub mod unsafe_exec {
     }
 }
 
-/// The child of vfork returns from this function, so it needs its own stack.
-pub fn c_vfork() -> i32 {
-    with_foreign_errno(|| unsafe { libc::fork() })
+/// Also vfork, whose child returns from this function, so it needs its own
+/// stack.
+pub fn c_fork() -> i32 {
+    crate::with_fork_handlers(|| with_foreign_errno(crate::thread::fork_process))
+}
+
+/// The signal, code, process, user and status of the child, and the result.
+pub fn wait_for_child(kind: i32, id: u32, options: i32) -> ([i32; 5], i32) {
+    let mut info = unsafe { std::mem::zeroed::<libc::siginfo_t>() };
+    let result = unsafe { libc::waitid(kind as _, id, &mut info, options) };
+    let (pid, uid, status) = unsafe { (info.si_pid(), info.si_uid(), info.si_status()) };
+    let fields = [info.si_signo, info.si_code, pid, uid as i32, status];
+    (fields, result)
 }

@@ -7,6 +7,7 @@
 
 use std::cell::Cell;
 use std::marker::PhantomData;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 const SIGNALS: usize = 65;
 
@@ -55,6 +56,31 @@ pub fn is_accessing() -> bool {
 pub fn defer_signal(signal: i32, handler: DeferredHandler) {
     DEFERRED.with(|deferred| deferred[signal as usize].set(Some(handler)));
     IS_DEFERRED.set(true);
+}
+
+pub(crate) fn is_deferred() -> bool {
+    IS_DEFERRED.get()
+}
+
+static ARE_USED: AtomicBool = AtomicBool::new(false);
+
+/// Called when the program sets a signal handler.
+pub fn use_handlers() {
+    ARE_USED.store(true, Ordering::Relaxed);
+}
+
+pub(crate) fn are_used() -> bool {
+    ARE_USED.load(Ordering::Relaxed)
+}
+
+// Runs the handler and the deferred ones, although there is an access.
+pub(crate) fn with_handlers(handler: impl FnOnce()) {
+    let accesses = ACCESSES.replace(0);
+    handler();
+    if IS_DEFERRED.get() {
+        run_deferred();
+    }
+    ACCESSES.set(accesses);
 }
 
 #[cold]

@@ -51,20 +51,11 @@ fn main_0() -> i32 {
     assert!(((flags & ::libc::O_NONBLOCK) != 0));
     let b: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
-        ({
-            let mut __tmp_1 = { (b.as_pointer()).to_any() };
-            match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
-                (__tmp_1)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((1_usize), |__buf| nix::unistd::read(__fd, __buf))
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == (-1_i32 as isize))
+        (libcc2rs::c_read(
+            ({ (*fds.borrow())[(0) as usize] }),
+            ((b.as_pointer()).to_any()),
+            (1_usize)
+        ) == (-1_i32 as isize))
     );
     assert!(
         ((libcc2rs::c_fcntl(

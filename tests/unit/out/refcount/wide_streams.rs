@@ -14,6 +14,32 @@ pub struct __mbstate_t_struct {
     #[offset(4)]
     pub __value: u32,
 }
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn mbrtowc_0(
     mut to: Ptr<i32>,
     mut from: Ptr<i8>,
@@ -66,7 +92,7 @@ pub fn mbrtowc_0(
     }
     return (-2_i32 as usize);
 }
-thread_local!(
+libcc2rs::shared_static!(
     static internal_1: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn wcrtomb_2(mut to: Ptr<i8>, mut c: i32, mut ps: Ptr<__mbstate_t_struct>) -> usize {
@@ -143,7 +169,7 @@ pub fn mbsnrtowcs_3(
     }
     return count;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static internal_4: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn mbsrtowcs_5(
@@ -166,7 +192,7 @@ pub fn mbsrtowcs_5(
         )
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static internal_6: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn wcsnrtombs_7(
@@ -564,4 +590,6 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {}

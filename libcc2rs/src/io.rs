@@ -1,17 +1,18 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::thread::is_threaded;
 use crate::{AnyPtr, AsPointer, CFile, Ptr, StandardStream, Stream, VaArg, Value};
 use std::cell::{RefCell, UnsafeCell};
 use std::rc::Rc;
 use std::sync::LazyLock;
 
 fn get(stream: Ptr<CFile>) -> Option<u8> {
-    u8::try_from(stream.with_mut(CFile::getc)).ok()
+    u8::try_from(stream.getc()).ok()
 }
 
 fn put(stream: Ptr<CFile>, bytes: &[u8]) -> bool {
-    stream.with_mut(|f| f.write(bytes)) == bytes.len()
+    stream.write_stream(bytes) == bytes.len()
 }
 
 // The streams of the unsafe model share the buffers of the C library.
@@ -99,7 +100,7 @@ crate::thread::runtime_static! {
 // Like C's `fprintf`: writes `fmt`, formatted with `va`, to `stream`.
 pub fn fprintf(stream: Ptr<CFile>, fmt: Ptr<i8>, va: &[VaArg]) -> i32 {
     let s = fmt.with_c_bytes(|fmt| crate::format_c(fmt, va));
-    stream.with_mut(|f| f.write(&s)) as i32
+    stream.write_stream(&s) as i32
 }
 
 // `fprintf` and `printf` with a literal format, which the converter emits so
@@ -176,7 +177,16 @@ pub fn c_fread(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
         return 0;
     }
     let dst = a0.reinterpret_cast::<u8>();
-    let read_bytes = dst.with_slice_mut(total, |buf| a3.with_mut(|f| f.read(buf)));
+    let read_bytes = if is_threaded() {
+        let mut bytes = vec![0; total];
+        let count = a3.read_stream(&mut bytes);
+        if count > 0 {
+            dst.with_slice_mut(count, |buf| buf.copy_from_slice(&bytes[..count]));
+        }
+        count
+    } else {
+        dst.with_slice_mut(total, |buf| a3.read_stream(buf))
+    };
     read_bytes / a1
 }
 
@@ -186,7 +196,11 @@ pub fn c_fwrite(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
         return 0;
     }
     let src = a0.reinterpret_cast::<u8>();
-    let written = src.with_slice(total, |bytes| a3.with_mut(|f| f.write(bytes)));
+    let written = if is_threaded() {
+        a3.write_stream(&src.with_slice(total, <[u8]>::to_vec))
+    } else {
+        src.with_slice(total, |bytes| a3.write_stream(bytes))
+    };
     written / a1
 }
 

@@ -24,16 +24,7 @@ fn f2(a0: i32, a1: i64, a2: i32) -> i64 {
 }
 
 fn f3(a0: i32, a1: AnyPtr, a2: usize) -> isize {
-    match FdRegistry::with_fd(a0, |__fd| {
-        a1.reinterpret_cast::<u8>()
-            .with_slice_mut(a2, |__buf| nix::unistd::read(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    }
+    libcc2rs::c_read(a0, a1, a2)
 }
 
 fn f4(a0: Ptr<i8>) -> i32 {
@@ -103,16 +94,7 @@ fn f9(a0: Ptr<i8>, a1: usize) -> i32 {
 }
 
 fn f10(a0: i32, a1: AnyPtr, a2: usize) -> isize {
-    match FdRegistry::with_fd(a0, |__fd| {
-        a1.reinterpret_cast::<u8>()
-            .with_slice(a2, |__buf| nix::unistd::write(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    }
+    libcc2rs::c_write(a0, a1, a2)
 }
 
 fn f11(a0: Ptr<i8>) -> i32 {
@@ -225,4 +207,12 @@ fn f39() -> Ptr<i8> {
 #[cfg(target_os = "linux")]
 fn f40(a0: AnyPtr, a1: usize, a2: u32) -> isize {
     libcc2rs::c_getrandom(a0, a1, a2)
+}
+
+fn f29(a0: u32) -> i32 {
+    libcc2rs::c_usleep(a0)
+}
+
+fn f41() -> Ptr<Ptr<Ptr<i8>>> {
+    libcc2rs::c_environ()
 }

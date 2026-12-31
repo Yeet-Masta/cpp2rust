@@ -20,6 +20,24 @@ pub struct __mbstate_t {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_fpos___mbstate_t_ {
@@ -400,20 +418,20 @@ impl std_runtime_error {
         (&raw mut (*this).__what).write(std::mem::replace((&mut (*_a0).__what), vec![0]));
     }
 }
-pub static mut none_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut ctype_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
-pub static mut numeric_4: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((1) << (1)) });
-pub static mut collate_5: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((1) << (2)) });
-pub static mut time_6: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((1) << (3)) });
-pub static mut monetary_7: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((1) << (4)) });
-pub static mut messages_8: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((1) << (5)) });
-pub static mut all_9: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (6)) - (1)) });
+pub static mut none_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut ctype_3: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 1 });
+pub static mut numeric_4: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1) << (1)) });
+pub static mut collate_5: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1) << (2)) });
+pub static mut time_6: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1) << (3)) });
+pub static mut monetary_7: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1) << (4)) });
+pub static mut messages_8: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1) << (5)) });
+pub static mut all_9: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (6)) - (1)) });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_locale_facet {
@@ -517,7 +535,7 @@ impl std_locale_id {
         let this = (this.as_ptr() as *const std_locale_id);
         if (((*this).index_) == (0_usize)) {
             (*(&raw const (*this).index_).cast_mut()) =
-                (*(*std::cell::LazyCell::force_mut(&mut *&raw mut last_10)).prefix_inc());
+                (*(*libcc2rs::LazyStatic::get(&raw mut last_10)).prefix_inc());
         }
         return (*this).index_;
     }
@@ -885,9 +903,8 @@ impl std___cpp2rust_locale_impl {
                         };
                     }
                     {
-                        let mut __tmp_9 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut kinds_13))[(i) as usize]
-                        };
+                        let mut __tmp_9 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut kinds_13))[(i) as usize] };
                         let __s = ::std::slice::from_raw_parts((__tmp_9), libc::strlen((__tmp_9)))
                             .to_vec();
                         (result).append_chars(&__s);
@@ -899,8 +916,7 @@ impl std___cpp2rust_locale_impl {
                         (result).append_chars(
                             (*((*this).names).element(
                                 (if ((i) < (6)) {
-                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut order_14))
-                                        [(i) as usize]
+                                    (*libcc2rs::LazyStatic::get(&raw mut order_14))[(i) as usize]
                                 } else {
                                     6
                                 } as usize),
@@ -1000,9 +1016,7 @@ impl std___cpp2rust_locale_impl {
                                         if ((i) < (6)) {
                                             std___cpp2rust_locale_impl::environment(
                                                 &raw mut __tmp_14,
-                                                (*std::cell::LazyCell::force_mut(
-                                                    &mut *&raw mut kinds_15,
-                                                ))
+                                                (*libcc2rs::LazyStatic::get(&raw mut kinds_15))
                                                     [(i) as usize],
                                                 LvalueRef::bind(&other),
                                             );
@@ -1033,9 +1047,7 @@ impl std___cpp2rust_locale_impl {
                                     __tmp_15 = {
                                         let mut __tmp2 = ({
                                             let mut __tmp_16 = {
-                                                (*std::cell::LazyCell::force_mut(
-                                                    &mut *&raw mut kinds_15,
-                                                ))
+                                                (*libcc2rs::LazyStatic::get(&raw mut kinds_15))
                                                     [(i) as usize]
                                             };
                                             std::slice::from_raw_parts(
@@ -1222,17 +1234,13 @@ impl Destructible for std___cpp2rust_locale_impl {
 }
 impl std_locale {
     pub unsafe fn classic() -> LvalueRef<Const<std_locale>> {
-        std::cell::LazyCell::force(&*&raw const classic_16);
-        return LvalueRef::bind(
-            &(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut classic_16)),
-        );
+        &mut **libcc2rs::LazyStatic::get(&raw mut classic_16);
+        return LvalueRef::bind(&(*&mut **libcc2rs::LazyStatic::get(&raw mut classic_16)));
     }
 }
 pub unsafe fn __cpp2rust_global_locale_11() -> LvalueRef<std_locale> {
-    std::cell::LazyCell::force(&*&raw const global_17);
-    return LvalueRef::bind(
-        &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_17)),
-    );
+    &mut **libcc2rs::LazyStatic::get(&raw mut global_17);
+    return LvalueRef::bind(&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut global_17)));
 }
 impl std_locale {}
 impl std_locale {}
@@ -1462,7 +1470,7 @@ pub unsafe fn __cpp2rust_find_facet_18(
     let loc = (loc.as_ptr() as *const std_locale);
     let mut found: *const std_locale_facet = std_locale::__find(
         LvalueRef::bind(&raw const (*loc)),
-        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_19))),
+        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_19))),
     );
     if (found).is_null() {
         let mut made: *const std_ctype_char_ =
@@ -1470,7 +1478,7 @@ pub unsafe fn __cpp2rust_find_facet_18(
         if !((made).is_null()) {
             std_locale::__install(
                 LvalueRef::bind(&raw const (*loc)),
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_19))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_19))),
                 (base_ptr!(made, __base) as *const std_locale_facet),
                 true,
             );
@@ -1494,14 +1502,14 @@ pub unsafe fn __cpp2rust_find_facet_20(
     let loc = (loc.as_ptr() as *const std_locale);
     let mut found: *const std_locale_facet = std_locale::__find(
         LvalueRef::bind(&raw const (*loc)),
-        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_21))),
+        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_21))),
     );
     if (found).is_null() {
         let mut made : *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ = std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____::make ( LvalueRef ::bind ( loc ) , ) ;
         if !((made).is_null()) {
             std_locale::__install(
                 LvalueRef::bind(&raw const (*loc)),
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_21))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_21))),
                 (base_ptr!(made, __base) as *const std_locale_facet),
                 true,
             );
@@ -1531,7 +1539,7 @@ pub unsafe fn __cpp2rust_find_facet_22(
     let loc = (loc.as_ptr() as *const std_locale);
     let mut found: *const std_locale_facet = std_locale::__find(
         LvalueRef::bind(&raw const (*loc)),
-        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_23))),
+        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_23))),
     );
     if (found).is_null() {
         let mut made: *const std_numpunct_char_ =
@@ -1539,7 +1547,7 @@ pub unsafe fn __cpp2rust_find_facet_22(
         if !((made).is_null()) {
             std_locale::__install(
                 LvalueRef::bind(&raw const (*loc)),
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut id_23))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut id_23))),
                 (base_ptr!(made, __base) as *const std_locale_facet),
                 true,
             );
@@ -1625,9 +1633,9 @@ pub unsafe fn use_facet_26(
     }
     return LvalueRef::bind(&(*found));
 }
-static mut last_10: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 0_usize });
-static mut kinds_13: std::cell::LazyCell<[*const libc::c_char; 12]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut last_10: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 0_usize });
+static mut kinds_13: libcc2rs::LazyStatic<[*const libc::c_char; 12]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"LC_CTYPE".as_ptr(),
             c"LC_NUMERIC".as_ptr(),
@@ -1643,10 +1651,10 @@ static mut kinds_13: std::cell::LazyCell<[*const libc::c_char; 12]> =
             c"LC_IDENTIFICATION".as_ptr(),
         ]
     });
-static mut order_14: std::cell::LazyCell<[i32; 6]> =
-    std::cell::LazyCell::new(|| unsafe { [0, 1, 3, 2, 4, 5] });
-static mut kinds_15: std::cell::LazyCell<[*const libc::c_char; 6]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut order_14: libcc2rs::LazyStatic<[i32; 6]> =
+    libcc2rs::LazyStatic::new(|| unsafe { [0, 1, 3, 2, 4, 5] });
+static mut kinds_15: libcc2rs::LazyStatic<[*const libc::c_char; 6]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"LC_CTYPE".as_ptr(),
             c"LC_NUMERIC".as_ptr(),
@@ -1656,39 +1664,41 @@ static mut kinds_15: std::cell::LazyCell<[*const libc::c_char; 6]> =
             c"LC_MESSAGES".as_ptr(),
         ]
     });
-static mut classic_16: std::cell::LazyCell<Box<std_locale>> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Box<std_locale> = {
-            let mut __v: Box<std_locale> = Box::new(ZeroInitialization::zero_init());
-            std_locale::constructor_3(&raw mut *__v, c"C".as_ptr());
-            __v
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut classic_16),
-            ))
-        });
-        __static
-    }
-});
-static mut global_17: std::cell::LazyCell<Box<std_locale>> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Box<std_locale> = {
-            let mut __v: Box<std_locale> = Box::new(ZeroInitialization::zero_init());
-            std_locale::constructor_2(
-                &raw mut *__v,
-                LvalueRef::bind(((std_locale::classic()).as_ptr() as *const std_locale)),
-            );
-            __v
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_17),
-            ))
-        });
-        __static
-    }
-});
+static mut classic_16: libcc2rs::LazyStatic<Box<std_locale>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        {
+            let __static: Box<std_locale> = {
+                let mut __v: Box<std_locale> = Box::new(ZeroInitialization::zero_init());
+                std_locale::constructor_3(&raw mut *__v, c"C".as_ptr());
+                __v
+            };
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    &mut **libcc2rs::LazyStatic::get(&raw mut classic_16),
+                ))
+            });
+            __static
+        }
+    });
+static mut global_17: libcc2rs::LazyStatic<Box<std_locale>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        {
+            let __static: Box<std_locale> = {
+                let mut __v: Box<std_locale> = Box::new(ZeroInitialization::zero_init());
+                std_locale::constructor_2(
+                    &raw mut *__v,
+                    LvalueRef::bind(((std_locale::classic()).as_ptr() as *const std_locale)),
+                );
+                __v
+            };
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    &mut **libcc2rs::LazyStatic::get(&raw mut global_17),
+                ))
+            });
+            __static
+        }
+    });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
@@ -2456,12 +2466,12 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_27() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_30);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_30)).__base);
+    libcc2rs::LazyStatic::get(&raw mut category_30);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_30)).__base);
 }
 pub unsafe fn system_category_28() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_31);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_31)).__base);
+    libcc2rs::LazyStatic::get(&raw mut category_31);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_31)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2713,8 +2723,8 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_30: std::cell::LazyCell<std___cpp2rust_generic_category> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut category_30: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
@@ -2722,15 +2732,15 @@ static mut category_30: std::cell::LazyCell<std___cpp2rust_generic_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_30),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_30,
+                )))
             });
             __static
         }
     });
-static mut category_31: std::cell::LazyCell<std___cpp2rust_system_category> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut category_31: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
                 let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
@@ -2738,9 +2748,9 @@ static mut category_31: std::cell::LazyCell<std___cpp2rust_system_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_31),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_31,
+                )))
             });
             __static
         }
@@ -3056,8 +3066,8 @@ impl std___cpp2rust_iostream_category {
     }
 }
 pub unsafe fn iostream_category_41() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_42);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_42)).__base);
+    libcc2rs::LazyStatic::get(&raw mut category_42);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_42)).__base);
 }
 pub unsafe fn make_error_code_43(mut code: std_io_errc) -> std_error_code {
     return {
@@ -3081,82 +3091,82 @@ pub struct std___cpp2rust_stream_word {
     pub pointer: *mut ::libc::c_void,
     pub next: *mut std___cpp2rust_stream_word,
 }
-pub static mut boolalpha_44: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_boolalpha });
-pub static mut dec_45: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_dec });
-pub static mut fixed_46: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_fixed });
-pub static mut hex_47: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_hex });
-pub static mut internal_48: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_internal });
-pub static mut left_49: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_left });
-pub static mut oct_50: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_oct });
-pub static mut right_51: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_right });
-pub static mut scientific_52: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_scientific });
-pub static mut showbase_53: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_showbase });
-pub static mut showpoint_54: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_showpoint });
-pub static mut showpos_55: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_showpos });
-pub static mut skipws_56: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_skipws });
-pub static mut unitbuf_57: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_unitbuf });
-pub static mut uppercase_58: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Fmtflags__S_uppercase });
-pub static mut adjustfield_59: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut boolalpha_44: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_boolalpha });
+pub static mut dec_45: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_dec });
+pub static mut fixed_46: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_fixed });
+pub static mut hex_47: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_hex });
+pub static mut internal_48: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_internal });
+pub static mut left_49: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_left });
+pub static mut oct_50: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_oct });
+pub static mut right_51: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_right });
+pub static mut scientific_52: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_scientific });
+pub static mut showbase_53: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_showbase });
+pub static mut showpoint_54: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_showpoint });
+pub static mut showpos_55: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_showpos });
+pub static mut skipws_56: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_skipws });
+pub static mut unitbuf_57: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_unitbuf });
+pub static mut uppercase_58: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Fmtflags__S_uppercase });
+pub static mut adjustfield_59: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         ({
             let _a: std__Ios_Fmtflags =
                 operator_bitor_33(std__Ios_Fmtflags__S_left, std__Ios_Fmtflags__S_right);
             operator_bitor_33(_a, std__Ios_Fmtflags__S_internal)
         })
     });
-pub static mut basefield_60: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut basefield_60: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         ({
             let _a: std__Ios_Fmtflags =
                 operator_bitor_33(std__Ios_Fmtflags__S_dec, std__Ios_Fmtflags__S_oct);
             operator_bitor_33(_a, std__Ios_Fmtflags__S_hex)
         })
     });
-pub static mut floatfield_61: std::cell::LazyCell<std__Ios_Fmtflags> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut floatfield_61: libcc2rs::LazyStatic<std__Ios_Fmtflags> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         operator_bitor_33(std__Ios_Fmtflags__S_scientific, std__Ios_Fmtflags__S_fixed)
     });
-pub static mut badbit_62: std::cell::LazyCell<std__Ios_Iostate> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Iostate__S_badbit });
-pub static mut eofbit_63: std::cell::LazyCell<std__Ios_Iostate> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Iostate__S_eofbit });
-pub static mut failbit_64: std::cell::LazyCell<std__Ios_Iostate> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Iostate__S_failbit });
-pub static mut goodbit_65: std::cell::LazyCell<std__Ios_Iostate> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Iostate__S_goodbit });
-pub static mut app_66: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_app });
-pub static mut ate_67: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_ate });
-pub static mut binary_68: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_bin });
-pub static mut in_69: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_in });
-pub static mut out_70: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_out });
-pub static mut trunc_71: std::cell::LazyCell<std__Ios_Openmode> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Openmode__S_trunc });
-pub static mut beg_72: std::cell::LazyCell<std__Ios_Seekdir> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Seekdir__S_beg });
-pub static mut cur_73: std::cell::LazyCell<std__Ios_Seekdir> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Seekdir__S_cur });
-pub static mut end_74: std::cell::LazyCell<std__Ios_Seekdir> =
-    std::cell::LazyCell::new(|| unsafe { std__Ios_Seekdir__S_end });
+pub static mut badbit_62: libcc2rs::LazyStatic<std__Ios_Iostate> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Iostate__S_badbit });
+pub static mut eofbit_63: libcc2rs::LazyStatic<std__Ios_Iostate> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Iostate__S_eofbit });
+pub static mut failbit_64: libcc2rs::LazyStatic<std__Ios_Iostate> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Iostate__S_failbit });
+pub static mut goodbit_65: libcc2rs::LazyStatic<std__Ios_Iostate> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Iostate__S_goodbit });
+pub static mut app_66: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_app });
+pub static mut ate_67: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_ate });
+pub static mut binary_68: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_bin });
+pub static mut in_69: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_in });
+pub static mut out_70: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_out });
+pub static mut trunc_71: libcc2rs::LazyStatic<std__Ios_Openmode> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Openmode__S_trunc });
+pub static mut beg_72: libcc2rs::LazyStatic<std__Ios_Seekdir> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Seekdir__S_beg });
+pub static mut cur_73: libcc2rs::LazyStatic<std__Ios_Seekdir> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Seekdir__S_cur });
+pub static mut end_74: libcc2rs::LazyStatic<std__Ios_Seekdir> =
+    libcc2rs::LazyStatic::new(|| unsafe { std__Ios_Seekdir__S_end });
 pub type std_ios_base_event = u32;
 pub const std_ios_base_event_erase_event: std_ios_base_event = 0;
 pub const std_ios_base_event_imbue_event: std_ios_base_event = 1;
@@ -3494,8 +3504,8 @@ impl std_ios_base {
         return old;
     }
     pub unsafe fn sync_with_stdio(mut sync: bool) -> bool {
-        let mut old: bool = (*std::cell::LazyCell::force_mut(&mut *&raw mut synced_75));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut synced_75)) = sync;
+        let mut old: bool = (*libcc2rs::LazyStatic::get(&raw mut synced_75));
+        (*libcc2rs::LazyStatic::get(&raw mut synced_75)) = sync;
         return old;
     }
     pub unsafe fn imbue(
@@ -3527,7 +3537,7 @@ impl std_ios_base {
         return LvalueRef::bind(&(*this).locale_);
     }
     pub unsafe fn xalloc() -> i32 {
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut next_76)).postfix_inc();
+        return (*libcc2rs::LazyStatic::get(&raw mut next_76)).postfix_inc();
     }
     pub unsafe fn iword(this: LvalueRef<Self>, mut index: i32) -> LvalueRef<i64> {
         let this = (this.as_ptr() as *mut std_ios_base);
@@ -3728,8 +3738,8 @@ impl Destructible for std_ios_base {
         Self::delete_virtual(this)
     }
 }
-static mut category_42: std::cell::LazyCell<std___cpp2rust_iostream_category> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut category_42: libcc2rs::LazyStatic<std___cpp2rust_iostream_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_iostream_category = {
                 let mut __v: std___cpp2rust_iostream_category = ZeroInitialization::zero_init();
@@ -3737,15 +3747,15 @@ static mut category_42: std::cell::LazyCell<std___cpp2rust_iostream_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_42),
-                ))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_42,
+                )))
             });
             __static
         }
     });
-static mut synced_75: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
-static mut next_76: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+static mut synced_75: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe { true });
+static mut next_76: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, MoveAssignable)]
 pub struct std_basic_streambuf_char__std_char_traits_char__ {
@@ -4399,30 +4409,30 @@ impl IteratorTraits for std_ostreambuf_iterator_char__std_char_traits_char__ {
     type Reference = ();
     type IteratorCategory = OutputIteratorTag;
 }
-pub static mut upper_82: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (8)) as u16) });
-pub static mut lower_83: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (9)) as u16) });
-pub static mut alpha_84: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (10)) as u16) });
-pub static mut digit_85: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (11)) as u16) });
-pub static mut xdigit_86: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (12)) as u16) });
-pub static mut space_87: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (13)) as u16) });
-pub static mut print_88: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (14)) as u16) });
-pub static mut graph_89: std::cell::LazyCell<u16> = std::cell::LazyCell::new(|| unsafe {
+pub static mut upper_82: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (8)) as u16) });
+pub static mut lower_83: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (9)) as u16) });
+pub static mut alpha_84: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (10)) as u16) });
+pub static mut digit_85: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (11)) as u16) });
+pub static mut xdigit_86: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (12)) as u16) });
+pub static mut space_87: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (13)) as u16) });
+pub static mut print_88: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (14)) as u16) });
+pub static mut graph_89: libcc2rs::LazyStatic<u16> = libcc2rs::LazyStatic::new(|| unsafe {
     (((((1) << (10)) | ((1) << (11))) | ((1) << (2))) as u16)
 });
-pub static mut cntrl_90: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (1)) as u16) });
-pub static mut punct_91: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (2)) as u16) });
-pub static mut alnum_92: std::cell::LazyCell<u16> =
-    std::cell::LazyCell::new(|| unsafe { ((((1) << (10)) | ((1) << (11))) as u16) });
-pub static mut blank_93: std::cell::LazyCell<u16> = std::cell::LazyCell::new(|| unsafe { 1_u16 });
+pub static mut cntrl_90: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (1)) as u16) });
+pub static mut punct_91: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { (((1) << (2)) as u16) });
+pub static mut alnum_92: libcc2rs::LazyStatic<u16> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((((1) << (10)) | ((1) << (11))) as u16) });
+pub static mut blank_93: libcc2rs::LazyStatic<u16> = libcc2rs::LazyStatic::new(|| unsafe { 1_u16 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4558,8 +4568,8 @@ impl std___cpp2rust_ctype_table {
         }
     }
 }
-pub static mut table_size_94: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { 256_usize });
+pub static mut table_size_94: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { 256_usize });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_ctype_char_ {
@@ -4969,8 +4979,8 @@ impl std_ctype_char_ {
         return (*this).table_;
     }
     pub unsafe fn classic_table() -> *const u16 {
-        std::cell::LazyCell::force(&*&raw const table_95);
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut table_95))
+        libcc2rs::LazyStatic::get(&raw mut table_95);
+        return (*libcc2rs::LazyStatic::get(&raw mut table_95))
             .masks
             .as_ptr();
     }
@@ -5099,7 +5109,7 @@ impl Destructible for std_ctype_char_ {
         Self::delete_virtual(this)
     }
 }
-pub static mut id_19: std::cell::LazyCell<std_locale_id> = std::cell::LazyCell::new(|| unsafe {
+pub static mut id_19: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: std_locale_id = ZeroInitialization::zero_init();
         std_locale_id::constructor_2(&raw mut __v, std_locale___category { value: (1 as i32) });
@@ -5476,7 +5486,7 @@ pub unsafe fn __cpp2rust_grouping_99(
     );
     return;
 }
-pub static mut id_23: std::cell::LazyCell<std_locale_id> = std::cell::LazyCell::new(|| unsafe {
+pub static mut id_23: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: std_locale_id = ZeroInitialization::zero_init();
         std_locale_id::constructor_2(&raw mut __v, std_locale___category { value: (2 as i32) });
@@ -6025,7 +6035,7 @@ pub unsafe fn __cpp2rust_put_104(
     }
     return out;
 }
-pub static mut id_21: std::cell::LazyCell<std_locale_id> = std::cell::LazyCell::new(|| unsafe {
+pub static mut id_21: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: std_locale_id = ZeroInitialization::zero_init();
         std_locale_id::constructor_2(&raw mut __v, std_locale___category { value: (2 as i32) });
@@ -7320,8 +7330,8 @@ impl Destructible for std_num_put_char__std_ostreambuf_iterator_char__std_char_t
         Self::delete_virtual(this)
     }
 }
-static mut table_95: std::cell::LazyCell<std___cpp2rust_ctype_table> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut table_95: libcc2rs::LazyStatic<std___cpp2rust_ctype_table> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std___cpp2rust_ctype_table = ZeroInitialization::zero_init();
             std___cpp2rust_ctype_table::constructor_1(&raw mut __v);
@@ -7569,9 +7579,9 @@ impl std_basic_ios_char__std_char_traits_char__ {
         (*this).has_fill_ = false;
         (*this).buffer_ = buffer;
         (*this).__base.state_ = if !((buffer).is_null()) {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut goodbit_65))
+            (*libcc2rs::LazyStatic::get(&raw mut goodbit_65))
         } else {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut badbit_62))
+            (*libcc2rs::LazyStatic::get(&raw mut badbit_62))
         };
     }
     unsafe fn swap(
@@ -8919,9 +8929,9 @@ impl std___cpp2rust_stdio_buffer_char_ {
         (&raw mut (*this).last_).write((*_a0).last_);
     }
 }
-pub static mut __cpp2rust_cout_buffer_110: std::cell::LazyCell<
+pub static mut __cpp2rust_cout_buffer_110: libcc2rs::LazyStatic<
     Box<std___cpp2rust_stdio_buffer_char_>,
-> = std::cell::LazyCell::new(|| unsafe {
+> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: Box<std___cpp2rust_stdio_buffer_char_> = {
             let mut __v: Box<std___cpp2rust_stdio_buffer_char_> =
@@ -8931,23 +8941,21 @@ pub static mut __cpp2rust_cout_buffer_110: std::cell::LazyCell<
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_cout_buffer_110),
+                &mut **libcc2rs::LazyStatic::get(&raw mut __cpp2rust_cout_buffer_110),
             ))
         });
         __static
     }
 });
-pub static mut cout_112: std::cell::LazyCell<Box<std_basic_ostream_char__std_char_traits_char__>> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut cout_112: libcc2rs::LazyStatic<Box<std_basic_ostream_char__std_char_traits_char__>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: Box<std_basic_ostream_char__std_char_traits_char__> = {
                 let mut __v: Box<std_basic_ostream_char__std_char_traits_char__> =
                     Box::new(ZeroInitialization::zero_init());
                 std_basic_ostream_char__std_char_traits_char__::constructor_1(
                     &raw mut *__v,
-                    (&mut (*&mut **std::cell::LazyCell::force_mut(
-                        &mut *&raw mut __cpp2rust_cout_buffer_110,
-                    ))
+                    (&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut __cpp2rust_cout_buffer_110))
                         .__base
                         as *mut std_basic_streambuf_char__std_char_traits_char__),
                 );
@@ -8955,7 +8963,7 @@ pub static mut cout_112: std::cell::LazyCell<Box<std_basic_ostream_char__std_cha
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    &mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_112),
+                    &mut **libcc2rs::LazyStatic::get(&raw mut cout_112),
                 ))
             });
             __static
@@ -8974,7 +8982,7 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(
                     &raw mut (*(({
                         let _out: *mut std_basic_ostream_char__std_char_traits_char__ =
-                            &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_112));
+                            &mut (*&mut **libcc2rs::LazyStatic::get(&raw mut cout_112));
                         operator_shl_107(LvalueRef::bind(_out), c"plain ".as_ptr())
                     })
                     .as_ptr()
@@ -8986,14 +8994,14 @@ unsafe fn main_0() -> i32 {
         operator_shl_106(LvalueRef::bind(_out), ('\n' as libc::c_char))
     });
     write_upper_113(
-        LvalueRef::bind(&mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_112))),
+        LvalueRef::bind(&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut cout_112))),
         c"loud".as_ptr(),
     );
     std_basic_ostream_char__std_char_traits_char__::operator_shl_3(
         LvalueRef::bind(
             &raw mut (*(({
                 let _out: *mut std_basic_ostream_char__std_char_traits_char__ =
-                    &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_112));
+                    &mut (*&mut **libcc2rs::LazyStatic::get(&raw mut cout_112));
                 operator_shl_107(LvalueRef::bind(_out), c"done".as_ptr())
             })
             .as_ptr()
@@ -9440,61 +9448,61 @@ impl MoveAssignable for std_basic_iostream_char__std_char_traits_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const none_2);
-    std::cell::LazyCell::force(&*&raw const ctype_3);
-    std::cell::LazyCell::force(&*&raw const numeric_4);
-    std::cell::LazyCell::force(&*&raw const collate_5);
-    std::cell::LazyCell::force(&*&raw const time_6);
-    std::cell::LazyCell::force(&*&raw const monetary_7);
-    std::cell::LazyCell::force(&*&raw const messages_8);
-    std::cell::LazyCell::force(&*&raw const all_9);
-    std::cell::LazyCell::force(&*&raw const boolalpha_44);
-    std::cell::LazyCell::force(&*&raw const dec_45);
-    std::cell::LazyCell::force(&*&raw const fixed_46);
-    std::cell::LazyCell::force(&*&raw const hex_47);
-    std::cell::LazyCell::force(&*&raw const internal_48);
-    std::cell::LazyCell::force(&*&raw const left_49);
-    std::cell::LazyCell::force(&*&raw const oct_50);
-    std::cell::LazyCell::force(&*&raw const right_51);
-    std::cell::LazyCell::force(&*&raw const scientific_52);
-    std::cell::LazyCell::force(&*&raw const showbase_53);
-    std::cell::LazyCell::force(&*&raw const showpoint_54);
-    std::cell::LazyCell::force(&*&raw const showpos_55);
-    std::cell::LazyCell::force(&*&raw const skipws_56);
-    std::cell::LazyCell::force(&*&raw const unitbuf_57);
-    std::cell::LazyCell::force(&*&raw const uppercase_58);
-    std::cell::LazyCell::force(&*&raw const adjustfield_59);
-    std::cell::LazyCell::force(&*&raw const basefield_60);
-    std::cell::LazyCell::force(&*&raw const floatfield_61);
-    std::cell::LazyCell::force(&*&raw const badbit_62);
-    std::cell::LazyCell::force(&*&raw const eofbit_63);
-    std::cell::LazyCell::force(&*&raw const failbit_64);
-    std::cell::LazyCell::force(&*&raw const goodbit_65);
-    std::cell::LazyCell::force(&*&raw const app_66);
-    std::cell::LazyCell::force(&*&raw const ate_67);
-    std::cell::LazyCell::force(&*&raw const binary_68);
-    std::cell::LazyCell::force(&*&raw const in_69);
-    std::cell::LazyCell::force(&*&raw const out_70);
-    std::cell::LazyCell::force(&*&raw const trunc_71);
-    std::cell::LazyCell::force(&*&raw const beg_72);
-    std::cell::LazyCell::force(&*&raw const cur_73);
-    std::cell::LazyCell::force(&*&raw const end_74);
-    std::cell::LazyCell::force(&*&raw const upper_82);
-    std::cell::LazyCell::force(&*&raw const lower_83);
-    std::cell::LazyCell::force(&*&raw const alpha_84);
-    std::cell::LazyCell::force(&*&raw const digit_85);
-    std::cell::LazyCell::force(&*&raw const xdigit_86);
-    std::cell::LazyCell::force(&*&raw const space_87);
-    std::cell::LazyCell::force(&*&raw const print_88);
-    std::cell::LazyCell::force(&*&raw const graph_89);
-    std::cell::LazyCell::force(&*&raw const cntrl_90);
-    std::cell::LazyCell::force(&*&raw const punct_91);
-    std::cell::LazyCell::force(&*&raw const alnum_92);
-    std::cell::LazyCell::force(&*&raw const blank_93);
-    std::cell::LazyCell::force(&*&raw const table_size_94);
-    std::cell::LazyCell::force(&*&raw const id_19);
-    std::cell::LazyCell::force(&*&raw const id_23);
-    std::cell::LazyCell::force(&*&raw const id_21);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_cout_buffer_110);
-    std::cell::LazyCell::force(&*&raw const cout_112);
+    libcc2rs::LazyStatic::get(&raw mut none_2);
+    libcc2rs::LazyStatic::get(&raw mut ctype_3);
+    libcc2rs::LazyStatic::get(&raw mut numeric_4);
+    libcc2rs::LazyStatic::get(&raw mut collate_5);
+    libcc2rs::LazyStatic::get(&raw mut time_6);
+    libcc2rs::LazyStatic::get(&raw mut monetary_7);
+    libcc2rs::LazyStatic::get(&raw mut messages_8);
+    libcc2rs::LazyStatic::get(&raw mut all_9);
+    libcc2rs::LazyStatic::get(&raw mut boolalpha_44);
+    libcc2rs::LazyStatic::get(&raw mut dec_45);
+    libcc2rs::LazyStatic::get(&raw mut fixed_46);
+    libcc2rs::LazyStatic::get(&raw mut hex_47);
+    libcc2rs::LazyStatic::get(&raw mut internal_48);
+    libcc2rs::LazyStatic::get(&raw mut left_49);
+    libcc2rs::LazyStatic::get(&raw mut oct_50);
+    libcc2rs::LazyStatic::get(&raw mut right_51);
+    libcc2rs::LazyStatic::get(&raw mut scientific_52);
+    libcc2rs::LazyStatic::get(&raw mut showbase_53);
+    libcc2rs::LazyStatic::get(&raw mut showpoint_54);
+    libcc2rs::LazyStatic::get(&raw mut showpos_55);
+    libcc2rs::LazyStatic::get(&raw mut skipws_56);
+    libcc2rs::LazyStatic::get(&raw mut unitbuf_57);
+    libcc2rs::LazyStatic::get(&raw mut uppercase_58);
+    libcc2rs::LazyStatic::get(&raw mut adjustfield_59);
+    libcc2rs::LazyStatic::get(&raw mut basefield_60);
+    libcc2rs::LazyStatic::get(&raw mut floatfield_61);
+    libcc2rs::LazyStatic::get(&raw mut badbit_62);
+    libcc2rs::LazyStatic::get(&raw mut eofbit_63);
+    libcc2rs::LazyStatic::get(&raw mut failbit_64);
+    libcc2rs::LazyStatic::get(&raw mut goodbit_65);
+    libcc2rs::LazyStatic::get(&raw mut app_66);
+    libcc2rs::LazyStatic::get(&raw mut ate_67);
+    libcc2rs::LazyStatic::get(&raw mut binary_68);
+    libcc2rs::LazyStatic::get(&raw mut in_69);
+    libcc2rs::LazyStatic::get(&raw mut out_70);
+    libcc2rs::LazyStatic::get(&raw mut trunc_71);
+    libcc2rs::LazyStatic::get(&raw mut beg_72);
+    libcc2rs::LazyStatic::get(&raw mut cur_73);
+    libcc2rs::LazyStatic::get(&raw mut end_74);
+    libcc2rs::LazyStatic::get(&raw mut upper_82);
+    libcc2rs::LazyStatic::get(&raw mut lower_83);
+    libcc2rs::LazyStatic::get(&raw mut alpha_84);
+    libcc2rs::LazyStatic::get(&raw mut digit_85);
+    libcc2rs::LazyStatic::get(&raw mut xdigit_86);
+    libcc2rs::LazyStatic::get(&raw mut space_87);
+    libcc2rs::LazyStatic::get(&raw mut print_88);
+    libcc2rs::LazyStatic::get(&raw mut graph_89);
+    libcc2rs::LazyStatic::get(&raw mut cntrl_90);
+    libcc2rs::LazyStatic::get(&raw mut punct_91);
+    libcc2rs::LazyStatic::get(&raw mut alnum_92);
+    libcc2rs::LazyStatic::get(&raw mut blank_93);
+    libcc2rs::LazyStatic::get(&raw mut table_size_94);
+    libcc2rs::LazyStatic::get(&raw mut id_19);
+    libcc2rs::LazyStatic::get(&raw mut id_23);
+    libcc2rs::LazyStatic::get(&raw mut id_21);
+    &mut **libcc2rs::LazyStatic::get(&raw mut __cpp2rust_cout_buffer_110);
+    &mut **libcc2rs::LazyStatic::get(&raw mut cout_112);
 }

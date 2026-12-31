@@ -7,6 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub type O = i32;
 pub const O_A: O = 0;
 pub const O_B: O = 1;
@@ -16,7 +34,7 @@ pub unsafe fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Strea
         &mut (*{
             (*os).put_str(
                 ::std::ffi::CStr::from_ptr(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))[(o as i32) as usize])
+                    ((*libcc2rs::LazyStatic::get(&raw mut n_1))[(o as i32) as usize])
                         as *const libc::c_char,
                 )
                 .to_bytes(),
@@ -25,8 +43,8 @@ pub unsafe fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Strea
         }),
     );
 }
-static mut n_1: std::cell::LazyCell<[*const libc::c_char; 2]> =
-    std::cell::LazyCell::new(|| unsafe { [c"a".as_ptr(), c"b".as_ptr()] });
+static mut n_1: libcc2rs::LazyStatic<[*const libc::c_char; 2]> =
+    libcc2rs::LazyStatic::new(|| unsafe { [c"a".as_ptr(), c"b".as_ptr()] });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

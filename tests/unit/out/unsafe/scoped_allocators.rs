@@ -11,6 +11,24 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_vector_int__Arena_int____false__ {
     base_: std___cpp2rust_list_iterator_std_vector_int__Arena_int____false_,
@@ -101,8 +119,8 @@ pub struct std_piecewise_construct_t {
 pub struct std_allocator_arg_t {
     __empty: u8,
 }
-pub static mut allocator_arg_0: std::cell::LazyCell<std_allocator_arg_t> =
-    std::cell::LazyCell::new(|| unsafe { <std_allocator_arg_t>::default() });
+pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -534,7 +552,7 @@ pub unsafe fn __cpp2rust_new_node_5(
             {
                 let __p: *mut std___cpp2rust_list_node_std_vector_int__Arena_int___ =
                     (allocation.object as *mut ::libc::c_void).cast();
-                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_1(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_int__ ) )) ;
+                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_1(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_int__ ) )) ;
                 __p
             };
         }
@@ -557,7 +575,7 @@ pub unsafe fn __cpp2rust_new_node_6(
             {
                 let __p: *mut std___cpp2rust_list_node_std_vector_int__Arena_int___ =
                     (allocation.object as *mut ::libc::c_void).cast();
-                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_2(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_int__ ) ), LvalueRef::bind(args )) ;
+                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_2(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_int__ ) ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -582,7 +600,7 @@ pub unsafe fn __cpp2rust_new_node_7(
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____  = (( allocation . object as *mut ::libc::c_void ) ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_1(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_1(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
                 __p
             };
         }
@@ -609,7 +627,7 @@ pub unsafe fn __cpp2rust_new_node_8(
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____  = (( allocation . object as *mut ::libc::c_void ) ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_2(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), RvalueRef::bind(args_3 )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_2(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), RvalueRef::bind(args_3 )) ;
                 __p
             };
         }
@@ -632,7 +650,7 @@ pub unsafe fn __cpp2rust_new_node_9(
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____  = (( allocation . object as *mut ::libc::c_void ) ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_3(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), LvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_3(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -655,7 +673,7 @@ pub unsafe fn __cpp2rust_new_node_10(
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____  = (( allocation . object as *mut ::libc::c_void ) ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_4(__p, (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_4(__p, (*libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)) , LvalueRef::bind(((std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ ) ), RvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -3648,5 +3666,5 @@ impl Constructor<(RvalueRef<Self>,)> for std_scoped_allocator_adaptor_std_alloca
 impl CopyAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const allocator_arg_0);
+    libcc2rs::LazyStatic::get(&raw mut allocator_arg_0);
 }

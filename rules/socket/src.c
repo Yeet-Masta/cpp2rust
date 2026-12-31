@@ -84,3 +84,13 @@ int f21(void) { return SOL_SOCKET; }
 int f22(void) { return SO_KEEPALIVE; }
 
 int f23(void) { return SO_ERROR; }
+
+int f24(int sockfd, struct sockaddr *addr, socklen_t *addrlen) {
+  return accept(sockfd, addr, addrlen);
+}
+
+#ifdef __linux__
+int f25(int sockfd, struct sockaddr *addr, socklen_t *addrlen, int flags) {
+  return accept4(sockfd, addr, addrlen, flags);
+}
+#endif

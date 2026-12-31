@@ -12,3 +12,14 @@ fn t2() -> ::libc::nfds_t {
 unsafe fn f1(a0: *mut ::libc::pollfd, a1: ::libc::nfds_t, a2: i32) -> i32 {
     libc::poll(a0, a1, a2)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f2(
+    a0: *mut ::libc::pollfd,
+    a1: u64,
+    a2: *const ::libc::timespec,
+    a3: i32,
+    a4: u64,
+) -> i32 {
+    libcc2rs::unsafe_signal::ppoll(a0, a1, a2, (a3 != 0).then_some(a4))
+}

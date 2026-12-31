@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_delete_Agg_ {}
@@ -341,7 +373,7 @@ impl Cmp {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static side_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn pick_2(i: LvalueRef<Item>) -> LvalueRef<Item> {
@@ -703,10 +735,10 @@ fn main_0() -> i32 {
     printf!(b"%d\n", ({ sw_4.with(|rc| *rc.borrow()).b } as i32));
     0
 }
-thread_local!(
+libcc2rs::shared_static!(
     static sw_4: Value<Wide> = Rc::new(RefCell::new(<Wide>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static k_5: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 3_u32, b: 4 }));
 );
 pub struct OrphanRuleMarker;
@@ -755,6 +787,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Item {
         __return.write({ (*args.upgrade().deref()).clone() });
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl MoveAssignable for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Agg__std_default_delete_Agg__::move_assign is never defined")

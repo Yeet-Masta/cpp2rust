@@ -226,6 +226,9 @@ public:
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }
+  void ConvertLibraryFieldInit(clang::QualType type,
+                               clang::Expr *init) override;
+
   bool IsForeignType(clang::QualType type) const override;
 
   bool IsForeignFunction(const clang::FunctionDecl *function) const override;

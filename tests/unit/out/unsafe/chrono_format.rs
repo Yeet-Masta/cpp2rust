@@ -7,6 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i64>>) {
         let count = (count.as_ptr() as *const i64);
@@ -5088,8 +5106,8 @@ pub unsafe fn __read_clock_120(mut id: i32) -> std_chrono_duration_long__std_rat
         }
     };
 }
-pub static mut is_steady_121: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut is_steady_121: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -6862,8 +6880,8 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         );
     }
 }
-pub static mut npos_161: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_161: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -10026,28 +10044,28 @@ impl Default for std_formatter_std_chrono_duration_int__std_ratio_1__3____char_ 
         }
     }
 }
-static mut _S_is_string_198: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_199: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_200: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_201: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_202: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_203: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_204: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_205: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_206: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_207: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_208: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
+static mut _S_is_string_198: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_199: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_200: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_201: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_202: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_203: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_204: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_205: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_206: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_207: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_208: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13782,8 +13800,8 @@ pub struct std_chrono_local_t {
 pub struct std_chrono_last_spec {
     __empty: u8,
 }
-pub static mut last_260: std::cell::LazyCell<std_chrono_last_spec> =
-    std::cell::LazyCell::new(|| unsafe { <std_chrono_last_spec>::default() });
+pub static mut last_260: libcc2rs::LazyStatic<std_chrono_last_spec> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_chrono_last_spec>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17088,8 +17106,8 @@ pub unsafe fn __pow10_296(mut n: u32) -> i64 {
     }
     return value;
 }
-pub static mut fractional_width_297: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1 as i64)) });
+pub static mut fractional_width_297: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17148,8 +17166,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_299: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1000 as i64)) });
+pub static mut fractional_width_299: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1000 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17215,8 +17233,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_301: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1000000 as i64)) });
+pub static mut fractional_width_301: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1000000 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17230,8 +17248,8 @@ pub struct std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000000___
     subseconds_: std_chrono_duration_long__std_ratio_1__1000000__,
 }
 impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000000___ {}
-pub static mut fractional_width_303: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1 as i64)) });
+pub static mut fractional_width_303: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17290,8 +17308,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_86400__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_305: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1 as i64)) });
+pub static mut fractional_width_305: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17350,8 +17368,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long_double__std_ratio_1__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_306: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1 as i64)) });
+pub static mut fractional_width_306: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17410,8 +17428,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_60__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_308: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1 as i64)) });
+pub static mut fractional_width_308: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17470,8 +17488,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_3600__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_310: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((1000 as i64)) });
+pub static mut fractional_width_310: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((1000 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17537,8 +17555,8 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_double__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut fractional_width_311: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { __fractional_width_295((3 as i64)) });
+pub static mut fractional_width_311: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_295((3 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17601,72 +17619,72 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_int__std_ratio_1__3___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut January_313: std::cell::LazyCell<std_chrono_month> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut January_313: libcc2rs::LazyStatic<std_chrono_month> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
             std_chrono_month::constructor_2(&raw mut __v, 1_u32);
             __v
         }
     });
-pub static mut February_314: std::cell::LazyCell<std_chrono_month> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut February_314: libcc2rs::LazyStatic<std_chrono_month> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
             std_chrono_month::constructor_2(&raw mut __v, 2_u32);
             __v
         }
     });
-pub static mut March_315: std::cell::LazyCell<std_chrono_month> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut March_315: libcc2rs::LazyStatic<std_chrono_month> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
             std_chrono_month::constructor_2(&raw mut __v, 3_u32);
             __v
         }
     });
-pub static mut May_316: std::cell::LazyCell<std_chrono_month> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut May_316: libcc2rs::LazyStatic<std_chrono_month> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
             std_chrono_month::constructor_2(&raw mut __v, 5_u32);
             __v
         }
     });
-pub static mut Sunday_317: std::cell::LazyCell<std_chrono_weekday> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut Sunday_317: libcc2rs::LazyStatic<std_chrono_weekday> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 0_u32);
             __v
         }
     });
-pub static mut Monday_318: std::cell::LazyCell<std_chrono_weekday> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut Monday_318: libcc2rs::LazyStatic<std_chrono_weekday> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 1_u32);
             __v
         }
     });
-pub static mut Tuesday_319: std::cell::LazyCell<std_chrono_weekday> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut Tuesday_319: libcc2rs::LazyStatic<std_chrono_weekday> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 2_u32);
             __v
         }
     });
-pub static mut Thursday_320: std::cell::LazyCell<std_chrono_weekday> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut Thursday_320: libcc2rs::LazyStatic<std_chrono_weekday> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 4_u32);
             __v
         }
     });
-pub static mut Friday_321: std::cell::LazyCell<std_chrono_weekday> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut Friday_321: libcc2rs::LazyStatic<std_chrono_weekday> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 5_u32);
@@ -17680,26 +17698,26 @@ pub unsafe fn operator_literal_y_322(mut n: u64) -> std_chrono_year {
         __v
     };
 }
-pub static mut __chrono_year_323: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 1 });
-pub static mut __chrono_month_324: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 2 });
-pub static mut __chrono_day_325: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 4 });
-pub static mut __chrono_weekday_326: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 8 });
-pub static mut __chrono_time_327: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 16 });
-pub static mut __chrono_zone_328: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 32 });
-pub static mut __chrono_duration_329: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 128 });
-pub static mut __chrono_date_330: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 15 });
-pub static mut __chrono_date_time_331: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 31 });
-pub static mut __chrono_all_332: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 63 });
+pub static mut __chrono_year_323: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 1 });
+pub static mut __chrono_month_324: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 2 });
+pub static mut __chrono_day_325: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 4 });
+pub static mut __chrono_weekday_326: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 8 });
+pub static mut __chrono_time_327: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 16 });
+pub static mut __chrono_zone_328: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 32 });
+pub static mut __chrono_duration_329: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 128 });
+pub static mut __chrono_date_330: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 15 });
+pub static mut __chrono_date_time_331: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 31 });
+pub static mut __chrono_all_332: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 63 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -18913,15 +18931,11 @@ impl std___format___chrono_writer {
                             temporary!(
                                 __tmp_646 = ({
                                     let _a: *const std_chrono_weekday =
-                                        &(*std::cell::LazyCell::force_mut(
-                                            &mut *&raw mut Thursday_320,
-                                        ));
+                                        &(*libcc2rs::LazyStatic::get(&raw mut Thursday_320));
                                     operator_sub_262(
                                         LvalueRef::bind(_a),
                                         LvalueRef::bind(
-                                            &(*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut Monday_318,
-                                            )),
+                                            &(*libcc2rs::LazyStatic::get(&raw mut Monday_318)),
                                         ),
                                     )
                                 })
@@ -18938,9 +18952,7 @@ impl std___format___chrono_writer {
                                     operator_sub_262(
                                         LvalueRef::bind(&mut __tmp_648),
                                         LvalueRef::bind(
-                                            &(*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut Monday_318,
-                                            )),
+                                            &(*libcc2rs::LazyStatic::get(&raw mut Monday_318)),
                                         ),
                                     )
                                 })
@@ -18959,20 +18971,20 @@ impl std___format___chrono_writer {
                 temporary!(__tmp_651: std_chrono_year = ZeroInitialization::zero_init());
                 temporary!(__tmp_650: std_chrono_year_month = ZeroInitialization::zero_init());
                 temporary!(__tmp_649: std_chrono_year_month_day = ZeroInitialization::zero_init());
-                first = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_649 = ( { temporary!(__tmp_650 = ( { temporary!(__tmp_651 = std_chrono_year_month_day::year ( LvalueRef::bind(& ( * (temporary!(__tmp_652, std_chrono_year_month_day::constructor_3(&raw mut __tmp_652, LvalueRef::bind(& date )) ) ) ) ) , ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_651 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_313)) ) , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_650 ) , 1 , ) } ) ) ) ) ) , )
+                first = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_649 = ( { temporary!(__tmp_650 = ( { temporary!(__tmp_651 = std_chrono_year_month_day::year ( LvalueRef::bind(& ( * (temporary!(__tmp_652, std_chrono_year_month_day::constructor_3(&raw mut __tmp_652, LvalueRef::bind(& date )) ) ) ) ) , ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_651 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut January_313)) ) , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_650 ) , 1 , ) } ) ) ) ) ) , )
             };
         } else {
             let start: std_chrono_weekday = if ((letter as i32) == (('U' as libc::c_char) as i32)) {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut Sunday_317))
+                (*libcc2rs::LazyStatic::get(&raw mut Sunday_317))
             } else {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318))
+                (*libcc2rs::LazyStatic::get(&raw mut Monday_318))
             };
             {
                 temporary!(__tmp_655: std_chrono_year = ZeroInitialization::zero_init());
                 temporary!(__tmp_654: std_chrono_year_month = ZeroInitialization::zero_init());
                 temporary!(__tmp_656: std_chrono_weekday_indexed = ZeroInitialization::zero_init());
                 temporary!(__tmp_653: std_chrono_year_month_weekday = ZeroInitialization::zero_init());
-                first = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_653 = ( { temporary!(__tmp_654 = ( { temporary!(__tmp_655, std_chrono_year::constructor_2(&raw mut __tmp_655, ( * this ) . fields . year ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_655 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_313)) ) , ) } ) ); temporary!(__tmp_656 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const start ) , 1_u32 , ) ); operator_div_293 ( LvalueRef ::bind ( & mut __tmp_654 ) , LvalueRef ::bind ( & mut __tmp_656 ) , ) } ) ) ) ) ) , )
+                first = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_653 = ( { temporary!(__tmp_654 = ( { temporary!(__tmp_655, std_chrono_year::constructor_2(&raw mut __tmp_655, ( * this ) . fields . year ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_655 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut January_313)) ) , ) } ) ); temporary!(__tmp_656 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const start ) , 1_u32 , ) ); operator_div_293 ( LvalueRef ::bind ( & mut __tmp_654 ) , LvalueRef ::bind ( & mut __tmp_656 ) , ) } ) ) ) ) ) , )
             };
         }
         let n: i64 = {
@@ -19321,7 +19333,7 @@ impl std___format___chrono_writer {
                     || __v == (('G' as libc::c_char) as i32) =>
                 {
                     object!(date, (std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ ), |date| { temporary!(__tmp_674: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(date, LvalueRef::bind(temporary!(__tmp_674, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(&raw mut __tmp_674, LvalueRef::bind(& ( * this ) . fields . days )) ) ))  });
-                    let thursday : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_677: i32 = ZeroInitialization::zero_init());temporary!(__tmp_676: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_675: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());temporary!(__tmp_679: std_chrono_weekday = ZeroInitialization::zero_init());temporary!(__tmp_678: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());( { temporary!(__tmp_675 = ( { let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & date ; temporary!(__tmp_676, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(&raw mut __tmp_676, LvalueRef::bind(temporary!(__tmp_677 = 3 ) )) ); operator_add_110 ( LvalueRef ::bind ( _t ) , LvalueRef ::bind ( & mut __tmp_676 ) , ) } ) ); temporary!(__tmp_678 = ( ( { temporary!(__tmp_679, std_chrono_weekday::constructor_3(&raw mut __tmp_679, LvalueRef::bind(& date )) ); operator_sub_262 ( LvalueRef ::bind ( & mut __tmp_679 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318)) ) , ) } ) ) ); operator_sub_117 ( LvalueRef ::bind ( & mut __tmp_675 ) , LvalueRef ::bind ( & mut __tmp_678 ) , ) } ) } ;
+                    let thursday : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_677: i32 = ZeroInitialization::zero_init());temporary!(__tmp_676: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_675: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());temporary!(__tmp_679: std_chrono_weekday = ZeroInitialization::zero_init());temporary!(__tmp_678: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());( { temporary!(__tmp_675 = ( { let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & date ; temporary!(__tmp_676, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(&raw mut __tmp_676, LvalueRef::bind(temporary!(__tmp_677 = 3 ) )) ); operator_add_110 ( LvalueRef ::bind ( _t ) , LvalueRef ::bind ( & mut __tmp_676 ) , ) } ) ); temporary!(__tmp_678 = ( ( { temporary!(__tmp_679, std_chrono_weekday::constructor_3(&raw mut __tmp_679, LvalueRef::bind(& date )) ); operator_sub_262 ( LvalueRef ::bind ( & mut __tmp_679 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut Monday_318)) ) , ) } ) ) ); operator_sub_117 ( LvalueRef ::bind ( & mut __tmp_675 ) , LvalueRef ::bind ( & mut __tmp_678 ) , ) } ) } ;
                     {
                         temporary!(__tmp_681: std_chrono_year_month_day = ZeroInitialization::zero_init());
                         temporary!(__tmp_680: std_chrono_year = ZeroInitialization::zero_init());
@@ -19412,7 +19424,7 @@ impl std___format___chrono_writer {
                             }
                         };
                     } else {
-                        let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_687: std_chrono_year = ZeroInitialization::zero_init());temporary!(__tmp_686: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_685: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_685 = ( { temporary!(__tmp_686 = ( { temporary!(__tmp_687, std_chrono_year::constructor_2(&raw mut __tmp_687, ( * this ) . fields . year ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_687 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_313)) ) , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_686 ) , 1 , ) } ) ) ) ) ) , ) } ;
+                        let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_687: std_chrono_year = ZeroInitialization::zero_init());temporary!(__tmp_686: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_685: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_685 = ( { temporary!(__tmp_686 = ( { temporary!(__tmp_687, std_chrono_year::constructor_2(&raw mut __tmp_687, ( * this ) . fields . year ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_687 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut January_313)) ) , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_686 ) , 1 , ) } ) ) ) ) ) , ) } ;
                         {
                             temporary!(__tmp_690: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
                             temporary!(__tmp_689: i64 = ZeroInitialization::zero_init());
@@ -22739,9 +22751,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                                 operator_div_284(
                                     LvalueRef::bind(&mut __tmp_882),
                                     LvalueRef::bind(
-                                        &(*std::cell::LazyCell::force_mut(
-                                            &mut *&raw mut March_315,
-                                        )),
+                                        &(*libcc2rs::LazyStatic::get(&raw mut March_315)),
                                     ),
                                 )
                             })
@@ -22766,9 +22776,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                         });
                         operator_shl_381(
                             LvalueRef::bind(_out),
-                            LvalueRef::bind(
-                                &(*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318)),
-                            ),
+                            LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut Monday_318))),
                         )
                     })
                     .as_ptr()
@@ -22855,7 +22863,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                 temporary!(
                     __tmp_893 = std_chrono_weekday::operator_index_15(
                         LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318))
+                            &raw const (*libcc2rs::LazyStatic::get(&raw mut Monday_318))
                         ),
                         2_u32,
                     )
@@ -22878,11 +22886,9 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                         temporary!(
                             __tmp_896 = std_chrono_weekday::operator_index_16(
                                 LvalueRef::bind(
-                                    &raw const (*std::cell::LazyCell::force_mut(
-                                        &mut *&raw mut Friday_321
-                                    ))
+                                    &raw const (*libcc2rs::LazyStatic::get(&raw mut Friday_321))
                                 ),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)),
+                                (*libcc2rs::LazyStatic::get(&raw mut last_260)),
                             )
                         );
                         operator_shl_385(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_896))
@@ -22899,7 +22905,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                     temporary!(
                         __tmp_897 = ({
                             let _a: *const std_chrono_month =
-                                &(*std::cell::LazyCell::force_mut(&mut *&raw mut March_315));
+                                &(*libcc2rs::LazyStatic::get(&raw mut March_315));
                             operator_div_286(LvalueRef::bind(_a), 3)
                         })
                     );
@@ -22916,10 +22922,10 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                 temporary!(
                     __tmp_898 = ({
                         let _a: *const std_chrono_month =
-                            &(*std::cell::LazyCell::force_mut(&mut *&raw mut March_315));
+                            &(*libcc2rs::LazyStatic::get(&raw mut March_315));
                         operator_div_287(
                             LvalueRef::bind(_a),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)),
+                            (*libcc2rs::LazyStatic::get(&raw mut last_260)),
                         )
                     })
                 );
@@ -22941,12 +22947,12 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                     temporary!(
                         __tmp_901 = ({
                             let _a: *const std_chrono_month =
-                                &(*std::cell::LazyCell::force_mut(&mut *&raw mut May_316));
+                                &(*libcc2rs::LazyStatic::get(&raw mut May_316));
                             temporary!(
                                 __tmp_902 = std_chrono_weekday::operator_index_15(
                                     LvalueRef::bind(
-                                        &raw const (*std::cell::LazyCell::force_mut(
-                                            &mut *&raw mut Monday_318
+                                        &raw const (*libcc2rs::LazyStatic::get(
+                                            &raw mut Monday_318
                                         ))
                                     ),
                                     7_u32,
@@ -22968,15 +22974,13 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                 temporary!(
                     __tmp_903 = ({
                         let _a: *const std_chrono_month =
-                            &(*std::cell::LazyCell::force_mut(&mut *&raw mut May_316));
+                            &(*libcc2rs::LazyStatic::get(&raw mut May_316));
                         temporary!(
                             __tmp_904 = std_chrono_weekday::operator_index_16(
                                 LvalueRef::bind(
-                                    &raw const (*std::cell::LazyCell::force_mut(
-                                        &mut *&raw mut Monday_318
-                                    ))
+                                    &raw const (*libcc2rs::LazyStatic::get(&raw mut Monday_318))
                                 ),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)),
+                                (*libcc2rs::LazyStatic::get(&raw mut last_260)),
                             )
                         );
                         operator_div_289(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_904))
@@ -23013,7 +23017,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                                 operator_div_284(
                                     LvalueRef::bind(&mut __tmp_908),
                                     LvalueRef::bind(
-                                        &(*std::cell::LazyCell::force_mut(&mut *&raw mut May_316)),
+                                        &(*libcc2rs::LazyStatic::get(&raw mut May_316)),
                                     ),
                                 )
                             })
@@ -23039,7 +23043,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                             );
                             operator_div_291(
                                 LvalueRef::bind(&mut __tmp_910),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)),
+                                (*libcc2rs::LazyStatic::get(&raw mut last_260)),
                             )
                         })
                     );
@@ -23064,9 +23068,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                         temporary!(
                             __tmp_915 = std_chrono_weekday::operator_index_15(
                                 LvalueRef::bind(
-                                    &raw const (*std::cell::LazyCell::force_mut(
-                                        &mut *&raw mut Tuesday_319
-                                    ))
+                                    &raw const (*libcc2rs::LazyStatic::get(&raw mut Tuesday_319))
                                 ),
                                 3_u32,
                             )
@@ -23108,11 +23110,11 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
                                 temporary!(
                                     __tmp_921 = std_chrono_weekday::operator_index_16(
                                         LvalueRef::bind(
-                                            &raw const (*std::cell::LazyCell::force_mut(
-                                                &mut *&raw mut Tuesday_319
+                                            &raw const (*libcc2rs::LazyStatic::get(
+                                                &raw mut Tuesday_319
                                             ))
                                         ),
-                                        (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)),
+                                        (*libcc2rs::LazyStatic::get(&raw mut last_260)),
                                     )
                                 );
                                 operator_div_294(
@@ -23188,7 +23190,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
         temporary!(__tmp_948: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
         temporary!(__tmp_952: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());
         temporary!(__tmp_947: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_3600__1___ = ZeroInitialization::zero_init());
-        match ((((( { let _out: *mut Stream  = & mut (*match ((((( { let _out: *mut Stream  = & mut ( * ((( { let _out: *mut Stream  = & mut ( * ((( { let _out: *mut Stream  = & mut (*libcc2rs::cout_unsafe()) ; temporary!(__tmp_934 = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_935 = ( { temporary!(__tmp_936 = ( { temporary!(__tmp_937 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_285 ( LvalueRef ::bind ( & mut __tmp_937 ) , 2 , ) } ) ); temporary!(__tmp_938 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Tuesday_319)) ) , 3_u32 , ) ); operator_div_293 ( LvalueRef ::bind ( & mut __tmp_936 ) , LvalueRef ::bind ( & mut __tmp_938 ) , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_934 ) , ) } ) ).as_ptr() as *mut Stream ) ) ; temporary!(__tmp_939 = std_chrono_year_month_weekday_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_940 = ( { temporary!(__tmp_941 = ( { temporary!(__tmp_942 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_942 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut February_314)) ) , ) } ) ); temporary!(__tmp_943 = std_chrono_weekday :: operator_index_16 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Thursday_320)) ) , (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)) , ) ); operator_div_294 ( LvalueRef ::bind ( & mut __tmp_941 ) , LvalueRef ::bind ( & mut __tmp_943 ) , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_939 ) , ) } ) ).as_ptr() as *mut Stream ) ) ; temporary!(__tmp_944 = std_chrono_year_month_day_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_945 = ( { temporary!(__tmp_946 = ( { let _a: *const std_chrono_month  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut February_314)) ; operator_div_287 ( LvalueRef ::bind ( _a ) , (*std::cell::LazyCell::force_mut(&mut *&raw mut last_260)) , ) } ) ); operator_div_292 ( LvalueRef ::bind ( & mut __tmp_946 ) , 2023 , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_944 ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_933,) => { {(( * __tmp_933 ) ).put((( ' ' as libc::c_char ) ));&mut (( * __tmp_933 ) )} } }) ; temporary!(__tmp_947 = ( { temporary!(__tmp_948 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____15 ( LvalueRef::bind(& ( * (temporary!(__tmp_949 = ( { temporary!(__tmp_950 = ( { temporary!(__tmp_951 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_285 ( LvalueRef ::bind ( & mut __tmp_951 ) , 1 , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_950 ) , 1 , ) } ) ) ) ) ) , ) ); temporary!(__tmp_952 = operator_literal_h_122 ( 5_u64 , ) ); operator_add_115 ( LvalueRef ::bind ( & mut __tmp_948 ) , LvalueRef ::bind ( & mut __tmp_952 ) , ) } ) ); operator_shl_397 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_947 ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_932,) => { {(( * __tmp_932 ) ).put((( '\n' as libc::c_char ) ));} } }
+        match ((((( { let _out: *mut Stream  = & mut (*match ((((( { let _out: *mut Stream  = & mut ( * ((( { let _out: *mut Stream  = & mut ( * ((( { let _out: *mut Stream  = & mut (*libcc2rs::cout_unsafe()) ; temporary!(__tmp_934 = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_935 = ( { temporary!(__tmp_936 = ( { temporary!(__tmp_937 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_285 ( LvalueRef ::bind ( & mut __tmp_937 ) , 2 , ) } ) ); temporary!(__tmp_938 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut Tuesday_319)) ) , 3_u32 , ) ); operator_div_293 ( LvalueRef ::bind ( & mut __tmp_936 ) , LvalueRef ::bind ( & mut __tmp_938 ) , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_934 ) , ) } ) ).as_ptr() as *mut Stream ) ) ; temporary!(__tmp_939 = std_chrono_year_month_weekday_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_940 = ( { temporary!(__tmp_941 = ( { temporary!(__tmp_942 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_284 ( LvalueRef ::bind ( & mut __tmp_942 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut February_314)) ) , ) } ) ); temporary!(__tmp_943 = std_chrono_weekday :: operator_index_16 ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut Thursday_320)) ) , (*libcc2rs::LazyStatic::get(&raw mut last_260)) , ) ); operator_div_294 ( LvalueRef ::bind ( & mut __tmp_941 ) , LvalueRef ::bind ( & mut __tmp_943 ) , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_939 ) , ) } ) ).as_ptr() as *mut Stream ) ) ; temporary!(__tmp_944 = std_chrono_year_month_day_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_945 = ( { temporary!(__tmp_946 = ( { let _a: *const std_chrono_month  = & (*libcc2rs::LazyStatic::get(&raw mut February_314)) ; operator_div_287 ( LvalueRef ::bind ( _a ) , (*libcc2rs::LazyStatic::get(&raw mut last_260)) , ) } ) ); operator_div_292 ( LvalueRef ::bind ( & mut __tmp_946 ) , 2023 , ) } ) ) ) ) ) , ) ); operator_shl_383 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_944 ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_933,) => { {(( * __tmp_933 ) ).put((( ' ' as libc::c_char ) ));&mut (( * __tmp_933 ) )} } }) ; temporary!(__tmp_947 = ( { temporary!(__tmp_948 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____15 ( LvalueRef::bind(& ( * (temporary!(__tmp_949 = ( { temporary!(__tmp_950 = ( { temporary!(__tmp_951 = operator_literal_y_322 ( 2024_u64 , ) ); operator_div_285 ( LvalueRef ::bind ( & mut __tmp_951 ) , 1 , ) } ) ); operator_div_290 ( LvalueRef ::bind ( & mut __tmp_950 ) , 1 , ) } ) ) ) ) ) , ) ); temporary!(__tmp_952 = operator_literal_h_122 ( 5_u64 , ) ); operator_add_115 ( LvalueRef ::bind ( & mut __tmp_948 ) , LvalueRef ::bind ( & mut __tmp_952 ) , ) } ) ); operator_shl_397 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_947 ) , ) } ) ).as_ptr() as *mut Stream )  as *mut Stream ),) { (__tmp_932,) => { {(( * __tmp_932 ) ).put((( '\n' as libc::c_char ) ));} } }
     };
     {
         temporary!(__tmp_960: std_chrono_year_month_weekday = ZeroInitialization::zero_init());
@@ -23360,7 +23362,7 @@ __v } , RvalueRef ::bind ( & mut __tmp_871 ) , RvalueRef ::bind ( & mut __tmp_87
             temporary!(__tmp_977: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 ((*libcc2rs::cout_unsafe()) ).put_str(&string_bytes((&(*temporary!(__tmp_977, vformat_244 ( &raw mut __tmp_977 , { let mut __v: std_basic_string_view_char__std_char_traits_char__  = ZeroInitialization::zero_init(); std_basic_string_view_char__std_char_traits_char__::constructor_4(&raw mut __v, c"{:%Y}" .as_ptr() ) ;
-__v } , { let mut __v: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  = ZeroInitialization::zero_init(); std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_978 = make_format_args_224 ( LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318)) ) , ) ) )) ;
+__v } , { let mut __v: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  = ZeroInitialization::zero_init(); std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_978 = make_format_args_224 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut Monday_318)) ) , ) ) )) ;
 __v } , ) ) ) )));
             }
         };
@@ -23576,7 +23578,7 @@ __v } , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , LvalueRef 
             temporary!(__tmp_1025: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 ((*libcc2rs::cout_unsafe()) ).put_str(&string_bytes((&(*temporary!(__tmp_1025, vformat_244 ( &raw mut __tmp_1025 , { let mut __v: std_basic_string_view_char__std_char_traits_char__  = ZeroInitialization::zero_init(); std_basic_string_view_char__std_char_traits_char__::constructor_4(&raw mut __v, c"{:%Y}" .as_ptr() ) ;
-__v } , { let mut __v: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  = ZeroInitialization::zero_init(); std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1026 = make_format_args_224 ( LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_318)) ) , ) ) )) ;
+__v } , { let mut __v: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  = ZeroInitialization::zero_init(); std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1026 = make_format_args_224 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut Monday_318)) ) , ) ) )) ;
 __v } , ) ) ) )));
             }
         };
@@ -24100,46 +24102,46 @@ pub unsafe fn throwing_basic_string_insert_221(
     );
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const is_steady_121);
-    std::cell::LazyCell::force(&*&raw const npos_161);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_198);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_199);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_200);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_201);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_202);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_203);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_204);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_205);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_206);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_207);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_208);
-    std::cell::LazyCell::force(&*&raw const last_260);
-    std::cell::LazyCell::force(&*&raw const fractional_width_297);
-    std::cell::LazyCell::force(&*&raw const fractional_width_299);
-    std::cell::LazyCell::force(&*&raw const fractional_width_301);
-    std::cell::LazyCell::force(&*&raw const fractional_width_303);
-    std::cell::LazyCell::force(&*&raw const fractional_width_305);
-    std::cell::LazyCell::force(&*&raw const fractional_width_306);
-    std::cell::LazyCell::force(&*&raw const fractional_width_308);
-    std::cell::LazyCell::force(&*&raw const fractional_width_310);
-    std::cell::LazyCell::force(&*&raw const fractional_width_311);
-    std::cell::LazyCell::force(&*&raw const January_313);
-    std::cell::LazyCell::force(&*&raw const February_314);
-    std::cell::LazyCell::force(&*&raw const March_315);
-    std::cell::LazyCell::force(&*&raw const May_316);
-    std::cell::LazyCell::force(&*&raw const Sunday_317);
-    std::cell::LazyCell::force(&*&raw const Monday_318);
-    std::cell::LazyCell::force(&*&raw const Tuesday_319);
-    std::cell::LazyCell::force(&*&raw const Thursday_320);
-    std::cell::LazyCell::force(&*&raw const Friday_321);
-    std::cell::LazyCell::force(&*&raw const __chrono_year_323);
-    std::cell::LazyCell::force(&*&raw const __chrono_month_324);
-    std::cell::LazyCell::force(&*&raw const __chrono_day_325);
-    std::cell::LazyCell::force(&*&raw const __chrono_weekday_326);
-    std::cell::LazyCell::force(&*&raw const __chrono_time_327);
-    std::cell::LazyCell::force(&*&raw const __chrono_zone_328);
-    std::cell::LazyCell::force(&*&raw const __chrono_duration_329);
-    std::cell::LazyCell::force(&*&raw const __chrono_date_330);
-    std::cell::LazyCell::force(&*&raw const __chrono_date_time_331);
-    std::cell::LazyCell::force(&*&raw const __chrono_all_332);
+    libcc2rs::LazyStatic::get(&raw mut is_steady_121);
+    libcc2rs::LazyStatic::get(&raw mut npos_161);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_198);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_199);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_200);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_201);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_202);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_203);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_204);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_205);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_206);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_207);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_208);
+    libcc2rs::LazyStatic::get(&raw mut last_260);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_297);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_299);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_301);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_303);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_305);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_306);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_308);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_310);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_311);
+    libcc2rs::LazyStatic::get(&raw mut January_313);
+    libcc2rs::LazyStatic::get(&raw mut February_314);
+    libcc2rs::LazyStatic::get(&raw mut March_315);
+    libcc2rs::LazyStatic::get(&raw mut May_316);
+    libcc2rs::LazyStatic::get(&raw mut Sunday_317);
+    libcc2rs::LazyStatic::get(&raw mut Monday_318);
+    libcc2rs::LazyStatic::get(&raw mut Tuesday_319);
+    libcc2rs::LazyStatic::get(&raw mut Thursday_320);
+    libcc2rs::LazyStatic::get(&raw mut Friday_321);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_year_323);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_month_324);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_day_325);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_weekday_326);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_time_327);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_zone_328);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_duration_329);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_date_330);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_date_time_331);
+    libcc2rs::LazyStatic::get(&raw mut __chrono_all_332);
 }

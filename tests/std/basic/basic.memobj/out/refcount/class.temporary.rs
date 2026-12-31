@@ -6,14 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
+libcc2rs::shared_static!(
     pub static destroyed_0: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static destructions_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static constructions_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn reset_3() {
@@ -1331,7 +1331,7 @@ pub fn test_57() {
             && (constructions_2.with(|rc| *rc.borrow()) == 1))
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     static alive_56: Value<bool> = Rc::new(RefCell::new({
         temporary!(__tmp_64: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
@@ -1341,7 +1341,7 @@ thread_local!(
             && (({ count_4() }) == 0)
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static alive_58: Value<bool> = Rc::new(RefCell::new({
         temporary!(__tmp_65: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
@@ -1351,7 +1351,7 @@ thread_local!(
             && (({ count_4() }) == 0)
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static seen_59: Value<i32> = Rc::new(RefCell::new(({ count_4() })));
 );
 pub fn test_60() {
@@ -2333,7 +2333,7 @@ pub fn test_94() {
     }
     assert!(((sum == 5) && (({ count_4() }) == 1)));
 }
-thread_local!(
+libcc2rs::shared_static!(
     static values_93: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 3])));
 );
 pub fn test_95() {
@@ -2423,11 +2423,11 @@ pub fn test_97() {
             }) == 1))
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static order_98: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static next_99: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
@@ -2470,7 +2470,7 @@ impl Destructible for p8_extended_order_with_statics_Static {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static first_100: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
@@ -2486,7 +2486,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __tmp_123: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
@@ -2504,7 +2504,7 @@ thread_local!(
     pub static bound_101: Ptr<p8_extended_order_with_statics_Static> =
         __tmp_123.with(Value::as_pointer);
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static last_102: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
@@ -2533,7 +2533,7 @@ pub fn test_105() {
     );
     ({ bind_local_103() });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __tmp_124: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
@@ -2623,6 +2623,38 @@ fn main_0() -> i32 {
     ({ test_105() });
     return 0;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -2639,6 +2671,8 @@ impl Constructor<(RvalueRef<Self>,)> for Tracked {
         __return.write((*args.upgrade().deref()).clone());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = destroyed_0.with(|_| ());
     let _ = destructions_1.with(|_| ());

@@ -1597,6 +1597,24 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -3869,7 +3887,7 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
         throwing___throw_bad_typeid_26();
     }
     {
-        let mut node: *mut Node_24 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_25));
+        let mut node: *mut Node_24 = (*libcc2rs::LazyStatic::get(&raw mut first_25));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -3883,16 +3901,15 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_25)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_25)) = {
         let __p: *mut Node_24 = Box::leak(Box::new(<Node_24>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_25)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_25)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_25))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_25))).info);
 }
 pub unsafe fn throwing___throw_bad_typeid_26() {
     ::libcc2rs::throw_unsafe(
@@ -3936,8 +3953,8 @@ pub struct Node_24 {
     pub info: std_type_info,
     pub next: *mut Node_24,
 }
-static mut first_25: std::cell::LazyCell<*mut Node_24> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_25: libcc2rs::LazyStatic<*mut Node_24> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);

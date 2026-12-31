@@ -46,6 +46,38 @@ pub struct __pthread_mutex_s {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(8)]
@@ -497,7 +529,7 @@ impl std_less_int_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_piecewise_construct_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static piecewise_construct_0: Value<std_piecewise_construct_t> =
         Rc::new(RefCell::new(<std_piecewise_construct_t>::default()));
 );
@@ -534,7 +566,7 @@ pub fn __invoke_1(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static allocator_arg_2: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
@@ -1619,7 +1651,7 @@ pub struct std___cpp2rust_indices_0_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1_ {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static value_3: Value<usize> = Rc::new(RefCell::new(1));
 );
 #[derive(TypeTraits)]
@@ -2941,7 +2973,7 @@ pub fn operator_shl_85(
         (out).clone()
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_86: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_cmp_61(
@@ -3525,7 +3557,7 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-thread_local!(
+libcc2rs::shared_static!(
     pub static memory_order_seq_cst_93: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -4171,7 +4203,7 @@ pub fn operator_eq_73(
         )
     });
 }
-thread_local!(
+libcc2rs::shared_static!(
     static resource_97: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
         ({
             let __p = Ptr::alloc(
@@ -4183,7 +4215,7 @@ thread_local!(
         .map_non_null(|__p| field_ptr!(__p, __base)),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static resource_99: Value<std_atomic_std_pmr_memory_resource_ptr_> = {
         let __v: Value<std_atomic_std_pmr_memory_resource_ptr_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -5986,6 +6018,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_pmr_polymorphic_allocator_char_ {
 }
 impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ { fn construct ( __return: Ptr< Self > , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_const_char_ptr_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_const_char_ptr_::copy_assign is never defined")

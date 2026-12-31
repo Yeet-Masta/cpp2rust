@@ -12,6 +12,24 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Data_ {
     __empty: u8,
 }
@@ -214,15 +232,15 @@ impl Holder {
         (&raw mut (*this).n).write(0_i32);
     }
 }
-pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut trace_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn pick_holder_1(mut h: *mut Holder) -> *mut Holder {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (1));
+    (*libcc2rs::LazyStatic::get(&raw mut trace_0)) =
+        (((*libcc2rs::LazyStatic::get(&raw mut trace_0)) * (10)) + (1));
     return h;
 }
 pub unsafe fn make_data_2(mut v: i32) -> *mut Data {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (2));
+    (*libcc2rs::LazyStatic::get(&raw mut trace_0)) =
+        (((*libcc2rs::LazyStatic::get(&raw mut trace_0)) * (10)) + (2));
     return (Box::leak(Box::new(Data { v: v })) as *mut Data);
 }
 pub fn main() {
@@ -270,7 +288,7 @@ unsafe fn main_0() -> i32 {
         make_data_2(6),
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) == (12))
+        (((*libcc2rs::LazyStatic::get(&raw mut trace_0)) == (12))
             && (((*std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(
                 LvalueRef::bind(&raw const h.data),
             ))
@@ -279,5 +297,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const trace_0);
+    libcc2rs::LazyStatic::get(&raw mut trace_0);
 }

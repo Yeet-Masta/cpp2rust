@@ -171,8 +171,8 @@ unsafe fn main_0() -> i32 {
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (5),
     );
-    let mut e: i32 = ((1_i64) as i32);
-    if (((!(!((e) == (1))) as i32) as i64) != 0) {
+    let mut e: i32 = ((1_i64 as usize) as i32);
+    if ((((!(!((e) == (1))) as i32) as i64) as usize) != 0) {
         libc::printf((c"y ".as_ptr().cast_mut()).cast_const() as *const libc::c_char);
     }
     {

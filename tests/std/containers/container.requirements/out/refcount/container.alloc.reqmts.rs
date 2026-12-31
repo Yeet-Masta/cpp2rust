@@ -6,15 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
+libcc2rs::shared_static!(
     pub static allocations_0: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static deallocations_1: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static next_id_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -270,7 +270,7 @@ pub fn test_8() {
         }) == 1)
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static always_equal_allocations_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -338,7 +338,7 @@ pub fn test_11() {
     assert!(((({ (*a.borrow()).element((0_usize)) }).read()) == 2));
     assert!((always_equal_allocations_9.with(|rc| *rc.borrow()) == 2));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static empty_allocations_12: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -452,6 +452,38 @@ fn main_0() -> i32 {
     ({ test_14() });
     ({ test_15() });
     return 0;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
@@ -640,6 +672,8 @@ impl Constructor<(RvalueRef<Self>,)> for p91_move_assignment_empty_allocator_Emp
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = allocations_0.with(|_| ());
     let _ = deallocations_1.with(|_| ());

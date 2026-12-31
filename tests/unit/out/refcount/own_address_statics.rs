@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct Self_ {
@@ -53,7 +85,7 @@ pub struct Holder {
     #[byte_size(8)]
     pub r: Ptr<Self_>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __tmp_0: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
@@ -61,7 +93,7 @@ thread_local!(
     };
     pub static ext_0: Ptr<Self_> = __tmp_0.with(Value::as_pointer);
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __tmp_1: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
@@ -83,13 +115,13 @@ pub struct Loop {
     #[offset(8)]
     pub v: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static a_3: Value<Loop> = Rc::new(RefCell::new(Loop {
         next: (b_2.with(|v| v.as_pointer())),
         v: 1,
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static b_2: Value<Loop> = <Value<Loop> as ZeroInitialization>::zero_init();
 );
 fn __init_b_2() {
@@ -99,7 +131,7 @@ fn __init_b_2() {
         (field_ptr!((b_2.with(Value::clone).as_pointer()), v)).write(2);
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static self_4: Value<i32> = Rc::new(RefCell::new(
         (((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32),
     ));
@@ -114,7 +146,7 @@ pub struct SI {
     #[byte_size(8)]
     pub me: Ptr<SI>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static si_5: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_si_5() {
@@ -123,7 +155,7 @@ fn __init_si_5() {
             .write((si_5.with(|v| v.as_pointer())));
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static vp_6: Value<AnyPtr> = <Value<AnyPtr> as ZeroInitialization>::zero_init();
 );
 fn __init_vp_6() {
@@ -162,7 +194,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static lsi_7: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_lsi_7() {
@@ -171,6 +203,8 @@ fn __init_lsi_7() {
             .write((lsi_7.with(|v| v.as_pointer())));
     };
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     __init_b_2();
     __init_si_5();

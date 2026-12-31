@@ -189,6 +189,24 @@ pub unsafe fn from_chars_2(
     (*value) = result;
     return std_from_chars_result { ptr: p, ec: 0_i32 };
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn __cpp2rust_invoke_memfun_ref_3(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     object: LvalueRef<M>,
@@ -422,8 +440,8 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_11: std::cell::LazyCell<std_nullopt_t> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut nullopt_11: libcc2rs::LazyStatic<std_nullopt_t> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -1030,7 +1048,7 @@ pub unsafe fn parse_12(__return: *mut std_optional_int_, s: LvalueRef<Const<Vec<
     {
         std_optional_int_::constructor_2(
             __return,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_11)),
+            (*libcc2rs::LazyStatic::get(&raw mut nullopt_11)),
         );
         return;
     }
@@ -1115,7 +1133,7 @@ unsafe fn main_0() -> i32 {
                                             parse_12(&raw mut __tmp_7, LvalueRef::bind(&s),)
                                         )));
                                         temporary!(__tmp_8 = FnPtr::<fn(*mut std_optional_double_ ,i32 ,)>::new ( | __return: *mut std_optional_double_ , mut i : i32 , | { unsafe { { temporary!(__tmp_9: f64 = ZeroInitialization::zero_init());if ( ( i ) > ( 0 ) ) { std_optional_double_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_9 = ( ( ( i as f64 ) ) / ( 8_f64 ) ) ) )) ;
-} else { std_optional_double_::constructor_2(__return, (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_11)) ) ;
+} else { std_optional_double_::constructor_2(__return, (*libcc2rs::LazyStatic::get(&raw mut nullopt_11)) ) ;
 } } ;
 return ;
 ;
@@ -1370,5 +1388,5 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const nullopt_11);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_11);
 }

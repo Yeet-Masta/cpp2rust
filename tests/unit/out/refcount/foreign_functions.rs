@@ -59,10 +59,11 @@ fn main_0() -> i32 {
         b"%d\n",
         (((libcc2rs::cpp2rust_errno().read()) == libc::ENOTDIR) as i32)
     );
-    printf!(b"%d %d\n", ({ ffsl_foreign(8_i64,) }), {
-        ::std::thread::sleep(::std::time::Duration::from_micros((1_u32) as u64));
-        0
-    });
+    printf!(
+        b"%d %d\n",
+        ({ ffsl_foreign(8_i64,) }),
+        libcc2rs::c_usleep((1_u32))
+    );
     libcc2rs::c_setenv(
         (Ptr::<i8>::from_string_literal(b"X_Y")),
         (Ptr::<i8>::from_string_literal(b"1")),

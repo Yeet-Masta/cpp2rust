@@ -115,7 +115,7 @@ pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut count_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -127,13 +127,13 @@ unsafe fn main_0() -> i32 {
         let mut g: Guard__lambda_at_lambda_as_field_cpp_34_13__ =
             Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| unsafe {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
+                    (*libcc2rs::LazyStatic::get(&raw mut count_2)).postfix_inc();
                 }),
             };
         let _dtor_g = DestroyGuard::new(&raw mut g);
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
+        assert!(((*libcc2rs::LazyStatic::get(&raw mut count_2)) == (0)));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut count_2)) == (1)));
     let mut n: Holder__lambda_at_lambda_as_field_cpp_39_12__ =
         Holder__lambda_at_lambda_as_field_cpp_39_12__ {
             f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
@@ -218,6 +218,24 @@ unsafe fn main_0() -> i32 {
     assert!(((m2.moves) == (1)));
     return 0;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const count_2);
+    libcc2rs::LazyStatic::get(&raw mut count_2);
 }

@@ -734,34 +734,16 @@ fn run_fork_handlers(index: usize) {
     }
 }
 
-extern "C" fn prepare_fork() {
+pub(crate) fn with_fork_handlers(fork: impl FnOnce() -> i32) -> i32 {
     run_fork_handlers(0);
-}
-
-extern "C" fn after_fork_in_parent() {
-    run_fork_handlers(1);
-}
-
-extern "C" fn after_fork_in_child() {
-    run_fork_handlers(2);
+    let process = fork();
+    run_fork_handlers(if process == 0 { 2 } else { 1 });
+    process
 }
 
 pub fn c_pthread_atfork(prepare: ForkHandler, parent: ForkHandler, child: ForkHandler) -> i32 {
-    let is_first = THREADS.with_borrow_mut(|threads| {
-        threads.fork_handlers.push([prepare, parent, child]);
-        threads.fork_handlers.len() == 1
-    });
-    if is_first {
-        unsafe {
-            libc::pthread_atfork(
-                Some(prepare_fork),
-                Some(after_fork_in_parent),
-                Some(after_fork_in_child),
-            )
-        }
-    } else {
-        0
-    }
+    THREADS.with_borrow_mut(|threads| threads.fork_handlers.push([prepare, parent, child]));
+    0
 }
 
 pub mod unsafe_atfork {

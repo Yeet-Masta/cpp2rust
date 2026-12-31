@@ -863,6 +863,38 @@ impl std_map_int__unsigned_int__std_less_int___std_allocator_std_pair_const_int_
         return;
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn test_16() {
     let mut a: [u32; 3] = [10_u32, 20_u32, 30_u32];
     let mut i: i32 = 0;
@@ -1944,7 +1976,7 @@ pub fn test_captured_alias_37() {
         ((*x.borrow()) as i32)
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_38: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub fn observe_global_39(mut assigned: i32) -> i32 {
@@ -1972,7 +2004,7 @@ pub struct GlobalRecord {
     #[byte_size(4)]
     pub inner: GlobalRecord_Inner,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_record_41: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
         inner: GlobalRecord_Inner { value: 10 },
     }));
@@ -1980,10 +2012,10 @@ thread_local!(
 pub fn observe_record_42(mut assigned: i32) -> i32 {
     return (assigned + { global_record_41.with(|rc| *rc.borrow()).inner.value });
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static targets_43: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10, 20])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cursor_44: Value<Ptr<i32>> = Rc::new(RefCell::new(targets_43.with(|v| v.decay())));
 );
 pub fn test_borrows_45() {
@@ -2207,10 +2239,10 @@ pub fn test_borrows_45() {
         })
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     static promoted_46: Value<i16> = Rc::new(RefCell::new(10_i16));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static flag_47: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -2232,7 +2264,7 @@ pub struct Link_49 {
     #[byte_size(8)]
     pub next: Ptr<Link_49>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static selected_values_50: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
@@ -2277,14 +2309,14 @@ pub fn test_binding_51() {
         })
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static initializer_target_53: Value<u32> = Rc::new(RefCell::new(10_u32));
 );
 pub fn mutate_initializer_54() -> u32 {
     initializer_target_53.with(|rc| *rc.borrow_mut() = 20_u32);
     return 1_u32;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static initializer_result_55: Value<u32> = Rc::new(RefCell::new(
         ({
             let __tmp_109 = ({ mutate_initializer_54() });
@@ -2474,19 +2506,19 @@ pub fn test_boxed_array_59() {
         }) as i32)
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     static saved_58: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static saved_60: Value<Box<[i16]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_i16, 20_i16, 30_i16])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_array_61: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_rows_62: Value<Box<[Box<[u32]>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             Box::<[_]>::from([0_u32, 10_u32]),
@@ -2506,7 +2538,7 @@ pub struct IndexedMember {
     #[offset(8)]
     pub promoted: i16,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_members_63: Value<Box<[IndexedMember]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             IndexedMember {
@@ -2835,7 +2867,7 @@ pub fn test_static_members_66() {
         }
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     static a_67: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         IndexedMember {
             key: 0,
@@ -2849,11 +2881,11 @@ thread_local!(
         },
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static scoped_values_68: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static scoped_pointers_69: Value<Box<[Ptr<u32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             scoped_values_68.with(|v| v.decay())
@@ -2869,7 +2901,7 @@ pub struct PointerSelector {
     #[byte_size(8)]
     pub ptr: Ptr<u32>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static scoped_record_70: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
         ptr: scoped_values_68.with(|v| v.decay()),
     }));
@@ -2949,12 +2981,12 @@ pub fn test_scoped_pointer_selectors_71() {
         })
     );
 }
-thread_local!(
+libcc2rs::shared_static!(
     static saved_72: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         scoped_values_68.with(|v| v.decay()),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static saved_record_73: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
         ptr: scoped_values_68.with(|v| v.decay()),
     }));
@@ -3182,7 +3214,7 @@ pub fn test_library_call_77() {
     (*n.borrow_mut()) = ((({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"library call")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -3569,6 +3601,8 @@ impl Constructor<(RvalueRef<Self>,)> for Pair_76 {
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = global_38.with(|_| ());
     let _ = global_record_41.with(|_| ());

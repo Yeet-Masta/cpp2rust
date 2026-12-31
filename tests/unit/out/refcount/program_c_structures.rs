@@ -7,6 +7,32 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct list_head {
     #[offset(0)]
@@ -299,10 +325,10 @@ impl anon_14 {
         this.reinterpret_cast()
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static pun_15: Value<anon_14> = <Value<anon_14>>::default();
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cmps_16: Value<Box<[FnPtr<fn(Ptr<i8>, Ptr<i8>) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             FnPtr::<fn(Ptr<i8>, Ptr<i8>) -> i32>::new(strcmp_pointer_17),
@@ -399,7 +425,7 @@ fn main_0() -> i32 {
             {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
                 __bytes.push(b'\n');
-                match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+                match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                     true => 0,
                     false => -1,
                 }
@@ -532,7 +558,7 @@ fn main_0() -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
+libcc2rs::shared_static!(
     static memo_18: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..20).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
@@ -552,6 +578,8 @@ pub fn strcmp_pointer_17(mut arg0: Ptr<i8>, mut arg1: Ptr<i8>) -> i32 {
         }
     };
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = pun_15.with(|_| ());
     let _ = cmps_16.with(|_| ());

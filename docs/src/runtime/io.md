@@ -94,16 +94,15 @@ descriptor when dropped, and a `BorrowedFd` grants temporary access to one. C
 has no such distinction: a descriptor is a plain `int`, mixed freely with
 integer arithmetic, so the translator cannot tell which `int` values are
 descriptors. The refcount model therefore leaves descriptors as integers in the
-translated program and keeps the ownership in one place, the static
-`FdRegistry`, a table from each integer to the open descriptor it names.
+translated program. They are the numbers that the process has, so the functions
+of C can use them as well, and a child process inherits them.
 
-The registry follows the descriptor's life. When a rule opens a file,
-`FdRegistry::register` stores the resulting `OwnedFd` and hands the program its
-raw number. When a rule performs I/O on that number, `FdRegistry::with_fd` looks
-the entry up and lends it out as a `BorrowedFd` for the duration of the call.
-When the program calls `close`, `FdRegistry::close` removes the entry, which
-closes the descriptor. The registry starts out holding the standard descriptors
-0, 1, and 2.
+`FdRegistry`, in `libcc2rs/src/fd.rs`, converts between the two:
+
+- `register` hands the raw number of an `OwnedFd` to the program, which closes
+  it from then on;
+- `with_fd` lends a number out as a `BorrowedFd` for the duration of a call;
+- `close` closes it.
 
 In the `fstat` rule, the descriptor argument goes through `with_fd`:
 
@@ -117,22 +116,10 @@ fn f2(a0: i32, a1: Ptr<Stat>) -> i32 {
 }
 ```
 
-`with_fds` borrows several descriptors at once for `select`-style calls. The
-`select` rule collects every descriptor set in the `fd_set` arguments and
-borrows them all for the duration of the call:
+POSIX defines what happens if a descriptor isn't open: the function fails with
+`EBADF`. So it does here, for a second `close` too.
 
-```rust
-let wanted: Vec<i32> = /* the descriptors set in the fd_set arguments */;
-FdRegistry::with_fds(&wanted, |borrowed: &[BorrowedFd<'_>]| {
-    let mut read_set = nix::sys::select::FdSet::new();
-    for fd in &borrowed[..read_count] {
-        read_set.insert(*fd);
-    }
-    // ... build the write and except sets the same way ...
-    nix::sys::select::select(nfds, &mut read_set, /* ... */)
-})
-```
-
-Using a descriptor that was never opened, or using it after it was closed, is a
-bug in the original program. The registry turns such a use into a panic (with a
-message prefixed `ub:`) so the bug surfaces instead of going unnoticed.
+A function that may block, like `read`, `poll`, or `accept`, is called with
+`without_foreign_turn`, `read_blocking`, or `write_blocking`, during which the
+[other threads](./threads.md) of the program run. It uses no object of the
+program meanwhile, but a buffer of the runtime.

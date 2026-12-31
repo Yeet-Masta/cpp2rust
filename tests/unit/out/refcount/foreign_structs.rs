@@ -479,20 +479,7 @@ fn main_0() -> i32 {
     let n: Value<u64> = Rc::new(RefCell::new(0_u64));
     printf!(
         b"%zd %d\n",
-        {
-            let mut __tmp_2 = { (n.as_pointer()).to_any() };
-            match FdRegistry::with_fd((fd), |__fd| {
-                (__tmp_2)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((8_usize), |__buf| nix::unistd::read(__fd, __buf))
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        },
+        libcc2rs::c_read((fd), ((n.as_pointer()).to_any()), (8_usize)),
         ((*n.borrow()) as i32)
     );
     let mut ep: i32 = libcc2rs::c_epoll_create1((0));
@@ -507,11 +494,11 @@ fn main_0() -> i32 {
     }));
     let p: Value<Box<[i32]>> = Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     if ({
-        let mut __tmp_3 = { p.decay() };
+        let mut __tmp_2 = { p.decay() };
         match nix::unistd::pipe() {
             Ok((__r, __w)) => {
-                (__tmp_3).write(FdRegistry::register(__r));
-                elem!((__tmp_3), 1).write(FdRegistry::register(__w));
+                (__tmp_2).write(FdRegistry::register(__r));
+                elem!((__tmp_2), 1).write(FdRegistry::register(__w));
                 0
             }
             Err(__e) => {
@@ -527,17 +514,11 @@ fn main_0() -> i32 {
         b"%d\n",
         ({ epoll_ctl_foreign(ep, 1, { (*p.borrow())[(0) as usize] }, (ev.as_pointer()),) })
     );
-    if (match FdRegistry::with_fd(({ (*p.borrow())[(1) as usize] }), |__fd| {
-        ((Ptr::<i8>::from_string_literal(b"x")).to_any())
-            .reinterpret_cast::<u8>()
-            .with_slice((1_usize), |__buf| nix::unistd::write(__fd, __buf))
-    }) {
-        Ok(__n) => __n as isize,
-        Err(__e) => {
-            libcc2rs::cpp2rust_errno().write(__e as i32);
-            -1
-        }
-    } != 1_isize)
+    if (libcc2rs::c_write(
+        ({ (*p.borrow())[(1) as usize] }),
+        ((Ptr::<i8>::from_string_literal(b"x")).to_any()),
+        (1_usize),
+    ) != 1_isize)
     {
         return 1;
     }
@@ -582,6 +563,7 @@ fn main_0() -> i32 {
     FdRegistry::close(({ (*p.borrow())[(1) as usize] }));
     return 0;
 }
+libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(rusage);
 libcc2rs::foreign_struct!(anon_0);
 libcc2rs::foreign_struct!(anon_1);
@@ -600,7 +582,6 @@ libcc2rs::foreign_struct!(anon_13);
 libcc2rs::foreign_struct!(rlimit);
 libcc2rs::foreign_struct!(itimerval);
 libcc2rs::foreign_struct!(sysinfo);
-libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(epoll_event);
 libcc2rs::foreign_struct!(epoll_data);
 ::libcc2rs::foreign_function!(getrusage_foreign = getrusage(a0: i32 , a1: Ptr< rusage > , ) -> i32 );

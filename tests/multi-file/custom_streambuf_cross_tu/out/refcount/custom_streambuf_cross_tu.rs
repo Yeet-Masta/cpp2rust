@@ -20,6 +20,38 @@ pub struct __mbstate_t {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
@@ -453,28 +485,28 @@ impl std_runtime_error {
             .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static none_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static ctype_3: Value<i32> = Rc::new(RefCell::new(1));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static numeric_4: Value<i32> = Rc::new(RefCell::new((1 << 1)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static collate_5: Value<i32> = Rc::new(RefCell::new((1 << 2)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static time_6: Value<i32> = Rc::new(RefCell::new((1 << 3)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static monetary_7: Value<i32> = Rc::new(RefCell::new((1 << 4)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static messages_8: Value<i32> = Rc::new(RefCell::new((1 << 5)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static all_9: Value<i32> = Rc::new(RefCell::new(((1 << 6) - 1)));
 );
 #[derive(TypeTraits, CppRecord)]
@@ -1770,10 +1802,10 @@ pub fn use_facet_26(loc: LvalueRef<Const<std_locale>>) -> LvalueRef<Const<std_nu
     }
     return LvalueRef::bind(found);
 }
-thread_local!(
+libcc2rs::shared_static!(
     static last_10: Value<usize> = Rc::new(RefCell::new(0_usize));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static kinds_13: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"LC_CTYPE"),
         Ptr::<i8>::from_string_literal(b"LC_NUMERIC"),
@@ -1789,11 +1821,11 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"LC_IDENTIFICATION"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static order_14: Value<Box<[i32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 3, 2, 4, 5])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static kinds_15: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"LC_CTYPE"),
         Ptr::<i8>::from_string_literal(b"LC_NUMERIC"),
@@ -1803,7 +1835,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"LC_MESSAGES"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static classic_16: Value<std_locale> = {
         let __static: Value<std_locale> = {
             let __v: Value<std_locale> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1818,7 +1850,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static global_17: Value<std_locale> = {
         let __static: Value<std_locale> = {
             let __v: Value<std_locale> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2862,7 +2894,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static category_30: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -2878,7 +2910,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static category_31: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -3179,63 +3211,63 @@ pub struct std___cpp2rust_stream_word {
     #[byte_size(8)]
     pub next: Ptr<std___cpp2rust_stream_word>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static boolalpha_44: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_boolalpha));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static dec_45: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(std__Ios_Fmtflags__S_dec));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static fixed_46: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_fixed));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static hex_47: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(std__Ios_Fmtflags__S_hex));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static internal_48: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_internal));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static left_49: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(std__Ios_Fmtflags__S_left));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static oct_50: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(std__Ios_Fmtflags__S_oct));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static right_51: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_right));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static scientific_52: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_scientific));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static showbase_53: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_showbase));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static showpoint_54: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_showpoint));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static showpos_55: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_showpos));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static skipws_56: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_skipws));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static unitbuf_57: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_unitbuf));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static uppercase_58: Value<std__Ios_Fmtflags> =
         Rc::new(RefCell::new(std__Ios_Fmtflags__S_uppercase));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static adjustfield_59: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(
         ({
             operator_bitor_33(
@@ -3245,7 +3277,7 @@ thread_local!(
         }),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static basefield_60: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(
         ({
             operator_bitor_33(
@@ -3255,54 +3287,54 @@ thread_local!(
         }),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static floatfield_61: Value<std__Ios_Fmtflags> = Rc::new(RefCell::new(
         ({ operator_bitor_33(std__Ios_Fmtflags__S_scientific, std__Ios_Fmtflags__S_fixed) }),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static badbit_62: Value<std__Ios_Iostate> =
         Rc::new(RefCell::new(std__Ios_Iostate__S_badbit));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static eofbit_63: Value<std__Ios_Iostate> =
         Rc::new(RefCell::new(std__Ios_Iostate__S_eofbit));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static failbit_64: Value<std__Ios_Iostate> =
         Rc::new(RefCell::new(std__Ios_Iostate__S_failbit));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static goodbit_65: Value<std__Ios_Iostate> =
         Rc::new(RefCell::new(std__Ios_Iostate__S_goodbit));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static app_66: Value<std__Ios_Openmode> = Rc::new(RefCell::new(std__Ios_Openmode__S_app));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static ate_67: Value<std__Ios_Openmode> = Rc::new(RefCell::new(std__Ios_Openmode__S_ate));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static binary_68: Value<std__Ios_Openmode> =
         Rc::new(RefCell::new(std__Ios_Openmode__S_bin));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static in_69: Value<std__Ios_Openmode> = Rc::new(RefCell::new(std__Ios_Openmode__S_in));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static out_70: Value<std__Ios_Openmode> = Rc::new(RefCell::new(std__Ios_Openmode__S_out));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static trunc_71: Value<std__Ios_Openmode> =
         Rc::new(RefCell::new(std__Ios_Openmode__S_trunc));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static beg_72: Value<std__Ios_Seekdir> = Rc::new(RefCell::new(std__Ios_Seekdir__S_beg));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cur_73: Value<std__Ios_Seekdir> = Rc::new(RefCell::new(std__Ios_Seekdir__S_cur));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static end_74: Value<std__Ios_Seekdir> = Rc::new(RefCell::new(std__Ios_Seekdir__S_end));
 );
 pub type std_ios_base_event = u32;
@@ -3917,7 +3949,7 @@ impl Destructible for std_ios_base {
         Self::delete_virtual(this)
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static category_42: Value<std___cpp2rust_iostream_category> = {
         let __static: Value<std___cpp2rust_iostream_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_iostream_category> =
@@ -3933,10 +3965,10 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static synced_75: Value<bool> = Rc::new(RefCell::new(true));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static next_76: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits, CppRecord, MoveAssignable)]
@@ -4587,41 +4619,41 @@ impl IteratorTraits for std_ostreambuf_iterator_char__std_char_traits_char__ {
     type Reference = ();
     type IteratorCategory = OutputIteratorTag;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static upper_82: Value<u16> = Rc::new(RefCell::new(((1 << 8) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static lower_83: Value<u16> = Rc::new(RefCell::new(((1 << 9) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static alpha_84: Value<u16> = Rc::new(RefCell::new(((1 << 10) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static digit_85: Value<u16> = Rc::new(RefCell::new(((1 << 11) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static xdigit_86: Value<u16> = Rc::new(RefCell::new(((1 << 12) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static space_87: Value<u16> = Rc::new(RefCell::new(((1 << 13) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static print_88: Value<u16> = Rc::new(RefCell::new(((1 << 14) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static graph_89: Value<u16> =
         Rc::new(RefCell::new(((((1 << 10) | (1 << 11)) | (1 << 2)) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cntrl_90: Value<u16> = Rc::new(RefCell::new(((1 << 1) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static punct_91: Value<u16> = Rc::new(RefCell::new(((1 << 2) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static alnum_92: Value<u16> = Rc::new(RefCell::new((((1 << 10) | (1 << 11)) as u16)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static blank_93: Value<u16> = Rc::new(RefCell::new(1_u16));
 );
 #[derive(TypeTraits)]
@@ -4761,7 +4793,7 @@ impl std___cpp2rust_ctype_table {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static table_size_94: Value<usize> = Rc::new(RefCell::new(256_usize));
 );
 #[derive(TypeTraits, CppRecord)]
@@ -5265,7 +5297,7 @@ impl Destructible for std_ctype_char_ {
         Self::delete_virtual(this)
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static id_19: Value<std_locale_id> = Rc::new(RefCell::new({
         let __v: Value<std_locale_id> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_locale_id::constructor_2(
@@ -5667,7 +5699,7 @@ pub fn __cpp2rust_grouping_99(__return: Ptr<Vec<i8>>, mut grouping: Ptr<i8>) {
     );
     return;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static id_23: Value<std_locale_id> = Rc::new(RefCell::new({
         let __v: Value<std_locale_id> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_locale_id::constructor_2(
@@ -6249,7 +6281,7 @@ pub fn __cpp2rust_put_104(
     }
     return (*out.borrow()).clone();
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static id_21: Value<std_locale_id> = Rc::new(RefCell::new({
         let __v: Value<std_locale_id> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_locale_id::constructor_2(
@@ -7686,7 +7718,7 @@ impl Destructible for std_num_put_char__std_ostreambuf_iterator_char__std_char_t
         Self::delete_virtual(this)
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static table_95: Value<std___cpp2rust_ctype_table> = Rc::new(RefCell::new({
         let __v: Value<std___cpp2rust_ctype_table> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -9450,7 +9482,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
     }
     fn underflow(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        let mut c: i32 = (this.with(|__s| __s.file_.clone())).with_mut(|__f| __f.getc());
+        let mut c: i32 = (this.with(|__s| __s.file_.clone())).getc();
         return if (c == (-1_i32)) {
             (-1_i32)
         } else {
@@ -9459,7 +9491,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
     }
     fn uflow(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        let __rhs = (this.with(|__s| __s.file_.clone())).with_mut(|__f| __f.getc());
+        let __rhs = (this.with(|__s| __s.file_.clone())).getc();
         field!(this, last_).write(__rhs);
         return this.with(|__s| __s.last_);
     }
@@ -9495,7 +9527,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
                 (-1_i32)
             };
         }
-        return match (this.with(|__s| __s.file_.clone())).with_mut(|__f| __f.write(&[(c) as u8])) {
+        return match (this.with(|__s| __s.file_.clone())).write_stream(&[(c) as u8]) {
             1 => (c) as u8 as i32,
             _ => -1,
         };
@@ -9526,7 +9558,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
         field!(this, last_).write({ (*_a0.upgrade().deref()).last_ });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_cout_buffer_110: Value<std___cpp2rust_stdio_buffer_char_> = {
         let __static: Value<std___cpp2rust_stdio_buffer_char_> = {
             let __v: Value<std___cpp2rust_stdio_buffer_char_> =
@@ -9545,7 +9577,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cout_112: Value<std_basic_ostream_char__std_char_traits_char__> = {
         let __static: Value<std_basic_ostream_char__std_char_traits_char__> = {
             let __v: Value<std_basic_ostream_char__std_char_traits_char__> =
@@ -9783,6 +9815,8 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_locale_facet {
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]

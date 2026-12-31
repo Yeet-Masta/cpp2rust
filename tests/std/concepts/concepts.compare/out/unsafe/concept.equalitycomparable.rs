@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut not_equal_calls_0: libcc2rs::LazyStatic<i32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -32,7 +32,7 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = (this.as_ptr() as *const p1_3_not_equal_Meters);
         let other = (other.as_ptr() as *const p1_3_not_equal_Meters);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0)).prefix_inc();
         return (((*this).value) != ((*other).value));
     }
 }
@@ -58,7 +58,7 @@ pub unsafe fn test_1() {
             LvalueRef::bind(&four),
         ))
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -260,6 +260,24 @@ unsafe fn main_0() -> i32 {
     test_5();
     return 0;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn find_4(
     __return: *mut RandomAccessIterator<p1_different_types_Meters>,
     first: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
@@ -299,5 +317,5 @@ impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const not_equal_calls_0);
+    libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0);
 }

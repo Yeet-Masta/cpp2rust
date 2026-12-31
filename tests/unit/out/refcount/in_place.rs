@@ -593,7 +593,39 @@ impl Destructible for std_optional_P_ {
 pub struct std_cpp2rust_optional_unusable {}
 impl std_cpp2rust_optional_unusable {}
 impl std_optional_P_ {}
-thread_local!(
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::shared_static!(
     pub static variant_npos_4: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_variant_int__P_ {
@@ -644,16 +676,16 @@ impl std_variant_int__P_ {
         .write(__rhs);
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_10: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_16: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -728,7 +760,7 @@ impl Destructible for std_variant_int__P_ {
         ({ std_variant_int__P_::__destroy_20_0(LvalueRef::bind(this.clone())) });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_count_20: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize)
             .wrapping_add((((true as usize) as usize).wrapping_add(0_usize) as usize)),
@@ -1045,9 +1077,11 @@ pub struct Node_26 {
     #[byte_size(8)]
     pub next: Ptr<Node_26>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_27: Value<Ptr<Node_26>> = Rc::new(RefCell::new(Ptr::<Node_26>::null()));
 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_optional_P_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_optional_P_::copy_assign is never defined")

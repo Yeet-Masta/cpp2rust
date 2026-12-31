@@ -17,6 +17,38 @@ pub struct __mbstate_t {
     #[offset(4)]
     pub __value: u32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn mbsinit_0(mut ps: Ptr<__mbstate_t>) -> i32 {
     return ((((ps).is_null()) || (ps.with(|__s| __s.__count) == 0)) as i32);
 }
@@ -413,13 +445,13 @@ pub fn wcsncat_19(mut to: Ptr<i32>, mut from: Ptr<i32>, mut size: usize) -> Ptr<
 pub fn wcwidth_20(mut c: i32) -> i32 {
     return libcc2rs::c_api::wcwidth((c));
 }
-thread_local!(
+libcc2rs::shared_static!(
     static internal_2: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_5: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_7: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
 pub fn mbrtoc32_21(
@@ -620,19 +652,19 @@ pub fn c8rtomb_30(mut to: Ptr<i8>, mut c: u8, mut ps: Ptr<__mbstate_t>) -> usize
     field!(ps, __value).write(({ unit } & { (63_u32 >> ps.with(|__s| __s.__count)) }));
     return 0_usize;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static internal_22: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_25: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_27: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_29: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static internal_31: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
 pub fn show_32(mut what: Ptr<i8>, mut n: usize, mut v: u32) {
@@ -936,4 +968,6 @@ fn main_0() -> i32 {
     );
     0
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {}

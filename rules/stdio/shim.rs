@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::fd::{size_of_write, wait_for_fd, would_block};
 use crate::{AnyPtr, FdRegistry, Ptr, VaArg, cpp2rust_errno};
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -73,22 +74,31 @@ impl CFile {
 
     pub fn read(&mut self, buf: &mut [u8]) -> usize {
         let mut n = 0;
-        while n < buf.len()
+        while !self.try_read(buf, &mut n) {
+            wait_for_fd(self.fd, libc::POLLIN);
+        }
+        n
+    }
+
+    // Returns false if it would block, so that other threads should run. n is
+    // the number of bytes that are read.
+    fn try_read(&mut self, buf: &mut [u8], n: &mut usize) -> bool {
+        while *n < buf.len()
             && let Some(c) = self.unread.pop()
         {
-            buf[n] = c;
-            n += 1;
+            buf[*n] = c;
+            *n += 1;
         }
-        if self.eof {
-            return n;
-        }
-        while n < buf.len() {
-            match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, &mut buf[n..])) {
+        while *n < buf.len() && !self.eof {
+            if would_block(self.fd, libc::POLLIN) {
+                return false;
+            }
+            match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, &mut buf[*n..])) {
                 Ok(0) => {
                     self.eof = true;
                     break;
                 }
-                Ok(k) => n += k,
+                Ok(k) => *n += k,
                 Err(nix::errno::Errno::EINTR) => {}
                 Err(e) => {
                     self.err = true;
@@ -97,10 +107,19 @@ impl CFile {
                 }
             }
         }
+        true
+    }
+
+    pub fn write(&mut self, buf: &[u8]) -> usize {
+        let mut n = 0;
+        while !self.try_write(buf, &mut n) {
+            wait_for_fd(self.fd, libc::POLLOUT);
+        }
         n
     }
 
-    pub fn write(&mut self, mut buf: &[u8]) -> usize {
+    // Like try_read.
+    fn try_write(&mut self, mut buf: &[u8], n: &mut usize) -> bool {
         if let Some(Memory::Buffer {
             size, is_written, ..
         }) = &mut self.memory
@@ -114,14 +133,18 @@ impl CFile {
                 buf = &buf[..room];
             }
         }
-        let mut n = 0;
-        while n < buf.len() {
-            match FdRegistry::with_fd(self.fd, |b| nix::unistd::write(b, &buf[n..])) {
+        while *n < buf.len() {
+            if would_block(self.fd, libc::POLLOUT) {
+                return false;
+            }
+            let size = size_of_write(self.fd).min(buf.len() - *n);
+            let part = &buf[*n..*n + size];
+            match FdRegistry::with_fd(self.fd, |b| nix::unistd::write(b, part)) {
                 Ok(0) => {
                     self.err = true;
                     break;
                 }
-                Ok(k) => n += k,
+                Ok(k) => *n += k,
                 Err(nix::errno::Errno::EINTR) => {}
                 Err(e) => {
                     self.err = true;
@@ -130,7 +153,7 @@ impl CFile {
                 }
             }
         }
-        n
+        true
     }
 
     pub fn seek(&mut self, offset: i64, whence: i32) -> i64 {
@@ -163,14 +186,6 @@ impl CFile {
                 crate::cpp2rust_errno().write(e as i32);
                 -1
             }
-        }
-    }
-
-    pub fn getc(&mut self) -> i32 {
-        let mut b = [0u8; 1];
-        match self.read(&mut b) {
-            1 => b[0] as i32,
-            _ => -1,
         }
     }
 
@@ -250,6 +265,33 @@ impl crate::ByteRepr for CFile {
     const IS_OBJECT: bool = true;
 }
 
+// The stream isn't borrowed while other threads run.
+impl Ptr<CFile> {
+    pub fn read_stream(&self, buf: &mut [u8]) -> usize {
+        let mut n = 0;
+        while !self.with_mut(|file| file.try_read(buf, &mut n)) {
+            wait_for_fd(self.with(|file| file.fd), libc::POLLIN);
+        }
+        n
+    }
+
+    pub fn write_stream(&self, buf: &[u8]) -> usize {
+        let mut n = 0;
+        while !self.with_mut(|file| file.try_write(buf, &mut n)) {
+            wait_for_fd(self.with(|file| file.fd), libc::POLLOUT);
+        }
+        n
+    }
+
+    pub fn getc(&self) -> i32 {
+        let mut b = [0u8; 1];
+        match self.read_stream(&mut b) {
+            1 => b[0] as i32,
+            _ => -1,
+        }
+    }
+}
+
 // Like getdelim: reads a line to `*line`, which has `*capacity` bytes.
 pub fn c_getdelim(
     line: Ptr<Ptr<i8>>,
@@ -258,14 +300,12 @@ pub fn c_getdelim(
     file: Ptr<CFile>,
 ) -> isize {
     let mut bytes = Vec::new();
-    file.with_mut(|file| {
-        while let Ok(c) = u8::try_from(file.getc()) {
-            bytes.push(c);
-            if c as i32 == delimiter {
-                break;
-            }
+    while let Ok(c) = u8::try_from(file.getc()) {
+        bytes.push(c);
+        if c as i32 == delimiter {
+            break;
         }
-    });
+    }
     if bytes.is_empty() {
         return -1;
     }
@@ -290,7 +330,7 @@ pub fn c_perror(prefix: Ptr<i8>) {
     }
     line.extend(message.bytes());
     line.push(b'\n');
-    crate::c_stderr().with_mut(|file| file.write(&line));
+    crate::c_stderr().write_stream(&line);
 }
 
 pub fn c_tmpfile() -> Ptr<CFile> {
@@ -399,7 +439,7 @@ pub fn c_pclose(file: Ptr<CFile>) -> i32 {
     };
     file.with(CFile::close);
     file.delete();
-    child.wait().map_or(-1, ExitStatusExt::into_raw)
+    crate::without_turn(|| child.wait()).map_or(-1, ExitStatusExt::into_raw)
 }
 
 pub fn c_dprintf(fd: i32, format: Ptr<i8>, va: &[VaArg]) -> i32 {
@@ -678,7 +718,7 @@ pub fn c_fclose(file: Ptr<CFile>) -> i32 {
 }
 
 pub fn c_vfscanf(file: Ptr<CFile>, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
-    let mut get = || u8::try_from(file.with_mut(CFile::getc)).ok();
+    let mut get = || u8::try_from(file.getc()).ok();
     let mut input = Input {
         get: &mut get,
         next: None,
@@ -715,7 +755,7 @@ pub fn c_sscanf(string: Ptr<i8>, format: Ptr<i8>, va: &[VaArg]) -> i32 {
 
 pub fn c_vfprintf(file: Ptr<CFile>, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
     let text = format.with_c_bytes(|format| crate::format_va(format, va));
-    file.with_mut(|file| file.write(&text)) as i32
+    file.write_stream(&text) as i32
 }
 
 pub fn c_vdprintf(fd: i32, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
@@ -906,7 +946,7 @@ pub fn c_use_file(file: Ptr<CFile>) {
 pub fn c_getw(file: Ptr<CFile>) -> i32 {
     let mut bytes = [0; 4];
     for byte in &mut bytes {
-        match file.with_mut(CFile::getc) {
+        match file.getc() {
             libc::EOF => return libc::EOF,
             c => *byte = c as u8,
         }

@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -34,7 +66,7 @@ impl Destructible for Dy {
 pub fn get_0() -> i32 {
     return 3;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static dy_1: Value<Dy> = {
         let __static: Value<Dy> = <Value<Dy> as ZeroInitialization>::zero_init();
         libcc2rs::register_static_destructor(|| {
@@ -77,7 +109,7 @@ impl Ag {
         field!(this, a).write(Ptr::<Ag>::null());
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static ag_2: Value<Ag> = {
         let __static: Value<Ag> = <Value<Ag> as ZeroInitialization>::zero_init();
         libcc2rs::register_static_destructor(|| {
@@ -137,7 +169,7 @@ pub struct SI {
     #[offset(8)]
     pub k: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static si_3: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_si_3() {
@@ -147,7 +179,7 @@ fn __init_si_3() {
         (field_ptr!((si_3.with(Value::clone).as_pointer()), k)).write(4);
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static arr_4: Value<Box<[SI]>> = Rc::new(RefCell::new(
         (0..2).map(|_| <SI>::default()).collect::<Box<[SI]>>(),
     ));
@@ -189,7 +221,7 @@ impl Node {
         field!(this, up).write(Ptr::<Node>::null());
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static root_5: Value<Node> = {
         let __static: Value<Node> = Rc::new(RefCell::new(Node {
             n: {
@@ -207,7 +239,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static kid_6: Value<Node> = {
         let __static: Value<Node> = Rc::new(RefCell::new(Node {
             n: {
@@ -432,7 +464,7 @@ fn main_0() -> i32 {
     printf!(b"%s\n", (ls_11.with(Ptr::clone).decay()));
     return 0;
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __tmp_4: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"ext")).to_c_bytes();
@@ -456,6 +488,8 @@ pub fn destroy_object_12(mut location: Ptr<Vec<i8>>) {
 pub fn destroy_at_10(mut location: Ptr<Vec<i8>>) {
     ({ destroy_object_12((location).clone()) });
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     __init_si_3();
     __init_arr_4();

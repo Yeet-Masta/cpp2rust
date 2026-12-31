@@ -1390,6 +1390,24 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -6586,13 +6604,13 @@ impl lang_Parser {
     unsafe fn prec(op: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
         let op = (op.as_ptr() as *const Vec<libc::c_char>);
         p_49_guard.init_unsafe(|| unsafe { let __static: Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = { let mut __v: Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = Box::new(ZeroInitialization::zero_init()); { temporary!(__tmp_31: [ (Vec<libc::c_char>, i32) ; 6] = ZeroInitialization::zero_init());temporary!(__tmp_30: CxxInitializerList<(Vec<libc::c_char>, i32)> = ZeroInitialization::zero_init());std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___::constructor_11(&raw mut *__v, ParameterObject::bind(temporary!(__tmp_30 = CxxInitializerList::new(((temporary!(__tmp_31 = [ ((std::slice::from_raw_parts((c"=" .as_ptr() ), (0..).take_while(|&i| *(c"=" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (1 )) , ((std::slice::from_raw_parts((c"+" .as_ptr() ), (0..).take_while(|&i| *(c"+" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (2 )) , ((std::slice::from_raw_parts((c"-" .as_ptr() ), (0..).take_while(|&i| *(c"-" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (2 )) , ((std::slice::from_raw_parts((c"*" .as_ptr() ), (0..).take_while(|&i| *(c"*" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (3 )) , ((std::slice::from_raw_parts((c"/" .as_ptr() ), (0..).take_while(|&i| *(c"/" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (3 )) , ((std::slice::from_raw_parts((c"^" .as_ptr() ), (0..).take_while(|&i| *(c"^" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ), (4 )) , ] )  as *const (Vec<libc::c_char>, i32) )), 6) )) ) } ;
-__v } ; libcc2rs::put_static_value(__static); std::cell::LazyCell::force(&*&raw const p_49); });
-        let mut it : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_ = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::find_55 ( LvalueRef::bind(&raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut p_49)) . __base ) , LvalueRef ::bind ( op ) , ) ;
+__v } ; libcc2rs::put_static_value(__static); &mut **libcc2rs::LazyStatic::get(&raw mut p_49); });
+        let mut it : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_ = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::find_55 ( LvalueRef::bind(&raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut p_49)) . __base ) , LvalueRef ::bind ( op ) , ) ;
         return if {
             temporary!(__tmp_32: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_ = ZeroInitialization::zero_init());
             ({
                 let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_  = & it ;
-                temporary!(__tmp_32 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_22 ( LvalueRef::bind(&raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut p_49)) . __base ) , ) );
+                temporary!(__tmp_32 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_22 ( LvalueRef::bind(&raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut p_49)) . __base ) , ) );
                 operator_eq_34(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_32))
             })
         } {
@@ -7773,7 +7791,7 @@ impl lang_Printer {
         });
     }
 }
-static mut p_49 : std::cell::LazyCell < Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > > = std::cell::LazyCell ::new(|| unsafe { { let __static: Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = libcc2rs::take_static_value() ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(&mut **std::cell::LazyCell::force_mut(&mut *&raw mut p_49)))); __static } } ) ;
+static mut p_49 : libcc2rs::LazyStatic < Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > > = libcc2rs::LazyStatic ::new(|| unsafe { { let __static: Box<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = libcc2rs::take_static_value() ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(&mut **libcc2rs::LazyStatic::get(&raw mut p_49)))); __static } } ) ;
 static p_49_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn main() {
     unsafe {
@@ -8058,7 +8076,7 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
         throwing___throw_bad_typeid_55();
     }
     {
-        let mut node: *mut Node_53 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_54));
+        let mut node: *mut Node_53 = (*libcc2rs::LazyStatic::get(&raw mut first_54));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -8072,16 +8090,15 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_54)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_54)) = {
         let __p: *mut Node_53 = Box::leak(Box::new(<Node_53>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_54)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_54)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_54))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_54))).info);
 }
 pub unsafe fn throwing___throw_invalid_argument_56(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
@@ -8403,8 +8420,8 @@ pub struct Node_53 {
     pub info: std_type_info,
     pub next: *mut Node_53,
 }
-static mut first_54: std::cell::LazyCell<*mut Node_53> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_54: libcc2rs::LazyStatic<*mut Node_53> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Swappable
     for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_
 {

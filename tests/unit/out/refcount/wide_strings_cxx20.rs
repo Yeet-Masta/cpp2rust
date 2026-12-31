@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -241,7 +273,7 @@ impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
         };
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_0: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 #[derive(TypeTraits)]
@@ -859,7 +891,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_18: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_add_19(
@@ -1623,7 +1655,7 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_22: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_cmp_23(
@@ -1868,7 +1900,7 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_25: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_cmp_26(
@@ -2190,7 +2222,7 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_29: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_cmp_30(
@@ -2473,7 +2505,7 @@ impl Destructible for std_basic_string_char8_t__std_char_traits_char8_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_33: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 pub fn operator_add_34(
@@ -3704,6 +3736,8 @@ pub fn char_traits_lt_9(a: LvalueRef<Const<u8>>, b: LvalueRef<Const<u8>>) -> boo
     }
     panic!("ub: non-void function does not return a value")
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable
     for std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__
 {

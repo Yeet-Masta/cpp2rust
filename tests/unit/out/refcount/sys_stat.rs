@@ -17,7 +17,7 @@ pub fn test_stat_0() {
     };
     assert!((!((fp).is_null())));
     match (Ptr::<i8>::from_string_literal(b"hello"))
-        .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -63,7 +63,7 @@ pub fn test_fstat_1() {
     };
     assert!((!((fp).is_null())));
     match (Ptr::<i8>::from_string_literal(b"hello world"))
-        .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,

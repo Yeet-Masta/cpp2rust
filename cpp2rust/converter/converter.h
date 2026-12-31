@@ -440,6 +440,10 @@ public:
 
   void EmitScopedDestructor(const clang::VarDecl *decl);
 
+  // An object that destroys the variable, or calls the function of its cleanup
+  // attribute, at the end of its scope.
+  std::string GetScopeGuard(const clang::VarDecl *decl);
+
   virtual std::string DestructorGuard(std::string_view name);
 
   void EmitDeallocation(clang::CXXDeleteExpr *expr,
@@ -1126,6 +1130,11 @@ public:
   virtual void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty);
   void ConvertLibraryRecordInitList(clang::InitListExpr *expr);
 
+  virtual void ConvertLibraryFieldInit(clang::QualType type,
+                                       clang::Expr *init) {
+    ConvertVarInit(type, init);
+  }
+
   // Builds the union whose active member is field.
   virtual void ConvertUnionValue(clang::QualType type,
                                  const clang::FieldDecl *field,
@@ -1229,6 +1238,9 @@ public:
   virtual bool VisitAtomicExpr(clang::AtomicExpr *expr);
 
   bool ConvertAtomicBuiltin(clang::CallExpr *expr);
+  // The thread may end in the call of the unsafe model, unwinding the stack.
+  std::string AddCancellationPoint(clang::CallExpr *expr, std::string call);
+
   // Converts a call of a builtin that has no rule, as its operands can have any
   // type, or aren't evaluated.
   bool ConvertCompilerBuiltin(clang::CallExpr *expr);
@@ -1531,6 +1543,10 @@ protected:
   std::string GetMappedAsString(clang::Expr *expr, clang::Expr **args = nullptr,
                                 unsigned num_args = 0,
                                 TempMaterializationCtx *ctx = nullptr);
+
+  // The type that an argument is cast to if the program declares the parameter
+  // of a library function as unsigned long and not as size_t, or empty.
+  std::string GetWordCast(clang::Expr *expr, unsigned index);
 
   std::string ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
                                  const PlaceholderCtx &ph_ctx);

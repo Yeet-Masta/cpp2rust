@@ -148,7 +148,7 @@ impl RefBool {
         return (*this).value;
     }
 }
-pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
+pub static mut ref_true_8: libcc2rs::LazyStatic<RefBool> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: RefBool = ZeroInitialization::zero_init();
         RefBool::constructor_1(&raw mut __v, true);
@@ -170,7 +170,7 @@ impl RefInt {
     ) -> LvalueRef<RefBool> {
         let this = (this.as_ptr() as *const RefInt);
         let _a0 = (_a0.as_ptr() as *const RefInt);
-        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8)));
+        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut ref_true_8)));
     }
 }
 pub fn main() {
@@ -469,6 +469,24 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for X {
     type Result = i32;
     unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -534,5 +552,5 @@ impl ConvertibleTo<bool> for RefBool {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const ref_true_8);
+    libcc2rs::LazyStatic::get(&raw mut ref_true_8);
 }

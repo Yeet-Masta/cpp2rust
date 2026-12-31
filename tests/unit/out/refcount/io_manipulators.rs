@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -1891,7 +1923,7 @@ pub fn quoted_25(
         escape: escape,
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     static months_13: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"january"),
         Ptr::<i8>::from_string_literal(b"february"),
@@ -1907,7 +1939,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"december"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static days_14: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"sunday"),
         Ptr::<i8>::from_string_literal(b"monday"),
@@ -1918,7 +1950,7 @@ thread_local!(
         Ptr::<i8>::from_string_literal(b"saturday"),
     ])));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static halves_15: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"am"),
         Ptr::<i8>::from_string_literal(b"pm"),
@@ -2804,9 +2836,11 @@ pub struct Node_28 {
     #[byte_size(8)]
     pub next: Ptr<Node_28>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_29: Value<Ptr<Node_28>> = Rc::new(RefCell::new(Ptr::<Node_28>::null()));
 );
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_int__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")

@@ -14,6 +14,7 @@ char **cpp2rust_optarg(void);
 int *cpp2rust_optind(void);
 int *cpp2rust_opterr(void);
 int *cpp2rust_optopt(void);
+char ***cpp2rust_environ(void);
 #ifdef __cplusplus
 }
 #endif

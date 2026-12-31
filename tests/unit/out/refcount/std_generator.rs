@@ -25,7 +25,7 @@ impl std_identity {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_sentinel_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_sentinel_0: Value<std_default_sentinel_t> =
         Rc::new(RefCell::new(<std_default_sentinel_t>::default()));
 );
@@ -223,7 +223,7 @@ pub fn __invoke_4(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> 
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -451,19 +451,19 @@ pub struct std_ranges___access__Size {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___access__Empty {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static begin_6: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static end_7: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static size_8: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static empty_9: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
@@ -519,10 +519,10 @@ pub struct std_ranges_view_interface_std_ranges_filter_view_std_generator_int__v
 #[byte_size(1)]
 pub struct std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____
 {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static enable_view_10: Value<bool> = Rc::new(RefCell::new((false) || (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static enable_view_11: Value<bool> = Rc::new(RefCell::new((false) || (true)));
 );
 #[derive(TypeTraits)]
@@ -537,11 +537,11 @@ pub struct std_ranges___access__CBegin {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___access__CEnd {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static cbegin_12: Value<std_ranges___access__CBegin> =
         Rc::new(RefCell::new(<std_ranges___access__CBegin>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static cend_13: Value<std_ranges___access__CEnd> =
         Rc::new(RefCell::new(<std_ranges___access__CEnd>::default()));
 );
@@ -551,7 +551,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static advance_14: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
@@ -561,7 +561,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___distance_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static distance_15: Value<std_ranges___distance_fn> =
         Rc::new(RefCell::new(<std_ranges___distance_fn>::default()));
 );
@@ -571,7 +571,7 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static prev_16: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
@@ -626,7 +626,7 @@ impl std_ranges___find_if_fn {
         return;
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static find_if_18: Value<std_ranges___find_if_fn> =
         Rc::new(RefCell::new(<std_ranges___find_if_fn>::default()));
 );
@@ -1197,7 +1197,7 @@ impl Default for std_coroutine_handle_std_generator_const_int_ref__int__void__pr
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_noop_coroutine_promise {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_noop_promise_19: Value<std_noop_coroutine_promise> =
         Rc::new(RefCell::new(<std_noop_coroutine_promise>::default()));
 );
@@ -1220,6 +1220,38 @@ impl std_suspend_always {
     }
     pub fn await_resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
     }
 }
 #[derive(TypeTraits)]
@@ -1406,7 +1438,7 @@ impl std_runtime_error {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static __is_span_21: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -1440,7 +1472,7 @@ impl std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ {
         return LvalueRef::bind(overlapped_field_ptr!(this, _M_value));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static empty_22: Value<std_ranges_empty_view_std_tuple___> =
         Rc::new(RefCell::new(<std_ranges_empty_view_std_tuple___>::default()));
 );
@@ -1899,10 +1931,10 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         field!(this, _M_cached_begin).write({ (*_a0.upgrade().deref())._M_cached_begin });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static _S_arity_29: Value<i32> = Rc::new(RefCell::new(2));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static _S_has_simple_extra_args_30: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -1955,7 +1987,7 @@ impl std_ranges_views__Filter {
         return;
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static filter_31: Value<std_ranges_views__Filter> =
         Rc::new(RefCell::new(<std_ranges_views__Filter>::default()));
 );
@@ -2004,22 +2036,22 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(field_ptr!(this, _M_base), RvalueRef::bind(field_ptr!(_a0 , _M_base) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, _M_base)));
  } }); field!(this, _M_count).write({ (*_a0.upgrade().deref()) . _M_count  } ); } }
-thread_local!(
+libcc2rs::shared_static!(
     pub static __is_empty_view_33: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __is_basic_string_view_34: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __is_iota_view_35: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __is_repeat_view_36: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static _S_arity_37: Value<i32> = Rc::new(RefCell::new(2));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static _S_has_simple_extra_args_38: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -2078,23 +2110,23 @@ impl std_ranges_views__Take {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static take_39: Value<std_ranges_views__Take> =
         Rc::new(RefCell::new(<std_ranges_views__Take>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static elements_40: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static elements_41: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static adjacent_42: Value<std_ranges_views__Adjacent_2_> =
         Rc::new(RefCell::new(<std_ranges_views__Adjacent_2_>::default()));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static adjacent_transform_43: Value<std_ranges_views__AdjacentTransform_2_> = Rc::new(
         RefCell::new(<std_ranges_views__AdjacentTransform_2_>::default()),
     );
@@ -4857,7 +4889,7 @@ let _dtor_s = DestroyGuard::new(&s) ;
 { temporary!(__tmp_39: Value<std_generator_std_basic_string_char___promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_7: Ptr< std_generator_std_basic_string_char___promise_type_Copy >  = temporary!(__tmp_39, ( { std_generator_std_basic_string_char___promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , __tmp_39.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , ) } ) ) ;if !(( { std_generator_std_basic_string_char___promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_7 = __awaiter_7.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_std_basic_string_char___promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_7 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_std_basic_string_char___promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_40: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_8: Ptr< std_suspend_always >  = temporary!(__tmp_40 = Rc::new(RefCell::new(( { temporary!(__tmp_41 = Rc::new(RefCell::new({let mut r = ({ ((*s.borrow()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"r" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_41.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_8 = __awaiter_8.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_42: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_8 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_44: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_43 = Rc::new(RefCell::new(( { temporary!(__tmp_44 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"lit" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_44.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
-{let mut __bytes = ((s .decay() ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() { true => 0, false => -1, }} ;
+{let mut __bytes = ((s .decay() ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
 } ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -5928,7 +5960,7 @@ impl Destructible for Guard {
         {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"guard")).to_c_u8_bytes();
             __bytes.push(b'\n');
-            match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                 true => 0,
                 false => -1,
             }
@@ -6118,7 +6150,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -6224,7 +6256,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -6338,7 +6370,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -6385,7 +6417,7 @@ fn main_0() -> i32 {
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+        match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
             true => 0,
             false => -1,
         }
@@ -6433,8 +6465,7 @@ fn main_0() -> i32 {
                         ({ std_exception::what_virtual(LvalueRef::bind((e).clone())) })
                             .to_c_u8_bytes();
                     __bytes.push(b'\n');
-                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len()
-                    {
+                    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                         true => 0,
                         false => -1,
                     }
@@ -6606,6 +6637,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 #[derive(
     Clone,
     Copy,

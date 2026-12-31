@@ -22,7 +22,7 @@ fn main_0() -> i32 {
     assert!((!((fp).is_null())));
     assert!(
         (match (Ptr::<i8>::from_string_literal(b"sentinel"))
-            .with_c_bytes(|__bytes| (fp).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+            .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -91,27 +91,12 @@ fn main_0() -> i32 {
                 }
             } == 0)
         );
-        let mut fd: i32 = {
-            let __mode = match Box::<[VaArg]>::from([]).first() {
-                Some(__m) => {
-                    nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t)
-                }
-                None => nix::sys::stat::Mode::empty(),
-            };
-            match (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")).with_c_bytes(|__path| {
-                nix::fcntl::open(
-                    __path,
-                    nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY)),
-                    __mode,
-                )
-            }) {
-                Ok(__ofd) => FdRegistry::register(__ofd),
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        };
+        let mut fd: i32 = libcc2rs::c_openat(
+            ::libc::AT_FDCWD,
+            (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")),
+            (::libc::O_RDONLY),
+            &Box::<[VaArg]>::from([]),
+        );
         assert!((fd >= 0));
         assert!((FdRegistry::close((fd)) == 0));
         let mut path: Ptr<i8> = match (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"))

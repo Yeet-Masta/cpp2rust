@@ -93,3 +93,5 @@ char *f39(void) { return get_current_dir_name(); }
 
 ssize_t f40(void *a0, size_t a1, unsigned a2) { return getrandom(a0, a1, a2); }
 #endif
+
+char ***f41(void) { return cpp2rust_environ(); }

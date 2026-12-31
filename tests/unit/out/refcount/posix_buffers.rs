@@ -6,6 +6,50 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(56)]
+pub struct msghdr {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub msg_name: AnyPtr,
+    #[offset(8)]
+    pub msg_namelen: libc::socklen_t,
+    #[offset(16)]
+    #[byte_size(8)]
+    pub msg_iov: Ptr<libcc2rs::Iovec>,
+    #[offset(24)]
+    pub msg_iovlen: usize,
+    #[offset(32)]
+    #[byte_size(8)]
+    pub msg_control: AnyPtr,
+    #[offset(40)]
+    pub msg_controllen: usize,
+    #[offset(48)]
+    pub msg_flags: i32,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct cmsghdr {
+    #[offset(0)]
+    pub cmsg_len: usize,
+    #[offset(8)]
+    pub cmsg_level: i32,
+    #[offset(12)]
+    pub cmsg_type: i32,
+    #[offset(16)]
+    #[byte_size(0)]
+    #[array_len(0)]
+    pub __cmsg_data: Box<[u8]>,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(64)]
+pub struct mmsghdr {
+    #[offset(0)]
+    #[byte_size(56)]
+    pub msg_hdr: msghdr,
+    #[offset(56)]
+    pub msg_len: u32,
+}
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct sigval {
@@ -21,6 +65,16 @@ impl sigval {
     pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
         this.reinterpret_cast()
     }
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
 }
 #[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
@@ -298,16 +352,16 @@ pub struct rusage {
     #[byte_size(8)]
     pub anon_13: anon_13,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static files_14: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static directories_15: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static deepest_16: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static sizes_17: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn visit_18(
@@ -352,7 +406,7 @@ pub fn write_file_20(mut path: Ptr<i8>, mut text: Ptr<i8>) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    match (text).with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len()) {
+    match (text).with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len()) {
         true => 0,
         false => -1,
     };
@@ -618,44 +672,18 @@ pub fn files_and_ids_24() {
             (8)
         )
     );
-    let mut from: i32 = {
-        let __mode = match Box::<[VaArg]>::from([]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (path.decay()).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY)),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
-    let mut to: i32 = {
-        let __mode = match Box::<[VaArg]>::from([]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (other.decay()).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDWR | ::libc::O_TRUNC)),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut from: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (path.decay()),
+        (::libc::O_RDONLY),
+        &Box::<[VaArg]>::from([]),
+    );
+    let mut to: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (other.decay()),
+        (::libc::O_RDWR | ::libc::O_TRUNC),
+        &Box::<[VaArg]>::from([]),
+    );
     let at: Value<::libc::off_t> = Rc::new(RefCell::new((7 as ::libc::off_t)));
     printf!(
         b"%zd %d\n",
@@ -719,7 +747,7 @@ pub fn files_and_ids_24() {
         None => Ptr::null(),
     };
     libcc2rs::c_use_file(((f).clone()));
-    let mut c: i32 = (f).with_mut(|__f| __f.getc());
+    let mut c: i32 = (f).getc();
     libcc2rs::c_fputc(('!' as i32), (libcc2rs::c_stdout()));
     libcc2rs::c_fputc((c), libcc2rs::c_stdout());
     libcc2rs::c_use_file(((f).clone()));
@@ -853,7 +881,7 @@ pub fn files_and_ids_24() {
     printf!(b"%d\n", ((users > 0) as i32));
 }
 pub fn processes_25() {
-    let mut child: i32 = libcc2rs::c_vfork();
+    let mut child: i32 = libcc2rs::c_fork();
     if (child == 0) {
         libcc2rs::cpp2rust_quick_exit((3));
     }
@@ -946,7 +974,9 @@ fn main_0() -> i32 {
     ({ processes_25() });
     return 0;
 }
+libcc2rs::foreign_struct!(cmsghdr);
 libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(rusage);
 libcc2rs::foreign_struct!(anon_0);
 libcc2rs::foreign_struct!(anon_1);

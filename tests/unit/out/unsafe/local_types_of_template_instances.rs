@@ -1049,6 +1049,24 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tree_link {
     pub parent: *mut std___cpp2rust_tree_link,
@@ -2684,11 +2702,10 @@ impl Reg {
         let this = (this.as_ptr() as *mut Reg);
         __return.write(
             std::slice::from_raw_parts(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut P1_28)).as_ptr()),
+                ((*libcc2rs::LazyStatic::get(&raw mut P1_28)).as_ptr()),
                 (0..)
                     .take_while(|&i| {
-                        *((*std::cell::LazyCell::force_mut(&mut *&raw mut P1_28)).as_ptr()).add(i)
-                            != 0
+                        *((*libcc2rs::LazyStatic::get(&raw mut P1_28)).as_ptr()).add(i) != 0
                     })
                     .count()
                     + 1,
@@ -2701,11 +2718,10 @@ impl Reg {
         let this = (this.as_ptr() as *mut Reg);
         __return.write(
             std::slice::from_raw_parts(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut P2_29)).as_ptr()),
+                ((*libcc2rs::LazyStatic::get(&raw mut P2_29)).as_ptr()),
                 (0..)
                     .take_while(|&i| {
-                        *((*std::cell::LazyCell::force_mut(&mut *&raw mut P2_29)).as_ptr()).add(i)
-                            != 0
+                        *((*libcc2rs::LazyStatic::get(&raw mut P2_29)).as_ptr()).add(i) != 0
                     })
                     .count()
                     + 1,
@@ -2721,10 +2737,10 @@ pub unsafe fn dbl_26(mut x: i32) -> i32 {
 pub unsafe fn neg_27(mut x: i32) -> i32 {
     return -x;
 }
-pub static mut P1_28: std::cell::LazyCell<[libc::c_char; 3]> =
-    std::cell::LazyCell::new(|| unsafe { std::mem::transmute(*b"p1\0") });
-pub static mut P2_29: std::cell::LazyCell<[libc::c_char; 3]> =
-    std::cell::LazyCell::new(|| unsafe { std::mem::transmute(*b"p2\0") });
+pub static mut P1_28: libcc2rs::LazyStatic<[libc::c_char; 3]> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::mem::transmute(*b"p1\0") });
+pub static mut P2_29: libcc2rs::LazyStatic<[libc::c_char; 3]> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::mem::transmute(*b"p2\0") });
 pub unsafe fn counter_30(__return: *mut std_shared_ptr_std_function_int_____) {
     {
         temporary!(__tmp_18: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
@@ -3133,7 +3149,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_33));
+        let mut node: *mut Node_32 = (*libcc2rs::LazyStatic::get(&raw mut first_33));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -3147,16 +3163,15 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_33)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_33)) = {
         let __p: *mut Node_32 = Box::leak(Box::new(<Node_32>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next)
-                .write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_33)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_33)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_33))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_33))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -3167,8 +3182,8 @@ pub struct Node_32 {
     pub info: std_type_info,
     pub next: *mut Node_32,
 }
-static mut first_33: std::cell::LazyCell<*mut Node_32> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_33: libcc2rs::LazyStatic<*mut Node_32> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____std_vector_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref____std_allocator_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_______false_ { unsafe fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t = (t.as_ptr() as *mut Self ); let u = (u.as_ptr() as *mut Self ); swap((t ).bind_lvalue(), (u ).bind_lvalue()) ;
 } }
 impl Indirection<LvalueRef<Const<Self >>> for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____std_vector_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref____std_allocator_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_______false_ { type IndirectionResult = LvalueRef<(Vec<libc::c_char>, CxxVector<std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__>) >; unsafe fn indirection ( a: LvalueRef<Const<Self >>, ) -> LvalueRef<(Vec<libc::c_char>, CxxVector<std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__>) > { let a = (a.as_ptr() as *const Self ); LvalueRef ::bind ( & mut ( * ((Self :: operator_deref ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, CxxVector<std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__>) ) ) ) } }
@@ -3238,6 +3253,6 @@ impl MoveAssignable for std_shared_ptr_std_function_int_____ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const P1_28);
-    std::cell::LazyCell::force(&*&raw const P2_29);
+    libcc2rs::LazyStatic::get(&raw mut P1_28);
+    libcc2rs::LazyStatic::get(&raw mut P2_29);
 }

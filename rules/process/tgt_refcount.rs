@@ -40,5 +40,18 @@ fn f9(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
 }
 
 fn f10() -> i32 {
-    libcc2rs::c_vfork()
+    libcc2rs::c_fork()
+}
+
+fn f11() -> i32 {
+    libcc2rs::c_fork()
+}
+
+fn f12(a0: i32, a1: u32, a2: Ptr<i32>, a3: i32) -> i32 {
+    let (__fields, __result) =
+        libcc2rs::without_foreign_turn(|| libcc2rs::wait_for_child(a0, a1, a3));
+    for (__i, __field) in __fields.into_iter().enumerate() {
+        a2.offset(__i).write(__field);
+    }
+    __result
 }

@@ -9,6 +9,38 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_delete_M_ {}
@@ -183,7 +215,7 @@ pub fn make_unique_0(__return: Ptr<std_unique_ptr_M__std_default_delete_M__>, ar
     });
     return;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static variant_npos_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
@@ -240,16 +272,16 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         .write(__rhs);
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_4: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_10: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -866,6 +898,8 @@ fn main_0() -> i32 {
     };
     0
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = variant_npos_1.with(|_| ());
     let _ = __copies_4.with(|_| ());

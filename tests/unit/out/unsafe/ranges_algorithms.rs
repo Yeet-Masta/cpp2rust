@@ -146,8 +146,8 @@ impl std_ranges___swap__Swap {
         }
     }
 }
-pub static mut swap_0: std::cell::LazyCell<std_ranges___swap__Swap> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___swap__Swap>::default() });
+pub static mut swap_0: libcc2rs::LazyStatic<std_ranges___swap__Swap> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___swap__Swap>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -400,9 +400,7 @@ impl std_ranges___iswap__IterSwap {
                         &mut (*((Indirection::indirection((e2_).bind_lvalue_const())).as_ptr()
                             as *mut i32));
                     std_ranges___swap__Swap::operator_call_2_int_ref_int_ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_0)),
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut swap_0))),
                         LvalueRef::bind(_t_),
                         LvalueRef::bind(_u_),
                     )
@@ -428,9 +426,7 @@ impl std_ranges___iswap__IterSwap {
                         &mut (*((Indirection::indirection((e2_).bind_lvalue_const())).as_ptr()
                             as *mut i32));
                     std_ranges___swap__Swap::operator_call_2_int_ref_int_ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_0)),
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut swap_0))),
                         LvalueRef::bind(_t_),
                         LvalueRef::bind(_u_),
                     )
@@ -439,8 +435,8 @@ impl std_ranges___iswap__IterSwap {
         }
     }
 }
-pub static mut iter_swap_1: std::cell::LazyCell<std_ranges___iswap__IterSwap> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___iswap__IterSwap>::default() });
+pub static mut iter_swap_1: libcc2rs::LazyStatic<std_ranges___iswap__IterSwap> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___iswap__IterSwap>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -508,10 +504,10 @@ pub unsafe fn back_inserter_2(
         __v
     };
 }
-pub static mut disable_sized_range_3: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut enable_borrowed_range_4: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut disable_sized_range_3: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut enable_borrowed_range_4: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -845,16 +841,16 @@ pub struct std_ranges___access__Empty {
 pub struct std_ranges___access__Data {
     __empty: u8,
 }
-pub static mut begin_5: std::cell::LazyCell<std_ranges___access__Begin> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Begin>::default() });
-pub static mut end_6: std::cell::LazyCell<std_ranges___access__End> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___access__End>::default() });
-pub static mut size_7: std::cell::LazyCell<std_ranges___access__Size> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Size>::default() });
-pub static mut empty_8: std::cell::LazyCell<std_ranges___access__Empty> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Empty>::default() });
-pub static mut data_9: std::cell::LazyCell<std_ranges___access__Data> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Data>::default() });
+pub static mut begin_5: libcc2rs::LazyStatic<std_ranges___access__Begin> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__Begin>::default() });
+pub static mut end_6: libcc2rs::LazyStatic<std_ranges___access__End> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__End>::default() });
+pub static mut size_7: libcc2rs::LazyStatic<std_ranges___access__Size> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__Size>::default() });
+pub static mut empty_8: libcc2rs::LazyStatic<std_ranges___access__Empty> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__Empty>::default() });
+pub static mut data_9: libcc2rs::LazyStatic<std_ranges___access__Data> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__Data>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -899,10 +895,10 @@ pub struct std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_vi
 pub struct std_ranges_view_interface_std_ranges_iota_view_char__char__ {
     __empty: u8,
 }
-pub static mut enable_view_10: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) || (false) });
-pub static mut enable_view_11: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) || (true) });
+pub static mut enable_view_10: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { (false) || (false) });
+pub static mut enable_view_11: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { (false) || (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -952,8 +948,8 @@ impl std_ranges___advance_fn {
         }
     }
 }
-pub static mut advance_12: std::cell::LazyCell<std_ranges___advance_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___advance_fn>::default() });
+pub static mut advance_12: libcc2rs::LazyStatic<std_ranges___advance_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___advance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -982,8 +978,8 @@ impl std_ranges___distance_fn {
         }) as i64);
     }
 }
-pub static mut distance_13: std::cell::LazyCell<std_ranges___distance_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___distance_fn>::default() });
+pub static mut distance_13: libcc2rs::LazyStatic<std_ranges___distance_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___distance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1009,7 +1005,7 @@ impl std_ranges___next_fn {
                     __tmp_0,
                     Constructor::construct((&raw mut __tmp_0), ((bound_).bind_lvalue_const(),))
                 );
-                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( x_ ) , ParameterObject::bind(& mut __tmp_0) , )
+                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( x_ ) , ParameterObject::bind(& mut __tmp_0) , )
             })
         };
         Constructor::construct((__return), ((x_).bind_rvalue(),));
@@ -1031,15 +1027,15 @@ impl std_ranges___next_fn {
                     __tmp_1,
                     Constructor::construct((&raw mut __tmp_1), ((bound_).bind_lvalue_const(),))
                 );
-                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( x_ ) , ParameterObject::bind(& mut __tmp_1) , )
+                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( x_ ) , ParameterObject::bind(& mut __tmp_1) , )
             })
         };
         Constructor::construct((__return), ((x_).bind_rvalue(),));
         return;
     }
 }
-pub static mut next_14: std::cell::LazyCell<std_ranges___next_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___next_fn>::default() });
+pub static mut next_14: libcc2rs::LazyStatic<std_ranges___next_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___next_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1048,8 +1044,8 @@ pub static mut next_14: std::cell::LazyCell<std_ranges___next_fn> =
 pub struct std_ranges___prev_fn {
     __empty: u8,
 }
-pub static mut prev_15: std::cell::LazyCell<std_ranges___prev_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___prev_fn>::default() });
+pub static mut prev_15: libcc2rs::LazyStatic<std_ranges___prev_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___prev_fn>::default() });
 impl std_ranges_dangling {
     pub unsafe fn constructor_2_1(
         this: *mut Self,
@@ -1415,16 +1411,16 @@ pub unsafe fn __invoke_40(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut __is_normal_iterator_41: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_normal_iterator_42: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_reverse_iterator_43: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_reverse_iterator_44: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_move_iterator_45: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __is_normal_iterator_41: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut __is_normal_iterator_42: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut __is_reverse_iterator_43: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut __is_reverse_iterator_44: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut __is_move_iterator_45: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1519,8 +1515,8 @@ impl std_ranges___copy_fn {
         };
     }
 }
-pub static mut copy_47: std::cell::LazyCell<std_ranges___copy_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___copy_fn>::default() });
+pub static mut copy_47: libcc2rs::LazyStatic<std_ranges___copy_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___copy_fn>::default() });
 pub type std_ranges_subrange_kind = bool;
 pub const std_ranges_subrange_kind_unsized: std_ranges_subrange_kind = false;
 pub const std_ranges_subrange_kind_sized: std_ranges_subrange_kind = true;
@@ -1528,7 +1524,7 @@ impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__st
 Constructor::construct((&raw mut (*this)._M_end), ((s_ ).bind_lvalue_const(),)) ;
 std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
 } }
-static mut _S_store_size_48: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
+static mut _S_store_size_48: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe {
     (((true) as std_ranges_subrange_kind) == (std_ranges_subrange_kind_sized)) && (!(true))
 });
 #[repr(C)]
@@ -1667,16 +1663,16 @@ impl std_ranges___find_if_fn {
             temporary!(__tmp_4: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             temporary!(__tmp_5: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_4, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_4 , LvalueRef ::bind ( r_ ) , ) );
-                temporary!(__tmp_5, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_5 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_4, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_4 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_5, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_5 , LvalueRef ::bind ( r_ ) , ) );
                 std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_identity_class__lambda_at_ranges_algorithms_cpp_78_21_ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , __return , ParameterObject::bind(& mut __tmp_4) , ParameterObject::bind(& mut __tmp_5) , pred_ .move_from() , proj_ , )
             })
         };
         return;
     }
 }
-pub static mut find_if_51: std::cell::LazyCell<std_ranges___find_if_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___find_if_fn>::default() });
+pub static mut find_if_51: libcc2rs::LazyStatic<std_ranges___find_if_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___find_if_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1757,9 +1753,7 @@ impl std_ranges___mismatch_fn {
                 temporary!(
                     __tmp_6,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_6,
                         LvalueRef::bind(r1_),
                     )
@@ -1767,9 +1761,7 @@ impl std_ranges___mismatch_fn {
                 temporary!(
                     __tmp_7,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_7,
                         LvalueRef::bind(r1_),
                     )
@@ -1777,9 +1769,7 @@ impl std_ranges___mismatch_fn {
                 temporary!(
                     __tmp_8,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_8,
                         LvalueRef::bind(r2_),
                     )
@@ -1787,9 +1777,7 @@ impl std_ranges___mismatch_fn {
                 temporary!(
                     __tmp_9,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_9,
                         LvalueRef::bind(r2_),
                     )
@@ -1801,8 +1789,8 @@ impl std_ranges___mismatch_fn {
         };
     }
 }
-pub static mut mismatch_52: std::cell::LazyCell<std_ranges___mismatch_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___mismatch_fn>::default() });
+pub static mut mismatch_52: libcc2rs::LazyStatic<std_ranges___mismatch_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___mismatch_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1958,9 +1946,7 @@ impl std_ranges___search_fn {
                 temporary!(
                     __tmp_18,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_18,
                         LvalueRef::bind(r1_),
                     )
@@ -1968,9 +1954,7 @@ impl std_ranges___search_fn {
                 temporary!(
                     __tmp_19,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_19,
                         LvalueRef::bind(r1_),
                     )
@@ -1978,9 +1962,7 @@ impl std_ranges___search_fn {
                 temporary!(
                     __tmp_20,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_20,
                         LvalueRef::bind(r2_),
                     )
@@ -1988,9 +1970,7 @@ impl std_ranges___search_fn {
                 temporary!(
                     __tmp_21,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_21,
                         LvalueRef::bind(r2_),
                     )
@@ -2002,8 +1982,8 @@ impl std_ranges___search_fn {
         };
     }
 }
-pub static mut search_53: std::cell::LazyCell<std_ranges___search_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___search_fn>::default() });
+pub static mut search_53: libcc2rs::LazyStatic<std_ranges___search_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___search_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2089,9 +2069,7 @@ impl std_ranges___adjacent_find_fn {
                 temporary!(
                     __tmp_22,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_22,
                         LvalueRef::bind(r_),
                     )
@@ -2099,9 +2077,7 @@ impl std_ranges___adjacent_find_fn {
                 temporary!(
                     __tmp_23,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_23,
                         LvalueRef::bind(r_),
                     )
@@ -2112,8 +2088,8 @@ impl std_ranges___adjacent_find_fn {
         return;
     }
 }
-pub static mut adjacent_find_54: std::cell::LazyCell<std_ranges___adjacent_find_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___adjacent_find_fn>::default() });
+pub static mut adjacent_find_54: libcc2rs::LazyStatic<std_ranges___adjacent_find_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___adjacent_find_fn>::default() });
 pub unsafe fn __make_comp_proj_55(
     comp_: LvalueRef<std_ranges_less>,
     proj_: LvalueRef<std_identity>,
@@ -2421,12 +2397,12 @@ impl std_ranges___for_each_fn {
         let r_ = (r_.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ );
         return {
             temporary!(__tmp_32: std_ranges_in_fun_result_std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30____Iterator___lambda_at_ranges_algorithms_cpp_81_15__ = ZeroInitialization::zero_init());
-            std_ranges_in_fun_result_std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30____Iterator___lambda_at_ranges_algorithms_cpp_81_15__::to_std_ranges_in_fun_result_std_ranges_dangling___lambda_at_ranges_algorithms_cpp_81_15___2_struct_std_ranges_dangling_class__lambda_at_ranges_algorithms_cpp_81_15_ ( RvalueRef::bind(&mut ( * (temporary!(__tmp_32 = ( { let _first_: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , LvalueRef ::bind ( r_ ) , ) ; let _last_: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , LvalueRef ::bind ( r_ ) , ) ; std_ranges___for_each_fn :: operator_call_1_struct_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30____Iterator_struct_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30____Iterator_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_81_15_ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , _first_ , _last_ , f_ .move_from() , proj_ , ) } ) ) ) ) ) , )
+            std_ranges_in_fun_result_std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30____Iterator___lambda_at_ranges_algorithms_cpp_81_15__::to_std_ranges_in_fun_result_std_ranges_dangling___lambda_at_ranges_algorithms_cpp_81_15___2_struct_std_ranges_dangling_class__lambda_at_ranges_algorithms_cpp_81_15_ ( RvalueRef::bind(&mut ( * (temporary!(__tmp_32 = ( { let _first_: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , LvalueRef ::bind ( r_ ) , ) ; let _last_: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , LvalueRef ::bind ( r_ ) , ) ; std_ranges___for_each_fn :: operator_call_1_struct_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30____Iterator_struct_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30____Iterator_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_81_15_ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , _first_ , _last_ , f_ .move_from() , proj_ , ) } ) ) ) ) ) , )
         };
     }
 }
-pub static mut for_each_58: std::cell::LazyCell<std_ranges___for_each_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___for_each_fn>::default() });
+pub static mut for_each_58: libcc2rs::LazyStatic<std_ranges___for_each_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___for_each_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2504,9 +2480,7 @@ impl std_ranges___replace_fn {
                 temporary!(
                     __tmp_33,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_33,
                         LvalueRef::bind(r_),
                     )
@@ -2514,9 +2488,7 @@ impl std_ranges___replace_fn {
                 temporary!(
                     __tmp_34,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_34,
                         LvalueRef::bind(r_),
                     )
@@ -2527,8 +2499,8 @@ impl std_ranges___replace_fn {
         return;
     }
 }
-pub static mut replace_59: std::cell::LazyCell<std_ranges___replace_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___replace_fn>::default() });
+pub static mut replace_59: libcc2rs::LazyStatic<std_ranges___replace_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___replace_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2596,9 +2568,7 @@ impl std_ranges___replace_if_fn {
                 temporary!(
                     __tmp_35,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_35,
                         LvalueRef::bind(r_),
                     )
@@ -2606,9 +2576,7 @@ impl std_ranges___replace_if_fn {
                 temporary!(
                     __tmp_36,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_36,
                         LvalueRef::bind(r_),
                     )
@@ -2619,8 +2587,8 @@ impl std_ranges___replace_if_fn {
         return;
     }
 }
-pub static mut replace_if_60: std::cell::LazyCell<std_ranges___replace_if_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___replace_if_fn>::default() });
+pub static mut replace_if_60: libcc2rs::LazyStatic<std_ranges___replace_if_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___replace_if_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2668,9 +2636,7 @@ impl std_ranges___generate_fn {
                 temporary!(
                     __tmp_37,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_37,
                         LvalueRef::bind(r_),
                     )
@@ -2678,9 +2644,7 @@ impl std_ranges___generate_fn {
                 temporary!(
                     __tmp_38,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_38,
                         LvalueRef::bind(r_),
                     )
@@ -2691,8 +2655,8 @@ impl std_ranges___generate_fn {
         return;
     }
 }
-pub static mut generate_61: std::cell::LazyCell<std_ranges___generate_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___generate_fn>::default() });
+pub static mut generate_61: libcc2rs::LazyStatic<std_ranges___generate_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___generate_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2723,7 +2687,7 @@ impl std_ranges___reverse_fn {
                     __tmp_40,
                     Constructor::construct((&raw mut __tmp_40), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , i_ , ParameterObject::bind(& mut __tmp_39) , ParameterObject::bind(& mut __tmp_40) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , i_ , ParameterObject::bind(& mut __tmp_39) , ParameterObject::bind(& mut __tmp_40) , )
             })
         });
         object!(tail_, (RandomAccessIterator<i32>), |tail_| {
@@ -2739,7 +2703,7 @@ impl std_ranges___reverse_fn {
                     (first_).bind_lvalue_const(),
                     (&mut tail_).bind_lvalue_const(),
                 ) {
-                    std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iter_swap_1)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( & mut tail_ ) , ) ;
+                    std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut iter_swap_1)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( & mut tail_ ) , ) ;
                     PrefixIncrement::prefix_increment((first_).bind_lvalue()).as_ptr();
                     PrefixDecrement::prefix_decrement((&mut tail_).bind_lvalue()).as_ptr();
                 }
@@ -2750,8 +2714,8 @@ impl std_ranges___reverse_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut reverse_62: std::cell::LazyCell<std_ranges___reverse_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___reverse_fn>::default() });
+pub static mut reverse_62: libcc2rs::LazyStatic<std_ranges___reverse_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___reverse_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2784,7 +2748,7 @@ impl std_ranges___push_heap_fn {
                     __tmp_42,
                     Constructor::construct((&raw mut __tmp_42), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_41) , ParameterObject::bind(& mut __tmp_42) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_41) , ParameterObject::bind(& mut __tmp_42) , )
             })
         });
         {
@@ -2813,8 +2777,8 @@ impl std_ranges___push_heap_fn {
         return;
     }
 }
-pub static mut push_heap_64: std::cell::LazyCell<std_ranges___push_heap_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___push_heap_fn>::default() });
+pub static mut push_heap_64: libcc2rs::LazyStatic<std_ranges___push_heap_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___push_heap_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2847,7 +2811,7 @@ impl std_ranges___pop_heap_fn {
                     __tmp_46,
                     Constructor::construct((&raw mut __tmp_46), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_45) , ParameterObject::bind(& mut __tmp_46) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_45) , ParameterObject::bind(& mut __tmp_46) , )
             })
         });
         {
@@ -2891,9 +2855,7 @@ impl std_ranges___pop_heap_fn {
                 temporary!(
                     __tmp_49,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_49,
                         LvalueRef::bind(r_),
                     )
@@ -2901,9 +2863,7 @@ impl std_ranges___pop_heap_fn {
                 temporary!(
                     __tmp_50,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_50,
                         LvalueRef::bind(r_),
                     )
@@ -2914,8 +2874,8 @@ impl std_ranges___pop_heap_fn {
         return;
     }
 }
-pub static mut pop_heap_66: std::cell::LazyCell<std_ranges___pop_heap_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___pop_heap_fn>::default() });
+pub static mut pop_heap_66: libcc2rs::LazyStatic<std_ranges___pop_heap_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___pop_heap_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2948,7 +2908,7 @@ impl std_ranges___make_heap_fn {
                     __tmp_52,
                     Constructor::construct((&raw mut __tmp_52), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_51) , ParameterObject::bind(& mut __tmp_52) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_51) , ParameterObject::bind(& mut __tmp_52) , )
             })
         });
         {
@@ -2992,9 +2952,7 @@ impl std_ranges___make_heap_fn {
                 temporary!(
                     __tmp_55,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_55,
                         LvalueRef::bind(r_),
                     )
@@ -3002,9 +2960,7 @@ impl std_ranges___make_heap_fn {
                 temporary!(
                     __tmp_56,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_56,
                         LvalueRef::bind(r_),
                     )
@@ -3015,8 +2971,8 @@ impl std_ranges___make_heap_fn {
         return;
     }
 }
-pub static mut make_heap_68: std::cell::LazyCell<std_ranges___make_heap_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___make_heap_fn>::default() });
+pub static mut make_heap_68: libcc2rs::LazyStatic<std_ranges___make_heap_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___make_heap_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3049,7 +3005,7 @@ impl std_ranges___sort_heap_fn {
                     __tmp_58,
                     Constructor::construct((&raw mut __tmp_58), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_57) , ParameterObject::bind(& mut __tmp_58) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_57) , ParameterObject::bind(& mut __tmp_58) , )
             })
         });
         {
@@ -3078,8 +3034,8 @@ impl std_ranges___sort_heap_fn {
         return;
     }
 }
-pub static mut sort_heap_70: std::cell::LazyCell<std_ranges___sort_heap_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___sort_heap_fn>::default() });
+pub static mut sort_heap_70: libcc2rs::LazyStatic<std_ranges___sort_heap_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___sort_heap_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3118,7 +3074,7 @@ impl std_ranges___sort_fn {
                         __tmp_62,
                         Constructor::construct((&raw mut __tmp_62), ((last_).bind_lvalue_const(),))
                     );
-                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_61) , ParameterObject::bind(& mut __tmp_62) , )
+                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_61) , ParameterObject::bind(& mut __tmp_62) , )
                 })
             }
         );
@@ -3176,7 +3132,7 @@ impl std_ranges___sort_fn {
                         __tmp_66,
                         Constructor::construct((&raw mut __tmp_66), ((last_).bind_lvalue_const(),))
                     );
-                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_65) , ParameterObject::bind(& mut __tmp_66) , )
+                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char_____ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_65) , ParameterObject::bind(& mut __tmp_66) , )
                 })
             }
         );
@@ -3218,8 +3174,8 @@ impl std_ranges___sort_fn {
             temporary!(__tmp_69: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             temporary!(__tmp_70: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_69, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_69 , LvalueRef ::bind ( r_ ) , ) );
-                temporary!(__tmp_70, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_70 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_69, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_69 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_70, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_70 , LvalueRef ::bind ( r_ ) , ) );
                 std_ranges___sort_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_ranges_less_class__lambda_at_ranges_algorithms_cpp_71_18_ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , __return , ParameterObject::bind(& mut __tmp_69) , ParameterObject::bind(& mut __tmp_70) , comp_ , proj_ .move_from() , )
             })
         };
@@ -3238,16 +3194,16 @@ impl std_ranges___sort_fn {
             temporary!(__tmp_71: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             temporary!(__tmp_72: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_71, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_71 , LvalueRef ::bind ( r_ ) , ) );
-                temporary!(__tmp_72, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_72 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_71, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_71 , LvalueRef ::bind ( r_ ) , ) );
+                temporary!(__tmp_72, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_72 , LvalueRef ::bind ( r_ ) , ) );
                 std_ranges___sort_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const ( ( * this ) ) ) , __return , ParameterObject::bind(& mut __tmp_71) , ParameterObject::bind(& mut __tmp_72) , comp_ , proj_ , )
             })
         };
         return;
     }
 }
-pub static mut sort_73: std::cell::LazyCell<std_ranges___sort_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___sort_fn>::default() });
+pub static mut sort_73: libcc2rs::LazyStatic<std_ranges___sort_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___sort_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3289,7 +3245,7 @@ impl std_ranges___partial_sort_fn {
                         __tmp_74,
                         Constructor::construct((&raw mut __tmp_74), ((last_).bind_lvalue_const(),))
                     );
-                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , __return , ParameterObject::bind(& mut __tmp_73) , ParameterObject::bind(& mut __tmp_74) , )
+                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , __return , ParameterObject::bind(& mut __tmp_73) , ParameterObject::bind(& mut __tmp_74) , )
                 })
             };
             return;
@@ -3314,7 +3270,7 @@ impl std_ranges___partial_sort_fn {
                             ((middle_).bind_lvalue_const(),)
                         )
                     );
-                    std_ranges___make_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut make_heap_68)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_75) , ParameterObject::bind(& mut __tmp_76) , comp_ , proj_ , )
+                    std_ranges___make_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut make_heap_68)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_75) , ParameterObject::bind(& mut __tmp_76) , comp_ , proj_ , )
                 });
             }
         };
@@ -3372,7 +3328,7 @@ impl std_ranges___partial_sort_fn {
                                         ((middle_).bind_lvalue_const(),)
                                     )
                                 );
-                                std_ranges___pop_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut pop_heap_66)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_77) , ParameterObject::bind(& mut __tmp_78) , comp_ , proj_ , )
+                                std_ranges___pop_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut pop_heap_66)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_77) , ParameterObject::bind(& mut __tmp_78) , comp_ , proj_ , )
                             });
                         }
                     };
@@ -3387,7 +3343,7 @@ impl std_ranges___partial_sort_fn {
                                     (&(1_isize)).bind_lvalue_const()
                                 )
                             );
-                            std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iter_swap_1)) ) , RvalueRef ::bind ( & mut __tmp_79 ) , LvalueRef ::bind ( & mut i_ ) , )
+                            std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut iter_swap_1)) ) , RvalueRef ::bind ( & mut __tmp_79 ) , LvalueRef ::bind ( & mut i_ ) , )
                         })
                     };
                     {
@@ -3411,7 +3367,7 @@ impl std_ranges___partial_sort_fn {
                                         ((middle_).bind_lvalue_const(),)
                                     )
                                 );
-                                std_ranges___push_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut push_heap_64)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_80) , ParameterObject::bind(& mut __tmp_81) , comp_ , proj_ , )
+                                std_ranges___push_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut push_heap_64)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_80) , ParameterObject::bind(& mut __tmp_81) , comp_ , proj_ , )
                             });
                         }
                     };
@@ -3439,7 +3395,7 @@ impl std_ranges___partial_sort_fn {
                             ((middle_).bind_lvalue_const(),)
                         )
                     );
-                    std_ranges___sort_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut sort_heap_70)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_82) , ParameterObject::bind(& mut __tmp_83) , comp_ , proj_ , )
+                    std_ranges___sort_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut sort_heap_70)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_82) , ParameterObject::bind(& mut __tmp_83) , comp_ , proj_ , )
                 });
             }
         };
@@ -3465,9 +3421,7 @@ impl std_ranges___partial_sort_fn {
                 temporary!(
                     __tmp_84,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_84,
                         LvalueRef::bind(r_),
                     )
@@ -3479,9 +3433,7 @@ impl std_ranges___partial_sort_fn {
                 temporary!(
                     __tmp_86,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_86,
                         LvalueRef::bind(r_),
                     )
@@ -3492,8 +3444,8 @@ impl std_ranges___partial_sort_fn {
         return;
     }
 }
-pub static mut partial_sort_74: std::cell::LazyCell<std_ranges___partial_sort_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___partial_sort_fn>::default() });
+pub static mut partial_sort_74: libcc2rs::LazyStatic<std_ranges___partial_sort_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___partial_sort_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3528,7 +3480,7 @@ impl std_ranges___nth_element_fn {
                     __tmp_88,
                     Constructor::construct((&raw mut __tmp_88), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_87) , ParameterObject::bind(& mut __tmp_88) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_87) , ParameterObject::bind(& mut __tmp_88) , )
             })
         });
         {
@@ -3581,9 +3533,7 @@ impl std_ranges___nth_element_fn {
                 temporary!(
                     __tmp_92,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_92,
                         LvalueRef::bind(r_),
                     )
@@ -3595,9 +3545,7 @@ impl std_ranges___nth_element_fn {
                 temporary!(
                     __tmp_94,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_94,
                         LvalueRef::bind(r_),
                     )
@@ -3608,8 +3556,8 @@ impl std_ranges___nth_element_fn {
         return;
     }
 }
-pub static mut nth_element_76: std::cell::LazyCell<std_ranges___nth_element_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___nth_element_fn>::default() });
+pub static mut nth_element_76: libcc2rs::LazyStatic<std_ranges___nth_element_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___nth_element_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3632,13 +3580,13 @@ impl std_ranges___lower_bound_fn {
         let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
         let this = (this.as_ptr() as *const std_ranges___lower_bound_fn);
         let value_ = (value_.as_ptr() as *const i32);
-        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
+        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
         'loop_: while ((len_) > (0_i64)) {
             let mut half_: i64 = ((len_) / (2_i64));
             object!(middle_, (RandomAccessIterator<i32>), |middle_| {
                 Constructor::construct((middle_), ((first_).bind_lvalue_const(),))
             });
-            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
+            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
             if __invoke_18(
                 LvalueRef::bind(&mut comp_),
                 LvalueRef::bind(
@@ -3668,8 +3616,8 @@ impl std_ranges___lower_bound_fn {
         return;
     }
 }
-pub static mut lower_bound_77: std::cell::LazyCell<std_ranges___lower_bound_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___lower_bound_fn>::default() });
+pub static mut lower_bound_77: libcc2rs::LazyStatic<std_ranges___lower_bound_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___lower_bound_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3692,13 +3640,13 @@ impl std_ranges___upper_bound_fn {
         let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
         let this = (this.as_ptr() as *const std_ranges___upper_bound_fn);
         let value_ = (value_.as_ptr() as *const i32);
-        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
+        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
         'loop_: while ((len_) > (0_i64)) {
             let mut half_: i64 = ((len_) / (2_i64));
             object!(middle_, (RandomAccessIterator<i32>), |middle_| {
                 Constructor::construct((middle_), ((first_).bind_lvalue_const(),))
             });
-            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
+            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
             if __invoke_19(
                 LvalueRef::bind(&mut comp_),
                 LvalueRef::bind(value_),
@@ -3745,9 +3693,7 @@ impl std_ranges___upper_bound_fn {
                 temporary!(
                     __tmp_95,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_95,
                         LvalueRef::bind(r_),
                     )
@@ -3755,9 +3701,7 @@ impl std_ranges___upper_bound_fn {
                 temporary!(
                     __tmp_96,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_96,
                         LvalueRef::bind(r_),
                     )
@@ -3768,8 +3712,8 @@ impl std_ranges___upper_bound_fn {
         return;
     }
 }
-pub static mut upper_bound_78: std::cell::LazyCell<std_ranges___upper_bound_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___upper_bound_fn>::default() });
+pub static mut upper_bound_78: libcc2rs::LazyStatic<std_ranges___upper_bound_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___upper_bound_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3784,13 +3728,13 @@ impl std_ranges___equal_range_fn {
         let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
         let this = (this.as_ptr() as *const std_ranges___equal_range_fn);
         let value_ = (value_.as_ptr() as *const i32);
-        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
+        let mut len_ : i64 = std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_13)) ) , LvalueRef ::bind ( first_ ) , LvalueRef ::bind ( last_ ) , ) ;
         'loop_: while ((len_) > (0_i64)) {
             let mut half_: i64 = ((len_) / (2_i64));
             object!(middle_, (RandomAccessIterator<i32>), |middle_| {
                 Constructor::construct((middle_), ((first_).bind_lvalue_const(),))
             });
-            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
+            std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( & mut middle_ ) , half_ , ) ;
             if __invoke_18(
                 LvalueRef::bind(&mut comp_),
                 LvalueRef::bind(
@@ -3846,10 +3790,10 @@ impl std_ranges___equal_range_fn {
                                 ((&mut middle_).bind_lvalue_const(),)
                             )
                         );
-                        std_ranges___lower_bound_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut lower_bound_77)) ) , left_ , ParameterObject::bind(& mut __tmp_97) , ParameterObject::bind(& mut __tmp_98) , LvalueRef ::bind ( value_ ) , comp_ , proj_ , )
+                        std_ranges___lower_bound_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut lower_bound_77)) ) , left_ , ParameterObject::bind(& mut __tmp_97) , ParameterObject::bind(& mut __tmp_98) , LvalueRef ::bind ( value_ ) , comp_ , proj_ , )
                     })
                 });
-                std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut advance_12)) ) , LvalueRef ::bind ( first_ ) , len_ , ) ;
+                std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_12)) ) , LvalueRef ::bind ( first_ ) , len_ , ) ;
                 object!(right_, (RandomAccessIterator<i32>), |right_| {
                     temporary!(__tmp_99: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                     temporary!(__tmp_100: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -3874,7 +3818,7 @@ impl std_ranges___equal_range_fn {
                                 ((first_).bind_lvalue_const(),)
                             )
                         );
-                        std_ranges___upper_bound_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut upper_bound_78)) ) , right_ , ParameterObject::bind(& mut __tmp_99) , ParameterObject::bind(& mut __tmp_100) , LvalueRef ::bind ( value_ ) , comp_ , proj_ , )
+                        std_ranges___upper_bound_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut upper_bound_78)) ) , right_ , ParameterObject::bind(& mut __tmp_99) , ParameterObject::bind(& mut __tmp_100) , LvalueRef ::bind ( value_ ) , comp_ , proj_ , )
                     })
                 });
                 {
@@ -3908,9 +3852,7 @@ impl std_ranges___equal_range_fn {
                 temporary!(
                     __tmp_105,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_105,
                         LvalueRef::bind(r_),
                     )
@@ -3918,9 +3860,7 @@ impl std_ranges___equal_range_fn {
                 temporary!(
                     __tmp_106,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_106,
                         LvalueRef::bind(r_),
                     )
@@ -3930,8 +3870,8 @@ impl std_ranges___equal_range_fn {
         };
     }
 }
-pub static mut equal_range_79: std::cell::LazyCell<std_ranges___equal_range_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___equal_range_fn>::default() });
+pub static mut equal_range_79: libcc2rs::LazyStatic<std_ranges___equal_range_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___equal_range_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3987,8 +3927,8 @@ impl std_ranges___merge_fn {
                 LvalueRef::bind(&raw mut result_),
             );
         }
-        let mut copy1_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_107: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_108: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_107, Constructor::construct((&raw mut __tmp_107), ((first1_ ).bind_rvalue(),)) ); temporary!(__tmp_108, Constructor::construct((&raw mut __tmp_108), ((last1_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_107) , ParameterObject::bind(& mut __tmp_108) , result_ , ) } ) } ;
-        let mut copy2_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_109: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_110: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_109, Constructor::construct((&raw mut __tmp_109), ((first2_ ).bind_rvalue(),)) ); temporary!(__tmp_110, Constructor::construct((&raw mut __tmp_110), ((last2_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_109) , ParameterObject::bind(& mut __tmp_110) , copy1_ . out , ) } ) } ;
+        let mut copy1_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_107: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_108: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_107, Constructor::construct((&raw mut __tmp_107), ((first1_ ).bind_rvalue(),)) ); temporary!(__tmp_108, Constructor::construct((&raw mut __tmp_108), ((last1_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_107) , ParameterObject::bind(& mut __tmp_108) , result_ , ) } ) } ;
+        let mut copy2_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_109: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_110: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_109, Constructor::construct((&raw mut __tmp_109), ((first2_ ).bind_rvalue(),)) ); temporary!(__tmp_110, Constructor::construct((&raw mut __tmp_110), ((last2_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_109) , ParameterObject::bind(& mut __tmp_110) , copy1_ . out , ) } ) } ;
         return {
             let mut __v: std_ranges_in_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             {
@@ -4017,9 +3957,7 @@ impl std_ranges___merge_fn {
                 temporary!(
                     __tmp_111,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_111,
                         LvalueRef::bind(r1_),
                     )
@@ -4027,9 +3965,7 @@ impl std_ranges___merge_fn {
                 temporary!(
                     __tmp_112,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_112,
                         LvalueRef::bind(r1_),
                     )
@@ -4037,9 +3973,7 @@ impl std_ranges___merge_fn {
                 temporary!(
                     __tmp_113,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_113,
                         LvalueRef::bind(r2_),
                     )
@@ -4047,9 +3981,7 @@ impl std_ranges___merge_fn {
                 temporary!(
                     __tmp_114,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_114,
                         LvalueRef::bind(r2_),
                     )
@@ -4061,8 +3993,8 @@ impl std_ranges___merge_fn {
         };
     }
 }
-pub static mut merge_80: std::cell::LazyCell<std_ranges___merge_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___merge_fn>::default() });
+pub static mut merge_80: libcc2rs::LazyStatic<std_ranges___merge_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___merge_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4172,9 +4104,7 @@ impl std_ranges___includes_fn {
                 temporary!(
                     __tmp_115,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_115,
                         LvalueRef::bind(r1_),
                     )
@@ -4182,9 +4112,7 @@ impl std_ranges___includes_fn {
                 temporary!(
                     __tmp_116,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_116,
                         LvalueRef::bind(r1_),
                     )
@@ -4192,9 +4120,7 @@ impl std_ranges___includes_fn {
                 temporary!(
                     __tmp_117,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_117,
                         LvalueRef::bind(r2_),
                     )
@@ -4202,9 +4128,7 @@ impl std_ranges___includes_fn {
                 temporary!(
                     __tmp_118,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_118,
                         LvalueRef::bind(r2_),
                     )
@@ -4216,8 +4140,8 @@ impl std_ranges___includes_fn {
         };
     }
 }
-pub static mut includes_81: std::cell::LazyCell<std_ranges___includes_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___includes_fn>::default() });
+pub static mut includes_81: libcc2rs::LazyStatic<std_ranges___includes_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___includes_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4299,8 +4223,8 @@ impl std_ranges___set_union_fn {
                 LvalueRef::bind(&raw mut result_),
             );
         }
-        let mut copy1_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_119: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_120: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_119, Constructor::construct((&raw mut __tmp_119), ((first1_ ).bind_rvalue(),)) ); temporary!(__tmp_120, Constructor::construct((&raw mut __tmp_120), ((last1_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_119) , ParameterObject::bind(& mut __tmp_120) , result_ , ) } ) } ;
-        let mut copy2_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_121: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_122: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_121, Constructor::construct((&raw mut __tmp_121), ((first2_ ).bind_rvalue(),)) ); temporary!(__tmp_122, Constructor::construct((&raw mut __tmp_122), ((last2_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_121) , ParameterObject::bind(& mut __tmp_122) , copy1_ . out , ) } ) } ;
+        let mut copy1_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_119: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_120: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_119, Constructor::construct((&raw mut __tmp_119), ((first1_ ).bind_rvalue(),)) ); temporary!(__tmp_120, Constructor::construct((&raw mut __tmp_120), ((last1_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_119) , ParameterObject::bind(& mut __tmp_120) , result_ , ) } ) } ;
+        let mut copy2_ : std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____ = { temporary!(__tmp_121: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_122: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_121, Constructor::construct((&raw mut __tmp_121), ((first2_ ).bind_rvalue(),)) ); temporary!(__tmp_122, Constructor::construct((&raw mut __tmp_122), ((last2_ ).bind_rvalue(),)) ); std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_121) , ParameterObject::bind(& mut __tmp_122) , copy1_ . out , ) } ) } ;
         return {
             let mut __v: std_ranges_in_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             {
@@ -4329,9 +4253,7 @@ impl std_ranges___set_union_fn {
                 temporary!(
                     __tmp_123,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_123,
                         LvalueRef::bind(r1_),
                     )
@@ -4339,9 +4261,7 @@ impl std_ranges___set_union_fn {
                 temporary!(
                     __tmp_124,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_124,
                         LvalueRef::bind(r1_),
                     )
@@ -4349,9 +4269,7 @@ impl std_ranges___set_union_fn {
                 temporary!(
                     __tmp_125,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_125,
                         LvalueRef::bind(r2_),
                     )
@@ -4359,9 +4277,7 @@ impl std_ranges___set_union_fn {
                 temporary!(
                     __tmp_126,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_126,
                         LvalueRef::bind(r2_),
                     )
@@ -4373,8 +4289,8 @@ impl std_ranges___set_union_fn {
         };
     }
 }
-pub static mut set_union_82: std::cell::LazyCell<std_ranges___set_union_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___set_union_fn>::default() });
+pub static mut set_union_82: libcc2rs::LazyStatic<std_ranges___set_union_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___set_union_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4466,7 +4382,7 @@ impl std_ranges___set_intersection_fn {
                     __tmp_128,
                     Constructor::construct((&raw mut __tmp_128), ((last1_).bind_rvalue(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , last1i_ , ParameterObject::bind(& mut __tmp_127) , ParameterObject::bind(& mut __tmp_128) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , last1i_ , ParameterObject::bind(& mut __tmp_127) , ParameterObject::bind(& mut __tmp_128) , )
             })
         });
         object!(last2i_, (RandomAccessIterator<i32>), |last2i_| {
@@ -4481,7 +4397,7 @@ impl std_ranges___set_intersection_fn {
                     __tmp_130,
                     Constructor::construct((&raw mut __tmp_130), ((last2_).bind_rvalue(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , last2i_ , ParameterObject::bind(& mut __tmp_129) , ParameterObject::bind(& mut __tmp_130) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , last2i_ , ParameterObject::bind(& mut __tmp_129) , ParameterObject::bind(& mut __tmp_130) , )
             })
         });
         return {
@@ -4512,9 +4428,7 @@ impl std_ranges___set_intersection_fn {
                 temporary!(
                     __tmp_131,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_131,
                         LvalueRef::bind(r1_),
                     )
@@ -4522,9 +4436,7 @@ impl std_ranges___set_intersection_fn {
                 temporary!(
                     __tmp_132,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_132,
                         LvalueRef::bind(r1_),
                     )
@@ -4532,9 +4444,7 @@ impl std_ranges___set_intersection_fn {
                 temporary!(
                     __tmp_133,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_133,
                         LvalueRef::bind(r2_),
                     )
@@ -4542,9 +4452,7 @@ impl std_ranges___set_intersection_fn {
                 temporary!(
                     __tmp_134,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_134,
                         LvalueRef::bind(r2_),
                     )
@@ -4556,8 +4464,8 @@ impl std_ranges___set_intersection_fn {
         };
     }
 }
-pub static mut set_intersection_83: std::cell::LazyCell<std_ranges___set_intersection_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___set_intersection_fn>::default() });
+pub static mut set_intersection_83: libcc2rs::LazyStatic<std_ranges___set_intersection_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___set_intersection_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4649,7 +4557,7 @@ impl std_ranges___set_difference_fn {
                     __tmp_136,
                     Constructor::construct((&raw mut __tmp_136), ((last1_).bind_rvalue(),))
                 );
-                std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_135) , ParameterObject::bind(& mut __tmp_136) , result_ , )
+                std_ranges___copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class_std_back_insert_iterator_class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut copy_47)) ) , ParameterObject::bind(& mut __tmp_135) , ParameterObject::bind(& mut __tmp_136) , result_ , )
             });
         };
     }    pub unsafe fn operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( this: LvalueRef<Const<Self>> , r1_: LvalueRef<CxxVector<i32> >, r2_: LvalueRef<CxxVector<i32> >, mut result_ : std_back_insert_iterator_std_vector_int__std_allocator_int___ , mut comp_ : std_ranges_less , mut proj1_ : std_identity , mut proj2_ : std_identity , ) -> std_ranges_in_out_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_back_insert_iterator_std_vector_int__std_allocator_int____{
@@ -4665,9 +4573,7 @@ impl std_ranges___set_difference_fn {
                 temporary!(
                     __tmp_137,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_137,
                         LvalueRef::bind(r1_),
                     )
@@ -4675,9 +4581,7 @@ impl std_ranges___set_difference_fn {
                 temporary!(
                     __tmp_138,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_138,
                         LvalueRef::bind(r1_),
                     )
@@ -4685,9 +4589,7 @@ impl std_ranges___set_difference_fn {
                 temporary!(
                     __tmp_139,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_139,
                         LvalueRef::bind(r2_),
                     )
@@ -4695,9 +4597,7 @@ impl std_ranges___set_difference_fn {
                 temporary!(
                     __tmp_140,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_140,
                         LvalueRef::bind(r2_),
                     )
@@ -4709,8 +4609,8 @@ impl std_ranges___set_difference_fn {
         };
     }
 }
-pub static mut set_difference_84: std::cell::LazyCell<std_ranges___set_difference_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___set_difference_fn>::default() });
+pub static mut set_difference_84: libcc2rs::LazyStatic<std_ranges___set_difference_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___set_difference_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4764,10 +4664,10 @@ impl std_ranges___clamp_fn {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut clamp_85: std::cell::LazyCell<std_ranges___clamp_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___clamp_fn>::default() });
-static mut __ptr_to_nonvolatile_86: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) && (!(false)) });
+pub static mut clamp_85: libcc2rs::LazyStatic<std_ranges___clamp_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___clamp_fn>::default() });
+static mut __ptr_to_nonvolatile_86: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { (false) && (!(false)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4911,9 +4811,7 @@ impl std_ranges___lexicographical_compare_fn {
                 temporary!(
                     __tmp_141,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_141,
                         LvalueRef::bind(r1_),
                     )
@@ -4921,9 +4819,7 @@ impl std_ranges___lexicographical_compare_fn {
                 temporary!(
                     __tmp_142,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_142,
                         LvalueRef::bind(r1_),
                     )
@@ -4931,9 +4827,7 @@ impl std_ranges___lexicographical_compare_fn {
                 temporary!(
                     __tmp_143,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_143,
                         LvalueRef::bind(r2_),
                     )
@@ -4941,9 +4835,7 @@ impl std_ranges___lexicographical_compare_fn {
                 temporary!(
                     __tmp_144,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_144,
                         LvalueRef::bind(r2_),
                     )
@@ -4955,9 +4847,9 @@ impl std_ranges___lexicographical_compare_fn {
         };
     }
 }
-pub static mut lexicographical_compare_89: std::cell::LazyCell<
+pub static mut lexicographical_compare_89: libcc2rs::LazyStatic<
     std_ranges___lexicographical_compare_fn,
-> = std::cell::LazyCell::new(|| unsafe { <std_ranges___lexicographical_compare_fn>::default() });
+> = libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___lexicographical_compare_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5032,7 +4924,7 @@ impl std_ranges___next_permutation_fn {
                     __tmp_146,
                     Constructor::construct((&raw mut __tmp_146), ((last_).bind_lvalue_const(),))
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_145) , ParameterObject::bind(& mut __tmp_146) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_14)) ) , lasti_ , ParameterObject::bind(& mut __tmp_145) , ParameterObject::bind(& mut __tmp_146) , )
             })
         });
         CopyAssignable::copy_assign((&mut i_).bind_lvalue(), (&mut lasti_).bind_lvalue_const())
@@ -5099,7 +4991,7 @@ impl std_ranges___next_permutation_fn {
                     )
                 }) as bool)
                 {}
-                std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iter_swap_1)) ) , LvalueRef ::bind ( & mut i_ ) , LvalueRef ::bind ( & mut j_ ) , ) ;
+                std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut iter_swap_1)) ) , LvalueRef ::bind ( & mut i_ ) , LvalueRef ::bind ( & mut j_ ) , ) ;
                 {
                     temporary!(__tmp_147: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                     temporary!(__tmp_148: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -5120,7 +5012,7 @@ impl std_ranges___next_permutation_fn {
                                     ((last_).bind_lvalue_const(),)
                                 )
                             );
-                            std_ranges___reverse_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut reverse_62)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_147) , ParameterObject::bind(& mut __tmp_148) , )
+                            std_ranges___reverse_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut reverse_62)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_147) , ParameterObject::bind(& mut __tmp_148) , )
                         });
                     }
                 };
@@ -5160,7 +5052,7 @@ impl std_ranges___next_permutation_fn {
                                     ((last_).bind_lvalue_const(),)
                                 )
                             );
-                            std_ranges___reverse_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut reverse_62)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_149) , ParameterObject::bind(& mut __tmp_150) , )
+                            std_ranges___reverse_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut reverse_62)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_149) , ParameterObject::bind(& mut __tmp_150) , )
                         });
                     }
                 };
@@ -5188,9 +5080,7 @@ impl std_ranges___next_permutation_fn {
                 temporary!(
                     __tmp_151,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_151,
                         LvalueRef::bind(r_),
                     )
@@ -5198,9 +5088,7 @@ impl std_ranges___next_permutation_fn {
                 temporary!(
                     __tmp_152,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6))),
                         &raw mut __tmp_152,
                         LvalueRef::bind(r_),
                     )
@@ -5210,8 +5098,26 @@ impl std_ranges___next_permutation_fn {
         };
     }
 }
-pub static mut next_permutation_90: std::cell::LazyCell<std_ranges___next_permutation_fn> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges___next_permutation_fn>::default() });
+pub static mut next_permutation_90: libcc2rs::LazyStatic<std_ranges___next_permutation_fn> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___next_permutation_fn>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5524,8 +5430,8 @@ impl std_ranges_views__Iota {
         };
     }
 }
-pub static mut iota_93: std::cell::LazyCell<std_ranges_views__Iota> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Iota>::default() });
+pub static mut iota_93: libcc2rs::LazyStatic<std_ranges_views__Iota> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Iota>::default() });
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_algorithms_cpp_80_30__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<Generic> >, ) { let arg_ = (arg_.as_ptr() as *mut FnPtr<Generic> ); (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_algorithms_cpp_80_30___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5634,10 +5540,10 @@ impl std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char_
 pub struct std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ { pub __base : std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ , _M_r : *mut CxxVector<Vec<libc::c_char>> , }
 impl Upcast<std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______> for std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ { unsafe fn upcast(__p: *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ) -> *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ) } }
 impl Downcast<std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____> for std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ) -> *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____  { (derived_ptr!(__p, std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____, __base) as *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ) } }
-impl std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ { pub unsafe fn begin ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<Vec<libc::c_char>> , ) { let this = (this.as_ptr() as *const std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , __return , LvalueRef ::bind ( & mut ( * ( * this ) . _M_r ) ) , ) ;
+impl std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ { pub unsafe fn begin ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<Vec<libc::c_char>> , ) { let this = (this.as_ptr() as *const std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , __return , LvalueRef ::bind ( & mut ( * ( * this ) . _M_r ) ) , ) ;
 return ;
 ;
-} pub unsafe fn end ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<Vec<libc::c_char>> , ) { let this = (this.as_ptr() as *const std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , __return , LvalueRef ::bind ( & mut ( * ( * this ) . _M_r ) ) , ) ;
+} pub unsafe fn end ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<Vec<libc::c_char>> , ) { let this = (this.as_ptr() as *const std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_basic_string_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , __return , LvalueRef ::bind ( & mut ( * ( * this ) . _M_r ) ) , ) ;
 return ;
 ;
 } }
@@ -5655,12 +5561,12 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basi
 } pub unsafe fn _M_has_value ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ); return ( ( ( * this ) . _M_offset ) >= ( 0_i64 ) ) ;
 } pub unsafe fn _M_get ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<Vec<libc::c_char>> , r_: LvalueRef<std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ >, ) { let this = (this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ); let r_ = (r_.as_ptr() as *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } { temporary!(__tmp_155: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());Addition::addition((__return), (temporary!(__tmp_155, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_155 , LvalueRef ::bind ( r_ ) , ) )).bind_lvalue_const(), (&(( ( * this ) . _M_offset as isize ) )).bind_lvalue_const()) } ;
+{ } } { temporary!(__tmp_155: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());Addition::addition((__return), (temporary!(__tmp_155, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_155 , LvalueRef ::bind ( r_ ) , ) )).bind_lvalue_const(), (&(( ( * this ) . _M_offset as isize ) )).bind_lvalue_const()) } ;
 return ;
 ;
 } pub unsafe fn _M_set ( this: LvalueRef<Self> , r_: LvalueRef<std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ >, it_: LvalueRef<Const<RandomAccessIterator<Vec<libc::c_char>> >>, ) { let this = (this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ); let r_ = (r_.as_ptr() as *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ ); let it_ = (it_.as_ptr() as *const RandomAccessIterator<Vec<libc::c_char>> ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } { temporary!(__tmp_157: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());( * this ) . _M_offset = ( ( match ((temporary!(__tmp_157, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_157 , LvalueRef ::bind ( r_ ) , ) ) as *const RandomAccessIterator<Vec<libc::c_char>> ),) { (tmp_156_,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (it_ ).bind_lvalue_const(), (tmp_156_ ).bind_lvalue_const()); __r} } } ) as i64 ) } ;
+{ } } { temporary!(__tmp_157: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());( * this ) . _M_offset = ( ( match ((temporary!(__tmp_157, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_157 , LvalueRef ::bind ( r_ ) , ) ) as *const RandomAccessIterator<Vec<libc::c_char>> ),) { (tmp_156_,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (it_ ).bind_lvalue_const(), (tmp_156_ ).bind_lvalue_const()); __r} } } ) as i64 ) } ;
 } }
 impl MoveAssignable for std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ { unsafe fn move_assign ( this: LvalueRef<Self> , other_: RvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ >, ) -> LvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ > { let this = (this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ); let other_ = (other_.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ ); ( * this ) . _M_offset = ( * other_ ) . _M_offset ;
 ( * other_ ) . _M_offset = ( - 1_i32 as i64 ) ;
@@ -5702,7 +5608,7 @@ impl Downcast<std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_st
 impl std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { unsafe fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ >::default() ); (&raw mut (*this)._M_current).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); } pub unsafe fn constructor_2(this: *mut Self, mut parent_: *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ , current_: ParameterObject<RandomAccessIterator<Vec<libc::c_char>> >, ) { let current_ = (current_.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>> ); (&raw mut (*this).__base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ >::default() ); Constructor::construct((&raw mut (*this)._M_current), ((current_ ).bind_rvalue(),)) ;
 (&raw mut (*this)._M_parent).write(parent_ ); } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *const std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((& ( * this ) . _M_current ).bind_lvalue_const())).as_ptr() as *mut Vec<libc::c_char> ) ) ) ;
-} pub unsafe fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator > { let this = (this.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator ); { temporary!(__tmp_159: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_160: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_158: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut ( * this ) . _M_current ).bind_lvalue(), (temporary!(__tmp_158, ( { temporary!(__tmp_159, Constructor::construct((&raw mut __tmp_159), ((PrefixIncrement::prefix_increment((& mut ( * this ) . _M_current ).bind_lvalue()).as_ptr() ).bind_rvalue(),)) ); temporary!(__tmp_160, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_160 , LvalueRef ::bind ( & mut ( * ( * this ) . _M_parent ) . _M_base ) , ) ); let _pred_: *mut FnPtr<Generic>  = ref_98 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_algorithms_cpp_80_30__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<Generic> ) ) ) , ) ; std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_algorithms_cpp_80_30__ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut find_if_51)) ) , &raw mut __tmp_158 , ParameterObject::bind(& mut __tmp_159) , ParameterObject::bind(& mut __tmp_160) , _pred_ , <std_identity >::default() , ) } ) )).bind_rvalue()).as_ptr() } ;
+} pub unsafe fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator > { let this = (this.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator ); { temporary!(__tmp_159: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_160: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_158: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut ( * this ) . _M_current ).bind_lvalue(), (temporary!(__tmp_158, ( { temporary!(__tmp_159, Constructor::construct((&raw mut __tmp_159), ((PrefixIncrement::prefix_increment((& mut ( * this ) . _M_current ).bind_lvalue()).as_ptr() ).bind_rvalue(),)) ); temporary!(__tmp_160, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_160 , LvalueRef ::bind ( & mut ( * ( * this ) . _M_parent ) . _M_base ) , ) ); let _pred_: *mut FnPtr<Generic>  = ref_98 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_algorithms_cpp_80_30__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<Generic> ) ) ) , ) ; std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_algorithms_cpp_80_30__ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_51)) ) , &raw mut __tmp_158 , ParameterObject::bind(& mut __tmp_159) , ParameterObject::bind(& mut __tmp_160) , _pred_ , <std_identity >::default() , ) } ) )).bind_rvalue()).as_ptr() } ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { type DifferenceType = i64 ; type ValueType = Vec<libc::c_char> ; type Pointer = RandomAccessIterator<Vec<libc::c_char>> ; type Reference = LvalueRef<Vec<libc::c_char> >; type IteratorCategory = BidirectionalIteratorTag ; }
@@ -5720,18 +5626,18 @@ impl std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char
 __v } } ;
 } let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } object!(it_, (RandomAccessIterator<Vec<libc::c_char>> ), |it_| { temporary!(__tmp_162: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_163: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());( { temporary!(__tmp_162, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_162 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); temporary!(__tmp_163, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_163 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); let _pred_: *mut FnPtr<Generic>  = ref_98 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_algorithms_cpp_80_30__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * this ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<Generic> ) ) ) , ) ; std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_algorithms_cpp_80_30__ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut find_if_51)) ) , it_ , ParameterObject::bind(& mut __tmp_162) , ParameterObject::bind(& mut __tmp_163) , _pred_ , <std_identity >::default() , ) } )  }); ;
+{ } } object!(it_, (RandomAccessIterator<Vec<libc::c_char>> ), |it_| { temporary!(__tmp_162: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_163: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());( { temporary!(__tmp_162, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_162 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); temporary!(__tmp_163, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_163 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); let _pred_: *mut FnPtr<Generic>  = ref_98 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_algorithms_cpp_80_30__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * this ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<Generic> ) ) ) , ) ; std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_algorithms_cpp_80_30__ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_51)) ) , it_ , ParameterObject::bind(& mut __tmp_162) , ParameterObject::bind(& mut __tmp_163) , _pred_ , <std_identity >::default() , ) } )  }); ;
 ;
 ( { let _r_: *mut std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____  = & mut ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______::_M_set ( LvalueRef::bind(&raw mut ( * this ) . _M_cached_begin ) , LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & it_ ) , ) } ) ;
 { temporary!(__tmp_164: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = ZeroInitialization::zero_init(); std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_164, Constructor::construct((&raw mut __tmp_164), ((& mut it_ ).bind_rvalue(),)) )) ) ;
 __v } } ;
-} pub unsafe fn end ( this: LvalueRef<Self> , ) -> std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { let this = (this.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ ); { { temporary!(__tmp_165: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = ZeroInitialization::zero_init(); std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_165, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_165 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
+} pub unsafe fn end ( this: LvalueRef<Self> , ) -> std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { let this = (this.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ ); { { temporary!(__tmp_165: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator  = ZeroInitialization::zero_init(); std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_165, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_165 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
 __v } } ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ >, ) { let _a0 = (_a0.as_ptr() as *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this)._M_base).write(( * _a0 ) . _M_base ); (&raw mut (*this)._M_pred).write(( * _a0 ) . _M_pred .clone() ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______::constructor_3(&raw mut (*this)._M_cached_begin, RvalueRef::bind(& mut ( * _a0 ) . _M_cached_begin )) ;
 } }
-pub static mut _S_arity_99: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
-pub static mut _S_has_simple_extra_args_100: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut _S_arity_99: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
+pub static mut _S_has_simple_extra_args_100: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5774,8 +5680,8 @@ __v } , ( * p_ ) .copy_from() ) ;
         return;
     }
 }
-pub static mut filter_101: std::cell::LazyCell<std_ranges_views__Filter> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Filter>::default() });
+pub static mut filter_101: libcc2rs::LazyStatic<std_ranges_views__Filter> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Filter>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5899,14 +5805,14 @@ pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_st
 impl Upcast<std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___> for std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ { unsafe fn upcast(__p: *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ) -> *mut std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___ ) } }
 impl Downcast<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__> for std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___ ) -> *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__  { (derived_ptr!(__p, std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__, __base) as *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ) } }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ { pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____ , mut fun_: FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> usize > , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32___ >::default() ); (&raw mut (*this)._M_base).write(base_ ); std_ranges___detail___box__lambda_at_ranges_algorithms_cpp_84_32__::constructor_3(&raw mut (*this)._M_fun, RvalueRef::bind(& mut fun_ )) ;
-} pub unsafe fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ); { temporary!(__tmp_166: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_166, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5)) ) , &raw mut __tmp_166 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
+} pub unsafe fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ); { temporary!(__tmp_166: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_166, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5)) ) , &raw mut __tmp_166 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
 __v } } ;
-} pub unsafe fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ); { temporary!(__tmp_167: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_167, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_6)) ) , &raw mut __tmp_167 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
+} pub unsafe fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ ); { temporary!(__tmp_167: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_84_32____Iterator_false_::constructor_2(&raw mut __v, this , ParameterObject::bind(temporary!(__tmp_167, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_6)) ) , &raw mut __tmp_167 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
 __v } } ;
 } }
-pub static mut _S_arity_106: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
-pub static mut _S_has_simple_extra_args_107: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut _S_arity_106: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
+pub static mut _S_has_simple_extra_args_107: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5947,12 +5853,12 @@ __v } , ( * f_ ) .copy_from() ) ;
         };
     }
 }
-pub static mut transform_108: std::cell::LazyCell<std_ranges_views__Transform> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Transform>::default() });
-pub static mut elements_109: std::cell::LazyCell<std_ranges_views__Elements_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
-pub static mut elements_110: std::cell::LazyCell<std_ranges_views__Elements_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
+pub static mut transform_108: libcc2rs::LazyStatic<std_ranges_views__Transform> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Transform>::default() });
+pub static mut elements_109: libcc2rs::LazyStatic<std_ranges_views__Elements_0_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
+pub static mut elements_110: libcc2rs::LazyStatic<std_ranges_views__Elements_1_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
 pub unsafe fn test_b_4_111() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
@@ -5976,7 +5882,7 @@ pub unsafe fn test_b_4_111() {
         )
     ));
     object!(o, (CxxVector<i32>), |o| Constructor::construct((o), ()));
-    std_ranges___merge_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut merge_80)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
+    std_ranges___merge_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut merge_80)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
     {
         let mut __begin1: RandomAccessIterator<i32> = (o).begin();
         let mut __end1: RandomAccessIterator<i32> = (o).end();
@@ -5990,9 +5896,9 @@ pub unsafe fn test_b_4_111() {
         }
     }
     CxxVector::clear((&mut o).bind_lvalue());
-    std_ranges___set_union_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut set_union_82)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
-    std_ranges___set_intersection_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut set_intersection_83)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
-    std_ranges___set_difference_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut set_difference_84)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
+    std_ranges___set_union_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut set_union_82)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
+    std_ranges___set_intersection_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut set_intersection_83)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
+    std_ranges___set_difference_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_class_std_back_insert_iterator_class_std_vector_int____struct_std_ranges_less_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut set_difference_84)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , back_inserter_2 ( LvalueRef ::bind ( & mut o ) , ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
     {
         let mut __begin1: RandomAccessIterator<i32> = (o).begin();
         let mut __end1: RandomAccessIterator<i32> = (o).end();
@@ -6020,11 +5926,11 @@ pub unsafe fn test_b_4_111() {
                         )
                     )
                 );
-                std_ranges___includes_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__struct_std_identity_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut includes_81)) ) , LvalueRef ::bind ( & mut a ) , RvalueRef ::bind ( & mut __tmp_168 ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , )
+                std_ranges___includes_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__struct_std_identity_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut includes_81)) ) , LvalueRef ::bind ( & mut a ) , RvalueRef ::bind ( & mut __tmp_168 ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , )
             }) as i32),
         )
     };
-    let mut __decomp_112 : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = { temporary!(__tmp_169: i32 = ZeroInitialization::zero_init());( { temporary!(__tmp_169 = 3 ); std_ranges___equal_range_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut equal_range_79)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_169 ) , <std_ranges_less >::default() , <std_identity >::default() , ) } ) } ;
+    let mut __decomp_112 : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = { temporary!(__tmp_169: i32 = ZeroInitialization::zero_init());( { temporary!(__tmp_169 = 3 ); std_ranges___equal_range_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut equal_range_79)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_169 ) , <std_ranges_less >::default() , <std_identity >::default() , ) } ) } ;
     object!(l, (RandomAccessIterator<i32>), |l| get_49(
         l,
         RvalueRef::bind(&mut __decomp_112),
@@ -6056,7 +5962,7 @@ pub unsafe fn test_b_4_111() {
                     __tmp_171,
                     ({
                         temporary!(__tmp_172 = 3);
-                        std_ranges___upper_bound_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut upper_bound_78)) ) , &raw mut __tmp_171 , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_172 ) , <std_ranges_less >::default() , <std_identity >::default() , )
+                        std_ranges___upper_bound_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut upper_bound_78)) ) , &raw mut __tmp_171 , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_172 ) , <std_ranges_less >::default() , <std_identity >::default() , )
                     })
                 ) as *const RandomAccessIterator<i32>),
                 (temporary!(__tmp_174 = (a).begin()) as *const RandomAccessIterator<i32>),
@@ -6073,13 +5979,13 @@ pub unsafe fn test_b_4_111() {
             }) as i32),
         )
     };
-    let mut s : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = { temporary!(__tmp_175: CxxVector<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_175, Constructor::construct((&raw mut __tmp_175), ((& mut (CxxInitializerList::new(((& mut ([ 3 , 4 , ] )  as *const i32 )), 2) )).bind_parameter_object(),)) ); std_ranges___search_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut search_53)) ) , LvalueRef ::bind ( & mut a ) , RvalueRef ::bind ( & mut __tmp_175 ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) } ) } ;
+    let mut s : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = { temporary!(__tmp_175: CxxVector<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_175, Constructor::construct((&raw mut __tmp_175), ((& mut (CxxInitializerList::new(((& mut ([ 3 , 4 , ] )  as *const i32 )), 2) )).bind_parameter_object(),)) ); std_ranges___search_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut search_53)) ) , LvalueRef ::bind ( & mut a ) , RvalueRef ::bind ( & mut __tmp_175 ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) } ) } ;
     {
         temporary!(__tmp_177: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_179: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( ( ( match ((temporary!(__tmp_177, std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const s ) , &raw mut __tmp_177 , ) ) as *const RandomAccessIterator<i32> ), (temporary!(__tmp_179 = (a ).begin() ) as *const RandomAccessIterator<i32> ),) { (__tmp_176, __tmp_178,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_176 ).bind_lvalue_const(), (__tmp_178 ).bind_lvalue_const()); __r} } } ) ) as i32 ) ) , )
     };
-    let mut m : std_ranges_in_in_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = std_ranges___mismatch_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut mismatch_52)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
+    let mut m : std_ranges_in_in_result___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = std_ranges___mismatch_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut mismatch_52)) ) , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut b ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) ;
     libc::printf(
         c"%d ".as_ptr() as *const libc::c_char,
         (*((Indirection::indirection((&mut m.in1).bind_lvalue_const())).as_ptr() as *mut i32)),
@@ -6092,7 +5998,7 @@ pub unsafe fn test_b_4_111() {
             ({
                 temporary!(__tmp_180 = 2);
                 temporary!(__tmp_181 = 9);
-                std_ranges___replace_fn :: operator_call_2_class_std_vector_int__ref_int_int_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut replace_59)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_180 ) , LvalueRef ::bind ( & mut __tmp_181 ) , <std_identity >::default() , )
+                std_ranges___replace_fn :: operator_call_2_class_std_vector_int__ref_int_int_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut replace_59)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , LvalueRef ::bind ( & mut __tmp_180 ) , LvalueRef ::bind ( & mut __tmp_181 ) , <std_identity >::default() , )
             });
         }
     };
@@ -6102,7 +6008,7 @@ pub unsafe fn test_b_4_111() {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             ({
                 temporary!(__tmp_182 = 8);
-                std_ranges___replace_if_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_44_20_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut replace_if_60)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { unsafe { return ( ( x ) == ( 1 ) ) ;
+                std_ranges___replace_if_fn :: operator_call_2_class_std_vector_int__ref_int_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_44_20_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut replace_if_60)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { unsafe { return ( ( x ) == ( 1 ) ) ;
 } } ) , LvalueRef ::bind ( & mut __tmp_182 ) , <std_identity >::default() , )
             });
         }
@@ -6121,7 +6027,7 @@ pub unsafe fn test_b_4_111() {
     }
     {
         let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-        std_ranges___generate_fn :: operator_call_2_class_std_vector_int__ref_class__lambda_at_ranges_algorithms_cpp_47_18_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut generate_61)) ) , &raw mut __v , LvalueRef ::bind ( & mut b ) , lambda! ( { let n : i32 = 0 ;
+        std_ranges___generate_fn :: operator_call_2_class_std_vector_int__ref_class__lambda_at_ranges_algorithms_cpp_47_18_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut generate_61)) ) , &raw mut __v , LvalueRef ::bind ( & mut b ) , lambda! ( { let n : i32 = 0 ;
 } , | | -> i32 { return n .postfix_inc() ;
 } ) , ) ;
     };
@@ -6137,18 +6043,18 @@ pub unsafe fn test_b_4_111() {
             libc::printf(c"%d ".as_ptr() as *const libc::c_char, (x));
         }
     }
-    libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( std_ranges___lexicographical_compare_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_identity_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut lexicographical_compare_89)) ) , LvalueRef ::bind ( & mut b ) , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) as i32 ) ) , ) ;
+    libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( std_ranges___lexicographical_compare_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_identity_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut lexicographical_compare_89)) ) , LvalueRef ::bind ( & mut b ) , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , <std_identity >::default() , ) as i32 ) ) , ) ;
     {
         temporary!(__tmp_183: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((Indirection::indirection((temporary!(__tmp_183, std_ranges___adjacent_find_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_struct_std_ranges_equal_to ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut adjacent_find_54)) ) , &raw mut __tmp_183 , LvalueRef ::bind ( & mut o ) , <std_ranges_equal_to >::default() , <std_identity >::default() , ) )).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , )
+        libc:: printf ( c"%d " .as_ptr() as *const libc::c_char , ( ( * ((Indirection::indirection((temporary!(__tmp_183, std_ranges___adjacent_find_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_struct_std_ranges_equal_to ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut adjacent_find_54)) ) , &raw mut __tmp_183 , LvalueRef ::bind ( & mut o ) , <std_ranges_equal_to >::default() , <std_identity >::default() , ) )).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , )
     };
     {
         let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-        std_ranges___make_heap_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut make_heap_68)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
+        std_ranges___make_heap_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut make_heap_68)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
     };
     {
         let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-        std_ranges___pop_heap_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut pop_heap_66)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
+        std_ranges___pop_heap_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut pop_heap_66)) ) , &raw mut __v , LvalueRef ::bind ( & mut a ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
     };
     {
         temporary!(__tmp_184: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -6165,7 +6071,7 @@ pub unsafe fn test_b_4_111() {
                         (&(1_isize)).bind_lvalue_const()
                     )
                 );
-                std_ranges___sort_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut sort_heap_70)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_184) , ParameterObject::bind(& mut __tmp_185) , <std_ranges_less >::default() , <std_identity >::default() , )
+                std_ranges___sort_heap_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut sort_heap_70)) ) , &raw mut __v , ParameterObject::bind(& mut __tmp_184) , ParameterObject::bind(& mut __tmp_185) , <std_ranges_less >::default() , <std_identity >::default() , )
             });
         }
     };
@@ -6183,7 +6089,7 @@ pub unsafe fn test_b_4_111() {
                         (&(2_isize)).bind_lvalue_const()
                     )
                 );
-                std_ranges___nth_element_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut nth_element_76)) ) , &raw mut __v , LvalueRef ::bind ( _r_ ) , ParameterObject::bind(& mut __tmp_186) , <std_ranges_less >::default() , <std_identity >::default() , )
+                std_ranges___nth_element_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut nth_element_76)) ) , &raw mut __v , LvalueRef ::bind ( _r_ ) , ParameterObject::bind(& mut __tmp_186) , <std_ranges_less >::default() , <std_identity >::default() , )
             });
         }
     };
@@ -6192,7 +6098,7 @@ pub unsafe fn test_b_4_111() {
         (*(a).element((2_usize))),
     );
     let mut __do_while = true;
-    'loop_: while __do_while || ( std_ranges___next_permutation_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut next_permutation_90)) ) , LvalueRef ::bind ( & mut b ) , <std_ranges_less >::default() , <std_identity >::default() , ) . found ) { __do_while = false ;
+    'loop_: while __do_while || ( std_ranges___next_permutation_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_permutation_90)) ) , LvalueRef ::bind ( & mut b ) , <std_ranges_less >::default() , <std_identity >::default() , ) . found ) { __do_while = false ;
 }
     {
         let mut __begin1: RandomAccessIterator<i32> = (b).begin();
@@ -6220,7 +6126,7 @@ pub unsafe fn test_b_4_111() {
                         (&(2_isize)).bind_lvalue_const()
                     )
                 );
-                std_ranges___partial_sort_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut partial_sort_74)) ) , &raw mut __v , LvalueRef ::bind ( _r_ ) , ParameterObject::bind(& mut __tmp_187) , <std_ranges_less >::default() , <std_identity >::default() , )
+                std_ranges___partial_sort_fn :: operator_call_2_class_std_vector_int__ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut partial_sort_74)) ) , &raw mut __v , LvalueRef ::bind ( _r_ ) , ParameterObject::bind(& mut __tmp_187) , <std_ranges_less >::default() , <std_identity >::default() , )
             });
         }
     };
@@ -6228,7 +6134,7 @@ pub unsafe fn test_b_4_111() {
         temporary!(__tmp_188: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_189: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_190: i32 = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d %d %d\n" .as_ptr() as *const libc::c_char , ( (*(v ).element((0_usize ))) ) , ( (*(v ).element((1_usize ))) ) , ( ( * ((( { temporary!(__tmp_188 = 7 ); temporary!(__tmp_189 = 1 ); temporary!(__tmp_190 = 5 ); std_ranges___clamp_fn :: operator_call_1_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut clamp_85)) ) , LvalueRef ::bind ( & mut __tmp_188 ) , LvalueRef ::bind ( & mut __tmp_189 ) , LvalueRef ::bind ( & mut __tmp_190 ) , <std_ranges_less >::default() , <std_identity >::default() , ) } ) ).as_ptr() as *const i32 ) ) ) , )
+        libc:: printf ( c"%d %d %d\n" .as_ptr() as *const libc::c_char , ( (*(v ).element((0_usize ))) ) , ( (*(v ).element((1_usize ))) ) , ( ( * ((( { temporary!(__tmp_188 = 7 ); temporary!(__tmp_189 = 1 ); temporary!(__tmp_190 = 5 ); std_ranges___clamp_fn :: operator_call_1_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut clamp_85)) ) , LvalueRef ::bind ( & mut __tmp_188 ) , LvalueRef ::bind ( & mut __tmp_189 ) , LvalueRef ::bind ( & mut __tmp_190 ) , <std_ranges_less >::default() , <std_identity >::default() , ) } ) ).as_ptr() as *const i32 ) ) ) , )
     };
 }
 pub unsafe fn test_b_5_113() {
@@ -6279,7 +6185,7 @@ pub unsafe fn test_b_5_113() {
     });
     {
         let mut __v: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init();
-        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_ranges_less_class__lambda_at_ranges_algorithms_cpp_71_18_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut sort_73)) ) , &raw mut __v , LvalueRef ::bind ( & mut w ) , <std_ranges_less >::default() , FnPtr::<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> usize >::new ( | s: LvalueRef<Const<Vec<libc::c_char> >>, | -> usize { unsafe { let s = (s.as_ptr() as *const Vec<libc::c_char> ); return ((( * s ) ).len() - 1) ;
+        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_ranges_less_class__lambda_at_ranges_algorithms_cpp_71_18_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut sort_73)) ) , &raw mut __v , LvalueRef ::bind ( & mut w ) , <std_ranges_less >::default() , FnPtr::<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> usize >::new ( | s: LvalueRef<Const<Vec<libc::c_char> >>, | -> usize { unsafe { let s = (s.as_ptr() as *const Vec<libc::c_char> ); return ((( * s ) ).len() - 1) ;
 } } ) , ) ;
     };
     {
@@ -6297,7 +6203,7 @@ pub unsafe fn test_b_5_113() {
     }
     {
         let mut __v: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init();
-        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut sort_73)) ) , &raw mut __v , LvalueRef ::bind ( & mut w ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
+        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut sort_73)) ) , &raw mut __v , LvalueRef ::bind ( & mut w ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
     };
     {
         let mut __begin1: RandomAccessIterator<Vec<libc::c_char>> = (w).begin();
@@ -6313,7 +6219,7 @@ pub unsafe fn test_b_5_113() {
         }
     }
     object!(f, (RandomAccessIterator<Vec<libc::c_char>>), |f| {
-        std_ranges___find_if_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_78_21_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut find_if_51)) ) , f , LvalueRef ::bind ( & mut w ) , FnPtr::<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> bool >::new ( | x: LvalueRef<Const<Vec<libc::c_char> >>, | -> bool { unsafe { let x = (x.as_ptr() as *const Vec<libc::c_char> ); return basic_string_starts_with_115 ( LvalueRef ::bind ( x ) , c"f" .as_ptr() , ) ;
+        std_ranges___find_if_fn :: operator_call_2_class_std_vector_class_std_basic_string_char____ref_struct_std_identity_class__lambda_at_ranges_algorithms_cpp_78_21_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_51)) ) , f , LvalueRef ::bind ( & mut w ) , FnPtr::<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> bool >::new ( | x: LvalueRef<Const<Vec<libc::c_char> >>, | -> bool { unsafe { let x = (x.as_ptr() as *const Vec<libc::c_char> ); return basic_string_starts_with_115 ( LvalueRef ::bind ( x ) , c"f" .as_ptr() , ) ;
 } } ) , <std_identity >::default() , )
     });
     libc::printf(
@@ -6342,7 +6248,7 @@ pub unsafe fn test_b_5_113() {
                                     }
                                 )
                             );
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_algorithms_cpp_80_30_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut filter_101)) . __base ) , RvalueRef ::bind ( & mut __tmp_194 ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_algorithms_cpp_80_30_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut filter_101)) . __base ) , RvalueRef ::bind ( & mut __tmp_194 ) , )
                         })
                     );
                     operator_bitor_96(
@@ -6352,7 +6258,7 @@ pub unsafe fn test_b_5_113() {
                     )
                 })
             );
-            std_ranges___for_each_fn :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___struct_std_identity_class__lambda_at_ranges_algorithms_cpp_81_15_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut for_each_58)) ) , RvalueRef ::bind ( & mut __tmp_192 ) , FnPtr::<fn(LvalueRef<Vec<libc::c_char> >,)>::new ( | x: LvalueRef<Vec<libc::c_char> >, | { unsafe { let x = (x.as_ptr() as *mut Vec<libc::c_char> ); {let __s = ::std::slice::from_raw_parts((c"!" .as_ptr() ), libc::strlen((c"!" .as_ptr() ))).to_vec(); (( * x ) ).append_chars(&__s);} ;
+            std_ranges___for_each_fn :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_ref_view_class_std_vector_class_std_basic_string_char_______class__lambda_at_ranges_algorithms_cpp_80_30___struct_std_identity_class__lambda_at_ranges_algorithms_cpp_81_15_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut for_each_58)) ) , RvalueRef ::bind ( & mut __tmp_192 ) , FnPtr::<fn(LvalueRef<Vec<libc::c_char> >,)>::new ( | x: LvalueRef<Vec<libc::c_char> >, | { unsafe { let x = (x.as_ptr() as *mut Vec<libc::c_char> ); {let __s = ::std::slice::from_raw_parts((c"!" .as_ptr() ), libc::strlen((c"!" .as_ptr() ))).to_vec(); (( * x ) ).append_chars(&__s);} ;
 } } ) , <std_identity >::default() , )
         })
     };
@@ -6370,7 +6276,7 @@ pub unsafe fn test_b_5_113() {
         }
     }
     let mut len : std_ranges_transform_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_84_32__ = { temporary!(__tmp_196: FnPtr<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> usize > = ZeroInitialization::zero_init());temporary!(__tmp_195: std_ranges_views___adaptor__Partial_std_ranges_views__Transform___lambda_at_ranges_algorithms_cpp_84_32__ = ZeroInitialization::zero_init());( { let _r_: *mut CxxVector<Vec<libc::c_char>>  = & mut w ; temporary!(__tmp_195 = ( { temporary!(__tmp_196 = FnPtr::<fn(LvalueRef<Const<Vec<libc::c_char> >>,) -> usize >::new ( | s: LvalueRef<Const<Vec<libc::c_char> >>, | -> usize { unsafe { let s = (s.as_ptr() as *const Vec<libc::c_char> ); return ((( * s ) ).len() - 1) ;
-} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class__lambda_at_ranges_algorithms_cpp_84_32_ ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut transform_108)) . __base ) , RvalueRef ::bind ( & mut __tmp_196 ) , ) } ) ); operator_bitor_97 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_195 ) , ) } ) } ;
+} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class__lambda_at_ranges_algorithms_cpp_84_32_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut transform_108)) . __base ) , RvalueRef ::bind ( & mut __tmp_196 ) , ) } ) ); operator_bitor_97 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_195 ) , ) } ) } ;
     libc::printf(
         c"%d ".as_ptr() as *const libc::c_char,
         (({
@@ -6386,9 +6292,7 @@ pub unsafe fn test_b_5_113() {
             temporary!(__tmp_197 = ('a' as libc::c_char));
             temporary!(__tmp_198 = ('e' as libc::c_char));
             std_ranges_views__Iota::operator_call_2_char_char(
-                LvalueRef::bind(
-                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iota_93)),
-                ),
+                LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut iota_93))),
                 RvalueRef::bind(&mut __tmp_197),
                 RvalueRef::bind(&mut __tmp_198),
             )
@@ -6421,18 +6325,14 @@ pub unsafe fn test_b_5_113() {
         libc::printf(
             c"%zu %d\n".as_ptr() as *const libc::c_char,
             (std_ranges___access__Size::operator_call_2_class_std_vector_int__ref(
-                LvalueRef::bind(
-                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_7)),
-                ),
+                LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_7))),
                 LvalueRef::bind(&mut v),
             )),
             (*((Indirection::indirection(
                 (temporary!(
                     __tmp_199,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(
-                            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_5))
-                        ),
+                        LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_5))),
                         &raw mut __tmp_199,
                         LvalueRef::bind(&mut v),
                     )
@@ -6980,63 +6880,63 @@ pub struct std_ranges_views__Elements_1_;
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_ranges_views__Elements_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const swap_0);
-    std::cell::LazyCell::force(&*&raw const iter_swap_1);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_3);
-    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_4);
-    std::cell::LazyCell::force(&*&raw const begin_5);
-    std::cell::LazyCell::force(&*&raw const end_6);
-    std::cell::LazyCell::force(&*&raw const size_7);
-    std::cell::LazyCell::force(&*&raw const empty_8);
-    std::cell::LazyCell::force(&*&raw const data_9);
-    std::cell::LazyCell::force(&*&raw const enable_view_10);
-    std::cell::LazyCell::force(&*&raw const enable_view_11);
-    std::cell::LazyCell::force(&*&raw const advance_12);
-    std::cell::LazyCell::force(&*&raw const distance_13);
-    std::cell::LazyCell::force(&*&raw const next_14);
-    std::cell::LazyCell::force(&*&raw const prev_15);
-    std::cell::LazyCell::force(&*&raw const __is_normal_iterator_41);
-    std::cell::LazyCell::force(&*&raw const __is_normal_iterator_42);
-    std::cell::LazyCell::force(&*&raw const __is_reverse_iterator_43);
-    std::cell::LazyCell::force(&*&raw const __is_reverse_iterator_44);
-    std::cell::LazyCell::force(&*&raw const __is_move_iterator_45);
-    std::cell::LazyCell::force(&*&raw const copy_47);
-    std::cell::LazyCell::force(&*&raw const _S_store_size_48);
-    std::cell::LazyCell::force(&*&raw const find_if_51);
-    std::cell::LazyCell::force(&*&raw const mismatch_52);
-    std::cell::LazyCell::force(&*&raw const search_53);
-    std::cell::LazyCell::force(&*&raw const adjacent_find_54);
-    std::cell::LazyCell::force(&*&raw const for_each_58);
-    std::cell::LazyCell::force(&*&raw const replace_59);
-    std::cell::LazyCell::force(&*&raw const replace_if_60);
-    std::cell::LazyCell::force(&*&raw const generate_61);
-    std::cell::LazyCell::force(&*&raw const reverse_62);
-    std::cell::LazyCell::force(&*&raw const push_heap_64);
-    std::cell::LazyCell::force(&*&raw const pop_heap_66);
-    std::cell::LazyCell::force(&*&raw const make_heap_68);
-    std::cell::LazyCell::force(&*&raw const sort_heap_70);
-    std::cell::LazyCell::force(&*&raw const sort_73);
-    std::cell::LazyCell::force(&*&raw const partial_sort_74);
-    std::cell::LazyCell::force(&*&raw const nth_element_76);
-    std::cell::LazyCell::force(&*&raw const lower_bound_77);
-    std::cell::LazyCell::force(&*&raw const upper_bound_78);
-    std::cell::LazyCell::force(&*&raw const equal_range_79);
-    std::cell::LazyCell::force(&*&raw const merge_80);
-    std::cell::LazyCell::force(&*&raw const includes_81);
-    std::cell::LazyCell::force(&*&raw const set_union_82);
-    std::cell::LazyCell::force(&*&raw const set_intersection_83);
-    std::cell::LazyCell::force(&*&raw const set_difference_84);
-    std::cell::LazyCell::force(&*&raw const clamp_85);
-    std::cell::LazyCell::force(&*&raw const __ptr_to_nonvolatile_86);
-    std::cell::LazyCell::force(&*&raw const lexicographical_compare_89);
-    std::cell::LazyCell::force(&*&raw const next_permutation_90);
-    std::cell::LazyCell::force(&*&raw const iota_93);
-    std::cell::LazyCell::force(&*&raw const _S_arity_99);
-    std::cell::LazyCell::force(&*&raw const _S_has_simple_extra_args_100);
-    std::cell::LazyCell::force(&*&raw const filter_101);
-    std::cell::LazyCell::force(&*&raw const _S_arity_106);
-    std::cell::LazyCell::force(&*&raw const _S_has_simple_extra_args_107);
-    std::cell::LazyCell::force(&*&raw const transform_108);
-    std::cell::LazyCell::force(&*&raw const elements_109);
-    std::cell::LazyCell::force(&*&raw const elements_110);
+    libcc2rs::LazyStatic::get(&raw mut swap_0);
+    libcc2rs::LazyStatic::get(&raw mut iter_swap_1);
+    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_3);
+    libcc2rs::LazyStatic::get(&raw mut enable_borrowed_range_4);
+    libcc2rs::LazyStatic::get(&raw mut begin_5);
+    libcc2rs::LazyStatic::get(&raw mut end_6);
+    libcc2rs::LazyStatic::get(&raw mut size_7);
+    libcc2rs::LazyStatic::get(&raw mut empty_8);
+    libcc2rs::LazyStatic::get(&raw mut data_9);
+    libcc2rs::LazyStatic::get(&raw mut enable_view_10);
+    libcc2rs::LazyStatic::get(&raw mut enable_view_11);
+    libcc2rs::LazyStatic::get(&raw mut advance_12);
+    libcc2rs::LazyStatic::get(&raw mut distance_13);
+    libcc2rs::LazyStatic::get(&raw mut next_14);
+    libcc2rs::LazyStatic::get(&raw mut prev_15);
+    libcc2rs::LazyStatic::get(&raw mut __is_normal_iterator_41);
+    libcc2rs::LazyStatic::get(&raw mut __is_normal_iterator_42);
+    libcc2rs::LazyStatic::get(&raw mut __is_reverse_iterator_43);
+    libcc2rs::LazyStatic::get(&raw mut __is_reverse_iterator_44);
+    libcc2rs::LazyStatic::get(&raw mut __is_move_iterator_45);
+    libcc2rs::LazyStatic::get(&raw mut copy_47);
+    libcc2rs::LazyStatic::get(&raw mut _S_store_size_48);
+    libcc2rs::LazyStatic::get(&raw mut find_if_51);
+    libcc2rs::LazyStatic::get(&raw mut mismatch_52);
+    libcc2rs::LazyStatic::get(&raw mut search_53);
+    libcc2rs::LazyStatic::get(&raw mut adjacent_find_54);
+    libcc2rs::LazyStatic::get(&raw mut for_each_58);
+    libcc2rs::LazyStatic::get(&raw mut replace_59);
+    libcc2rs::LazyStatic::get(&raw mut replace_if_60);
+    libcc2rs::LazyStatic::get(&raw mut generate_61);
+    libcc2rs::LazyStatic::get(&raw mut reverse_62);
+    libcc2rs::LazyStatic::get(&raw mut push_heap_64);
+    libcc2rs::LazyStatic::get(&raw mut pop_heap_66);
+    libcc2rs::LazyStatic::get(&raw mut make_heap_68);
+    libcc2rs::LazyStatic::get(&raw mut sort_heap_70);
+    libcc2rs::LazyStatic::get(&raw mut sort_73);
+    libcc2rs::LazyStatic::get(&raw mut partial_sort_74);
+    libcc2rs::LazyStatic::get(&raw mut nth_element_76);
+    libcc2rs::LazyStatic::get(&raw mut lower_bound_77);
+    libcc2rs::LazyStatic::get(&raw mut upper_bound_78);
+    libcc2rs::LazyStatic::get(&raw mut equal_range_79);
+    libcc2rs::LazyStatic::get(&raw mut merge_80);
+    libcc2rs::LazyStatic::get(&raw mut includes_81);
+    libcc2rs::LazyStatic::get(&raw mut set_union_82);
+    libcc2rs::LazyStatic::get(&raw mut set_intersection_83);
+    libcc2rs::LazyStatic::get(&raw mut set_difference_84);
+    libcc2rs::LazyStatic::get(&raw mut clamp_85);
+    libcc2rs::LazyStatic::get(&raw mut __ptr_to_nonvolatile_86);
+    libcc2rs::LazyStatic::get(&raw mut lexicographical_compare_89);
+    libcc2rs::LazyStatic::get(&raw mut next_permutation_90);
+    libcc2rs::LazyStatic::get(&raw mut iota_93);
+    libcc2rs::LazyStatic::get(&raw mut _S_arity_99);
+    libcc2rs::LazyStatic::get(&raw mut _S_has_simple_extra_args_100);
+    libcc2rs::LazyStatic::get(&raw mut filter_101);
+    libcc2rs::LazyStatic::get(&raw mut _S_arity_106);
+    libcc2rs::LazyStatic::get(&raw mut _S_has_simple_extra_args_107);
+    libcc2rs::LazyStatic::get(&raw mut transform_108);
+    libcc2rs::LazyStatic::get(&raw mut elements_109);
+    libcc2rs::LazyStatic::get(&raw mut elements_110);
 }

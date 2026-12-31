@@ -15,6 +15,24 @@ use std::rc::Rc;
 pub struct std_integer_sequence_unsigned_long__0__1_ {
     __empty: u8,
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     const _: () = assert!(true, "__is_standard_integer<_Tp>::value");;
     const _: () = assert!(true, "__is_standard_integer<_Up>::value");;
@@ -23,8 +41,8 @@ pub unsafe fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut dynamic_extent_1: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut dynamic_extent_1: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut sizes_0: i32, mut sizes_1: i32) {
         (&raw mut (*this).dynamic_).write([0; 2]);
@@ -894,8 +912,8 @@ impl Default for std_extents_int_ {
         unsafe { std_extents_int_ { dynamic_: [0; 1] } }
     }
 }
-pub static mut __cpp2rust_static_size_4: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (18446744073709551615 as usize) });
+pub static mut __cpp2rust_static_size_4: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (18446744073709551615 as usize) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2677,6 +2695,6 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const dynamic_extent_1);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_static_size_4);
+    libcc2rs::LazyStatic::get(&raw mut dynamic_extent_1);
+    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_static_size_4);
 }

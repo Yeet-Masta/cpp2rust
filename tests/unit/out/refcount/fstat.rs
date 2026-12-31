@@ -12,40 +12,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fstat_test.tmp");
-    let mut fd: i32 = {
-        let __mode = match Box::<[VaArg]>::from([(420).into()]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (path).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain(
-                    ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
-                ),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        ((path).clone()),
+        ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
+        &Box::<[VaArg]>::from([(420).into()]),
+    );
     assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd((fd), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"hello")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((5_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        } == 5_isize)
+        (libcc2rs::c_write(
+            (fd),
+            ((Ptr::<i8>::from_string_literal(b"hello")).to_any()),
+            (5_usize)
+        ) == 5_isize)
     );
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     assert!(

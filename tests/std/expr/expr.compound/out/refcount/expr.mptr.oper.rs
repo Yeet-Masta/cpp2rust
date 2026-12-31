@@ -40,16 +40,16 @@ pub struct p4_object_expression_sequenced_first_HasValue {
     #[offset(0)]
     pub value: i32,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static sequence_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static object_stamp_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static member_stamp_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static object_4: Value<p4_object_expression_sequenced_first_HasValue> = Rc::new(
         RefCell::new(p4_object_expression_sequenced_first_HasValue { value: 7 }),
     );
@@ -107,10 +107,10 @@ pub fn test_8() {
     assert!(({ (*obj.borrow()).second } == 5));
     assert!(({ (*obj.borrow()).first } == 3));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static copyCount_9: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -203,6 +203,40 @@ fn main_0() -> i32 {
     ({ test_11() });
     return 0;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = sequence_1.with(|_| ());
     let _ = object_stamp_2.with(|_| ());

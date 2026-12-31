@@ -17,6 +17,7 @@
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/ADT/StringMap.h>
 #include <llvm/ADT/StringSet.h>
+#include <llvm/ADT/StringSwitch.h>
 #include <llvm/Support/Error.h>
 #include <llvm/Support/ErrorHandling.h>
 #include <llvm/Support/JSON.h>
@@ -2288,6 +2289,43 @@ private:
   std::vector<clang::CXXRecordDecl *> records_;
 };
 
+// Whether the C standard reserves the names of the functions of the header, so
+// that no other file of the program can define them.
+bool IsStandardHeader(llvm::StringRef header) {
+  return llvm::StringSwitch<bool>(header)
+      .Cases({"complex.h", "ctype.h", "fenv.h", "inttypes.h", "math.h",
+              "setjmp.h", "signal.h", "stdio.h", "stdlib.h", "string.h",
+              "time.h", "wchar.h", "wctype.h"},
+             true)
+      .Default(false);
+}
+
+// The header of a function of the C standard library that isn't a builtin of
+// the compiler, or empty.
+llvm::StringRef GetStandardHeader(llvm::StringRef function) {
+  return llvm::StringSwitch<llvm::StringRef>(function)
+      .Cases({"atexit",   "atof",     "atoi",         "atol",     "atoll",
+              "bsearch",  "div",      "getenv",       "ldiv",     "lldiv",
+              "mblen",    "mbstowcs", "mbtowc",       "qsort",    "quick_exit",
+              "rand",     "srand",    "strtod",       "strtof",   "strtol",
+              "strtold",  "strtoll",  "strtoul",      "strtoull", "system",
+              "wcstombs", "wctomb",   "at_quick_exit"},
+             "stdlib.h")
+      .Cases({"clearerr", "fclose", "feof",    "ferror",  "fflush",  "fgetc",
+              "fgetpos",  "fgets",  "fopen",   "fputc",   "fputs",   "fread",
+              "freopen",  "fseek",  "fsetpos", "ftell",   "getc",    "getchar",
+              "gets",     "perror", "putc",    "putchar", "puts",    "remove",
+              "rename",   "rewind", "setbuf",  "setvbuf", "tmpfile", "tmpnam",
+              "ungetc"},
+             "stdio.h")
+      .Cases({"asctime", "clock", "ctime", "difftime", "gmtime", "localtime",
+              "mktime", "strftime", "time", "timespec_get"},
+             "time.h")
+      .Cases({"strcoll", "strerror"}, "string.h")
+      .Cases({"raise", "signal"}, "signal.h")
+      .Default("");
+}
+
 namespace {
 // Makes the calls of builtins that stand for functions of the C library, like
 // __builtin_strlen, calls of these functions, which have the rules, and
@@ -2327,6 +2365,31 @@ public:
   }
 
   bool shouldVisitTemplateInstantiations() const { return true; }
+
+  // The program may declare a function of the C library itself.
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    auto *function = llvm::dyn_cast<clang::FunctionDecl>(expr->getDecl());
+    if (!function || !function->getIdentifier() || !function->isExternC() ||
+        function->isDefined() ||
+        llvm::any_of(function->redecls(), [&](auto *redecl) {
+          return sema_.SourceMgr.isInSystemHeader(redecl->getLocation());
+        })) {
+      return true;
+    }
+    auto &builtins = sema_.Context.BuiltinInfo;
+    if (auto id = function->getBuiltinID()) {
+      if (builtins.isPredefinedLibFunction(id)) {
+        if (llvm::StringRef header = builtins.getHeaderName(id);
+            IsStandardHeader(header)) {
+          headers_.insert(header.str());
+        }
+      }
+    } else if (auto header = GetStandardHeader(function->getName());
+               !header.empty()) {
+      headers_.insert(header.str());
+    }
+    return true;
+  }
 
   bool VisitCallExpr(clang::CallExpr *expr) {
     auto *callee = expr->getDirectCallee();
@@ -2391,6 +2454,13 @@ private:
     auto *ref = llvm::dyn_cast_or_null<clang::DeclRefExpr>(stmt);
     auto *var = ref ? llvm::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
     if (!var || !var->getIdentifier() || !var->hasExternalStorage() ||
+        var->hasDefinition()) {
+      return nullptr;
+    }
+    // POSIX has the program declare environ itself.
+    bool is_environment = var->isExternC() && var->getName() == "environ" &&
+                          var->getType()->isPointerType();
+    if (!is_environment &&
         !sema_.SourceMgr.isInSystemHeader(var->getLocation())) {
       return nullptr;
     }
@@ -2408,6 +2478,9 @@ private:
       auto place =
           sema_.BuildUnaryOp(nullptr, loc, clang::UO_Deref, call.get());
       return sema_.ActOnParenExpr(loc, loc, place.get()).get();
+    }
+    if (is_environment) {
+      headers_.insert("unistd.h");
     }
     return nullptr;
   }

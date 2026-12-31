@@ -383,7 +383,7 @@ pub fn scanning_5() {
 pub fn files_6() {
     let mut f: Ptr<CFile> = libcc2rs::c_tmpfile();
     match (Ptr::<i8>::from_string_literal(b"first line\nsecond 42 3.5\n\nlast"))
-        .with_c_bytes(|__bytes| (f).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
@@ -409,7 +409,7 @@ pub fn files_6() {
     });
     printf!(b"%d\n", (f).with(|__f| __f.eof) as i32);
     (f).with_mut(|__f| __f.rewind());
-    let mut c: i32 = (f).with_mut(|__f| __f.getc());
+    let mut c: i32 = (f).getc();
     (f).with_mut(|__f| __f.ungetc(('F' as i32)));
     printf!(b"%c %ld ", c, (f).with(|__f| __f.tell()));
     let word: Value<Box<[i8]>> =
@@ -438,10 +438,10 @@ pub fn files_6() {
         (pos.as_pointer()).write((f).with(|__f| __f.tell()));
         0
     };
-    c = (f).with_mut(|__f| __f.getc());
-    c = (f).with_mut(|__f| __f.getc());
-    c = (f).with_mut(|__f| __f.getc());
-    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&[(c) as u8])) {
+    c = (f).getc();
+    c = (f).getc();
+    c = (f).getc();
+    match libcc2rs::c_stdout().write_stream(&[(c) as u8]) {
         1 => (c) as u8 as i32,
         _ => -1,
     };
@@ -452,8 +452,8 @@ pub fn files_6() {
             _ => 0,
         }
     };
-    printf!(b" %d\n", (f).with_mut(|__f| __f.getc()));
-    match (f).with_mut(|__f| __f.write(&[('!' as i32) as u8])) {
+    printf!(b" %d\n", (f).getc());
+    match (f).write_stream(&[('!' as i32) as u8]) {
         1 => ('!' as i32) as u8 as i32,
         _ => -1,
     };
@@ -471,21 +471,20 @@ pub fn files_6() {
             let __max = ((::std::mem::size_of::<[i8; 32]>() as i32) - 1) as usize;
             let mut __dst = (__tmp_3).clone();
             let mut __count: usize = 0;
-            let __failed = (p).with_mut(|__f| {
-                let __prev_err = __f.err;
-                __f.err = false;
-                while __count < __max {
-                    let __c = __f.getc();
-                    if __c < 0 {
-                        break;
-                    }
-                    __dst.write(__c as i8);
-                    __dst += 1;
-                    __count += 1;
-                    if __c as u8 == b'\n' {
-                        break;
-                    }
+            let __prev_err = (p).with_mut(|__f| ::std::mem::take(&mut __f.err));
+            while __count < __max {
+                let __c = (p).getc();
+                if __c < 0 {
+                    break;
                 }
+                __dst.write(__c as i8);
+                __dst += 1;
+                __count += 1;
+                if __c as u8 == b'\n' {
+                    break;
+                }
+            }
+            let __failed = (p).with_mut(|__f| {
                 let __read_err = __f.err;
                 __f.err |= __prev_err;
                 __read_err

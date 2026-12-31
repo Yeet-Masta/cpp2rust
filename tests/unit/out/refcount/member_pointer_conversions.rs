@@ -854,7 +854,7 @@ pub fn get_12(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_placeholder_1_ {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static _1_13: Value<std___cpp2rust_placeholder_1_> =
         Rc::new(RefCell::new(<std___cpp2rust_placeholder_1_>::default()));
 );
@@ -1595,6 +1595,38 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn invoke_20(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Derived>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
@@ -1664,7 +1696,7 @@ pub struct Node_21 {
     #[byte_size(8)]
     pub next: Ptr<Node_21>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     static first_22: Value<Ptr<Node_21>> = Rc::new(RefCell::new(Ptr::<Node_21>::null()));
 );
 impl Constructor<()> for Base {
@@ -1673,6 +1705,8 @@ impl Constructor<()> for Base {
         Base::constructor_1(__return.clone());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_int__Base_ref__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__Base_ref__int__::copy_assign is never defined")

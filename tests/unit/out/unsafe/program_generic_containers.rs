@@ -151,6 +151,24 @@ pub unsafe fn operator_eq_0(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
     __empty: u8,
 }
@@ -1387,12 +1405,12 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracker>>) {
         let o = (o.as_ptr() as *const Tracker);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracker>) {
         let o = (o.as_ptr() as *mut Tracker);
@@ -1403,7 +1421,7 @@ impl Tracker {
                 exchange_16(LvalueRef::bind(&mut (*o).v), RvalueRef::bind(&mut __tmp_4))
             })
         });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
@@ -1418,7 +1436,7 @@ impl Tracker {
 impl Destructible for Tracker {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Tracker);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)).prefix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_dec();
     }
 }
 impl CopyAssignable for Tracker {
@@ -1441,7 +1459,7 @@ impl MoveAssignable for Tracker {
         this
     }
 }
-pub static mut live_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut live_15: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn operator_add_17(
     __return: *mut BigInt,
     a: LvalueRef<Const<BigInt>>,
@@ -1764,8 +1782,7 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe())
-                        .put((*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)));
+                    (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
                 }
             };
             {
@@ -1775,8 +1792,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe())
-                .put((*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)));
+            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -2183,8 +2199,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe())
-                .put((*std::cell::LazyCell::force_mut(&mut *&raw mut live_15)));
+            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -2402,5 +2417,5 @@ impl MoveAssignable for std_tuple_int__const_char_ptr__double__char_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const live_15);
+    libcc2rs::LazyStatic::get(&raw mut live_15);
 }

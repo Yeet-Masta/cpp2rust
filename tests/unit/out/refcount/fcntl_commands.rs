@@ -11,27 +11,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fd: i32 = {
-        let __mode = match Box::<[VaArg]>::from([(384).into()]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (Ptr::<i8>::from_string_literal(b"cpp2rust_fcntl.tmp")).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain(
-                    ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
-                ),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        (Ptr::<i8>::from_string_literal(b"cpp2rust_fcntl.tmp")),
+        ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
+        &Box::<[VaArg]>::from([(384).into()]),
+    );
     if (fd < 0) {
         return 1;
     }
@@ -54,17 +39,11 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%zd\n",
-        match FdRegistry::with_fd((d), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"shared")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((6_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
+        libcc2rs::c_write(
+            (d),
+            ((Ptr::<i8>::from_string_literal(b"shared")).to_any()),
+            (6_usize)
+        )
     );
     printf!(
         b"%ld\n",

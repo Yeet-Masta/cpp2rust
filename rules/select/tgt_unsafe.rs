@@ -27,3 +27,15 @@ unsafe fn f4(a0: i32, a1: *const ::libc::fd_set) -> i32 {
 unsafe fn f5(a0: *mut ::libc::fd_set) {
     libc::FD_ZERO(a0);
 }
+
+unsafe fn f6(
+    a0: i32,
+    a1: *mut ::libc::fd_set,
+    a2: *mut ::libc::fd_set,
+    a3: *mut ::libc::fd_set,
+    a4: *const ::libc::timespec,
+    a5: i32,
+    a6: u64,
+) -> i32 {
+    libcc2rs::unsafe_signal::pselect(a0, [a1, a2, a3], a4, (a5 != 0).then_some(a6))
+}

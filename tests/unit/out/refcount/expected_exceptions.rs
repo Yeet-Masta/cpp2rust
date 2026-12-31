@@ -293,18 +293,18 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static copies__6: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static moves__9: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static copy_assigns__12: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static move_assigns__17: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -730,18 +730,18 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static copies__25: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static moves__27: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static copy_assigns__29: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static move_assigns__32: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
@@ -1170,18 +1170,18 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static copies__38: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static moves__40: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static copy_assigns__42: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static move_assigns__45: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
@@ -1520,7 +1520,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_unexpect_t {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static unexpect_20: Value<std_unexpect_t> =
         Rc::new(RefCell::new(<std_unexpect_t>::default()));
 );
@@ -1984,6 +1984,38 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -2165,7 +2197,7 @@ impl std_runtime_error {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static budget_51: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]
@@ -3964,6 +3996,8 @@ impl Constructor<(RvalueRef<Self>,)> for Obj_2__false_ {
         Obj_2__false_::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = copies__6.with(|_| ());
     let _ = moves__9.with(|_| ());

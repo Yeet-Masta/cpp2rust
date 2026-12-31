@@ -30,3 +30,9 @@ int (*f8)(const char *, const char *, ...) = execlp;
 int (*f9)(const char *, const char *, ...) = execle;
 
 pid_t f10(void) { return vfork(); }
+
+pid_t f11(void) { return fork(); }
+
+int f12(int a0, unsigned a1, int *a2, int a3) {
+  return __cpp2rust_waitid(a0, a1, a2, a3);
+}

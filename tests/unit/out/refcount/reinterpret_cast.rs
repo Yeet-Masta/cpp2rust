@@ -57,7 +57,7 @@ pub fn subscript_ptr_casts_on_arr_ref_4(a: Ptr<i32>, ca: Ptr<i32>) -> u32 {
     elem!(a.reinterpret_cast::<u32>(), 0).write(77_u32);
     return ((u).wrapping_add((s as u32))).wrapping_add((c as u32));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static side_count_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn counted_ref_6(x: LvalueRef<i32>) -> LvalueRef<i32> {
@@ -290,7 +290,7 @@ pub struct WithMatrix {
     #[array_len(2, 2)]
     pub m: Box<[Box<[i32]>]>,
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static matrix_9: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Box::<[_]>::from([1, 2]),
         Box::<[_]>::from([3, 4]),
@@ -454,7 +454,7 @@ pub fn test_parentheses_and_pointers_15() {
     let _ = lit_16.with(|_| ());
     assert!((((elem!(lit_16.with(Ptr::clone), 2).read()) as i32) == (('c' as i8) as i32)));
 }
-thread_local!(
+libcc2rs::shared_static!(
     static lit_16: Ptr<u8> = Ptr::<i8>::from_string_literal(b"abc").reinterpret_cast::<u8>();
 );
 pub fn main() {
@@ -478,6 +478,40 @@ fn main_0() -> i32 {
     ({ test_parentheses_and_pointers_15() });
     return 0;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = side_count_5.with(|_| ());
     let _ = matrix_9.with(|_| ());

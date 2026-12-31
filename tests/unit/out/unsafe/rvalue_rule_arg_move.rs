@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut moves_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -24,12 +24,12 @@ impl Elem {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Elem>>) {
         let o = (o.as_ptr() as *const Elem);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Elem>) {
         let o = (o.as_ptr() as *mut Elem);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut moves_1)).prefix_inc();
     }
 }
 pub fn main() {
@@ -73,18 +73,36 @@ unsafe fn main_0() -> i32 {
             (&mut b).bind_lvalue_const(),
         )
     };
-    let mut ok: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
-        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1))
+    let mut ok: bool = ((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == (1))
+        && ((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (1))
         && (((*(v).element((0_usize))).v) == (1))
         && (((*(v).element((1_usize))).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
+        (*libcc2rs::LazyStatic::get(&raw mut copies_0)),
+        (*libcc2rs::LazyStatic::get(&raw mut moves_1)),
         ((*pa).v),
     );
     return if ok { 0 } else { 1 };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
@@ -101,6 +119,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const copies_0);
-    std::cell::LazyCell::force(&*&raw const moves_1);
+    libcc2rs::LazyStatic::get(&raw mut copies_0);
+    libcc2rs::LazyStatic::get(&raw mut moves_1);
 }

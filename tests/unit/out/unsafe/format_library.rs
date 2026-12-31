@@ -1746,6 +1746,24 @@ pub unsafe fn to_chars_35(
 ) -> std_to_chars_result {
     return __charconv_to_chars_26(first, last, value, format, precision);
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub unsafe fn constructor_5_1(
         this: *mut Self,
@@ -1764,8 +1782,8 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         );
     }
 }
-pub static mut npos_36: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_36: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1896,8 +1914,8 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         );
     }
 }
-pub static mut npos_39: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_39: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2096,8 +2114,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_43: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_43: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 pub unsafe fn operator_cmp_44(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
@@ -5045,20 +5063,20 @@ return ( * visitor ) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_mon
 ( { let _it: std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___  = std_formatter_const_void_ptr__wchar_t_::format_2_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( LvalueRef::bind(&raw const formatter ) , value , LvalueRef ::bind ( context ) , ) ; std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_::advance_to ( LvalueRef::bind(&raw mut ( * context ) ) , _it , ) } ) ;
 } }
 impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { fn default() -> Self { unsafe { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { _M_kind : std___format___kind_none , _M_char : 0_i32 , _M_signed : 0_i128 , _M_unsigned : 0_u128 , _M_real : 0_f64 , _M_text : <std_basic_string_view_wchar_t__std_char_traits_wchar_t__ >::default() , _M_pointer : std::ptr::null() , _M_handle : <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle >::default() , } } } }
-static mut _S_is_string_55: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-static mut _S_is_string_56: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_57: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_58: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_59: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_60: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-static mut _S_is_string_61: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
+static mut _S_is_string_55: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+static mut _S_is_string_56: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_57: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_58: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_59: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_60: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut _S_is_string_61: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -14624,14 +14642,14 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_36);
-    std::cell::LazyCell::force(&*&raw const npos_39);
-    std::cell::LazyCell::force(&*&raw const npos_43);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_55);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_56);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_57);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_58);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_59);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_60);
-    std::cell::LazyCell::force(&*&raw const _S_is_string_61);
+    libcc2rs::LazyStatic::get(&raw mut npos_36);
+    libcc2rs::LazyStatic::get(&raw mut npos_39);
+    libcc2rs::LazyStatic::get(&raw mut npos_43);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_55);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_56);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_57);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_58);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_59);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_60);
+    libcc2rs::LazyStatic::get(&raw mut _S_is_string_61);
 }

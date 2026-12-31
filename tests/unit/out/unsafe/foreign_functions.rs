@@ -63,10 +63,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (ffsl_foreign(8_i64)),
-        ({
-            ::std::thread::sleep(::std::time::Duration::from_micros((1_u32) as u64));
-            0
-        }),
+        (libc::usleep((1_u32))),
     );
     libc::setenv(
         ((c"X_Y".as_ptr().cast_mut()).cast_const()),

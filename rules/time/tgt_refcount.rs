@@ -170,15 +170,7 @@ fn f8(a0: Ptr<Timeval>, a1: AnyPtr) -> i32 {
 }
 
 fn f20(a0: Ptr<Timespec>, a1: Ptr<Timespec>) -> i32 {
-    let __time = a0.with(|__t| (__t.tv_sec, __t.tv_nsec));
-    if __time.0 < 0 || !(0..1_000_000_000).contains(&__time.1) {
-        libcc2rs::cpp2rust_errno().write(libc::EINVAL);
-        -1
-    } else {
-        let __duration = std::time::Duration::new(__time.0 as u64, __time.1 as u32);
-        libcc2rs::without_turn(|| std::thread::sleep(__duration));
-        0
-    }
+    libcc2rs::c_nanosleep(a0, a1)
 }
 
 fn f23(a0: Ptr<Tm>) -> ::libc::time_t {

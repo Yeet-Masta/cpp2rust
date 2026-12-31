@@ -172,3 +172,46 @@ pub mod unsafe_unistd {
         pub fn get_current_dir_name() -> *mut c_char;
     }
 }
+
+pub fn c_usleep(time: u32) -> i32 {
+    crate::without_foreign_turn(|| unsafe { libc::usleep(time) })
+}
+
+#[derive(Default)]
+struct Environment {
+    // The strings that the array is made of.
+    strings: Vec<Vec<u8>>,
+    array: Ptr<Ptr<i8>>,
+    environ: crate::Value<Ptr<Ptr<i8>>>,
+}
+
+crate::thread::runtime_static! {
+    static ENVIRONMENT: std::cell::RefCell<Environment> = std::cell::RefCell::default();
+}
+
+/// The address of environ, which is an array of copies of the variables. There
+/// is a new one if the variables changed, unless the program set environ.
+pub fn c_environ() -> Ptr<Ptr<Ptr<i8>>> {
+    use std::os::unix::ffi::OsStrExt;
+    let variables = std::env::vars_os();
+    let strings = variables.map(|(name, value)| [name.as_bytes(), b"=", value.as_bytes()].concat());
+    let strings: Vec<Vec<u8>> = strings.collect();
+    ENVIRONMENT.with_borrow_mut(|environment| {
+        let is_set = *environment.environ.borrow() != environment.array;
+        if !is_set && (environment.array.is_null() || environment.strings != strings) {
+            let mut array: Vec<_> = strings.iter().map(|s| crate::c_string(s)).collect();
+            array.push(Ptr::null());
+            environment.array = Ptr::alloc_array(array.into_boxed_slice());
+            *environment.environ.borrow_mut() = environment.array.clone();
+            environment.strings = strings;
+        }
+        crate::AsPointer::as_pointer(&environment.environ)
+    })
+}
+
+pub fn environ_unsafe() -> *mut *mut *mut c_char {
+    unsafe extern "C" {
+        static mut environ: *mut *mut c_char;
+    }
+    &raw mut environ
+}

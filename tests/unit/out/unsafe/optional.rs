@@ -20,8 +20,8 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_0: std::cell::LazyCell<std_nullopt_t> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut nullopt_0: libcc2rs::LazyStatic<std_nullopt_t> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -337,6 +337,24 @@ pub unsafe fn operator_eq_3(
 }
 #[repr(C)]
 #[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
 pub struct T {
@@ -385,10 +403,7 @@ pub unsafe fn f_4(__return: *mut std_optional_int_, mut x: i32) {
         };
         return;
     }
-    std_optional_int_::constructor_2(
-        __return,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_0)),
-    );
+    std_optional_int_::constructor_2(__return, (*libcc2rs::LazyStatic::get(&raw mut nullopt_0)));
     return;
 }
 pub unsafe fn g_5(__return: *mut std_optional_std_basic_string_char__, mut b: bool) {
@@ -509,7 +524,7 @@ unsafe fn main_0() -> i32 {
                     );
                     std_optional_int_::constructor_2(
                         &raw mut (*&raw mut __tmp_8)[1],
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_0)),
+                        (*libcc2rs::LazyStatic::get(&raw mut nullopt_0)),
                     );
                     std_optional_int_::constructor_6_1(
                         &raw mut (*&raw mut __tmp_8)[2],
@@ -552,14 +567,14 @@ unsafe fn main_0() -> i32 {
                 let _a: *const std_optional_int_ = &b;
                 operator_eq_2(
                     LvalueRef::bind(_a),
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_0)),
+                    (*libcc2rs::LazyStatic::get(&raw mut nullopt_0)),
                 )
             }) as i32),
         )
     };
     std_optional_int_::operator_assign_12(
         LvalueRef::bind(&raw mut a),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_0)),
+        (*libcc2rs::LazyStatic::get(&raw mut nullopt_0)),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -615,5 +630,5 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const nullopt_0);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_0);
 }

@@ -14,6 +14,12 @@ void CollectThreads(clang::ASTContext &ctx);
 // share the static objects, and construct those in functions once.
 bool UsesThreads();
 
+// Whether the program calls pthread_cancel.
+bool UsesCancellation();
+
+// Whether a thread that calls the function of C may be cancelled there.
+bool IsCancellationPoint(const clang::FunctionDecl *function);
+
 // Whether each thread of the program has its own variable.
 bool IsThreadLocal(const clang::VarDecl *decl);
 } // namespace cpp2rust

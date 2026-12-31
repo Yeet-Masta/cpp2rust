@@ -308,14 +308,14 @@ pub fn c_wctomb(to: Ptr<i8>, c: i32) -> i32 {
 
 pub fn c_fputwc(c: i32, file: Ptr<crate::CFile>) -> u32 {
     match multibyte(vec![c]) {
-        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => c as u32,
+        Some(bytes) if file.write_stream(&bytes) == bytes.len() => c as u32,
         _ => u32::MAX,
     }
 }
 
 pub fn c_fputws(string: Ptr<i32>, file: Ptr<crate::CFile>) -> i32 {
     match multibyte(wide(&string)) {
-        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => 1,
+        Some(bytes) if file.write_stream(&bytes) == bytes.len() => 1,
         _ => -1,
     }
 }
@@ -331,7 +331,7 @@ pub fn c_fwprintf(file: Ptr<crate::CFile>, format: Ptr<i32>, va: &[crate::VaArg]
     };
     let len = text.len() as i32;
     match multibyte(text) {
-        Some(bytes) if file.with_mut(|file| file.write(&bytes)) == bytes.len() => len,
+        Some(bytes) if file.write_stream(&bytes) == bytes.len() => len,
         _ => -1,
     }
 }
@@ -398,7 +398,7 @@ pub fn c_encode_character(c: i32) -> i64 {
 pub fn c_fgetwc(file: Ptr<crate::CFile>) -> u32 {
     let mut bytes = 0;
     for count in 0..4 {
-        let byte = file.with_mut(crate::CFile::getc);
+        let byte = file.getc();
         if byte < 0 {
             return u32::MAX;
         }

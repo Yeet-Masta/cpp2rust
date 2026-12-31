@@ -2484,16 +2484,16 @@ impl std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefI
         return;
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static calls_41: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static made_42: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static copies_43: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static moves_44: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -2568,7 +2568,7 @@ pub fn reference_46(counter: LvalueRef<i32>) -> LvalueRef<i32> {
     (*calls_41.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((counter).clone());
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_map_47: Value<
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
     > = {
@@ -2589,19 +2589,19 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_key_48: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_counter_49: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static seed_50: Value<i32> = Rc::new(RefCell::new({
         (( { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(global_map_47.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( global_key_48.with(|v| v.as_pointer()) ) , ) } ) ).as_pointer() .write( 10 ) ;
         0
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static global_hit_51: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -3068,6 +3068,38 @@ fn main_0() -> i32 {
     );
     return if ok { 0 } else { 1 };
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_pointer();
@@ -3252,6 +3284,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = calls_41.with(|_| ());
     let _ = made_42.with(|_| ());

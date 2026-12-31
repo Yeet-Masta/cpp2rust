@@ -195,7 +195,7 @@ pub fn counted_11() -> i32 {
                                     let mut __bytes =
                                         (Ptr::<i8>::from_string_literal(b"zero")).to_c_u8_bytes();
                                     __bytes.push(b'\n');
-                                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
+                                    match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
                                         true => 0,
@@ -209,7 +209,7 @@ pub fn counted_11() -> i32 {
                                     let mut __bytes =
                                         (Ptr::<i8>::from_string_literal(b"one")).to_c_u8_bytes();
                                     __bytes.push(b'\n');
-                                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
+                                    match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
                                         true => 0,
@@ -223,7 +223,7 @@ pub fn counted_11() -> i32 {
                                     let mut __bytes =
                                         (Ptr::<i8>::from_string_literal(b"more")).to_c_u8_bytes();
                                     __bytes.push(b'\n');
-                                    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
+                                    match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
                                         true => 0,
@@ -506,9 +506,7 @@ pub fn none_20() {
                             let mut __bytes =
                                 (Ptr::<i8>::from_string_literal(b"back")).to_c_u8_bytes();
                             __bytes.push(b'\n');
-                            match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes))
-                                == __bytes.len()
-                            {
+                            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
                                 true => 0,
                                 false => -1,
                             }

@@ -57,3 +57,8 @@ fn f10(a0: i32) -> i32 {
 fn f11(a0: Ptr<i8>, a1: u32) -> i32 {
     libcc2rs::c_memfd_create(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+fn f12(a0: i32, a1: u64, a2: i32) -> i32 {
+    libcc2rs::with_foreign_errno(|| libcc2rs::new_signalfd(a0, a1, a2))
+}

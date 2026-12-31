@@ -6,6 +6,38 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 pub fn __invoke_0(f: RvalueRef<Area>, args: LvalueRef<Circle>) -> f64 {
     let f = f.as_pointer();
     let args = args.as_pointer();
@@ -214,7 +246,7 @@ pub fn __invoke_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static variant_npos_15: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 #[derive(TypeTraits)]
@@ -247,16 +279,16 @@ impl std_variant_Circle__Sq_ {
         .write(__rhs);
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_18: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_21: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_24: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_27: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -422,17 +454,17 @@ impl std_variant_int__std_basic_string_char___double_ {
             .write(Ptr::alloc(0_i32));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_31: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_35: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_39: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((true) && (true)))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_43: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((true) && (true)))));
 );
@@ -1190,16 +1222,16 @@ impl std_variant_std_monostate__int_ {
             .write(Ptr::alloc(<std_monostate>::default()));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static __copies_53: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __moves_55: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __copy_assigns_57: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __move_assigns_59: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -1325,13 +1357,13 @@ impl Destructible for std_variant_std_monostate__int_ {
         ({ std_variant_std_monostate__int_::__destroy_20_0(LvalueRef::bind(this.clone())) });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static variant_size_v_62: Value<usize> = Rc::new(RefCell::new(((3 as u64) as usize)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static variant_size_v_64: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_count_66: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize).wrapping_add(
             (((true as usize) as usize)
@@ -1340,7 +1372,7 @@ thread_local!(
         ),
     ));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __cpp2rust_count_70: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize).wrapping_add(
             (((false as usize) as usize)
@@ -3488,6 +3520,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_variant_Circle__Sq_ {
         std_variant_Circle__Sq_::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_variant_Circle__Sq_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_variant_Circle__Sq_::copy_assign is never defined")

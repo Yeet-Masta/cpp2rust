@@ -268,6 +268,24 @@ impl Destructible for std_exception {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_type_info {
     name_: *const libc::c_char,
@@ -642,8 +660,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_wchar_t_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_19: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { (-1_i32 as usize) });
+pub static mut npos_19: libcc2rs::LazyStatic<usize> =
+    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 pub unsafe fn operator_eq_20(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
@@ -3716,38 +3734,44 @@ pub const std_regex_constants_syntax_option_type___cpp2rust_polynomial:
     std_regex_constants_syntax_option_type = 1024;
 pub const std_regex_constants_syntax_option_type___cpp2rust_multiline:
     std_regex_constants_syntax_option_type = 2048;
-pub static mut icase_39: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_icase });
-pub static mut nosubs_40: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut icase_39: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_syntax_option_type___cpp2rust_icase
+    });
+pub static mut nosubs_40: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_nosubs
     });
-pub static mut collate_41: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut collate_41: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_collate
     });
-pub static mut ECMAScript_42: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut ECMAScript_42: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_ECMAScript
     });
-pub static mut basic_43: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_basic });
-pub static mut extended_44: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut basic_43: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_syntax_option_type___cpp2rust_basic
+    });
+pub static mut extended_44: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_extended
     });
-pub static mut awk_45: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_awk });
-pub static mut grep_46: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_grep });
-pub static mut egrep_47: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_egrep });
-pub static mut __multiline_48: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut awk_45: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_awk });
+pub static mut grep_46: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_syntax_option_type___cpp2rust_grep });
+pub static mut egrep_47: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_syntax_option_type___cpp2rust_egrep
+    });
+pub static mut __multiline_48: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_multiline
     });
-pub static mut __polynomial_49: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut __polynomial_49: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_syntax_option_type___cpp2rust_polynomial
     });
 pub unsafe fn operator_bitand_50(
@@ -3787,34 +3811,36 @@ pub const std_regex_constants_match_flag_type___cpp2rust_no_copy:
     std_regex_constants_match_flag_type = 512;
 pub const std_regex_constants_match_flag_type___cpp2rust_first_only:
     std_regex_constants_match_flag_type = 1024;
-pub static mut match_default_52: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_default });
-pub static mut match_not_bol_53: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_bol });
-pub static mut match_not_eol_54: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_eol });
-pub static mut match_not_bow_55: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_bow });
-pub static mut match_not_eow_56: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_eow });
-pub static mut match_not_null_57: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_null });
-pub static mut match_continuous_58: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut match_default_52: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_default });
+pub static mut match_not_bol_53: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_bol });
+pub static mut match_not_eol_54: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_eol });
+pub static mut match_not_bow_55: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_bow });
+pub static mut match_not_eow_56: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_not_eow });
+pub static mut match_not_null_57: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_match_flag_type___cpp2rust_not_null
+    });
+pub static mut match_continuous_58: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_match_flag_type___cpp2rust_continuous
     });
-pub static mut match_prev_avail_59: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut match_prev_avail_59: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_match_flag_type___cpp2rust_prev_avail
     });
-pub static mut format_default_60: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_default });
-pub static mut format_sed_61: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_sed });
-pub static mut format_no_copy_62: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_no_copy });
-pub static mut format_first_only_63: std::cell::LazyCell<std_regex_constants_match_flag_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut format_default_60: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_default });
+pub static mut format_sed_61: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_sed });
+pub static mut format_no_copy_62: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_match_flag_type___cpp2rust_no_copy });
+pub static mut format_first_only_63: libcc2rs::LazyStatic<std_regex_constants_match_flag_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_match_flag_type___cpp2rust_first_only
     });
 pub unsafe fn operator_bitand_64(
@@ -3902,38 +3928,42 @@ pub const std_regex_constants_error_type___cpp2rust_error_stack: std_regex_const
 pub const std_regex_constants_error_type___cpp2rust_error_null: std_regex_constants_error_type = 13;
 pub const std_regex_constants_error_type___cpp2rust_error_grammar: std_regex_constants_error_type =
     14;
-pub static mut error_collate_69: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_collate });
-pub static mut error_ctype_70: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_ctype });
-pub static mut error_escape_71: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_escape });
-pub static mut error_backref_72: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_backref });
-pub static mut error_brack_73: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_brack });
-pub static mut error_paren_74: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_paren });
-pub static mut error_brace_75: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_brace });
-pub static mut error_badbrace_76: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut error_collate_69: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_error_type___cpp2rust_error_collate
+    });
+pub static mut error_ctype_70: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_ctype });
+pub static mut error_escape_71: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_escape });
+pub static mut error_backref_72: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        std_regex_constants_error_type___cpp2rust_error_backref
+    });
+pub static mut error_brack_73: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_brack });
+pub static mut error_paren_74: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_paren });
+pub static mut error_brace_75: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_brace });
+pub static mut error_badbrace_76: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_error_type___cpp2rust_error_badbrace
     });
-pub static mut error_range_77: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_range });
-pub static mut error_space_78: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_space });
-pub static mut error_badrepeat_79: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut error_range_77: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_range });
+pub static mut error_space_78: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_space });
+pub static mut error_badrepeat_79: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_error_type___cpp2rust_error_badrepeat
     });
-pub static mut error_complexity_80: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut error_complexity_80: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         std_regex_constants_error_type___cpp2rust_error_complexity
     });
-pub static mut error_stack_81: std::cell::LazyCell<std_regex_constants_error_type> =
-    std::cell::LazyCell::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_stack });
+pub static mut error_stack_81: libcc2rs::LazyStatic<std_regex_constants_error_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { std_regex_constants_error_type___cpp2rust_error_stack });
 pub unsafe fn __cpp2rust_regex_message_82(
     mut code: std_regex_constants_error_type,
 ) -> *const libc::c_char {
@@ -4127,22 +4157,28 @@ impl std_regex_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-pub static mut upper_83: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 1_u32 });
-pub static mut lower_84: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 2_u32 });
-pub static mut alpha_85: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 4_u32 });
-pub static mut digit_86: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 8_u32 });
-pub static mut xdigit_87: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 16_u32 });
-pub static mut space_88: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 32_u32 });
-pub static mut print_89: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 64_u32 });
-pub static mut graph_90: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 128_u32 });
-pub static mut cntrl_91: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 256_u32 });
-pub static mut punct_92: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 512_u32 });
-pub static mut alnum_93: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { 1024_u32 });
-pub static mut blank_94: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { 2048_u32 });
-pub static mut underscore_95: std::cell::LazyCell<u32> =
-    std::cell::LazyCell::new(|| unsafe { 4096_u32 });
+pub static mut upper_83: libcc2rs::LazyStatic<u32> = libcc2rs::LazyStatic::new(|| unsafe { 1_u32 });
+pub static mut lower_84: libcc2rs::LazyStatic<u32> = libcc2rs::LazyStatic::new(|| unsafe { 2_u32 });
+pub static mut alpha_85: libcc2rs::LazyStatic<u32> = libcc2rs::LazyStatic::new(|| unsafe { 4_u32 });
+pub static mut digit_86: libcc2rs::LazyStatic<u32> = libcc2rs::LazyStatic::new(|| unsafe { 8_u32 });
+pub static mut xdigit_87: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 16_u32 });
+pub static mut space_88: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 32_u32 });
+pub static mut print_89: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 64_u32 });
+pub static mut graph_90: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 128_u32 });
+pub static mut cntrl_91: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 256_u32 });
+pub static mut punct_92: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 512_u32 });
+pub static mut alnum_93: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 1024_u32 });
+pub static mut blank_94: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 2048_u32 });
+pub static mut underscore_95: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { 4096_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4391,9 +4427,8 @@ impl std_regex_traits_char_ {
             'loop_: while ((i) < (65)) {
                 'for_body: {
                     if {
-                        let mut __tmp_31 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut names_98))[(i) as usize]
-                        };
+                        let mut __tmp_31 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut names_98))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_31),
@@ -4420,10 +4455,8 @@ impl std_regex_traits_char_ {
             'loop_: while ((i) < (6)) {
                 'for_body: {
                     if {
-                        let mut __tmp_32 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut more_names_99))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_32 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut more_names_99))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_32),
@@ -4453,10 +4486,8 @@ impl std_regex_traits_char_ {
             'loop_: while ((i) < (5)) {
                 'for_body: {
                     if {
-                        let mut __tmp_33 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut last_names_100))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_33 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut last_names_100))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_33),
@@ -4513,10 +4544,8 @@ impl std_regex_traits_char_ {
             'loop_: while ((i) < (15)) {
                 'for_body: {
                     if {
-                        let mut __tmp_35 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut names_101))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_35 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut names_101))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_35),
@@ -4525,8 +4554,8 @@ impl std_regex_traits_char_ {
                             .to_vec()
                         }
                     } {
-                        let mask: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut masks_102))
-                            [(i) as usize];
+                        let mask: u32 =
+                            (*libcc2rs::LazyStatic::get(&raw mut masks_102))[(i) as usize];
                         if (nocase) && (((mask) == (2 as u32)) || ((mask) == (1 as u32))) {
                             return (4 as u32);
                         }
@@ -4650,10 +4679,8 @@ impl std_regex_traits_wchar_t_ {
             'loop_: while ((i) < (65)) {
                 'for_body: {
                     if {
-                        let mut __tmp_39 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut names_103))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_39 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut names_103))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_39),
@@ -4677,10 +4704,8 @@ impl std_regex_traits_wchar_t_ {
             'loop_: while ((i) < (6)) {
                 'for_body: {
                     if {
-                        let mut __tmp_41 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut more_names_104))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_41 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut more_names_104))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_41),
@@ -4704,10 +4729,8 @@ impl std_regex_traits_wchar_t_ {
             'loop_: while ((i) < (5)) {
                 'for_body: {
                     if {
-                        let mut __tmp_43 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut last_names_105))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_43 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut last_names_105))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_43),
@@ -4760,10 +4783,8 @@ impl std_regex_traits_wchar_t_ {
             'loop_: while ((i) < (15)) {
                 'for_body: {
                     if {
-                        let mut __tmp_46 = {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut names_106))
-                                [(i) as usize]
-                        };
+                        let mut __tmp_46 =
+                            { (*libcc2rs::LazyStatic::get(&raw mut names_106))[(i) as usize] };
                         (name) == {
                             std::slice::from_raw_parts(
                                 (__tmp_46),
@@ -4772,8 +4793,8 @@ impl std_regex_traits_wchar_t_ {
                             .to_vec()
                         }
                     } {
-                        let mask: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut masks_107))
-                            [(i) as usize];
+                        let mask: u32 =
+                            (*libcc2rs::LazyStatic::get(&raw mut masks_107))[(i) as usize];
                         if (nocase) && (((mask) == (2 as u32)) || ((mask) == (1 as u32))) {
                             return (4 as u32);
                         }
@@ -7128,9 +7149,9 @@ impl std___cpp2rust_regex_scanner_char_ {
                     std_regex_error::constructor_1(
                         __p,
                         if ((c as i32) == ((':' as libc::c_char) as i32)) {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut error_ctype_70))
+                            (*libcc2rs::LazyStatic::get(&raw mut error_ctype_70))
                         } else {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut error_collate_69))
+                            (*libcc2rs::LazyStatic::get(&raw mut error_collate_69))
                         },
                     );
                     __p
@@ -7961,7 +7982,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         );
         'loop_: while ( ! ( std___cpp2rust_regex_scanner_wchar_t_::at_end ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && ( ( ( ( * ((( { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) } ) ).as_ptr() as *mut i32 ) ) ) != ( c ) ) ) { ( { let _c: i32  = ( * ((( { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) } ) ).as_ptr() as *mut i32 ) ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * this ) . value ) , _c , ) } ) ;
 }
-        if ( ( ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * this ) . text_ ) , ) ) . wrapping_sub ( ( * this ) . position_ ) ) < ( 2_usize ) ) ) || ( ( ( ( * ((( { let _pos: usize  = ( ( * this ) . position_ ) . wrapping_add ( 1_usize ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) } ) ).as_ptr() as *mut i32 ) ) ) != ( ( ( ']' as libc::c_char ) as i32 ) ) ) ) { ::libcc2rs::throw_unsafe({ let __p: *mut std_regex_error  = Box::leak(Box::new(<std_regex_error >::zero_init())); std_regex_error::constructor_1(__p, if ( ( c ) == ( ( ( ':' as libc::c_char ) as i32 ) ) ) { (*std::cell::LazyCell::force_mut(&mut *&raw mut error_ctype_70)) } else { (*std::cell::LazyCell::force_mut(&mut *&raw mut error_collate_69)) } ) ;
+        if ( ( ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * this ) . text_ ) , ) ) . wrapping_sub ( ( * this ) . position_ ) ) < ( 2_usize ) ) ) || ( ( ( ( * ((( { let _pos: usize  = ( ( * this ) . position_ ) . wrapping_add ( 1_usize ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) } ) ).as_ptr() as *mut i32 ) ) ) != ( ( ( ']' as libc::c_char ) as i32 ) ) ) ) { ::libcc2rs::throw_unsafe({ let __p: *mut std_regex_error  = Box::leak(Box::new(<std_regex_error >::zero_init())); std_regex_error::constructor_1(__p, if ( ( c ) == ( ( ( ':' as libc::c_char ) as i32 ) ) ) { (*libcc2rs::LazyStatic::get(&raw mut error_ctype_70)) } else { (*libcc2rs::LazyStatic::get(&raw mut error_collate_69)) } ) ;
 __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_error", |__p| Box::new((base_ptr!(__p, __base) as *mut std_runtime_error ))), ("St9exception", |__p| Box::new((base_ptr!(__p, __base.__base) as *mut std_exception ))), ]) ;
 }
         (*this).position_ = ((*this).position_).wrapping_add(2_usize);
@@ -11426,8 +11447,8 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         );
     }
 }
-pub static mut icase_110: std::cell::LazyCell<std_regex_constants_syntax_option_type> =
-    std::cell::LazyCell::new(|| unsafe { (1 as std_regex_constants_syntax_option_type) });
+pub static mut icase_110: libcc2rs::LazyStatic<std_regex_constants_syntax_option_type> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as std_regex_constants_syntax_option_type) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17062,8 +17083,8 @@ pub unsafe fn regex_replace_183(
     __return.write(std::mem::replace((&mut result), vec![0]));
     return;
 }
-static mut names_98: std::cell::LazyCell<[*const libc::c_char; 65]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut names_98: libcc2rs::LazyStatic<[*const libc::c_char; 65]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"NUL".as_ptr(),
             c"SOH".as_ptr(),
@@ -17132,8 +17153,8 @@ static mut names_98: std::cell::LazyCell<[*const libc::c_char; 65]> =
             c"commercial-at".as_ptr(),
         ]
     });
-static mut more_names_99: std::cell::LazyCell<[*const libc::c_char; 6]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut more_names_99: libcc2rs::LazyStatic<[*const libc::c_char; 6]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"left-square-bracket".as_ptr(),
             c"backslash".as_ptr(),
@@ -17143,8 +17164,8 @@ static mut more_names_99: std::cell::LazyCell<[*const libc::c_char; 6]> =
             c"grave-accent".as_ptr(),
         ]
     });
-static mut last_names_100: std::cell::LazyCell<[*const libc::c_char; 5]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut last_names_100: libcc2rs::LazyStatic<[*const libc::c_char; 5]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"left-curly-bracket".as_ptr(),
             c"vertical-line".as_ptr(),
@@ -17153,8 +17174,8 @@ static mut last_names_100: std::cell::LazyCell<[*const libc::c_char; 5]> =
             c"DEL".as_ptr(),
         ]
     });
-static mut names_101: std::cell::LazyCell<[*const libc::c_char; 15]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut names_101: libcc2rs::LazyStatic<[*const libc::c_char; 15]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"d".as_ptr(),
             c"w".as_ptr(),
@@ -17173,7 +17194,7 @@ static mut names_101: std::cell::LazyCell<[*const libc::c_char; 15]> =
             c"xdigit".as_ptr(),
         ]
     });
-static mut masks_102: std::cell::LazyCell<[u32; 15]> = std::cell::LazyCell::new(|| unsafe {
+static mut masks_102: libcc2rs::LazyStatic<[u32; 15]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
@@ -17192,8 +17213,8 @@ static mut masks_102: std::cell::LazyCell<[u32; 15]> = std::cell::LazyCell::new(
         (16 as u32),
     ]
 });
-static mut names_103: std::cell::LazyCell<[*const libc::c_char; 65]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut names_103: libcc2rs::LazyStatic<[*const libc::c_char; 65]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"NUL".as_ptr(),
             c"SOH".as_ptr(),
@@ -17262,8 +17283,8 @@ static mut names_103: std::cell::LazyCell<[*const libc::c_char; 65]> =
             c"commercial-at".as_ptr(),
         ]
     });
-static mut more_names_104: std::cell::LazyCell<[*const libc::c_char; 6]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut more_names_104: libcc2rs::LazyStatic<[*const libc::c_char; 6]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"left-square-bracket".as_ptr(),
             c"backslash".as_ptr(),
@@ -17273,8 +17294,8 @@ static mut more_names_104: std::cell::LazyCell<[*const libc::c_char; 6]> =
             c"grave-accent".as_ptr(),
         ]
     });
-static mut last_names_105: std::cell::LazyCell<[*const libc::c_char; 5]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut last_names_105: libcc2rs::LazyStatic<[*const libc::c_char; 5]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"left-curly-bracket".as_ptr(),
             c"vertical-line".as_ptr(),
@@ -17283,8 +17304,8 @@ static mut last_names_105: std::cell::LazyCell<[*const libc::c_char; 5]> =
             c"DEL".as_ptr(),
         ]
     });
-static mut names_106: std::cell::LazyCell<[*const libc::c_char; 15]> =
-    std::cell::LazyCell::new(|| unsafe {
+static mut names_106: libcc2rs::LazyStatic<[*const libc::c_char; 15]> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         [
             c"d".as_ptr(),
             c"w".as_ptr(),
@@ -17303,7 +17324,7 @@ static mut names_106: std::cell::LazyCell<[*const libc::c_char; 15]> =
             c"xdigit".as_ptr(),
         ]
     });
-static mut masks_107: std::cell::LazyCell<[u32; 15]> = std::cell::LazyCell::new(|| unsafe {
+static mut masks_107: libcc2rs::LazyStatic<[u32; 15]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         (8 as u32),
         ((1024 as u32) | (4096 as u32)),
@@ -19319,55 +19340,55 @@ impl MoveAssignable for std_list_char__std_allocator_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_19);
-    std::cell::LazyCell::force(&*&raw const icase_39);
-    std::cell::LazyCell::force(&*&raw const nosubs_40);
-    std::cell::LazyCell::force(&*&raw const collate_41);
-    std::cell::LazyCell::force(&*&raw const ECMAScript_42);
-    std::cell::LazyCell::force(&*&raw const basic_43);
-    std::cell::LazyCell::force(&*&raw const extended_44);
-    std::cell::LazyCell::force(&*&raw const awk_45);
-    std::cell::LazyCell::force(&*&raw const grep_46);
-    std::cell::LazyCell::force(&*&raw const egrep_47);
-    std::cell::LazyCell::force(&*&raw const __multiline_48);
-    std::cell::LazyCell::force(&*&raw const __polynomial_49);
-    std::cell::LazyCell::force(&*&raw const match_default_52);
-    std::cell::LazyCell::force(&*&raw const match_not_bol_53);
-    std::cell::LazyCell::force(&*&raw const match_not_eol_54);
-    std::cell::LazyCell::force(&*&raw const match_not_bow_55);
-    std::cell::LazyCell::force(&*&raw const match_not_eow_56);
-    std::cell::LazyCell::force(&*&raw const match_not_null_57);
-    std::cell::LazyCell::force(&*&raw const match_continuous_58);
-    std::cell::LazyCell::force(&*&raw const match_prev_avail_59);
-    std::cell::LazyCell::force(&*&raw const format_default_60);
-    std::cell::LazyCell::force(&*&raw const format_sed_61);
-    std::cell::LazyCell::force(&*&raw const format_no_copy_62);
-    std::cell::LazyCell::force(&*&raw const format_first_only_63);
-    std::cell::LazyCell::force(&*&raw const error_collate_69);
-    std::cell::LazyCell::force(&*&raw const error_ctype_70);
-    std::cell::LazyCell::force(&*&raw const error_escape_71);
-    std::cell::LazyCell::force(&*&raw const error_backref_72);
-    std::cell::LazyCell::force(&*&raw const error_brack_73);
-    std::cell::LazyCell::force(&*&raw const error_paren_74);
-    std::cell::LazyCell::force(&*&raw const error_brace_75);
-    std::cell::LazyCell::force(&*&raw const error_badbrace_76);
-    std::cell::LazyCell::force(&*&raw const error_range_77);
-    std::cell::LazyCell::force(&*&raw const error_space_78);
-    std::cell::LazyCell::force(&*&raw const error_badrepeat_79);
-    std::cell::LazyCell::force(&*&raw const error_complexity_80);
-    std::cell::LazyCell::force(&*&raw const error_stack_81);
-    std::cell::LazyCell::force(&*&raw const upper_83);
-    std::cell::LazyCell::force(&*&raw const lower_84);
-    std::cell::LazyCell::force(&*&raw const alpha_85);
-    std::cell::LazyCell::force(&*&raw const digit_86);
-    std::cell::LazyCell::force(&*&raw const xdigit_87);
-    std::cell::LazyCell::force(&*&raw const space_88);
-    std::cell::LazyCell::force(&*&raw const print_89);
-    std::cell::LazyCell::force(&*&raw const graph_90);
-    std::cell::LazyCell::force(&*&raw const cntrl_91);
-    std::cell::LazyCell::force(&*&raw const punct_92);
-    std::cell::LazyCell::force(&*&raw const alnum_93);
-    std::cell::LazyCell::force(&*&raw const blank_94);
-    std::cell::LazyCell::force(&*&raw const underscore_95);
-    std::cell::LazyCell::force(&*&raw const icase_110);
+    libcc2rs::LazyStatic::get(&raw mut npos_19);
+    libcc2rs::LazyStatic::get(&raw mut icase_39);
+    libcc2rs::LazyStatic::get(&raw mut nosubs_40);
+    libcc2rs::LazyStatic::get(&raw mut collate_41);
+    libcc2rs::LazyStatic::get(&raw mut ECMAScript_42);
+    libcc2rs::LazyStatic::get(&raw mut basic_43);
+    libcc2rs::LazyStatic::get(&raw mut extended_44);
+    libcc2rs::LazyStatic::get(&raw mut awk_45);
+    libcc2rs::LazyStatic::get(&raw mut grep_46);
+    libcc2rs::LazyStatic::get(&raw mut egrep_47);
+    libcc2rs::LazyStatic::get(&raw mut __multiline_48);
+    libcc2rs::LazyStatic::get(&raw mut __polynomial_49);
+    libcc2rs::LazyStatic::get(&raw mut match_default_52);
+    libcc2rs::LazyStatic::get(&raw mut match_not_bol_53);
+    libcc2rs::LazyStatic::get(&raw mut match_not_eol_54);
+    libcc2rs::LazyStatic::get(&raw mut match_not_bow_55);
+    libcc2rs::LazyStatic::get(&raw mut match_not_eow_56);
+    libcc2rs::LazyStatic::get(&raw mut match_not_null_57);
+    libcc2rs::LazyStatic::get(&raw mut match_continuous_58);
+    libcc2rs::LazyStatic::get(&raw mut match_prev_avail_59);
+    libcc2rs::LazyStatic::get(&raw mut format_default_60);
+    libcc2rs::LazyStatic::get(&raw mut format_sed_61);
+    libcc2rs::LazyStatic::get(&raw mut format_no_copy_62);
+    libcc2rs::LazyStatic::get(&raw mut format_first_only_63);
+    libcc2rs::LazyStatic::get(&raw mut error_collate_69);
+    libcc2rs::LazyStatic::get(&raw mut error_ctype_70);
+    libcc2rs::LazyStatic::get(&raw mut error_escape_71);
+    libcc2rs::LazyStatic::get(&raw mut error_backref_72);
+    libcc2rs::LazyStatic::get(&raw mut error_brack_73);
+    libcc2rs::LazyStatic::get(&raw mut error_paren_74);
+    libcc2rs::LazyStatic::get(&raw mut error_brace_75);
+    libcc2rs::LazyStatic::get(&raw mut error_badbrace_76);
+    libcc2rs::LazyStatic::get(&raw mut error_range_77);
+    libcc2rs::LazyStatic::get(&raw mut error_space_78);
+    libcc2rs::LazyStatic::get(&raw mut error_badrepeat_79);
+    libcc2rs::LazyStatic::get(&raw mut error_complexity_80);
+    libcc2rs::LazyStatic::get(&raw mut error_stack_81);
+    libcc2rs::LazyStatic::get(&raw mut upper_83);
+    libcc2rs::LazyStatic::get(&raw mut lower_84);
+    libcc2rs::LazyStatic::get(&raw mut alpha_85);
+    libcc2rs::LazyStatic::get(&raw mut digit_86);
+    libcc2rs::LazyStatic::get(&raw mut xdigit_87);
+    libcc2rs::LazyStatic::get(&raw mut space_88);
+    libcc2rs::LazyStatic::get(&raw mut print_89);
+    libcc2rs::LazyStatic::get(&raw mut graph_90);
+    libcc2rs::LazyStatic::get(&raw mut cntrl_91);
+    libcc2rs::LazyStatic::get(&raw mut punct_92);
+    libcc2rs::LazyStatic::get(&raw mut alnum_93);
+    libcc2rs::LazyStatic::get(&raw mut blank_94);
+    libcc2rs::LazyStatic::get(&raw mut underscore_95);
+    libcc2rs::LazyStatic::get(&raw mut icase_110);
 }

@@ -52,7 +52,48 @@ pub struct sigaction {
 pub static mut __cpp2rust_actions_1: std::cell::LazyCell<
     [Option<unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void)>; 65],
 > = std::cell::LazyCell::new(|| unsafe { [None; 65] });
-pub unsafe fn __cpp2rust_handle_info_2(
+pub unsafe fn __cpp2rust_set_info_2(
+    mut info: *mut siginfo_t_struct,
+    mut sig: i32,
+    mut code: i32,
+    mut error: i32,
+    mut pid: i32,
+    mut uid: u32,
+    mut status: i32,
+    mut band: i64,
+    mut fd: i32,
+    mut value: u64,
+) {
+    (*info) = <siginfo_t_struct>::default();
+    (*info).si_signo = sig;
+    (*info).si_code = code;
+    (*info).si_errno = error;
+    if (((code) > (0)) && ((sig) == (29))) {
+        (*info).si_band = band;
+        (*info).si_fd = fd;
+    } else if (((code) > (0))
+        && (((sig) == (4))
+            || ((sig) == (8))
+            || ((sig) == (11))
+            || ((sig) == (7))
+            || ((sig) == (5))))
+    {
+        (*info).si_addr = (value as *mut ::libc::c_void);
+    } else {
+        (*info).si_pid = pid;
+        (*info).si_uid = (uid as ::libc::uid_t);
+        if ((code) < (0)) {
+            if (((value) >> (32)) != 0) {
+                (*info).si_value.sival_ptr = (value as *mut ::libc::c_void);
+            } else {
+                (*info).si_value.sival_int = (value as i32);
+            }
+        } else {
+            (*info).si_status = status;
+        }
+    }
+}
+pub unsafe fn __cpp2rust_handle_info_3(
     mut sig: i32,
     mut code: i32,
     mut error: i32,
@@ -64,19 +105,18 @@ pub unsafe fn __cpp2rust_handle_info_2(
     mut value: u64,
 ) {
     let mut info: siginfo_t_struct = <siginfo_t_struct>::default();
-    info.si_signo = sig;
-    info.si_code = code;
-    info.si_errno = error;
-    info.si_pid = pid;
-    info.si_uid = (uid as ::libc::uid_t);
-    info.si_status = status;
-    info.si_band = band;
-    info.si_fd = fd;
-    if ((code) < (0)) {
-        info.si_value.sival_int = (value as i32);
-    } else {
-        info.si_addr = (value as *mut ::libc::c_void);
-    }
+    __cpp2rust_set_info_2(
+        (&mut info as *mut siginfo_t_struct),
+        sig,
+        code,
+        error,
+        pid,
+        uid,
+        status,
+        band,
+        fd,
+        value,
+    );
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_actions_1))[(sig) as usize])
         .unwrap()(
         sig,
@@ -84,7 +124,7 @@ pub unsafe fn __cpp2rust_handle_info_2(
         std::ptr::null_mut(),
     );
 }
-pub unsafe fn sigemptyset_3(mut set: *mut __sigset_t_struct) -> i32 {
+pub unsafe fn sigemptyset_4(mut set: *mut __sigset_t_struct) -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize)
@@ -99,7 +139,7 @@ pub unsafe fn sigemptyset_3(mut set: *mut __sigset_t_struct) -> i32 {
     }
     return 0;
 }
-pub unsafe fn sigaction_4(mut sig: i32, mut act: *const sigaction, mut old: *mut sigaction) -> i32 {
+pub unsafe fn sigaction_5(mut sig: i32, mut act: *const sigaction, mut old: *mut sigaction) -> i32 {
     let mut flags: i32 = if !(act).is_null() { (*act).sa_flags } else { 0 };
     let mut mask: u64 = if !(act).is_null() {
         (*act).sa_mask.__val[(0) as usize]
@@ -120,7 +160,7 @@ pub unsafe fn sigaction_4(mut sig: i32, mut act: *const sigaction, mut old: *mut
         }
         libcc2rs::set_siginfo_handler_unsafe(
             (Some(
-                __cpp2rust_handle_info_2 as unsafe fn(i32, i32, i32, i32, u32, i32, i64, i32, u64),
+                __cpp2rust_handle_info_3 as unsafe fn(i32, i32, i32, i32, u32, i32, i64, i32, u64),
             )),
         );
     } else if !(act).is_null() {
@@ -140,7 +180,7 @@ pub unsafe fn sigaction_4(mut sig: i32, mut act: *const sigaction, mut old: *mut
     }
     if !(old).is_null() {
         (*old).sa_flags = flags;
-        sigemptyset_3((&mut (*old).sa_mask as *mut __sigset_t_struct));
+        sigemptyset_4((&mut (*old).sa_mask as *mut __sigset_t_struct));
         (*old).sa_mask.__val[(0) as usize] = mask;
         if (((flags) & (4)) != 0) {
             ((*old).__sigaction_handler.sa_sigaction) = previous;
@@ -150,24 +190,24 @@ pub unsafe fn sigaction_4(mut sig: i32, mut act: *const sigaction, mut old: *mut
     }
     return 0;
 }
-pub static mut n_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut total_6: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub unsafe fn h_7(mut s: i32) {
+pub static mut n_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut total_7: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub unsafe fn h_8(mut s: i32) {
     {
-        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5));
+        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6));
         let __a = 1 as i32;
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i32| __v.wrapping_add(__a));
     };
     ::libcc2rs::volatile_store_unsafe(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6)),
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
         ((::libcc2rs::volatile_load_unsafe(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6)),
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
         )) + (1_i64)),
     );
 }
-pub unsafe fn info_8(mut s: i32, mut i: *mut siginfo_t_struct, mut c: *mut ::libc::c_void) {
+pub unsafe fn info_9(mut s: i32, mut i: *mut siginfo_t_struct, mut c: *mut ::libc::c_void) {
     {
-        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5));
+        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6));
         let __a = ((((*i).si_signo) == (s)) as i32);
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i32| __v + __a);
     };
@@ -185,10 +225,10 @@ unsafe fn main_0() -> i32 {
         sa_flags: 0_i32,
         sa_restorer: None,
     };
-    (sa.__sigaction_handler.sa_handler) = Some(h_7 as unsafe fn(i32));
+    (sa.__sigaction_handler.sa_handler) = Some(h_8 as unsafe fn(i32));
     sa.sa_flags = 268435456;
-    sigemptyset_3((&mut sa.sa_mask as *mut __sigset_t_struct));
-    sigaction_4(
+    sigemptyset_4((&mut sa.sa_mask as *mut __sigset_t_struct));
+    sigaction_5(
         14,
         (&mut sa as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
@@ -200,10 +240,10 @@ unsafe fn main_0() -> i32 {
         sa_restorer: None,
     };
     (sb.__sigaction_handler.sa_sigaction) =
-        Some(info_8 as unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void));
+        Some(info_9 as unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void));
     sb.sa_flags = 4;
-    sigemptyset_3((&mut sb.sa_mask as *mut __sigset_t_struct));
-    sigaction_4(
+    sigemptyset_4((&mut sb.sa_mask as *mut __sigset_t_struct));
+    sigaction_5(
         10,
         (&mut sb as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
@@ -214,7 +254,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 ualarm_foreign(200_u32, 200_u32);
                 'loop_: while ((::libcc2rs::volatile_load_unsafe(
-                    &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5)),
+                    &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
                 )) < ((300) * ((i) + (1))))
                 {}
                 ualarm_foreign(0_u32, 0_u32);
@@ -223,19 +263,19 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut before: i64 = ::libcc2rs::volatile_load_unsafe(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6)),
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
     );
     ::libcc2rs::volatile_store_unsafe(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6)),
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
         0_i64,
     );
     {
-        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6));
+        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7));
         let __a = 5_i64;
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i64| __v + __a);
     };
     {
-        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6));
+        let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7));
         let __a = 1 as i64;
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
     };
@@ -243,11 +283,11 @@ unsafe fn main_0() -> i32 {
         (c"%d %ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((before) >= (900_i64)) as i32),
         (::libcc2rs::volatile_load_unsafe(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_6)),
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
         )),
     );
     ::libcc2rs::volatile_store_unsafe(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5)),
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
         0,
     );
     {
@@ -262,7 +302,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (::libcc2rs::volatile_load_unsafe(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5)),
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
         )),
     );
     0
@@ -270,6 +310,6 @@ unsafe fn main_0() -> i32 {
 ::libcc2rs::foreign_function_unsafe!(ualarm_foreign = ualarm(a0: u32 , a1: u32 , ) -> u32 );
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const __cpp2rust_actions_1);
-    std::cell::LazyCell::force(&*&raw const n_5);
-    std::cell::LazyCell::force(&*&raw const total_6);
+    std::cell::LazyCell::force(&*&raw const n_6);
+    std::cell::LazyCell::force(&*&raw const total_7);
 }

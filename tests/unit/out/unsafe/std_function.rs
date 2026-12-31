@@ -1934,6 +1934,24 @@ pub unsafe fn operator_eq_1(
         &raw const (*f),
     )));
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn ap_2(f: LvalueRef<Const<std_function_int__int__>>, mut x: i32) -> i32 {
     let f = (f.as_ptr() as *const std_function_int__int__);
     return std_function_int__int__::operator_call(LvalueRef::bind(&raw const (*f)), x);
@@ -2286,7 +2304,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_6 = (*std::cell::LazyCell::force_mut(&mut *&raw mut first_7));
+        let mut node: *mut Node_6 = (*libcc2rs::LazyStatic::get(&raw mut first_7));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -2300,15 +2318,15 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_7)) = {
+    (*libcc2rs::LazyStatic::get(&raw mut first_7)) = {
         let __p: *mut Node_6 = Box::leak(Box::new(<Node_6>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_7)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_7)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_7))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_7))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2319,8 +2337,8 @@ pub struct Node_6 {
     pub info: std_type_info,
     pub next: *mut Node_6,
 }
-static mut first_7: std::cell::LazyCell<*mut Node_6> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+static mut first_7: libcc2rs::LazyStatic<*mut Node_6> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for std_greater_int_ {
     type InvocableResult = bool;
     unsafe fn invoke(f: LvalueRef<Self>, __args: (LvalueRef<i32>, LvalueRef<i32>)) -> bool {

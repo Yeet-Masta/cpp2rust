@@ -1105,6 +1105,38 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl std_seed_seq {
     pub fn constructor_2_1(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<i32>>) {
         let values = values.as_pointer();
@@ -1288,7 +1320,7 @@ impl std_seed_seq {
         }
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_19: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
@@ -1382,7 +1414,7 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
         };
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_23: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
@@ -1543,7 +1575,7 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
 }
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) } ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_41: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
 pub fn operator_eq_42(
@@ -1646,7 +1678,7 @@ if if ( i == 0_usize ) { ( ( ( ( array_elem!(this , x_, 0 ) .read() ) >> 31_u64 
 } } if zero { array_elem!(this , x_, 0 ) .write( ( 1_u64 << ( ( ( 32_u64 as u64 ) ) . wrapping_sub ( 1_u64 ) ) ) ) ;
 } field!(this , next_) .write( ( 624_u64 as usize ) ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_56: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
 #[derive(TypeTraits)]
@@ -1704,7 +1736,7 @@ array_elem!(this , x_, i ) .write( ( ( ( array_elem!(this , x_, ( ( ( ( i as u64
 } i . prefix_inc () ;
 } } field!(this , next_) .write( 0_usize ) ;
 } }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_60: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]
@@ -1838,7 +1870,7 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
         return result;
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static default_seed_64: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]
@@ -2174,9 +2206,7 @@ impl std_random_device {
                 let mut i: i32 = 0;
                 'loop_: while (i < 4) {
                     'for_body: {
-                        value = ({ (value << 8) } | {
-                            (((file).with_mut(|__f| __f.getc()) & 255) as u32)
-                        });
+                        value = ({ (value << 8) } | { (((file).getc() & 255) as u32) });
                     }
                     i.prefix_inc();
                 }
@@ -9500,6 +9530,8 @@ pub fn shuffle_168(
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {

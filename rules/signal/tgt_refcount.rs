@@ -53,3 +53,16 @@ fn f9(a0: u64, a1: Ptr<i32>) -> i32 {
 fn f10(a0: libc::pid_t, a1: i32) -> i32 {
     libcc2rs::send_signal_to_group(a0, a1)
 }
+
+fn f11(a0: u64, a1: i64, a2: i64, a3: Ptr<i64>) -> i32 {
+    let (__fields, __signal) =
+        libcc2rs::without_foreign_turn(|| libcc2rs::wait_for_signal_info(a0, a1, a2));
+    for (__i, __field) in __fields.into_iter().enumerate() {
+        a3.offset(__i).write(__field);
+    }
+    __signal
+}
+
+fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
+    libcc2rs::without_foreign_turn(|| libcc2rs::queue_signal(a0, a1, a2))
+}

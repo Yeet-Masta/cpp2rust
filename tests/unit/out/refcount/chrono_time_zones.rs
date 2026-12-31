@@ -6,6 +6,38 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -4661,7 +4693,7 @@ pub fn __read_clock_99(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
         }
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_steady_100: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -4721,13 +4753,13 @@ impl std_chrono_system_clock {
         };
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_clock_v_101: Value<bool> = Rc::new(RefCell::new(true));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_clock_v_103: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_steady_105: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -6648,7 +6680,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write(((((last).clone() - (first).clone()) as i64) as usize));
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static npos_146: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
 );
 #[derive(TypeTraits)]
@@ -8502,7 +8534,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static category_156: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -8518,7 +8550,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static category_157: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -9452,7 +9484,7 @@ if ( { std_basic_string_view_char__std_char_traits_char__::empty ( LvalueRef::bi
 } return ( { __write_padded_168 ( ( { basic_string_convert_160 ( LvalueRef ::bind ( text .as_pointer() ) , ) } ) , { (((*text.borrow()) ).len() - 1)  } , LvalueRef ::bind ( (context ).clone() ) , LvalueRef ::bind ( field_ptr!(this , _M_spec) ) , if ( this .with(|__s| __s . _M_spec . align ) != 0 ) { this .with(|__s| __s . _M_spec . align ) } else { ( '<' as i8 ) } , this .with(|__s| __s . _M_spec . fill ) , ) } ) ;
 } }
 impl Default for std_formatter_std_chrono_zoned_time_std_chrono_duration_long__std_ratio_1__1____const_std_chrono_time_zone_ptr___char_ { fn default() -> Self { { std_formatter_std_chrono_zoned_time_std_chrono_duration_long__std_ratio_1__1____const_std_chrono_time_zone_ptr___char_ { _M_spec : <std___format___spec >::default() , _M_conversions : <std_basic_string_view_char__std_char_traits_char__ >::default() , } } } }
-thread_local!(
+libcc2rs::shared_static!(
     static _S_is_string_169: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -12880,7 +12912,7 @@ pub struct std_chrono_local_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_chrono_last_spec {}
-thread_local!(
+libcc2rs::shared_static!(
     pub static last_200: Value<std_chrono_last_spec> =
         Rc::new(RefCell::new(<std_chrono_last_spec>::default()));
 );
@@ -16214,7 +16246,7 @@ pub fn __pow10_229(mut n: u32) -> i64 {
     }
     return value;
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static fractional_width_230: Value<u32> =
         Rc::new(RefCell::new(({ __fractional_width_228((1 as i64)) })));
 );
@@ -16273,7 +16305,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static fractional_width_232: Value<u32> =
         Rc::new(RefCell::new(({ __fractional_width_228((1000 as i64)) })));
 );
@@ -16338,7 +16370,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static fractional_width_234: Value<u32> =
         Rc::new(RefCell::new(({ __fractional_width_228((1 as i64)) })));
 );
@@ -16397,28 +16429,28 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_60__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static January_236: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 1_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static Sunday_237: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 0_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static Monday_238: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 1_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static Thursday_239: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 4_u32);
@@ -16564,7 +16596,7 @@ return ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ; libcc2rs::put_static_value(__static); let _ = leaps_247.with(|_| ()); });
     return LvalueRef::bind(leaps_247.with(|v| v.as_pointer()));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_steady_248: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -17127,10 +17159,10 @@ pub fn get_leap_second_info_250(
     }
     return (*info.borrow());
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_steady_252: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __offset_253: Value<std_chrono_duration_long__std_ratio_1__1__> = Rc::new(RefCell::new(
         {
             temporary!(__tmp_524: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -17206,10 +17238,10 @@ impl std_chrono_tai_clock {
         };
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static is_steady_254: Value<bool> = Rc::new(RefCell::new(false));
 );
-thread_local!(
+libcc2rs::shared_static!(
     static __offset_255: Value<std_chrono_duration_long__std_ratio_1__1__> = Rc::new(RefCell::new(
         {
             temporary!(__tmp_532: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -17577,7 +17609,7 @@ pub fn clock_cast_260(
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
+libcc2rs::shared_static!(
     static leaps_247: Value<CxxVector<std_chrono_leap_second>> = {
         let __static: Value<CxxVector<std_chrono_leap_second>> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -18142,13 +18174,13 @@ impl std_chrono_sys_info {
         });
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static unique_263: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static nonexistent_264: Value<i32> = Rc::new(RefCell::new(1));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static ambiguous_265: Value<i32> = Rc::new(RefCell::new(2));
 );
 #[derive(TypeTraits)]
@@ -22026,7 +22058,7 @@ pub fn operator_eq_290(
         })
     };
 }
-thread_local!(
+libcc2rs::shared_static!(
     static loading_274: Value<std_mutex> = {
         let __static: Value<std_mutex> = Rc::new(RefCell::new({
             let __v: Value<std_mutex> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -22041,7 +22073,7 @@ thread_local!(
         __static
     };
 );
-thread_local!(
+libcc2rs::shared_static!(
     static list_284: Value<std_chrono_tzdb_list> = {
         let __static: Value<std_chrono_tzdb_list> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
@@ -22053,34 +22085,34 @@ thread_local!(
     };
 );
 static list_284_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_year_291: Value<i32> = Rc::new(RefCell::new(1));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_month_292: Value<i32> = Rc::new(RefCell::new(2));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_day_293: Value<i32> = Rc::new(RefCell::new(4));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_weekday_294: Value<i32> = Rc::new(RefCell::new(8));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_time_295: Value<i32> = Rc::new(RefCell::new(16));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_zone_296: Value<i32> = Rc::new(RefCell::new(32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_duration_297: Value<i32> = Rc::new(RefCell::new(128));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_date_298: Value<i32> = Rc::new(RefCell::new(15));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_date_time_299: Value<i32> = Rc::new(RefCell::new(31));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static __chrono_all_300: Value<i32> = Rc::new(RefCell::new(63));
 );
 #[derive(TypeTraits)]
@@ -27492,6 +27524,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_chrono_time_zone_link {
         std_chrono_time_zone_link::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_forward_list_std_chrono_tzdb__std_allocator_std_chrono_tzdb__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(

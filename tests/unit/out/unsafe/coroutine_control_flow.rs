@@ -1435,6 +1435,24 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -1785,8 +1803,8 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_20: std::cell::LazyCell<std_nullopt_t> =
-    std::cell::LazyCell::new(|| unsafe {
+pub static mut nullopt_20: libcc2rs::LazyStatic<std_nullopt_t> =
+    libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -3398,7 +3416,7 @@ unsafe fn main_0() -> i32 {
                         __tmp_76,
                         std_optional_int_::constructor_2(
                             &raw mut __tmp_76,
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_20))
+                            (*libcc2rs::LazyStatic::get(&raw mut nullopt_20))
                         )
                     );
                     addopt_27(
@@ -3658,5 +3676,5 @@ impl MoveAssignable for std_tuple_double__int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const nullopt_20);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_20);
 }

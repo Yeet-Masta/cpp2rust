@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
         0,
     );
     libcc2rs::alarm((1_u32));
-    let mut left: u32 = libcc2rs::sleep((5_u32));
+    let mut left: u32 = libcc2rs::without_turn(|| libcc2rs::sleep((5_u32)));
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((left) >= (3_u32)) as i32),

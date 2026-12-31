@@ -12,61 +12,27 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fd_io_test.tmp");
-    let mut fd: i32 = {
-        let __mode = match Box::<[VaArg]>::from([(420).into()]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (path).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain(
-                    ((::libc::O_WRONLY | ::libc::O_CREAT) | ::libc::O_TRUNC),
-                ),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    let mut fd: i32 = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        ((path).clone()),
+        ((::libc::O_WRONLY | ::libc::O_CREAT) | ::libc::O_TRUNC),
+        &Box::<[VaArg]>::from([(420).into()]),
+    );
     assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd((fd), |__fd| {
-            ((Ptr::<i8>::from_string_literal(b"hello world")).to_any())
-                .reinterpret_cast::<u8>()
-                .with_slice((11_usize), |__buf| nix::unistd::write(__fd, __buf))
-        }) {
-            Ok(__n) => __n as isize,
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        } == 11_isize)
+        (libcc2rs::c_write(
+            (fd),
+            ((Ptr::<i8>::from_string_literal(b"hello world")).to_any()),
+            (11_usize)
+        ) == 11_isize)
     );
     assert!((FdRegistry::close((fd)) == 0));
-    fd = {
-        let __mode = match Box::<[VaArg]>::from([]).first() {
-            Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
-            None => nix::sys::stat::Mode::empty(),
-        };
-        match (path).with_c_bytes(|__path| {
-            nix::fcntl::open(
-                __path,
-                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY)),
-                __mode,
-            )
-        }) {
-            Ok(__ofd) => FdRegistry::register(__ofd),
-            Err(__e) => {
-                libcc2rs::cpp2rust_errno().write(__e as i32);
-                -1
-            }
-        }
-    };
+    fd = libcc2rs::c_openat(
+        ::libc::AT_FDCWD,
+        ((path).clone()),
+        (::libc::O_RDONLY),
+        &Box::<[VaArg]>::from([]),
+    );
     assert!((fd >= 0));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
@@ -75,22 +41,11 @@ fn main_0() -> i32 {
         ((__tmp_0).clone())
     };
     assert!(
-        ({
-            let mut __tmp_1 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd((fd), |__fd| {
-                (__tmp_1)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((::std::mem::size_of::<[i8; 16]>()), |__buf| {
-                        nix::unistd::read(__fd, __buf)
-                    })
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 11_isize)
+        (libcc2rs::c_read(
+            (fd),
+            ((buf.decay()).to_any()),
+            (::std::mem::size_of::<[i8; 16]>())
+        ) == 11_isize)
     );
     assert!(
         ({
@@ -109,22 +64,11 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        ({
-            let mut __tmp_2 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd((fd), |__fd| {
-                (__tmp_2)
-                    .reinterpret_cast::<u8>()
-                    .with_slice_mut((::std::mem::size_of::<[i8; 16]>()), |__buf| {
-                        nix::unistd::read(__fd, __buf)
-                    })
-            }) {
-                Ok(__n) => __n as isize,
-                Err(__e) => {
-                    libcc2rs::cpp2rust_errno().write(__e as i32);
-                    -1
-                }
-            }
-        } == 0_isize)
+        (libcc2rs::c_read(
+            (fd),
+            ((buf.decay()).to_any()),
+            (::std::mem::size_of::<[i8; 16]>())
+        ) == 0_isize)
     );
     assert!((FdRegistry::close((fd)) == 0));
     assert!(

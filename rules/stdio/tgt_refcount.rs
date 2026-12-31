@@ -59,14 +59,14 @@ fn f10() -> Ptr<CFile> {
 
 fn f11(a0: i32, a1: Ptr<CFile>) -> i32 {
     let __c = a0 as u8;
-    match a1.with_mut(|__f| __f.write(&[__c])) {
+    match a1.write_stream(&[__c]) {
         1 => __c as i32,
         _ => -1,
     }
 }
 
 fn f12(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
-    match a0.with_c_bytes(|__bytes| a1.with_mut(|__f| __f.write(__bytes)) == __bytes.len()) {
+    match a0.with_c_bytes(|__bytes| a1.write_stream(__bytes) == __bytes.len()) {
         true => 0,
         false => -1,
     }
@@ -75,7 +75,7 @@ fn f12(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
 fn f13(a0: Ptr<i8>) -> i32 {
     let mut __bytes = a0.to_c_u8_bytes();
     __bytes.push(b'\n');
-    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+    match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
         true => 0,
         false => -1,
     }
@@ -100,21 +100,20 @@ fn f17(a0: Ptr<i8>, a1: i32, a2: Ptr<CFile>) -> Ptr<i8> {
         let __max = (a1 - 1) as usize;
         let mut __dst = a0.clone();
         let mut __count: usize = 0;
-        let __failed = a2.with_mut(|__f| {
-            let __prev_err = __f.err;
-            __f.err = false;
-            while __count < __max {
-                let __c = __f.getc();
-                if __c < 0 {
-                    break;
-                }
-                __dst.write(__c as i8);
-                __dst += 1;
-                __count += 1;
-                if __c as u8 == b'\n' {
-                    break;
-                }
+        let __prev_err = a2.with_mut(|__f| ::std::mem::take(&mut __f.err));
+        while __count < __max {
+            let __c = a2.getc();
+            if __c < 0 {
+                break;
             }
+            __dst.write(__c as i8);
+            __dst += 1;
+            __count += 1;
+            if __c as u8 == b'\n' {
+                break;
+            }
+        }
+        let __failed = a2.with_mut(|__f| {
             let __read_err = __f.err;
             __f.err |= __prev_err;
             __read_err
@@ -177,7 +176,7 @@ fn f22(a0: Ptr<i8>, a1: Ptr<i8>) -> i32 {
 }
 
 fn f23(a0: Ptr<CFile>) -> i32 {
-    a0.with_mut(|__f| __f.getc())
+    a0.getc()
 }
 
 fn f24(a0: Ptr<CFile>, a1: Ptr<i8>, a2: i32, a3: usize) -> i32 {
@@ -205,11 +204,11 @@ fn f30(a0: Ptr<i8>) -> i32 {
 }
 
 fn f31(a0: Ptr<CFile>) -> i32 {
-    a0.with_mut(|__f| __f.getc())
+    a0.getc()
 }
 
 fn f32() -> i32 {
-    libcc2rs::c_stdin().with_mut(|__f| __f.getc())
+    libcc2rs::c_stdin().getc()
 }
 
 fn f33(a0: i32, a1: Ptr<CFile>) -> i32 {
@@ -217,14 +216,14 @@ fn f33(a0: i32, a1: Ptr<CFile>) -> i32 {
 }
 
 fn f34(a0: i32, a1: Ptr<CFile>) -> i32 {
-    match a1.with_mut(|__f| __f.write(&[a0 as u8])) {
+    match a1.write_stream(&[a0 as u8]) {
         1 => a0 as u8 as i32,
         _ => -1,
     }
 }
 
 fn f35(a0: i32) -> i32 {
-    match libcc2rs::c_stdout().with_mut(|__f| __f.write(&[a0 as u8])) {
+    match libcc2rs::c_stdout().write_stream(&[a0 as u8]) {
         1 => a0 as u8 as i32,
         _ => -1,
     }
@@ -286,7 +285,7 @@ fn f47(a0: Ptr<CFile>) -> i32 {
 }
 
 fn f48(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
-    match a0.with_c_bytes(|__bytes| a1.with_mut(|__f| __f.write(__bytes)) == __bytes.len()) {
+    match a0.with_c_bytes(|__bytes| a1.write_stream(__bytes) == __bytes.len()) {
         true => 0,
         false => -1,
     }
@@ -376,15 +375,15 @@ fn f65(a0: Ptr<Ptr<i8>>, a1: Ptr<usize>) -> Ptr<CFile> {
 }
 
 fn f66(a0: Ptr<CFile>) -> i32 {
-    a0.with_mut(|__f| __f.getc())
+    a0.getc()
 }
 
 fn f67(a0: Ptr<CFile>) -> i32 {
-    a0.with_mut(|__f| __f.getc())
+    a0.getc()
 }
 
 fn f68() -> i32 {
-    libcc2rs::c_stdin().with_mut(|__f| __f.getc())
+    libcc2rs::c_stdin().getc()
 }
 
 fn f69(a0: i32, a1: Ptr<CFile>) -> i32 {

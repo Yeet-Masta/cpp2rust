@@ -946,6 +946,24 @@ impl Destructible for std_deque_int__std_allocator_int__ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
     __empty: u8,
 }
@@ -1624,8 +1642,8 @@ pub unsafe fn emplace_from_arrays_35() {
         })
     );
 }
-pub static mut all_counted_36: std::cell::LazyCell<*mut CxxVector<Counted>> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+pub static mut all_counted_36: libcc2rs::LazyStatic<*mut CxxVector<Counted>> =
+    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1636,9 +1654,8 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
-        (&raw mut (*this).seen).write(
-            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_36)).cast_const()).size(),
-        );
+        (&raw mut (*this).seen)
+            .write((*(*libcc2rs::LazyStatic::get(&raw mut all_counted_36)).cast_const()).size());
     }
 }
 impl Counted {}
@@ -2151,7 +2168,7 @@ unsafe fn main_0() -> i32 {
     object!(counted, (CxxVector<Counted>), |counted| {
         Constructor::construct((counted), ())
     });
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_36)) =
+    (*libcc2rs::LazyStatic::get(&raw mut all_counted_36)) =
         (&mut counted as *mut CxxVector<Counted>);
     emplace_counted_37((&mut counted as *mut CxxVector<Counted>));
     emplace_counted_37((&mut counted as *mut CxxVector<Counted>));
@@ -2509,5 +2526,5 @@ impl MoveAssignable for std_unique_ptr_FromArray__std_default_delete_FromArray__
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const all_counted_36);
+    libcc2rs::LazyStatic::get(&raw mut all_counted_36);
 }

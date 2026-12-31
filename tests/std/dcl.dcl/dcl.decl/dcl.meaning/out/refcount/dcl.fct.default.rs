@@ -6,10 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
+libcc2rs::shared_static!(
     pub static scaled_calls_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
@@ -30,7 +30,7 @@ pub fn test_4() {
     assert!((({ total_3(5,) }) == 5));
     assert!((scaled_calls_0.with(|rc| *rc.borrow()) == 1));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
@@ -48,10 +48,10 @@ pub fn test_8() {
     assert!((({ issue_7(({ next_ticket_6() }),) }) == 200));
     assert!((next_ticket_calls_5.with(|rc| *rc.borrow()) == 2));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static step_9: Value<i32> = Rc::new(RefCell::new(100));
 );
-thread_local!(
+libcc2rs::shared_static!(
     pub static step_10: Value<i32> = Rc::new(RefCell::new(4));
 );
 #[derive(TypeTraits)]
@@ -111,7 +111,7 @@ pub fn test_11() {
     );
     assert!((step_9.with(|rc| *rc.borrow()) == 100));
 }
-thread_local!(
+libcc2rs::shared_static!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
@@ -134,7 +134,7 @@ impl p9_evaluated_each_time_called_Widget {
         field!(this, id).write(id);
     }
 }
-thread_local!(
+libcc2rs::shared_static!(
     static base_15: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub type anon_16 = u32;
@@ -318,6 +318,40 @@ fn main_0() -> i32 {
     ({ test_20() });
     return 0;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = scaled_calls_0.with(|_| ());
     let _ = rate_1.with(|_| ());

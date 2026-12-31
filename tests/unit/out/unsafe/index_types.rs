@@ -7,6 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
 pub unsafe fn last_0(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
     let s = (s.as_ptr() as *mut Vec<libc::c_char>);
     {
@@ -107,7 +125,7 @@ impl A {
         );
     }
 }
-pub static mut a_1: std::cell::LazyCell<A> = std::cell::LazyCell::new(|| unsafe {
+pub static mut a_1: libcc2rs::LazyStatic<A> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: A = {
             let mut __v: A = ZeroInitialization::zero_init();
@@ -115,9 +133,9 @@ pub static mut a_1: std::cell::LazyCell<A> = std::cell::LazyCell::new(|| unsafe 
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut a_1),
-            ))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                &raw mut a_1,
+            )))
         });
         __static
     }
@@ -136,13 +154,13 @@ impl P {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             (A::f(
-                LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut a_1))),
+                LvalueRef::bind(&raw mut (*libcc2rs::LazyStatic::get(&raw mut a_1))),
                 1_u64,
             )),
         );
     }
 }
-pub static mut p_2: std::cell::LazyCell<P> = std::cell::LazyCell::new(|| unsafe {
+pub static mut p_2: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: P = ZeroInitialization::zero_init();
         P::constructor_1(&raw mut __v);
@@ -150,6 +168,6 @@ pub static mut p_2: std::cell::LazyCell<P> = std::cell::LazyCell::new(|| unsafe 
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const a_1);
-    std::cell::LazyCell::force(&*&raw const p_2);
+    libcc2rs::LazyStatic::get(&raw mut a_1);
+    libcc2rs::LazyStatic::get(&raw mut p_2);
 }

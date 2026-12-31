@@ -6,6 +6,38 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(32)]
+pub struct itimerspec {
+    #[offset(0)]
+    #[byte_size(16)]
+    pub it_interval: libcc2rs::Timespec,
+    #[offset(16)]
+    #[byte_size(16)]
+    pub it_value: libcc2rs::Timespec,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct sigval {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl sigval {
+    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
+        this.reinterpret_cast()
+    }
+}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -7038,18 +7070,7 @@ pub fn sleep_for_92(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1_
         std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(ns.as_pointer()))
     }) % 1000000000_i64);
     (*left.borrow_mut()).tv_nsec = __rhs;
-    'loop_: while ({
-        let __time = (left.as_pointer()).with(|__t| (__t.tv_sec, __t.tv_nsec));
-        if __time.0 < 0 || !(0..1_000_000_000).contains(&__time.1) {
-            libcc2rs::cpp2rust_errno().write(libc::EINVAL);
-            -1
-        } else {
-            let __duration = std::time::Duration::new(__time.0 as u64, __time.1 as u32);
-            libcc2rs::without_turn(|| std::thread::sleep(__duration));
-            0
-        }
-    } != 0)
-    {}
+    'loop_: while (libcc2rs::c_nanosleep((left.as_pointer()), (left.as_pointer())) != 0) {}
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(136)]
@@ -7980,6 +8001,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
+libcc2rs::foreign_struct!(sigval);
+libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(__pthread_cond_s);
 libcc2rs::foreign_struct!(__atomic_wide_counter);
 libcc2rs::foreign_struct!(anon_24);

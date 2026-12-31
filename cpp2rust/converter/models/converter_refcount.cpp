@@ -1146,6 +1146,10 @@ bool ConverterRefCount::IsForeignParam(const clang::FunctionDecl *function,
   // The runtime makes a copy of the objects for the function.
   auto pointee = type->getPointeeType();
   if (auto *record = pointee->getAsRecordDecl()) {
+    // The runtime has the address of the one of C.
+    if (record->getName() == "__locale_struct") {
+      return true;
+    }
     return HasForeignBytes(record->getDefinitionOrSelf());
   }
   if (pointee->isVoidType()) {
@@ -1186,6 +1190,14 @@ void ConverterRefCount::ConvertForeignRecord(clang::RecordDecl *record) {
   if (HasForeignBytes(record) && decl_ids_.insert("foreign " + name).second) {
     StrCat(std::format("libcc2rs::foreign_struct!({});", name));
   }
+}
+
+void ConverterRefCount::ConvertLibraryFieldInit(clang::QualType type,
+                                                clang::Expr *init) {
+  // The arrays of the runtime are in boxes.
+  PushConversionKind push(*this, type->isArrayType() ? ConversionKind::Pointee
+                                                     : getConversionKind());
+  Converter::ConvertLibraryFieldInit(type, init);
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {

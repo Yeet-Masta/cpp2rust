@@ -7,9 +7,27 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct itimerspec {
+    pub it_interval: ::libc::timespec,
+    pub it_value: ::libc::timespec,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union sigval {
+    pub sival_int: i32,
+    pub sival_ptr: *mut ::libc::c_void,
+}
+pub static mut made_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
+    (*libcc2rs::LazyStatic::get(&raw mut made_0)).prefix_inc();
     __return.write({
         let mut __tmp_0 = { s };
         std::slice::from_raw_parts(
@@ -276,7 +294,7 @@ unsafe fn main_0() -> i32 {
     {
         (*libcc2rs::cout_unsafe()).endl();
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut made_0)) == (2)));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     let mut ubytes: *const u8 = (bytes as *const u8);
     {
@@ -318,5 +336,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const made_0);
+    libcc2rs::LazyStatic::get(&raw mut made_0);
 }

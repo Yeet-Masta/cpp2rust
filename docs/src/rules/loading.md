@@ -110,5 +110,9 @@ included if it isn't yet. The other builtins with fixed types have rules in
 `__builtin_alloca`, are translated by `Converter::ConvertCompilerBuiltin` to
 calls of the runtime.
 
+A program may declare a function of the C library itself instead of including
+its header. If the C standard reserves the name of the function, the header is
+included at the end of the file, so that the function has its rule.
+
 `_Generic` and `__builtin_choose_expr` are replaced by the expression that they
 select.

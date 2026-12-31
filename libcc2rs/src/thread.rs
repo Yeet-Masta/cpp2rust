@@ -12,7 +12,9 @@ use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex, MutexGuard, Once, PoisonError};
-use std::time::Instant;
+use std::time::{Duration, Instant};
+
+use crate::handlers::{self, VolatileAccess};
 
 struct Turns {
     // Each thread that waits for its turn takes the next number.
@@ -40,13 +42,17 @@ const MAIN_THREAD: u64 = 1;
 thread_local! {
     static THREAD_ID: Cell<u64> = const { Cell::new(MAIN_THREAD) };
     static HAS_TURN: Cell<bool> = const { Cell::new(true) };
+    // Whether the thread runs the function of without_turn, so that a signal
+    // handler can take a turn.
+    static IS_BLOCKED: Cell<bool> = const { Cell::new(false) };
 }
 
 fn turns() -> MutexGuard<'static, Turns> {
     TURNS.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn is_threaded() -> bool {
+/// Whether the program may have several threads.
+pub fn is_threaded() -> bool {
     THREADED.load(Ordering::Relaxed)
 }
 
@@ -75,6 +81,7 @@ pub fn yield_turn() {
     if !is_threaded() {
         return;
     }
+    let _no_handler = VolatileAccess::new();
     let mut turns = turns();
     if turns.next == turns.current + 1 {
         // Others may be about to wait for a turn.
@@ -92,9 +99,44 @@ pub fn without_turn<R>(f: impl FnOnce() -> R) -> R {
     if !is_threaded() {
         return f();
     }
+    // A signal handler of the program takes a turn while f runs, and otherwise
+    // waits for the end of this function.
+    let _no_handler = VolatileAccess::new();
     end_turn(&mut turns());
+    IS_BLOCKED.set(true);
+    while handlers::is_deferred() {
+        run_handler_in_turn(|| {});
+    }
     let result = f();
+    IS_BLOCKED.set(false);
     wait_for_turn(turns());
+    result
+}
+
+/// Whether a signal handler can call run_handler_in_turn.
+pub fn is_blocked() -> bool {
+    IS_BLOCKED.get()
+}
+
+/// Runs a signal handler of the program that interrupts without_turn, and those
+/// that had to wait.
+pub fn run_handler_in_turn(handler: impl FnOnce()) {
+    IS_BLOCKED.set(false);
+    wait_for_turn(turns());
+    handlers::with_handlers(handler);
+    end_turn(&mut turns());
+    IS_BLOCKED.set(true);
+}
+
+/// Forks the process. Only the thread that calls this runs in the child.
+pub fn fork_process() -> i32 {
+    let _no_handler = VolatileAccess::new();
+    let mut turns = turns();
+    let result = unsafe { libc::fork() };
+    if result == 0 {
+        turns.next = turns.current + 1;
+        THREADED.store(false, Ordering::Relaxed);
+    }
     result
 }
 
@@ -102,10 +144,14 @@ pub fn without_turn<R>(f: impl FnOnce() -> R) -> R {
 /// happened.
 pub fn notify_threads() {
     if is_threaded() {
+        let _no_handler = VolatileAccess::new();
         turns().events += 1;
         CHANGED.notify_all();
     }
 }
+
+// How often a thread that waits looks for signals, if there are handlers.
+const SIGNAL_INTERVAL: Duration = Duration::from_millis(5);
 
 /// Waits until the condition holds, and returns whether it does before the
 /// deadline, if there is one.
@@ -114,28 +160,32 @@ pub fn wait_until(deadline: Option<Instant>, mut condition: impl FnMut() -> bool
         if condition() {
             return true;
         }
-        let timeout = match deadline {
-            Some(deadline) => match deadline.checked_duration_since(Instant::now()) {
-                Some(timeout) if !timeout.is_zero() => Some(timeout),
-                _ => return false,
-            },
-            None => None,
+        let remaining = || match deadline {
+            Some(deadline) => deadline.checked_duration_since(Instant::now()),
+            None => Some(Duration::MAX),
         };
+        if remaining().is_none_or(|timeout| timeout.is_zero()) {
+            return false;
+        }
+        // The handlers run when this is dropped.
+        let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         let events = turns.events;
         end_turn(&mut turns);
-        let unchanged = |turns: &mut Turns| turns.events == events;
-        let turns = match timeout {
-            Some(timeout) => {
-                CHANGED
-                    .wait_timeout_while(turns, timeout, unchanged)
-                    .unwrap_or_else(PoisonError::into_inner)
-                    .0
+        while turns.events == events && !handlers::is_deferred() {
+            let Some(mut timeout) = remaining().filter(|timeout| !timeout.is_zero()) else {
+                break;
+            };
+            if handlers::are_used() {
+                timeout = timeout.min(SIGNAL_INTERVAL);
             }
-            None => CHANGED
-                .wait_while(turns, unchanged)
-                .unwrap_or_else(PoisonError::into_inner),
-        };
+            turns = if timeout == Duration::MAX {
+                CHANGED.wait(turns).unwrap_or_else(PoisonError::into_inner)
+            } else {
+                let result = CHANGED.wait_timeout(turns, timeout);
+                result.unwrap_or_else(PoisonError::into_inner).0
+            };
+        }
         wait_for_turn(turns);
     }
 }
@@ -167,6 +217,7 @@ unsafe impl<T> Send for AssertSend<T> {}
 /// be another.
 pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
     let id = {
+        let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         turns.next_id += 1;
         turns.next_id - 1
@@ -177,10 +228,13 @@ pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
         let f = f;
         THREAD_ID.set(id);
         HAS_TURN.set(false);
+        let no_handler = VolatileAccess::new();
         wait_for_turn(turns());
+        drop(no_handler);
         (f.0)();
         run_thread_destructors();
         destroy_thread_objects(id);
+        let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         turns.events += 1;
         end_turn(&mut turns);
