@@ -35,7 +35,7 @@ pub fn log_1(mut file: Ptr<i8>, mut line: i32, mut func: Ptr<i8>) {
     printf!(b"%s %d %s\n", (file).clone(), line, (func).clone());
 }
 pub fn line_2() -> i32 {
-    return (line!() as u32 as i32);
+    return (14_u32 as i32);
 }
 pub fn function_3() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"function");
@@ -58,10 +58,10 @@ fn main_0() -> i32 {
             Ptr::<i8>::from_string_literal(b"main"),
         )
     });
-    assert!((line!() as u32 > 0_u32));
+    assert!((21_u32 > 0_u32));
     assert!(
         (((elem!(
-            ({ base_name_0(Ptr::<i8>::from_string_literal(file!().as_bytes()),) }),
+            ({ base_name_0(Ptr::<i8>::from_string_literal(b"macros.cpp"),) }),
             0
         )
         .read()) as i32)

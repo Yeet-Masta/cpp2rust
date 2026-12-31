@@ -978,7 +978,7 @@ crate::operators!(
             && (0..m)
                 .all(|i| T::is_equal(LvalueRef::bind(x.offset(i)), LvalueRef::bind(y.offset(i))))
     },
-    is_not_equal = |a, b| !Self::is_equal(LvalueRef::bind(a), LvalueRef::bind(b)),
+    is_not_equal = |a, b| !<Self as Cpp17EqualityComparable>::is_equal(LvalueRef::bind(a), LvalueRef::bind(b)),
 );
 
 crate::operators!(
@@ -996,9 +996,9 @@ crate::operators!(
         }
         m < n
     },
-    is_greater = |a, b| Self::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
-    is_less_equal = |a, b| !Self::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
-    is_greater_equal = |a, b| !Self::is_less(LvalueRef::bind(a), LvalueRef::bind(b)),
+    is_greater = |a, b| <Self as LessThanComparable>::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
+    is_less_equal = |a, b| !<Self as LessThanComparable>::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
+    is_greater_equal = |a, b| !<Self as LessThanComparable>::is_less(LvalueRef::bind(a), LvalueRef::bind(b)),
 );
 
 impl<T: IsThreeWayComparable + ByteRepr, A: ByteRepr> CxxVector<T, A>
@@ -2386,7 +2386,7 @@ crate::operators_unsafe!(
             })
     },
     is_not_equal = |a, b| unsafe {
-        !Self::is_equal(LvalueRefUnsafe::bind(a.cast_mut()), LvalueRefUnsafe::bind(b.cast_mut()))
+        !<Self as Cpp17EqualityComparableUnsafe>::is_equal(LvalueRefUnsafe::bind(a.cast_mut()), LvalueRefUnsafe::bind(b.cast_mut()))
     },
 );
 
@@ -2411,13 +2411,13 @@ crate::operators_unsafe!(
         m < n
     },
     is_greater = |a, b| unsafe {
-        Self::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
+        <Self as LessThanComparableUnsafe>::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
     },
     is_less_equal = |a, b| unsafe {
-        !Self::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
+        !<Self as LessThanComparableUnsafe>::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
     },
     is_greater_equal = |a, b| unsafe {
-        !Self::is_less(LvalueRefUnsafe::bind(a), LvalueRefUnsafe::bind(b))
+        !<Self as LessThanComparableUnsafe>::is_less(LvalueRefUnsafe::bind(a), LvalueRefUnsafe::bind(b))
     },
 );
 
@@ -3627,3 +3627,13 @@ impl<T: CopyConstructibleUnsafe + Default> CopyAssignableUnsafe for Vec<T> {
         this
     }
 }
+
+crate::compare_mutable_operands!(less
+    [T: LessThanComparable + ByteRepr, A: ByteRepr] CxxVector<T, A>);
+crate::compare_mutable_operands!(equal
+    [T: Cpp17EqualityComparable + ByteRepr, A: ByteRepr] CxxVector<T, A>);
+crate::compare_mutable_operands_unsafe!(less
+    [T: LessThanComparableUnsafe, A: ZeroInitializationUnsafe + 'static] CxxVectorUnsafe<T, A>);
+crate::compare_mutable_operands_unsafe!(equal
+    [T: Cpp17EqualityComparableUnsafe, A: ZeroInitializationUnsafe + 'static]
+    CxxVectorUnsafe<T, A>);

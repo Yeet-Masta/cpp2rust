@@ -358,6 +358,91 @@ bool is_permutation(It1 first1, It1 last1, It2 first2) {
   return true;
 }
 
+template <class It1, class It2>
+bool is_permutation(It1 first1, It1 last1, It2 first2, It2 last2) {
+  long difference = 0;
+  for (It1 it = first1; it != last1; ++it) {
+    ++difference;
+  }
+  for (It2 it = first2; it != last2; ++it) {
+    --difference;
+  }
+  if (difference != 0) {
+    return false;
+  }
+  for (It1 it = first1; it != last1; ++it) {
+    for (It1 other = first1; other != last1; ++other) {
+      if (*other == *it) {
+        ++difference;
+      }
+    }
+    for (It2 other = first2; other != last2; ++other) {
+      if (*other == *it) {
+        --difference;
+      }
+    }
+    if (difference != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+template <class It1, class It2, class Pred>
+bool is_permutation(It1 first1, It1 last1, It2 first2, Pred pred) {
+  It2 last2 = first2;
+  for (It1 it = first1; it != last1; ++it) {
+    ++last2;
+  }
+  long difference = 0;
+  for (It1 it = first1; it != last1; ++it) {
+    for (It1 other = first1; other != last1; ++other) {
+      if (pred(*other, *it)) {
+        ++difference;
+      }
+    }
+    for (It2 other = first2; other != last2; ++other) {
+      if (pred(*other, *it)) {
+        --difference;
+      }
+    }
+    if (difference != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+template <class It1, class It2, class Pred>
+bool is_permutation(It1 first1, It1 last1, It2 first2, It2 last2, Pred pred) {
+  long difference = 0;
+  for (It1 it = first1; it != last1; ++it) {
+    ++difference;
+  }
+  for (It2 it = first2; it != last2; ++it) {
+    --difference;
+  }
+  if (difference != 0) {
+    return false;
+  }
+  for (It1 it = first1; it != last1; ++it) {
+    for (It1 other = first1; other != last1; ++other) {
+      if (pred(*other, *it)) {
+        ++difference;
+      }
+    }
+    for (It2 other = first2; other != last2; ++other) {
+      if (pred(*other, *it)) {
+        --difference;
+      }
+    }
+    if (difference != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
 // [alg.search]
 template <class It1, class It2>
 It1 search(It1 first, It1 last, It2 s_first, It2 s_last) {
@@ -435,6 +520,11 @@ It1 find_end(It1 first, It1 last, It2 s_first, It2 s_last) {
     first = found;
     ++first;
   }
+}
+
+template <class It, class Searcher>
+It search(It first, It last, const Searcher &searcher) {
+  return searcher(first, last).first;
 }
 
 // [alg.copy], [alg.move]
@@ -1220,14 +1310,34 @@ template <class It> void sort_heap(It first, It last) {
   }
 }
 
-template <class It> bool is_heap(It first, It last) {
+template <class It> It is_heap_until(It first, It last) {
   typename std::iterator_traits<It>::difference_type n = last - first;
   for (typename std::iterator_traits<It>::difference_type i = 1; i < n; ++i) {
     if (first[(i - 1) / 2] < first[i]) {
-      return false;
+      return first + i;
     }
   }
-  return true;
+  return last;
+}
+
+template <class It, class Compare>
+It is_heap_until(It first, It last, Compare comp) {
+  typename std::iterator_traits<It>::difference_type n = last - first;
+  for (typename std::iterator_traits<It>::difference_type i = 1; i < n; ++i) {
+    if (comp(first[(i - 1) / 2], first[i])) {
+      return first + i;
+    }
+  }
+  return last;
+}
+
+template <class It> bool is_heap(It first, It last) {
+  return cpp2rust_library::is_heap_until(first, last) == last;
+}
+
+template <class It, class Compare>
+bool is_heap(It first, It last, Compare comp) {
+  return cpp2rust_library::is_heap_until(first, last, comp) == last;
 }
 
 // [alg.sort]
@@ -1270,6 +1380,48 @@ void partial_sort(It first, It middle, It last, Compare comp) {
   cpp2rust_library::sort_heap(first, middle, comp);
 }
 
+template <class It, class Out>
+Out partial_sort_copy(It first, It last, Out out, Out out_last) {
+  Out middle = out;
+  for (; first != last && middle != out_last; ++first) {
+    *middle = *first;
+    ++middle;
+  }
+  if (middle == out) {
+    return middle;
+  }
+  cpp2rust_library::make_heap(out, middle);
+  for (; first != last; ++first) {
+    if (*first < *out) {
+      *out = *first;
+      cpp2rust_library::sift_down(out, middle - middle, middle - out);
+    }
+  }
+  cpp2rust_library::sort_heap(out, middle);
+  return middle;
+}
+
+template <class It, class Out, class Compare>
+Out partial_sort_copy(It first, It last, Out out, Out out_last, Compare comp) {
+  Out middle = out;
+  for (; first != last && middle != out_last; ++first) {
+    *middle = *first;
+    ++middle;
+  }
+  if (middle == out) {
+    return middle;
+  }
+  cpp2rust_library::make_heap(out, middle, comp);
+  for (; first != last; ++first) {
+    if (comp(*first, *out)) {
+      *out = *first;
+      cpp2rust_library::sift_down(out, middle - middle, middle - out, comp);
+    }
+  }
+  cpp2rust_library::sort_heap(out, middle, comp);
+  return middle;
+}
+
 template <class It>
 void nth_element(It first, [[maybe_unused]] It nth, It last) {
   std::sort(first, last);
@@ -1309,6 +1461,73 @@ template <class T> T max(std::initializer_list<T> list) {
     }
   }
   return *result;
+}
+
+template <class T, class Compare>
+T min(std::initializer_list<T> list, Compare comp) {
+  const T *result = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (comp(*it, *result)) {
+      result = it;
+    }
+  }
+  return *result;
+}
+
+template <class T, class Compare>
+T max(std::initializer_list<T> list, Compare comp) {
+  const T *result = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (comp(*result, *it)) {
+      result = it;
+    }
+  }
+  return *result;
+}
+
+template <class T>
+std::pair<const T &, const T &> minmax(const T &a, const T &b) {
+  if (b < a) {
+    return std::pair<const T &, const T &>(b, a);
+  }
+  return std::pair<const T &, const T &>(a, b);
+}
+
+template <class T, class Compare>
+std::pair<const T &, const T &> minmax(const T &a, const T &b, Compare comp) {
+  if (comp(b, a)) {
+    return std::pair<const T &, const T &>(b, a);
+  }
+  return std::pair<const T &, const T &>(a, b);
+}
+
+template <class T> std::pair<T, T> minmax(std::initializer_list<T> list) {
+  const T *low = list.begin();
+  const T *high = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (*it < *low) {
+      low = it;
+    }
+    if (!(*it < *high)) {
+      high = it;
+    }
+  }
+  return std::pair<T, T>(*low, *high);
+}
+
+template <class T, class Compare>
+std::pair<T, T> minmax(std::initializer_list<T> list, Compare comp) {
+  const T *low = list.begin();
+  const T *high = list.begin();
+  for (const T *it = list.begin(); it != list.end(); ++it) {
+    if (comp(*it, *low)) {
+      low = it;
+    }
+    if (!comp(*it, *high)) {
+      high = it;
+    }
+  }
+  return std::pair<T, T>(*low, *high);
 }
 
 template <class T> const T &clamp(const T &value, const T &low, const T &high) {
@@ -1405,6 +1624,32 @@ bool lexicographical_compare(It1 first1, It1 last1, It2 first2, It2 last2,
   return false;
 }
 
+#if __cplusplus >= 202002L
+template <class It1, class It2, class Compare>
+constexpr auto lexicographical_compare_three_way(It1 first1, It1 last1,
+                                                 It2 first2, It2 last2,
+                                                 Compare comp)
+    -> decltype(comp(*first1, *first2)) {
+  for (; first1 != last1 && first2 != last2; ++first1) {
+    auto order = comp(*first1, *first2);
+    if (order != 0) {
+      return order;
+    }
+    ++first2;
+  }
+  return first1 != last1   ? std::strong_ordering::greater
+         : first2 != last2 ? std::strong_ordering::less
+                           : std::strong_ordering::equal;
+}
+
+template <class It1, class It2>
+constexpr auto lexicographical_compare_three_way(It1 first1, It1 last1,
+                                                 It2 first2, It2 last2) {
+  return cpp2rust_library::lexicographical_compare_three_way(
+      first1, last1, first2, last2, std::compare_three_way());
+}
+#endif
+
 // [alg.permutation.generators]
 template <class It> bool next_permutation(It first, It last) {
   if (first == last) {
@@ -1477,6 +1722,153 @@ template <class It, class T> T reduce(It first, It last, T init) {
   return init;
 }
 
+template <class It>
+typename std::iterator_traits<It>::value_type reduce(It first, It last) {
+  typename std::iterator_traits<It>::value_type sum{};
+  for (; first != last; ++first) {
+    sum = std::move(sum) + *first;
+  }
+  return sum;
+}
+
+template <class It, class T, class Op>
+T reduce(It first, It last, T init, Op op) {
+  for (; first != last; ++first) {
+    init = op(std::move(init), *first);
+  }
+  return init;
+}
+
+template <class It1, class It2, class T>
+T transform_reduce(It1 first1, It1 last1, It2 first2, T init) {
+  for (; first1 != last1; ++first1) {
+    init = std::move(init) + *first1 * *first2;
+    ++first2;
+  }
+  return init;
+}
+
+template <class It1, class It2, class T, class Op1, class Op2>
+T transform_reduce(It1 first1, It1 last1, It2 first2, T init, Op1 op1,
+                   Op2 op2) {
+  for (; first1 != last1; ++first1) {
+    init = op1(std::move(init), op2(*first1, *first2));
+    ++first2;
+  }
+  return init;
+}
+
+template <class It, class T, class Op1, class Op2>
+T transform_reduce(It first, It last, T init, Op1 op1, Op2 op2) {
+  for (; first != last; ++first) {
+    init = op1(std::move(init), op2(*first));
+  }
+  return init;
+}
+
+template <class It, class Out, class T, class Op1, class Op2>
+Out transform_exclusive_scan(It first, It last, Out out, T init, Op1 op1,
+                             Op2 op2) {
+  for (; first != last; ++first) {
+    T sum = init;
+    // The input may be the output.
+    init = op1(std::move(init), op2(*first));
+    *out = std::move(sum);
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Op1, class Op2, class T>
+Out transform_inclusive_scan(It first, It last, Out out, Op1 op1, Op2 op2,
+                             T init) {
+  for (; first != last; ++first) {
+    init = op1(std::move(init), op2(*first));
+    *out = init;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Op1, class Op2>
+Out transform_inclusive_scan(It first, It last, Out out, Op1 op1, Op2 op2) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type sum = op2(*first);
+  *out = sum;
+  ++out;
+  for (++first; first != last; ++first) {
+    sum = op1(std::move(sum), op2(*first));
+    *out = sum;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class T, class Op>
+Out exclusive_scan(It first, It last, Out out, T init, Op op) {
+  for (; first != last; ++first) {
+    T sum = init;
+    init = op(std::move(init), *first);
+    *out = std::move(sum);
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class T>
+Out exclusive_scan(It first, It last, Out out, T init) {
+  for (; first != last; ++first) {
+    T sum = init;
+    init = std::move(init) + *first;
+    *out = std::move(sum);
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Op, class T>
+Out inclusive_scan(It first, It last, Out out, Op op, T init) {
+  for (; first != last; ++first) {
+    init = op(std::move(init), *first);
+    *out = init;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Op>
+Out inclusive_scan(It first, It last, Out out, Op op) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type sum = *first;
+  *out = sum;
+  ++out;
+  for (++first; first != last; ++first) {
+    sum = op(std::move(sum), *first);
+    *out = sum;
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out> Out inclusive_scan(It first, It last, Out out) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type sum = *first;
+  *out = sum;
+  ++out;
+  for (++first; first != last; ++first) {
+    sum = std::move(sum) + *first;
+    *out = sum;
+    ++out;
+  }
+  return out;
+}
+
 template <class It1, class It2, class T>
 T inner_product(It1 first1, It1 last1, It2 first2, T init) {
   for (; first1 != last1; ++first1) {
@@ -1510,6 +1902,22 @@ template <class It, class Out> Out partial_sum(It first, It last, Out out) {
   return out;
 }
 
+template <class It, class Out, class Op>
+Out partial_sum(It first, It last, Out out, Op op) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type sum = *first;
+  *out = sum;
+  ++out;
+  for (++first; first != last; ++first) {
+    sum = op(std::move(sum), *first);
+    *out = sum;
+    ++out;
+  }
+  return out;
+}
+
 template <class It, class Out>
 Out adjacent_difference(It first, It last, Out out) {
   if (first == last) {
@@ -1521,6 +1929,23 @@ Out adjacent_difference(It first, It last, Out out) {
   for (++first; first != last; ++first) {
     typename std::iterator_traits<It>::value_type value = *first;
     *out = value - previous;
+    previous = std::move(value);
+    ++out;
+  }
+  return out;
+}
+
+template <class It, class Out, class Op>
+Out adjacent_difference(It first, It last, Out out, Op op) {
+  if (first == last) {
+    return out;
+  }
+  typename std::iterator_traits<It>::value_type previous = *first;
+  *out = previous;
+  ++out;
+  for (++first; first != last; ++first) {
+    typename std::iterator_traits<It>::value_type value = *first;
+    *out = op(value, std::move(previous));
     previous = std::move(value);
     ++out;
   }

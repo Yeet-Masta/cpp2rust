@@ -110,10 +110,7 @@ unsafe fn f27(a0: i32) -> i32 {
 }
 
 fn f28(a0: u32) -> u32 {
-    {
-        ::std::thread::sleep(::std::time::Duration::from_secs(a0 as u64));
-        0
-    }
+    libcc2rs::sleep(a0)
 }
 
 fn f29(a0: u32) -> i32 {
@@ -121,4 +118,12 @@ fn f29(a0: u32) -> i32 {
         ::std::thread::sleep(::std::time::Duration::from_micros(a0 as u64));
         0
     }
+}
+
+fn f30(a0: u32) -> u32 {
+    libcc2rs::alarm(a0)
+}
+
+fn f31() -> i32 {
+    libcc2rs::pause()
 }

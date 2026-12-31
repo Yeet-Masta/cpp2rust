@@ -25,7 +25,7 @@ pub unsafe fn log_1(mut file: *const libc::c_char, mut line: i32, mut func: *con
     );
 }
 pub unsafe fn line_2() -> i32 {
-    return (line!() as u32 as i32);
+    return (14_u32 as i32);
 }
 pub unsafe fn function_3() -> *const libc::c_char {
     return c"function".as_ptr();
@@ -44,10 +44,9 @@ unsafe fn main_0() -> i32 {
         (c"main".as_ptr()),
     );
     log_1(c"macros.cpp".as_ptr(), 20, c"main".as_ptr());
-    assert!(((line!() as u32) > (0_u32)));
+    assert!(((21_u32) > (0_u32)));
     assert!(
-        (((*base_name_0(concat!(file!(), "\0").as_ptr() as *const libc::c_char,)
-            .offset((0) as isize)) as i32)
+        (((*base_name_0(c"macros.cpp".as_ptr(),).offset((0) as isize)) as i32)
             != (('\0' as libc::c_char) as i32))
     );
     assert!(((line_2()) > (0)));

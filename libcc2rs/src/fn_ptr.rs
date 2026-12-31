@@ -167,6 +167,19 @@ impl<T: FnSig> FnPtr<T> {
         self.addr == 0
     }
 
+    // A pointer that can only be compared, like SIG_IGN of C.
+    pub fn from_int(addr: usize) -> Self {
+        FnPtr {
+            addr,
+            current: None,
+            original: None,
+        }
+    }
+
+    pub fn to_int(&self) -> usize {
+        self.addr
+    }
+
     #[inline]
     pub fn new(f: T) -> Self {
         FnPtr {

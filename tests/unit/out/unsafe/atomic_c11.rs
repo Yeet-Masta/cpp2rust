@@ -20,8 +20,8 @@ pub static mut arr_1: std::cell::LazyCell<[i32; 4]> =
 pub static mut d_2: std::cell::LazyCell<f64> = std::cell::LazyCell::new(|| unsafe { 1.5_f64 });
 pub static mut total_3: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 3_i64 });
 pub unsafe fn get_4(mut p: *const i32) -> i32 {
-    return ((::libcc2rs::atomic_load_unsafe((p).cast_mut()))
-        + (::libcc2rs::atomic_load_unsafe((p).cast_mut())));
+    return ((::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut()))
+        + (::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut())));
 }
 pub fn main() {
     unsafe {

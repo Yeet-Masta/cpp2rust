@@ -290,6 +290,104 @@ macro_rules! impl_less_than_comparable_unsafe {
     )*};
 }
 
+// The comparisons of operands that aren't constant, which algorithms do with the
+// elements of a range, are those of constants for a type of the library.
+#[macro_export]
+macro_rules! compare_mutable_operands {
+    (@impl $trait:ident $result:ident $write:ident $test:ident [$($gen:tt)*] $ty:ty;) => {};
+    (@impl $trait:ident $result:ident $write:ident $test:ident [$($gen:tt)*] $ty:ty;
+        $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::$trait<$ty, $l, $r> for $ty
+        where
+            $ty: $crate::$trait,
+        {
+            type $result = bool;
+
+            fn $write(__return: $crate::Ptr<bool>, a: $l, b: $r) {
+                __return.write(<Self as $crate::$trait<$ty, $l, $r>>::$test(a, b));
+            }
+
+            fn $test(a: $l, b: $r) -> bool {
+                <Self as $crate::$trait>::$test(
+                    $crate::LvalueRef::bind(a.as_pointer()),
+                    $crate::LvalueRef::bind(b.as_pointer()),
+                )
+            }
+        }
+        $crate::compare_mutable_operands!(@impl $trait $result $write $test [$($gen)*] $ty;
+            $($rest)*);
+    };
+    (@each $trait:ident $result:ident $write:ident $test:ident $gen:tt $ty:ty) => {
+        $crate::compare_mutable_operands!(@impl $trait $result $write $test $gen $ty;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$crate::Const<$ty>>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$ty>;);
+    };
+    (less [$($gen:tt)*] $ty:ty) => {
+        $crate::compare_mutable_operands!(@each
+            LessThanComparable Result less is_less [$($gen)*] $ty);
+    };
+    (equal [$($gen:tt)*] $ty:ty) => {
+        $crate::compare_mutable_operands!(@each
+            Cpp17EqualityComparable EqualResult equal is_equal [$($gen)*] $ty);
+    };
+}
+
+#[macro_export]
+macro_rules! compare_mutable_operands_unsafe {
+    (@impl $trait:ident $result:ident $write:ident $test:ident [$($gen:tt)*] $ty:ty;) => {};
+    (@impl $trait:ident $result:ident $write:ident $test:ident [$($gen:tt)*] $ty:ty;
+        $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::$trait<$ty, $l, $r> for $ty
+        where
+            $ty: $crate::$trait,
+        {
+            type $result = bool;
+
+            unsafe fn $write(__return: *mut bool, a: $l, b: $r) {
+                unsafe { __return.write(<Self as $crate::$trait<$ty, $l, $r>>::$test(a, b)) };
+            }
+
+            unsafe fn $test(a: $l, b: $r) -> bool {
+                unsafe {
+                    <Self as $crate::$trait>::$test(
+                        $crate::LvalueRefUnsafe::bind(a.as_ptr() as *const $ty),
+                        $crate::LvalueRefUnsafe::bind(b.as_ptr() as *const $ty),
+                    )
+                }
+            }
+        }
+        $crate::compare_mutable_operands_unsafe!(@impl $trait $result $write $test [$($gen)*] $ty;
+            $($rest)*);
+    };
+    (@each $trait:ident $result:ident $write:ident $test:ident $gen:tt $ty:ty) => {
+        $crate::compare_mutable_operands_unsafe!(@impl $trait $result $write $test $gen $ty;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$ty>;);
+    };
+    (less [$($gen:tt)*] $ty:ty) => {
+        $crate::compare_mutable_operands_unsafe!(@each
+            LessThanComparableUnsafe Result less is_less [$($gen)*] $ty);
+    };
+    (equal [$($gen:tt)*] $ty:ty) => {
+        $crate::compare_mutable_operands_unsafe!(@each
+            Cpp17EqualityComparableUnsafe EqualResult equal is_equal [$($gen)*] $ty);
+    };
+}
+
+compare_mutable_operands!(less [T: LessThanComparable] Box<[T]>);
+compare_mutable_operands!(equal [T: Cpp17EqualityComparable] Box<[T]>);
+compare_mutable_operands!(less [A: LessThanComparable, B: LessThanComparable] (Value<A>, Value<B>));
+compare_mutable_operands!(equal
+    [A: Cpp17EqualityComparable, B: Cpp17EqualityComparable] (Value<A>, Value<B>));
+compare_mutable_operands_unsafe!(less [T: LessThanComparableUnsafe, const N: usize] [T; N]);
+compare_mutable_operands_unsafe!(equal [T: Cpp17EqualityComparableUnsafe, const N: usize] [T; N]);
+compare_mutable_operands_unsafe!(less
+    [A: LessThanComparableUnsafe, B: LessThanComparableUnsafe] (A, B));
+compare_mutable_operands_unsafe!(equal
+    [A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe] (A, B));
+
 impl_less_than_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
@@ -301,34 +399,6 @@ impl_less_than_comparable_unsafe!(
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T> *mut T, <T> *const T,
 );
-
-impl<T: LessThanComparable> LessThanComparable for Vec<T>
-where
-    Self: ByteRepr,
-{
-    type Result = bool;
-
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less(a, b));
-    }
-
-    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        let (a, b) = (a.as_pointer(), b.as_pointer());
-        let (m, n) = (a.with(Vec::len), b.with(Vec::len));
-        let (a, b) = (a.decay(), b.decay());
-        for i in 0..m.min(n) {
-            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
-            if T::is_less(x, y) {
-                return true;
-            }
-            let (x, y) = (LvalueRef::bind(b.offset(i)), LvalueRef::bind(a.offset(i)));
-            if T::is_less(x, y) {
-                return false;
-            }
-        }
-        m < n
-    }
-}
 
 impl<T: LessThanComparable> LessThanComparable for Box<[T]> {
     type Result = bool;
@@ -382,43 +452,6 @@ where
             return false;
         }
         B::is_less(LvalueRef::bind(a1), LvalueRef::bind(b1))
-    }
-}
-
-impl<T: LessThanComparableUnsafe> LessThanComparableUnsafe for Vec<T> {
-    type Result = bool;
-
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less(a, b)) }
-    }
-
-    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
-        unsafe {
-            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
-            let (m, n) = ((*a).len(), (*b).len());
-            let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
-            for i in 0..m.min(n) {
-                let (x, y) = (
-                    LvalueRefUnsafe::bind(a.add(i)),
-                    LvalueRefUnsafe::bind(b.add(i)),
-                );
-                if T::is_less(x, y) {
-                    return true;
-                }
-                let (x, y) = (
-                    LvalueRefUnsafe::bind(b.add(i)),
-                    LvalueRefUnsafe::bind(a.add(i)),
-                );
-                if T::is_less(x, y) {
-                    return false;
-                }
-            }
-            m < n
-        }
     }
 }
 
@@ -617,45 +650,6 @@ impl_not_equal_comparable!(
     <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
 
-impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
-where
-    Self: ByteRepr,
-{
-    type EqualResult = bool;
-
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(a, b));
-    }
-
-    fn is_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        let (a, b) = (a.as_pointer(), b.as_pointer());
-        let len = a.with(Vec::len);
-        if len != b.with(Vec::len) {
-            return false;
-        }
-        let (a, b) = (a.decay(), b.decay());
-        (0..len).all(|i| {
-            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
-            T::is_equal(x, y)
-        })
-    }
-}
-
-impl<T: Cpp17EqualityComparable> NotEqualComparable for Vec<T>
-where
-    Self: ByteRepr,
-{
-    type NotEqualResult = bool;
-
-    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(a, b));
-    }
-
-    fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        !Self::is_equal(a, b)
-    }
-}
-
 impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Box<[T]> {
     type EqualResult = bool;
 
@@ -685,7 +679,7 @@ impl<T: Cpp17EqualityComparable> NotEqualComparable for Box<[T]> {
     }
 
     fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        !Self::is_equal(a, b)
+        !<Self as Cpp17EqualityComparable>::is_equal(a, b)
     }
 }
 
@@ -729,7 +723,7 @@ where
     }
 
     fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        !Self::is_equal(a, b)
+        !<Self as Cpp17EqualityComparable>::is_equal(a, b)
     }
 }
 
@@ -746,55 +740,6 @@ impl_not_equal_comparable_unsafe!(
     <T> *mut T, <T> *const T, <T> Option<T>, <> crate::DataMemberPointer,
     <F: crate::member_ptr::FunctionValue> crate::MemberFunctionPointer<F>,
 );
-
-impl<T: Cpp17EqualityComparableUnsafe> Cpp17EqualityComparableUnsafe for Vec<T> {
-    type EqualResult = bool;
-
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(a, b)) }
-    }
-
-    unsafe fn is_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
-        unsafe {
-            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
-            let len = (*a).len();
-            if len != (*b).len() {
-                return false;
-            }
-            let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
-            (0..len).all(|i| {
-                let (x, y) = (
-                    LvalueRefUnsafe::bind(a.add(i)),
-                    LvalueRefUnsafe::bind(b.add(i)),
-                );
-                T::is_equal(x, y)
-            })
-        }
-    }
-}
-
-impl<T: Cpp17EqualityComparableUnsafe> NotEqualComparableUnsafe for Vec<T> {
-    type NotEqualResult = bool;
-
-    unsafe fn not_equal(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(a, b)) }
-    }
-
-    unsafe fn is_not_equal(
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe { !Self::is_equal(a, b) }
-    }
-}
 
 impl<T: Cpp17EqualityComparableUnsafe, const N: usize> Cpp17EqualityComparableUnsafe for [T; N] {
     type EqualResult = bool;
@@ -834,7 +779,7 @@ impl<T: Cpp17EqualityComparableUnsafe, const N: usize> NotEqualComparableUnsafe 
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<Self>>,
     ) -> bool {
-        unsafe { !Self::is_equal(a, b) }
+        unsafe { !<Self as Cpp17EqualityComparableUnsafe>::is_equal(a, b) }
     }
 }
 
@@ -887,7 +832,7 @@ impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe> NotEqua
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<Self>>,
     ) -> bool {
-        unsafe { !Self::is_equal(a, b) }
+        unsafe { !<Self as Cpp17EqualityComparableUnsafe>::is_equal(a, b) }
     }
 }
 
@@ -1517,6 +1462,104 @@ impl<T: LessThanComparableUnsafe> SynthThreeWayUnsafe<T> for FalseType {
 }
 
 // [expos.only.entity]/3: synth-three-way-result<T>.
+// [pairs.spec]: a pair is compared by its members, with the common category of
+// their orders.
+pub struct PairOrder;
+
+impl<A, B> IsThreeWayComparable for (A, B) {
+    type Type = PairOrder;
+}
+
+pub trait CommonCategory<U>: Sized {
+    type Type: Into<PartialOrdering> + From<StrongOrdering> + From<Self> + From<U> + Copy;
+}
+
+macro_rules! common_category {
+    ($($a:ident, $b:ident => $common:ident;)*) => {$(
+        impl CommonCategory<$b> for $a {
+            type Type = $common;
+        }
+    )*};
+}
+
+common_category!(
+    StrongOrdering, StrongOrdering => StrongOrdering;
+    StrongOrdering, WeakOrdering => WeakOrdering;
+    StrongOrdering, PartialOrdering => PartialOrdering;
+    WeakOrdering, StrongOrdering => WeakOrdering;
+    WeakOrdering, WeakOrdering => WeakOrdering;
+    WeakOrdering, PartialOrdering => PartialOrdering;
+    PartialOrdering, StrongOrdering => PartialOrdering;
+    PartialOrdering, WeakOrdering => PartialOrdering;
+    PartialOrdering, PartialOrdering => PartialOrdering;
+);
+
+impl<A, B> SynthThreeWay<(Value<A>, Value<B>)> for PairOrder
+where
+    A: IsThreeWayComparable + ByteRepr,
+    B: IsThreeWayComparable + ByteRepr,
+    A::Type: SynthThreeWay<A>,
+    B::Type: SynthThreeWay<B>,
+    SynthThreeWayResult<A>: CommonCategory<SynthThreeWayResult<B>>,
+    (Value<A>, Value<B>): ByteRepr,
+{
+    type Result = <SynthThreeWayResult<A> as CommonCategory<SynthThreeWayResult<B>>>::Type;
+
+    fn synth_three_way(
+        t: LvalueRef<Const<(Value<A>, Value<B>)>>,
+        u: LvalueRef<Const<(Value<A>, Value<B>)>>,
+    ) -> Self::Result {
+        let pointers = |pair: &(Value<A>, Value<B>)| {
+            (
+                AsPointer::<A>::as_pointer(&pair.0),
+                AsPointer::<B>::as_pointer(&pair.1),
+            )
+        };
+        let (t0, t1) = t.as_pointer().with(pointers);
+        let (u0, u1) = u.as_pointer().with(pointers);
+        let order = synth_three_way::<A>(LvalueRef::bind(t0), LvalueRef::bind(u0));
+        if crate::is_neq(order) {
+            return Self::Result::from(order);
+        }
+        Self::Result::from(synth_three_way::<B>(
+            LvalueRef::bind(t1),
+            LvalueRef::bind(u1),
+        ))
+    }
+}
+
+impl<A, B> SynthThreeWayUnsafe<(A, B)> for PairOrder
+where
+    A: IsThreeWayComparable,
+    B: IsThreeWayComparable,
+    A::Type: SynthThreeWayUnsafe<A>,
+    B::Type: SynthThreeWayUnsafe<B>,
+    SynthThreeWayResultUnsafe<A>: CommonCategory<SynthThreeWayResultUnsafe<B>>,
+{
+    type Result =
+        <SynthThreeWayResultUnsafe<A> as CommonCategory<SynthThreeWayResultUnsafe<B>>>::Type;
+
+    unsafe fn synth_three_way(
+        t: LvalueRefUnsafe<Const<(A, B)>>,
+        u: LvalueRefUnsafe<Const<(A, B)>>,
+    ) -> Self::Result {
+        let (t, u) = (t.as_const_ptr(), u.as_const_ptr());
+        unsafe {
+            let order = synth_three_way_unsafe::<A>(
+                LvalueRefUnsafe::bind(&raw const (*t).0),
+                LvalueRefUnsafe::bind(&raw const (*u).0),
+            );
+            if crate::is_neq(order) {
+                return Self::Result::from(order);
+            }
+            Self::Result::from(synth_three_way_unsafe::<B>(
+                LvalueRefUnsafe::bind(&raw const (*t).1),
+                LvalueRefUnsafe::bind(&raw const (*u).1),
+            ))
+        }
+    }
+}
+
 pub type SynthThreeWayResult<T> = <<T as IsThreeWayComparable>::Type as SynthThreeWay<T>>::Result;
 
 pub type SynthThreeWayResultUnsafe<T> =

@@ -168,6 +168,33 @@ pub unsafe fn atomic_update_unsafe<T: Copy>(ptr: *mut T, f: impl Fn(T) -> T) -> 
     }
 }
 
+// The accesses of a volatile object, which the compiler can't remove, repeat or
+// reorder among themselves, e.g. as a signal handler or a device sees them.
+/// # Safety
+/// The pointer is to an object.
+pub unsafe fn volatile_load_unsafe<T>(ptr: *mut T) -> T {
+    unsafe { ptr.read_volatile() }
+}
+
+/// # Safety
+/// The pointer is to an object.
+pub unsafe fn volatile_store_unsafe<T>(ptr: *mut T, value: T) {
+    unsafe { ptr.write_volatile(value) }
+}
+
+/// Returns the values before and after.
+///
+/// # Safety
+/// The pointer is to an object.
+pub unsafe fn volatile_update_unsafe<T: Clone>(ptr: *mut T, f: impl Fn(T) -> T) -> (T, T) {
+    unsafe {
+        let old = ptr.read_volatile();
+        let new = f(old.clone());
+        ptr.write_volatile(new.clone());
+        (old, new)
+    }
+}
+
 pub fn atomic_fence() {
     fence(SeqCst);
 }

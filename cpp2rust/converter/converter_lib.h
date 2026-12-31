@@ -230,6 +230,9 @@ const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr);
 
 bool IsUnsignedArithOp(const clang::BinaryOperator *expr);
 
+// Whether each access of an object of the type is observable, and copies it.
+bool IsVolatileScalar(clang::QualType type);
+
 // The type of the value of an _Atomic type, or type itself.
 clang::QualType GetAtomicValueType(clang::QualType type);
 

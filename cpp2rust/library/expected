@@ -1,0 +1,996 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [expected]: the value and the error are on the heap, as that of an optional.
+#ifndef _GLIBCXX_EXPECTED
+#define _GLIBCXX_EXPECTED
+
+#include <bits/c++config.h>
+#define __glibcxx_want_expected
+#include <bits/version.h>
+
+#ifdef __cpp_lib_expected
+#include <bits/invoke.h>
+#include <concepts>
+#include <exception>
+#include <initializer_list>
+#include <type_traits>
+#include <utility>
+
+// Not a system header, even if one includes it.
+# 23 "expected"
+namespace std {
+template <class E> class unexpected;
+template <class T, class E> class expected;
+template <class E> class bad_expected_access;
+
+template <> class bad_expected_access<void> : public exception {
+protected:
+  bad_expected_access() noexcept {}
+  bad_expected_access(const bad_expected_access &) = default;
+  bad_expected_access(bad_expected_access &&) = default;
+  bad_expected_access &operator=(const bad_expected_access &) = default;
+  bad_expected_access &operator=(bad_expected_access &&) = default;
+  ~bad_expected_access() = default;
+
+public:
+  const char *what() const noexcept override {
+    return "bad access to std::expected without expected value";
+  }
+};
+
+template <class E>
+class bad_expected_access : public bad_expected_access<void> {
+public:
+  explicit bad_expected_access(E error) : error_(std::move(error)) {}
+  E &error() & noexcept { return error_; }
+  const E &error() const & noexcept { return error_; }
+  E &&error() && noexcept { return std::move(error_); }
+  const E &&error() const && noexcept { return std::move(error_); }
+
+private:
+  E error_;
+};
+
+struct unexpect_t {
+  explicit unexpect_t() = default;
+};
+inline constexpr unexpect_t unexpect{};
+
+template <class T> struct cpp2rust_is_expected : false_type {};
+template <class T, class E>
+struct cpp2rust_is_expected<expected<T, E>> : true_type {};
+template <class T> struct cpp2rust_is_unexpected : false_type {};
+template <class E> struct cpp2rust_is_unexpected<unexpected<E>> : true_type {};
+
+template <class E> class unexpected {
+  static_assert(is_object_v<E> && !is_array_v<E> && !is_const_v<E> &&
+                !is_volatile_v<E> && !cpp2rust_is_unexpected<E>::value);
+
+public:
+  unexpected(const unexpected &) = default;
+  unexpected(unexpected &&) = default;
+  template <class G = E>
+    requires(!is_same_v<remove_cvref_t<G>, unexpected> &&
+             !is_same_v<remove_cvref_t<G>, in_place_t> &&
+             is_constructible_v<E, G>)
+  explicit unexpected(G &&error) : error_(std::forward<G>(error)) {}
+  template <class... Args>
+    requires is_constructible_v<E, Args...>
+  explicit unexpected(in_place_t, Args &&...args)
+      : error_(std::forward<Args>(args)...) {}
+  template <class U, class... Args>
+    requires is_constructible_v<E, initializer_list<U> &, Args...>
+  explicit unexpected(in_place_t, initializer_list<U> list, Args &&...args)
+      : error_(list, std::forward<Args>(args)...) {}
+  unexpected &operator=(const unexpected &) = default;
+  unexpected &operator=(unexpected &&) = default;
+
+  const E &error() const & noexcept { return error_; }
+  E &error() & noexcept { return error_; }
+  const E &&error() const && noexcept { return std::move(error_); }
+  E &&error() && noexcept { return std::move(error_); }
+  void swap(unexpected &other) noexcept(is_nothrow_swappable_v<E>) {
+    using std::swap;
+    swap(error_, other.error_);
+  }
+
+private:
+  E error_;
+};
+
+template <class E> unexpected(E) -> unexpected<E>;
+
+template <class E, class G>
+bool operator==(const unexpected<E> &a, const unexpected<G> &b) {
+  return a.error() == b.error();
+}
+template <class E>
+  requires is_swappable_v<E>
+void swap(unexpected<E> &a, unexpected<E> &b) noexcept(noexcept(a.swap(b))) {
+  a.swap(b);
+}
+
+// Whether an object of type T can be made from an expected<U, G> itself,
+// instead of from its value or error.
+template <class T, class U, class G>
+struct cpp2rust_constructs_from_expected
+    : disjunction<is_constructible<T, expected<U, G> &>,
+                  is_constructible<T, expected<U, G>>,
+                  is_constructible<T, const expected<U, G> &>,
+                  is_constructible<T, const expected<U, G>>> {};
+template <class T, class U, class G>
+struct cpp2rust_converts_from_expected
+    : disjunction<cpp2rust_constructs_from_expected<T, U, G>,
+                  is_convertible<expected<U, G> &, T>,
+                  is_convertible<expected<U, G>, T>,
+                  is_convertible<const expected<U, G> &, T>,
+                  is_convertible<const expected<U, G>, T>> {};
+
+// Whether expected<T, E> is constructed from the value or the error of an
+// expected<U, G>, which have the types FromU and FromG.
+template <class T, class E, class U, class G, class FromU, class FromG>
+struct cpp2rust_converts_expected
+    : conjunction<
+          negation<is_same<expected<T, E>, expected<U, G>>>,
+          is_constructible<T, FromU>, is_constructible<E, FromG>,
+          disjunction<is_same<remove_cv_t<T>, bool>,
+                      negation<cpp2rust_converts_from_expected<T, U, G>>>,
+          negation<cpp2rust_constructs_from_expected<unexpected<E>, U, G>>> {};
+
+// What a special member function takes for its class if the types don't support
+// it, which makes it another function.
+struct cpp2rust_expected_unusable {
+  cpp2rust_expected_unusable(int, int, int);
+};
+
+// Replaces the object at from by one at to, with the moves that the standard
+// prescribes; from remains as it was if the construction throws.
+template <class To, class From, class Arg>
+void cpp2rust_reinit_expected(To *&to, From *&from, Arg &&arg) {
+  if constexpr (is_nothrow_constructible_v<To, Arg>) {
+    delete from;
+    from = nullptr;
+    to = new To(std::forward<Arg>(arg));
+  } else if constexpr (is_nothrow_move_constructible_v<To>) {
+    To object(std::forward<Arg>(arg));
+    delete from;
+    from = nullptr;
+    to = new To(std::move(object));
+  } else {
+    From saved(std::move(*from));
+    delete from;
+    from = nullptr;
+    try {
+      to = new To(std::forward<Arg>(arg));
+    } catch (...) {
+      from = new From(std::move(saved));
+      throw;
+    }
+  }
+}
+
+// Selects the constructors that take the result of a function, without a move.
+struct cpp2rust_invoke_value_t {};
+struct cpp2rust_invoke_error_t {};
+
+template <class T, class E> class expected {
+  static_assert(!is_reference_v<T> && !is_function_v<T> && !is_array_v<T> &&
+                !is_same_v<remove_cv_t<T>, in_place_t> &&
+                !is_same_v<remove_cv_t<T>, unexpect_t> &&
+                !cpp2rust_is_unexpected<remove_cv_t<T>>::value);
+
+  template <bool Enabled>
+  using operand_ = conditional_t<Enabled, expected, cpp2rust_expected_unusable>;
+  static constexpr bool copies_ =
+      is_copy_constructible_v<T> && is_copy_constructible_v<E>;
+  static constexpr bool moves_ =
+      is_move_constructible_v<T> && is_move_constructible_v<E>;
+  static constexpr bool copy_assigns_ = copies_ && is_copy_assignable_v<T> &&
+                                        is_copy_assignable_v<E> &&
+                                        (is_nothrow_move_constructible_v<T> ||
+                                         is_nothrow_move_constructible_v<E>);
+  static constexpr bool move_assigns_ = moves_ && is_move_assignable_v<T> &&
+                                        is_move_assignable_v<E> &&
+                                        (is_nothrow_move_constructible_v<T> ||
+                                         is_nothrow_move_constructible_v<E>);
+
+public:
+  using value_type = T;
+  using error_type = E;
+  using unexpected_type = unexpected<E>;
+  template <class U> using rebind = expected<U, error_type>;
+
+  expected()
+    requires is_default_constructible_v<T>
+      : value_(new T()), error_(nullptr) {}
+  expected(const operand_<!copies_> &) = delete;
+  expected(const operand_<copies_> &other) : value_(nullptr), error_(nullptr) {
+    if (other.value_ != nullptr) {
+      value_ = new T(*other.value_);
+    } else {
+      error_ = new E(*other.error_);
+    }
+  }
+  expected(operand_<moves_> &&other) noexcept(
+      is_nothrow_move_constructible_v<T> && is_nothrow_move_constructible_v<E>)
+      : value_(nullptr), error_(nullptr) {
+    if (other.value_ != nullptr) {
+      value_ = new T(std::move(*other.value_));
+    } else {
+      error_ = new E(std::move(*other.error_));
+    }
+  }
+  template <class U, class G>
+    requires cpp2rust_converts_expected<T, E, U, G, const U &, const G &>::value
+  explicit(!is_convertible_v<const U &, T> || !is_convertible_v<const G &, E>)
+      expected(const expected<U, G> &other)
+      : value_(nullptr), error_(nullptr) {
+    if (other.has_value()) {
+      value_ = new T(*other);
+    } else {
+      error_ = new E(other.error());
+    }
+  }
+  template <class U, class G>
+    requires cpp2rust_converts_expected<T, E, U, G, U, G>::value
+  explicit(!is_convertible_v<U, T> || !is_convertible_v<G, E>)
+      expected(expected<U, G> &&other)
+      : value_(nullptr), error_(nullptr) {
+    if (other.has_value()) {
+      value_ = new T(*std::move(other));
+    } else {
+      error_ = new E(std::move(other).error());
+    }
+  }
+  template <class U = remove_cv_t<T>>
+    requires(!is_same_v<remove_cvref_t<U>, in_place_t> &&
+             !is_same_v<remove_cvref_t<U>, expected> &&
+             !is_same_v<remove_cvref_t<U>, unexpect_t> &&
+             !cpp2rust_is_unexpected<remove_cvref_t<U>>::value &&
+             !(is_same_v<remove_cv_t<T>, bool> &&
+               cpp2rust_is_expected<remove_cvref_t<U>>::value) &&
+             is_constructible_v<T, U>)
+  explicit(!is_convertible_v<U, T>) expected(U &&value)
+      : value_(new T(std::forward<U>(value))), error_(nullptr) {}
+  template <class G>
+    requires is_constructible_v<E, const G &>
+  explicit(!is_convertible_v<const G &, E>) expected(const unexpected<G> &other)
+      : value_(nullptr), error_(new E(other.error())) {}
+  template <class G>
+    requires is_constructible_v<E, G>
+  explicit(!is_convertible_v<G, E>) expected(unexpected<G> &&other)
+      : value_(nullptr), error_(new E(std::move(other).error())) {}
+  template <class... Args>
+    requires is_constructible_v<T, Args...>
+  explicit expected(in_place_t, Args &&...args)
+      : value_(new T(std::forward<Args>(args)...)), error_(nullptr) {}
+  template <class U, class... Args>
+    requires is_constructible_v<T, initializer_list<U> &, Args...>
+  explicit expected(in_place_t, initializer_list<U> list, Args &&...args)
+      : value_(new T(list, std::forward<Args>(args)...)), error_(nullptr) {}
+  template <class... Args>
+    requires is_constructible_v<E, Args...>
+  explicit expected(unexpect_t, Args &&...args)
+      : value_(nullptr), error_(new E(std::forward<Args>(args)...)) {}
+  template <class U, class... Args>
+    requires is_constructible_v<E, initializer_list<U> &, Args...>
+  explicit expected(unexpect_t, initializer_list<U> list, Args &&...args)
+      : value_(nullptr), error_(new E(list, std::forward<Args>(args)...)) {}
+  template <class F, class... Args>
+  expected(cpp2rust_invoke_value_t, F &&f, Args &&...args)
+      : value_(new T(
+            std::__invoke(std::forward<F>(f), std::forward<Args>(args)...))),
+        error_(nullptr) {}
+  template <class F, class G>
+  expected(cpp2rust_invoke_error_t, F &&f, G &&error)
+      : value_(nullptr),
+        error_(
+            new E(std::__invoke(std::forward<F>(f), std::forward<G>(error)))) {}
+  ~expected() {
+    delete value_;
+    delete error_;
+  }
+
+  expected &operator=(const operand_<!copy_assigns_> &) = delete;
+  expected &operator=(const operand_<copy_assigns_> &other) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.value_ != nullptr) {
+      assign_value(*other.value_);
+    } else {
+      assign_error(*other.error_);
+    }
+    return *this;
+  }
+  expected &operator=(operand_<move_assigns_> &&other) noexcept(
+      is_nothrow_move_constructible_v<T> && is_nothrow_move_assignable_v<T> &&
+      is_nothrow_move_constructible_v<E> && is_nothrow_move_assignable_v<E>) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.value_ != nullptr) {
+      assign_value(std::move(*other.value_));
+    } else {
+      assign_error(std::move(*other.error_));
+    }
+    return *this;
+  }
+  template <class U = remove_cv_t<T>>
+    requires(!is_same_v<expected, remove_cvref_t<U>> &&
+             !cpp2rust_is_unexpected<remove_cvref_t<U>>::value &&
+             is_constructible_v<T, U> && is_assignable_v<T &, U>)
+  expected &operator=(U &&value) {
+    assign_value(std::forward<U>(value));
+    return *this;
+  }
+  template <class G>
+    requires(is_constructible_v<E, const G &> &&
+             is_assignable_v<E &, const G &>)
+  expected &operator=(const unexpected<G> &other) {
+    assign_error(other.error());
+    return *this;
+  }
+  template <class G>
+    requires(is_constructible_v<E, G> && is_assignable_v<E &, G>)
+  expected &operator=(unexpected<G> &&other) {
+    assign_error(std::move(other).error());
+    return *this;
+  }
+
+  template <class... Args>
+    requires is_nothrow_constructible_v<T, Args...>
+  T &emplace(Args &&...args) noexcept {
+    clear();
+    value_ = new T(std::forward<Args>(args)...);
+    return *value_;
+  }
+  template <class U, class... Args>
+    requires is_nothrow_constructible_v<T, initializer_list<U> &, Args...>
+  T &emplace(initializer_list<U> list, Args &&...args) noexcept {
+    clear();
+    value_ = new T(list, std::forward<Args>(args)...);
+    return *value_;
+  }
+  void swap(expected &other) noexcept(is_nothrow_move_constructible_v<T> &&
+                                      is_nothrow_swappable_v<T> &&
+                                      is_nothrow_move_constructible_v<E> &&
+                                      is_nothrow_swappable_v<E>)
+    requires(is_swappable_v<T> && is_swappable_v<E> && moves_ &&
+             (is_nothrow_move_constructible_v<T> ||
+              is_nothrow_move_constructible_v<E>))
+  {
+    using std::swap;
+    if (value_ != nullptr && other.value_ != nullptr) {
+      swap(*value_, *other.value_);
+    } else if (error_ != nullptr && other.error_ != nullptr) {
+      swap(*error_, *other.error_);
+    } else if (value_ == nullptr) {
+      other.swap(*this);
+    } else if constexpr (is_nothrow_move_constructible_v<E>) {
+      E error(std::move(*other.error_));
+      delete other.error_;
+      other.error_ = nullptr;
+      try {
+        other.value_ = new T(std::move(*value_));
+      } catch (...) {
+        other.error_ = new E(std::move(error));
+        throw;
+      }
+      delete value_;
+      value_ = nullptr;
+      error_ = new E(std::move(error));
+    } else {
+      T value(std::move(*value_));
+      delete value_;
+      value_ = nullptr;
+      try {
+        error_ = new E(std::move(*other.error_));
+      } catch (...) {
+        value_ = new T(std::move(value));
+        throw;
+      }
+      delete other.error_;
+      other.error_ = nullptr;
+      other.value_ = new T(std::move(value));
+    }
+  }
+
+  const T *operator->() const noexcept { return value_; }
+  T *operator->() noexcept { return value_; }
+  const T &operator*() const & noexcept { return *value_; }
+  T &operator*() & noexcept { return *value_; }
+  const T &&operator*() const && noexcept { return std::move(*value_); }
+  T &&operator*() && noexcept { return std::move(*value_); }
+  explicit operator bool() const noexcept { return value_ != nullptr; }
+  bool has_value() const noexcept { return value_ != nullptr; }
+  const T &value() const & {
+    if (value_ == nullptr) {
+      throw bad_expected_access<E>(*error_);
+    }
+    return *value_;
+  }
+  T &value() & {
+    if (value_ == nullptr) {
+      throw bad_expected_access<E>(as_const(*error_));
+    }
+    return *value_;
+  }
+  const T &&value() const && {
+    if (value_ == nullptr) {
+      throw bad_expected_access<E>(std::move(*error_));
+    }
+    return std::move(*value_);
+  }
+  T &&value() && {
+    if (value_ == nullptr) {
+      throw bad_expected_access<E>(std::move(*error_));
+    }
+    return std::move(*value_);
+  }
+  const E &error() const & noexcept { return *error_; }
+  E &error() & noexcept { return *error_; }
+  const E &&error() const && noexcept { return std::move(*error_); }
+  E &&error() && noexcept { return std::move(*error_); }
+  template <class U = remove_cv_t<T>> T value_or(U &&other) const & {
+    if (value_ != nullptr) {
+      return *value_;
+    }
+    return static_cast<T>(std::forward<U>(other));
+  }
+  template <class U = remove_cv_t<T>> T value_or(U &&other) && {
+    if (value_ != nullptr) {
+      return std::move(*value_);
+    }
+    return static_cast<T>(std::forward<U>(other));
+  }
+  template <class G = E> E error_or(G &&other) const & {
+    if (error_ != nullptr) {
+      return *error_;
+    }
+    return std::forward<G>(other);
+  }
+  template <class G = E> E error_or(G &&other) && {
+    if (error_ != nullptr) {
+      return std::move(*error_);
+    }
+    return std::forward<G>(other);
+  }
+
+  template <class F> auto and_then(F &&f) & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (value_ != nullptr) {
+      return std::__invoke(std::forward<F>(f), *value_);
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto or_else(F &&f) & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *error_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (value_ != nullptr) {
+      return Result(in_place, *value_);
+    }
+    return std::__invoke(std::forward<F>(f), *error_);
+  }
+  template <class F> auto transform(F &&f) & {
+    using Result = expected<
+        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *value_))>, E>;
+    if (value_ != nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f), *value_);
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto transform_error(F &&f) & {
+    using Result = expected<
+        T, remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *error_))>>;
+    if (value_ != nullptr) {
+      return Result(in_place, *value_);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f), *error_);
+  }
+  template <class F> auto and_then(F &&f) const & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (value_ != nullptr) {
+      return std::__invoke(std::forward<F>(f), *value_);
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto or_else(F &&f) const & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *error_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (value_ != nullptr) {
+      return Result(in_place, *value_);
+    }
+    return std::__invoke(std::forward<F>(f), *error_);
+  }
+  template <class F> auto transform(F &&f) const & {
+    using Result = expected<
+        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *value_))>, E>;
+    if (value_ != nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f), *value_);
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto transform_error(F &&f) const & {
+    using Result = expected<
+        T, remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *error_))>>;
+    if (value_ != nullptr) {
+      return Result(in_place, *value_);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f), *error_);
+  }
+  template <class F> auto and_then(F &&f) && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*value_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (value_ != nullptr) {
+      return std::__invoke(std::forward<F>(f), std::move(*value_));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto or_else(F &&f) && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*error_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (value_ != nullptr) {
+      return Result(in_place, std::move(*value_));
+    }
+    return std::__invoke(std::forward<F>(f), std::move(*error_));
+  }
+  template <class F> auto transform(F &&f) && {
+    using Result = expected<remove_cv_t<decltype(std::__invoke(
+                                std::forward<F>(f), std::move(*value_)))>,
+                            E>;
+    if (value_ != nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f),
+                    std::move(*value_));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto transform_error(F &&f) && {
+    using Result = expected<T, remove_cv_t<decltype(std::__invoke(
+                                   std::forward<F>(f), std::move(*error_)))>>;
+    if (value_ != nullptr) {
+      return Result(in_place, std::move(*value_));
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f),
+                  std::move(*error_));
+  }
+  template <class F> auto and_then(F &&f) const && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*value_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (value_ != nullptr) {
+      return std::__invoke(std::forward<F>(f), std::move(*value_));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto or_else(F &&f) const && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*error_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (value_ != nullptr) {
+      return Result(in_place, std::move(*value_));
+    }
+    return std::__invoke(std::forward<F>(f), std::move(*error_));
+  }
+  template <class F> auto transform(F &&f) const && {
+    using Result = expected<remove_cv_t<decltype(std::__invoke(
+                                std::forward<F>(f), std::move(*value_)))>,
+                            E>;
+    if (value_ != nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f),
+                    std::move(*value_));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto transform_error(F &&f) const && {
+    using Result = expected<T, remove_cv_t<decltype(std::__invoke(
+                                   std::forward<F>(f), std::move(*error_)))>>;
+    if (value_ != nullptr) {
+      return Result(in_place, std::move(*value_));
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f),
+                  std::move(*error_));
+  }
+
+private:
+  // Destroys the value or the error; a new one follows.
+  void clear() noexcept {
+    delete value_;
+    value_ = nullptr;
+    delete error_;
+    error_ = nullptr;
+  }
+  template <class U> void assign_value(U &&value) {
+    if (value_ != nullptr) {
+      *value_ = std::forward<U>(value);
+      return;
+    }
+    cpp2rust_reinit_expected(value_, error_, std::forward<U>(value));
+  }
+  template <class G> void assign_error(G &&error) {
+    if (error_ != nullptr) {
+      *error_ = std::forward<G>(error);
+      return;
+    }
+    cpp2rust_reinit_expected(error_, value_, std::forward<G>(error));
+  }
+
+  // One of them is null.
+  T *value_;
+  E *error_;
+};
+
+template <class T, class E>
+  requires is_void_v<T>
+class expected<T, E> {
+  template <bool Enabled>
+  using operand_ = conditional_t<Enabled, expected, cpp2rust_expected_unusable>;
+  static constexpr bool copy_assigns_ =
+      is_copy_constructible_v<E> && is_copy_assignable_v<E>;
+  static constexpr bool move_assigns_ =
+      is_move_constructible_v<E> && is_move_assignable_v<E>;
+
+public:
+  using value_type = T;
+  using error_type = E;
+  using unexpected_type = unexpected<E>;
+  template <class U> using rebind = expected<U, error_type>;
+
+  expected() noexcept : error_(nullptr) {}
+  expected(const operand_<!is_copy_constructible_v<E>> &) = delete;
+  expected(const operand_<is_copy_constructible_v<E>> &other)
+      : error_(nullptr) {
+    if (other.error_ != nullptr) {
+      error_ = new E(*other.error_);
+    }
+  }
+  expected(operand_<is_move_constructible_v<E>> &&other) noexcept(
+      is_nothrow_move_constructible_v<E>)
+      : error_(nullptr) {
+    if (other.error_ != nullptr) {
+      error_ = new E(std::move(*other.error_));
+    }
+  }
+  template <class U, class G>
+    requires(is_void_v<U> && !is_same_v<expected, expected<U, G>> &&
+             is_constructible_v<E, const G &> &&
+             !cpp2rust_constructs_from_expected<unexpected<E>, U, G>::value)
+  explicit(!is_convertible_v<const G &, E>)
+      expected(const expected<U, G> &other)
+      : error_(nullptr) {
+    if (!other.has_value()) {
+      error_ = new E(other.error());
+    }
+  }
+  template <class U, class G>
+    requires(is_void_v<U> && !is_same_v<expected, expected<U, G>> &&
+             is_constructible_v<E, G> &&
+             !cpp2rust_constructs_from_expected<unexpected<E>, U, G>::value)
+  explicit(!is_convertible_v<G, E>) expected(expected<U, G> &&other)
+      : error_(nullptr) {
+    if (!other.has_value()) {
+      error_ = new E(std::move(other).error());
+    }
+  }
+  template <class G>
+    requires is_constructible_v<E, const G &>
+  explicit(!is_convertible_v<const G &, E>) expected(const unexpected<G> &other)
+      : error_(new E(other.error())) {}
+  template <class G>
+    requires is_constructible_v<E, G>
+  explicit(!is_convertible_v<G, E>) expected(unexpected<G> &&other)
+      : error_(new E(std::move(other).error())) {}
+  explicit expected(in_place_t) noexcept : error_(nullptr) {}
+  template <class... Args>
+    requires is_constructible_v<E, Args...>
+  explicit expected(unexpect_t, Args &&...args)
+      : error_(new E(std::forward<Args>(args)...)) {}
+  template <class U, class... Args>
+    requires is_constructible_v<E, initializer_list<U> &, Args...>
+  explicit expected(unexpect_t, initializer_list<U> list, Args &&...args)
+      : error_(new E(list, std::forward<Args>(args)...)) {}
+  template <class F, class... Args>
+  expected(cpp2rust_invoke_value_t, F &&f, Args &&...args) : error_(nullptr) {
+    std::__invoke(std::forward<F>(f), std::forward<Args>(args)...);
+  }
+  template <class F, class G>
+  expected(cpp2rust_invoke_error_t, F &&f, G &&error)
+      : error_(
+            new E(std::__invoke(std::forward<F>(f), std::forward<G>(error)))) {}
+  ~expected() { delete error_; }
+
+  expected &operator=(const operand_<!copy_assigns_> &) = delete;
+  expected &operator=(const operand_<copy_assigns_> &other) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.error_ == nullptr) {
+      emplace();
+    } else {
+      assign_error(*other.error_);
+    }
+    return *this;
+  }
+  expected &operator=(operand_<move_assigns_> &&other) noexcept(
+      is_nothrow_move_constructible_v<E> && is_nothrow_move_assignable_v<E>) {
+    if (this == &other) {
+      return *this;
+    }
+    if (other.error_ == nullptr) {
+      emplace();
+    } else {
+      assign_error(std::move(*other.error_));
+    }
+    return *this;
+  }
+  template <class G>
+    requires(is_constructible_v<E, const G &> &&
+             is_assignable_v<E &, const G &>)
+  expected &operator=(const unexpected<G> &other) {
+    assign_error(other.error());
+    return *this;
+  }
+  template <class G>
+    requires(is_constructible_v<E, G> && is_assignable_v<E &, G>)
+  expected &operator=(unexpected<G> &&other) {
+    assign_error(std::move(other).error());
+    return *this;
+  }
+
+  void emplace() noexcept {
+    delete error_;
+    error_ = nullptr;
+  }
+  void swap(expected &other) noexcept(is_nothrow_move_constructible_v<E> &&
+                                      is_nothrow_swappable_v<E>)
+    requires(is_swappable_v<E> && is_move_constructible_v<E>)
+  {
+    using std::swap;
+    if (error_ != nullptr && other.error_ != nullptr) {
+      swap(*error_, *other.error_);
+    } else if (error_ != nullptr) {
+      other.error_ = new E(std::move(*error_));
+      emplace();
+    } else if (other.error_ != nullptr) {
+      error_ = new E(std::move(*other.error_));
+      other.emplace();
+    }
+  }
+
+  explicit operator bool() const noexcept { return error_ == nullptr; }
+  bool has_value() const noexcept { return error_ == nullptr; }
+  void operator*() const noexcept {}
+  void value() const & {
+    if (error_ != nullptr) {
+      throw bad_expected_access<E>(*error_);
+    }
+  }
+  void value() && {
+    if (error_ != nullptr) {
+      throw bad_expected_access<E>(std::move(*error_));
+    }
+  }
+  const E &error() const & noexcept { return *error_; }
+  E &error() & noexcept { return *error_; }
+  const E &&error() const && noexcept { return std::move(*error_); }
+  E &&error() && noexcept { return std::move(*error_); }
+  template <class G = E> E error_or(G &&other) const & {
+    if (error_ != nullptr) {
+      return *error_;
+    }
+    return std::forward<G>(other);
+  }
+  template <class G = E> E error_or(G &&other) && {
+    if (error_ != nullptr) {
+      return std::move(*error_);
+    }
+    return std::forward<G>(other);
+  }
+
+  template <class F> auto and_then(F &&f) & {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (error_ == nullptr) {
+      return std::__invoke(std::forward<F>(f));
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto or_else(F &&f) & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *error_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return std::__invoke(std::forward<F>(f), *error_);
+  }
+  template <class F> auto transform(F &&f) & {
+    using Result =
+        expected<remove_cv_t<decltype(std::__invoke(std::forward<F>(f)))>, E>;
+    if (error_ == nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f));
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto transform_error(F &&f) & {
+    using Result = expected<
+        T, remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *error_))>>;
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f), *error_);
+  }
+  template <class F> auto and_then(F &&f) const & {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (error_ == nullptr) {
+      return std::__invoke(std::forward<F>(f));
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto or_else(F &&f) const & {
+    using Result =
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *error_))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return std::__invoke(std::forward<F>(f), *error_);
+  }
+  template <class F> auto transform(F &&f) const & {
+    using Result =
+        expected<remove_cv_t<decltype(std::__invoke(std::forward<F>(f)))>, E>;
+    if (error_ == nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f));
+    }
+    return Result(unexpect, *error_);
+  }
+  template <class F> auto transform_error(F &&f) const & {
+    using Result = expected<
+        T, remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *error_))>>;
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f), *error_);
+  }
+  template <class F> auto and_then(F &&f) && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (error_ == nullptr) {
+      return std::__invoke(std::forward<F>(f));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto or_else(F &&f) && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*error_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return std::__invoke(std::forward<F>(f), std::move(*error_));
+  }
+  template <class F> auto transform(F &&f) && {
+    using Result =
+        expected<remove_cv_t<decltype(std::__invoke(std::forward<F>(f)))>, E>;
+    if (error_ == nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto transform_error(F &&f) && {
+    using Result = expected<T, remove_cv_t<decltype(std::__invoke(
+                                   std::forward<F>(f), std::move(*error_)))>>;
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f),
+                  std::move(*error_));
+  }
+  template <class F> auto and_then(F &&f) const && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::error_type, E>);
+    if (error_ == nullptr) {
+      return std::__invoke(std::forward<F>(f));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto or_else(F &&f) const && {
+    using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
+                                                         std::move(*error_)))>;
+    static_assert(cpp2rust_is_expected<Result>::value &&
+                  is_same_v<typename Result::value_type, T>);
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return std::__invoke(std::forward<F>(f), std::move(*error_));
+  }
+  template <class F> auto transform(F &&f) const && {
+    using Result =
+        expected<remove_cv_t<decltype(std::__invoke(std::forward<F>(f)))>, E>;
+    if (error_ == nullptr) {
+      return Result(cpp2rust_invoke_value_t(), std::forward<F>(f));
+    }
+    return Result(unexpect, std::move(*error_));
+  }
+  template <class F> auto transform_error(F &&f) const && {
+    using Result = expected<T, remove_cv_t<decltype(std::__invoke(
+                                   std::forward<F>(f), std::move(*error_)))>>;
+    if (error_ == nullptr) {
+      return Result(in_place);
+    }
+    return Result(cpp2rust_invoke_error_t(), std::forward<F>(f),
+                  std::move(*error_));
+  }
+
+private:
+  template <class G> void assign_error(G &&error) {
+    if (error_ != nullptr) {
+      *error_ = std::forward<G>(error);
+    } else {
+      error_ = new E(std::forward<G>(error));
+    }
+  }
+
+  // Null if there is a value.
+  E *error_;
+};
+
+template <class T, class E, class U, class G>
+  requires(!is_void_v<T> && !is_void_v<U>)
+bool operator==(const expected<T, E> &a, const expected<U, G> &b) {
+  if (a.has_value() != b.has_value()) {
+    return false;
+  }
+  return a.has_value() ? bool(*a == *b) : bool(a.error() == b.error());
+}
+template <class T, class E, class U, class G>
+  requires(is_void_v<T> && is_void_v<U>)
+bool operator==(const expected<T, E> &a, const expected<U, G> &b) {
+  return a.has_value() == b.has_value() &&
+         (a.has_value() || bool(a.error() == b.error()));
+}
+template <class T, class E, class U>
+  requires(!is_void_v<T> && !cpp2rust_is_expected<U>::value &&
+           !cpp2rust_is_unexpected<U>::value)
+bool operator==(const expected<T, E> &a, const U &b) {
+  return a.has_value() && bool(*a == b);
+}
+template <class T, class E, class G>
+bool operator==(const expected<T, E> &a, const unexpected<G> &b) {
+  return !a.has_value() && bool(a.error() == b.error());
+}
+
+template <class T, class E>
+  requires requires(expected<T, E> &a) { a.swap(a); }
+void swap(expected<T, E> &a, expected<T, E> &b) noexcept(noexcept(a.swap(b))) {
+  a.swap(b);
+}
+} // namespace std
+#endif // __cpp_lib_expected
+#endif

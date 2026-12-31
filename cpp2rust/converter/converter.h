@@ -810,7 +810,11 @@ public:
 
   bool VisitSourceLocExpr(clang::SourceLocExpr *expr);
 
-  virtual std::string GetSourceFileAsString(clang::QualType type);
+  void EnterDefaultExpr(const clang::Expr *expr);
+  clang::Expr *GetSourceLocationLiteral(const clang::APValue &value,
+                                        clang::QualType type,
+                                        clang::SourceLocation loc,
+                                        bool is_file);
 
   virtual bool VisitCXXBoolLiteralExpr(clang::CXXBoolLiteralExpr *expr);
 
@@ -1134,11 +1138,18 @@ public:
   // type, or aren't evaluated.
   bool ConvertCompilerBuiltin(clang::CallExpr *expr);
   std::string GetAtomicFunction(std::string_view name) const;
+  // The function that accesses an object of the type, _Atomic or volatile.
+  std::string GetAccessFunction(std::string_view name,
+                                clang::QualType type) const;
+  bool IsVolatileObject(const clang::Expr *expr) const;
+  bool IsConstantValue(const clang::Expr *expr) const;
+  // Whether the object is accessed with functions, through its address.
+  bool IsSpecialAccess(const clang::Expr *expr) const;
   std::string ConvertAtomicPointer(clang::Expr *expr, bool is_object = false);
   std::string ConvertAtomicOperand(clang::Expr *expr,
                                    clang::QualType type = {});
 
-  // Convert the operators on the lvalues of _Atomic types.
+  // Convert the operators on the lvalues of _Atomic and volatile types.
   void ConvertAtomicAssignment(clang::BinaryOperator *expr);
   bool ConvertAtomicIncAndDec(clang::UnaryOperator *expr);
 
@@ -1148,7 +1159,7 @@ public:
                               bool scaled);
   void EmitAtomicUpdate(std::string_view ptr, clang::QualType type,
                         std::string_view operand, std::string_view value,
-                        bool returns_new);
+                        bool returns_new, std::string_view function = {});
   void EmitAtomicCompareExchange(std::string_view ptr,
                                  std::string_view expected,
                                  std::string_view desired,
@@ -1820,6 +1831,9 @@ protected:
   DeferredBlock &VirtualMethodsFor(const clang::CXXRecordDecl *decl);
 
   std::string hoisted_records_;
+  // The default argument or initializer that uses each source location, and
+  // each default expression nested in it.
+  llvm::DenseMap<const clang::Expr *, const clang::Expr *> default_exprs_;
   // The unions of std::aligned_storage that the program uses.
   llvm::SetVector<clang::CXXRecordDecl *> aligned_storages_;
 

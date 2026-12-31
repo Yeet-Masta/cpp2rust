@@ -45,7 +45,8 @@ mod atomic;
 pub use atomic::{
     atomic_compare_exchange, atomic_compare_exchange_unsafe, atomic_exchange,
     atomic_exchange_unsafe, atomic_fence, atomic_load, atomic_load_unsafe, atomic_same_bytes,
-    atomic_store, atomic_store_unsafe, atomic_update, atomic_update_unsafe,
+    atomic_store, atomic_store_unsafe, atomic_update, atomic_update_unsafe, volatile_load_unsafe,
+    volatile_store_unsafe, volatile_update_unsafe,
 };
 
 mod member_ptr;

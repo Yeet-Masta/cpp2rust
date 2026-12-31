@@ -1,7 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// The atomic operations of C, and the builtins of GNU C.
+// The atomic operations of C, the builtins of GNU C, and the accesses of
+// volatile objects.
 
 #include <clang/AST/Expr.h>
 #include <clang/Basic/Builtins.h>
@@ -11,6 +12,7 @@
 
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/models/boxed_vars.h"
 
 namespace cpp2rust {
 namespace {
@@ -49,6 +51,11 @@ clang::QualType GetAtomicValueType(clang::QualType type) {
   return type;
 }
 
+bool IsVolatileScalar(clang::QualType type) {
+  return type.isVolatileQualified() && type->isScalarType() &&
+         !type->isMemberPointerType();
+}
+
 bool Converter::VisitAtomicType(clang::AtomicType *type) {
   Convert(type->getValueType());
   return false;
@@ -59,11 +66,36 @@ std::string Converter::GetAtomicFunction(std::string_view name) const {
                      *keyword_unsafe_ ? "_unsafe" : "");
 }
 
+std::string Converter::GetAccessFunction(std::string_view name,
+                                         clang::QualType type) const {
+  return type->isAtomicType()
+             ? GetAtomicFunction(name)
+             : std::format("::libcc2rs::volatile_{}_unsafe", name);
+}
+
+bool Converter::IsVolatileObject(const clang::Expr *expr) const {
+  return IsVolatileScalar(expr->getType()) && !expr->getSourceBitField() &&
+         !IsUnalignedField(expr);
+}
+
+bool Converter::IsConstantValue(const clang::Expr *expr) const {
+  return !expr->isValueDependent() && expr->isEvaluatable(ctx_);
+}
+
+bool Converter::IsSpecialAccess(const clang::Expr *expr) const {
+  // There are no pointers to all volatile objects in the refcount model, which
+  // only prevents optimizations of the values that are read and written.
+  return expr->getType()->isAtomicType() ||
+         (*keyword_unsafe_ && IsVolatileObject(expr));
+}
+
 std::string Converter::ConvertAtomicPointer(clang::Expr *expr, bool is_object) {
   auto str = is_object ? ConvertFreshObject(expr) : ConvertFreshPointer(expr);
   auto type = is_object ? expr->getType() : expr->getType()->getPointeeType();
   if (*keyword_unsafe_ && type.isConstQualified()) {
-    str = std::format("({}).cast_mut()", str);
+    str = std::format(
+        "({} as *const {}).cast_mut()", str,
+        GetUnboxedTypeAsString(GetAtomicValueType(type).getUnqualifiedType()));
   }
   return str;
 }
@@ -84,12 +116,14 @@ std::string Converter::ConvertAtomicOperand(clang::Expr *expr,
 
 void Converter::EmitAtomicUpdate(std::string_view ptr, clang::QualType type,
                                  std::string_view operand,
-                                 std::string_view value, bool returns_new) {
+                                 std::string_view value, bool returns_new,
+                                 std::string_view function) {
   StrCat(std::format("{{ let __p = {}; ", ptr));
   if (!operand.empty()) {
     StrCat(std::format("let __a = {}; ", operand));
   }
-  StrCat(std::format("{}(__p, |__v: {}| {})", GetAtomicFunction("update"),
+  StrCat(std::format("{}(__p, |__v: {}| {})",
+                     function.empty() ? GetAtomicFunction("update") : function,
                      GetUnboxedTypeAsString(type.getUnqualifiedType()), value));
   if (isVoid()) {
     StrCat("; }");
@@ -146,11 +180,15 @@ void Converter::ConvertAtomicAssignment(clang::BinaryOperator *expr) {
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
   if (!compound) {
     auto value = ConvertAtomicOperand(expr->getRHS(), type);
-    if (isVoid()) {
-      StrCat(std::format("{}({}, {})", GetAtomicFunction("store"), ptr, value));
-    } else {
+    auto store = GetAccessFunction("store", lhs->getType());
+    if (!isVoid()) {
       StrCat(std::format("{{ let __a = {}; {}({}, __a.clone()); __a }}", value,
-                         GetAtomicFunction("store"), ptr));
+                         store, ptr));
+    } else if (MayHaveSideEffects(ctx_, lhs) ||
+               MayHaveSideEffects(ctx_, expr->getRHS())) {
+      StrCat(std::format("{{ let __a = {}; {}({}, __a) }}", value, store, ptr));
+    } else {
+      StrCat(std::format("{}({}, {})", store, ptr, value));
     }
     MarkFresh();
     return;
@@ -164,14 +202,16 @@ void Converter::ConvertAtomicAssignment(clang::BinaryOperator *expr) {
       GetAtomicValueType(compound->getComputationLHSType()),
       GetAtomicValueType(compound->getComputationResultType()));
   auto operand = ConvertAtomicOperand(compound->getRHS());
-  EmitAtomicUpdate(ptr, type, operand,
-                   ConvertCompoundAssignValue(update, "__v", "__a"),
-                   /*returns_new=*/true);
+  EmitAtomicUpdate(
+      ptr, type, operand, ConvertCompoundAssignValue(update, "__v", "__a"),
+      /*returns_new=*/true, GetAccessFunction("update", lhs->getType()));
 }
 
 bool Converter::ConvertAtomicIncAndDec(clang::UnaryOperator *expr) {
   auto *lhs = expr->getSubExpr();
-  if (!expr->isIncrementDecrementOp() || !lhs->getType()->isAtomicType()) {
+  // The reference that the operator gives in C++ is to the object.
+  if (!expr->isIncrementDecrementOp() || !IsSpecialAccess(lhs) ||
+      (!lhs->getType()->isAtomicType() && (isAddrOf() || isLValue()))) {
     return false;
   }
   auto type = GetAtomicValueType(lhs->getType()).getUnqualifiedType();
@@ -183,7 +223,8 @@ bool Converter::ConvertAtomicIncAndDec(clang::UnaryOperator *expr) {
                        ? (expr->isIncrementOp() ? "true" : "!__v")
                        : GetAtomicUpdate(expr->isIncrementOp() ? "add" : "sub",
                                          type, /*scaled=*/true),
-                   expr->isPrefix());
+                   expr->isPrefix(),
+                   GetAccessFunction("update", lhs->getType()));
   return true;
 }
 

@@ -57,3 +57,21 @@ operations on them are the `atomic_*` functions of `libcc2rs`:
 
 All of them are sequentially consistent, whatever the memory order that the
 program asks for.
+
+## Volatile Objects and Signals
+
+Each access of a `volatile` scalar has to happen. The unsafe model reads and
+writes it with the `volatile_*` functions of `libcc2rs`, which take its address.
+The refcount model, whose objects may be in a `RefCell`, passes the values that
+are read and written through `std::hint::black_box` instead, so that they are
+computed again each time. Bit-fields, the members of packed structs, and objects
+that are copied as a whole are accessed like others.
+
+`signal` installs a function of C that calls the handler, as the functions of
+the program have the ABI of Rust. In the refcount model the handler accesses the
+objects of the thread that installed it, and the program ends if the signal
+interrupted a write of the same object. `sigaction` isn't supported.
+
+`<fenv.h>` calls the functions of C. Like a C compiler without
+`#pragma STDC FENV_ACCESS ON`, Rust may compute the operations on objects that
+aren't `volatile` at compile time, with the default rounding.

@@ -15,6 +15,7 @@
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/Support/ConvertUTF.h>
 #include <llvm/Support/ErrorHandling.h>
+#include <llvm/Support/Path.h>
 
 #include <algorithm>
 #include <format>
@@ -3192,7 +3193,8 @@ bool Converter::VisitMaterializeTemporaryExpr(
   // A temporary bound to a reference variable lives as long as the variable.
   bool extended = IsExtendedTemporary(expr);
   // A consuming conversion moves the temporary into its result instead.
-  if (isFreshRValue() || (!extended && !full_expression_temporaries_)) {
+  if (isFreshRValue() || (!extended && !full_expression_temporaries_ &&
+                          !(isAddrOf() && initializer_temporaries_))) {
     return true;
   }
   if (!isAddrOf()) {
@@ -3652,6 +3654,7 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
   for (unsigned i = 0; i < num_named_params && i < num_args; ++i) {
     auto *arg = expr->getArg(i + arg_begin);
     if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
+      EnterDefaultExpr(default_arg);
       arg = default_arg->getExpr();
     }
     CallArg ca{
@@ -3737,13 +3740,31 @@ void Converter::ConvertParamTy(clang::QualType param_type, clang::Expr *expr) {
 
 void Converter::ConvertFunctionPointerTransmute(clang::Expr *expr,
                                                 clang::QualType type) {
+  // The integers of pointers are usize, which others are cast from and to.
+  bool from_integer = expr->getType()->isIntegralOrEnumerationType();
+  bool to_integer = type->isIntegralOrEnumerationType();
+  PushParen paren(*this, to_integer);
   StrCat("std::mem::transmute::<");
-  Convert(expr->getType());
+  if (from_integer) {
+    StrCat("usize");
+  } else {
+    Convert(expr->getType());
+  }
   StrCat(',');
-  Convert(type);
+  if (to_integer) {
+    StrCat("usize");
+  } else {
+    Convert(type);
+  }
   StrCat(">(");
   Convert(expr);
+  if (from_integer) {
+    StrCat(keyword::kAs, "usize");
+  }
   StrCat(')');
+  if (to_integer) {
+    ConvertCast(type);
+  }
 }
 
 void Converter::ConvertParamTyConstCast(clang::QualType param_type,
@@ -4181,33 +4202,87 @@ Converter::GetCodeUnitArrayLiteral(const clang::StringLiteral *expr) {
   return out;
 }
 
-std::string Converter::GetSourceFileAsString(clang::QualType type) {
-  return std::format("concat!(file!(), \"\\0\").as_ptr() as {}",
-                     ToString(type));
+// The location of a default argument or initializer is that of the outermost
+// expression that uses it.
+void Converter::EnterDefaultExpr(const clang::Expr *expr) {
+  auto *user = default_exprs_.lookup(expr);
+  if (!user) {
+    user = expr;
+  }
+  auto enter = [&](auto &self, const clang::Stmt *stmt) -> void {
+    if (!stmt) {
+      return;
+    }
+    if (auto *arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(stmt)) {
+      default_exprs_[arg] = user;
+      self(self, arg->getExpr());
+    } else if (auto *init = clang::dyn_cast<clang::CXXDefaultInitExpr>(stmt)) {
+      default_exprs_[init] = user;
+      self(self, init->getExpr());
+    } else if (auto *location = clang::dyn_cast<clang::SourceLocExpr>(stmt)) {
+      default_exprs_[location] = user;
+    }
+    for (auto *child : stmt->children()) {
+      self(self, child);
+    }
+  };
+  auto *arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(expr);
+  enter(enter, arg ? arg->getExpr()
+                   : clang::cast<clang::CXXDefaultInitExpr>(expr)->getExpr());
+}
+
+// The value of a source location, as an expression with literals.
+clang::Expr *Converter::GetSourceLocationLiteral(const clang::APValue &value,
+                                                 clang::QualType type,
+                                                 clang::SourceLocation loc,
+                                                 bool is_file) {
+  if (value.isInt()) {
+    return clang::IntegerLiteral::Create(ctx_, value.getInt(), type, loc);
+  }
+  if (value.isStruct()) {
+    llvm::SmallVector<clang::Expr *> fields;
+    for (auto *field : type->getAsRecordDecl()->fields()) {
+      fields.push_back(GetSourceLocationLiteral(
+          value.getStructField(field->getFieldIndex()), field->getType(), loc,
+          field->getName() == "_M_file_name"));
+    }
+    auto *list = new (ctx_)
+        clang::InitListExpr(ctx_, loc, fields, loc, /*isExplicit=*/true);
+    list->setType(type);
+    return list;
+  }
+  auto base = value.getLValueBase();
+  if (auto *decl = base.dyn_cast<const clang::ValueDecl *>()) {
+    auto *object = clang::cast<clang::UnnamedGlobalConstantDecl>(decl);
+    auto *literal = GetSourceLocationLiteral(
+        object->getValue(), object->getType().getUnqualifiedType(), loc,
+        /*is_file=*/false);
+    return clang::UnaryOperator::Create(
+        ctx_,
+        new (ctx_) clang::MaterializeTemporaryExpr(
+            object->getType(), literal, /*BoundToLvalueReference=*/true),
+        clang::UO_AddrOf, type, clang::VK_PRValue, clang::OK_Ordinary, loc,
+        /*CanOverflow=*/false, clang::FPOptionsOverride());
+  }
+  auto text = clang::cast<clang::StringLiteral>(base.get<const clang::Expr *>())
+                  ->getString();
+  // The name of a file is that of __FILE__, which doesn't have its directory.
+  if (is_file) {
+    text = llvm::sys::path::filename(text);
+  }
+  return clang::ImplicitCastExpr::Create(
+      ctx_, type, clang::CK_ArrayToPointerDecay,
+      ctx_.getPredefinedStringLiteralFromCache(text), nullptr,
+      clang::VK_PRValue, clang::FPOptionsOverride());
 }
 
 bool Converter::VisitSourceLocExpr(clang::SourceLocExpr *expr) {
-  switch (expr->getIdentKind()) {
-  case clang::SourceLocIdentKind::Line:
-    EmitFresh(std::format("line!() as {}", ToString(expr->getType())));
-    return false;
-  case clang::SourceLocIdentKind::File:
-    EmitFresh(GetSourceFileAsString(expr->getType()));
-    return false;
-  case clang::SourceLocIdentKind::Function: {
-    auto value = expr->EvaluateInContext(ctx_, nullptr);
-    auto *str = clang::cast<clang::StringLiteral>(
-        value.getLValueBase().get<const clang::Expr *>());
-    Convert(clang::ImplicitCastExpr::Create(
-        ctx_, expr->getType(), clang::CK_ArrayToPointerDecay,
-        const_cast<clang::StringLiteral *>(str), nullptr, clang::VK_PRValue,
-        clang::FPOptionsOverride()));
-    return false;
-  }
-  default:
-    assert(0 && "unsupported SourceLocExpr");
-    return false;
-  }
+  auto value = expr->EvaluateInContext(ctx_, default_exprs_.lookup(expr));
+  Convert(GetSourceLocationLiteral(
+      value, expr->getType(), expr->getLocation(),
+      expr->getIdentKind() == clang::SourceLocIdentKind::File ||
+          expr->getIdentKind() == clang::SourceLocIdentKind::FileName));
+  return false;
 }
 
 std::string Converter::GetCharArrayLiteral(const clang::StringLiteral *expr) {
@@ -4565,9 +4640,23 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       EmitConstant(*value, type);
       break;
     }
-    if (sub_expr->getType()->isAtomicType()) {
-      EmitFresh(std::format("{}({})", GetAtomicFunction("load"),
+    // An assignment gives the value that it stores.
+    auto *assignment =
+        clang::dyn_cast<clang::BinaryOperator>(sub_expr->IgnoreParens());
+    if (assignment && assignment->isAssignmentOp() &&
+        IsSpecialAccess(assignment->getLHS())) {
+      Convert(sub_expr);
+      break;
+    }
+    if (IsSpecialAccess(sub_expr)) {
+      EmitFresh(std::format("{}({})",
+                            GetAccessFunction("load", sub_expr->getType()),
                             ConvertAtomicPointer(sub_expr, true)));
+      break;
+    }
+    if (!isVoid() && IsVolatileObject(sub_expr)) {
+      EmitFresh(std::format("::std::hint::black_box({})",
+                            ConvertFreshRValue(sub_expr)));
       break;
     }
     Convert(sub_expr);
@@ -4898,7 +4987,9 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
     return false;
   }
 
-  if (expr->isAssignmentOp() && expr->getLHS()->getType()->isAtomicType()) {
+  if (expr->isAssignmentOp() && IsSpecialAccess(expr->getLHS()) &&
+      (expr->getLHS()->getType()->isAtomicType() ||
+       (!isAddrOf() && !isLValue()))) {
     ConvertAtomicAssignment(expr);
     return false;
   }
@@ -6877,6 +6968,7 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     assert(i < expr->getNumArgs());
     clang::Expr *arg = expr->getArg(i);
     if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
+      EnterDefaultExpr(default_arg);
       arg = default_arg->getExpr();
     }
     auto converted = ConvertArg(expr, [&] {
@@ -7372,6 +7464,7 @@ Converter::EnumeratorName(const clang::EnumConstantDecl *decl) const {
 }
 
 bool Converter::VisitCXXDefaultArgExpr(clang::CXXDefaultArgExpr *expr) {
+  EnterDefaultExpr(expr);
   Convert(expr->getExpr());
   return false;
 }
@@ -7631,6 +7724,7 @@ bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
 // TODO: right now defaults go into the constructor, but they should also be
 // placed in the Default trait impl.
 bool Converter::VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr) {
+  EnterDefaultExpr(expr);
   ForwardsStorage(expr, expr->getExpr());
   if (expr->isPRValue() && expr->getType()->isScalarType()) {
     Convert(expr->getExpr(), expr->getType());
@@ -7878,6 +7972,13 @@ std::string Converter::GetUnsafeTypeAsString(clang::QualType qual_type) const {
 
 void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
   qual_type = GetAtomicValueType(qual_type);
+  if (IsVolatileScalar(qual_type) && !IsConstantValue(expr)) {
+    // The value is computed even if the object isn't read.
+    StrCat("::std::hint::black_box");
+    PushParen paren(*this);
+    ConvertVarInit(qual_type.getUnqualifiedType(), expr);
+    return;
+  }
   // The temporaries of the initializer of a reference end after the
   // reference is made to the object, which outlives them.
   if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr);

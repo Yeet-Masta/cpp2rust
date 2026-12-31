@@ -191,8 +191,6 @@ public:
 
   bool VisitStringLiteral(clang::StringLiteral *expr) override;
 
-  std::string GetSourceFileAsString(clang::QualType type) override;
-
   bool VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) override;
 
   // Converts a cast from or to a function pointer, if expr is one.

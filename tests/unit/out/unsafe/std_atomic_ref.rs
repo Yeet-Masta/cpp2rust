@@ -507,7 +507,9 @@ impl std_atomic_flag {
     }
     pub unsafe fn test(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> bool {
         let this = (this.as_ptr() as *const std_atomic_flag);
-        return ::libcc2rs::atomic_load_unsafe((&(*this).value_ as *const bool).cast_mut());
+        return ::libcc2rs::atomic_load_unsafe(
+            ((&(*this).value_ as *const bool) as *const bool).cast_mut(),
+        );
     }
     pub unsafe fn wait(this: LvalueRef<Const<Self>>, mut old: bool, mut _a1: std_memory_order) {
         let this = (this.as_ptr() as *const std_atomic_flag);

@@ -84,9 +84,10 @@ pub trait IsCopyConstructible {
     type Type: BoolConstant;
 }
 
-// [cmp.concept]: whether the type models three_way_comparable.
+// [cmp.concept]: whether the type models three_way_comparable, or how it is
+// compared otherwise (see SynthThreeWay).
 pub trait IsThreeWayComparable {
-    type Type: BoolConstant;
+    type Type;
 }
 
 // [basic.types.general]

@@ -1,0 +1,56 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [support.srcloc]: a copy of what the compiler gives, instead of a pointer.
+#ifndef _GLIBCXX_SRCLOC
+#define _GLIBCXX_SRCLOC 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_source_location
+#include <bits/version.h>
+
+#if __cpp_lib_source_location
+// Not a system header, even if one includes it.
+# 16 "source_location"
+namespace std {
+struct source_location {
+private:
+  // The compiler requires these names.
+  struct __impl {
+    const char *_M_file_name;
+    const char *_M_function_name;
+    unsigned _M_line;
+    unsigned _M_column;
+  };
+
+public:
+  static consteval source_location
+  current(decltype(__builtin_source_location()) location =
+              __builtin_source_location()) noexcept {
+    source_location result;
+    result.location_ = *static_cast<const __impl *>(location);
+    return result;
+  }
+
+  constexpr source_location() noexcept : location_{"", "", 0, 0} {}
+
+  constexpr __UINT_LEAST32_TYPE__ line() const noexcept {
+    return location_._M_line;
+  }
+  constexpr __UINT_LEAST32_TYPE__ column() const noexcept {
+    return location_._M_column;
+  }
+  constexpr const char *file_name() const noexcept {
+    return location_._M_file_name;
+  }
+  constexpr const char *function_name() const noexcept {
+    return location_._M_function_name;
+  }
+
+private:
+  __impl location_;
+};
+} // namespace std
+#endif
+#endif

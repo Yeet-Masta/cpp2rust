@@ -1367,11 +1367,6 @@ void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
   }
 }
 
-std::string ConverterRefCount::GetSourceFileAsString(clang::QualType type) {
-  return std::format("Ptr::<{}>::from_string_literal(file!().as_bytes())",
-                     ToStringBase(type->getPointeeType().getUnqualifiedType()));
-}
-
 bool ConverterRefCount::VisitStringLiteral(clang::StringLiteral *expr) {
   if (IsCodeUnitStringLiteral(expr)) {
     auto arr = GetCodeUnitArrayLiteral(expr);
@@ -2668,6 +2663,12 @@ ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
 
 std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
                                                    clang::Expr *expr) {
+  if (IsVolatileScalar(qual_type) && !IsConstantValue(expr)) {
+    // The value is computed even if the object isn't read.
+    return std::format(
+        "::std::hint::black_box({})",
+        ConvertVarInitValue(qual_type.getUnqualifiedType(), expr));
+  }
   auto *temporary = GetBoundTemporary(expr);
   bool binds_temporary = qual_type->isReferenceType() && temporary &&
                          !IsExtendedTemporary(temporary);
@@ -2799,7 +2800,11 @@ void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
 void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                                           std::string_view assign_operator) {
   bool outer_borrows = std::exchange(borrows_, false);
-  auto rhs_as_string = ConvertFreshRValue(rhs, lhs->getType());
+  auto rhs_as_string =
+      ConvertFreshRValue(rhs, lhs->getType().getUnqualifiedType());
+  if (IsVolatileObject(lhs) && !IsConstantValue(rhs)) {
+    rhs_as_string = std::format("::std::hint::black_box({})", rhs_as_string);
+  }
   bool rhs_borrows = std::exchange(borrows_, outer_borrows);
 
   PushBrace brace(*this, isRValue() || isAddrOf());
@@ -3909,7 +3914,16 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
     }
     return;
   }
-  if (IsTemporaryObject(ctx_, base) && base->getType()->isRecordType() &&
+  // A base of a temporary is reached from the pointer to the temporary.
+  auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(base);
+  while (cast && cast->getCastKind() == clang::CK_NoOp) {
+    cast = clang::dyn_cast<clang::ImplicitCastExpr>(cast->getSubExpr());
+  }
+  bool is_base = cast && cast->isGLValue() && full_expression_temporaries_ &&
+                 (cast->getCastKind() == clang::CK_DerivedToBase ||
+                  cast->getCastKind() == clang::CK_UncheckedDerivedToBase);
+  if (!is_base && IsTemporaryObject(ctx_, base) &&
+      base->getType()->isRecordType() &&
       !IsReferenceType(base->IgnoreImplicit())) {
     if (full_expression_temporaries_) {
       ufcs_receiver_ =

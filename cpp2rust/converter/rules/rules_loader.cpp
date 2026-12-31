@@ -1843,6 +1843,24 @@ private:
     });
   }
 
+  // Whether the arguments of another template are of the kinds that params are.
+  static bool TakesArguments(const clang::TemplateParameterList &params,
+                             const clang::TemplateArgumentList &args) {
+    return params.size() == args.size() &&
+           llvm::all_of(
+               llvm::zip_equal(params, args.asArray()), [](const auto &pair) {
+                 const auto &[param, arg] = pair;
+                 using Argument = clang::TemplateArgument;
+                 if (param->isTemplateParameterPack() ||
+                     arg.getKind() == Argument::Pack) {
+                   return param->isTemplateParameterPack() &&
+                          arg.getKind() == Argument::Pack;
+                 }
+                 return clang::isa<clang::TemplateTypeParmDecl>(param) ==
+                        (arg.getKind() == Argument::Type);
+               });
+  }
+
   // The function of the library with the template arguments and the type of a
   // specialization of a standard algorithm.
   clang::FunctionDecl *GetDefinition(llvm::StringRef name,
@@ -1851,7 +1869,7 @@ private:
     auto *args = callee->getTemplateSpecializationArgs();
     for (auto *found : library_->lookup(&ctx_.Idents.get(name))) {
       auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(found);
-      if (!tmpl || tmpl->getTemplateParameters()->size() != args->size()) {
+      if (!tmpl || !TakesArguments(*tmpl->getTemplateParameters(), *args)) {
         continue;
       }
       auto params = tmpl->getTemplatedDecl()->parameters();

@@ -30,14 +30,20 @@
 #define mem_fn __system_mem_fn
 #define not_fn __system_not_fn
 #define placeholders __system_placeholders
+#define default_searcher __system_default_searcher
+#define boyer_moore_searcher __system_boyer_moore_searcher
+#define boyer_moore_horspool_searcher __system_boyer_moore_horspool_searcher
 #include_next <functional>
 #undef bind
 #undef mem_fn
 #undef not_fn
 #undef placeholders
+#undef default_searcher
+#undef boyer_moore_searcher
+#undef boyer_moore_horspool_searcher
 
 // Not a system header, even if one includes it.
-# 41 "functional"
+# 47 "functional"
 namespace std {
 template <int N> struct __cpp2rust_placeholder {};
 template <int N>
@@ -194,6 +200,96 @@ template <class F> __cpp2rust_not_fn<typename decay<F>::type> not_fn(F &&f) {
   return __cpp2rust_not_fn<typename decay<F>::type>(__cpp2rust_elements_tag(),
                                                     std::forward<F>(f));
 }
+#endif
+
+#if __cplusplus >= 201703L
+// [func.search]
+template <class It, class Pred = equal_to<>> class default_searcher {
+public:
+  default_searcher(It first, It last, Pred pred = Pred())
+      : first_(first), last_(last), pred_(pred) {}
+  template <class It2> pair<It2, It2> operator()(It2 first, It2 last) const {
+    for (;; ++first) {
+      It2 it = first;
+      It pattern = first_;
+      while (true) {
+        if (pattern == last_) {
+          return pair<It2, It2>(first, it);
+        }
+        if (it == last) {
+          return pair<It2, It2>(last, last);
+        }
+        if (!pred_(*it, *pattern)) {
+          break;
+        }
+        ++it;
+        ++pattern;
+      }
+    }
+  }
+
+private:
+  It first_;
+  It last_;
+  Pred pred_;
+};
+
+template <class It, class Hash = hash<typename iterator_traits<It>::value_type>,
+          class Pred = equal_to<>>
+class boyer_moore_horspool_searcher {
+  using value_type = typename iterator_traits<It>::value_type;
+  using difference_type = typename iterator_traits<It>::difference_type;
+
+public:
+  boyer_moore_horspool_searcher(It first, It last, Hash hash = Hash(),
+                                Pred pred = Pred())
+      : first_(first), size_(last - first), shifts_(0, hash, pred),
+        pred_(pred) {
+    for (difference_type i = 0; i + 1 < size_; ++i) {
+      shifts_[first_[i]] = size_ - 1 - i;
+    }
+  }
+  template <class It2> pair<It2, It2> operator()(It2 first, It2 last) const {
+    if (size_ == 0) {
+      return pair<It2, It2>(first, first);
+    }
+    while (last - first >= size_) {
+      difference_type i = size_ - 1;
+      while (pred_(first[i], first_[i])) {
+        if (i == 0) {
+          return pair<It2, It2>(first, first + size_);
+        }
+        --i;
+      }
+      auto shift = shifts_.find(first[size_ - 1]);
+      first += shift == shifts_.end() ? size_ : shift->second;
+    }
+    return pair<It2, It2>(last, last);
+  }
+
+private:
+  It first_;
+  difference_type size_;
+  // How far the pattern moves to align an element with its last occurrence.
+  unordered_map<value_type, difference_type, Hash, Pred> shifts_;
+  Pred pred_;
+};
+
+// Does more comparisons in the worst case than the standard allows.
+template <class It, class Hash = hash<typename iterator_traits<It>::value_type>,
+          class Pred = equal_to<>>
+class boyer_moore_searcher {
+public:
+  boyer_moore_searcher(It first, It last, Hash hash = Hash(),
+                       Pred pred = Pred())
+      : searcher_(first, last, hash, pred) {}
+  template <class It2> pair<It2, It2> operator()(It2 first, It2 last) const {
+    return searcher_(first, last);
+  }
+
+private:
+  boyer_moore_horspool_searcher<It, Hash, Pred> searcher_;
+};
 #endif
 } // namespace std
 

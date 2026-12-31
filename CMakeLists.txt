@@ -75,10 +75,16 @@ add_custom_command(
     VERBATIM
 )
 
+# The build script of libcc2rs runs again when a rule directory gets a shim.
+file(GLOB rule_shim_sources CONFIGURE_DEPENDS
+     ${PROJECT_SOURCE_DIR}/rules/*/shim.rs)
+string(MD5 rule_shims_hash "${rule_shim_sources}")
+
 function(set_cargo_env var crate)
   set(_dir "${CMAKE_BINARY_DIR}/${crate}-target")
   set(${var} ${CMAKE_COMMAND} -E env
              CARGO_TARGET_DIR=${_dir}
+             CPP2RUST_RULE_SHIMS=${rule_shims_hash}
              CARGO_RESOLVER_LOCKFILE_PATH=${_dir}/Cargo.lock
       PARENT_SCOPE)
 endfunction()
@@ -184,10 +190,9 @@ file(GLOB_RECURSE rule_preprocessor_sources
 file(GLOB_RECURSE libcc2rs_sources CONFIGURE_DEPENDS
      ${PROJECT_SOURCE_DIR}/libcc2rs/src/*.rs
      ${PROJECT_SOURCE_DIR}/libcc2rs-macros/src/*.rs)
-file(GLOB rule_shim_sources CONFIGURE_DEPENDS
-     ${PROJECT_SOURCE_DIR}/rules/*/shim.rs)
 list(APPEND libcc2rs_sources ${rule_shim_sources})
 list(APPEND libcc2rs_sources
+     ${PROJECT_SOURCE_DIR}/libcc2rs/build.rs
      ${PROJECT_SOURCE_DIR}/libcc2rs/Cargo.toml
      ${PROJECT_SOURCE_DIR}/libcc2rs-macros/Cargo.toml)
 

@@ -1,0 +1,165 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [execpol]: all policies let an algorithm run sequentially, and so its
+// overload without one does the work.
+#ifndef _GLIBCXX_EXECUTION
+#define _GLIBCXX_EXECUTION 1
+
+#include <bits/c++config.h>
+#define __glibcxx_want_parallel_algorithm
+#define __glibcxx_want_execution
+#include <bits/version.h>
+
+#if defined(__cpp_lib_parallel_algorithm) || defined(__cpp_lib_execution)
+#include <algorithm>
+#include <memory>
+#include <numeric>
+#include <type_traits>
+#include <utility>
+
+// Not a system header, even if one includes it.
+# 24 "execution"
+namespace std {
+namespace execution {
+class sequenced_policy {};
+class parallel_policy {};
+class parallel_unsequenced_policy {};
+inline constexpr sequenced_policy seq{};
+inline constexpr parallel_policy par{};
+inline constexpr parallel_unsequenced_policy par_unseq{};
+#if __cplusplus >= 202002L
+class unsequenced_policy {};
+inline constexpr unsequenced_policy unseq{};
+#endif
+} // namespace execution
+
+template <class T> struct is_execution_policy : false_type {};
+template <>
+struct is_execution_policy<execution::sequenced_policy> : true_type {};
+template <>
+struct is_execution_policy<execution::parallel_policy> : true_type {};
+template <>
+struct is_execution_policy<execution::parallel_unsequenced_policy> : true_type {
+};
+#if __cplusplus >= 202002L
+template <>
+struct is_execution_policy<execution::unsequenced_policy> : true_type {};
+#endif
+template <class T>
+inline constexpr bool is_execution_policy_v = is_execution_policy<T>::value;
+
+template <class Policy>
+using cpp2rust_enable_if_policy_t =
+    enable_if_t<is_execution_policy<__remove_cvref_t<Policy>>::value, int>;
+
+// An exception ends the program.
+#define CPP2RUST_WITH_POLICY(algorithm)                                        \
+  template <class Policy, class... Args,                                       \
+            cpp2rust_enable_if_policy_t<Policy> = 0>                           \
+  auto algorithm(Policy &&, Args &&...args) noexcept {                         \
+    return std::algorithm(std::forward<Args>(args)...);                        \
+  }
+
+// <algorithm>
+CPP2RUST_WITH_POLICY(adjacent_find)
+CPP2RUST_WITH_POLICY(all_of)
+CPP2RUST_WITH_POLICY(any_of)
+CPP2RUST_WITH_POLICY(copy)
+CPP2RUST_WITH_POLICY(copy_if)
+CPP2RUST_WITH_POLICY(copy_n)
+CPP2RUST_WITH_POLICY(count)
+CPP2RUST_WITH_POLICY(count_if)
+CPP2RUST_WITH_POLICY(equal)
+CPP2RUST_WITH_POLICY(fill)
+CPP2RUST_WITH_POLICY(fill_n)
+CPP2RUST_WITH_POLICY(find)
+CPP2RUST_WITH_POLICY(find_end)
+CPP2RUST_WITH_POLICY(find_first_of)
+CPP2RUST_WITH_POLICY(find_if)
+CPP2RUST_WITH_POLICY(find_if_not)
+CPP2RUST_WITH_POLICY(for_each_n)
+CPP2RUST_WITH_POLICY(generate)
+CPP2RUST_WITH_POLICY(generate_n)
+CPP2RUST_WITH_POLICY(includes)
+CPP2RUST_WITH_POLICY(inplace_merge)
+CPP2RUST_WITH_POLICY(is_heap)
+CPP2RUST_WITH_POLICY(is_heap_until)
+CPP2RUST_WITH_POLICY(is_partitioned)
+CPP2RUST_WITH_POLICY(is_sorted)
+CPP2RUST_WITH_POLICY(is_sorted_until)
+CPP2RUST_WITH_POLICY(lexicographical_compare)
+CPP2RUST_WITH_POLICY(max_element)
+CPP2RUST_WITH_POLICY(merge)
+CPP2RUST_WITH_POLICY(min_element)
+CPP2RUST_WITH_POLICY(minmax_element)
+CPP2RUST_WITH_POLICY(mismatch)
+CPP2RUST_WITH_POLICY(move)
+CPP2RUST_WITH_POLICY(none_of)
+CPP2RUST_WITH_POLICY(nth_element)
+CPP2RUST_WITH_POLICY(partial_sort)
+CPP2RUST_WITH_POLICY(partial_sort_copy)
+CPP2RUST_WITH_POLICY(partition)
+CPP2RUST_WITH_POLICY(partition_copy)
+CPP2RUST_WITH_POLICY(remove)
+CPP2RUST_WITH_POLICY(remove_copy)
+CPP2RUST_WITH_POLICY(remove_copy_if)
+CPP2RUST_WITH_POLICY(remove_if)
+CPP2RUST_WITH_POLICY(replace)
+CPP2RUST_WITH_POLICY(replace_copy)
+CPP2RUST_WITH_POLICY(replace_copy_if)
+CPP2RUST_WITH_POLICY(replace_if)
+CPP2RUST_WITH_POLICY(reverse)
+CPP2RUST_WITH_POLICY(reverse_copy)
+CPP2RUST_WITH_POLICY(rotate)
+CPP2RUST_WITH_POLICY(rotate_copy)
+CPP2RUST_WITH_POLICY(search)
+CPP2RUST_WITH_POLICY(search_n)
+CPP2RUST_WITH_POLICY(set_difference)
+CPP2RUST_WITH_POLICY(set_intersection)
+CPP2RUST_WITH_POLICY(set_symmetric_difference)
+CPP2RUST_WITH_POLICY(set_union)
+CPP2RUST_WITH_POLICY(sort)
+CPP2RUST_WITH_POLICY(stable_partition)
+CPP2RUST_WITH_POLICY(stable_sort)
+CPP2RUST_WITH_POLICY(swap_ranges)
+CPP2RUST_WITH_POLICY(transform)
+CPP2RUST_WITH_POLICY(unique)
+CPP2RUST_WITH_POLICY(unique_copy)
+
+// <numeric>
+CPP2RUST_WITH_POLICY(adjacent_difference)
+CPP2RUST_WITH_POLICY(exclusive_scan)
+CPP2RUST_WITH_POLICY(inclusive_scan)
+CPP2RUST_WITH_POLICY(reduce)
+CPP2RUST_WITH_POLICY(transform_exclusive_scan)
+CPP2RUST_WITH_POLICY(transform_inclusive_scan)
+CPP2RUST_WITH_POLICY(transform_reduce)
+
+// <memory>
+CPP2RUST_WITH_POLICY(destroy)
+CPP2RUST_WITH_POLICY(destroy_n)
+CPP2RUST_WITH_POLICY(uninitialized_copy)
+CPP2RUST_WITH_POLICY(uninitialized_copy_n)
+CPP2RUST_WITH_POLICY(uninitialized_default_construct)
+CPP2RUST_WITH_POLICY(uninitialized_default_construct_n)
+CPP2RUST_WITH_POLICY(uninitialized_fill)
+CPP2RUST_WITH_POLICY(uninitialized_fill_n)
+CPP2RUST_WITH_POLICY(uninitialized_move)
+CPP2RUST_WITH_POLICY(uninitialized_move_n)
+CPP2RUST_WITH_POLICY(uninitialized_value_construct)
+CPP2RUST_WITH_POLICY(uninitialized_value_construct_n)
+
+#undef CPP2RUST_WITH_POLICY
+
+template <class Policy, class Iterator, class F,
+          cpp2rust_enable_if_policy_t<Policy> = 0>
+void for_each(Policy &&, Iterator first, Iterator last, F f) noexcept {
+  for (; first != last; ++first) {
+    f(*first);
+  }
+}
+} // namespace std
+#endif
+#endif

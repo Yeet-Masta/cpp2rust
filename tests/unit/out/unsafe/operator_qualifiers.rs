@@ -26,7 +26,7 @@ impl S {
     }
     pub unsafe fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = (this.as_ptr() as *mut S);
-        return ((((*this).v) + (a)) + (2));
+        return (((::libcc2rs::volatile_load_unsafe(&mut (*this).v)) + (a)) + (2));
     }
     pub unsafe fn operator_sub_4(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = (this.as_ptr() as *mut S);

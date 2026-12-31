@@ -66,3 +66,7 @@ int f27(int fd) { return fsync(fd); }
 unsigned f28(unsigned seconds) { return sleep(seconds); }
 
 int f29(useconds_t time) { return usleep(time); }
+
+unsigned f30(unsigned seconds) { return alarm(seconds); }
+
+int f31(void) { return pause(); }

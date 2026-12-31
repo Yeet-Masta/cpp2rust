@@ -24,6 +24,8 @@ fn main() {
         println!("cargo:rerun-if-changed={}", d.display());
     }
     println!("cargo:rerun-if-changed=build.rs");
+    // Set by CMake, changes when a directory with a shim.rs is added
+    println!("cargo:rerun-if-env-changed=CPP2RUST_RULE_SHIMS");
 
     let mut buf = String::new();
     for d in rule_dirs {

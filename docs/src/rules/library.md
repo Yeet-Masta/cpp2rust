@@ -102,6 +102,13 @@ libstdc++.
 `<coroutine>` calls the functions of the runtime, for which there are rules; see
 [Coroutines](../codegen/coroutines.md). `<generator>` is written with it.
 
+`<execution>` has the policies, with which an algorithm does the same as without
+one, in one thread. `<source_location>` copies the object that the compiler
+makes, whose lines are those of the C++ file, like `__LINE__`. The searchers of
+`<functional>` and the arrays of `<valarray>` are classes too, and an operator
+on a `std::valarray` returns an array, not an expression that is evaluated
+later.
+
 `<iomanip>` declares the manipulators that have rules, such as `std::setw`, and
 defines the others. `std::istreambuf_iterator` calls the members of
 `std::streambuf`, which have rules. A stream buffer is the `Stream` that owns it

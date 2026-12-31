@@ -4,8 +4,9 @@
 use std::cmp::Ordering;
 
 use crate::{
-    AssignableFrom, AssignableFromUnsafe, CChar, Const, Constructor, ConstructorUnsafe, LvalueRef,
-    LvalueRefUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
+    AssignableFrom, AssignableFromUnsafe, CChar, Const, Constructor, ConstructorUnsafe,
+    IsThreeWayComparable, LvalueRef, LvalueRefUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
+    StrongOrdering, ThreeWayComparable, ThreeWayComparableUnsafe, TrueType,
 };
 
 // The operations of std::string, which ends with its terminator. Characters
@@ -146,6 +147,67 @@ mod tests {
 
 // The construction of a string from a C string, as an element of a pair or of
 // another object that is constructed from its parts.
+// [string.cmp]
+impl<T: CChar> IsThreeWayComparable for Vec<T> {
+    type Type = TrueType;
+}
+
+crate::operators!(
+    <T: CChar> Vec<T>,
+    is_equal = |a, b| a.with(|a| b.with(|b| a == b)),
+    is_not_equal = |a, b| a.with(|a| b.with(|b| a != b)),
+    is_less = |a, b| Self::order(&a, &b).is_lt(),
+    is_greater = |a, b| Self::order(&a, &b).is_gt(),
+    is_less_equal = |a, b| Self::order(&a, &b).is_le(),
+    is_greater_equal = |a, b| Self::order(&a, &b).is_ge(),
+);
+
+crate::operators_unsafe!(
+    <T: CChar> Vec<T>,
+    is_equal = |a, b| unsafe { *a == *b },
+    is_not_equal = |a, b| unsafe { *a != *b },
+    is_less = |a, b| unsafe { (*a).compare_chars((*b).chars()).is_lt() },
+    is_greater = |a, b| unsafe { (*a).compare_chars((*b).chars()).is_gt() },
+    is_less_equal = |a, b| unsafe { (*a).compare_chars((*b).chars()).is_le() },
+    is_greater_equal = |a, b| unsafe { (*a).compare_chars((*b).chars()).is_ge() },
+);
+
+crate::compare_mutable_operands!(less [T: CChar] Vec<T>);
+crate::compare_mutable_operands!(equal [T: CChar] Vec<T>);
+crate::compare_mutable_operands_unsafe!(less [T: CChar] Vec<T>);
+crate::compare_mutable_operands_unsafe!(equal [T: CChar] Vec<T>);
+
+trait StringOrder: Sized {
+    fn order(a: &Ptr<Self>, b: &Ptr<Self>) -> Ordering;
+}
+
+impl<T: CChar> StringOrder for Vec<T> {
+    fn order(a: &Ptr<Self>, b: &Ptr<Self>) -> Ordering {
+        a.with(|a| b.with(|b| a.compare_chars(StringChars::chars(b))))
+    }
+}
+
+impl<T: CChar> ThreeWayComparable for Vec<T> {
+    type Category = StrongOrdering;
+
+    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> StrongOrdering {
+        let (a, b) = (a.as_pointer(), b.as_pointer());
+        a.with(|a| b.with(|b| a.compare_chars(StringChars::chars(b)).into()))
+    }
+}
+
+impl<T: CChar> ThreeWayComparableUnsafe for Vec<T> {
+    type Category = StrongOrdering;
+
+    unsafe fn three_way(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> StrongOrdering {
+        let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+        unsafe { (*a).compare_chars((*b).chars()).into() }
+    }
+}
+
 macro_rules! construct_from_c_string {
     (safe: $($reference:ty),* $(,)?) => {$(
         impl Constructor<($reference,)> for Vec<i8> {
