@@ -2150,7 +2150,9 @@ impl std_shared_ptr_std_basic_string_char__std_char_traits_char___std_allocator_
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -2243,7 +2245,9 @@ impl std_shared_ptr_std_array_int__2__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -2322,7 +2326,9 @@ impl std_shared_ptr_P_ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;

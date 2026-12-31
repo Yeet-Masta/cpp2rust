@@ -4374,7 +4374,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4578,7 +4580,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;

@@ -13,3 +13,25 @@ void (*f1(int a0, void (*a1)(int)))(int) { return signal(a0, a1); }
 int f2(int a0) { return raise(a0); }
 
 int f3(int a0, int a1) { return kill(a0, a1); }
+
+void (*f4(int a0, int a1, void (*a2)(int), int *a3, unsigned long *a4,
+          int *a5))(int) {
+  return __cpp2rust_sigaction(a0, a1, a2, a3, a4, a5);
+}
+
+void f5(void (*a0)(int, int, int, int, unsigned, int, long, int,
+                   unsigned long)) {
+  return __cpp2rust_set_siginfo_handler(a0);
+}
+
+unsigned long f6(int a0, unsigned long a1, int *a2) {
+  return __cpp2rust_sigprocmask(a0, a1, a2);
+}
+
+unsigned long f7(void) { return __cpp2rust_sigpending(); }
+
+int f8(unsigned long a0) { return __cpp2rust_sigsuspend(a0); }
+
+int f9(unsigned long a0, int *a1) { return __cpp2rust_sigwait(a0, a1); }
+
+int f10(int a0, int a1) { return killpg(a0, a1); }

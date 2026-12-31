@@ -26,7 +26,7 @@ impl S {
     }
     pub fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
-        return ((::std::hint::black_box(this.with(|__s| __s.v)) + a) + 2);
+        return ((::libcc2rs::VolatileAccess::new().get({ this.with(|__s| __s.v) }) + a) + 2);
     }
     pub fn operator_sub_4(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();

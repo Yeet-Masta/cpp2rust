@@ -3455,7 +3455,9 @@ pub fn number_63(__return: Ptr<std_expected_double__ParseError_>, s: LvalueRef<C
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
-        Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+        Ok(::libcc2rs::Flow::Return(__value)) => {
+            return __value;
+        }
         Err(__caught) => {
             if let Some(__thrown) =
                 __caught.get::<Ptr<std_invalid_argument>>("St16invalid_argument")

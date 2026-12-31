@@ -1978,7 +1978,9 @@ pub fn depth_12(mut n: i32) -> i32 {
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
-        Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+        Ok(::libcc2rs::Flow::Return(__value)) => {
+            return __value;
+        }
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 let e: Ptr<i32> = (__thrown).clone();
@@ -2438,7 +2440,9 @@ fn main_0() -> i32 {
                             ::libcc2rs::Flow::Next
                         }) {
                             Ok(::libcc2rs::Flow::Next) => {}
-                            Ok(::libcc2rs::Flow::Continue) => break 'for_body,
+                            Ok(::libcc2rs::Flow::Continue) => {
+                                break 'for_body;
+                            }
                             Err(__caught) => {}
                             _ => unreachable!(),
                         };

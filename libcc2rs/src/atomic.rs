@@ -9,7 +9,7 @@ use std::sync::atomic::{
     AtomicBool, AtomicU8, AtomicU16, AtomicU32, AtomicU64, Ordering::SeqCst, fence,
 };
 
-use crate::{ByteRepr, Ptr, TriviallyCopyable, yield_turn};
+use crate::{ByteRepr, Ptr, TriviallyCopyable, VolatileAccess, yield_turn};
 
 // Runs f on the atomic of the size and alignment of the object, or, if there is
 // none, the last expression, while no other such operation runs.
@@ -202,14 +202,17 @@ pub fn atomic_fence() {
 pub fn atomic_load<T: TriviallyCopyable + ByteRepr>(ptr: Ptr<T>) -> T {
     // Another thread may have to store the value that a loop waits for.
     yield_turn();
+    let _access = VolatileAccess::new();
     ptr.read()
 }
 
 pub fn atomic_store<T: TriviallyCopyable + ByteRepr>(ptr: Ptr<T>, value: T) {
+    let _access = VolatileAccess::new();
     ptr.write(value);
 }
 
 pub fn atomic_exchange<T: TriviallyCopyable + ByteRepr>(ptr: Ptr<T>, value: T) -> T {
+    let _access = VolatileAccess::new();
     let old = ptr.read();
     ptr.write(value);
     old
@@ -222,6 +225,7 @@ pub fn atomic_compare_exchange<T: TriviallyCopyable + ByteRepr>(
     desired: T,
     same: impl Fn(&T, &T) -> bool,
 ) -> bool {
+    let _access = VolatileAccess::new();
     let value = ptr.read();
     let equal = same(&value, &expected.read());
     if equal {
@@ -246,6 +250,7 @@ pub fn atomic_update<T: TriviallyCopyable + ByteRepr + Clone>(
     ptr: Ptr<T>,
     f: impl Fn(T) -> T,
 ) -> (T, T) {
+    let _access = VolatileAccess::new();
     let old = ptr.read();
     let new = f(old.clone());
     ptr.write(new.clone());

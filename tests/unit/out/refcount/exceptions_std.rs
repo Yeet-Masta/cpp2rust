@@ -2505,7 +2505,9 @@ impl std_shared_ptr_G_ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -2974,7 +2976,9 @@ pub fn ftb_9(mut x: i32) -> i32 {
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
-        Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+        Ok(::libcc2rs::Flow::Return(__value)) => {
+            return __value;
+        }
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 let mut e: i32 = (__thrown.read());
@@ -3660,7 +3664,9 @@ fn main_0() -> i32 {
                     ::libcc2rs::Flow::Next
                 }) {
                     Ok(::libcc2rs::Flow::Next) => {}
-                    Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+                    Ok(::libcc2rs::Flow::Return(__value)) => {
+                        return __value;
+                    }
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                             let mut e: i32 = (__thrown.read());
@@ -3688,7 +3694,9 @@ fn main_0() -> i32 {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Break) => break,
+            Ok(::libcc2rs::Flow::Break) => {
+                break;
+            }
             Err(__caught) => {}
             _ => unreachable!(),
         };
@@ -3762,7 +3770,9 @@ fn main_0() -> i32 {
                     ::libcc2rs::Flow::Next
                 }) {
                     Ok(::libcc2rs::Flow::Next) => {}
-                    Ok(::libcc2rs::Flow::Continue) => break 'for_body,
+                    Ok(::libcc2rs::Flow::Continue) => {
+                        break 'for_body;
+                    }
                     Err(__caught) => {}
                     _ => unreachable!(),
                 };

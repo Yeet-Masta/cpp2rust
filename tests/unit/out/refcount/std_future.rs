@@ -4123,7 +4123,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4311,7 +4313,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4642,7 +4646,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4674,7 +4680,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4704,7 +4712,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4733,7 +4743,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4763,7 +4775,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4973,7 +4987,8 @@ const _: () = assert!(( 152usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
 match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
 panic!("ub: non-void function does not return a value") } fn __new_block_40_class_std___cpp2rust_deferred_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr___ ( mut p : Ptr< std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , _a1 : FalseType , ) -> Ptr< std___control_block > { let _a1 : Value<FalseType >  = Rc::new(RefCell::new(_a1)) ;
@@ -4983,7 +4998,8 @@ const _: () = assert!(( 152usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
 match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
 panic!("ub: non-void function does not return a value") } fn __share_43_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____struct_std_integral_constant__Bool__false_ ( this: LvalueRef<Self> , mut _a0 : Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > , _a1 : FalseType , mut _a2 : i64 , ) { let this = this.as_pointer(); let _a1 : Value<FalseType >  = Rc::new(RefCell::new(_a1)) ;
@@ -5145,7 +5161,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -5175,7 +5193,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -5385,7 +5405,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();

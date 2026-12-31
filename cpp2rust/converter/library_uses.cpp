@@ -34,8 +34,8 @@ namespace {
 // Whether the declaration isn't translated with a class. A friend defined in a
 // class isn't, nor is a member defined out of it.
 bool IsOutsideClass(const clang::Decl *decl) {
-  return decl->getDeclContext()->isFileContext() ||
-         decl->getLexicalDeclContext()->isFileContext();
+  return decl->getDeclContext()->getRedeclContext()->isFileContext() ||
+         decl->getLexicalDeclContext()->getRedeclContext()->isFileContext();
 }
 
 class UseVisitor : public clang::RecursiveASTVisitor<UseVisitor> {
@@ -325,7 +325,7 @@ bool LibraryUses::IsUnused(const clang::Decl *decl) const {
              llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext())) {
     decl = record;
   }
-  return decl->getDeclContext()->isFileContext() &&
+  return decl->getDeclContext()->getRedeclContext()->isFileContext() &&
          !used_.contains(decl->getCanonicalDecl());
 }
 } // namespace cpp2rust

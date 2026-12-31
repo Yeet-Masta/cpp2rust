@@ -127,7 +127,9 @@ pub fn g_1(mut n: i32) -> i32 {
 pub fn h_2(mut n: i32) -> i32 {
     let k: Value<i32> = Rc::new(RefCell::new(0_i32));
     let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
+    let mut _dtor_a = None;
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let mut _dtor_s = None;
     goto_block!({
         '__entry: {
             *k.borrow_mut() = 0;
@@ -138,19 +140,23 @@ pub fn h_2(mut n: i32) -> i32 {
                 T::constructor_1(__v.as_pointer(), { (*k.borrow()) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
-            let _dtor_a = DestroyGuard::new(&a);
+            _dtor_a = Some(DestroyGuard::new(&a));
             *s.borrow_mut() = {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
                 __bytes.push(0);
                 __bytes
             };
-            let _dtor_s = DestroyGuard::new(&s);
+            _dtor_s = Some(DestroyGuard::new(&s));
             {
                 let __s = (Ptr::<i8>::from_string_literal(b"y")).to_c_bytes();
                 (*s.borrow_mut()).append_chars(&__s);
             };
             if ((*(*k.borrow_mut()).prefix_inc()) < n) {
-                goto!('again);
+                {
+                    _dtor_s = None;
+                    _dtor_a = None;
+                    goto!('again);
+                };
             }
             printf!(b"%s ", (s.decay()));
             return (*k.borrow());

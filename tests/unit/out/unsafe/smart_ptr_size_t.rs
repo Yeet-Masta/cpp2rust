@@ -275,7 +275,9 @@ impl std_shared_ptr_unsigned_long_ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;

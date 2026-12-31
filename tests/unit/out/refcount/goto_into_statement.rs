@@ -240,7 +240,7 @@ pub fn sendn_7(mut to: Ptr<i8>, mut from: Ptr<i8>, mut count: i32) {
         '__l25: {
             if !((*n.prefix_dec()) > 0) {
                 goto!('__l26);
-            }
+            };
             goto!('__l24);
         }
         '__l26: {}

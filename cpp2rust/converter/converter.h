@@ -186,11 +186,26 @@ public:
 
   // Translates the block, or a statement on its own that a jump enters.
   void ConvertGotoBlock(clang::Stmt *body);
+  // The body of a function that calls setjmp, which is executed again from the
+  // statement that did when longjmp is called.
+  void ConvertJumpFrame(
+      clang::Stmt *block, llvm::ArrayRef<const clang::LabelDecl *> labels,
+      llvm::function_ref<void(llvm::function_ref<void()>)> convert_blocks);
 
   // Starts the next block of the goto_block.
   void StartBlock(std::string_view label);
   // Translates stmt to blocks of the goto_block, if a jump enters it.
   void ConvertFlat(clang::Stmt *stmt);
+  // The objects declared in stmt are destroyed after it.
+  void ConvertFlatScope(clang::Stmt *stmt);
+  // Destroys the hoisted objects that were declared after the first count ones,
+  // which stay in scope until EndScope.
+  void DestroyHoisted(size_t count);
+  void EndScope(size_t count);
+  void EmitDestroyHoisted(const clang::VarDecl *var);
+  // The objects are destroyed before the jump.
+  void EmitGoto(std::string_view label,
+                llvm::function_ref<void()> destroy_objects);
   void ConvertFlatIf(clang::IfStmt *stmt);
   void ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
                        clang::Expr *cond, clang::Expr *inc, clang::Stmt *body,
@@ -286,6 +301,8 @@ public:
 
   virtual void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
 
+  // Whether the body of a destructor returns, or has objects to destroy.
+  bool LeavesDestructorBody(const clang::Stmt *stmt) const;
   std::string DestroyMembers(const clang::CXXRecordDecl *decl);
 
   // Conversions of pointers and references between the classes of a
@@ -885,6 +902,7 @@ public:
   // Whether a Rust reference to the object that expr designates can be made.
   virtual bool CanBorrowPlace(const clang::Expr *expr) const { return true; }
   // Whether pointers to var may be made.
+  virtual bool IsForeignType(clang::QualType type, bool is_result) const;
   virtual bool MayBePointedTo(const clang::VarDecl *var);
   // Whether reading var to find an object keeps var borrowed while the object
   // is written.
@@ -1144,6 +1162,9 @@ public:
   std::string GetAccessFunction(std::string_view name,
                                 clang::QualType type) const;
   bool IsVolatileObject(const clang::Expr *expr) const;
+  // Whether a signal handler may access the object too. It isn't called during
+  // such accesses in the refcount model.
+  bool MayBeAccessedByHandler(const clang::Expr *expr);
   bool IsConstantValue(const clang::Expr *expr) const;
   // Whether the object is accessed with functions, through its address.
   bool IsSpecialAccess(const clang::Expr *expr) const;
@@ -1617,13 +1638,23 @@ protected:
     const clang::CXXTryStmt *stmt;
     std::vector<const clang::LabelDecl *> gotos;
   };
+  // The arms of a match for what the body of a closure does after it.
+  void EmitFlowArms(const TryBody &body, std::string_view variant);
   TryBody *try_body_ = nullptr;
+  // The destructor whose body is a block that a return leaves.
+  const clang::FunctionDecl *destructor_block_ = nullptr;
   // Those that a break and a continue leave, if any.
   TryBody *break_try_ = nullptr;
   TryBody *continue_try_ = nullptr;
 
   // The labels that a break and a continue of a flattened statement jump to.
   std::string break_goto_;
+  size_t break_scope_ = 0;
+  size_t continue_scope_ = 0;
+  // The hoisted objects in scope that have a destructor, which a guard that is
+  // hoisted too calls.
+  std::vector<const clang::VarDecl *> scoped_objects_;
+  std::unordered_set<const clang::VarDecl *> hoisted_guards_;
   std::string continue_goto_;
   unsigned num_labels_ = 0;
   // The labels of the cases of the flattened switches.
@@ -1963,6 +1994,10 @@ protected:
 private:
   // Warns, once per declaration, that decl belongs to a library but has no
   // translation rule, so that the generated code can't use it.
+  // Whether the function of C, which has no translation rule, can be called
+  // with the values that the model has for its arguments.
+  bool IsForeignFunction(const clang::FunctionDecl *function) const;
+  std::string GetForeignFunction(const clang::FunctionDecl *function);
   void WarnIfUnmapped(const clang::NamedDecl *decl);
 
   // Reports an error at the source code being converted, and exits.

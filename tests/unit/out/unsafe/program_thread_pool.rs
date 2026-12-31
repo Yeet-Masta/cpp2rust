@@ -4437,7 +4437,9 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4473,7 +4475,9 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4510,7 +4514,9 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4547,7 +4553,9 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4584,7 +4592,9 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4766,7 +4776,8 @@ const _: () = assert!(( ( ::std::mem::size_of::<std___cpp2rust_future_state_std_
 ;
 match ::libcc2rs::catch::<*mut std___control_block >(&["...", ], || unsafe { return ::libcc2rs::Flow::Return ( (base_ptr!({ let __p: *mut std___pointer_block_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____  = Box::leak(Box::new(<std___pointer_block_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >::zero_init())); std___pointer_block_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_1(__p, p ) ;
 __p } , __base) as *mut std___control_block ) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = p ; if !__p.is_null() { let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_future_base ); let __f = (*__p).__vptr.get().__delete; __f(__p); } } ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = p ; if !__p.is_null() { let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_future_base ); let __f = (*__p).__vptr.get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
 panic!("ub: non-void function does not return a value") } unsafe fn __share_43_class_std___cpp2rust_future_state_class_std_basic_string_char____struct_std_integral_constant__Bool__false_ ( this: LvalueRef<Self> , mut _a0 : *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ , mut _a1 : FalseType , mut _a2 : i64 , ) { let this = (this.as_ptr() as *mut std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ ); } unsafe fn __share_this_44_class_std___cpp2rust_future_state_class_std_basic_string_char___ ( this: LvalueRef<Self> , mut p : *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { let this = (this.as_ptr() as *mut std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ ); std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::__share_43_class_std___cpp2rust_future_state_class_std_basic_string_char____struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this ) , p , FalseType , 0_i64 , ) ;
@@ -4852,7 +4863,9 @@ impl std_shared_ptr_std_packaged_task_int_____ {
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -4909,7 +4922,8 @@ const _: () = assert!(( ( ::std::mem::size_of::<std_packaged_task_std_basic_stri
 ;
 match ::libcc2rs::catch::<*mut std___control_block >(&["...", ], || unsafe { return ::libcc2rs::Flow::Return ( (base_ptr!({ let __p: *mut std___pointer_block_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  = Box::leak(Box::new(<std___pointer_block_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______ >::zero_init())); std___pointer_block_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______::constructor_1(__p, p ) ;
 __p } , __base) as *mut std___control_block ) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = p ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = p ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) ;
 ::std::mem::drop(Box::from_raw(__p)) } } ;
 ::libcc2rs::rethrow() ;
@@ -12954,26 +12968,27 @@ impl Destructible for Pool {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = (this.as_ptr() as *mut Pool);
-        {
-            object!(
-                l,
-                std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(&mut (*this).m_))
-            );
-            (*this).stop_ = true;
-        }
-        std_condition_variable::notify_all(LvalueRef::bind(&raw mut (*this).cv_));
-        {
-            let mut __begin1: RandomAccessIterator<std_thread> = ((*this).ws_).begin();
-            let mut __end1: RandomAccessIterator<std_thread> = ((*this).ws_).end();
-            'loop_: for _ in Iterator::new(
-                (&mut __begin1).bind_lvalue(),
-                (&mut __end1).bind_lvalue_const(),
-            ) {
-                let w: *mut std_thread = &mut (*((Indirection::indirection(
-                    (&mut __begin1).bind_lvalue_const(),
-                ))
-                .as_ptr() as *mut std_thread));
-                std_thread::join(LvalueRef::bind(&raw mut (*w)));
+        '__body: {
+            {
+                object!(
+                    l,
+                    std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(&mut (*this).m_))
+                );
+                (*this).stop_ = true;
+            }
+            std_condition_variable::notify_all(LvalueRef::bind(&raw mut (*this).cv_));
+            {
+                let mut __begin1: RandomAccessIterator<std_thread> = ((*this).ws_).begin();
+                let mut __end1: RandomAccessIterator<std_thread> = ((*this).ws_).end();
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin1).bind_lvalue(),
+                    (&mut __end1).bind_lvalue_const(),
+                ) {
+                    let w: *mut std_thread =
+                        &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                            .as_ptr() as *mut std_thread));
+                    std_thread::join(LvalueRef::bind(&raw mut (*w)));
+                }
             }
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).cv_));

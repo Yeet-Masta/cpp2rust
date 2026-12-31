@@ -133,6 +133,36 @@ goto_block!({
 The variables of a flattened statement are declared before the `goto_block!`,
 and renamed if another variable has the same name.
 
+### Objects with destructors
+
+An object whose scope has a label, and that is declared after another one, is
+declared before the `goto_block!` as well, together with a guard that destroys
+it:
+
+```rust
+let mut s = <Noisy>::zero_init();
+let mut _dtor_s = None;
+goto_block!({ /* ... */
+    s = /* ... */;
+    _dtor_s = Some(DestroyGuard::new(/* ... */));
+/* ... */ });
+```
+
+The guard is set to `None` at the end of the scope of the object, and before
+each `goto`, `break` or `continue` that leaves it.
+
+## setjmp
+
+`setjmp` returns twice, which no function of Rust can. A statement that calls it
+gets a label, and the block that contains it becomes a `goto_block!`, inside a
+`JumpFrame` of `libcc2rs/src/jump.rs`. `setjmp` saves the frame and the number
+of the label in the `jmp_buf`. `longjmp` is a panic that the frame catches; the
+state machine then starts again at the label, where `setjmp` returns the value.
+
+The objects of the functions between the two are destroyed, which is undefined
+in C++ if they have destructors. `setjmp` can't be called in a handler of an
+exception or in a coroutine.
+
 ## switch
 
 A `switch` without fallthrough is translated as a plain `match` inside a labeled

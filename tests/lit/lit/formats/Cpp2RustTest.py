@@ -222,7 +222,8 @@ class TestContext:
     def build_rust(self):
         exp = self.expectations
 
-        # Exceptions that the program catches unwind, and so does pthread_exit.
+        # Exceptions that the program catches unwind, and so do pthread_exit and
+        # longjmp.
         code = (self.tmp_dir / "main.rs").read_text()
         unwinds = any(
             name in code
@@ -230,6 +231,7 @@ class TestContext:
                 "::libcc2rs::catch",
                 "::libcc2rs::coroutine::catch",
                 "::c_pthread_exit",
+                "::libcc2rs::JumpFrame",
             )
         )
         panic = "unwind" if unwinds else "abort"

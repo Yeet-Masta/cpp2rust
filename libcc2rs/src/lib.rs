@@ -49,6 +49,15 @@ pub use atomic::{
     volatile_store_unsafe, volatile_update_unsafe,
 };
 
+mod foreign;
+pub use foreign::{ForeignArg, with_foreign_errno};
+
+mod handlers;
+pub use handlers::{VolatileAccess, defer_signal, is_accessing};
+
+mod jump;
+pub use jump::{JumpFrame, long_jump};
+
 mod member_ptr;
 pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 

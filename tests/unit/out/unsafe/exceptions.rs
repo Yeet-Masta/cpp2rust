@@ -467,9 +467,15 @@ pub unsafe fn g_2(mut k: i32) -> i32 {
                     ::libcc2rs::Flow::Next
                 }) {
                     Ok(::libcc2rs::Flow::Next) => {}
-                    Ok(::libcc2rs::Flow::Return(__value)) => return __value,
-                    Ok(::libcc2rs::Flow::Break) => break 'loop_,
-                    Ok(::libcc2rs::Flow::Continue) => break 'for_body,
+                    Ok(::libcc2rs::Flow::Return(__value)) => {
+                        return __value;
+                    }
+                    Ok(::libcc2rs::Flow::Break) => {
+                        break 'loop_;
+                    }
+                    Ok(::libcc2rs::Flow::Continue) => {
+                        break 'for_body;
+                    }
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                             let mut e: i32 = (*__thrown);

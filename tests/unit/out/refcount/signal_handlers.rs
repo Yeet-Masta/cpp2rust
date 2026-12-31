@@ -13,10 +13,18 @@ thread_local!(
     pub static count_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn on_alarm_2(mut s: i32) {
-    flag_0.with(|rc| *rc.borrow_mut() = ::std::hint::black_box(s));
+    {
+        let __rhs = ::std::hint::black_box(s);
+        let __access = ::libcc2rs::VolatileAccess::new();
+        flag_0.with(|rc| *rc.borrow_mut() = __rhs)
+    };
 }
 pub fn on_user_3(mut s: i32) {
-    count_1.with(|rc| *rc.borrow_mut() += ::std::hint::black_box(if (s == 10) { 1 } else { 10 }));
+    {
+        let __rhs = ::std::hint::black_box(if (s == 10) { 1 } else { 10 });
+        let __access = ::libcc2rs::VolatileAccess::new();
+        count_1.with(|rc| *rc.borrow_mut() += __rhs)
+    };
 }
 pub fn twice_4(mut x: i32) -> i32 {
     return (2 * x);
@@ -32,10 +40,12 @@ fn main_0() -> i32 {
             as i32)
     );
     libcc2rs::alarm((1_u32));
-    'loop_: while !(::std::hint::black_box(flag_0.with(|rc| *rc.borrow())) != 0) {}
+    'loop_: while !(::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) != 0)
+    {
+    }
     printf!(
         b"%d\n",
-        ((::std::hint::black_box(flag_0.with(|rc| *rc.borrow())) == 14) as i32)
+        ((::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) == 14) as i32)
     );
     printf!(
         b"%d\n",
@@ -54,7 +64,7 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        ::std::hint::black_box(count_1.with(|rc| *rc.borrow()))
+        ::libcc2rs::VolatileAccess::new().get({ count_1.with(|rc| *rc.borrow()) })
     );
     printf!(
         b"%d\n",
@@ -64,7 +74,7 @@ fn main_0() -> i32 {
     libcc2rs::send_signal((::std::process::id() as i32), (12));
     printf!(
         b"%d\n",
-        ::std::hint::black_box(count_1.with(|rc| *rc.borrow()))
+        ::libcc2rs::VolatileAccess::new().get({ count_1.with(|rc| *rc.borrow()) })
     );
     printf!(
         b"%d\n",
@@ -74,8 +84,8 @@ fn main_0() -> i32 {
     libcc2rs::raise_signal((10));
     printf!(
         b"%d %d\n",
-        ::std::hint::black_box(count_1.with(|rc| *rc.borrow())),
-        ((::std::hint::black_box(flag_0.with(|rc| *rc.borrow())) == 10) as i32)
+        ::libcc2rs::VolatileAccess::new().get({ count_1.with(|rc| *rc.borrow()) }),
+        ((::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) == 10) as i32)
     );
     printf!(
         b"%d\n",
@@ -93,16 +103,19 @@ fn main_0() -> i32 {
         ((libcc2rs::set_signal_handler((1000), (FnPtr::<fn(i32)>::new(on_user_3)))
             == (<FnPtr<fn(i32)>>::from_int((-1_i32) as usize))) as i32)
     );
-    flag_0.with(|rc| *rc.borrow_mut() = 0);
+    {
+        let __access = ::libcc2rs::VolatileAccess::new();
+        flag_0.with(|rc| *rc.borrow_mut() = 0)
+    };
     libcc2rs::alarm((1_u32));
     let mut left: u32 = libcc2rs::sleep((5_u32));
     printf!(
         b"%d %d\n",
         ((left >= 3_u32) as i32),
-        ((::std::hint::black_box(flag_0.with(|rc| *rc.borrow())) != 0) as i32)
+        ((::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) != 0) as i32)
     );
     libcc2rs::alarm((1_u32));
-    printf!(b"%d\n", libcc2rs::pause());
+    printf!(b"%d\n", libcc2rs::wait_until_signal(None));
     let mut address: usize = FnPtr::<fn(i32)>::new(on_user_3).to_int();
     let mut f: FnPtr<fn(i32)> = <FnPtr<fn(i32)>>::from_int(address);
     printf!(

@@ -234,6 +234,46 @@ void Converter::WarnIfUnmapped(const clang::NamedDecl *decl) {
   diags.Report(curr_loc_, id) << decl;
 }
 
+bool Converter::IsForeignType(clang::QualType type, bool) const {
+  while (type->isPointerType()) {
+    type = type->getPointeeType();
+  }
+  if (auto *builtin = type->getAs<clang::BuiltinType>()) {
+    return type->isVoidType() || type->isIntegerType() ||
+           builtin->getKind() == clang::BuiltinType::Float ||
+           builtin->getKind() == clang::BuiltinType::Double;
+  }
+  return false;
+}
+
+bool Converter::IsForeignFunction(const clang::FunctionDecl *function) const {
+  auto *proto = function->getType()->getAs<clang::FunctionProtoType>();
+  return proto && !proto->isVariadic() && function->isExternC() &&
+         !function->getBuiltinID() && !IsUserDefinedDecl(function) &&
+         !function->isDefined() &&
+         IsForeignType(proto->getReturnType(), /*is_result=*/true) &&
+         llvm::all_of(proto->param_types(), [&](clang::QualType type) {
+           return IsForeignType(type, /*is_result=*/false);
+         });
+}
+
+std::string Converter::GetForeignFunction(const clang::FunctionDecl *function) {
+  std::string params;
+  for (unsigned i = 0; i < function->getNumParams(); ++i) {
+    params += std::format(
+        "a{}: {}, ", i,
+        GetUnboxedTypeAsString(
+            function->getParamDecl(i)->getType().getUnqualifiedType()));
+  }
+  auto type = function->getReturnType();
+  return std::format("::libcc2rs::foreign_function{}!({}({}) -> {})",
+                     *keyword_unsafe_ ? "_unsafe" : "",
+                     function->getName().str(), params,
+                     function->isNoReturn() ? "!"
+                     : type->isVoidType()   ? "()"
+                                            : GetUnboxedTypeAsString(type));
+}
+
 void Converter::ReportUnsupported(const llvm::Twine &message) {
   auto &diags = ctx_.getDiagnostics();
   auto id = diags.getCustomDiagID(clang::DiagnosticsEngine::Error, "%0");
@@ -1002,6 +1042,11 @@ void Converter::EmitHoistedDecls(clang::Stmt *body) {
           std::format("{}_{}", var->getName().str(), num_labels_++)));
     }
     EmitHoistedDecl(var);
+    if (NeedsScopedDestructor(var)) {
+      StrCat(
+          std::format("let mut _dtor_{} = None;", GetNamedDeclAsString(var)));
+      hoisted_guards_.insert(var);
+    }
   }
 }
 
@@ -1021,23 +1066,71 @@ void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
 void Converter::ConvertGotoBlock(clang::Stmt *body) {
   HoistMaterializedTempBindings hoist_temps(*this);
   ScopedValue push(hoisted_decls_, {});
+  auto outer_objects = scoped_objects_.size();
   EmitHoistedDecls(body);
 
-  StrCat("goto_block!");
-  {
-    PushParen paren(*this);
-    PushBrace outer(*this);
-    StrCat("'__entry: {");
-    if (auto *compound = clang::dyn_cast<clang::CompoundStmt>(body)) {
-      for (auto *child : compound->body()) {
-        ConvertFlat(child);
+  auto convert_blocks = [&](llvm::function_ref<void()> entry) {
+    StrCat("goto_block!");
+    {
+      PushParen paren(*this);
+      PushBrace outer(*this);
+      StrCat("'__entry: {");
+      entry();
+      if (auto *compound = clang::dyn_cast<clang::CompoundStmt>(body)) {
+        for (auto *child : compound->body()) {
+          ConvertFlat(child);
+        }
+      } else {
+        ConvertFlat(body);
       }
-    } else {
-      ConvertFlat(body);
+      StrCat('}');
     }
-    StrCat('}');
+    StrCat(token::kSemiColon);
+  };
+  if (auto labels = GetSetjmpLabels(body); !labels.empty()) {
+    ConvertJumpFrame(body, labels, convert_blocks);
+  } else {
+    convert_blocks([] {});
   }
-  StrCat(token::kSemiColon);
+  scoped_objects_.resize(outer_objects);
+}
+
+void Converter::ConvertJumpFrame(
+    clang::Stmt *block, llvm::ArrayRef<const clang::LabelDecl *> labels,
+    llvm::function_ref<void(llvm::function_ref<void()>)> convert_blocks) {
+  // The gotos to labels out of it are those out of the try block that it is.
+  bool is_try =
+      try_body_ && try_body_->stmt && try_body_->stmt->getTryBlock() == block;
+  TryBody body{.function = curr_function_,
+               .stmt = is_try ? try_body_->stmt : nullptr};
+  std::string body_as_string;
+  {
+    ScopedValue in_try(try_body_, &body);
+    ScopedValue break_try(break_try_, &body);
+    ScopedValue continue_try(continue_try_, &body);
+    Buffer buf(*this);
+    convert_blocks([&] {
+      for (size_t i = 0; i < labels.size(); ++i) {
+        StrCat(std::format("if __jumps.enters({}) {{", i));
+        for (auto *var : llvm::reverse(GetHoistedVars(block))) {
+          if (hoisted_guards_.contains(var) && !IsInScope(var, labels[i])) {
+            EmitDestroyHoisted(var);
+          }
+        }
+        StrCat(std::format("goto!('{}); }}", labels[i]->getName().str()));
+      }
+    });
+    body_as_string = std::move(buf).str();
+  }
+  StrCat(std::format(
+      "let __jumps = ::libcc2rs::JumpFrame::new();"
+      "loop {{ match __jumps.run::<{}>(|| {} {{ {} ::libcc2rs::Flow::Next }}) "
+      "{{ None => {{}} Some(::libcc2rs::Flow::Next) => break,",
+      body.returns ? GetFunctionResultAsString(curr_function_->getReturnType())
+                   : "()",
+      keyword_unsafe_, body_as_string));
+  EmitFlowArms(body, "Some");
+  StrCat("_ => unreachable!(), } }");
 }
 
 void Converter::StartBlock(std::string_view label) {
@@ -1058,9 +1151,11 @@ void Converter::ConvertFlat(clang::Stmt *stmt) {
   } else if (auto *attributed = clang::dyn_cast<clang::AttributedStmt>(stmt)) {
     ConvertFlat(attributed->getSubStmt());
   } else if (auto *compound = clang::dyn_cast<clang::CompoundStmt>(stmt)) {
+    auto scope = scoped_objects_.size();
     for (auto *child : compound->body()) {
       ConvertFlat(child);
     }
+    EndScope(scope);
   } else if (auto *branch = clang::dyn_cast<clang::IfStmt>(stmt)) {
     ConvertFlatIf(branch);
   } else if (auto *loop = clang::dyn_cast<clang::WhileStmt>(stmt)) {
@@ -1082,6 +1177,30 @@ void Converter::ConvertFlat(clang::Stmt *stmt) {
   }
 }
 
+void Converter::ConvertFlatScope(clang::Stmt *stmt) {
+  auto scope = scoped_objects_.size();
+  ConvertFlat(stmt);
+  EndScope(scope);
+}
+
+void Converter::EmitDestroyHoisted(const clang::VarDecl *var) {
+  StrCat(std::format("_dtor_{} = None;", GetNamedDeclAsString(var)));
+}
+
+void Converter::DestroyHoisted(size_t count) {
+  for (size_t i = scoped_objects_.size(); i-- > count;) {
+    EmitDestroyHoisted(scoped_objects_[i]);
+  }
+}
+
+void Converter::EndScope(size_t count) {
+  if (scoped_objects_.size() > count) {
+    StrCat(token::kSemiColon);
+    DestroyHoisted(count);
+    scoped_objects_.resize(count);
+  }
+}
+
 void Converter::EmitJumpUnless(clang::Expr *cond, std::string_view label) {
   StrCat(keyword::kIf, token::kNot);
   {
@@ -1092,20 +1211,22 @@ void Converter::EmitJumpUnless(clang::Expr *cond, std::string_view label) {
 }
 
 void Converter::ConvertFlatIf(clang::IfStmt *stmt) {
+  auto scope = scoped_objects_.size();
   Convert(stmt->getInit());
   Convert(stmt->getConditionVariableDeclStmt());
   auto else_label = NewLabel();
   EmitJumpUnless(stmt->getCond(), else_label);
-  ConvertFlat(stmt->getThen());
+  ConvertFlatScope(stmt->getThen());
   if (auto *branch = stmt->getElse()) {
     auto end = NewLabel();
     StrCat(std::format("goto!('{});", end));
     StartBlock(else_label);
-    ConvertFlat(branch);
+    ConvertFlatScope(branch);
     StartBlock(end);
   } else {
     StartBlock(else_label);
   }
+  EndScope(scope);
 }
 
 void Converter::ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
@@ -1116,7 +1237,9 @@ void Converter::ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
   auto begin = NewLabel();
   auto next = inc || !tests_first ? NewLabel() : begin;
   auto end = NewLabel();
+  auto scope = scoped_objects_.size();
   Convert(init);
+  auto loop_scope = scoped_objects_.size();
   StartBlock(begin);
   if (tests_first) {
     Convert(cond_var);
@@ -1126,8 +1249,12 @@ void Converter::ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
   }
   {
     ScopedValue break_goto(break_goto_, end);
+    ScopedValue break_scope(break_scope_, loop_scope);
     ScopedValue continue_goto(continue_goto_, next);
-    ConvertFlat(body);
+    // It destroys the variable of the condition if there is no increment.
+    ScopedValue continue_scope(
+        continue_scope_, next == begin ? loop_scope : scoped_objects_.size());
+    ConvertFlatScope(body);
   }
   if (next != begin) {
     StartBlock(next);
@@ -1137,11 +1264,15 @@ void Converter::ConvertFlatLoop(clang::Stmt *init, clang::DeclStmt *cond_var,
   if (!tests_first) {
     EmitJumpUnless(cond, end);
   }
+  StrCat(token::kSemiColon);
+  DestroyHoisted(loop_scope);
   StrCat(std::format("goto!('{});", begin));
   StartBlock(end);
+  EndScope(scope);
 }
 
 void Converter::ConvertFlatSwitch(clang::SwitchStmt *stmt) {
+  auto scope = scoped_objects_.size();
   Convert(stmt->getInit());
   Convert(stmt->getConditionVariableDeclStmt());
   auto end = NewLabel();
@@ -1168,8 +1299,26 @@ void Converter::ConvertFlatSwitch(clang::SwitchStmt *stmt) {
   }
   ScopedValue break_try(break_try_, nullptr);
   ScopedValue break_goto(break_goto_, end);
-  ConvertFlat(stmt->getBody());
+  ScopedValue break_scope(break_scope_, scoped_objects_.size());
+  ConvertFlatScope(stmt->getBody());
   StartBlock(end);
+  EndScope(scope);
+}
+
+bool Converter::LeavesDestructorBody(const clang::Stmt *stmt) const {
+  if (!stmt || clang::isa<clang::Expr>(stmt)) {
+    return false;
+  }
+  if (auto *decls = clang::dyn_cast<clang::DeclStmt>(stmt)) {
+    return llvm::any_of(decls->decls(), [this](const clang::Decl *decl) {
+      auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+      return var && NeedsScopedDestructor(var);
+    });
+  }
+  return clang::isa<clang::ReturnStmt>(stmt) ||
+         llvm::any_of(stmt->children(), [this](const clang::Stmt *child) {
+           return LeavesDestructorBody(child);
+         });
 }
 
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
@@ -1184,10 +1333,23 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
     ConvertCoroutine(decl, coroutine);
     return;
   }
-  ConvertBodyStmts(decl->getBody());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
+    if (auto members = DestroyMembers(dtor->getParent()); !members.empty()) {
+      // A return and the end of the local objects come before the members.
+      bool is_block = LeavesDestructorBody(decl->getBody());
+      ScopedValue block(destructor_block_, is_block ? decl : nullptr);
+      if (is_block) {
+        StrCat("'__body:");
+      }
+      PushBrace brace(*this, is_block);
+      ConvertBodyStmts(decl->getBody());
+    } else {
+      ConvertBodyStmts(decl->getBody());
+    }
     StrCat(DestroyMembers(dtor->getParent()));
+    return;
   }
+  ConvertBodyStmts(decl->getBody());
   if (decl->getReturnType()->isVoidType()) {
     return;
   }
@@ -1503,8 +1665,13 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
     return;
   }
   auto name = GetNamedDeclAsString(decl);
-  StrCat(token::kSemiColon,
-         std::format("let _dtor_{} = {}", name, DestructorGuard(name)));
+  StrCat(token::kSemiColon);
+  if (hoisted_guards_.contains(decl)) {
+    StrCat(std::format("_dtor_{} = Some({})", name, DestructorGuard(name)));
+    scoped_objects_.push_back(decl);
+    return;
+  }
+  StrCat(std::format("let _dtor_{} = {}", name, DestructorGuard(name)));
 }
 
 std::string Converter::DestructorGuard(std::string_view name) {
@@ -2607,6 +2774,11 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
 }
 
 void Converter::ConvertReturn(llvm::function_ref<void()> value) {
+  if (destructor_block_ && destructor_block_ == curr_function_ &&
+      !(try_body_ && try_body_->function == curr_function_)) {
+    StrCat("break '__body");
+    return;
+  }
   StrCat(keyword::kReturn);
   if (try_body_ && try_body_->function == curr_function_) {
     try_body_->returns = true;
@@ -2624,6 +2796,27 @@ bool Converter::VisitCXXTryStmt(clang::CXXTryStmt *stmt) {
       clang::dyn_cast_or_null<clang::CXXDestructorDecl>(curr_function_);
   ConvertTry(stmt, dtor && dtor->getBody() == stmt ? curr_function_ : nullptr);
   return false;
+}
+
+void Converter::EmitFlowArms(const TryBody &body, std::string_view variant) {
+  auto arm = [&](std::string_view flow, llvm::function_ref<void()> convert) {
+    StrCat(std::format("{}(::libcc2rs::Flow::{}) => {{", variant, flow));
+    convert();
+    StrCat(token::kSemiColon);
+    StrCat('}');
+  };
+  if (body.returns) {
+    arm("Return(__value)", [&] { ConvertReturn([&] { StrCat("__value"); }); });
+  }
+  if (body.breaks) {
+    arm("Break", [&] { VisitBreakStmt(nullptr); });
+  }
+  if (body.continues) {
+    arm("Continue", [&] { VisitContinueStmt(nullptr); });
+  }
+  for (size_t i = 0; i < body.gotos.size(); ++i) {
+    arm(std::format("Goto({})", i), [&] { ConvertGoto(body.gotos[i]); });
+  }
 }
 
 void Converter::ConvertTry(clang::CXXTryStmt *stmt,
@@ -2665,26 +2858,7 @@ void Converter::ConvertTry(clang::CXXTryStmt *stmt,
   }
   PushBrace arms(*this);
   StrCat("Ok(::libcc2rs::Flow::Next) => {}");
-  if (body.returns) {
-    StrCat("Ok(::libcc2rs::Flow::Return(__value)) => {");
-    ConvertReturn([&] { StrCat("__value"); });
-    StrCat('}');
-  }
-  if (body.breaks) {
-    StrCat("Ok(::libcc2rs::Flow::Break) => {");
-    VisitBreakStmt(nullptr);
-    StrCat('}');
-  }
-  if (body.continues) {
-    StrCat("Ok(::libcc2rs::Flow::Continue) => {");
-    VisitContinueStmt(nullptr);
-    StrCat('}');
-  }
-  for (size_t i = 0; i < body.gotos.size(); ++i) {
-    StrCat(std::format("Ok(::libcc2rs::Flow::Goto({})) => {{", i));
-    ConvertGoto(body.gotos[i]);
-    StrCat(";}");
-  }
+  EmitFlowArms(body, "Ok");
   StrCat("Err(__caught) => {");
   bool any = false;
   for (unsigned i = 0; i < stmt->getNumHandlers(); ++i) {
@@ -2861,7 +3035,28 @@ void Converter::ConvertGoto(const clang::LabelDecl *label) {
     StrCat(std::format("return ::libcc2rs::Flow::Goto({})", index));
     return;
   }
-  StrCat(std::format("goto!('{})", label->getName().str()));
+  EmitGoto(label->getName().str(), [&] {
+    for (auto *var : llvm::reverse(scoped_objects_)) {
+      if (!IsInScope(var, label)) {
+        EmitDestroyHoisted(var);
+      }
+    }
+  });
+}
+
+void Converter::EmitGoto(std::string_view label,
+                         llvm::function_ref<void()> destroy_objects) {
+  std::string destructors;
+  {
+    Buffer buf(*this);
+    destroy_objects();
+    destructors = std::move(buf).str();
+  }
+  if (destructors.empty()) {
+    StrCat(std::format("goto!('{})", label));
+  } else {
+    StrCat(std::format("{{ {} goto!('{}); }}", destructors, label));
+  }
 }
 
 void Converter::ConvertCondition(clang::Expr *cond) {
@@ -3099,7 +3294,7 @@ bool Converter::VisitBreakStmt([[maybe_unused]] clang::BreakStmt *stmt) {
     return false;
   }
   if (!break_goto_.empty()) {
-    StrCat(std::format("goto!('{})", break_goto_));
+    EmitGoto(break_goto_, [&] { DestroyHoisted(break_scope_); });
     return false;
   }
   StrCat(keyword::kBreak, break_label_);
@@ -3113,7 +3308,7 @@ bool Converter::VisitContinueStmt([[maybe_unused]] clang::ContinueStmt *stmt) {
     return false;
   }
   if (!continue_goto_.empty()) {
-    StrCat(std::format("goto!('{})", continue_goto_));
+    EmitGoto(continue_goto_, [&] { DestroyHoisted(continue_scope_); });
     return false;
   }
   if (continue_for_) {
@@ -3410,6 +3605,13 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
     return true;
   }
 
+  if (auto index = GetSetjmpIndex(expr)) {
+    EmitFresh(std::format("__jumps.set{}({}, {})",
+                          *keyword_unsafe_ ? "_unsafe" : "", *index,
+                          ConvertFreshRValue(expr->getArg(0))));
+    return true;
+  }
+
   if (IsBuiltinVaStart(expr) || IsBuiltinVaEnd(expr) || IsBuiltinVaCopy(expr)) {
     ConvertVAArgCall(expr);
     MarkFresh();
@@ -3600,6 +3802,9 @@ std::string Converter::GetFunctionRefName(const clang::FunctionDecl *fn_decl) {
     if (method->isExplicitObjectMemberFunction()) {
       return std::format("{}::{}", GetUFCSName(method), GetMethodName(method));
     }
+  }
+  if (IsForeignFunction(fn_decl)) {
+    return GetForeignFunction(fn_decl);
   }
   return Mapper::MapFunctionName(ctx_, fn_decl);
 }
@@ -4667,8 +4872,12 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       break;
     }
     if (!isVoid() && IsVolatileObject(sub_expr)) {
-      EmitFresh(std::format("::std::hint::black_box({})",
-                            ConvertFreshRValue(sub_expr)));
+      auto value = ConvertFreshRValue(sub_expr);
+      EmitFresh(MayBeAccessedByHandler(sub_expr)
+                    ? std::format("::libcc2rs::VolatileAccess::new().get({{ {} "
+                                  "}})",
+                                  value)
+                    : std::format("::std::hint::black_box({})", value));
       break;
     }
     Convert(sub_expr);
@@ -5784,6 +5993,9 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
         return std::format("{}::{}", GetUFCSName(method),
                            GetMethodName(method));
       }
+    }
+    if (IsForeignFunction(function)) {
+      return GetForeignFunction(function);
     }
     WarnIfUnmapped(function);
     return GetNamedDeclAsString(function->getCanonicalDecl());
@@ -7778,7 +7990,7 @@ bool Converter::VisitCXXStdInitializerListExpr(
 }
 
 std::string Converter::GetArrayDefaultAsString(clang::QualType qual_type) {
-  if (auto *array_type = clang::dyn_cast<clang::ConstantArrayType>(qual_type)) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(qual_type)) {
     auto size_as_string = GetNumAsString(array_type->getSize());
     auto element_type = array_type->getElementType();
     auto element_type_as_string = GetDefaultAsString(element_type);
@@ -7790,7 +8002,7 @@ std::string Converter::GetArrayDefaultAsString(clang::QualType qual_type) {
     return std::format("[{}; {}]", element_type_as_string,
                        size_as_string.c_str());
   }
-  if (clang::isa<clang::IncompleteArrayType>(qual_type)) {
+  if (ctx_.getAsIncompleteArrayType(qual_type)) {
     return "[]";
   }
   return {};

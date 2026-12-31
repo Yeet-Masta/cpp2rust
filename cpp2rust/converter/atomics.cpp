@@ -78,6 +78,28 @@ bool Converter::IsVolatileObject(const clang::Expr *expr) const {
          !IsUnalignedField(expr);
 }
 
+bool Converter::MayBeAccessedByHandler(const clang::Expr *expr) {
+  while (true) {
+    expr = expr->IgnoreParenImpCasts();
+    if (auto *member = clang::dyn_cast<clang::MemberExpr>(expr);
+        member && !member->isArrow()) {
+      expr = member->getBase();
+    } else if (auto *element = clang::dyn_cast<clang::ArraySubscriptExpr>(expr);
+               element && element->getBase()
+                              ->IgnoreParenImpCasts()
+                              ->getType()
+                              ->isArrayType()) {
+      expr = element->getBase();
+    } else {
+      break;
+    }
+  }
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr);
+  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  return !var || !var->hasLocalStorage() || var->getType()->isReferenceType() ||
+         MayBePointedTo(var);
+}
+
 bool Converter::IsConstantValue(const clang::Expr *expr) const {
   return !expr->isValueDependent() && expr->isEvaluatable(ctx_);
 }

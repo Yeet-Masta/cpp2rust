@@ -248,7 +248,7 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         (((old).is_none()) as i32),
     );
-    libc::raise((2));
+    libcc2rs::raise_signal_unsafe((2));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (((::libcc2rs::volatile_load_unsafe(
@@ -272,7 +272,7 @@ unsafe fn main_0() -> i32 {
             );
         })),
     );
-    libc::raise((2));
+    libcc2rs::raise_signal_unsafe((2));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (((::libcc2rs::volatile_load_unsafe(
@@ -291,7 +291,7 @@ unsafe fn main_0() -> i32 {
         (2),
         (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(1 as usize)),
     );
-    libc::raise((2));
+    libcc2rs::raise_signal_unsafe((2));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(

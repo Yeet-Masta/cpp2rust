@@ -11,9 +11,12 @@ pub fn test_0() {
     let read_only: Ptr<i32> = x.as_pointer();
     let unstable: Ptr<i32> = x.as_pointer();
     let read_only_unstable: Ptr<i32> = x.as_pointer();
-    unstable.write(2);
+    {
+        let __access = ::libcc2rs::VolatileAccess::new();
+        unstable.write(2)
+    };
     assert!(((read_only.read()) == 2));
-    assert!((::std::hint::black_box((read_only_unstable.read())) == 2));
+    assert!((::libcc2rs::VolatileAccess::new().get({ (read_only_unstable.read()) }) == 2));
     assert!(({ (read_only).clone() } == { (x.as_pointer()) }));
     assert!(({ (unstable).clone() } == { (x.as_pointer()) }));
     assert!(({ (read_only_unstable).clone() } == { (x.as_pointer()) }));

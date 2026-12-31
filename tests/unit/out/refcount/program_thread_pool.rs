@@ -4723,7 +4723,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4752,7 +4754,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4782,7 +4786,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4812,7 +4818,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -4842,7 +4850,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = (p).clone();
@@ -5040,7 +5050,8 @@ const _: () = assert!(( 120usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
 match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____  as ZeroInitialization>::zero_init()); std___pointer_block_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = (p ).clone(); if !__p.is_null() { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } } ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
 panic!("ub: non-void function does not return a value") } fn __share_43_class_std___cpp2rust_future_state_class_std_basic_string_char____struct_std_integral_constant__Bool__false_ ( this: LvalueRef<Self> , mut _a0 : Ptr< std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ > , _a1 : FalseType , mut _a2 : i64 , ) { let this = this.as_pointer(); let _a1 : Value<FalseType >  = Rc::new(RefCell::new(_a1)) ;
@@ -5119,7 +5130,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
-            Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
             Err(__caught) => {
                 {
                     let __p = p;
@@ -5190,7 +5203,8 @@ const _: () = assert!(( 24usize > 0_usize ) , "sizeof(U) > 0"); ;
 ;
 match ::libcc2rs::catch::<Ptr< std___control_block > >(&["...", ], ||  { return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  as ZeroInitialization>::zero_init()); std___pointer_block_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______::constructor_1(__p.clone(), (p ).clone() ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value } Err(__caught) => { { { let __p = p ;
+; ::libcc2rs::Flow::Next }) { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Return(__value)) => { return __value ;
+} Err(__caught) => { { { let __p = p ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
@@ -13556,27 +13570,29 @@ impl Destructible for Pool {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        {
-            object!(
-                l,
-                std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(field_ptr!(this, m_)))
-            );
-            field!(this, stop_).write(true);
-        }
-        ({ std_condition_variable::notify_all(LvalueRef::bind(field_ptr!(this, cv_))) });
-        {
-            let __begin1: Value<RandomAccessIterator<std_thread>> =
-                Rc::new(RefCell::new(((*this.upgrade().deref()).ws_).begin()));
-            let __end1: Value<RandomAccessIterator<std_thread>> =
-                Rc::new(RefCell::new(((*this.upgrade().deref()).ws_).end()));
-            'loop_: for _ in Iterator::new(
-                (__begin1.as_pointer()).bind_lvalue(),
-                (__end1.as_pointer()).bind_lvalue_const(),
-            ) {
-                let w: Ptr<std_thread> =
-                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                        .as_pointer();
-                ({ std_thread::join(LvalueRef::bind((w).clone())) });
+        '__body: {
+            {
+                object!(
+                    l,
+                    std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(field_ptr!(this, m_)))
+                );
+                field!(this, stop_).write(true);
+            }
+            ({ std_condition_variable::notify_all(LvalueRef::bind(field_ptr!(this, cv_))) });
+            {
+                let __begin1: Value<RandomAccessIterator<std_thread>> =
+                    Rc::new(RefCell::new(((*this.upgrade().deref()).ws_).begin()));
+                let __end1: Value<RandomAccessIterator<std_thread>> =
+                    Rc::new(RefCell::new(((*this.upgrade().deref()).ws_).end()));
+                'loop_: for _ in Iterator::new(
+                    (__begin1.as_pointer()).bind_lvalue(),
+                    (__end1.as_pointer()).bind_lvalue_const(),
+                ) {
+                    let w: Ptr<std_thread> =
+                        (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                            .as_pointer();
+                    ({ std_thread::join(LvalueRef::bind((w).clone())) });
+                }
             }
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, cv_)));

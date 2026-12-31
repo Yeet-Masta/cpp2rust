@@ -131,7 +131,9 @@ pub unsafe fn g_1(mut n: i32) -> i32 {
 pub unsafe fn h_2(mut n: i32) -> i32 {
     let mut k: i32 = 0_i32;
     let mut a: T = unsafe { <T>::zero_init() };
+    let mut _dtor_a = None;
     let mut s: Vec<libc::c_char> = vec![0];
+    let mut _dtor_s = None;
     goto_block!({
         '__entry: {
             k = 0;
@@ -142,13 +144,13 @@ pub unsafe fn h_2(mut n: i32) -> i32 {
                 T::constructor_1(&raw mut __v, k);
                 __v
             };
-            let _dtor_a = DestroyGuard::new(&raw mut a);
+            _dtor_a = Some(DestroyGuard::new(&raw mut a));
             s = std::slice::from_raw_parts(
                 (c"x".as_ptr()),
                 (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec();
-            let _dtor_s = DestroyGuard::new(&raw mut s);
+            _dtor_s = Some(DestroyGuard::new(&raw mut s));
             {
                 let __s =
                     ::std::slice::from_raw_parts((c"y".as_ptr()), libc::strlen((c"y".as_ptr())))
@@ -156,7 +158,11 @@ pub unsafe fn h_2(mut n: i32) -> i32 {
                 (s).append_chars(&__s);
             };
             if ((*k.prefix_inc()) < (n)) {
-                goto!('again);
+                {
+                    _dtor_s = None;
+                    _dtor_a = None;
+                    goto!('again);
+                };
             }
             libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((s).as_ptr()));
             return k;

@@ -1843,7 +1843,9 @@ pub fn risky_21(mut d: i32) -> i32 {
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
-        Ok(::libcc2rs::Flow::Return(__value)) => return __value,
+        Ok(::libcc2rs::Flow::Return(__value)) => {
+            return __value;
+        }
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_logic_error>>("St11logic_error") {
                 let e: Ptr<std_logic_error> = (__thrown).clone();

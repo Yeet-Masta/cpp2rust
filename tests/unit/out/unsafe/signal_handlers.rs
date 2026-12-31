@@ -63,8 +63,8 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::raise((10))),
-        (libc::raise((12))),
+        (libcc2rs::raise_signal_unsafe((10))),
+        (libcc2rs::raise_signal_unsafe((12))),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
         (((libcc2rs::set_signal_handler_unsafe((10), (Some(on_alarm_2 as unsafe fn(i32)))))
             == (Some(on_user_3 as unsafe fn(i32)))) as i32),
     );
-    libc::raise((10));
+    libcc2rs::raise_signal_unsafe((10));
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (::libcc2rs::volatile_load_unsafe(
@@ -106,7 +106,7 @@ unsafe fn main_0() -> i32 {
             (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(1 as usize)),
         )) == (Some(on_alarm_2 as unsafe fn(i32)))) as i32),
     );
-    libc::raise((10));
+    libcc2rs::raise_signal_unsafe((10));
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((libcc2rs::set_signal_handler_unsafe(

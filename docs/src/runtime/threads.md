@@ -67,10 +67,18 @@ are read and written through `std::hint::black_box` instead, so that they are
 computed again each time. Bit-fields, the members of packed structs, and objects
 that are copied as a whole are accessed like others.
 
-`signal` installs a function of C that calls the handler, as the functions of
-the program have the ABI of Rust. In the refcount model the handler accesses the
-objects of the thread that installed it, and the program ends if the signal
-interrupted a write of the same object. `sigaction` isn't supported.
+`signal` and `sigaction` install a function of C that calls the handler, as the
+functions of the program have the ABI of Rust. The functions of the runtime for
+them are in `rules/signal/shim.rs`. `raise` calls the handler itself, so that
+the handler can leave it with `siglongjmp` or an exception; neither can leave a
+handler that interrupted other code.
+
+In the refcount model, the handler accesses the objects of the thread that
+installed it. A signal that arrives during an access of a `volatile` or atomic
+object is handled when the access ends, as the handler may access the same one.
+For that, such an access is made while a `libcc2rs::VolatileAccess` exists. The
+program ends if the handler accesses another object that the signal interrupted
+a write of, which is undefined in C.
 
 `<fenv.h>` calls the functions of C. Like a C compiler without
 `#pragma STDC FENV_ACCESS ON`, Rust may compute the operations on objects that

@@ -262,7 +262,11 @@ thread_local!(
     }));
 );
 pub fn handler_3(mut s: i32) {
-    status_1.with(|rc| *rc.borrow_mut() = ::std::hint::black_box(s));
+    {
+        let __rhs = ::std::hint::black_box(s);
+        let __access = ::libcc2rs::VolatileAccess::new();
+        status_1.with(|rc| *rc.borrow_mut() = __rhs)
+    };
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_inc_10(
         LvalueRef::bind(field_ptr!(hits_2.with(|v| v.as_pointer()), __base)),
     );
@@ -278,7 +282,7 @@ fn main_0() -> i32 {
     libcc2rs::raise_signal((2));
     printf!(
         b"%d %d\n",
-        ((::std::hint::black_box(status_1.with(|rc| *rc.borrow())) == 2) as i32),
+        ((::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == 2) as i32),
         ({
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(
@@ -292,13 +296,18 @@ fn main_0() -> i32 {
     libcc2rs::set_signal_handler(
         (2),
         (FnPtr::<fn(i32)>::new(|mut s: i32| {
-            status_1.with(|rc| *rc.borrow_mut() = ::std::hint::black_box(-s));
+            {
+                let __rhs = ::std::hint::black_box(-s);
+                let __access = ::libcc2rs::VolatileAccess::new();
+                status_1.with(|rc| *rc.borrow_mut() = __rhs)
+            };
         })),
     );
     libcc2rs::raise_signal((2));
     printf!(
         b"%d %d\n",
-        ((::std::hint::black_box(status_1.with(|rc| *rc.borrow())) == -2_i32) as i32),
+        ((::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == -2_i32)
+            as i32),
         ({
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(

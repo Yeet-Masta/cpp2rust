@@ -1958,7 +1958,8 @@ pub fn sum_5(__return: Ptr<Task_int_>) {
 (*total.borrow_mut()) += __rhs } ;
 if ( i == 1 ) { return ::libcc2rs::Flow::Continue ;
 } printf!( b"got %d\n" , (*total.borrow()) ) ;
-; ::libcc2rs::Flow::Next } }).await { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Continue) => { break 'for_body } Err(__caught) => { if let Some(__thrown) = __caught.get::<Ptr< std_exception > >("St9exception") { let e : Ptr< std_exception > = (__thrown ).clone() ;
+; ::libcc2rs::Flow::Next } }).await { Ok(::libcc2rs::Flow::Next) => {} Ok(::libcc2rs::Flow::Continue) => { break 'for_body ;
+} Err(__caught) => { if let Some(__thrown) = __caught.get::<Ptr< std_exception > >("St9exception") { let e : Ptr< std_exception > = (__thrown ).clone() ;
 printf!( b"caught %s\n" , ( { std_exception::what_virtual ( LvalueRef::bind((e ).clone()) , ) } ) ) ;
 if ( i == 4 ) { break 'loop_ ;
 } } else { unreachable!() } } _ => unreachable!(), } ;

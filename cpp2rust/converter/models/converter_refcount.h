@@ -216,6 +216,7 @@ public:
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }
+  bool IsForeignType(clang::QualType type, bool is_result) const override;
   bool MayBePointedTo(const clang::VarDecl *var) override {
     return !IsUnboxedVar(var);
   }
@@ -754,5 +755,7 @@ private:
     std::string value;
     bool ptr_is_fresh = false;
   } pending_deref_{computed_expr_type_};
+  // In the conversion of an increment that is a VolatileAccess.
+  bool in_volatile_access_ = false;
 };
 } // namespace cpp2rust

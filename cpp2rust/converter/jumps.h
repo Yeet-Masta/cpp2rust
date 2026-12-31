@@ -8,6 +8,7 @@
 #include <clang/AST/Stmt.h>
 #include <clang/AST/StmtCXX.h>
 
+#include <optional>
 #include <vector>
 
 namespace cpp2rust {
@@ -27,8 +28,20 @@ bool IsGotoBlock(const clang::Stmt *stmt);
 // that are declared before it, as several of its blocks may use them.
 std::vector<clang::VarDecl *> GetHoistedVars(clang::Stmt *stmt);
 
+// Whether the variable, which is hoisted, exists where the label is, so that a
+// jump to it doesn't destroy the variable.
+bool IsInScope(const clang::VarDecl *var, const clang::LabelDecl *label);
+
 // Whether a goto has the label as its target.
 bool IsJumpTarget(const clang::LabelDecl *label);
+
+// The statements that call setjmp, which longjmp enters again, are labeled.
+// Returns the labels in the body of a function, without those in try blocks,
+// or in a try block.
+std::vector<const clang::LabelDecl *> GetSetjmpLabels(const clang::Stmt *block);
+
+// The position of the label of the statement that has the call to setjmp.
+std::optional<size_t> GetSetjmpIndex(const clang::CallExpr *call);
 
 // Whether the label is in the block of the try statement.
 bool IsInTryBlock(const clang::LabelDecl *label, const clang::CXXTryStmt *stmt);

@@ -18,3 +18,38 @@ fn f2(a0: i32) -> i32 {
 fn f3(a0: libc::pid_t, a1: i32) -> i32 {
     libcc2rs::send_signal(a0, a1)
 }
+
+fn f4(
+    a0: i32,
+    a1: i32,
+    a2: FnPtr<fn(i32)>,
+    a3: Ptr<i32>,
+    a4: Ptr<u64>,
+    a5: Ptr<i32>,
+) -> FnPtr<fn(i32)> {
+    libcc2rs::set_signal_action(a0, a1, a2, a3, a4, a5)
+}
+
+fn f5(a0: FnPtr<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>) {
+    libcc2rs::set_siginfo_handler(a0)
+}
+
+fn f6(a0: i32, a1: u64, a2: Ptr<i32>) -> u64 {
+    let (__mask, __error) = libcc2rs::signal_mask(a0, a1);
+    a2.write(__error);
+    __mask
+}
+
+fn f8(a0: u64) -> i32 {
+    libcc2rs::wait_until_signal(Some(a0))
+}
+
+fn f9(a0: u64, a1: Ptr<i32>) -> i32 {
+    let (__signal, __error) = libcc2rs::wait_for_signal(a0);
+    a1.write(__signal);
+    __error
+}
+
+fn f10(a0: libc::pid_t, a1: i32) -> i32 {
+    libcc2rs::send_signal_to_group(a0, a1)
+}

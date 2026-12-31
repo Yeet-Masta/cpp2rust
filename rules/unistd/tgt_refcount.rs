@@ -184,3 +184,7 @@ fn f26(a0: i32) -> i32 {
 fn f27(a0: i32) -> i32 {
     libcc2rs::c_fsync(a0)
 }
+
+fn f31() -> i32 {
+    libcc2rs::wait_until_signal(None)
+}

@@ -247,7 +247,7 @@ pub unsafe fn sendn_7(mut to: *mut libc::c_char, mut from: *const libc::c_char, 
         '__l25: {
             if !((*n.prefix_dec()) > (0)) {
                 goto!('__l26);
-            }
+            };
             goto!('__l24);
         }
         '__l26: {}

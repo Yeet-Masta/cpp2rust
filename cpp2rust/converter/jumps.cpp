@@ -10,6 +10,7 @@
 #include <llvm/ADT/STLExtras.h>
 
 #include <algorithm>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -23,8 +24,133 @@ llvm::DenseSet<const clang::LabelDecl *> targets_;
 llvm::DenseSet<std::pair<const clang::LabelDecl *, const clang::Stmt *>>
     in_try_;
 
+llvm::DenseMap<const clang::Stmt *, std::vector<const clang::LabelDecl *>>
+    setjmp_labels_;
+llvm::DenseMap<const clang::CallExpr *, size_t> setjmp_calls_;
+
 // The statements from the body of a function to one in it.
 using Path = std::vector<const clang::Stmt *>;
+
+// Those to the labels, and to the declarations of objects with a destructor.
+llvm::DenseMap<const clang::LabelDecl *, Path> label_paths_;
+llvm::DenseMap<const clang::VarDecl *, Path> var_paths_;
+
+// Labels the statements that call the function of setjmp.h.
+class SetjmpLabeler : public clang::RecursiveASTVisitor<SetjmpLabeler> {
+public:
+  explicit SetjmpLabeler(clang::ASTContext &ctx) : ctx_(ctx) {}
+
+  bool TraverseStmt(clang::Stmt *) { return true; }
+
+  bool VisitFunctionDecl(clang::FunctionDecl *decl) {
+    if (!decl->isDependentContext() && decl->doesThisDeclarationHaveABody() &&
+        !ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
+      function_ = decl;
+      LabelBlock(decl->getBody());
+    }
+    return true;
+  }
+
+private:
+  static bool IsExecuted(const clang::Stmt *stmt) {
+    return !clang::isa<clang::Expr, clang::DeclStmt, clang::ReturnStmt>(stmt);
+  }
+
+  void LabelBlock(clang::Stmt *block) {
+    auto *outer = std::exchange(block_, block);
+    LabelChildren(block);
+    block_ = outer;
+  }
+
+  void LabelChildren(clang::Stmt *stmt) {
+    if (auto *with_try = clang::dyn_cast<clang::CXXTryStmt>(stmt)) {
+      LabelBlock(with_try->getTryBlock());
+      for (unsigned i = 0; i < with_try->getNumHandlers(); ++i) {
+        LabelChildren(with_try->getHandler(i));
+      }
+      return;
+    }
+    for (auto &child : stmt->children()) {
+      if (!child || !IsExecuted(stmt)) {
+        continue;
+      }
+      if (IsExecuted(child)) {
+        LabelChildren(child);
+      }
+      // The expressions of a statement, like a condition, are evaluated again
+      // from its start.
+      std::vector<const clang::CallExpr *> calls;
+      if (!IsExecuted(child)) {
+        CollectCalls(child, calls);
+      } else {
+        for (auto *part : child->children()) {
+          if (part && clang::isa<clang::Expr>(part) && !IsBody(child, part)) {
+            CollectCalls(part, calls);
+          }
+        }
+      }
+      if (calls.empty() || !IsBody(stmt, child)) {
+        continue;
+      }
+      auto &labels = setjmp_labels_[block_];
+      auto *label = clang::LabelDecl::Create(
+          ctx_, function_, child->getBeginLoc(),
+          &ctx_.Idents.get("__setjmp_" + std::to_string(labels.size() + 1)));
+      for (auto *call : calls) {
+        setjmp_calls_[call] = labels.size();
+      }
+      labels.push_back(label);
+      auto *labeled =
+          new (ctx_) clang::LabelStmt(child->getBeginLoc(), label, child);
+      label->setStmt(labeled);
+      child = labeled;
+    }
+  }
+
+  // Whether part is a statement of stmt, not an expression that it evaluates.
+  static bool IsBody(const clang::Stmt *stmt, const clang::Stmt *part) {
+    if (clang::isa<clang::CompoundStmt, clang::LabelStmt>(stmt)) {
+      return true;
+    }
+    if (auto *sc = clang::dyn_cast<clang::SwitchCase>(stmt)) {
+      return sc->getSubStmt() == part;
+    }
+    if (auto *branch = clang::dyn_cast<clang::IfStmt>(stmt)) {
+      return branch->getThen() == part || branch->getElse() == part;
+    }
+    if (auto *loop = clang::dyn_cast<clang::ForStmt>(stmt)) {
+      return loop->getBody() == part;
+    }
+    if (auto *loop = clang::dyn_cast<clang::WhileStmt>(stmt)) {
+      return loop->getBody() == part;
+    }
+    if (auto *loop = clang::dyn_cast<clang::DoStmt>(stmt)) {
+      return loop->getBody() == part;
+    }
+    return !clang::isa<clang::Expr>(part);
+  }
+
+  static void CollectCalls(const clang::Stmt *stmt,
+                           std::vector<const clang::CallExpr *> &calls) {
+    if (!stmt) {
+      return;
+    }
+    if (auto *call = clang::dyn_cast<clang::CallExpr>(stmt)) {
+      auto *callee = call->getDirectCallee();
+      if (callee && callee->getIdentifier() &&
+          callee->getName() == "__cpp2rust_setjmp") {
+        calls.push_back(call);
+      }
+    }
+    for (const auto *child : stmt->children()) {
+      CollectCalls(child, calls);
+    }
+  }
+
+  clang::ASTContext &ctx_;
+  clang::FunctionDecl *function_ = nullptr;
+  clang::Stmt *block_ = nullptr;
+};
 
 // Whether the labels of the body of the switch are not all at the start of its
 // direct children, or there are statements before the first.
@@ -85,6 +211,16 @@ private:
     for (const auto &[label, path] : gotos_) {
       AddGoto(label, path);
     }
+    // They are entered from the start of the block.
+    for (const auto &[label, path] : labels_) {
+      for (size_t i = path.size(); i-- > 0;) {
+        if (llvm::is_contained(GetSetjmpLabels(path[i]), label)) {
+          targets_.insert(label);
+          AddGoto(label, Path(path.begin(), path.begin() + i + 1));
+          break;
+        }
+      }
+    }
     // The case labels of a flattened switch are those of blocks.
     for (bool changed = true; std::exchange(changed, false);) {
       for (auto *stmt : switches_) {
@@ -107,10 +243,18 @@ private:
     path_.push_back(stmt);
     if (auto *label = clang::dyn_cast<clang::LabelStmt>(stmt)) {
       labels_[label->getDecl()] = path_;
+      label_paths_[label->getDecl()] = path_;
       for (size_t i = 0; i + 1 < path_.size(); ++i) {
         if (auto *in = clang::dyn_cast<clang::CXXTryStmt>(path_[i]);
             in && in->getTryBlock() == path_[i + 1]) {
           in_try_.insert({label->getDecl(), in});
+        }
+      }
+    } else if (auto *decls = clang::dyn_cast<clang::DeclStmt>(stmt)) {
+      for (const auto *decl : decls->decls()) {
+        if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+            var && var->getType().isDestructedType()) {
+          var_paths_[var] = path_;
         }
       }
     } else if (auto *jump = clang::dyn_cast<clang::GotoStmt>(stmt)) {
@@ -201,6 +345,11 @@ void CollectJumps(clang::ASTContext &ctx) {
   goto_blocks_.clear();
   targets_.clear();
   in_try_.clear();
+  setjmp_labels_.clear();
+  setjmp_calls_.clear();
+  label_paths_.clear();
+  var_paths_.clear();
+  SetjmpLabeler(ctx).TraverseDecl(ctx.getTranslationUnitDecl());
   JumpCollector(ctx).TraverseDecl(ctx.getTranslationUnitDecl());
 }
 
@@ -244,8 +393,59 @@ std::vector<clang::VarDecl *> GetHoistedVars(clang::Stmt *stmt) {
   return vars;
 }
 
+bool IsInScope(const clang::VarDecl *var, const clang::LabelDecl *label) {
+  auto declaration = var_paths_.find(var);
+  auto labeled = label_paths_.find(label);
+  if (declaration == var_paths_.end() || labeled == label_paths_.end()) {
+    return true;
+  }
+  const auto &from = declaration->second;
+  const auto &to = labeled->second;
+  // The statement whose scope it is.
+  auto scope = from.size() - 1;
+  while (
+      scope > 0 &&
+      (scope == from.size() - 1 ||
+       clang::isa<clang::LabelStmt, clang::SwitchCase, clang::AttributedStmt>(
+           from[scope]))) {
+    --scope;
+  }
+  // The label is in another function.
+  if (from.front() != to.front()) {
+    return true;
+  }
+  if (scope + 1 >= to.size() || from[scope] != to[scope]) {
+    return false;
+  }
+  auto *compound = clang::dyn_cast<clang::CompoundStmt>(from[scope]);
+  if (!compound) {
+    return true;
+  }
+  for (const auto *child : compound->body()) {
+    if (child == to[scope + 1]) {
+      return false;
+    }
+    if (child == from[scope + 1]) {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool IsJumpTarget(const clang::LabelDecl *label) {
   return targets_.contains(label);
+}
+
+std::vector<const clang::LabelDecl *>
+GetSetjmpLabels(const clang::Stmt *block) {
+  auto it = setjmp_labels_.find(block);
+  return it == setjmp_labels_.end() ? std::vector<const clang::LabelDecl *>()
+                                    : it->second;
+}
+
+std::optional<size_t> GetSetjmpIndex(const clang::CallExpr *call) {
+  auto it = setjmp_calls_.find(call);
+  return it == setjmp_calls_.end() ? std::nullopt : std::optional(it->second);
 }
 
 bool IsInTryBlock(const clang::LabelDecl *label,

@@ -46,7 +46,7 @@ pub unsafe fn copy_0(mut n: i32) -> i32 {
         '__l6: {
             if !((*k.prefix_dec()) > (0)) {
                 goto!('__l7);
-            }
+            };
             goto!('__l5);
         }
         '__l7: {}

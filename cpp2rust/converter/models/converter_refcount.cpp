@@ -1059,6 +1059,16 @@ std::string ConverterRefCount::StaticDestructorCall(std::string_view name,
                      name);
 }
 
+bool ConverterRefCount::IsForeignType(clang::QualType type,
+                                      bool is_result) const {
+  // The runtime makes a copy of a string.
+  if (type->isPointerType()) {
+    auto pointee = type->getPointeeType();
+    return !is_result && pointee->isCharType() && pointee.isConstQualified();
+  }
+  return Converter::IsForeignType(type, is_result);
+}
+
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
   if (ConvertBitFieldIncAndDec(expr) || ConvertAtomicIncAndDec(expr)) {
     return true;
@@ -1080,6 +1090,24 @@ bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
   }
 
   bool is_prefix = expr->isPrefix();
+  if (IsVolatileObject(sub_expr) && MayBeAccessedByHandler(sub_expr) &&
+      !isLValue() && !in_volatile_access_) {
+    ScopedValue in_access(in_volatile_access_, true);
+    StrCat("::libcc2rs::VolatileAccess::new().get");
+    PushParen paren(*this);
+    PushBrace brace(*this);
+    if (isVoid()) {
+      ConvertIncAndDec(expr);
+      StrCat(token::kSemiColon);
+    } else {
+      // Ends the borrows before the objects that they are of.
+      StrCat("let __value = ");
+      ConvertIncAndDec(expr);
+      StrCat("; __value");
+    }
+    MarkFresh();
+    return true;
+  }
   bool bind = false;
   auto str = ConvertWrittenLValue(sub_expr, bind);
 
@@ -2527,13 +2555,12 @@ bool ConverterRefCount::VisitVAArgExpr(clang::VAArgExpr *expr) {
 
 std::string
 ConverterRefCount::GetArrayDefaultAsString(clang::QualType qual_type) {
-  if (auto *array_type =
-          clang::dyn_cast<clang::IncompleteArrayType>(qual_type)) {
+  if (auto *array_type = ctx_.getAsIncompleteArrayType(qual_type)) {
     PushConversionKind push(*this, ConversionKind::Unboxed);
     return std::format("Box::<[{}]>::default()",
                        ToString(array_type->getElementType()));
   }
-  if (auto *array_type = clang::dyn_cast<clang::ConstantArrayType>(qual_type)) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(qual_type)) {
     const auto &size = array_type->getSize();
     auto size_as_string = GetNumAsString(size);
     auto element_type = array_type->getElementType();
@@ -2807,7 +2834,8 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   }
   bool rhs_borrows = std::exchange(borrows_, outer_borrows);
 
-  PushBrace brace(*this, isRValue() || isAddrOf());
+  bool with_handlers = IsVolatileObject(lhs) && MayBeAccessedByHandler(lhs);
+  PushBrace brace(*this, isRValue() || isAddrOf() || with_handlers);
 
   // C++ evaluates the assigned value first. Its borrows, which last until the
   // end of the statement, must end before the object is written if they may
@@ -2817,8 +2845,15 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
     return MayBePointedTo(var);
   };
 
-  if ((rhs_borrows && MayAccessSameValue(ctx_, rhs, lhs, boxed)) ||
-      MayChangePlace(rhs, lhs)) {
+  if (with_handlers) {
+    if (!IsConstantValue(rhs)) {
+      StrCat(keyword::kLet, "__rhs", token::kAssign, rhs_as_string,
+             token::kSemiColon);
+      rhs_as_string = "__rhs";
+    }
+    StrCat("let __access = ::libcc2rs::VolatileAccess::new();");
+  } else if ((rhs_borrows && MayAccessSameValue(ctx_, rhs, lhs, boxed)) ||
+             MayChangePlace(rhs, lhs)) {
     if (CanBraceAssignedValue(lhs, rhs, assign_operator)) {
       rhs_as_string = std::format("{{ {} }}", rhs_as_string);
     } else {

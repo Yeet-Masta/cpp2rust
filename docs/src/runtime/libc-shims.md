@@ -72,6 +72,15 @@ that the generated `ByteRepr` implementation of a translated struct with a libc
 struct member still compiles; reinterpreting such a struct is not supported at
 present.
 
+## Functions without a rule
+
+A function of a system header of C that has no rule is called directly, with
+`foreign_function!` or `foreign_function_unsafe!` of `libcc2rs/src/foreign.rs`,
+which declare it. Its parameters and its result have to be scalars, or, in the
+unsafe model, pointers to them. The refcount model also passes a `const char *`,
+as a copy of the string. The functions with variadic arguments and those with
+structs need rules.
+
 ## CFdSet
 
 nix has its own `FdSet`, but it is stricter than the C one: it ties the set to
