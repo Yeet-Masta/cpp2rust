@@ -2831,6 +2831,18 @@ void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
   StrCat(token::kSemiColon);
 }
 
+bool Converter::VisitGCCAsmStmt(clang::GCCAsmStmt *stmt) {
+  // Without instructions, it only prevents optimizations.
+  bool is_empty = llvm::StringRef(stmt->getAsmString()).trim().empty() &&
+                  stmt->getNumOutputs() == stmt->getNumPlusOperands();
+  if (!is_empty) {
+    curr_loc_ = stmt->getBeginLoc();
+    ReportUnsupported("inline assembly");
+  }
+  StrCat("::libcc2rs::atomic_fence()", token::kSemiColon);
+  return false;
+}
+
 bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
   ConvertGoto(stmt->getLabel());
   return false;

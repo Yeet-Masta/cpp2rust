@@ -485,6 +485,8 @@ public:
 
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
 
+  bool VisitGCCAsmStmt(clang::GCCAsmStmt *stmt);
+
   void ConvertCondition(clang::Expr *cond);
 
   void ConvertBoolOperand(clang::Expr *operand);
