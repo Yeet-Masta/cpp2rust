@@ -18,33 +18,13 @@ pub fn main() {
 fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 2, 9, 1, 7, 3, 8, 4])));
     {
-        let __base = ((arr.decay()).to_any()).reinterpret_cast::<u8>();
-        for __i in 0..(8_usize) {
-            let mut __min = __i;
-            for __j in (__i + 1)..(8_usize) {
-                if (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_int_0)).call(
-                    __base.offset(__j * (::std::mem::size_of::<i32>())).to_any(),
-                    __base
-                        .offset(__min * (::std::mem::size_of::<i32>()))
-                        .to_any(),
-                ) < 0
-                {
-                    __min = __j;
-                }
-            }
-            if __min != __i {
-                for __b in 0..(::std::mem::size_of::<i32>()) {
-                    let __x = __base
-                        .offset(__i * (::std::mem::size_of::<i32>()) + __b)
-                        .read();
-                    let __y = __base
-                        .offset(__min * (::std::mem::size_of::<i32>()) + __b)
-                        .read();
-                    elem!(__base, __i * (::std::mem::size_of::<i32>()) + __b).write(__y);
-                    elem!(__base, __min * (::std::mem::size_of::<i32>()) + __b).write(__x);
-                }
-            }
-        }
+        let __compare = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_int_0));
+        libcc2rs::c_sort(
+            ((arr.decay()).to_any()),
+            (8_usize),
+            (::std::mem::size_of::<i32>()),
+            |__a, __b| __compare.call(__a, __b),
+        )
     };
     {
         let mut i: i32 = 0;

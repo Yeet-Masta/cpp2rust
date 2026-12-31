@@ -230,6 +230,19 @@ pub fn c_mkstemp(template: Ptr<i8>) -> i32 {
     }
 }
 
+pub fn c_mkdtemp(template: Ptr<i8>) -> Ptr<i8> {
+    match nix::unistd::mkdtemp(template.to_c_u8_bytes().as_slice()) {
+        Ok(path) => {
+            template.write_c_bytes(path.as_os_str().as_bytes());
+            template
+        }
+        Err(error) => {
+            cpp2rust_errno().write(error as i32);
+            Ptr::null()
+        }
+    }
+}
+
 // The result of div. It is generic instead of three equal structs.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 #[repr(C)]

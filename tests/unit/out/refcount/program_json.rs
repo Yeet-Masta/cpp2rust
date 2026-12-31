@@ -786,8 +786,9 @@ fn main_0() -> i32 {
                 }
                 if ((j.with(|__s| __s.type_) as u32) == ((jtype_enum_J_OBJ as i32) as u32)) {
                     {
-                        let mut __tmp_16 = {
-                            anon_0::c(field_ptr!(
+                        let __compare = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_10));
+                        libcc2rs::c_sort(
+                            ((anon_0::c(field_ptr!(
                                 (elem!(
                                     anon_0::c(field_ptr!(j, u)).with(|__s| __s.items.clone()),
                                     0
@@ -795,36 +796,20 @@ fn main_0() -> i32 {
                                 .read()),
                                 u
                             ))
-                            .with(|__s| __s.len)
-                        };
-                        let __base = ((anon_0::c(field_ptr!(
-                            (elem!(anon_0::c(field_ptr!(j, u)).with(|__s| __s.items.clone()), 0)
+                            .with(|__s| __s.items.clone()))
+                            .to_any()),
+                            (anon_0::c(field_ptr!(
+                                (elem!(
+                                    anon_0::c(field_ptr!(j, u)).with(|__s| __s.items.clone()),
+                                    0
+                                )
                                 .read()),
-                            u
-                        ))
-                        .with(|__s| __s.items.clone()))
-                        .to_any())
-                        .reinterpret_cast::<u8>();
-                        for __i in 0..(__tmp_16) {
-                            let mut __min = __i;
-                            for __j in (__i + 1)..(__tmp_16) {
-                                if (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_10)).call(
-                                    __base.offset(__j * (8usize)).to_any(),
-                                    __base.offset(__min * (8usize)).to_any(),
-                                ) < 0
-                                {
-                                    __min = __j;
-                                }
-                            }
-                            if __min != __i {
-                                for __b in 0..(8usize) {
-                                    let __x = __base.offset(__i * (8usize) + __b).read();
-                                    let __y = __base.offset(__min * (8usize) + __b).read();
-                                    elem!(__base, __i * (8usize) + __b).write(__y);
-                                    elem!(__base, __min * (8usize) + __b).write(__x);
-                                }
-                            }
-                        }
+                                u
+                            ))
+                            .with(|__s| __s.len)),
+                            (8usize),
+                            |__a, __b| __compare.call(__a, __b),
+                        )
                     };
                 }
                 let mut n: i32 = ({ out_9(Ptr::<i8>::null(), 0_usize, (j).clone()) });

@@ -116,3 +116,7 @@ unsafe fn f29(
 ) -> *mut libc::c_char {
     libc::strptime(a0, a1, a2)
 }
+
+unsafe fn f30(a0: ::libc::clockid_t, a1: *mut ::libc::timespec) -> i32 {
+    libc::clock_getres(a0, a1)
+}

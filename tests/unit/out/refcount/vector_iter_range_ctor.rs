@@ -1198,31 +1198,31 @@ fn main_0() -> i32 {
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
-    object!(
-        v10,
-        (CxxVector<Observer>),
-        |v10| CxxVector::construct_range(
-            (v10.clone()),
-            ((Rc::new(RefCell::new((const_counters).clone()))).as_pointer())
-                .bind_parameter_object(),
-            ((Rc::new(RefCell::new(const_counters.offset((2) as isize)))).as_pointer())
-                .bind_parameter_object(),
-            ()
-        )
-    );
+    object!(v10, (CxxVector<Observer>), |v10| {
+        temporary!(__tmp_12: Value<CxxAllocator<Observer> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_12 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+            vector_construct_values_21(
+                v10.clone(),
+                (const_counters).clone(),
+                const_counters.offset((2) as isize),
+                LvalueRef::bind(__tmp_12.as_pointer()),
+            )
+        })
+    });
     assert!(
         ((!(({ (*v10.borrow()).element((0_usize)) }).with(|__s| __s.mutated)))
             && (({ (*v10.borrow()).element((1_usize)) }).with(|__s| __s.seen) == 3)
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     {
-        temporary!(__tmp_12: Value<RandomAccessIterator<Observer> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<RandomAccessIterator<Observer> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_iterators(
             (v10.as_pointer()).bind_lvalue(),
             (temporary!(
-                __tmp_12,
+                __tmp_13,
                 Constructor::construct(
-                    (__tmp_12.as_pointer()),
+                    (__tmp_13.as_pointer()),
                     (
                         (({ Rc::new(RefCell::new((*v10.borrow()).begin())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -1243,8 +1243,8 @@ fn main_0() -> i32 {
         CxxVector::construct_range((v11), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ())
     });
     {
-        temporary!(__tmp_13: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( (v11 ).element((0_usize )) .with(|__s| __s . mutated ) ) && ( ( (v11 ).element((2_usize )) .with(|__s| __s . key ) == 3 ) ) && ( ( ((( { temporary!(__tmp_13 = Rc::new(RefCell::new(3 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_13.as_pointer() ) , ) } ) ).as_pointer().read()) == 31 ) ) ))
+        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!((( (v11 ).element((0_usize )) .with(|__s| __s . mutated ) ) && ( ( (v11 ).element((2_usize )) .with(|__s| __s . key ) == 3 ) ) && ( ( ((( { temporary!(__tmp_14 = Rc::new(RefCell::new(3 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , ) } ) ).as_pointer().read()) == 31 ) ) ))
     };
     let cm: Ptr<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___> =
         m.as_pointer();
@@ -1252,10 +1252,37 @@ fn main_0() -> i32 {
         CxxVector::construct_range((v12), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(field_ptr!(cm , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(field_ptr!(cm , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ())
     });
     {
-        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( ! ( (v12 ).element((0_usize )) .with(|__s| __s . mutated ) ) ) && ( ( ((( { temporary!(__tmp_14 = Rc::new(RefCell::new(3 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , ) } ) ).as_pointer().read()) == 31 ) ) ))
+        temporary!(__tmp_15: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!((( ! ( (v12 ).element((0_usize )) .with(|__s| __s . mutated ) ) ) && ( ( ((( { temporary!(__tmp_15 = Rc::new(RefCell::new(3 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) } ) ).as_pointer().read()) == 31 ) ) ))
     };
     return 0;
+}
+pub fn vector_construct_values_21(
+    __return: Ptr<CxxVector<Observer>>,
+    mut first: Ptr<Counter>,
+    mut last: Ptr<Counter>,
+    allocator: LvalueRef<Const<CxxAllocator<Observer>>>,
+) {
+    let allocator = allocator.const_cast();
+    object!(
+        result,
+        (CxxVector<Observer>),
+        |result| CxxVector::construct(
+            (result.clone()),
+            (((allocator).clone()).bind_lvalue_const(),)
+        )
+    );
+    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+        'for_body: {
+            CxxVector::emplace_back(
+                (result.as_pointer()).bind_lvalue(),
+                (<LvalueRef<Const<Counter>>>::bind((first).clone()),),
+            );
+        }
+        first.prefix_inc();
+    }
+    CxxVector::construct((__return.clone()), ((result.as_pointer()).bind_rvalue(),));
+    return;
 }
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
@@ -1469,6 +1496,25 @@ impl Constructor<(RvalueRef<Self>,)>
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (LvalueRef<Const<Counter>>,), OrphanRuleMarker>
+    for Observer
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (LvalueRef<Const<Counter>>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.const_cast();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Observer::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+            __p
+        });
     }
 }
 pub fn __cpp2rust_init_globals() {}

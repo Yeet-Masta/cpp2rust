@@ -139,6 +139,21 @@ impl PartialEq for AnyPtr {
     }
 }
 
+impl PartialOrd for AnyPtr {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        self.ptr.place().partial_cmp(&other.ptr.place())
+    }
+}
+
+// An extension of GNU C: the size of void is 1.
+impl std::ops::Sub for AnyPtr {
+    type Output = isize;
+
+    fn sub(self, other: Self) -> isize {
+        self.ptr.as_bytes() - other.ptr.as_bytes()
+    }
+}
+
 crate::operators!(
     AnyPtr,
     is_less = |a, b| a.with(|a| b.with(|b| a.ptr.place() < b.ptr.place())),

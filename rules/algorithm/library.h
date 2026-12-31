@@ -590,13 +590,14 @@ It2 move_backward(It1 first, It1 last, It2 out) {
 
 // [alg.swap]
 template <class It1, class It2> void iter_swap(It1 a, It2 b) {
-  std::swap(*a, *b);
+  using std::swap;
+  swap(*a, *b);
 }
 
 template <class It1, class It2>
 It2 swap_ranges(It1 first1, It1 last1, It2 first2) {
   for (; first1 != last1; ++first1) {
-    std::swap(*first1, *first2);
+    std::iter_swap(first1, first2);
     ++first2;
   }
   return first2;
@@ -803,7 +804,7 @@ template <class It> void reverse(It first, It last) {
     if (first == last) {
       return;
     }
-    std::swap(*first, *last);
+    std::iter_swap(first, last);
     ++first;
   }
 }
@@ -830,7 +831,7 @@ template <class It> It rotate(It first, It middle, It last) {
     if (write == next_read) {
       next_read = read;
     }
-    std::swap(*write, *read);
+    std::iter_swap(write, read);
     ++write;
   }
   cpp2rust_library::rotate(write, next_read, last);
@@ -874,7 +875,7 @@ template <class It, class Pred> It partition(It first, It last, Pred pred) {
   It it = first;
   for (++it; it != last; ++it) {
     if (pred(*it)) {
-      std::swap(*first, *it);
+      std::iter_swap(first, it);
       ++first;
     }
   }
@@ -1361,7 +1362,7 @@ template <class It> void partial_sort(It first, It middle, It last) {
   cpp2rust_library::make_heap(first, middle);
   for (It it = middle; it != last; ++it) {
     if (*it < *first) {
-      std::swap(*it, *first);
+      std::iter_swap(it, first);
       cpp2rust_library::sift_down(first, middle - middle, middle - first);
     }
   }
@@ -1373,7 +1374,7 @@ void partial_sort(It first, It middle, It last, Compare comp) {
   cpp2rust_library::make_heap(first, middle, comp);
   for (It it = middle; it != last; ++it) {
     if (comp(*it, *first)) {
-      std::swap(*it, *first);
+      std::iter_swap(it, first);
       cpp2rust_library::sift_down(first, middle - middle, middle - first, comp);
     }
   }
@@ -1666,7 +1667,7 @@ template <class It> bool next_permutation(It first, It last) {
       while (!(*i < *j)) {
         --j;
       }
-      std::swap(*i, *j);
+      std::iter_swap(i, j);
       cpp2rust_library::reverse(next, last);
       return true;
     }
@@ -1690,7 +1691,7 @@ template <class It> bool prev_permutation(It first, It last) {
       while (!(*j < *i)) {
         --j;
       }
-      std::swap(*i, *j);
+      std::iter_swap(i, j);
       cpp2rust_library::reverse(next, last);
       return true;
     }

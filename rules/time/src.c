@@ -93,3 +93,5 @@ char *f28(const time_t *a0) { return ctime(a0); }
 char *f29(const char *a0, const char *a1, struct tm *a2) {
   return strptime(a0, a1, a2);
 }
+
+int f30(clockid_t a0, struct timespec *a1) { return clock_getres(a0, a1); }

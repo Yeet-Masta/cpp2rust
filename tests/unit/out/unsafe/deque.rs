@@ -2312,6 +2312,19 @@ pub unsafe fn invoke_35(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32
     let args = (args.as_ptr() as *mut i32);
     return __invoke_2(RvalueRef::bind(f), RvalueRef::bind(args));
 }
+pub unsafe fn iter_swap_36(
+    mut a: std___cpp2rust_deque_iterator_int__false_,
+    mut b: std___cpp2rust_deque_iterator_int__false_,
+) {
+    swap(
+        ((std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(&raw const a)))
+            .as_ptr() as *mut i32)
+            .bind_lvalue(),
+        ((std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(&raw const b)))
+            .as_ptr() as *mut i32)
+            .bind_lvalue(),
+    );
+}
 pub unsafe fn reverse_34(
     mut first: std___cpp2rust_deque_iterator_int__false_,
     mut last: std___cpp2rust_deque_iterator_int__false_,
@@ -2327,18 +2340,7 @@ pub unsafe fn reverse_34(
         }) {
             return;
         }
-        swap(
-            ((std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
-                &raw const first,
-            )))
-            .as_ptr() as *mut i32)
-                .bind_lvalue(),
-            ((std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
-                &raw const last,
-            )))
-            .as_ptr() as *mut i32)
-                .bind_lvalue(),
-        );
+        iter_swap_36(first, last);
         std___cpp2rust_deque_iterator_int__false_::operator_inc_7(LvalueRef::bind(&raw mut first));
     }
 }

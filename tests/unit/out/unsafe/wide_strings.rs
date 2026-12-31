@@ -9690,6 +9690,15 @@ _elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_trait
     };
     0
 }
+pub unsafe fn iter_swap_118(mut a: *mut i32, mut b: *mut i32) {
+    swap((a).bind_lvalue(), (b).bind_lvalue());
+}
+pub unsafe fn iter_swap_119(mut a: *mut u16, mut b: *mut u16) {
+    swap((a).bind_lvalue(), (b).bind_lvalue());
+}
+pub unsafe fn iter_swap_120(mut a: *mut u32, mut b: *mut u32) {
+    swap((a).bind_lvalue(), (b).bind_lvalue());
+}
 pub unsafe fn remove_110(
     mut first: *mut i32,
     mut last: *mut i32,
@@ -9771,7 +9780,7 @@ pub unsafe fn reverse_109(mut first: *mut i32, mut last: *mut i32) {
         if ((first) == (last)) {
             return;
         }
-        swap((first).bind_lvalue(), (last).bind_lvalue());
+        iter_swap_118(first, last);
         first.prefix_inc();
     }
 }
@@ -9781,7 +9790,7 @@ pub unsafe fn reverse_112(mut first: *mut u16, mut last: *mut u16) {
         if ((first) == (last)) {
             return;
         }
-        swap((first).bind_lvalue(), (last).bind_lvalue());
+        iter_swap_119(first, last);
         first.prefix_inc();
     }
 }
@@ -9791,7 +9800,7 @@ pub unsafe fn reverse_115(mut first: *mut u32, mut last: *mut u32) {
         if ((first) == (last)) {
             return;
         }
-        swap((first).bind_lvalue(), (last).bind_lvalue());
+        iter_swap_120(first, last);
         first.prefix_inc();
     }
 }

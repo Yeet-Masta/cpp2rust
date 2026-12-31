@@ -32,7 +32,7 @@ pub fn test_11() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_13 {
     #[offset(0)]
@@ -302,7 +302,7 @@ pub fn ceiling_address_in_b_12() -> Ptr<i32> {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_62 {
     #[offset(0)]

@@ -56,10 +56,8 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_1 = { pfd.decay() };
-            let __timeout = match nix::poll::PollTimeout::try_from((0)) {
-                Ok(__t) => __t,
-                Err(_) => panic!("poll: unsupported timeout {}", (0)),
-            };
+            let __timeout = nix::poll::PollTimeout::try_from((0).max(-1))
+                .unwrap_or(nix::poll::PollTimeout::NONE);
             let mut __idx = Vec::new();
             let mut __wanted = Vec::new();
             let mut __events = Vec::new();

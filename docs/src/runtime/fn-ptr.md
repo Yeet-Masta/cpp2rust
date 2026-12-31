@@ -13,13 +13,13 @@ impl<T> FnPtr<T> {
     pub fn null() -> Self;
     pub fn new(f: T) -> Self;
     pub fn is_null(&self) -> bool;
-    pub fn cast<U>(&self, adapter: Option<U>) -> FnPtr<U>;
+    pub fn cast<U>(&self) -> FnPtr<U>;
+    pub fn call(&self, args...) -> R;
     pub fn to_any(&self) -> AnyPtr;
 }
 ```
 
-`FnPtr` dereferences to the function, so a call through it is `(*fp)(args)`.
-Calling a null pointer panics with `ub:`.
+A call through it is `fp.call(args)`. Calling a null pointer panics with `ub:`.
 
 `FnPtr` stores the function inline, together with its address, which is how
 pointers are compared; the `FnAddr` trait provides the address. Creating,
@@ -40,7 +40,7 @@ int r = fn(5);
 ```rust
 let fn_: Value<FnPtr<fn(i32) -> i32>> =
     Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(double_it_0)));
-let r: Value<i32> = Rc::new(RefCell::new((*(*fn_.borrow()))(5)));
+let r: Value<i32> = Rc::new(RefCell::new((*fn_.borrow()).call(5)));
 ```
 
 ## Casts
@@ -60,27 +60,20 @@ int result = gfn(&val, 42);
 ```
 
 In Rust `fn(Ptr<i32>, i32) -> i32` and `fn(AnyPtr, i32) -> i32` are unrelated
-types, so the code generator emits an adapter: a function of the target type
-that converts the arguments and calls the original. `cast` stores it, and calls
-through the cast pointer go through the adapter:
+types. `cast` therefore keeps the original function too, and a call through the
+cast pointer converts the arguments to the types of the original, calls it, and
+converts what it returns:
 
 ```rust
 let gfn: Value<FnPtr<fn(AnyPtr, i32) -> i32>> = Rc::new(RefCell::new(
-    FnPtr::<fn(Ptr<i32>, i32) -> i32>::new(add_offset_4)
-        .cast::<fn(AnyPtr, i32) -> i32>(Some(
-            (|a0: AnyPtr, a1: i32| -> i32 {
-                add_offset_4(a0.reinterpret_cast::<i32>(), a1)
-            }) as fn(AnyPtr, i32) -> i32,
-        )),
+    FnPtr::<fn(Ptr<i32>, i32) -> i32>::new(add_offset_4).cast::<fn(AnyPtr, i32) -> i32>(),
 ));
-let result: Value<i32> = Rc::new(RefCell::new(
-    (*(*gfn.borrow()))(val.as_pointer().to_any(), 42),
-));
+let result: Value<i32> =
+    Rc::new(RefCell::new((*gfn.borrow()).call(val.as_pointer().to_any(), 42)));
 ```
 
-The code generator can build an adapter when the arguments and return type of
-the two function types have the same representation. Otherwise it passes `None`,
-and calling through the cast pointer panics with `ub:`.
+This works if the arguments and the return types of the two function types have
+the same representation. Otherwise the call panics with `ub:`.
 
 A cast to a different type allocates: the pointer then also keeps the function
 it was created with, type-erased, so that casting back to that type can restore
@@ -90,17 +83,16 @@ never allocate. Equality compares the address of the function the pointer was
 created with.
 
 Casting a function pointer to `void *` is `to_any`, and `AnyPtr::cast_fn::<T>`
-recovers it. `reinterpret_cast` on an `AnyPtr` holding a function currently
-panics, as do [integer casts](./rc.md#integer-casts) on a `Ptr`; both are set to
-be fixed in the near future.
+recovers it. The casts between function pointers and integers are `to_int` and
+`from_int`.
 
 ## Lambdas
 
 A lambda is an `FnPtr` too, in both models (see
 [Lambdas](../codegen/types/lambdas.md)). One without captures is built with
 `new` from a closure, like a function. One with captures is built by the
-`lambda!` and `lambda_unsafe!` macros, which declare a struct holding the
-captures, with the body as its method, and pass both to `from_lambda` or
+`lambda!` macro of each model, which declares a struct holding the captures,
+with the body as its method, and passes both to `from_lambda` or
 `from_lambda_unsafe`:
 
 ```rust

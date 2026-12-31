@@ -779,7 +779,7 @@ pub const J_K_O: J_K = 3;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_15 {
     #[offset(0)]

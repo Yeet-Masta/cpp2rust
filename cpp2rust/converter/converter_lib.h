@@ -441,6 +441,10 @@ bool IsStorageInitList(const clang::InitListExpr *list);
 
 bool BuildsInStorage(const clang::Expr *expr);
 
+// Whether an expression is the default member initializer of a field, in the
+// initializer list of an aggregate, and uses other members of it.
+bool IsDefaultInitWithThis(const clang::Expr *expr);
+
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
                                  const clang::Expr *temporary,
@@ -598,6 +602,11 @@ bool LambdaNeedsDestruction(const clang::CXXRecordDecl *decl);
 
 clang::Expr *AsLambdaUncapturedConstant(const clang::FunctionDecl *fn,
                                         clang::DeclRefExpr *expr);
+
+// The field of a lambda with the variable or structured binding that an
+// expression in its body refers to, or null if it doesn't capture it.
+const clang::FieldDecl *AsLambdaCaptureField(const clang::FunctionDecl *fn,
+                                             const clang::Expr *expr);
 
 const clang::FieldDecl *AsLambdaCaptureThis(const clang::FunctionDecl *fn);
 

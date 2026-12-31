@@ -8,10 +8,9 @@ fn t1() -> libcc2rs::Pollfd {
 }
 
 fn f1(a0: Ptr<Pollfd>, a1: u64, a2: i32) -> i32 {
-    let __timeout = match nix::poll::PollTimeout::try_from(a2) {
-        Ok(__t) => __t,
-        Err(_) => panic!("poll: unsupported timeout {}", a2),
-    };
+    // A negative one is infinite.
+    let __timeout =
+        nix::poll::PollTimeout::try_from(a2.max(-1)).unwrap_or(nix::poll::PollTimeout::NONE);
     let mut __idx = Vec::new();
     let mut __wanted = Vec::new();
     let mut __events = Vec::new();

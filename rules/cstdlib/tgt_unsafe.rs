@@ -227,3 +227,15 @@ fn f44(a0: i64, a1: i64) -> libcc2rs::DivResult<i64> {
         rem: a0 % a1,
     }
 }
+
+unsafe fn f45(a0: *mut ::libc::c_void, a1: usize, a2: usize) -> *mut ::libc::c_void {
+    libc::reallocarray(a0, a1, a2)
+}
+
+unsafe fn f46(a0: *const libc::c_char) -> *mut libc::c_char {
+    libc::getenv(a0)
+}
+
+unsafe fn f47(a0: *mut libc::c_char) -> *mut libc::c_char {
+    libc::mkdtemp(a0)
+}

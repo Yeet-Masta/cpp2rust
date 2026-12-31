@@ -80,47 +80,74 @@ impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
 
 impl<T: FnSig> TriviallyDestructibleUnsafe for FnPtr<T> {}
 
-macro_rules! impl_destructible_unsafe_fn {
+macro_rules! impl_unsafe_fn {
     ($($arg:ident),*) => {
-        impl<R, $($arg),*> DestructibleUnsafe for Option<unsafe fn($($arg),*) -> R> {
+        crate::constructor::impl_copy_by_clone!(<R $(, $arg)*> Option<unsafe fn($($arg),*) -> R>);
+        crate::constructor::impl_move_by_clone!(<R $(, $arg)*> Option<unsafe fn($($arg),*) -> R>);
+        impl<R $(, $arg)*> crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<Self>>,)>
+            for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn construct(
+                this: *mut Self,
+                (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,),
+            ) {
+                unsafe { std::ptr::write(this, *src.as_const_ptr()) }
+            }
+        }
+        impl<R $(, $arg)*> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)>
+            for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn construct(this: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
+                unsafe { std::ptr::write(this, *src.as_ptr()) }
+            }
+        }
+        impl<R $(, $arg)*> crate::constructor::TriviallyCopyConstructibleUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn trivial_copy(src: *const Self) -> Self {
+                unsafe { *src }
+            }
+        }
+        impl<R $(, $arg)*> crate::constructor::TriviallyMoveConstructibleUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn trivial_move(src: *mut Self) -> Self {
+                unsafe { *src }
+            }
+        }
+        impl<R $(, $arg)*> crate::constructor::TriviallyMoveAssignableUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R $(, $arg)*> crate::constructor::TriviallyCopyAssignableUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R $(, $arg)*> DestructibleUnsafe for Option<unsafe fn($($arg),*) -> R> {
             unsafe fn destroy(_this: crate::LvalueRefUnsafe<Self>) {}
         }
-        impl<R, $($arg),*> TriviallyDestructibleUnsafe
+        impl<R $(, $arg)*> TriviallyDestructibleUnsafe
             for Option<unsafe fn($($arg),*) -> R> {}
-        impl<R, $($arg),*> crate::MoveAssignableUnsafe for Option<unsafe fn($($arg),*) -> R> {
-            unsafe fn move_assign(
-                this: crate::LvalueRefUnsafe<Self>,
-                src: crate::RvalueRefUnsafe<Self>,
-            ) -> crate::LvalueRefUnsafe<Self> {
-                unsafe { *this.as_ptr() = *src.as_ptr() };
-                this
+        impl<R $(, $arg)*> crate::ConstructorUnsafe<()> for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn construct(this: *mut Self, _: ()) {
+                unsafe { std::ptr::write(this, None) }
             }
         }
-        impl<R, $($arg),*> crate::CopyAssignableUnsafe for Option<unsafe fn($($arg),*) -> R> {
-            unsafe fn copy_assign(
-                this: crate::LvalueRefUnsafe<Self>,
-                src: crate::LvalueRefUnsafe<crate::Const<Self>>,
-            ) -> crate::LvalueRefUnsafe<Self> {
-                unsafe { *this.as_ptr() = *src.as_const_ptr() };
-                this
-            }
+        impl<R $(, $arg)*> crate::constructor::TriviallyDefaultConstructibleUnsafe
+            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R $(, $arg)*> crate::IsNothrowMoveConstructible for Option<unsafe fn($($arg),*) -> R> {
+            type Type = crate::TrueType;
         }
-        impl<R, $($arg),*> crate::constructor::TriviallyMoveAssignableUnsafe
-            for Option<unsafe fn($($arg),*) -> R> {}
-        impl<R, $($arg),*> crate::constructor::TriviallyCopyAssignableUnsafe
-            for Option<unsafe fn($($arg),*) -> R> {}
+        impl<R $(, $arg)*> crate::IsCopyConstructible for Option<unsafe fn($($arg),*) -> R> {
+            type Type = crate::TrueType;
+        }
+        impl<R $(, $arg)*> crate::IsThreeWayComparable for Option<unsafe fn($($arg),*) -> R> {
+            type Type = crate::TrueType;
+        }
     };
 }
 
-impl_destructible_unsafe_fn!();
-impl_destructible_unsafe_fn!(A0);
-impl_destructible_unsafe_fn!(A0, A1);
-impl_destructible_unsafe_fn!(A0, A1, A2);
-impl_destructible_unsafe_fn!(A0, A1, A2, A3);
-impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4);
-impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5);
-impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6);
-impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
+impl_unsafe_fn!();
+impl_unsafe_fn!(A0);
+impl_unsafe_fn!(A0, A1);
+impl_unsafe_fn!(A0, A1, A2);
+impl_unsafe_fn!(A0, A1, A2, A3);
+impl_unsafe_fn!(A0, A1, A2, A3, A4);
+impl_unsafe_fn!(A0, A1, A2, A3, A4, A5);
+impl_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6);
+impl_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     fn destroy(this: crate::LvalueRef<Self>) {

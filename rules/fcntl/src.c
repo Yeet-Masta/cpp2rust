@@ -5,6 +5,8 @@
 #define _GNU_SOURCE
 #include <fcntl.h>
 
+typedef struct flock t1;
+
 int (*f1)(int, int, ...) = fcntl;
 
 int (*f2)(const char *, int, ...) = open;

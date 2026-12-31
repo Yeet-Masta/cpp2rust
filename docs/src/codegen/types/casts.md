@@ -128,7 +128,9 @@ applied to the pointer's weak reference (see
 integers use the [integer cast](../../runtime/rc.md#integer-casts) API of `Ptr`.
 
 Constness is dropped in a cast as everywhere else, so `const_cast` is a no-op.
-`dynamic_cast` is not supported.
+`dynamic_cast` goes through the `__cast` entry of the
+[virtual table](./classes.md#inheritance), which gives the pointer to the class
+that it asks for, or null.
 
 ### Function pointers
 

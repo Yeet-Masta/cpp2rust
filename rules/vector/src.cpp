@@ -47,6 +47,8 @@ using t19 = typename std::vector<T1, T2>::difference_type;
 template <typename T1, typename T2 = std::allocator<T1>>
 using t20 = typename std::vector<T1, T2>::allocator_type;
 
+typedef std::_Bit_iterator::difference_type t21;
+
 std::vector<bool> f38(std::size_t n, const bool &value) {
   return std::vector<bool>(n, value);
 }
@@ -421,4 +423,19 @@ void f159(std::vector<bool>::reference a0, std::vector<bool>::reference a1) {
 
 void f160(std::vector<bool>::reference a0, std::vector<bool>::reference a1) {
   return swap(a0, a1);
+}
+
+std::vector<bool>::reference f161(const std::vector<bool>::iterator &a0) {
+  return *a0;
+}
+
+bool f162(const std::vector<bool>::const_iterator &a0) { return *a0; }
+
+std::vector<bool>::reference f163(const std::vector<bool>::iterator &a0,
+                                  std::ptrdiff_t a1) {
+  return a0[a1];
+}
+
+bool f164(const std::vector<bool>::const_iterator &a0, std::ptrdiff_t a1) {
+  return a0[a1];
 }

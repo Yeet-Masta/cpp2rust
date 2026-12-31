@@ -45,6 +45,7 @@
 - [The Translation Pipeline](./codegen/pipeline.md)
 - [Exceptions](./codegen/exceptions.md)
 - [Coroutines](./codegen/coroutines.md)
+- [Inline Assembly](./codegen/inline-asm.md)
 - [Types](./codegen/types.md)
   - [Type Mappings](./codegen/types/mappings.md)
   - [Boxing](./codegen/types/boxing.md)

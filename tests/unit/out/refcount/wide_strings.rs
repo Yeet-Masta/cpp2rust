@@ -9978,6 +9978,15 @@ _elements.constructed(); } ).decay() ), 3) ))).as_pointer()).bind_parameter_obje
     };
     0
 }
+pub fn iter_swap_118(mut a: Ptr<i32>, mut b: Ptr<i32>) {
+    swap(((a).clone()).bind_lvalue(), ((b).clone()).bind_lvalue());
+}
+pub fn iter_swap_119(mut a: Ptr<u16>, mut b: Ptr<u16>) {
+    swap(((a).clone()).bind_lvalue(), ((b).clone()).bind_lvalue());
+}
+pub fn iter_swap_120(mut a: Ptr<u32>, mut b: Ptr<u32>) {
+    swap(((a).clone()).bind_lvalue(), ((b).clone()).bind_lvalue());
+}
 pub fn remove_110(
     mut first: Ptr<i32>,
     mut last: Ptr<i32>,
@@ -10065,10 +10074,7 @@ pub fn reverse_109(mut first: Ptr<i32>, mut last: Ptr<i32>) {
         if ({ (first).clone() } == { (last).clone() }) {
             return;
         }
-        swap(
-            ((first).clone()).bind_lvalue(),
-            ((last).clone()).bind_lvalue(),
-        );
+        ({ iter_swap_118((first).clone(), (last).clone()) });
         first.prefix_inc();
     }
 }
@@ -10078,10 +10084,7 @@ pub fn reverse_112(mut first: Ptr<u16>, mut last: Ptr<u16>) {
         if ({ (first).clone() } == { (last).clone() }) {
             return;
         }
-        swap(
-            ((first).clone()).bind_lvalue(),
-            ((last).clone()).bind_lvalue(),
-        );
+        ({ iter_swap_119((first).clone(), (last).clone()) });
         first.prefix_inc();
     }
 }
@@ -10091,10 +10094,7 @@ pub fn reverse_115(mut first: Ptr<u32>, mut last: Ptr<u32>) {
         if ({ (first).clone() } == { (last).clone() }) {
             return;
         }
-        swap(
-            ((first).clone()).bind_lvalue(),
-            ((last).clone()).bind_lvalue(),
-        );
+        ({ iter_swap_120((first).clone(), (last).clone()) });
         first.prefix_inc();
     }
 }

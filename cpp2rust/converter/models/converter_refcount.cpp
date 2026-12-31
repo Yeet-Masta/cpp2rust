@@ -447,6 +447,12 @@ bool ConverterRefCount::ParamIsElementPtr(clang::Expr *expr, clang::Expr *arg,
   if (param == whole) {
     return false;
   }
+  if (auto object = arg->getType().getNonReferenceType().getUnqualifiedType();
+      object->isPointerType() &&
+      param == NormalizeType(ToString(ctx_.getPointerType(object)))) {
+    // The parameter is a reference to a pointer.
+    return false;
+  }
   auto element = NormalizeType(ConvertPtrType(type));
   if (param != element) {
     llvm::errs() << "rule parameter " << index << " of type " << param
@@ -846,7 +852,11 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
       "{2} #[byte_size({0})] pub struct {1} {{ "
       "#[offset(0)] #[byte_size({0})] #[array_len({0})] __bytes: Box<[u8]>, ",
       size.getQuantity(), name,
-      has_object ? "" : "#[derive(ByteRepr, Clone, ZeroInitialization)]"));
+      has_object ? ""
+      // A pointer to a member of the class may be to one of the union.
+      : decl->isAnonymousStructOrUnion()
+          ? "#[derive(Record, ByteRepr, Clone, ZeroInitialization)]"
+          : "#[derive(ByteRepr, Clone, ZeroInitialization)]"));
   for (auto *field : decl->fields()) {
     if (IsObjectInUnion(field)) {
       StrCat("#[object]");
@@ -3410,6 +3420,13 @@ ConverterRefCount::ConvertMemberPtrObject(clang::BinaryOperator *expr) {
   if (expr->getOpcode() == clang::BO_PtrMemI) {
     return std::format("({})", ConvertRValue(object));
   }
+  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(object->IgnoreParens());
+      ref && AsLambdaUncapturedConstant(curr_function_, ref)) {
+    // The lambda has the value of the constant, not the object.
+    PushConversionKind push(*this, ConversionKind::Unboxed);
+    return std::format("Rc::new(RefCell::new({})).as_pointer()",
+                       ConvertFreshRValue(object));
+  }
   return std::format("({})", ConvertPointer(object));
 }
 
@@ -3985,8 +4002,9 @@ const char *ConverterRefCount::SelfName() const {
 
 bool ConverterRefCount::ThisIsRustPtr() const {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
-  return method && (IsMethodOnPtr(method) ||
-                    clang::isa<clang::CXXConstructorDecl>(method));
+  return in_default_init_ ||
+         (method && (IsMethodOnPtr(method) ||
+                     clang::isa<clang::CXXConstructorDecl>(method)));
 }
 
 void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,

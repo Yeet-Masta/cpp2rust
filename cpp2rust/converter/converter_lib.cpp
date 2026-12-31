@@ -622,8 +622,29 @@ public:
     return true;
   }
 
+  // A method of a trait has no address.
+  bool VisitUnaryOperator(const clang::UnaryOperator *expr) {
+    if (expr->getOpcode() != clang::UO_AddrOf) {
+      return true;
+    }
+    if (auto *type = expr->getType()->getAs<clang::MemberPointerType>();
+        type && type->isMemberFunctionPointer() &&
+        !type->isInstantiationDependentType()) {
+      RequireVTable(
+          ctx_.getCanonicalTagType(type->getMostRecentCXXRecordDecl()));
+    }
+    return true;
+  }
+
   // Generic code may do anything with a class.
   bool VisitFunctionDecl(const clang::FunctionDecl *decl) {
+    // The method of a trait can't be both abstract and defined.
+    if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
+        method && method->isPureVirtual() && method->isDefined() &&
+        !clang::isa<clang::CXXDestructorDecl>(method) &&
+        !method->isDependentContext()) {
+      RequireVTable(ctx_.getCanonicalTagType(method->getParent()));
+    }
     AddTemplateArgs(decl->getTemplateSpecializationArgs());
     return true;
   }
@@ -2209,6 +2230,28 @@ bool IsStorageInitList(const clang::InitListExpr *list) {
 }
 
 namespace {
+class ThisFinder : public clang::RecursiveASTVisitor<ThisFinder> {
+public:
+  bool VisitCXXThisExpr(clang::CXXThisExpr *) {
+    found = true;
+    return false;
+  }
+
+  bool found = false;
+};
+} // namespace
+
+bool IsDefaultInitWithThis(const clang::Expr *expr) {
+  auto *init = clang::dyn_cast<clang::CXXDefaultInitExpr>(expr);
+  if (!init) {
+    return false;
+  }
+  ThisFinder finder;
+  finder.TraverseStmt(const_cast<clang::Expr *>(init->getExpr()));
+  return finder.found;
+}
+
+namespace {
 class StorageTarget : public clang::ConstStmtVisitor<StorageTarget, bool> {
 public:
   bool VisitStmt(const clang::Stmt *) { return false; }
@@ -2268,7 +2311,9 @@ public:
       return false;
     }
     return llvm::any_of(list->inits(),
-                        [&](const clang::Expr *init) { return Visit(init); }) ||
+                        [&](const clang::Expr *init) {
+                          return Visit(init) || IsDefaultInitWithThis(init);
+                        }) ||
            (list->hasArrayFiller() && Visit(list->getArrayFiller()));
   }
 
@@ -3130,8 +3175,8 @@ clang::Expr *AsLambdaUncapturedConstant(const clang::FunctionDecl *fn,
   return var->getInit();
 }
 
-static const clang::FieldDecl *
-AsLambdaCaptureField(const clang::FunctionDecl *fn, const clang::Expr *expr) {
+const clang::FieldDecl *AsLambdaCaptureField(const clang::FunctionDecl *fn,
+                                             const clang::Expr *expr) {
   auto call = AsLambdaOperatorCall(fn);
   auto ref = clang::dyn_cast<clang::DeclRefExpr>(expr);
   if (!call || !ref || !ref->refersToEnclosingVariableOrCapture() ||

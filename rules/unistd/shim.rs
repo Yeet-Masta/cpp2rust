@@ -2,7 +2,6 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{FdRegistry, Ptr, c_status};
-use std::io::Result;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 
 pub fn c_link(from: Ptr<i8>, to: Ptr<i8>) -> i32 {
@@ -68,10 +67,7 @@ pub fn c_access(path: Ptr<i8>, mode: i32) -> i32 {
 }
 
 pub fn c_dup(fd: i32) -> i32 {
-    let copy: Result<_> = FdRegistry::with_fd(fd, |fd| fd.try_clone_to_owned());
-    let mut result = -1;
-    c_status(copy.map(|fd| result = FdRegistry::register(fd)));
-    result
+    crate::c_dup_from(fd, 0, false)
 }
 
 pub fn c_dup2(old: i32, new: i32) -> i32 {

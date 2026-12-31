@@ -286,6 +286,9 @@ public:
 
   virtual bool EmitsReprCForRecords() const { return true; }
 
+  // The instructions of inline assembly need the addresses of the objects.
+  virtual bool SupportsAssembly() const { return true; }
+
   // Whether the struct has no fields but takes memory, as in C++, so that its
   // objects have different addresses. It is given a field, since a struct
   // without any has size 0 in Rust.
@@ -444,6 +447,10 @@ public:
 
   virtual bool ThisIsRustPtr() const;
 
+  // Whether the default member initializer of an aggregate is converted, where
+  // `this` is the object that the list initializes.
+  bool in_default_init_ = false;
+
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
   void EmitConstructorInit(clang::CXXConstructorDecl *decl);
@@ -522,6 +529,10 @@ public:
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
 
   bool VisitGCCAsmStmt(clang::GCCAsmStmt *stmt);
+  bool VisitFileScopeAsmDecl(clang::FileScopeAsmDecl *decl);
+  void ConvertAssembly(clang::GCCAsmStmt *stmt);
+  void ConvertAssemblyFunction(clang::FunctionDecl *decl,
+                               const std::string &symbol);
 
   void ConvertCondition(clang::Expr *cond);
 

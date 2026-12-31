@@ -148,6 +148,24 @@ pointer that may be null, that is a part of a class, a template argument, the
 operand of `delete`, `dynamic_cast` or `typeid`, or that is cast to a derived
 class, requires a vtable.
 
+## Aggregates
+
+The initializer list of an aggregate becomes a struct expression, with the
+default member initializers of the members that it leaves out. If one of these
+uses `this`, there must be an object already, so the members are written one at
+a time into the storage of the object, with `this` as the pointer to it:
+
+```cpp
+struct Size {
+  int width;
+  int area = width * width;
+};
+```
+
+```rust
+let (__field, this) = (field_ptr!(__return.clone(), area), __return.clone());
+```
+
 ## Virtual bases
 
 All the bases of an object with the same virtual base share one object of it. A

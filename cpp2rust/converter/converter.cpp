@@ -3202,18 +3202,6 @@ void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
   StrCat(token::kSemiColon);
 }
 
-bool Converter::VisitGCCAsmStmt(clang::GCCAsmStmt *stmt) {
-  // Without instructions, it only prevents optimizations.
-  bool is_empty = llvm::StringRef(stmt->getAsmString()).trim().empty() &&
-                  stmt->getNumOutputs() == stmt->getNumPlusOperands();
-  if (!is_empty) {
-    curr_loc_ = stmt->getBeginLoc();
-    ReportUnsupported("inline assembly");
-  }
-  StrCat("::libcc2rs::atomic_fence()", token::kSemiColon);
-  return false;
-}
-
 bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
   ConvertGoto(stmt->getLabel());
   return false;
@@ -6249,7 +6237,8 @@ bool Converter::VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     return false;
   }
 
-  if (auto *binding = clang::dyn_cast<clang::BindingDecl>(expr->getDecl())) {
+  if (auto *binding = clang::dyn_cast<clang::BindingDecl>(expr->getDecl());
+      binding && !AsLambdaCaptureField(curr_function_, expr)) {
     Convert(binding->getBinding());
     return false;
   }
@@ -6709,8 +6698,9 @@ const clang::Expr *Converter::GetFieldReadCall(const clang::MemberExpr *expr) {
 
 bool Converter::ThisIsRustPtr() const {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
-  return method && (GetRecordTrait(method) || IsMethodOnPtr(method) ||
-                    clang::isa<clang::CXXConstructorDecl>(method));
+  return in_default_init_ ||
+         (method && (GetRecordTrait(method) || IsMethodOnPtr(method) ||
+                     clang::isa<clang::CXXConstructorDecl>(method)));
 }
 
 bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
@@ -7577,7 +7567,17 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
     }
     auto field_receiver =
         GetFieldReceiver(receiver, GetNamedDeclAsString(field));
-    element(field->getType(), list->getInit(index++), field_receiver);
+    if (auto *init = list->getInit(index++); IsDefaultInitWithThis(init)) {
+      PushBrace this_block(*this);
+      ScopedValue in_default_init(in_default_init_, true);
+      ScopedValue<clang::FunctionDecl *> no_function(curr_function_, nullptr);
+      StrCat(std::format("let (__field, this) = ({}, {});", field_receiver,
+                         receiver));
+      element(field->getType(), init,
+              CloneCapture("__field").empty() ? "__field" : "__field.clone()");
+    } else {
+      element(field->getType(), init, field_receiver);
+    }
     if (CatchesExceptions() && TypeNeedsDestruction(field->getType())) {
       StrCat(std::format(
           "let _unwind = ::libcc2rs::UnwindGuard::new({{ let __field = {}; "

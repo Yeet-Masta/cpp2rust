@@ -55,6 +55,9 @@ Two more suffixes select a function by its arguments. One whose name ends in
 `_values` if an argument is an iterator of a class whose `operator*` returns an
 object rather than a reference, or a reference to an object with a conversion
 function to the elements of the container, such as `vector_construct_values`.
+Pointers to const objects select these too if the elements have a constructor
+that takes the objects by reference to non-const, as the pointers of the
+refcount model don't tell these apart.
 
 A pair is a Rust tuple. If its members are objects of classes that may not be
 moved, `pair_construct` of `rules/pair/library.h` replaces the rules of its

@@ -1,0 +1,24 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include <sys/uio.h>
+#include <unistd.h>
+
+typedef struct iovec t1;
+
+ssize_t f1(int a0, const struct iovec *a1, int a2) { return readv(a0, a1, a2); }
+
+ssize_t f2(int a0, const struct iovec *a1, int a2) {
+  return writev(a0, a1, a2);
+}
+
+ssize_t f3(int a0, void *a1, size_t a2, off_t a3) {
+  return pread(a0, a1, a2, a3);
+}
+
+ssize_t f4(int a0, const void *a1, size_t a2, off_t a3) {
+  return pwrite(a0, a1, a2, a3);
+}

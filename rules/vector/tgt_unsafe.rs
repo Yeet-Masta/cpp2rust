@@ -792,3 +792,23 @@ unsafe fn f159(a0: *mut bool, a1: *mut bool) {
 unsafe fn f160(a0: *mut bool, a1: *mut bool) {
     ::std::ptr::swap(a0, a1)
 }
+
+unsafe fn f161(a0: LvalueRef<Const<RandomAccessIterator<bool>>>) -> *mut bool {
+    Indirection::indirection(a0).as_ptr()
+}
+
+unsafe fn f162(a0: LvalueRef<Const<RandomAccessIterator<bool>>>) -> bool {
+    *Indirection::indirection(a0).as_ptr()
+}
+
+unsafe fn f163(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> *mut bool {
+    Subscripting::subscripting(a0, (&a1).bind_lvalue_const()).as_ptr()
+}
+
+unsafe fn f164(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> bool {
+    *Subscripting::subscripting(a0, (&a1).bind_lvalue_const()).as_ptr()
+}
+
+fn t21() -> isize {
+    0
+}

@@ -25,6 +25,13 @@ There is no stable, platform-independent callee here to key a rule on. The
 _compat headers_ in `cpp2rust/compat/` fix this by rewriting each such macro
 into a call to a synthetic, well-known function before matching happens.
 
+Another such API is the variables of the C library. A rule is keyed on a
+function, so `cpp2rust/compat/unistd.h` declares a function for each of
+`optarg`, `optind`, `opterr` and `optopt` that returns a pointer to it, like
+`int *cpp2rust_optind(void)`. No macro is needed, which would break the programs
+that use the name for something else: a use of a variable `x` of a system header
+becomes one of `*cpp2rust_x()` in the AST, if there is such a function.
+
 ## How the shims work
 
 `cpp2rust/compat` is injected as a system include directory ahead of the

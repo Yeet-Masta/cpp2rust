@@ -1190,19 +1190,13 @@ unsafe fn main_0() -> i32 {
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
     object!(v10, (CxxVector<Observer>), |v10| {
-        temporary!(__tmp_28: *const Counter = ZeroInitialization::zero_init());
-        temporary!(__tmp_29: *const Counter = ZeroInitialization::zero_init());
-        {
-            Constructor::construct((v10), ());
-            let mut __pos = (*(v10)).end();
-            CxxVector::<Observer, CxxAllocator<Observer>>::insert_iterators(
-                (v10).bind_lvalue(),
-                ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_28 = const_counters)).bind_parameter_object(),
-                (temporary!(__tmp_29 = const_counters.offset((2) as isize)))
-                    .bind_parameter_object(),
-            );
-        }
+        temporary!(__tmp_28: CxxAllocator<Observer> = ZeroInitialization::zero_init());
+        ({
+            let _first: *const Counter = const_counters;
+            let _last: *const Counter = const_counters.offset((2) as isize);
+            temporary!(__tmp_28 = CxxAllocator::zero_init());
+            vector_construct_values_21(v10, _first, _last, LvalueRef::bind(&mut __tmp_28))
+        })
     });
     assert!(
         ((!((*(v10).element((0_usize))).mutated))
@@ -1210,13 +1204,13 @@ unsafe fn main_0() -> i32 {
             && ((counters[(1) as usize].hits) == (3)))
     );
     {
-        temporary!(__tmp_30: RandomAccessIterator<Observer> = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: RandomAccessIterator<Observer> = ZeroInitialization::zero_init());
         CxxVector::insert_iterators(
             (&mut v10).bind_lvalue(),
             (temporary!(
-                __tmp_30,
+                __tmp_29,
                 Constructor::construct(
-                    (&raw mut __tmp_30),
+                    (&raw mut __tmp_29),
                     ((&mut ((v10).begin())).bind_lvalue_const(),)
                 )
             ))
@@ -1227,33 +1221,55 @@ unsafe fn main_0() -> i32 {
     };
     assert!((((*(v10).element((0_usize))).mutated) && ((counters[(0) as usize].hits) == (3))));
     object!(v11, (CxxVector<Entry>), |v11| {
+        temporary!(__tmp_30: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_31: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_32: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
         {
             Constructor::construct((v11), ());
             let mut __pos = (*(v11)).end();
-            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v11).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_31 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_32 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), );
+            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v11).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_30 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_31 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), );
         }
     });
     {
-        temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());
-        assert!((( (*(v11 ).element((0_usize ))) . mutated ) && ( ( ( (*(v11 ).element((2_usize ))) . key ) == ( 3 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_33 = 3 ); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_33 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 31 ) ) ) ))
+        temporary!(__tmp_32: i32 = ZeroInitialization::zero_init());
+        assert!((( (*(v11 ).element((0_usize ))) . mutated ) && ( ( ( (*(v11 ).element((2_usize ))) . key ) == ( 3 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_32 = 3 ); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_32 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 31 ) ) ) ))
     };
     let cm: *const std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ = &m;
     object!(v12, (CxxVector<Entry>), |v12| {
+        temporary!(__tmp_33: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ = ZeroInitialization::zero_init());
         temporary!(__tmp_34: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_35: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ = ZeroInitialization::zero_init());
         {
             Constructor::construct((v12), ());
             let mut __pos = (*(v12)).end();
-            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v12).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_34 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_35 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), );
+            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v12).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_33 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_34 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), );
         }
     });
     {
-        temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());
-        assert!((( ! ( (*(v12 ).element((0_usize ))) . mutated ) ) && ( ( ( ( * ((( { temporary!(__tmp_36 = 3 ); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_36 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 31 ) ) ) ))
+        temporary!(__tmp_35: i32 = ZeroInitialization::zero_init());
+        assert!((( ! ( (*(v12 ).element((0_usize ))) . mutated ) ) && ( ( ( ( * ((( { temporary!(__tmp_35 = 3 ); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_35 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 31 ) ) ) ))
     };
     return 0;
+}
+pub unsafe fn vector_construct_values_21(
+    __return: *mut CxxVector<Observer>,
+    mut first: *const Counter,
+    mut last: *const Counter,
+    allocator: LvalueRef<Const<CxxAllocator<Observer>>>,
+) {
+    let allocator = (allocator.as_ptr() as *const CxxAllocator<Observer>);
+    object!(result, (CxxVector<Observer>), |result| {
+        Constructor::construct((result), ((allocator).bind_lvalue_const(),))
+    });
+    'loop_: while ((first) != (last)) {
+        'for_body: {
+            &mut *CxxVector::emplace_back(
+                (&mut result).bind_lvalue(),
+                (<LvalueRef<Const<Counter>>>::bind(&(*first)),),
+            );
+        }
+        first.prefix_inc();
+    }
+    Constructor::construct((__return), ((&mut result).bind_rvalue(),));
+    return;
 }
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
@@ -1489,6 +1505,25 @@ impl Constructor<(RvalueRef<Self>,)>
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
+    }
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (LvalueRef<Const<Counter>>,), OrphanRuleMarker>
+    for Observer
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (LvalueRef<Const<Counter>>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *const Counter);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Observer::constructor_2(__p, LvalueRef::bind(args));
+            __p
+        });
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

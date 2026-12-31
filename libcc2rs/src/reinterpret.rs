@@ -232,7 +232,27 @@ impl<T: ByteRepr> ByteRepr for Box<T> {
     const IS_OBJECT: bool = true;
 }
 impl<T: ByteRepr, const N: usize> ByteRepr for [T; N] {
-    const IS_OBJECT: bool = true;
+    const IS_OBJECT: bool = T::IS_OBJECT;
+
+    fn byte_size() -> usize {
+        N * T::byte_size()
+    }
+    fn byte_align() -> usize {
+        T::byte_align()
+    }
+    fn to_bytes(&self, buf: &mut [u8]) {
+        let size = T::byte_size();
+        for (i, elem) in self.iter().enumerate() {
+            elem.to_bytes(&mut buf[i * size..(i + 1) * size]);
+        }
+    }
+    fn from_bytes(buf: &[u8]) -> Self {
+        let size = T::byte_size();
+        std::array::from_fn(|i| T::from_bytes(&buf[i * size..(i + 1) * size]))
+    }
+    fn zero_object(size: usize) -> Self {
+        std::array::from_fn(|_| T::zero_object(size / N))
+    }
 }
 impl<T: 'static> ByteRepr for *const T {}
 impl<T: 'static> ByteRepr for *mut T {}

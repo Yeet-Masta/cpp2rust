@@ -49,7 +49,7 @@ pub fn apply_2(f: FnPtr<fn(i32) -> i32>) -> i32 {
     if (*f.borrow()).is_null() {
         return 0;
     }
-    return (*(*f.borrow()))(10);
+    return (*f.borrow()).call(10);
 }
 ```
 
@@ -64,11 +64,48 @@ Function pointers are `Copy` and compare with `==` on the function's address.
 ## Refcount model
 
 A function pointer is [`FnPtr<fn(A) -> R>`](../../runtime/fn-ptr.md), built with
-`FnPtr::<fn(A) -> R>::new(f)`. `FnPtr` dereferences to the function, so a call
-is `(*f)(args)`; the null pointer is `FnPtr::null()` and the check is
-`is_null()`. `FnPtr` is not `Copy`, so storing or passing one that already lives
-in a variable clones it, and equality compares the address of the wrapped
-function, so a pointer stays equal to itself after being cast.
+`FnPtr::<fn(A) -> R>::new(f)`. A call is `f.call(args)`; the null pointer is
+`FnPtr::null()` and the check is `is_null()`. `FnPtr` is not `Copy`, so storing
+or passing one that already lives in a variable clones it, and equality compares
+the address of the wrapped function, so a pointer stays equal to itself after
+being cast.
 
 A lambda is also an `FnPtr`, so a capture-less lambda assigned to a function
 pointer is the lambda itself (see [Lambdas](./lambdas.md)).
+
+## Pointers to members
+
+A pointer to a data member is a `DataMemberPointer` in both models. It holds the
+offset of the member in the class, or -1 if it is null, and a conversion to a
+pointer to a member of a derived class adds the offset of the base. A pointer to
+a member function is a `MemberFunctionPointer` of the function pointer type,
+whose first parameter is the object:
+
+```cpp
+struct P {
+  int a;
+  int b;
+  int get() const { return a; }
+};
+
+int members(P *p) {
+  int P::*m = &P::b;
+  int (P::*g)() const = &P::get;
+  return p->*m + (p->*g)();
+}
+```
+
+```rust
+pub fn members_1(mut p: Ptr<P>) -> i32 {
+    let mut m: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(P, b) as isize);
+    let mut g: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<P>>) -> i32>> =
+        MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<P>>) -> i32>::new(P::get));
+    return p.member::<i32>(m).read() + g.call(LvalueRef::bind(p.clone()));
+}
+```
+
+In the refcount model `Ptr::member` asks the [`Record`](./traits.md#record) for
+the field at the offset that has the type of the member. The members of an
+anonymous union share their bytes, so a pointer to one of them is a view of the
+bytes of the union. The pointer to a virtual function calls the one of the
+dynamic type of the object.

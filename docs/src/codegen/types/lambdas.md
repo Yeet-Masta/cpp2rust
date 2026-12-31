@@ -21,7 +21,7 @@ the unsafe model produces
 
 ```rust
 let mut total: i32 = 0;
-let mut accumulate: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+let mut accumulate: FnPtr<fn(i32) -> i32> = lambda!(
     {
         let total: i32 = total;
     },
@@ -52,8 +52,8 @@ let accumulate: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
 
 ## The lambda macros
 
-A lambda with captures is written with `lambda!` in the refcount model and
-`lambda_unsafe!` in the unsafe model. Both take two arguments:
+A lambda with captures is written with `lambda!`, of which each model has its
+own. Both take two arguments:
 
 - a block with one `let` per capture, giving its name, its type and the value it
   is initialized with when the lambda is created;
@@ -92,11 +92,11 @@ it never appears in the translated program. The initializers are not part of the
 method: they are evaluated where the lambda is written, so `total` there is the
 enclosing variable, while `total` in the body is `self.total`.
 
-The two macros differ in how the method receives the struct. `lambda!` takes it
-by immutable reference, since the captures of the refcount model are `Value`s
-and are written through their cells. `lambda_unsafe!` takes it by mutable
-reference, since the captures of the unsafe model are plain fields, and wraps
-the body in `unsafe`.
+The two macros differ in how the method receives the struct. That of the
+refcount model takes it by immutable reference, since the captures of the
+refcount model are `Value`s and are written through their cells. That of the
+unsafe model takes it by mutable reference, since the captures of the unsafe
+model are plain fields, and wraps the body in `unsafe`.
 
 Every use of a capture name in the body gets the `self.`, so the body cannot
 give that name to something else: a variable declared in the body, or a
@@ -126,7 +126,7 @@ auto add_base = [&base](int x) { return x + base; };
 
 ```rust
 let mut base: i32 = 10;
-let mut add_base: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+let mut add_base: FnPtr<fn(i32) -> i32> = lambda!(
     {
         let base: *mut i32 = &mut base;
     },
@@ -170,20 +170,33 @@ A lambda without captures can be default-constructed since C++20. The
 translation of `decltype(one) other;` emits the closure again, as do the fields
 of that type in the `Default` of a struct.
 
+## Copies, moves and destruction
+
+`copy_from` and `move_from` of `FnPtr` make a copy of the lambda with captures
+of its own, made by their copy or move constructors, so a `mutable` lambda and
+its copy have separate state. A `DestroyGuard` runs the destructors of the
+captures at the end of the scope, as for any other object.
+
+## Generic lambdas
+
+A lambda whose call operator is a template is an `FnPtr<Generic>`. The `lambda!`
+macro takes `Generic` first, then the captures, which all instantiations share,
+and one closure for each instantiation that the program uses. A call selects its
+own by the position:
+
+```cpp
+auto twice = [](auto x) { return x + x; };
+twice(4);
+```
+
+```rust
+let twice: FnPtr<Generic> = lambda!(Generic, {}, |mut x: i32| -> i32 {
+    return ((x) + (x));
+});
+twice.spec::<fn(i32) -> i32>(0).call(4);
+```
+
 ## Limitations
 
-- Copying a lambda does not copy its captures: the copy shares them with the
-  original, so a `mutable` lambda and its copy update the same state, and the
-  copy constructors of the captures do not run.
-- Moving a lambda does not run the move constructors of its captures.
-- Destroying a lambda does not run the destructors of its captures.
-- A lambda that is default-constructed by a type translated with a
-  [rule](../../rules/writing-rules.md) is wrong. The rule only has the type of
-  the lambda, `FnPtr<fn(A) -> R>`, whose default is the null pointer and not the
-  lambda, so calling it panics. This affects, for example,
-  `std::set<int, decltype(cmp)> s;`, where the set constructs the comparator.
-- Generic lambdas, whose call operator is a template, are not translated.
-- A default-constructed lambda whose body declares a `static` local is rejected,
-  as each emitted closure would get its own copy of the variable.
-- The parameter and return types of a lambda must implement `FnPtrArg`, like
-  those of any `FnPtr`.
+The parameter and return types of a lambda must implement `FnPtrArg`, like those
+of any `FnPtr`.

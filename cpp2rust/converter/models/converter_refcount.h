@@ -42,6 +42,7 @@ public:
   void EmitRustUnion(clang::RecordDecl *decl) override;
 
   bool EmitsReprCForRecords() const override { return false; }
+  bool SupportsAssembly() const override { return false; }
 
   const char *CharRustType() const override { return "i8"; }
 

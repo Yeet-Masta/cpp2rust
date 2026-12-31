@@ -757,3 +757,27 @@ fn f160(a0: Ptr<bool>, a1: Ptr<bool>) {
     a0.write(a1.read());
     a1.write(__value);
 }
+
+fn f161(a0: LvalueRef<Const<RandomAccessIterator<bool>>>) -> Ptr<bool> {
+    Indirection::indirection(a0).as_pointer()
+}
+
+fn f162(a0: LvalueRef<Const<RandomAccessIterator<bool>>>) -> bool {
+    Indirection::indirection(a0).as_pointer().read()
+}
+
+fn f163(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> Ptr<bool> {
+    let __n: Value<isize> = Rc::new(RefCell::new(a1));
+    Subscripting::subscripting(a0, __n.as_pointer().bind_lvalue_const()).as_pointer()
+}
+
+fn f164(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> bool {
+    let __n: Value<isize> = Rc::new(RefCell::new(a1));
+    Subscripting::subscripting(a0, __n.as_pointer().bind_lvalue_const())
+        .as_pointer()
+        .read()
+}
+
+fn t21() -> isize {
+    0
+}

@@ -274,6 +274,18 @@ impl<C: Record> Ptr<C> {
             panic!("ub: null member pointer");
         }
         let offset = member.0 as usize;
+        let has = |id| self.with(|object| object.locate(offset, id).is_some());
+        if !has(TypeId::of::<T>()) && has(TypeId::of::<Box<[u8]>>()) {
+            // A member of an anonymous union, which has the bytes of all.
+            return self
+                .field_ptr_at::<Box<[u8]>, _, _>(
+                    move |object| member_of(object, offset),
+                    move |object| member_of_mut(object, offset),
+                    offset,
+                )
+                .decay()
+                .reinterpret_cast::<T>();
+        }
         self.field_ptr_at(
             move |object| member_of(object, offset),
             move |object| member_of_mut(object, offset),

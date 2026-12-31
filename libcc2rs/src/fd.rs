@@ -20,9 +20,14 @@ crate::thread::runtime_static! {
 
 impl FdRegistry {
     pub fn register(fd: OwnedFd) -> i32 {
+        Self::register_from(fd, 0)
+    }
+
+    // The number isn't less than min.
+    fn register_from(fd: OwnedFd, min: usize) -> i32 {
         FD_REGISTRY.with(|r| {
             let fds = &mut r.borrow_mut().fds;
-            let mut idx = fd.as_raw_fd() as usize;
+            let mut idx = min.max(fd.as_raw_fd() as usize);
             // The number may be that of a copy made by replace.
             while fds.get(idx).is_some_and(Option::is_some) {
                 idx += 1;
@@ -39,9 +44,30 @@ impl FdRegistry {
         fds[idx] = Some(fd);
     }
 
+    fn copy(fd: i32, close_on_exec: bool) -> std::io::Result<OwnedFd> {
+        let copy = Self::with_fd(fd, |fd| fd.try_clone_to_owned())?;
+        if !close_on_exec {
+            let flags = nix::fcntl::FdFlag::empty();
+            nix::fcntl::fcntl(&copy, nix::fcntl::FcntlArg::F_SETFD(flags))?;
+        }
+        Ok(copy)
+    }
+
+    /// A new descriptor, not less than `min`, for the file of `fd`.
+    pub fn duplicate(fd: i32, min: i32, close_on_exec: bool) -> std::io::Result<i32> {
+        let copy = Self::copy(fd, close_on_exec)?;
+        match usize::try_from(min) {
+            Ok(min) => Ok(Self::register_from(copy, min)),
+            Err(_) => Err(std::io::Error::from_raw_os_error(libc::EINVAL)),
+        }
+    }
+
     /// Makes `new` refer to the file of `old`, like dup2.
     pub fn replace(old: i32, new: i32) -> std::io::Result<()> {
-        let copy = Self::with_fd(old, |fd| fd.try_clone_to_owned())?;
+        let copy = Self::copy(old, false)?;
+        if old == new {
+            return Ok(());
+        }
         // Rust writes to the standard descriptors themselves.
         match new {
             0 => nix::unistd::dup2_stdin(&copy)?,
@@ -53,6 +79,7 @@ impl FdRegistry {
         Ok(())
     }
 
+    // The program must not use one that isn't open.
     fn lookup(&self, fd: i32) -> BorrowedFd<'_> {
         self.fds
             .get(fd as usize)

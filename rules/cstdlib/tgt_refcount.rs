@@ -73,27 +73,8 @@ fn f7(
 }
 
 fn f8(a0: AnyPtr, a1: usize, a2: usize, a3: FnPtr<fn(AnyPtr, AnyPtr) -> i32>) {
-    let __base = a0.reinterpret_cast::<u8>();
-    for __i in 0..a1 {
-        let mut __min = __i;
-        for __j in (__i + 1)..a1 {
-            if a3.call(
-                __base.offset(__j * a2).to_any(),
-                __base.offset(__min * a2).to_any(),
-            ) < 0
-            {
-                __min = __j;
-            }
-        }
-        if __min != __i {
-            for __b in 0..a2 {
-                let __x = __base.offset(__i * a2 + __b).read();
-                let __y = __base.offset(__min * a2 + __b).read();
-                elem!(__base, __i * a2 + __b).write(__y);
-                elem!(__base, __min * a2 + __b).write(__x);
-            }
-        }
-    }
+    let __compare = a3;
+    libcc2rs::c_sort(a0, a1, a2, |__a, __b| __compare.call(__a, __b))
 }
 
 fn f11(a0: Ptr<i8>) -> i32 {
@@ -170,4 +151,26 @@ fn f40(a0: Ptr<i8>) -> i32 {
 
 fn f41(a0: FnPtr<fn()>) -> i32 {
     libcc2rs::c_atexit(a0)
+}
+
+fn f46(a0: Ptr<i8>) -> Ptr<i8> {
+    use ::std::os::unix::ffi::OsStrExt;
+    match a0.with_c_bytes(|__name| ::std::env::var_os(::std::ffi::OsStr::from_bytes(__name))) {
+        Some(__val) => Ptr::<i8>::alloc_c_str(__val.as_bytes()),
+        None => Ptr::null(),
+    }
+}
+
+fn f45(a0: AnyPtr, a1: usize, a2: usize) -> AnyPtr {
+    match a1.checked_mul(a2) {
+        Some(__size) => libcc2rs::c_realloc(a0, __size),
+        None => {
+            libcc2rs::cpp2rust_errno().write(::libc::ENOMEM);
+            AnyPtr::default()
+        }
+    }
+}
+
+fn f47(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_mkdtemp(a0)
 }

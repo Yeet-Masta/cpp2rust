@@ -111,3 +111,9 @@ div_t f42(int a0, int a1) { return div(a0, a1); }
 ldiv_t f43(long a0, long a1) { return ldiv(a0, a1); }
 
 lldiv_t f44(long long a0, long long a1) { return lldiv(a0, a1); }
+
+void *f45(void *a0, size_t a1, size_t a2) { return reallocarray(a0, a1, a2); }
+
+char *f46(const char *a0) { return secure_getenv(a0); }
+
+char *f47(char *a0) { return mkdtemp(a0); }

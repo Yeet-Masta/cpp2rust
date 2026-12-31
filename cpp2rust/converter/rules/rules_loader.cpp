@@ -1885,7 +1885,11 @@ private:
   // to an object that converts itself to an element of the container.
   static bool IsIteratorToValues(clang::QualType type,
                                  const clang::CXXRecordDecl *container) {
-    auto *record = type.getNonReferenceType()->getAsCXXRecordDecl();
+    type = type.getNonReferenceType();
+    if (type->isPointerType()) {
+      return IsConstOfOverloaded(type->getPointeeType(), container);
+    }
+    auto *record = type->getAsCXXRecordDecl();
     if (!record || !record->hasDefinition()) {
       return false;
     }
@@ -1894,6 +1898,44 @@ private:
              method->getNumParams() == 0 &&
              (!method->getReturnType()->isReferenceType() ||
               ConvertsToElement(method->getReturnType(), container));
+    });
+  }
+
+  static const clang::CXXRecordDecl *
+  GetElementClass(const clang::CXXRecordDecl *container) {
+    auto *specialization =
+        llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+            container);
+    if (!specialization || specialization->getTemplateArgs().size() == 0) {
+      return nullptr;
+    }
+    const auto &element = specialization->getTemplateArgs()[0];
+    return element.getKind() == clang::TemplateArgument::Type &&
+                   !element.getAsType()->isDependentType()
+               ? element.getAsType()->getAsCXXRecordDecl()
+               : nullptr;
+  }
+
+  // Whether the elements of the container have a constructor that takes an
+  // object that isn't const, and the type is const: the rules in the refcount
+  // model don't distinguish pointers to these.
+  static bool IsConstOfOverloaded(clang::QualType type,
+                                  const clang::CXXRecordDecl *container) {
+    auto *object = type->getAsCXXRecordDecl();
+    auto *element = GetElementClass(container);
+    if (!type.isConstQualified() || !object || !element ||
+        !element->hasDefinition() || declaresSameEntity(element, object)) {
+      return false;
+    }
+    return llvm::any_of(element->ctors(), [&](const auto *ctor) {
+      if (ctor->getNumParams() == 0) {
+        return false;
+      }
+      auto param = ctor->getParamDecl(0)->getType();
+      return param->isLValueReferenceType() &&
+             !param->getPointeeType().isConstQualified() &&
+             declaresSameEntity(param->getPointeeType()->getAsCXXRecordDecl(),
+                                object);
     });
   }
 
@@ -2234,6 +2276,9 @@ public:
       if (auto *selected = GetSelected(child)) {
         child = selected;
       }
+      if (auto *variable = GetVariable(child)) {
+        child = variable;
+      }
     }
     return true;
   }
@@ -2302,6 +2347,33 @@ private:
       stmt = selected = next;
     }
     return selected;
+  }
+
+  // What the function cpp2rust_x of the compat headers returns a pointer to, if
+  // stmt is a use of the variable x of the C library, like optind.
+  clang::Expr *GetVariable(clang::Stmt *stmt) {
+    auto *ref = llvm::dyn_cast_or_null<clang::DeclRefExpr>(stmt);
+    auto *var = ref ? llvm::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+    if (!var || !var->getIdentifier() || !var->hasExternalStorage() ||
+        !sema_.SourceMgr.isInSystemHeader(var->getLocation())) {
+      return nullptr;
+    }
+    auto &ctx = sema_.Context;
+    auto &name = ctx.Idents.get("cpp2rust_" + var->getName().str());
+    for (auto *decl : ctx.getTranslationUnitDecl()->lookup(&name)) {
+      auto *function = llvm::dyn_cast<clang::FunctionDecl>(decl);
+      if (!function) {
+        continue;
+      }
+      auto loc = ref->getLocation();
+      auto *callee = sema_.BuildDeclRefExpr(function, function->getType(),
+                                            clang::VK_LValue, loc);
+      auto call = sema_.BuildCallExpr(nullptr, callee, loc, {}, loc);
+      auto place =
+          sema_.BuildUnaryOp(nullptr, loc, clang::UO_Deref, call.get());
+      return sema_.ActOnParenExpr(loc, loc, place.get()).get();
+    }
+    return nullptr;
   }
 
   clang::FunctionDecl *GetFunction(clang::IdentifierInfo &identifier,

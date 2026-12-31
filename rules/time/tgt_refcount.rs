@@ -208,3 +208,21 @@ fn f28(a0: Ptr<::libc::time_t>) -> Ptr<i8> {
 fn f29(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<Tm>) -> Ptr<i8> {
     libcc2rs::c_strptime(a0, a1, a2)
 }
+
+fn f30(a0: i32, a1: Ptr<Timespec>) -> i32 {
+    match nix::time::clock_getres(nix::time::ClockId::from_raw(a0)) {
+        Ok(__ts) => {
+            if !a1.is_null() {
+                a1.with_mut(|__t| {
+                    __t.tv_sec = __ts.tv_sec() as i64;
+                    __t.tv_nsec = __ts.tv_nsec() as i64;
+                });
+            }
+            0
+        }
+        Err(__e) => {
+            libcc2rs::cpp2rust_errno().write(__e as i32);
+            -1
+        }
+    }
+}

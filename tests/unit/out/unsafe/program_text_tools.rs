@@ -3061,6 +3061,30 @@ pub unsafe fn copy_n_47(
     }
     return out;
 }
+pub unsafe fn iter_swap_66(
+    a: ParameterObject<RandomAccessIterator<libc::c_char>>,
+    b: ParameterObject<RandomAccessIterator<libc::c_char>>,
+) {
+    let a = (a.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let b = (b.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    swap(
+        ((Indirection::indirection((a).bind_lvalue_const())).as_ptr() as *mut libc::c_char)
+            .bind_lvalue(),
+        ((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut libc::c_char)
+            .bind_lvalue(),
+    );
+}
+pub unsafe fn iter_swap_67(
+    a: ParameterObject<RandomAccessIterator<i32>>,
+    b: ParameterObject<RandomAccessIterator<i32>>,
+) {
+    let a = (a.as_ptr() as *mut RandomAccessIterator<i32>);
+    let b = (b.as_ptr() as *mut RandomAccessIterator<i32>);
+    swap(
+        ((Indirection::indirection((a).bind_lvalue_const())).as_ptr() as *mut i32).bind_lvalue(),
+        ((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut i32).bind_lvalue(),
+    );
+}
 pub unsafe fn transform_63(
     __return: *mut RandomAccessIterator<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -3151,49 +3175,65 @@ pub unsafe fn rotate_64(
                     )
                     .as_ptr();
                 }
-                swap(
-                    ((Indirection::indirection((&mut write).bind_lvalue_const())).as_ptr()
-                        as *mut libc::c_char)
-                        .bind_lvalue(),
-                    ((Indirection::indirection((&mut read).bind_lvalue_const())).as_ptr()
-                        as *mut libc::c_char)
-                        .bind_lvalue(),
-                );
+                {
+                    temporary!(__tmp_79: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_80: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+                    ({
+                        temporary!(
+                            __tmp_79,
+                            Constructor::construct(
+                                (&raw mut __tmp_79),
+                                ((&mut write).bind_lvalue_const(),)
+                            )
+                        );
+                        temporary!(
+                            __tmp_80,
+                            Constructor::construct(
+                                (&raw mut __tmp_80),
+                                ((&mut read).bind_lvalue_const(),)
+                            )
+                        );
+                        iter_swap_66(
+                            ParameterObject::bind(&mut __tmp_79),
+                            ParameterObject::bind(&mut __tmp_80),
+                        )
+                    })
+                };
                 PrefixIncrement::prefix_increment((&mut write).bind_lvalue()).as_ptr();
             }
             PrefixIncrement::prefix_increment((&mut read).bind_lvalue()).as_ptr();
         }
     }
     {
-        temporary!(__tmp_79: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_80: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_81: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_82: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_83: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
             ({
                 temporary!(
-                    __tmp_79,
+                    __tmp_81,
                     Constructor::construct(
-                        (&raw mut __tmp_79),
+                        (&raw mut __tmp_81),
                         ((&mut write).bind_lvalue_const(),)
                     )
                 );
                 temporary!(
-                    __tmp_80,
+                    __tmp_82,
                     Constructor::construct(
-                        (&raw mut __tmp_80),
+                        (&raw mut __tmp_82),
                         ((&mut next_read).bind_lvalue_const(),)
                     )
                 );
                 temporary!(
-                    __tmp_81,
-                    Constructor::construct((&raw mut __tmp_81), ((last).bind_lvalue_const(),))
+                    __tmp_83,
+                    Constructor::construct((&raw mut __tmp_83), ((last).bind_lvalue_const(),))
                 );
                 rotate_64(
                     &raw mut __v,
-                    ParameterObject::bind(&mut __tmp_79),
-                    ParameterObject::bind(&mut __tmp_80),
                     ParameterObject::bind(&mut __tmp_81),
+                    ParameterObject::bind(&mut __tmp_82),
+                    ParameterObject::bind(&mut __tmp_83),
                 )
             });
         }
@@ -3201,7 +3241,7 @@ pub unsafe fn rotate_64(
     Constructor::construct((__return), ((&mut write).bind_rvalue(),));
     return;
 }
-pub unsafe fn sift_down_66(
+pub unsafe fn sift_down_68(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3270,7 +3310,7 @@ pub unsafe fn sift_down_66(
         parent = child;
     }
 }
-pub unsafe fn pop_heap_67(
+pub unsafe fn pop_heap_69(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: std_greater_void_,
@@ -3299,20 +3339,20 @@ pub unsafe fn pop_heap_67(
             .bind_lvalue(),
         );
         {
-            temporary!(__tmp_82: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_84: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             ({
                 temporary!(
-                    __tmp_82,
-                    Constructor::construct((&raw mut __tmp_82), ((first).bind_lvalue_const(),))
+                    __tmp_84,
+                    Constructor::construct((&raw mut __tmp_84), ((first).bind_lvalue_const(),))
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_66(ParameterObject::bind(&mut __tmp_82), _parent, _n, comp)
+                sift_down_68(ParameterObject::bind(&mut __tmp_84), _parent, _n, comp)
             })
         };
     }
 }
-pub unsafe fn make_heap_68(
+pub unsafe fn make_heap_70(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: std_greater_void_,
@@ -3333,14 +3373,14 @@ pub unsafe fn make_heap_68(
         'loop_: while ((i) > (0_isize)) {
             i.prefix_dec();
             {
-                temporary!(__tmp_83: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_85: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                 ({
                     temporary!(
-                        __tmp_83,
-                        Constructor::construct((&raw mut __tmp_83), ((first).bind_lvalue_const(),))
+                        __tmp_85,
+                        Constructor::construct((&raw mut __tmp_85), ((first).bind_lvalue_const(),))
                     );
-                    sift_down_66(
-                        ParameterObject::bind(&mut __tmp_83),
+                    sift_down_68(
+                        ParameterObject::bind(&mut __tmp_85),
                         (i as i64),
                         (n as i64),
                         comp,
@@ -3350,7 +3390,7 @@ pub unsafe fn make_heap_68(
         }
     }
 }
-pub unsafe fn sort_heap_69(
+pub unsafe fn sort_heap_71(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: std_greater_void_,
@@ -3369,20 +3409,20 @@ pub unsafe fn sort_heap_69(
     {
         'for_body: {
             {
-                temporary!(__tmp_84: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-                temporary!(__tmp_85: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_86: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_87: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                 ({
                     temporary!(
-                        __tmp_84,
-                        Constructor::construct((&raw mut __tmp_84), ((first).bind_lvalue_const(),))
+                        __tmp_86,
+                        Constructor::construct((&raw mut __tmp_86), ((first).bind_lvalue_const(),))
                     );
                     temporary!(
-                        __tmp_85,
-                        Constructor::construct((&raw mut __tmp_85), ((last).bind_lvalue_const(),))
+                        __tmp_87,
+                        Constructor::construct((&raw mut __tmp_87), ((last).bind_lvalue_const(),))
                     );
-                    pop_heap_67(
-                        ParameterObject::bind(&mut __tmp_84),
-                        ParameterObject::bind(&mut __tmp_85),
+                    pop_heap_69(
+                        ParameterObject::bind(&mut __tmp_86),
+                        ParameterObject::bind(&mut __tmp_87),
                         comp,
                     )
                 })
@@ -3401,20 +3441,20 @@ pub unsafe fn partial_sort_61(
     let middle = (middle.as_ptr() as *mut RandomAccessIterator<i32>);
     let last = (last.as_ptr() as *mut RandomAccessIterator<i32>);
     {
-        temporary!(__tmp_86: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_87: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_88: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_89: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_86,
-                Constructor::construct((&raw mut __tmp_86), ((first).bind_lvalue_const(),))
+                __tmp_88,
+                Constructor::construct((&raw mut __tmp_88), ((first).bind_lvalue_const(),))
             );
             temporary!(
-                __tmp_87,
-                Constructor::construct((&raw mut __tmp_87), ((middle).bind_lvalue_const(),))
+                __tmp_89,
+                Constructor::construct((&raw mut __tmp_89), ((middle).bind_lvalue_const(),))
             );
-            make_heap_68(
-                ParameterObject::bind(&mut __tmp_86),
-                ParameterObject::bind(&mut __tmp_87),
+            make_heap_70(
+                ParameterObject::bind(&mut __tmp_88),
+                ParameterObject::bind(&mut __tmp_89),
                 comp,
             )
         })
@@ -3443,21 +3483,37 @@ pub unsafe fn partial_sort_61(
                         LvalueRef::bind(_b),
                     )
                 }) {
-                    swap(
-                        ((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                            as *mut i32)
-                            .bind_lvalue(),
-                        ((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
-                            as *mut i32)
-                            .bind_lvalue(),
-                    );
                     {
-                        temporary!(__tmp_88: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_90: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_91: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                         ({
                             temporary!(
-                                __tmp_88,
+                                __tmp_90,
                                 Constructor::construct(
-                                    (&raw mut __tmp_88),
+                                    (&raw mut __tmp_90),
+                                    ((&mut it).bind_lvalue_const(),)
+                                )
+                            );
+                            temporary!(
+                                __tmp_91,
+                                Constructor::construct(
+                                    (&raw mut __tmp_91),
+                                    ((first).bind_lvalue_const(),)
+                                )
+                            );
+                            iter_swap_67(
+                                ParameterObject::bind(&mut __tmp_90),
+                                ParameterObject::bind(&mut __tmp_91),
+                            )
+                        })
+                    };
+                    {
+                        temporary!(__tmp_92: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                        ({
+                            temporary!(
+                                __tmp_92,
+                                Constructor::construct(
+                                    (&raw mut __tmp_92),
                                     ((first).bind_lvalue_const(),)
                                 )
                             );
@@ -3479,7 +3535,7 @@ pub unsafe fn partial_sort_61(
                                 );
                                 __r
                             }) as i64);
-                            sift_down_66(ParameterObject::bind(&mut __tmp_88), _parent, _n, comp)
+                            sift_down_68(ParameterObject::bind(&mut __tmp_92), _parent, _n, comp)
                         })
                     };
                 }
@@ -3488,20 +3544,20 @@ pub unsafe fn partial_sort_61(
         }
     }
     {
-        temporary!(__tmp_89: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_90: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_93: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_94: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_89,
-                Constructor::construct((&raw mut __tmp_89), ((first).bind_lvalue_const(),))
+                __tmp_93,
+                Constructor::construct((&raw mut __tmp_93), ((first).bind_lvalue_const(),))
             );
             temporary!(
-                __tmp_90,
-                Constructor::construct((&raw mut __tmp_90), ((middle).bind_lvalue_const(),))
+                __tmp_94,
+                Constructor::construct((&raw mut __tmp_94), ((middle).bind_lvalue_const(),))
             );
-            sort_heap_69(
-                ParameterObject::bind(&mut __tmp_89),
-                ParameterObject::bind(&mut __tmp_90),
+            sort_heap_71(
+                ParameterObject::bind(&mut __tmp_93),
+                ParameterObject::bind(&mut __tmp_94),
                 comp,
             )
         })
@@ -3516,18 +3572,18 @@ pub unsafe fn nth_element_60(
     let nth = (nth.as_ptr() as *mut RandomAccessIterator<i32>);
     let last = (last.as_ptr() as *mut RandomAccessIterator<i32>);
     {
-        temporary!(__tmp_91: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_92: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_95: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_96: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_91,
-                Constructor::construct((&raw mut __tmp_91), ((first).bind_lvalue_const(),))
+                __tmp_95,
+                Constructor::construct((&raw mut __tmp_95), ((first).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_92,
-                Constructor::construct((&raw mut __tmp_92), ((last).bind_lvalue_const(),))
+                __tmp_96,
+                Constructor::construct((&raw mut __tmp_96), ((last).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -3586,15 +3642,15 @@ pub unsafe fn accumulate_49(
     }) {
         'for_body: {
             {
-                temporary!(__tmp_94: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                temporary!(__tmp_93: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_98: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_97: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
                     (*init) = std::mem::replace(
                         (&mut (*(temporary!(
-                            __tmp_93,
+                            __tmp_97,
                             ({
-                                temporary!(__tmp_94 = std::mem::replace((&mut (*init)), vec![0]));
-                                op .call ( &raw mut __tmp_93 , ParameterObject::bind(& mut __tmp_94) , LvalueRef ::bind ( & ( * ((std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ) , )
+                                temporary!(__tmp_98 = std::mem::replace((&mut (*init)), vec![0]));
+                                op .call ( &raw mut __tmp_97 , ParameterObject::bind(& mut __tmp_98) , LvalueRef ::bind ( & ( * ((std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ) , )
                             })
                         )))),
                         vec![0],
@@ -3640,10 +3696,10 @@ pub unsafe fn pair_construct_57(
     let second = (second.as_ptr() as *mut i32);
     {
         (&raw mut (*__return).0).write({
-            let mut __tmp_95 = { (*first).as_ptr() };
+            let mut __tmp_99 = { (*first).as_ptr() };
             std::slice::from_raw_parts(
-                (__tmp_95),
-                (0..).take_while(|&i| *(__tmp_95).add(i) != 0).count() + 1,
+                (__tmp_99),
+                (0..).take_while(|&i| *(__tmp_99).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -3658,21 +3714,21 @@ pub unsafe fn pair_construct_58(
 ) {
     let second = (second.as_ptr() as *mut CxxVector<Json>);
     {
-        temporary!(__tmp_97: CxxVector<Json> = ZeroInitialization::zero_init());
+        temporary!(__tmp_101: CxxVector<Json> = ZeroInitialization::zero_init());
         {
             (&raw mut (*__return).0).write({
-                let mut __tmp_96 = { (*first).as_ptr() };
+                let mut __tmp_100 = { (*first).as_ptr() };
                 std::slice::from_raw_parts(
-                    (__tmp_96),
-                    (0..).take_while(|&i| *(__tmp_96).add(i) != 0).count() + 1,
+                    (__tmp_100),
+                    (0..).take_while(|&i| *(__tmp_100).add(i) != 0).count() + 1,
                 )
                 .to_vec()
             });
             Json::constructor_8(
                 &raw mut (*__return).1,
                 ParameterObject::bind(temporary!(
-                    __tmp_97,
-                    Constructor::construct((&raw mut __tmp_97), ((second).bind_rvalue(),))
+                    __tmp_101,
+                    Constructor::construct((&raw mut __tmp_101), ((second).bind_rvalue(),))
                 )),
             );
         }

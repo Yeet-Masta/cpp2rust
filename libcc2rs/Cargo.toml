@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 libcc2rs-macros = { path = "../libcc2rs-macros", version = "0.1.0" }
 libc = "0.2"
-nix = { version = "0.30", features = ["socket", "net", "fs", "poll", "time", "user", "dir", "term", "event", "hostname"] }
+nix = { version = "0.30", features = ["socket", "net", "fs", "poll", "time", "user", "dir", "term", "event", "hostname", "feature", "uio"] }
 jiff = "0.2"
 brotli = "8"
 brotli-decompressor = "5"

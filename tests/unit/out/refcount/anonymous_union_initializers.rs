@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -83,7 +83,7 @@ pub struct anon_2 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_1 {
     #[offset(0)]
@@ -156,7 +156,7 @@ impl B {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, TriviallyCopyable, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_4 {
     #[offset(0)]
@@ -220,7 +220,7 @@ impl C {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, TriviallyCopyable, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_5 {
     #[offset(0)]

@@ -2627,6 +2627,29 @@ pub fn invoke_35(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i
         )
     });
 }
+pub fn iter_swap_36(
+    a: std___cpp2rust_deque_iterator_int__false_,
+    b: std___cpp2rust_deque_iterator_int__false_,
+) {
+    let a: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(a));
+    let b: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(b));
+    swap(
+        (({
+            std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
+                a.as_pointer(),
+            ))
+        })
+        .as_pointer())
+        .bind_lvalue(),
+        (({
+            std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
+                b.as_pointer(),
+            ))
+        })
+        .as_pointer())
+        .bind_lvalue(),
+    );
+}
 pub fn reverse_34(
     first: std___cpp2rust_deque_iterator_int__false_,
     last: std___cpp2rust_deque_iterator_int__false_,
@@ -2650,22 +2673,7 @@ pub fn reverse_34(
         }) {
             return;
         }
-        swap(
-            (({
-                std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
-                    first.as_pointer(),
-                ))
-            })
-            .as_pointer())
-            .bind_lvalue(),
-            (({
-                std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
-                    last.as_pointer(),
-                ))
-            })
-            .as_pointer())
-            .bind_lvalue(),
-        );
+        ({ iter_swap_36({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
         std___cpp2rust_deque_iterator_int__false_::operator_inc_7(LvalueRef::bind(
             first.as_pointer(),
         ));
