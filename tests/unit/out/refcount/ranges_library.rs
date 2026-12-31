@@ -8624,7 +8624,7 @@ pub fn __cpp2rust_delete_135(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -9125,38 +9125,6 @@ impl Destructible for std_deque_int__std_allocator_int__ {
         ({ std_deque_int__std_allocator_int__::clear(LvalueRef::bind(this.clone())) });
         this.with(|__s| __s.slots_.clone()).delete();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
     }
 }
 impl std_basic_string_view_char__std_char_traits_char__ {
@@ -17408,8 +17376,6 @@ impl Constructor<(RvalueRef<Self>,)> for P {
         P::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_deque_int__std_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_deque_int__std_allocator_int__::copy_assign is never defined")

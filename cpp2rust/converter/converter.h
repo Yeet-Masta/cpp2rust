@@ -149,6 +149,8 @@ public:
 
   virtual bool VisitConstantArrayType(clang::ConstantArrayType *type);
 
+  virtual bool VisitVariableArrayType(clang::VariableArrayType *type);
+
   virtual bool VisitIncompleteArrayType(clang::IncompleteArrayType *type);
 
   virtual bool VisitReferenceType(clang::ReferenceType *type);
@@ -168,6 +170,24 @@ public:
   virtual bool VisitDecayedType(clang::DecayedType *type);
 
   bool VisitAtomicType(clang::AtomicType *type);
+
+  virtual bool VisitComplexType(clang::ComplexType *type);
+
+  virtual bool VisitVectorType(clang::VectorType *type);
+
+  bool VisitExtVectorElementExpr(clang::ExtVectorElementExpr *expr);
+
+  bool VisitShuffleVectorExpr(clang::ShuffleVectorExpr *expr);
+
+  bool VisitConvertVectorExpr(clang::ConvertVectorExpr *expr);
+
+  void ConvertVectorInitList(clang::InitListExpr *expr);
+
+  bool ConvertVectorOperator(clang::BinaryOperator *expr);
+
+  bool ConvertVectorCast(clang::CastExpr *expr);
+
+  bool VisitBitIntType(clang::BitIntType *type);
 
   virtual bool VisitTypedefType(clang::TypedefType *type);
 
@@ -743,6 +763,8 @@ public:
   // and returns whether expr is one.
   void EmitConstant(const clang::APValue &value, clang::QualType type);
 
+  bool ConvertBitQuery(clang::CallExpr *expr);
+
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
   bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
@@ -871,6 +893,8 @@ public:
   virtual bool VisitIntegerLiteral(clang::IntegerLiteral *expr);
 
   virtual bool VisitFloatingLiteral(clang::FloatingLiteral *expr);
+
+  bool VisitImaginaryLiteral(clang::ImaginaryLiteral *expr);
 
   virtual bool VisitCharacterLiteral(clang::CharacterLiteral *expr);
 
@@ -1098,6 +1122,9 @@ public:
   virtual bool VisitStmtExpr(clang::StmtExpr *expr);
 
   virtual bool ConvertLValueConditional(clang::ConditionalOperator *expr);
+
+  virtual bool
+  VisitBinaryConditionalOperator(clang::BinaryConditionalOperator *expr);
 
   virtual bool VisitConditionalOperator(clang::ConditionalOperator *expr);
 
@@ -1535,6 +1562,18 @@ protected:
   virtual void ConvertArrow(clang::Expr *expr);
 
   // Casts a value, of type from, if given, to qual_type.
+  void ConvertComplexCast(clang::CastExpr *expr);
+
+  void ConvertUnionCast(clang::ExplicitCastExpr *expr);
+
+  void RegisterStartupFunction(const clang::FunctionDecl *decl);
+
+  bool ConvertBitIntCast(clang::CastExpr *expr);
+
+  void TruncateBitIntResult(const clang::Expr *expr, size_t start);
+
+  std::string TruncateToBitInt(clang::QualType type, std::string value) const;
+
   virtual void ConvertCast(clang::QualType qual_type, clang::QualType from = {},
                            int line = __builtin_LINE());
 
@@ -1754,6 +1793,9 @@ protected:
   // Local variables hoisted outside a goto_block so that all labels can see and
   // use the variables.
   std::unordered_set<const clang::VarDecl *> hoisted_decls_;
+  // Whether the declaration of a variable is emitted before its place, where
+  // the length of its array is not known.
+  bool hoisting_ = false;
   // The variable whose initializer, which reads it, is being converted.
   const clang::VarDecl *self_reading_var_ = nullptr;
   // Whether a value gives back what it borrows before it is written.
@@ -2120,6 +2162,17 @@ private:
   static std::vector<std::string> global_inits_;
   // The initializers that run before the others, as those of constants do.
   static std::vector<std::string> constant_inits_;
+  // The calls of the functions with the attribute constructor, by priority.
+  static std::multimap<uint64_t, std::string> early_inits_;
+  // The registrations of the functions with the attribute destructor.
+  static std::multimap<uint64_t, std::string> final_calls_;
+  static constexpr uint64_t kDefaultPriority = 65535;
+  // The place in global_inits_ of the next function of this file with the
+  // attribute constructor.
+  size_t startup_functions_ = global_inits_.size();
+  // The variables that hold the values that a ?: b gives twice.
+  std::unordered_map<const clang::OpaqueValueExpr *, std::string>
+      opaque_values_;
   // The variables that the initializers of variables refer to.
   static std::unordered_map<std::string, std::vector<std::string>>
       global_references_;

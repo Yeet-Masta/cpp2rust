@@ -9,24 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]

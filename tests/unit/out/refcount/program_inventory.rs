@@ -730,7 +730,7 @@ pub fn __cpp2rust_delete_25(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -745,7 +745,7 @@ pub fn __cpp2rust_delete_26(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -3277,38 +3277,6 @@ impl std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_alloc
 } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::constructor_15(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 } pub  fn constructor_13(this: Ptr<Self>, __a0: ParameterObject<CxxInitializerList<(Value<i8>, Value<i8>)> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_char_ >>, __a3: LvalueRef<Const<std_equal_to_char_ >>, __a4: LvalueRef<Const<CxxAllocator<(Value<i8>, Value<i8>)> >>, ) { let __a0 = __a0.as_pointer(); let __a2 = __a2.const_cast(); let __a3 = __a3.const_cast(); let __a4 = __a4.const_cast(); std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::constructor_9(field_ptr!(this, __base), ParameterObject::bind(__a0) , __a1 , LvalueRef::bind((__a2 ).clone() ), LvalueRef::bind((__a3 ).clone() ), LvalueRef::bind((__a4 ).clone() )) ;
 } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -9340,8 +9308,6 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_deque_iterator_int__fals
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_deque_int__std_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_deque_int__std_allocator_int__::copy_assign is never defined")

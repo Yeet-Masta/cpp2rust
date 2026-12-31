@@ -11,24 +11,6 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Two__lambda_at_lambda_overload_set_cpp_19_12____lambda_at_lambda_overload_set_cpp_20_12__
 {

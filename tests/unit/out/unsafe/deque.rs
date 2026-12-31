@@ -1833,24 +1833,6 @@ pub unsafe fn operator_lt_31(
     let b = (b.as_ptr() as *const std_deque_int__std_allocator_int__);
     return __cpp2rust_less_22(LvalueRef::bind(a), LvalueRef::bind(b));
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn pr_32(d: LvalueRef<Const<std_deque_int__std_allocator_int__>>) {
     let d = (d.as_ptr() as *const std_deque_int__std_allocator_int__);
     {

@@ -12,3 +12,11 @@ fn f1(a0: Ptr<i8>) -> u32 {
         }
     }
 }
+
+fn f3(a0: Ptr<i8>, a1: i32) -> i32 {
+    libcc2rs::c_wordexp(a0, a1)
+}
+
+fn f4() -> Ptr<i8> {
+    libcc2rs::c_next_word()
+}

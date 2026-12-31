@@ -364,38 +364,6 @@ fn main_0() -> i32 {
     ({ max_arrays_10() });
     return 0;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Reversed {
     type Result = bool;
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -439,8 +407,6 @@ impl Constructor<(RvalueRef<Self>,)> for Reversed {
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = calls_0.with(|_| ());
     let _ = xs_1.with(|_| ());

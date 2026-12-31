@@ -137,3 +137,11 @@ size_t f57(char *a0, const char *a1, size_t a2) {
   return (strlcat)(a0, a1, a2);
 }
 #endif
+
+#if defined(__linux__) && !defined(__cplusplus)
+void *f58(const void *a0, int a1) { return rawmemchr(a0, a1); }
+#endif
+
+#ifdef __linux__
+void *f59(void *a0, size_t a1) { return memfrob(a0, a1); }
+#endif

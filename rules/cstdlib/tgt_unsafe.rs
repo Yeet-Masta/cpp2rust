@@ -271,3 +271,8 @@ fn f53(a0: i32) {
 unsafe fn f54(a0: Option<unsafe fn()>) -> i32 {
     libcc2rs::c_at_quick_exit_unsafe(a0)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f57(a0: Option<unsafe fn(i32, *mut ::libc::c_void)>, a1: *mut ::libc::c_void) -> i32 {
+    libcc2rs::c_on_exit_unsafe(a0, a1)
+}

@@ -1820,24 +1820,6 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]

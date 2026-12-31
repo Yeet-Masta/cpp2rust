@@ -7,24 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn to_int_0(mut c: libc::c_char) -> i32 {
     return (c as i32);
 }
@@ -50,7 +32,7 @@ unsafe fn main_0() -> i32 {
         (((c as i32) < (0)) as i32),
     );
     let mut lit: [libc::c_char; 4] = std::mem::transmute(*b"\xe9t\xe9\0");
-    let mut ulit: [u8; 4] = std::mem::transmute(*b"\xe9t\xe9\0");
+    let mut ulit: [u8; 4] = [233 as u8, 116 as u8, 233 as u8, 0 as u8];
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (lit[(0) as usize] as i32),

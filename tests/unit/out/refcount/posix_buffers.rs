@@ -6,76 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(56)]
-pub struct msghdr {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub msg_name: AnyPtr,
-    #[offset(8)]
-    pub msg_namelen: libc::socklen_t,
-    #[offset(16)]
-    #[byte_size(8)]
-    pub msg_iov: Ptr<libcc2rs::Iovec>,
-    #[offset(24)]
-    pub msg_iovlen: usize,
-    #[offset(32)]
-    #[byte_size(8)]
-    pub msg_control: AnyPtr,
-    #[offset(40)]
-    pub msg_controllen: usize,
-    #[offset(48)]
-    pub msg_flags: i32,
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct cmsghdr {
-    #[offset(0)]
-    pub cmsg_len: usize,
-    #[offset(8)]
-    pub cmsg_level: i32,
-    #[offset(12)]
-    pub cmsg_type: i32,
-    #[offset(16)]
-    #[byte_size(0)]
-    #[array_len(0)]
-    pub __cmsg_data: Box<[u8]>,
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(64)]
-pub struct mmsghdr {
-    #[offset(0)]
-    #[byte_size(56)]
-    pub msg_hdr: msghdr,
-    #[offset(56)]
-    pub msg_len: u32,
-}
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
 #[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
@@ -974,9 +904,6 @@ fn main_0() -> i32 {
     ({ processes_25() });
     return 0;
 }
-libcc2rs::foreign_struct!(cmsghdr);
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(rusage);
 libcc2rs::foreign_struct!(anon_0);
 libcc2rs::foreign_struct!(anon_1);

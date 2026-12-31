@@ -60,16 +60,6 @@ pub struct sigevent {
     pub _sigev_un: anon_0,
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(128)]
 pub struct __sigset_t_struct {
     #[offset(0)]
@@ -663,7 +653,6 @@ fn main_0() -> i32 {
     return 0;
 }
 libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = __cpp2rust_actions_3.with(|_| ());
     let _ = got_20.with(|_| ());

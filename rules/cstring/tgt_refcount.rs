@@ -494,3 +494,22 @@ fn f56(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> usize {
 fn f57(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> usize {
     libcc2rs::c_strlcat(a0, a1, a2)
 }
+
+#[cfg(target_os = "linux")]
+fn f58(a0: AnyPtr, a1: i32) -> AnyPtr {
+    let mut __byte = a0.reinterpret_cast::<u8>();
+    while __byte.read() != a1 as u8 {
+        __byte = __byte.offset(1);
+    }
+    __byte.to_any()
+}
+
+#[cfg(target_os = "linux")]
+fn f59(a0: AnyPtr, a1: usize) -> AnyPtr {
+    let __bytes = a0.reinterpret_cast::<u8>();
+    for __i in 0..a1 {
+        let __byte = __bytes.offset(__i);
+        __byte.write(__byte.read() ^ 42);
+    }
+    a0
+}

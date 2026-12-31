@@ -7,7 +7,9 @@
 #include <llvm/Support/PrettyStackTrace.h>
 #include <llvm/Support/raw_ostream.h>
 
+#include "converter/complex_numbers.h"
 #include "converter/compound_literals.h"
+#include "converter/computed_gotos.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
@@ -18,6 +20,8 @@
 #include "converter/rules/registry.h"
 #include "converter/stream_library.h"
 #include "converter/threads.h"
+#include "converter/unprototyped_calls.h"
+#include "converter/variable_arrays.h"
 
 namespace cpp2rust {
 namespace {
@@ -47,9 +51,13 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
         "the translation unit and its loaded rules do not compile");
   }
   RewriteMemberPointerCalls(ctx);
+  ConvertUnprototypedArguments(ctx);
   NameCompoundLiterals(ctx);
   PrepareExceptions(ctx);
   PrepareCoroutines(ctx);
+  NameComplexParts(ctx);
+  FlattenVariableArrays(CI_.getSema());
+  ReplaceComputedGotos(ctx);
   CollectJumps(ctx);
   CollectThreads(ctx);
   ResetBaseFields();

@@ -111,24 +111,6 @@ pub static mut disable_sized_range_4: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
 pub static mut disable_sized_range_5: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub static mut dynamic_extent_6: libcc2rs::LazyStatic<usize> =
     libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 impl std_span_const_int__18446744073709551615_ {

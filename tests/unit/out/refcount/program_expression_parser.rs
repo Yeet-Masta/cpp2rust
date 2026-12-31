@@ -981,7 +981,7 @@ pub fn __cpp2rust_delete_10(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1003,7 +1003,7 @@ pub fn __cpp2rust_delete_11(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1018,7 +1018,7 @@ pub fn __cpp2rust_delete_12(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1398,38 +1398,6 @@ impl std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_pair_const_st
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, node)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } }
 impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___double___false___std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___double____std_pair_const_std_basic_string_char___double___std_allocator_std_pair_const_std_basic_string_char___double____ { fn default() -> Self { { std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___double___false___std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___double____std_pair_const_std_basic_string_char___double___std_allocator_std_pair_const_std_basic_string_char___double____ { position : <std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___double___false_ >::default() , inserted : false , node : <std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___double____std_pair_const_std_basic_string_char___double___std_allocator_std_pair_const_std_basic_string_char___double___ >::default() , } } } }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -9170,8 +9138,6 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_double__const_std_vector_double__std_allocator_double___ref__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(

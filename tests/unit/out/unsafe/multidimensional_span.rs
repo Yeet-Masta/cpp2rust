@@ -15,24 +15,6 @@ use std::rc::Rc;
 pub struct std_integer_sequence_unsigned_long__0__1_ {
     __empty: u8,
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     const _: () = assert!(true, "__is_standard_integer<_Tp>::value");;
     const _: () = assert!(true, "__is_standard_integer<_Up>::value");;

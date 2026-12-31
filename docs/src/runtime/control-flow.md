@@ -133,6 +133,26 @@ goto_block!({
 The variables of a flattened statement are declared before the `goto_block!`,
 and renamed if another variable has the same name.
 
+### Computed gotos
+
+In GNU C, `&&label` is the address of a label, and `goto *address` jumps to it.
+`ReplaceComputedGotos` in `cpp2rust/converter/computed_gotos.cpp` rewrites both
+before the translation: the labels of a function whose address is taken are
+numbered, `&&label` is its number as a pointer, and the jump is a `switch` over
+the numbers with an ordinary `goto` in each case.
+
+```c
+void *next = &&done;
+goto *next;
+```
+
+```c
+void *next = (void *)1UL;
+switch ((unsigned long)next) {
+case 1: goto done;
+}
+```
+
 ### Objects with destructors
 
 An object whose scope has a label, and that is declared after another one, is

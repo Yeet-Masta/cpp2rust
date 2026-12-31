@@ -145,8 +145,8 @@ fn main_0() -> i32 {
     printf!(b"%d ", 1);
     printf!(b"%d ", 1);
     printf!(b"%d ", 5);
-    let mut e: i32 = ((1_i64 as usize) as i32);
-    if ((((!(!(e == 1)) as i32) as i64) as usize) != 0) {
+    let mut e: i32 = ((1_i64) as i32);
+    if (((!(!(e == 1)) as i32) as i64) != 0) {
         printf!(b"y ");
     }
     {

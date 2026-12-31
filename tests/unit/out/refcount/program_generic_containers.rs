@@ -149,38 +149,6 @@ pub fn operator_eq_0(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
@@ -1096,7 +1064,7 @@ impl std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_
 ;
 const _: () = assert!(( 40usize > 0_usize ) , "sizeof(T) > 0"); ;
 ;
-{ let __p = p ;
+{ let __p = (p ).clone() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
 impl std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ { pub  fn constructor_4_1(this: Ptr<Self>, mut p: Ptr< SList_std_basic_string_char___Node > , _a1: LvalueRef<std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ >, _a2: TrueType , ) { let _a1 = _a1.as_pointer(); let _a2 : Value<TrueType >  = Rc::new(RefCell::new(_a2)) ;
@@ -2697,8 +2665,6 @@ impl Constructor<(RvalueRef<Self>,)> for Tracker {
         Tracker::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_int__const_char_ptr__double__char_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_int__const_char_ptr__double__char_::copy_assign is never defined")

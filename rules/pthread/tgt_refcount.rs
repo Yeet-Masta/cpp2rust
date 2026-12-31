@@ -312,7 +312,27 @@ fn f66(a0: i32, a1: Ptr<i32>) -> i32 {
 }
 
 fn f67() {
-    ()
+    libcc2rs::end_if_cancelled()
+}
+
+fn f68(a0: Ptr<i8>, a1: i32, va: Box<[VaArg]>) -> Ptr<Semaphore> {
+    libcc2rs::c_sem_open(a0, a1, &va)
+}
+
+fn f69(a0: Ptr<Semaphore>) -> i32 {
+    libcc2rs::c_sem_close(a0)
+}
+
+fn f70(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_sem_unlink(a0)
+}
+
+fn f71(a0: u64) -> i32 {
+    libcc2rs::c_pthread_cancel(a0)
+}
+
+fn f72(a0: u64, a1: i32) -> i32 {
+    libcc2rs::c_pthread_kill(a0, a1)
 }
 
 fn f63(a0: FnPtr<fn()>, a1: FnPtr<fn()>, a2: FnPtr<fn()>) -> i32 {

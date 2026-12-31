@@ -563,7 +563,6 @@ fn main_0() -> i32 {
     FdRegistry::close(({ (*p.borrow())[(1) as usize] }));
     return 0;
 }
-libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(rusage);
 libcc2rs::foreign_struct!(anon_0);
 libcc2rs::foreign_struct!(anon_1);
@@ -582,6 +581,7 @@ libcc2rs::foreign_struct!(anon_13);
 libcc2rs::foreign_struct!(rlimit);
 libcc2rs::foreign_struct!(itimerval);
 libcc2rs::foreign_struct!(sysinfo);
+libcc2rs::foreign_struct!(itimerspec);
 libcc2rs::foreign_struct!(epoll_event);
 libcc2rs::foreign_struct!(epoll_data);
 ::libcc2rs::foreign_function!(getrusage_foreign = getrusage(a0: i32 , a1: Ptr< rusage > , ) -> i32 );

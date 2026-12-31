@@ -417,7 +417,8 @@ unsafe fn main_0() -> i32 {
                     ((&mut c as *mut libc::sockaddr_un) as *mut ::libc::c_void);
                 mm[(i) as usize].msg_hdr.msg_namelen =
                     (::std::mem::size_of::<libc::sockaddr_un>() as libc::socklen_t);
-                mm[(i) as usize].msg_hdr.msg_iov = (&mut o[(i) as usize] as *mut ::libc::iovec);
+                mm[(i) as usize].msg_hdr.msg_iov =
+                    (o.as_mut_ptr().offset((i) as isize) as *mut ::libc::iovec);
                 mm[(i) as usize].msg_hdr.msg_iovlen = 1_usize;
             }
             i.prefix_inc();

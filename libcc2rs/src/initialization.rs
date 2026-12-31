@@ -46,6 +46,8 @@ impl_zero_init!(
     isize,
     f32,
     f64,
+    crate::Complex<f32>,
+    crate::Complex<f64>,
 );
 
 macro_rules! impl_zero_init_unsafe_by_default {
@@ -76,6 +78,8 @@ impl_zero_init_unsafe_by_default!(
     <> isize,
     <> f32,
     <> f64,
+    <> crate::Complex<f32>,
+    <> crate::Complex<f64>,
     <T> Vec<T>,
     <T> Option<T>,
 );

@@ -167,6 +167,12 @@ public:
     return true;
   }
 
+  // The type of the number that it is replaced by.
+  bool VisitAddrLabelExpr(clang::AddrLabelExpr *) {
+    AddType(ctx_.getUIntPtrType());
+    return true;
+  }
+
   bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     AddReferencedDecl(expr->getDecl());
     return true;
@@ -304,6 +310,9 @@ private:
       return AddType(desugared);
     }
     if (type->isNullPtrType()) {
+      if (!ctx_.getLangOpts().CPlusPlus) {
+        return AddType(ctx_.VoidPtrTy);
+      }
       return AddKey("std/nullptr_t");
     }
     if (type->isBuiltinType() || type->isUndeducedType()) {
@@ -321,6 +330,12 @@ private:
     }
     if (const auto *atomic = type->getAs<clang::AtomicType>()) {
       return AddType(atomic->getValueType());
+    }
+    if (const auto *complex = type->getAs<clang::ComplexType>()) {
+      return AddType(complex->getElementType());
+    }
+    if (type->isBitIntType()) {
+      return;
     }
     if (const auto *vector = type->getAs<clang::VectorType>()) {
       return AddType(vector->getElementType());

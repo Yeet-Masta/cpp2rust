@@ -9,6 +9,7 @@ use crate::{
 use crate::{FdRegistry, FnPtr, Ptr, c_status};
 use std::cell::Cell;
 use std::mem::{offset_of, size_of};
+use std::os::fd::{AsFd, AsRawFd};
 
 #[derive(
     Clone,
@@ -61,10 +62,12 @@ impl Dirent {
 pub struct CDir {
     pub entries: Vec<(u64, Vec<u8>, u8)>,
     pub pos: Cell<usize>,
+    file: Option<std::os::fd::OwnedFd>,
 }
 
 impl CDir {
     pub fn from_dir(dir: nix::dir::Dir) -> Self {
+        let file = dir.as_fd().try_clone_to_owned().ok();
         let mut entries: Vec<(u64, Vec<u8>, u8)> = Vec::new();
         for ent in dir.into_iter().flatten() {
             let ty = match ent.file_type() {
@@ -82,8 +85,13 @@ impl CDir {
         Self {
             entries,
             pos: Cell::new(0),
+            file,
         }
     }
+}
+
+pub fn c_dirfd(dir: Ptr<CDir>) -> i32 {
+    dir.with(|dir| dir.file.as_ref().map_or(-1, |file| file.as_raw_fd()))
 }
 
 impl ByteRepr for CDir {

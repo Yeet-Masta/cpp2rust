@@ -255,8 +255,13 @@ bool IsStringLiteralExpr(const clang::Expr *expr) {
 }
 
 bool IsCodeUnitStringLiteral(const clang::StringLiteral *expr) {
-  return expr->getCharByteWidth() != 1 ||
-         expr->getType()->getArrayElementTypeNoTypeQual()->isChar8Type();
+  if (expr->getCharByteWidth() != 1) {
+    return true;
+  }
+  // That of a UTF-8 string is unsigned char in C23.
+  clang::QualType type(expr->getType()->getArrayElementTypeNoTypeQual(), 0);
+  return type->isChar8Type() ||
+         type->isSpecificBuiltinType(clang::BuiltinType::UChar);
 }
 
 std::string GetNumAsString(llvm::APFloat value) {
@@ -4778,7 +4783,8 @@ static bool IsBuiltinCall(const clang::CallExpr *expr, unsigned id) {
 }
 
 bool IsBuiltinVaStart(const clang::CallExpr *expr) {
-  return IsBuiltinCall(expr, clang::Builtin::BI__builtin_va_start);
+  return IsBuiltinCall(expr, clang::Builtin::BI__builtin_va_start) ||
+         IsBuiltinCall(expr, clang::Builtin::BI__builtin_c23_va_start);
 }
 
 bool IsBuiltinVaEnd(const clang::CallExpr *expr) {
@@ -4793,6 +4799,57 @@ bool IsConstantEvaluatedQuery(const clang::CallExpr *expr) {
   return expr->getBuiltinCallee() ==
              clang::Builtin::BI__builtin_is_constant_evaluated ||
          IsStdDecl(expr->getDirectCallee(), "is_constant_evaluated");
+}
+
+namespace {
+// Finds whether a function, or one that it calls, tests if it is evaluated at
+// compile time.
+class ConstantQueryFinder
+    : public clang::RecursiveASTVisitor<ConstantQueryFinder> {
+public:
+  bool shouldVisitTemplateInstantiations() const { return true; }
+
+  bool Find(const clang::FunctionDecl *function) {
+    function = function->getDefinition();
+    if (function && function->isConstexpr() &&
+        visited_.insert(function).second) {
+      TraverseStmt(function->getBody());
+    }
+    return found_;
+  }
+
+  bool VisitIfStmt(clang::IfStmt *stmt) {
+    found_ |= stmt->isConsteval();
+    return !found_;
+  }
+
+  bool VisitCallExpr(clang::CallExpr *call) {
+    found_ |= IsConstantEvaluatedQuery(call);
+    if (auto *callee = call->getDirectCallee(); callee && !found_) {
+      Find(callee);
+    }
+    return !found_;
+  }
+
+private:
+  llvm::DenseSet<const clang::FunctionDecl *> visited_;
+  bool found_ = false;
+};
+} // namespace
+
+std::optional<clang::APValue>
+GetCompileTimeResult(const clang::ASTContext &ctx,
+                     const clang::CallExpr *call) {
+  auto *callee = call->getDirectCallee();
+  clang::Expr::EvalResult result;
+  if (!callee || !callee->isConstexpr() ||
+      !callee->getReturnType()->isArithmeticType() ||
+      !ConstantQueryFinder().Find(callee) ||
+      !call->EvaluateAsConstantExpr(result, ctx) ||
+      !(result.Val.isInt() || result.Val.isFloat())) {
+    return std::nullopt;
+  }
+  return result.Val;
 }
 
 bool HasConstantEvaluatedInit(const clang::ASTContext &ctx,

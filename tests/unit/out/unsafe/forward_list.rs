@@ -2210,24 +2210,6 @@ pub unsafe fn erase_if_26(
     }
     return count;
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn show_27(l: LvalueRef<Const<std_forward_list_int__std_allocator_int__>>) {
     let l = (l.as_ptr() as *const std_forward_list_int__std_allocator_int__);
     {

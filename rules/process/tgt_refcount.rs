@@ -55,3 +55,12 @@ fn f12(a0: i32, a1: u32, a2: Ptr<i32>, a3: i32) -> i32 {
     }
     __result
 }
+
+fn f13(a0: i32, a1: Ptr<Ptr<i8>>, a2: Ptr<Ptr<i8>>) -> i32 {
+    libcc2rs::c_execve(
+        libcc2rs::c_string(format!("/proc/self/fd/{}", a0).as_bytes()),
+        a1,
+        a2,
+        false,
+    )
+}

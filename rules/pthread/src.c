@@ -7,6 +7,7 @@
 #include <pthread.h>
 #include <sched.h>
 #include <semaphore.h>
+#include <signal.h>
 #include <time.h>
 
 typedef pthread_mutex_t t1;
@@ -147,6 +148,16 @@ int f65(int a0, int *a1) { return pthread_setcancelstate(a0, a1); }
 int f66(int a0, int *a1) { return pthread_setcanceltype(a0, a1); }
 
 void f67(void) { return pthread_testcancel(); }
+
+sem_t *(*f68)(const char *, int, ...) = sem_open;
+
+int f69(sem_t *a0) { return sem_close(a0); }
+
+int f70(const char *a0) { return sem_unlink(a0); }
+
+int f71(pthread_t a0) { return pthread_cancel(a0); }
+
+int f72(pthread_t a0, int a1) { return pthread_kill(a0, a1); }
 
 int f63(void (*a0)(void), void (*a1)(void), void (*a2)(void)) {
   return pthread_atfork(a0, a1, a2);

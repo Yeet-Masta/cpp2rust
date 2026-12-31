@@ -24,8 +24,9 @@ int main(void) {
   char *a1[] = {"sh", "-c", "echo hello $X; exit 3", NULL};
   char *env[] = {"X=from-env", "PATH=/bin:/usr/bin", NULL};
   int r = posix_spawn(&p, "/bin/sh", NULL, NULL, a1, env);
-  printf("%d\n", r);
+  // The program prints its line before.
   printf("%d\n", finish(p));
+  printf("%d\n", r);
   r = posix_spawn(&p, "/nonexistent/file", NULL, NULL, a1, env);
   printf("%d\n", r == ENOENT);
   r = posix_spawnp(&p, "no-such-command-here", NULL, NULL, a1, environ);

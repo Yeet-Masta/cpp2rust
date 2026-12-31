@@ -78,3 +78,7 @@ fn f9(a0: Ptr<Ptr<Dirent>>, a1: Ptr<Ptr<Dirent>>) -> i32 {
 fn f10(a0: Ptr<CDir>, a1: Ptr<Dirent>, a2: Ptr<Ptr<Dirent>>) -> i32 {
     libcc2rs::c_readdir_r(a0, a1, a2)
 }
+
+fn f11(a0: Ptr<CDir>) -> i32 {
+    libcc2rs::c_dirfd(a0)
+}

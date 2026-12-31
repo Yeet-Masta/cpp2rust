@@ -9,38 +9,6 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_delete_A_ {}
@@ -50,7 +18,7 @@ impl std_default_delete_A_ {
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!((4usize > 0_usize), "sizeof(T) > 0");;
         {
-            let __p = p;
+            let __p = (p).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -333,7 +301,7 @@ fn main_0() -> i32 {
     let mut a: Ptr<A> =
         Ptr::alloc_array((0..2_usize).map(|_| <A>::default()).collect::<Box<[A]>>());
     {
-        let __p = a;
+        let __p = (a).clone();
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -344,8 +312,6 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!(

@@ -171,8 +171,10 @@ pub unsafe fn test_strlen_5() {
     assert!(((libc::strlen(((c"hello world".as_ptr().cast_mut()).cast_const()))) == (11_usize)));
     let buf: [libc::c_char; 8] = std::mem::transmute(*b"one\0two\0");
     let mut first: *const libc::c_char = buf.as_ptr();
-    let mut second: *const libc::c_char =
-        (&buf[((libc::strlen((first))).wrapping_add(1_usize))] as *const libc::c_char);
+    let mut second: *const libc::c_char = (buf
+        .as_ptr()
+        .offset(((libc::strlen((first))).wrapping_add(1_usize)) as isize)
+        as *const libc::c_char);
     assert!(((libc::strcmp((second), ((c"two".as_ptr().cast_mut()).cast_const()))) == (0)));
     let mut big : [ libc::c_char ; 64] = std::mem::transmute(*b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") ;
     assert!(((libc::strlen(((big.as_mut_ptr()).cast_const()))) == (2_usize)));

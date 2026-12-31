@@ -59,7 +59,10 @@ unsafe fn main_0() -> i32 {
     ];
     let mut table_size: usize = 4_usize;
     {
-        let mut __tmp_0 = { ((&mut table[(table_size)] as *mut Entry_) as *mut ::libc::c_void) };
+        let mut __tmp_0 = {
+            ((table.as_mut_ptr().offset((table_size) as isize) as *mut Entry_)
+                as *mut ::libc::c_void)
+        };
         let mut __tmp_1 = { ((&mut table[(0) as usize] as *mut Entry_) as *const ::libc::c_void) };
         let mut __tmp_2 = {
             ((table_size as u64).wrapping_mul((::std::mem::size_of::<Entry_>() as u64)) as usize)

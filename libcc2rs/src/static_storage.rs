@@ -4,7 +4,7 @@
 use std::any::Any;
 use std::cell::{RefCell, UnsafeCell};
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
 
 use crate::{notify_threads, run_thread_destructors, thread_id, wait_until};
 
@@ -173,7 +173,15 @@ pub fn cpp2rust_quick_exit(code: i32) -> ! {
     unsafe { libc::_exit(code) }
 }
 
+static EXIT_STATUS: AtomicI32 = AtomicI32::new(0);
+
+/// What the program exits with.
+pub fn exit_status() -> i32 {
+    EXIT_STATUS.load(Ordering::Relaxed)
+}
+
 pub fn cpp2rust_exit(code: i32) -> ! {
+    EXIT_STATUS.store(code, Ordering::Relaxed);
     run_thread_destructors();
     run_static_destructors();
     std::process::exit(code)

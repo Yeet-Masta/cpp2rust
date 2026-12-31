@@ -579,24 +579,6 @@ pub struct std_cpp2rust_optional_unusable {
 }
 impl std_cpp2rust_optional_unusable {}
 impl std_optional_P_ {}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub static mut variant_npos_4: libcc2rs::LazyStatic<usize> =
     libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
 impl std_variant_int__P_ {

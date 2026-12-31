@@ -2,14 +2,16 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use std::collections::BTreeMap;
+use std::ffi::CString;
 use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
 
 use crate::{
     AnyPtr, ByteRepr, CopyConstructible, DefaultConstructible, FnPtr, MoveConstructible, Ptr,
-    Record, Swappable, Timespec, TriviallyCopyable, TriviallyDefaultConstructible,
-    ZeroInitialization, cpp2rust_errno, cpp2rust_exit, exit_thread, notify_threads, run_thread,
-    run_thread_destructors, spawn_thread, thread_id, wait_until,
+    Record, Swappable, Timespec, TriviallyCopyable, TriviallyDefaultConstructible, VaArg, VaArgGet,
+    ZeroInitialization, cancel, cpp2rust_errno, cpp2rust_errno_unsafe, cpp2rust_exit,
+    end_if_cancelled, exit_thread, notify_threads, run_thread, run_thread_destructors,
+    spawn_thread, thread_id, wait_until, with_foreign_errno, without_foreign_turn,
 };
 
 // The thread that has the mutex, or 0, and how many times.
@@ -211,6 +213,9 @@ pub struct PthreadBarrierAttr {
 pub struct Semaphore {
     #[offset(0)]
     pub(crate) value: u32,
+    // The address of the one of C that sem_open returned, or 0.
+    #[offset(8)]
+    native: usize,
 }
 
 impl ByteRepr for ::libc::pthread_mutex_t {}
@@ -336,6 +341,8 @@ pub fn c_pthread_create(
 
 const PTHREAD_CREATE_DETACHED: i32 = 1;
 
+const PTHREAD_CANCEL_DISABLE: i32 = if cfg!(target_os = "linux") { 1 } else { 0 };
+
 const MAIN_THREAD: u64 = 1;
 
 pub fn c_pthread_join(id: u64, result: Ptr<AnyPtr>) -> i32 {
@@ -345,9 +352,16 @@ pub fn c_pthread_join(id: u64, result: Ptr<AnyPtr>) -> i32 {
     if THREADS.with_borrow(|threads| threads.threads.get(&id).is_none_or(|t| t.detached)) {
         return libc::ESRCH;
     }
+    end_if_cancelled();
+    let mut has_ended = false;
     wait_until(None, || {
-        THREADS.with_borrow(|threads| threads.threads.get(&id).is_none_or(|t| t.result.is_some()))
+        has_ended = THREADS
+            .with_borrow(|threads| threads.threads.get(&id).is_none_or(|t| t.result.is_some()));
+        has_ended || is_cancelled()
     });
+    if !has_ended {
+        end_if_cancelled();
+    }
     let thread = THREADS.with_borrow_mut(|threads| threads.threads.remove(&id));
     if !result.is_null() {
         result.write(thread.and_then(|thread| thread.result).unwrap_or_default());
@@ -380,7 +394,37 @@ pub fn c_pthread_exit(result: AnyPtr) {
         cpp2rust_exit(0)
     }
     THREADS.with_borrow_mut(|threads| threads.exits.insert(id, result));
+    cancel::disable(id, true);
     exit_thread()
+}
+
+fn is_cancelled() -> bool {
+    cancel::is_pending(thread_id())
+}
+
+fn is_thread(id: u64) -> bool {
+    id == thread_id()
+        || id == MAIN_THREAD
+        || THREADS.with_borrow(|threads| threads.threads.contains_key(&id))
+}
+
+pub fn c_pthread_cancel(id: u64) -> i32 {
+    if !is_thread(id) {
+        return libc::ESRCH;
+    }
+    cancel::request(id);
+    notify_threads();
+    0
+}
+
+pub fn c_pthread_kill(id: u64, signal: i32) -> i32 {
+    if !is_thread(id) {
+        return libc::ESRCH;
+    }
+    if id == thread_id() {
+        return unsafe { libc::pthread_kill(libc::pthread_self(), signal) };
+    }
+    cancel::send_signal(id, signal)
 }
 
 fn deadline(time: &Ptr<Timespec>, clock: i32) -> Option<Instant> {
@@ -504,6 +548,7 @@ pub fn c_pthread_condattr_setclock(attr: Ptr<PthreadCondAttr>, clock: i32) -> i3
 }
 
 fn wait_cond(cond: Ptr<PthreadCond>, mutex: Ptr<PthreadMutex>, deadline: Option<Instant>) -> i32 {
+    end_if_cancelled();
     let number = cond.with_mut(|cond| {
         cond.next += 1;
         cond.next - 1
@@ -511,14 +556,21 @@ fn wait_cond(cond: Ptr<PthreadCond>, mutex: Ptr<PthreadMutex>, deadline: Option<
     // Wait without a recursive lock.
     let count = mutex.with_mut(|mutex| std::mem::replace(&mut mutex.count, 1));
     c_pthread_mutex_unlock(mutex.clone());
-    let result = wait_for(deadline, || cond.with(|cond| cond.released > number));
-    if result != 0 {
+    let mut is_released = false;
+    let result = wait_for(deadline, || {
+        is_released = cond.with(|cond| cond.released > number);
+        is_released || is_cancelled()
+    });
+    if !is_released {
         // There is one waiting thread less, so the numbers of the others don't
         // follow one another. They may wake up for no reason.
         c_pthread_cond_broadcast(cond);
     }
     c_pthread_mutex_lock(mutex.clone());
     mutex.with_mut(|mutex| mutex.count = count);
+    if !is_released {
+        end_if_cancelled();
+    }
     result
 }
 
@@ -703,10 +755,15 @@ pub fn c_pthread_getname_np(id: u64, name: Ptr<i8>, size: usize) -> i32 {
     0
 }
 
-/// Threads can't be cancelled, but the program may set whether they can.
+/// Whether the thread can be cancelled, and the type, which has no effect: a
+/// thread ends only in functions that may block.
 pub fn c_pthread_setcancel(value: i32, old: Ptr<i32>, is_type: bool) -> i32 {
     if !(0..2).contains(&value) {
         return libc::EINVAL;
+    }
+    if !is_type {
+        cancel::register(thread_id(), unsafe { libc::pthread_self() });
+        cancel::disable(thread_id(), value == PTHREAD_CANCEL_DISABLE);
     }
     let key = (thread_id(), is_type);
     let previous = THREADS.with_borrow_mut(|threads| threads.cancellation.insert(key, value));
@@ -800,8 +857,62 @@ pub fn c_pthread_attr_setdetachstate(attr: Ptr<PthreadAttr>, state: i32) -> i32 
 }
 
 pub fn c_sem_init(sem: Ptr<Semaphore>, value: u32) -> i32 {
-    sem.write(Semaphore { value });
+    sem.write(Semaphore { value, native: 0 });
     0
+}
+
+// The semaphores of sem_open, which processes share, and how often they are
+// open.
+crate::thread::runtime_static! {
+    static NAMED: std::cell::RefCell<BTreeMap<usize, (Ptr<Semaphore>, usize)>> =
+        std::cell::RefCell::default();
+}
+
+fn native_of(sem: &Ptr<Semaphore>) -> Option<*mut libc::sem_t> {
+    let native = sem.with(|sem| sem.native);
+    (native != 0).then(|| std::ptr::with_exposed_provenance_mut(native))
+}
+
+pub fn c_sem_open(name: Ptr<i8>, flags: i32, va: &[VaArg]) -> Ptr<Semaphore> {
+    let name = CString::new(name.to_c_u8_bytes()).expect("no zero is in a C string");
+    let native = without_foreign_turn(|| unsafe {
+        if flags & libc::O_CREAT == 0 {
+            libc::sem_open(name.as_ptr(), flags)
+        } else {
+            libc::sem_open(name.as_ptr(), flags, u32::get(&va[0]), u32::get(&va[1]))
+        }
+    });
+    if native == libc::SEM_FAILED {
+        return Ptr::null();
+    }
+    let native = native.expose_provenance();
+    NAMED.with_borrow_mut(|named| {
+        let new = || (Ptr::alloc(Semaphore { value: 0, native }), 0);
+        let (sem, count) = named.entry(native).or_insert_with(new);
+        *count += 1;
+        sem.clone()
+    })
+}
+
+pub fn c_sem_close(sem: Ptr<Semaphore>) -> i32 {
+    let Some(native) = native_of(&sem) else {
+        return set_errno(libc::EINVAL);
+    };
+    NAMED.with_borrow_mut(|named| {
+        if let Some((_, count)) = named.get_mut(&native.addr()) {
+            *count -= 1;
+            if *count == 0 {
+                named.remove(&native.addr());
+                sem.delete();
+            }
+        }
+    });
+    with_foreign_errno(|| unsafe { libc::sem_close(native) })
+}
+
+pub fn c_sem_unlink(name: Ptr<i8>) -> i32 {
+    let name = CString::new(name.to_c_u8_bytes()).expect("no zero is in a C string");
+    with_foreign_errno(|| unsafe { libc::sem_unlink(name.as_ptr()) })
 }
 
 fn take_semaphore(sem: &Ptr<Semaphore>) -> bool {
@@ -813,10 +924,25 @@ fn take_semaphore(sem: &Ptr<Semaphore>) -> bool {
 }
 
 pub fn c_sem_wait(sem: Ptr<Semaphore>) -> i32 {
-    set_errno(wait_for(None, || take_semaphore(&sem)))
+    if let Some(native) = native_of(&sem) {
+        return without_foreign_turn(|| unsafe { libc::sem_wait(native) });
+    }
+    end_if_cancelled();
+    let mut is_taken = false;
+    let result = wait_for(None, || {
+        is_taken = take_semaphore(&sem);
+        is_taken || is_cancelled()
+    });
+    if !is_taken {
+        end_if_cancelled();
+    }
+    set_errno(result)
 }
 
 pub fn c_sem_trywait(sem: Ptr<Semaphore>) -> i32 {
+    if let Some(native) = native_of(&sem) {
+        return with_foreign_errno(|| unsafe { libc::sem_trywait(native) });
+    }
     set_errno(if take_semaphore(&sem) {
         0
     } else {
@@ -825,18 +951,33 @@ pub fn c_sem_trywait(sem: Ptr<Semaphore>) -> i32 {
 }
 
 pub fn c_sem_timedwait(sem: Ptr<Semaphore>, time: Ptr<Timespec>) -> i32 {
+    #[cfg(target_os = "linux")]
+    if let Some(native) = native_of(&sem) {
+        let time = time.with(Timespec::to_libc);
+        return without_foreign_turn(|| unsafe { libc::sem_timedwait(native, &time) });
+    }
     set_errno(wait_for(deadline(&time, libc::CLOCK_REALTIME), || {
         take_semaphore(&sem)
     }))
 }
 
 pub fn c_sem_post(sem: Ptr<Semaphore>) -> i32 {
+    if let Some(native) = native_of(&sem) {
+        return with_foreign_errno(|| unsafe { libc::sem_post(native) });
+    }
     sem.with_mut(|sem| sem.value += 1);
     notify_threads();
     0
 }
 
 pub fn c_sem_getvalue(sem: Ptr<Semaphore>, value: Ptr<i32>) -> i32 {
+    #[cfg(target_os = "linux")]
+    if let Some(native) = native_of(&sem) {
+        let mut number = 0;
+        let result = with_foreign_errno(|| unsafe { libc::sem_getvalue(native, &mut number) });
+        value.write(number);
+        return result;
+    }
     value.write(sem.with(|sem| sem.value as i32));
     0
 }
@@ -900,9 +1041,12 @@ extern "C-unwind" fn start_unsafe(started: *mut ::libc::c_void) -> *mut ::libc::
     // SAFETY: it was made by c_pthread_create_unsafe.
     let started = unsafe { Box::from_raw(started.cast::<StartedUnsafe>()) };
     IS_STARTED.set(true);
+    let id = unsafe { libc::pthread_self() };
+    cancel::register(id as u64, id);
     let result = run_thread(|| unsafe { (started.start)(started.arg) })
         .unwrap_or_else(|| EXIT_UNSAFE.replace(std::ptr::null_mut()));
     run_thread_destructors();
+    cancel::unregister(id as u64);
     let mut running = RUNNING.lock().unwrap();
     *running -= 1;
     ENDED.notify_all();
@@ -954,7 +1098,70 @@ pub fn c_pthread_exit_unsafe(result: *mut ::libc::c_void) {
         cpp2rust_exit(0)
     }
     EXIT_UNSAFE.set(result);
+    cancel::disable(id_unsafe(), true);
     exit_thread()
+}
+
+fn id_unsafe() -> u64 {
+    unsafe { libc::pthread_self() as u64 }
+}
+
+pub fn c_pthread_testcancel_unsafe() {
+    if cancel::take(id_unsafe()) {
+        c_pthread_exit_unsafe(std::ptr::without_provenance_mut(usize::MAX));
+    }
+}
+
+/// # Safety
+/// The thread exists.
+pub unsafe fn c_pthread_cancel_unsafe(id: libc::pthread_t) -> i32 {
+    // It may not run yet.
+    cancel::register(id, id);
+    cancel::request(id);
+    0
+}
+
+/// # Safety
+/// The pointer is null or valid.
+pub unsafe fn c_pthread_setcancelstate_unsafe(state: i32, old: *mut i32) -> i32 {
+    if !(0..2).contains(&state) {
+        return libc::EINVAL;
+    }
+    let id = id_unsafe();
+    cancel::register(id, id as libc::pthread_t);
+    let was_disabled = cancel::disable(id, state == PTHREAD_CANCEL_DISABLE);
+    if !old.is_null() {
+        unsafe { *old = (was_disabled == (PTHREAD_CANCEL_DISABLE == 1)) as i32 };
+    }
+    0
+}
+
+/// Calls a function of C at which the thread may be cancelled. A signal
+/// interrupts it then.
+pub fn cancellable<R>(call: impl FnOnce() -> R) -> R {
+    c_pthread_testcancel_unsafe();
+    let old = std::io::Error::last_os_error().raw_os_error().unwrap_or(0);
+    let errno = unsafe { cpp2rust_errno_unsafe() };
+    unsafe { *errno = 0 };
+    let result = call();
+    match unsafe { *errno } {
+        0 => unsafe { *errno = old },
+        libc::EINTR => c_pthread_testcancel_unsafe(),
+        _ => {}
+    }
+    result
+}
+
+/// The same for one that waits for the condition variable, which can't be
+/// interrupted.
+pub fn cancellable_wait<R>(cond: *mut libc::pthread_cond_t, wait: impl FnOnce() -> R) -> R {
+    c_pthread_testcancel_unsafe();
+    let id = id_unsafe();
+    cancel::set_condition(id, cond.addr());
+    let result = wait();
+    cancel::set_condition(id, 0);
+    c_pthread_testcancel_unsafe();
+    result
 }
 
 // The functions that the libc crate doesn't have.

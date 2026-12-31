@@ -20,11 +20,17 @@ public:
 
   std::string GetUnboxedDefaultAsString(clang::QualType qual_type) override;
 
+  bool VisitComplexType(clang::ComplexType *type) override;
+
+  bool VisitVectorType(clang::VectorType *type) override;
+
   bool VisitRecordType(clang::RecordType *type) override;
 
   bool VisitConstantArrayType(clang::ConstantArrayType *type) override;
 
   bool VisitIncompleteArrayType(clang::IncompleteArrayType *type) override;
+
+  bool VisitVariableArrayType(clang::VariableArrayType *type) override;
 
   bool VisitReferenceType(clang::ReferenceType *type) override;
 
@@ -200,6 +206,8 @@ public:
   }
 
   bool VisitStringLiteral(clang::StringLiteral *expr) override;
+
+  void ConvertArrayToElements(clang::Expr *pointer);
 
   bool VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) override;
 

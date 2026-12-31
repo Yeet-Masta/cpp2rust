@@ -5297,24 +5297,6 @@ return ;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Temporary_ {
     __empty: u8,
 }
@@ -6867,7 +6849,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     {
                                         let mut __v: (std___cpp2rust_tree_iterator_std_pair_const_int__Held___false_, bool)  = ZeroInitialization::zero_init();
-                                        std_map_int__Held__std_less_int___std_allocator_std_pair_const_int__Held___::try_emplace_8_int_ref ( LvalueRef::bind(&raw mut references ) , &raw mut __v , LvalueRef ::bind ( & key ) , LvalueRef ::bind ( if ( choose != 0 ) { ( & mut ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_104, make_unique_89 ( &raw mut __tmp_104 , ) ) ) ) ) , ) ) . n as *mut i32 ) } else { ( & mut ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_105, make_unique_89 ( &raw mut __tmp_105 , ) ) ) ) ) , ) ) . data [ ( index .postfix_inc() ) as usize ] as *mut i32 ) } ) , ) ;
+                                        std_map_int__Held__std_less_int___std_allocator_std_pair_const_int__Held___::try_emplace_8_int_ref ( LvalueRef::bind(&raw mut references ) , &raw mut __v , LvalueRef ::bind ( & key ) , LvalueRef ::bind ( if ( choose != 0 ) { ( & mut ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_104, make_unique_89 ( &raw mut __tmp_104 , ) ) ) ) ) , ) ) . n as *mut i32 ) } else { ( ( * std_unique_ptr_Temporary__std_default_delete_Temporary__ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_105, make_unique_89 ( &raw mut __tmp_105 , ) ) ) ) ) , ) ) . data .as_mut_ptr() . offset ( ( index .postfix_inc() ) as isize ) as *mut i32 ) } ) , ) ;
                                     };
                                     value = ( * ( * ((std_map_int__Held__std_less_int___std_allocator_std_pair_const_int__Held___ :: operator_index_3 ( LvalueRef::bind(&raw mut references ) , LvalueRef ::bind ( & key ) , ) ).as_ptr() as *mut Held ) ) . ptr )
                                 }

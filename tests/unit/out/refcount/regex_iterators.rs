@@ -285,38 +285,6 @@ impl Destructible for std_exception {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -522,7 +490,7 @@ pub fn __cpp2rust_delete_6(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -3016,7 +2984,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             }
             Err(__caught) => {
                 {
-                    let __p = p;
+                    let __p = (p).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -3198,7 +3166,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             }
             Err(__caught) => {
                 {
-                    let __p = p;
+                    let __p = (p).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -22626,8 +22594,6 @@ pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Vec<i8>> , (LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >>,), OrphanRuleMarker> for Vec<i8> { fn emplace_construct ( a: LvalueRef<CxxAllocator<Vec<i8>> >, p: Ptr< Vec<i8> > , __args: (LvalueRef<Const<std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); & ( { let __p = ((p ).to_any() ).reinterpret_cast::<Vec<i8> >(); ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::to_Veci8 ( LvalueRef::bind((args ).clone()) , __p.clone() , ) } ) ;
 __p } ) ;
 } }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_list_char__std_allocator_char__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_list_char__std_allocator_char__::copy_assign is never defined")

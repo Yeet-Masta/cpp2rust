@@ -77,10 +77,7 @@ pub(crate) fn with_timespec<R>(
     if time.is_null() {
         return f(std::ptr::null());
     }
-    f(&time.with(|time| ::libc::timespec {
-        tv_sec: time.tv_sec as _,
-        tv_nsec: time.tv_nsec as _,
-    }))
+    f(&time.with(Timespec::to_libc))
 }
 
 #[cfg(target_os = "linux")]

@@ -33,12 +33,6 @@ pub unsafe fn ppoll_0(
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union sigval {
     pub sival_int: i32,
     pub sival_ptr: *mut ::libc::c_void,
@@ -411,34 +405,9 @@ pub unsafe fn signalfd_15(mut fd: i32, mut set: *const __sigset_t_struct, mut fl
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct msghdr {
-    pub msg_name: *mut ::libc::c_void,
-    pub msg_namelen: libc::socklen_t,
-    pub msg_iov: *mut ::libc::iovec,
-    pub msg_iovlen: usize,
-    pub msg_control: *mut ::libc::c_void,
-    pub msg_controllen: usize,
-    pub msg_flags: i32,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct cmsghdr {
-    pub cmsg_len: usize,
-    pub cmsg_level: i32,
-    pub cmsg_type: i32,
-    pub __cmsg_data: [u8; 0],
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct linger {
     pub l_onoff: i32,
     pub l_linger: i32,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct mmsghdr {
-    pub msg_hdr: msghdr,
-    pub msg_len: u32,
 }
 pub unsafe fn waitid_16(
     mut type_: u32,

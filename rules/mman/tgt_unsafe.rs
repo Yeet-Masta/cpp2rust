@@ -17,3 +17,8 @@ unsafe extern "C" {
     fn f6(a0: *const ::libc::c_void, a1: usize) -> i32;
     fn f7(a0: *const ::libc::c_void, a1: usize) -> i32;
 }
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    fn f8(a0: *mut ::libc::c_void, a1: usize, a2: usize, a3: i32, ...) -> *mut ::libc::c_void;
+}

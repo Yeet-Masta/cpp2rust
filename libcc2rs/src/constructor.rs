@@ -850,19 +850,19 @@ pub(crate) use impl_default_by_zeroed;
 
 macro_rules! impl_trivially_default_constructible {
     ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> Constructor<()> for $ty
+        impl<$($param $(: $bound)?),*> $crate::Constructor<()> for $ty
         where
-            $ty: Default + ByteRepr,
+            $ty: Default + $crate::ByteRepr,
         {
-    fn construct(this: Ptr<Self>, _: ()) {
+    fn construct(this: $crate::Ptr<Self>, _: ()) {
                 this.write(Self::default());
             }
 }
 
 
-        impl<$($param $(: $bound)?),*> TriviallyDefaultConstructible for $ty where $ty: Default + ByteRepr {}
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyDefaultConstructible for $ty where $ty: Default + $crate::ByteRepr {}
 
-        impl<$($param $(: $bound)?),*> ConstructorUnsafe<()> for $ty
+        impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<()> for $ty
         where
             $ty: Default,
         {
@@ -872,9 +872,10 @@ macro_rules! impl_trivially_default_constructible {
 }
 
 
-        impl<$($param $(: $bound)?),*> TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
     )*};
 }
+pub(crate) use impl_trivially_default_constructible;
 
 impl_trivially_default_constructible!(
     <> (),
@@ -893,6 +894,8 @@ impl_trivially_default_constructible!(
     <> usize,
     <> f32,
     <> f64,
+    <> crate::Complex<f32>,
+    <> crate::Complex<f64>,
     <> AnyPtr,
     <T: ByteRepr> Ptr<T>,
 );
@@ -1043,7 +1046,16 @@ impl_move_construct_by_clone!(unsafe: <T: ByteRepr> Ptr<T>);
 impl_copy_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
 impl_move_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
 
-impl_trivial_copy_move!((), i128, u128, AnyPtr, DataMemberPointer, crate::VaArg,);
+impl_trivial_copy_move!(
+    (),
+    i128,
+    u128,
+    AnyPtr,
+    DataMemberPointer,
+    crate::VaArg,
+    crate::Complex<f32>,
+    crate::Complex<f64>,
+);
 
 impl_trivial_copy_move!(<F: FunctionValue> MemberFunctionPointer<F>);
 

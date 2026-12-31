@@ -724,6 +724,190 @@ impl
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_runtime_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_runtime_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_exception>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_runtime_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl Upcast<std_exception> for std_runtime_error {
+    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
+        (__p).map_non_null(|__p| field_ptr!(__p, __base))
+    }
+}
+impl Downcast<std_runtime_error> for std_exception {
+    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
+        (__p).map_non_null(|__p| {
+            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+        })
+    }
+}
+impl Polymorphic for std_runtime_error {
+    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
+        if __p.is_null() {
+            return Ptr::null();
+        }
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
+            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
+    }
+}
+impl std_runtime_error {
+    fn delete_virtual(__p: Ptr<std_runtime_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return (field_ref!(this, __what).decay());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
@@ -1220,222 +1404,6 @@ impl std_suspend_always {
     }
     pub fn await_resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
-pub struct std_runtime_error {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-    #[offset(8)]
-    #[byte_size(32)]
-    __what: Vec<i8>,
-}
-impl std_runtime_error {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        __destroy: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| {
-            std_runtime_error::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
-impl std_runtime_error {
-    fn delete_virtual(__p: Ptr<std_runtime_error>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_runtime_error {
-    fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
-        let __p = this.as_pointer();
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
-        __f(__p);
-    }
-}
-impl std_runtime_error {
-    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
-        let what = what.const_cast();
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write((*what.upgrade().deref()).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write({
-            let mut __bytes = (what).to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
-    }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
-            }
-        });
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        field!(this, __what)
-            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let this = this.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
-            }
-        });
     }
 }
 libcc2rs::shared_static!(
@@ -3569,7 +3537,7 @@ impl std_generator_const_int_ref__promise_type {
                         let __promise = __promise.clone();
                         move || {
                             {
-                                let __p = __promise;
+                                let __p = (__promise).clone();
                                 if !__p.is_null() {
                                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                                         __p.clone(),
@@ -4694,7 +4662,7 @@ pub fn iota_51(__return: Ptr<std_generator_int__void__void_>, mut n: i32) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -4836,7 +4804,7 @@ pub fn strs_52(
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -4970,7 +4938,7 @@ pub fn refs_53(
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5107,7 +5075,7 @@ pub fn muts_54(__return: Ptr<std_generator_int_ref__void__void_>, v: LvalueRef<C
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5269,7 +5237,7 @@ pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree_>)
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5409,7 +5377,7 @@ pub fn crefs_56(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5547,7 +5515,7 @@ pub fn mixed_57(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5687,7 +5655,7 @@ pub fn thrower_58(__return: Ptr<std_generator_int__void__void_>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5825,7 +5793,7 @@ pub fn outer_59(__return: Ptr<std_generator_int__void__void_>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5988,7 +5956,7 @@ pub fn forever_60(__return: Ptr<std_generator_int__void__void_>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -6637,8 +6605,6 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 #[derive(
     Clone,
     Copy,

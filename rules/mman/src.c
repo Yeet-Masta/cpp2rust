@@ -21,3 +21,13 @@ int f5(void *a0, size_t a1, int a2) { return madvise(a0, a1, a2); }
 int f6(const void *a0, size_t a1) { return mlock(a0, a1); }
 
 int f7(const void *a0, size_t a1) { return munlock(a0, a1); }
+
+#ifdef __linux__
+void *(*f8)(void *, size_t, size_t, int, ...) = mremap;
+
+int f9(void *a0, size_t a1, unsigned char *a2) { return mincore(a0, a1, a2); }
+
+int f10(const void *a0, size_t a1, unsigned a2) { return mlock2(a0, a1, a2); }
+#endif
+
+int f11(void *a0, size_t a1, int a2) { return posix_madvise(a0, a1, a2); }

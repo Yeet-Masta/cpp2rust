@@ -92,3 +92,11 @@ are in several files.
 `CollectThreads`, in `cpp2rust/converter/threads.cpp`, decides which of these a
 program needs. With `--dir`, the files are translated one after another, and
 only the uses in those translated so far are known.
+
+## Functions that run before and after main
+
+`__cpp2rust_init_globals` calls the functions with the attribute `constructor`:
+first those with a priority, in its order, and then, for each file, the other
+ones before its variables are initialized. It registers those with the attribute
+`destructor` before anything else, so that they run after the handlers of
+`atexit` and the destructors of the global variables.

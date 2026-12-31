@@ -97,6 +97,14 @@ public:
     return true;
   }
 
+  // The clean-up function of a variable is called without an expression.
+  bool VisitVarDecl(clang::VarDecl *var) {
+    if (auto *attr = var->getAttr<clang::CleanupAttr>()) {
+      AddDecl(attr->getFunctionDecl());
+    }
+    return true;
+  }
+
   bool VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
     if (decl->hasDefinition()) {
       for (const auto &base : decl->getDefinition()->bases()) {

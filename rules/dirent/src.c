@@ -36,3 +36,5 @@ int f9(const struct dirent **a0, const struct dirent **a1) {
 int f10(DIR *a0, struct dirent *a1, struct dirent **a2) {
   return readdir_r(a0, a1, a2);
 }
+
+int f11(DIR *a0) { return dirfd(a0); }

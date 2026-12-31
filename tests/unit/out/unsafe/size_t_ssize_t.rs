@@ -29,60 +29,8 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsi
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { type DifferenceType = isize ; type ValueType = (u64, u64) ; type Pointer = *const (u64, u64) ; type Reference = LvalueRef<Const<(u64, u64) >>; type IteratorCategory = BidirectionalIteratorTag ; }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct msghdr {
-    pub msg_name: *mut ::libc::c_void,
-    pub msg_namelen: libc::socklen_t,
-    pub msg_iov: *mut ::libc::iovec,
-    pub msg_iovlen: usize,
-    pub msg_control: *mut ::libc::c_void,
-    pub msg_controllen: usize,
-    pub msg_flags: i32,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct cmsghdr {
-    pub cmsg_len: usize,
-    pub cmsg_level: i32,
-    pub cmsg_type: i32,
-    pub __cmsg_data: [u8; 0],
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct mmsghdr {
-    pub msg_hdr: msghdr,
-    pub msg_len: u32,
-}
 pub unsafe fn end_0(arr_: *const [u64; 4]) -> *const u64 {
     return (*arr_).as_ptr().offset((4_u64) as isize);
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
 }
 #[repr(C)]
 #[derive(TypeTraits)]

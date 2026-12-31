@@ -13,18 +13,6 @@ pub struct __mbstate_t_struct {
     pub __count: i32,
     pub __value: u32,
 }
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn mbrtowc_0(
     mut to: *mut i32,
     mut from: *const libc::c_char,

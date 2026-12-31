@@ -59,7 +59,8 @@ unsafe fn main_0() -> i32 {
         (__tmp_1)
     };
     {
-        let mut __tmp_3 = { ((&mut bytes[(n) as usize] as *mut u8) as *mut ::libc::c_void) };
+        let mut __tmp_3 =
+            { ((bytes.as_mut_ptr().offset((n) as isize) as *mut u8) as *mut ::libc::c_void) };
         let mut __tmp_4 = { (fill as i32) };
         let byte_0 = (__tmp_3) as *mut u8;
         for offset in 0..(((4) - (n)) as usize) {

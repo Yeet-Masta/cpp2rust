@@ -48,7 +48,7 @@ fn main_0() -> i32 {
         },
     ]));
     {
-        let __p = a;
+        let __p = (a).clone();
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));

@@ -145,7 +145,57 @@ impl PartialOrd for AnyPtr {
     }
 }
 
-// An extension of GNU C: the size of void is 1.
+// The arithmetic is an extension of GNU C: the size of void is 1.
+impl AnyPtr {
+    pub fn offset(&self, offset: impl TryInto<isize>) -> Self {
+        self.ptr.as_bytes().offset(offset).to_any()
+    }
+}
+
+impl crate::PrefixInc for AnyPtr {
+    fn prefix_inc(&mut self) -> &mut Self {
+        *self = self.offset(1);
+        self
+    }
+}
+
+impl crate::PostfixInc for AnyPtr {
+    fn postfix_inc(&mut self) -> Self {
+        let next = self.offset(1);
+        std::mem::replace(self, next)
+    }
+}
+
+impl crate::PrefixDec for AnyPtr {
+    fn prefix_dec(&mut self) -> &mut Self {
+        *self = self.offset(-1);
+        self
+    }
+}
+
+impl crate::PostfixDec for AnyPtr {
+    fn postfix_dec(&mut self) -> Self {
+        let previous = self.offset(-1);
+        std::mem::replace(self, previous)
+    }
+}
+
+macro_rules! impl_void_arithmetic {
+    ($($rhs:ty),+) => { $(
+        impl std::ops::AddAssign<$rhs> for AnyPtr {
+            fn add_assign(&mut self, other: $rhs) {
+                *self = self.offset(other as isize);
+            }
+        }
+        impl std::ops::SubAssign<$rhs> for AnyPtr {
+            fn sub_assign(&mut self, other: $rhs) {
+                *self = self.offset((other as isize).wrapping_neg());
+            }
+        }
+    )+ }
+}
+impl_void_arithmetic!(i32, u32, i64, u64, isize, usize);
+
 impl std::ops::Sub for AnyPtr {
     type Output = isize;
 

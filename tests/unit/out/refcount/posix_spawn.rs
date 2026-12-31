@@ -853,8 +853,8 @@ fn main_0() -> i32 {
             env.decay(),
         )
     });
-    printf!(b"%d\n", r);
     printf!(b"%d\n", ({ finish_28({ (*p.borrow()) },) }));
+    printf!(b"%d\n", r);
     r = ({
         posix_spawn_26(
             (p.as_pointer()),

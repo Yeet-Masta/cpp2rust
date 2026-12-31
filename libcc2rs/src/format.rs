@@ -169,7 +169,7 @@ pub(crate) fn format_float(out: &mut Vec<u8>, spec: &Spec, conversion: u8, value
     pad(out, spec, zero, prefix.as_bytes(), body.as_bytes());
 }
 
-// Writes the integer with one of the conversions diuoxX.
+// Writes the integer with one of the conversions diuoxXbB.
 pub(crate) fn format_integer(
     out: &mut Vec<u8>,
     spec: &Spec,
@@ -185,6 +185,9 @@ pub(crate) fn format_integer(
         b'x' => ("", format!("{magnitude:x}")),
         b'X' if spec.alt && magnitude != 0 => ("0X", format!("{magnitude:X}")),
         b'X' => ("", format!("{magnitude:X}")),
+        b'b' if spec.alt && magnitude != 0 => ("0b", format!("{magnitude:b}")),
+        b'B' if spec.alt && magnitude != 0 => ("0B", format!("{magnitude:b}")),
+        b'b' | b'B' => ("", format!("{magnitude:b}")),
         _ => unreachable!(),
     };
     if let Some(precision) = spec.precision {
@@ -365,7 +368,7 @@ pub fn format_va(fmt: &[u8], mut va: impl crate::VaArgs) -> Vec<u8> {
                     format_integer(&mut out, &spec, b'x', false, address);
                 }
             }
-            b'd' | b'i' | b'u' | b'o' | b'x' | b'X' => {
+            b'd' | b'i' | b'u' | b'o' | b'x' | b'X' | b'b' | b'B' => {
                 let signed = matches!(conversion, b'd' | b'i');
                 let (negative, magnitude) = integer_arg(&next(), length, signed);
                 format_integer(&mut out, &spec, conversion, negative, magnitude);

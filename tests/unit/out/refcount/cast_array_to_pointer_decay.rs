@@ -56,8 +56,8 @@ fn main_0() -> i32 {
             && ((whole.read())[(0) as usize] == 1))
     );
     assert!(
-        (({ row.decay() } == { m.decay().offset(1).decay() })
-            && ((field.decay().read()) == 7)
+        (({ row.elements() } == { m.decay().offset(1).decay() })
+            && ((field.elements().read()) == 7)
             && ((elem!((array_field_ptr!(r.as_pointer(), a)), 2).read()) == 9))
     );
     let mut v: AnyPtr = (array_field_ptr!(r.as_pointer(), a)).to_any();

@@ -223,75 +223,6 @@ impl std_bad_alloc {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct __pthread_internal_list {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __prev: Ptr<__pthread_internal_list>,
-    #[offset(8)]
-    #[byte_size(8)]
-    pub __next: Ptr<__pthread_internal_list>,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(40)]
-pub struct __pthread_mutex_s {
-    #[offset(0)]
-    pub __lock: i32,
-    #[offset(4)]
-    pub __count: u32,
-    #[offset(8)]
-    pub __owner: i32,
-    #[offset(12)]
-    pub __nusers: u32,
-    #[offset(16)]
-    pub __kind: i32,
-    #[offset(20)]
-    pub __spins: i16,
-    #[offset(22)]
-    pub __elision: i16,
-    #[offset(24)]
-    #[byte_size(16)]
-    pub __list: __pthread_internal_list,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -374,7 +305,7 @@ impl std_default_delete_Pool_Noisy__Slotarrarr_ {
         let this = this.const_cast();
         const _: () = assert!((40usize > 0_usize), "sizeof(T) > 0");;
         {
-            let __p = p;
+            let __p = (p).clone();
             if !__p.is_null() {
                 for __i in (0..__p.len()).rev() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -1942,7 +1873,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let __p = n;
+                    let __p = (n).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -2158,8 +2089,6 @@ impl Constructor<(RvalueRef<Self>,)>
         std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__::constructor_6(__return.clone(), RvalueRef::bind((args ).clone() )) ;
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl MoveAssignable for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Noisy__Pool_Noisy__Del_::move_assign is never defined")

@@ -36,12 +36,6 @@ pub struct sigevent {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct __sigset_t_struct {
     pub __val: [u64; 16],
 }

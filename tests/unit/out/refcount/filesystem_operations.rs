@@ -191,75 +191,6 @@ impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
     type Reference = LvalueRef<Const<u8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct __pthread_internal_list {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __prev: Ptr<__pthread_internal_list>,
-    #[offset(8)]
-    #[byte_size(8)]
-    pub __next: Ptr<__pthread_internal_list>,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(40)]
-pub struct __pthread_mutex_s {
-    #[offset(0)]
-    pub __lock: i32,
-    #[offset(4)]
-    pub __count: u32,
-    #[offset(8)]
-    pub __owner: i32,
-    #[offset(12)]
-    pub __nusers: u32,
-    #[offset(16)]
-    pub __kind: i32,
-    #[offset(20)]
-    pub __spins: i16,
-    #[offset(22)]
-    pub __elision: i16,
-    #[offset(24)]
-    #[byte_size(16)]
-    pub __list: __pthread_internal_list,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -4960,7 +4891,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             }
             Err(__caught) => {
                 {
-                    let __p = p;
+                    let __p = (p).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -5166,7 +5097,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
             }
             Err(__caught) => {
                 {
-                    let __p = p;
+                    let __p = (p).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -19196,8 +19127,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_std_filesystem___cpp2rus
         );
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable
     for std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
 {

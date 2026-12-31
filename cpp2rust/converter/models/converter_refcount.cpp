@@ -280,6 +280,15 @@ bool ConverterRefCount::VisitIncompleteArrayType(
   return false;
 }
 
+bool ConverterRefCount::VisitVariableArrayType(clang::VariableArrayType *type) {
+  auto element_type = type->getElementType();
+  PushConversionKind push(*this, element_type->isArrayType()
+                                     ? ConversionKind::Pointee
+                                     : ConversionKind::Unboxed);
+  StrCat(std::format("Box<[{}]>", ToString(element_type)));
+  return false;
+}
+
 bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
   auto pointee_type = type->getPointeeType();
   if (pointee_type->isFunctionType()) {
@@ -344,6 +353,16 @@ bool ConverterRefCount::VisitPointerType(clang::PointerType *type) {
   Convert(pointee_type);
   StrCat(token::kGt);
   return false;
+}
+
+bool ConverterRefCount::VisitComplexType(clang::ComplexType *type) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return Converter::VisitComplexType(type);
+}
+
+bool ConverterRefCount::VisitVectorType(clang::VectorType *type) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return Converter::VisitVectorType(type);
 }
 
 bool ConverterRefCount::VisitRecordType(clang::RecordType *type) {
@@ -605,6 +624,10 @@ std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
 bool ConverterRefCount::IsPointerSubscript(
     const clang::ArraySubscriptExpr *expr) const {
   auto *base = expr->getBase();
+  // The elements of a vector are accessed through it.
+  if (base->getType()->isVectorType()) {
+    return false;
+  }
   if (base->IgnoreParenImpCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
@@ -625,7 +648,8 @@ bool ConverterRefCount::VisitArraySubscriptExpr(
   if (IsPointerSubscript(expr)) {
     ConvertPointerSubscript(expr);
   } else {
-    if (!base->IgnoreParenImpCasts()->getType()->isArrayType()) {
+    auto base_type = base->IgnoreParenImpCasts()->getType();
+    if (!base_type->isArrayType() && !base_type->isVectorType()) {
       if (isLValue()) {
         CapturePendingDeref([&] {
           ConvertArraySubscript(base, expr->getIdx(), expr->getType());
@@ -1038,6 +1062,10 @@ void ConverterRefCount::EmitVarAssignment(clang::VarDecl *decl,
 
   PushConversionKind push(*this, VarConversionKind(decl));
   StrCat(token::kAssign);
+  if (!init) {
+    StrCat(GetArrayDefaultAsString(type), token::kSemiColon);
+    return;
+  }
   ScopedValue extending(extending_decl_, decl);
   ScopedValue constant(constant_evaluated_,
                        decl->hasInit() && HasConstantEvaluatedInit(ctx_, decl));
@@ -1568,6 +1596,33 @@ bool ConverterRefCount::VisitStringLiteral(clang::StringLiteral *expr) {
   return false;
 }
 
+// Whether a pointer to an array is cast to one to its elements.
+static bool IsPointerToArrayOf(clang::QualType from, clang::QualType to) {
+  if (!from->isPointerType() || !to->isPointerType()) {
+    return false;
+  }
+  auto *array = from->getPointeeType()->getAsArrayTypeUnsafe();
+  return array && !to->getPointeeType()->isArrayType() &&
+         array->getElementType().getCanonicalType().getUnqualifiedType() ==
+             to->getPointeeType().getCanonicalType().getUnqualifiedType();
+}
+
+// The pointer that a cast of a pointer to an array gives reaches the elements
+// of the arrays around it, too.
+void ConverterRefCount::ConvertArrayToElements(clang::Expr *pointer) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  auto *addr_of =
+      clang::dyn_cast<clang::UnaryOperator>(pointer->IgnoreParenImpCasts());
+  if (addr_of && addr_of->getOpcode() == clang::UO_AddrOf &&
+      !clang::isa<clang::ArraySubscriptExpr>(
+          addr_of->getSubExpr()->IgnoreParens())) {
+    StrCat(ConvertObject(pointer, ObjectShape::Element));
+  } else {
+    StrCat(ConvertPointer(pointer), ".elements()");
+  }
+  MarkFresh();
+}
+
 bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto *sub_expr = expr->getSubExpr();
 
@@ -1597,6 +1652,8 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
                expr->getType()->isPointerType()) {
       Convert(sub_expr);
       EmitFresh(ConvertReinterpretCast(expr->getType()));
+    } else if (IsPointerToArrayOf(sub_expr->getType(), expr->getType())) {
+      ConvertArrayToElements(sub_expr);
     } else {
       Convert(sub_expr);
     }
@@ -1880,6 +1937,10 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
               ctx_.getAsArrayType(sub_expr->getType()->getPointeeType())) {
         // A pointer to an array is a pointer to its first element.
         auto element_type = array_type->getElementType();
+        if (IsPointerToArrayOf(sub_expr->getType(), expr->getType())) {
+          ConvertArrayToElements(sub_expr);
+          return false;
+        }
         PushConversionKind push(*this, ConversionKind::Unboxed);
         StrCat(ConvertObject(sub_expr, ObjectShape::Element));
         if (!ctx_.hasSameUnqualifiedType(element_type,
@@ -2407,7 +2468,9 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       PushConversionKind push(*this, ConversionKind::FullRefCount);
       Convert(init);
       StrCat(')');
-    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
+    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr);
+               construct &&
+               IsUserDefinedDecl(construct->getConstructor()->getParent())) {
       PushBrace block(*this);
       auto record_name =
           GetRecordName(construct->getConstructor()->getParent());
@@ -2504,8 +2567,8 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   }
 
   PushBrace brace(*this);
-  StrCat(keyword::kLet, "__p", token::kAssign, ToString(expr->getArgument()),
-         token::kSemiColon);
+  StrCat(keyword::kLet, "__p", token::kAssign,
+         ConvertFreshRValue(expr->getArgument()), token::kSemiColon);
   StrCat("if !__p.is_null()");
   PushBrace not_null(*this);
   if (expr->isArrayForm()) {
@@ -2689,6 +2752,19 @@ bool ConverterRefCount::VisitVAArgExpr(clang::VAArgExpr *expr) {
 
 std::string
 ConverterRefCount::GetArrayDefaultAsString(clang::QualType qual_type) {
+  if (auto *array_type = ctx_.getAsVariableArrayType(qual_type)) {
+    if (hoisting_) {
+      return "Default::default()";
+    }
+    auto element_type = array_type->getElementType();
+    auto count = ConvertFreshRValue(array_type->getSizeExpr());
+    PushConversionKind push(*this, element_type->isArrayType()
+                                       ? ConversionKind::Pointee
+                                       : ConversionKind::Unboxed);
+    return std::format("(0..{}).map(|_| {}).collect::<Box<[{}]>>()", count,
+                       GetDefaultAsString(element_type),
+                       ToString(element_type));
+  }
   if (auto *array_type = ctx_.getAsIncompleteArrayType(qual_type)) {
     PushConversionKind push(*this, ConversionKind::Unboxed);
     return std::format("Box::<[{}]>::default()",
@@ -3364,7 +3440,9 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
           /*fresh=*/true);
       return;
     }
-    StrCat(std::format("[({}) as usize]", ConvertRValue(idx)));
+    StrCat(std::format("{}[({}) as usize]",
+                       base->getType()->isVectorType() ? ".lanes" : "",
+                       ConvertRValue(idx)));
     SetValueFreshness(type);
   }
 }

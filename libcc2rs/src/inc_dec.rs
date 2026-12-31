@@ -60,6 +60,10 @@ inc_dec_impl!(
     i8, u8, i16, u16, i32, u32, i64, u64, i128, u128, isize, usize
 );
 inc_dec_impl!(|x: Self| x + 1.0, |x: Self| x - 1.0; f32, f64);
+inc_dec_impl!(
+    |x: Self| x + 1.0, |x: Self| x - 1.0;
+    crate::Complex<f32>, crate::Complex<f64>
+);
 
 pub trait UnsafePrefixInc {
     /// # Safety

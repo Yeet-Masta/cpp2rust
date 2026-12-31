@@ -6,38 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -6536,43 +6504,6 @@ pub const std_errc_too_many_links: std_errc = 31;
 pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
 pub const std_errc_value_too_large: std_errc = 75;
 pub const std_errc_wrong_protocol_type: std_errc = 91;
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct __pthread_internal_list {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __prev: Ptr<__pthread_internal_list>,
-    #[offset(8)]
-    #[byte_size(8)]
-    pub __next: Ptr<__pthread_internal_list>,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(40)]
-pub struct __pthread_mutex_s {
-    #[offset(0)]
-    pub __lock: i32,
-    #[offset(4)]
-    pub __count: u32,
-    #[offset(8)]
-    pub __owner: i32,
-    #[offset(12)]
-    pub __nusers: u32,
-    #[offset(16)]
-    pub __kind: i32,
-    #[offset(20)]
-    pub __spins: i16,
-    #[offset(22)]
-    pub __elision: i16,
-    #[offset(24)]
-    #[byte_size(16)]
-    pub __list: __pthread_internal_list,
-}
 pub fn operator_eq_128(
     _a0: LvalueRef<Const<std_to_chars_result>>,
     _a1: LvalueRef<Const<std_to_chars_result>>,
@@ -27146,8 +27077,6 @@ pub fn throwing_basic_string_insert_221(
         ({ basic_string_insert_406(LvalueRef::bind((self_).clone()), pos, n, c) }).as_pointer(),
     );
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = is_steady_121.with(|_| ());
     let _ = npos_161.with(|_| ());

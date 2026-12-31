@@ -21,7 +21,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     };
     let mut n: usize = (*bytes.upgrade().deref()).size();
     {
-        let __p = buf;
+        let __p = (buf).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();

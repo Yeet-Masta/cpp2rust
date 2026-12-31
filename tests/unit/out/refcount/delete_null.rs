@@ -69,7 +69,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut c1: Ptr<Counter> = Ptr::<Counter>::null();
     {
-        let __p = c1;
+        let __p = (c1).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
     };
     let mut c2: Ptr<Counter> = Ptr::<Counter>::null();
     {
-        let __p = c2;
+        let __p = (c2).clone();
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
     };
     let mut r1: Ptr<Reader> = Ptr::<Reader>::null();
     {
-        let __p = r1;
+        let __p = (r1).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
     };
     let mut r2: Ptr<Reader> = Ptr::<Reader>::null();
     {
-        let __p = r2;
+        let __p = (r2).clone();
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -105,7 +105,7 @@ fn main_0() -> i32 {
     };
     let mut w1: Ptr<Wrapper> = Ptr::<Wrapper>::null();
     {
-        let __p = w1;
+        let __p = (w1).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
@@ -113,7 +113,7 @@ fn main_0() -> i32 {
     };
     let mut w2: Ptr<Wrapper> = Ptr::<Wrapper>::null();
     {
-        let __p = w2;
+        let __p = (w2).clone();
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -142,7 +142,7 @@ fn main_0() -> i32 {
     assert!((calls_2.with(|rc| *rc.borrow()) == 2));
     let mut live_c: Ptr<Counter> = Ptr::alloc(Counter { x: 1 });
     {
-        let __p = live_c;
+        let __p = (live_c).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
@@ -150,7 +150,7 @@ fn main_0() -> i32 {
     };
     let mut live_r: Ptr<Reader> = Ptr::alloc(Reader { x: 10 });
     {
-        let __p = live_r;
+        let __p = (live_r).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
         inner: Reader { x: 7 },
     });
     {
-        let __p = live_w;
+        let __p = (live_w).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();

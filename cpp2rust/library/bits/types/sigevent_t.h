@@ -15,7 +15,7 @@ typedef union pthread_attr_t pthread_attr_t;
 #endif
 
 // Not a system header, even if one includes it.
-# 20 "bits/types/sigevent_t.h"
+# 19 "bits/types/sigevent_t.h"
 typedef struct sigevent {
   __sigval_t sigev_value;
   int sigev_signo;

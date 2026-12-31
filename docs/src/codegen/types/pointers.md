@@ -44,7 +44,9 @@ The rest of the page goes through the pointer operations one at a time.
 Unsafe model: `&x` becomes `&mut x as *mut T`, or `&x as *const T` when the
 pointer type is to `const`. Globals use `&raw mut x` so no reference to the
 `static` is formed. An array decays with `arr.as_mut_ptr()`, and the address of
-an element is `&mut arr[i] as *mut T`.
+an element is `&mut arr[i] as *mut T` if the index is a constant within the
+array, and `arr.as_mut_ptr().offset(i)` otherwise, since the element after the
+last one has an address, too.
 
 Refcount model: `&x` becomes `x.as_pointer()`, which produces a `Ptr` holding a
 weak reference to the variable's `Value`. `&s.field` is `field_ptr!(s, field)`,

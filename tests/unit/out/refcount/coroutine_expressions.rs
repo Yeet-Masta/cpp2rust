@@ -1015,7 +1015,7 @@ pub fn __cpp2rust_delete_6(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1239,38 +1239,6 @@ impl std_suspend_never {
     }
     pub fn await_resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
     }
 }
 #[derive(TypeTraits)]
@@ -3554,7 +3522,7 @@ impl std_shared_ptr_Loc_ {
             }
             Err(__caught) => {
                 {
-                    let __p = p;
+                    let __p = (p).clone();
                     if !__p.is_null() {
                         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                         __p.delete();
@@ -5297,7 +5265,7 @@ let mut raw_ : Ptr< P > = { temporary!(__tmp_126: Value<Later_int_ > = Rc::new(R
 { temporary!(__tmp_128: Value<Later_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __awaiter_35: Ptr< Later_int_ >  = temporary!(__tmp_128 = Rc::new(RefCell::new(( { later_33 ( 3 , ) } ) ))) ;if !(( { Later_int_::await_ready ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_35 = __awaiter_35.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_129: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { Later_int_::await_suspend ( LvalueRef::bind((__awaiter_35 ).clone()) , ( { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_129 = Rc::new(RefCell::new(( { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Later_int_::await_resume ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) } ;
 { field!(raw_ , x).with_mut(|__v| *__v = *__v << __rhs) } } ;
 printf!( b"%d %s\n" , raw_ .with(|__s| __s . x ) , (field_ref!(raw_ , s).decay() ) ) ;
-{ let __p = raw_ ;
+{ let __p = (raw_ ).clone() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 object!(sf, (std_function_int__int__ ), |sf| { temporary!(__tmp_130: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_function_int__int__::constructor_5_1(sf.clone(), RvalueRef::bind(temporary!(__tmp_130 = Rc::new(RefCell::new(lambda! ( { let v : Ptr< CxxVector<i32> > = v .as_pointer() ;
 } , | mut z : i32 , | -> i32 { return ( z + (({ ((*v.upgrade().deref()) ).element((0_usize )) }) .read()) ) ;
@@ -5486,7 +5454,7 @@ pub fn hop_44(
                     let s = s.clone();
                     move || {
                         {
-                            let __p = s;
+                            let __p = (s).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -5826,8 +5794,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_coroutine_handle_void_ {
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_function_int__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")

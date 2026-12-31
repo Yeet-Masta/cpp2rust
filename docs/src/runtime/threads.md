@@ -30,6 +30,10 @@ ends.
 
 `fork` copies only the thread that calls it, which has the turn in the child.
 
+A thread starts with all signals blocked, and gets the mask of its creator once
+it has its first turn, since a handler needs the turn and the number of the
+thread.
+
 The synchronization objects of `rules/pthread` are plain values in this model: a
 mutex is locked by waiting until it is unlocked and then writing its owner.
 
@@ -40,6 +44,22 @@ in parallel.
 
 `pthread_exit` unwinds the stack in both models, so a program that uses it can't
 be built with `panic = "abort"`.
+
+## Cancellation
+
+`pthread_cancel` of glibc unwinds the thread from wherever it is, which aborts a
+Rust program. Both models have their own cancellation instead, in
+`libcc2rs/src/cancel.rs`: it marks the thread and interrupts the function that
+it may be blocked in with a signal. The thread then ends as with `pthread_exit`,
+which runs the functions of `pthread_cleanup_push`. It checks for the mark
+
+- in the refcount model, whenever it gives up its turn;
+- in the unsafe model, in calls of the functions that POSIX calls cancellation
+  points, which are wrapped in `cancellable`. This is only done if the program
+  uses `pthread_cancel`.
+
+`PTHREAD_CANCEL_ASYNCHRONOUS` is accepted, but the thread still only ends at
+these places.
 
 ## The C++ and C11 interfaces
 

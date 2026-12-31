@@ -308,7 +308,7 @@ fn main_0() -> i32 {
         __p
     };
     {
-        let __p = p;
+        let __p = (p).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();

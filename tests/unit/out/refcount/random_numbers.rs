@@ -1105,38 +1105,6 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 impl std_seed_seq {
     pub fn constructor_2_1(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<i32>>) {
         let values = values.as_pointer();
@@ -1808,7 +1776,7 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
                         {
                             'for_body: {
                                 sum = {
-                                    ( sum ) . wrapping_add ( ( ( std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ :: operator_call ( LvalueRef::bind(values .as_pointer() ) , ) as u64 ) << ( ( 32_usize ) . wrapping_mul ( j ) ) ) )
+                                    ( sum ) . wrapping_add ( ( ( ( { std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ :: operator_call ( LvalueRef::bind(values .as_pointer() ) , ) } ) as u64 ) << ( ( 32_usize ) . wrapping_mul ( j ) ) ) )
                                 };
                             }
                             j.prefix_inc();
@@ -1942,7 +1910,7 @@ impl std_subtract_with_carry_engine_unsigned_long__48__5__12_ {
                         {
                             'for_body: {
                                 sum = {
-                                    ( sum ) . wrapping_add ( ( ( std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ :: operator_call ( LvalueRef::bind(values .as_pointer() ) , ) as u64 ) << ( ( 32_usize ) . wrapping_mul ( j ) ) ) )
+                                    ( sum ) . wrapping_add ( ( ( ( { std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ :: operator_call ( LvalueRef::bind(values .as_pointer() ) , ) } ) as u64 ) << ( ( 32_usize ) . wrapping_mul ( j ) ) ) )
                                 };
                             }
                             j.prefix_inc();
@@ -9530,8 +9498,6 @@ pub fn shuffle_168(
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {

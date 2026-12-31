@@ -9,18 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_0 {
     pub __low: u32,
     pub __high: u32,
@@ -290,10 +278,10 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (3)) {
             'for_body: {
                 libcc2rs::c_pthread_create_unsafe(
-                    (&mut t[(i) as usize] as *mut u64),
+                    (t.as_mut_ptr().offset((i) as isize) as *mut u64),
                     (std::ptr::null()),
                     (Some(bw_18 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void)),
-                    ((&mut s[(i) as usize] as *mut i32) as *mut ::libc::c_void),
+                    ((s.as_mut_ptr().offset((i) as isize) as *mut i32) as *mut ::libc::c_void),
                 );
             }
             i.postfix_inc();

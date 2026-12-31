@@ -319,3 +319,19 @@ unsafe fn f61(
 unsafe fn f63(a0: Option<unsafe fn()>, a1: Option<unsafe fn()>, a2: Option<unsafe fn()>) -> i32 {
     libcc2rs::unsafe_atfork::pthread_atfork(a0, a1, a2)
 }
+
+unsafe fn f65(a0: i32, a1: *mut i32) -> i32 {
+    libcc2rs::c_pthread_setcancelstate_unsafe(a0, a1)
+}
+
+fn f67() {
+    libcc2rs::c_pthread_testcancel_unsafe()
+}
+
+unsafe extern "C" {
+    fn f68(a0: *const i8, a1: i32, ...) -> *mut ::libc::sem_t;
+}
+
+unsafe fn f71(a0: libc::pthread_t) -> i32 {
+    libcc2rs::c_pthread_cancel_unsafe(a0)
+}

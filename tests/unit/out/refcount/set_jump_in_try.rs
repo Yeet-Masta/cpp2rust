@@ -49,19 +49,6 @@ pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
         (value),
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
 libcc2rs::shared_static!(
     pub static env_2: Value<Box<[__jmp_buf_tag]>> = Rc::new(RefCell::new(
         (0..1)
@@ -219,7 +206,6 @@ fn main_0() -> i32 {
     };
     0
 }
-libcc2rs::foreign_struct!(itimerspec);
 pub fn __cpp2rust_init_globals() {
     let _ = env_2.with(|_| ());
 }

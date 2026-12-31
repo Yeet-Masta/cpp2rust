@@ -11,6 +11,7 @@
 #include <llvm/ADT/SetVector.h>
 #include <llvm/ADT/StringSet.h>
 
+#include "converter/library_uses.h"
 #include "converter/mapper.h"
 
 namespace cpp2rust {
@@ -21,13 +22,16 @@ llvm::DenseSet<const clang::Decl *> foreign_decls;
 class RecordCollector : public clang::RecursiveASTVisitor<RecordCollector> {
 public:
   RecordCollector(clang::ASTContext &ctx, Model model)
-      : ctx_(ctx), model_(model) {}
+      : ctx_(ctx), model_(model), library_uses_(ctx) {}
 
   bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
+      return true;
+    }
+    if (decl && library_uses_.IsUnused(decl)) {
       return true;
     }
     return RecursiveASTVisitor::TraverseDecl(decl);
@@ -178,6 +182,7 @@ private:
 
   clang::ASTContext &ctx_;
   Model model_;
+  LibraryUses library_uses_;
   llvm::DenseSet<void *> seen_;
   llvm::SetVector<clang::RecordDecl *> used_;
   llvm::DenseSet<const clang::Decl *> mapped_;

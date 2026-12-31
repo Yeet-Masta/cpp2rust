@@ -432,3 +432,74 @@ pub unsafe fn c_at_quick_exit_unsafe(handler: Option<unsafe fn()>) -> i32 {
     }
     0
 }
+
+/// The handler gets the status that the program exits with.
+pub fn c_on_exit(handler: FnPtr<fn(i32, AnyPtr)>, arg: AnyPtr) -> i32 {
+    register_exit_handler(Box::new(move || handler.call(crate::exit_status(), arg)));
+    0
+}
+
+/// # Safety
+///
+/// The handler must be valid to call at the exit of the program.
+pub unsafe fn c_on_exit_unsafe(
+    handler: Option<unsafe fn(i32, *mut libc::c_void)>,
+    arg: *mut libc::c_void,
+) -> i32 {
+    if let Some(handler) = handler {
+        register_exit_handler(Box::new(move || unsafe {
+            handler(crate::exit_status(), arg)
+        }));
+    }
+    0
+}
+
+// The states of random that the program made, with the memory of C for them.
+crate::thread::runtime_static! {
+    static RANDOM_STATES: std::cell::RefCell<RandomStates> = std::cell::RefCell::default();
+}
+
+#[derive(Default)]
+struct RandomStates {
+    states: Vec<(Ptr<i8>, *mut libc::c_char)>,
+    // Null for the initial one.
+    current: Ptr<i8>,
+}
+
+pub fn c_initstate(seed: u32, state: Ptr<i8>, size: usize) -> Ptr<i8> {
+    if size < 8 {
+        cpp2rust_errno().write(libc::EINVAL);
+        return Ptr::null();
+    }
+    let memory = Box::leak(vec![0_u64; size.div_ceil(8)].into_boxed_slice());
+    let native = memory.as_mut_ptr().cast::<libc::c_char>();
+    let old = unsafe { initstate(seed, native, size) };
+    RANDOM_STATES.with_borrow_mut(|states| {
+        if states.states.is_empty() {
+            // The program can't access this one, but give it back.
+            let initial = Ptr::alloc_array(vec![0_i8; 1].into_boxed_slice());
+            states.states.push((initial.clone(), old));
+            states.current = initial;
+        }
+        states.states.retain(|(pointer, _)| *pointer != state);
+        states.states.push((state.clone(), native));
+        std::mem::replace(&mut states.current, state)
+    })
+}
+
+unsafe extern "C" {
+    fn initstate(seed: u32, state: *mut libc::c_char, size: usize) -> *mut libc::c_char;
+    fn setstate(state: *mut libc::c_char) -> *mut libc::c_char;
+}
+
+pub fn c_setstate(state: Ptr<i8>) -> Ptr<i8> {
+    RANDOM_STATES.with_borrow_mut(|states| {
+        let native = states.states.iter().find(|(pointer, _)| *pointer == state);
+        let Some(&(_, native)) = native else {
+            cpp2rust_errno().write(libc::EINVAL);
+            return Ptr::null();
+        };
+        unsafe { setstate(native) };
+        std::mem::replace(&mut states.current, state)
+    })
+}

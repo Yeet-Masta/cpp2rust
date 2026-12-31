@@ -383,48 +383,6 @@ impl Destructible for std_exception {
 pub struct std_allocator_arg_t {
     __empty: u8,
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __pthread_internal_list {
-    pub __prev: *mut __pthread_internal_list,
-    pub __next: *mut __pthread_internal_list,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __pthread_mutex_s {
-    pub __lock: i32,
-    pub __count: u32,
-    pub __owner: i32,
-    pub __nusers: u32,
-    pub __kind: i32,
-    pub __spins: i16,
-    pub __elision: i16,
-    pub __list: __pthread_internal_list,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn __invoke_2(f: RvalueRef<FnPtr<fn()>>) {
     let f = (f.as_ptr() as *mut FnPtr<fn()>);
     {

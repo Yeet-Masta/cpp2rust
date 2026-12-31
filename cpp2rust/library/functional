@@ -25,25 +25,35 @@
 #include <bits/ranges_cmp.h>
 #include <compare>
 #endif
+#if __cplusplus >= 202302L
+#include <memory>
+#include <utility>
+#endif
 
 #define bind __system_bind
+#define bind_front __system_bind_front
+#define bind_back __system_bind_back
 #define mem_fn __system_mem_fn
 #define not_fn __system_not_fn
 #define placeholders __system_placeholders
 #define default_searcher __system_default_searcher
+#define move_only_function __system_move_only_function
 #define boyer_moore_searcher __system_boyer_moore_searcher
 #define boyer_moore_horspool_searcher __system_boyer_moore_horspool_searcher
 #include_next <functional>
 #undef bind
+#undef bind_front
+#undef bind_back
 #undef mem_fn
 #undef not_fn
 #undef placeholders
 #undef default_searcher
+#undef move_only_function
 #undef boyer_moore_searcher
 #undef boyer_moore_horspool_searcher
 
 // Not a system header, even if one includes it.
-# 47 "functional"
+# 57 "functional"
 namespace std {
 template <int N> struct __cpp2rust_placeholder {};
 template <int N>
@@ -290,6 +300,209 @@ public:
 private:
   boyer_moore_horspool_searcher<It, Hash, Pred> searcher_;
 };
+#endif
+
+#if __cplusplus >= 202002L
+// U with the value category and the const of T.
+template <class T, class U>
+using __cpp2rust_like_t = conditional_t<
+    is_lvalue_reference_v<T>,
+    conditional_t<is_const_v<remove_reference_t<T>>, const U &, U &>,
+    conditional_t<is_const_v<T>, const U, U>>;
+
+template <bool IsFront, class F, class... Bound> class __cpp2rust_partial {
+  F __f;
+  tuple<Bound...> __bound;
+
+  template <class Self, size_t... Is, class... Args>
+  static constexpr decltype(auto) __call(Self &&self, index_sequence<Is...>,
+                                         Args &&...args) {
+    if constexpr (IsFront) {
+      return std::invoke(std::forward<Self>(self).__f,
+                         std::get<Is>(std::forward<Self>(self).__bound)...,
+                         std::forward<Args>(args)...);
+    } else {
+      return std::invoke(std::forward<Self>(self).__f,
+                         std::forward<Args>(args)...,
+                         std::get<Is>(std::forward<Self>(self).__bound)...);
+    }
+  }
+
+  // The type of the arguments in the order of the call.
+  template <class Called, class... Args> struct __invocable;
+  template <class Called, class... Args>
+    requires IsFront
+  struct __invocable<Called, Args...>
+      : is_invocable<__cpp2rust_like_t<Called, F>,
+                     __cpp2rust_like_t<Called, Bound>..., Args...> {};
+  template <class Called, class... Args>
+    requires(!IsFront)
+  struct __invocable<Called, Args...>
+      : is_invocable<__cpp2rust_like_t<Called, F>, Args...,
+                     __cpp2rust_like_t<Called, Bound>...> {};
+
+public:
+  template <class G, class... Us>
+  explicit constexpr __cpp2rust_partial(__cpp2rust_elements_tag, G &&f,
+                                        Us &&...bound)
+      : __f(std::forward<G>(f)), __bound(std::forward<Us>(bound)...) {}
+
+  template <class... Args>
+    requires __invocable<__cpp2rust_partial &, Args...>::value
+  constexpr decltype(auto) operator()(Args &&...args) & {
+    return __call(*this, index_sequence_for<Bound...>(),
+                  std::forward<Args>(args)...);
+  }
+  template <class... Args>
+    requires __invocable<const __cpp2rust_partial &, Args...>::value
+  constexpr decltype(auto) operator()(Args &&...args) const & {
+    return __call(*this, index_sequence_for<Bound...>(),
+                  std::forward<Args>(args)...);
+  }
+  template <class... Args>
+    requires __invocable<__cpp2rust_partial, Args...>::value
+  constexpr decltype(auto) operator()(Args &&...args) && {
+    return __call(std::move(*this), index_sequence_for<Bound...>(),
+                  std::forward<Args>(args)...);
+  }
+};
+
+template <class F, class... Args>
+constexpr auto bind_front(F &&f, Args &&...args) {
+  return __cpp2rust_partial<true, decay_t<F>, decay_t<Args>...>(
+      __cpp2rust_elements_tag(), std::forward<F>(f),
+      std::forward<Args>(args)...);
+}
+#endif
+
+#if __cplusplus >= 202302L
+template <class F, class... Args>
+constexpr auto bind_back(F &&f, Args &&...args) {
+  return __cpp2rust_partial<false, decay_t<F>, decay_t<Args>...>(
+      __cpp2rust_elements_tag(), std::forward<F>(f),
+      std::forward<Args>(args)...);
+}
+
+template <class Signature> class move_only_function;
+
+template <class T> constexpr bool __cpp2rust_is_empty_callable = false;
+template <class Signature>
+constexpr bool __cpp2rust_is_empty_callable<move_only_function<Signature>> =
+    true;
+template <class Signature>
+constexpr bool __cpp2rust_is_empty_callable<function<Signature>> = true;
+
+template <class R, class... Args> struct __cpp2rust_move_only_callable {
+  virtual ~__cpp2rust_move_only_callable() {}
+  virtual R __call(Args... args) = 0;
+};
+
+// Called is the type that the function object is called as.
+template <class F, class Called, class R, class... Args>
+struct __cpp2rust_move_only_callable_of
+    : __cpp2rust_move_only_callable<R, Args...> {
+  F __f;
+
+  template <class... Init>
+  explicit __cpp2rust_move_only_callable_of(in_place_t, Init &&...init)
+      : __f(std::forward<Init>(init)...) {}
+
+  R __call(Args... args) override {
+    if constexpr (is_void_v<R>) {
+      std::invoke(static_cast<Called>(__f), std::forward<Args>(args)...);
+    } else {
+      return std::invoke(static_cast<Called>(__f), std::forward<Args>(args)...);
+    }
+  }
+};
+
+#define CPP2RUST_MOVE_ONLY_FUNCTION(CV, REF, CALLED, NOEXCEPT)                 \
+  template <class R, class... Args>                                            \
+  class move_only_function<R(Args...) CV REF noexcept(NOEXCEPT)> {             \
+    unique_ptr<__cpp2rust_move_only_callable<R, Args...>> __callable_;         \
+                                                                               \
+    template <class F>                                                         \
+    static constexpr bool __accepts =                                          \
+        !is_same_v<remove_cvref_t<F>, move_only_function> &&                   \
+        is_invocable_r_v<R, CV decay_t<F> REF, Args...> &&                     \
+        is_invocable_r_v<R, CV decay_t<F> CALLED, Args...>;                    \
+                                                                               \
+    template <class F, class... Init> void __set(Init &&...init) {             \
+      __callable_.reset(                                                       \
+          new __cpp2rust_move_only_callable_of<F, CV F CALLED, R, Args...>(    \
+              in_place, std::forward<Init>(init)...));                         \
+    }                                                                          \
+                                                                               \
+  public:                                                                      \
+    using result_type = R;                                                     \
+                                                                               \
+    move_only_function() noexcept {}                                           \
+    move_only_function(nullptr_t) noexcept {}                                  \
+    move_only_function(move_only_function &&other) noexcept                    \
+        : __callable_(std::move(other.__callable_)) {}                         \
+    template <class F>                                                         \
+      requires __accepts<F>                                                    \
+    move_only_function(F &&f) {                                                \
+      using Decayed = decay_t<F>;                                              \
+      if constexpr (is_pointer_v<Decayed> || is_member_pointer_v<Decayed> ||   \
+                    __cpp2rust_is_empty_callable<Decayed>) {                   \
+        if (f == nullptr) {                                                    \
+          return;                                                              \
+        }                                                                      \
+      }                                                                        \
+      __set<Decayed>(std::forward<F>(f));                                      \
+    }                                                                          \
+    template <class T, class... Init>                                          \
+      requires is_constructible_v<T, Init...>                                  \
+    explicit move_only_function(in_place_type_t<T>, Init &&...init) {          \
+      __set<T>(std::forward<Init>(init)...);                                   \
+    }                                                                          \
+                                                                               \
+    move_only_function &operator=(move_only_function &&other) noexcept {       \
+      __callable_ = std::move(other.__callable_);                              \
+      return *this;                                                            \
+    }                                                                          \
+    move_only_function &operator=(nullptr_t) noexcept {                        \
+      __callable_ = nullptr;                                                   \
+      return *this;                                                            \
+    }                                                                          \
+    template <class F>                                                         \
+      requires __accepts<F>                                                    \
+    move_only_function &operator=(F &&f) {                                     \
+      move_only_function(std::forward<F>(f)).swap(*this);                      \
+      return *this;                                                            \
+    }                                                                          \
+                                                                               \
+    explicit operator bool() const noexcept { return __callable_ != nullptr; } \
+                                                                               \
+    R operator()(Args... args) CV REF noexcept(NOEXCEPT) {                     \
+      return __callable_->__call(std::forward<Args>(args)...);                 \
+    }                                                                          \
+                                                                               \
+    void swap(move_only_function &other) noexcept {                            \
+      __callable_.swap(other.__callable_);                                     \
+    }                                                                          \
+    friend void swap(move_only_function &a, move_only_function &b) noexcept {  \
+      a.swap(b);                                                               \
+    }                                                                          \
+    friend bool operator==(const move_only_function &f, nullptr_t) noexcept {  \
+      return !f;                                                               \
+    }                                                                          \
+  };
+
+CPP2RUST_MOVE_ONLY_FUNCTION(, , &, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(, , &, true)
+CPP2RUST_MOVE_ONLY_FUNCTION(, &, &, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(, &, &, true)
+CPP2RUST_MOVE_ONLY_FUNCTION(, &&, &&, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(, &&, &&, true)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, , &, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, , &, true)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, &, &, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, &, &, true)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, &&, &&, false)
+CPP2RUST_MOVE_ONLY_FUNCTION(const, &&, &&, true)
+#undef CPP2RUST_MOVE_ONLY_FUNCTION
 #endif
 } // namespace std
 

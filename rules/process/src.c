@@ -36,3 +36,7 @@ pid_t f11(void) { return fork(); }
 int f12(int a0, unsigned a1, int *a2, int a3) {
   return __cpp2rust_waitid(a0, a1, a2, a3);
 }
+
+int f13(int a0, char *const *a1, char *const *a2) {
+  return fexecve(a0, a1, a2);
+}

@@ -9,11 +9,13 @@
 use std::any::Any;
 use std::cell::{Cell, RefCell, UnsafeCell};
 use std::collections::BTreeMap;
+use std::os::unix::thread::JoinHandleExt;
 use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex, MutexGuard, Once, PoisonError};
 use std::time::{Duration, Instant};
 
+use crate::cancel;
 use crate::handlers::{self, VolatileAccess};
 
 struct Turns {
@@ -99,9 +101,10 @@ pub fn without_turn<R>(f: impl FnOnce() -> R) -> R {
     if !is_threaded() {
         return f();
     }
+    end_if_cancelled();
     // A signal handler of the program takes a turn while f runs, and otherwise
     // waits for the end of this function.
-    let _no_handler = VolatileAccess::new();
+    let no_handler = VolatileAccess::new();
     end_turn(&mut turns());
     IS_BLOCKED.set(true);
     while handlers::is_deferred() {
@@ -110,7 +113,16 @@ pub fn without_turn<R>(f: impl FnOnce() -> R) -> R {
     let result = f();
     IS_BLOCKED.set(false);
     wait_for_turn(turns());
+    drop(no_handler);
+    end_if_cancelled();
     result
+}
+
+/// Ends the thread, as pthread_testcancel does.
+pub fn end_if_cancelled() {
+    if cancel::take(thread_id()) {
+        crate::c_pthread_exit(crate::AnyPtr::from_int(usize::MAX));
+    }
 }
 
 /// Whether a signal handler can call run_handler_in_turn.
@@ -222,24 +234,49 @@ pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
         turns.next_id += 1;
         turns.next_id - 1
     };
+    if !is_threaded() {
+        // This may be the first thread.
+        cancel::register(thread_id(), unsafe { libc::pthread_self() });
+    }
     THREADED.store(true, Ordering::Relaxed);
     let f = AssertSend(f);
+    // The thread starts with this mask, as no handler can run in it before it
+    // has its number.
+    let set_mask = {
+        // SAFETY: the sets are initialized by the functions.
+        let mask = unsafe {
+            let mut all = std::mem::zeroed();
+            let mut old = std::mem::zeroed();
+            libc::sigfillset(&mut all);
+            libc::pthread_sigmask(libc::SIG_SETMASK, &all, &mut old);
+            old
+        };
+        move || unsafe {
+            libc::pthread_sigmask(libc::SIG_SETMASK, &mask, std::ptr::null_mut());
+        }
+    };
     let spawned = std::thread::Builder::new().spawn(move || {
         let f = f;
         THREAD_ID.set(id);
         HAS_TURN.set(false);
         let no_handler = VolatileAccess::new();
+        set_mask();
         wait_for_turn(turns());
         drop(no_handler);
         (f.0)();
         run_thread_destructors();
         destroy_thread_objects(id);
+        cancel::unregister(id);
         let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         turns.events += 1;
         end_turn(&mut turns);
     });
-    spawned.ok().map(|_| id)
+    set_mask();
+    // The thread doesn't have the turn yet.
+    let thread = spawned.ok()?;
+    cancel::register(id, thread.as_pthread_t() as libc::pthread_t);
+    Some(id)
 }
 
 /// A static object that the threads of the program share, constructed when it

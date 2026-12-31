@@ -9,43 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct msghdr {
-    pub msg_name: *mut ::libc::c_void,
-    pub msg_namelen: libc::socklen_t,
-    pub msg_iov: *mut ::libc::iovec,
-    pub msg_iovlen: usize,
-    pub msg_control: *mut ::libc::c_void,
-    pub msg_controllen: usize,
-    pub msg_flags: i32,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct cmsghdr {
-    pub cmsg_len: usize,
-    pub cmsg_level: i32,
-    pub cmsg_type: i32,
-    pub __cmsg_data: [u8; 0],
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct mmsghdr {
-    pub msg_hdr: msghdr,
-    pub msg_len: u32,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union epoll_data {
     pub ptr: *mut ::libc::c_void,
     pub fd: i32,

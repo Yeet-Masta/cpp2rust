@@ -773,11 +773,11 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r),
+        (finish_28(p)),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (finish_28(p)),
+        (r),
     );
     r = posix_spawn_26(
         (&mut p as *mut i32),

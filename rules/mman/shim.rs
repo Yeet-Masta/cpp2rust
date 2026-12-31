@@ -133,3 +133,71 @@ pub fn c_munmap(address: AnyPtr, size: usize) -> i32 {
     }
     status
 }
+
+/// A mapping that grows moves to new memory.
+#[cfg(target_os = "linux")]
+pub fn c_mremap(
+    address: AnyPtr,
+    old_size: usize,
+    new_size: usize,
+    flags: i32,
+    _va: &[crate::VaArg],
+) -> AnyPtr {
+    let fail = |error: i32| {
+        cpp2rust_errno().write(error);
+        AnyPtr::from_int(usize::MAX)
+    };
+    let old = address.reinterpret_cast::<u8>();
+    if new_size == 0 || flags & !libc::MREMAP_MAYMOVE != 0 {
+        return fail(libc::EINVAL);
+    }
+    if new_size.next_multiple_of(4096) <= old_size.next_multiple_of(4096) {
+        return address;
+    }
+    if flags & libc::MREMAP_MAYMOVE == 0 {
+        return fail(libc::ENOMEM);
+    }
+    let file = MAPPINGS.with(|mappings| {
+        let mut mappings = mappings.borrow_mut();
+        let mapping = mappings.iter_mut().find(|m| m.memory == old)?;
+        // Only a shared mapping has a file to read the rest from.
+        let _ = mapping.write_back();
+        let (file, offset, _) = mapping.shared.as_ref()?;
+        Some((file.try_clone().ok()?, *offset))
+    });
+    let protection = libc::PROT_READ | libc::PROT_WRITE;
+    let new = match &file {
+        Some((file, offset)) => {
+            let fd = std::os::fd::AsRawFd::as_raw_fd(file);
+            c_mmap(
+                AnyPtr::default(),
+                new_size,
+                protection,
+                libc::MAP_SHARED,
+                fd,
+                *offset,
+            )
+        }
+        None => {
+            let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS;
+            c_mmap(AnyPtr::default(), new_size, protection, flags, -1, 0)
+        }
+    };
+    if file.is_none() {
+        let size = old_size.min(old.len());
+        let bytes = old.with_slice(size, <[u8]>::to_vec);
+        new.reinterpret_cast::<u8>()
+            .with_slice_mut(size, |memory| memory.copy_from_slice(&bytes));
+    }
+    c_munmap(address, old_size);
+    new
+}
+
+/// All the pages are in memory.
+#[cfg(target_os = "linux")]
+pub fn c_mincore(size: usize, pages: Ptr<u8>) -> i32 {
+    for i in 0..size.div_ceil(4096) {
+        pages.offset(i).write(1);
+    }
+    0
+}

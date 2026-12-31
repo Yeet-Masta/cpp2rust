@@ -1588,6 +1588,26 @@ impl<T: ByteRepr> Ptr<T> {
 }
 
 impl<T: ByteRepr> Ptr<Box<[T]>> {
+    // A pointer to the elements of this array and of the arrays around it, as
+    // (int *)m is for an array m of arrays. That of decay() is only to the
+    // elements of this one.
+    pub fn elements(&self) -> Ptr<T> {
+        let has_rows = matches!(
+            self.kind,
+            PtrKind::StackArray(_)
+                | PtrKind::HeapArray(_)
+                | PtrKind::StackVec(_)
+                | PtrKind::HeapVec(_)
+                | PtrKind::Nested(_)
+                | PtrKind::Field(_, _, FieldShape::Array | FieldShape::Vec)
+        );
+        if !has_rows || T::IS_OBJECT || self.len() == 1 {
+            return self.decay();
+        }
+        let (alloc, byte_offset) = self.original_alloc().unwrap();
+        Ptr::from_original_alloc(alloc, byte_offset)
+    }
+
     #[inline]
     pub fn decay(&self) -> Ptr<T> {
         match &self.kind {

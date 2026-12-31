@@ -32,93 +32,8 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsi
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___true__ { type DifferenceType = isize ; type ValueType = (Value<u64>, Value<u64>) ; type Pointer = Ptr< (Value<u64>, Value<u64>) > ; type Reference = LvalueRef<Const<(Value<u64>, Value<u64>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(56)]
-pub struct msghdr {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub msg_name: AnyPtr,
-    #[offset(8)]
-    pub msg_namelen: libc::socklen_t,
-    #[offset(16)]
-    #[byte_size(8)]
-    pub msg_iov: Ptr<libcc2rs::Iovec>,
-    #[offset(24)]
-    pub msg_iovlen: usize,
-    #[offset(32)]
-    #[byte_size(8)]
-    pub msg_control: AnyPtr,
-    #[offset(40)]
-    pub msg_controllen: usize,
-    #[offset(48)]
-    pub msg_flags: i32,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct cmsghdr {
-    #[offset(0)]
-    pub cmsg_len: usize,
-    #[offset(8)]
-    pub cmsg_level: i32,
-    #[offset(12)]
-    pub cmsg_type: i32,
-    #[offset(16)]
-    #[byte_size(0)]
-    #[array_len(0)]
-    pub __cmsg_data: Box<[u8]>,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(64)]
-pub struct mmsghdr {
-    #[offset(0)]
-    #[byte_size(56)]
-    pub msg_hdr: msghdr,
-    #[offset(56)]
-    pub msg_len: u32,
-}
 pub fn end_0(arr_: Ptr<u64>) -> Ptr<u64> {
     return arr_.offset((4_u64) as isize);
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1757,9 +1672,6 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(cmsghdr);
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl MoveAssignable for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!(

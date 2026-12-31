@@ -337,6 +337,18 @@ impl ForeignCopy {
         }
     }
 
+    /// An object of C, which the program can't access, like a locale.
+    pub fn of_address(address: usize) -> Self {
+        Self {
+            start: std::ptr::with_exposed_provenance_mut(address),
+            pages: std::ptr::null_mut(),
+            size_of_pages: 0,
+            original: Vec::new(),
+            write: Box::new(|_, _| {}),
+            find: Box::new(|_| AnyPtr::default()),
+        }
+    }
+
     fn find(&self, address: usize) -> Option<AnyPtr> {
         let offset = address.checked_sub(self.start.addr())?;
         (offset < self.original.len()).then(|| (self.find)(offset))
@@ -345,6 +357,9 @@ impl ForeignCopy {
 
 impl Drop for ForeignCopy {
     fn drop(&mut self) {
+        if self.size_of_pages == 0 {
+            return;
+        }
         let bytes = unsafe { std::slice::from_raw_parts(self.start, self.original.len()) };
         if bytes != self.original {
             (self.write)(bytes, &self.original);

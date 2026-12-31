@@ -131,3 +131,11 @@ int f52(char **a0, char *const *a1, char **a2) { return getsubopt(a0, a1, a2); }
 void f53(int a0) { return quick_exit(a0); }
 
 int f54(void (*a0)(void)) { return at_quick_exit(a0); }
+
+char *f55(unsigned a0, char *a1, size_t a2) { return initstate(a0, a1, a2); }
+
+char *f56(char *a0) { return setstate(a0); }
+
+#ifdef __linux__
+int f57(void (*a0)(int, void *), void *a1) { return on_exit(a0, a1); }
+#endif

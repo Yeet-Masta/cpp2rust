@@ -59,24 +59,6 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<Vec<libc::c_char>>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn begin_0(arr_: *const [Vec<libc::c_char>; 2]) -> *const Vec<libc::c_char> {
     return (*arr_).as_ptr();
 }

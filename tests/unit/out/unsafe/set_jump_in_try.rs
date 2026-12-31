@@ -44,15 +44,6 @@ pub unsafe fn longjmp_1(mut env: *mut __jmp_buf_tag, mut value: i32) {
         (value),
     );
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
 pub static mut env_2: libcc2rs::LazyStatic<[__jmp_buf_tag; 1]> =
     libcc2rs::LazyStatic::new(|| unsafe { [<__jmp_buf_tag>::default(); 1] });
 pub unsafe fn run_3(mut x: i32) -> i32 {

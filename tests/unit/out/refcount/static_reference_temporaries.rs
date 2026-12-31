@@ -101,75 +101,6 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(16)]
-pub struct __pthread_internal_list {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __prev: Ptr<__pthread_internal_list>,
-    #[offset(8)]
-    #[byte_size(8)]
-    pub __next: Ptr<__pthread_internal_list>,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(40)]
-pub struct __pthread_mutex_s {
-    #[offset(0)]
-    pub __lock: i32,
-    #[offset(4)]
-    pub __count: u32,
-    #[offset(8)]
-    pub __owner: i32,
-    #[offset(12)]
-    pub __nusers: u32,
-    #[offset(16)]
-    pub __kind: i32,
-    #[offset(20)]
-    pub __spins: i16,
-    #[offset(22)]
-    pub __elision: i16,
-    #[offset(24)]
-    #[byte_size(16)]
-    pub __list: __pthread_internal_list,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
 pub fn __invoke_0(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_pointer();
     {
@@ -2549,8 +2480,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_thread_id {
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl MoveAssignable
     for std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__
 {

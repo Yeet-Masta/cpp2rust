@@ -30,3 +30,22 @@ fn f6(a0: AnyPtr, a1: usize) -> i32 {
 fn f7(a0: AnyPtr, a1: usize) -> i32 {
     0
 }
+
+#[cfg(target_os = "linux")]
+fn f8(a0: AnyPtr, a1: usize, a2: usize, a3: i32, va: Box<[VaArg]>) -> AnyPtr {
+    libcc2rs::c_mremap(a0, a1, a2, a3, &va)
+}
+
+#[cfg(target_os = "linux")]
+fn f9(a0: AnyPtr, a1: usize, a2: Ptr<u8>) -> i32 {
+    libcc2rs::c_mincore(a1, a2)
+}
+
+#[cfg(target_os = "linux")]
+fn f10(a0: AnyPtr, a1: usize, a2: u32) -> i32 {
+    0
+}
+
+fn f11(a0: AnyPtr, a1: usize, a2: i32) -> i32 {
+    0
+}

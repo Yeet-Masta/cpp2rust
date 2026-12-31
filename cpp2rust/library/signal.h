@@ -68,7 +68,7 @@ int __cpp2rust_sigqueue(int pid, int sig, unsigned long value);
 #endif
 
 // Not a system header, even if one includes it.
-# 61 "signal.h"
+# 72 "signal.h"
 #if defined __USE_POSIX199309 || defined __USE_XOPEN_EXTENDED
 // The handlers of signals with SA_SIGINFO.
 static void (*__cpp2rust_actions[65])(int, siginfo_t *, void *);

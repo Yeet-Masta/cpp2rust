@@ -7,18 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn before_0() {
     libc::printf((c"before\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char);
     libc::fflush((c_stdout()));
@@ -57,7 +45,7 @@ pub unsafe fn work_6(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
         (name.as_mut_ptr()),
         (*(arg as *mut i32)),
     );
-    pthread_testcancel_foreign();
+    libcc2rs::c_pthread_testcancel_unsafe();
     return (0 as *mut ::libc::c_void);
 }
 pub fn main() {
@@ -89,16 +77,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut old: i32 = 0_i32;
     let mut x: i32 = 5;
-    pthread_setcancelstate_foreign((1_i32), (&mut old as *mut i32));
+    libcc2rs::c_pthread_setcancelstate_unsafe((1_i32), (&mut old as *mut i32));
     libc::printf(
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((old) == (0_i32)) as i32),
     );
-    ({
-        let ___state: i32 = old;
-        let ___oldstate: *mut i32 = (&mut old as *mut i32);
-        pthread_setcancelstate_foreign(___state, ___oldstate)
-    });
+    libcc2rs::c_pthread_setcancelstate_unsafe((old), (&mut old as *mut i32));
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((old) == (1_i32)) as i32),
@@ -197,9 +181,7 @@ unsafe fn main_0() -> i32 {
     0
 }
 ::libcc2rs::foreign_function_unsafe!(pthread_getname_np_foreign = pthread_getname_np(a0: u64 , a1: *mut libc::c_char , a2: usize , ) -> i32 );
-::libcc2rs::foreign_function_unsafe!(pthread_testcancel_foreign = pthread_testcancel() -> ());
 ::libcc2rs::foreign_function_unsafe!(pthread_attr_getstacksize_foreign = pthread_attr_getstacksize(a0: *const ::libc::pthread_attr_t , a1: *mut usize , ) -> i32 );
-::libcc2rs::foreign_function_unsafe!(pthread_setcancelstate_foreign = pthread_setcancelstate(a0: i32 , a1: *mut i32 , ) -> i32 );
 ::libcc2rs::foreign_function_unsafe!(pwritev_foreign = pwritev(a0: i32 , a1: *const ::libc::iovec , a2: i32 , a3: ::libc::off_t , ) -> isize );
 ::libcc2rs::foreign_function_unsafe!(preadv_foreign = preadv(a0: i32 , a1: *const ::libc::iovec , a2: i32 , a3: ::libc::off_t , ) -> isize );
 ::libcc2rs::foreign_function_unsafe!(fork_foreign = fork() -> i32 );

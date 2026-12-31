@@ -32,14 +32,20 @@ pub use hierarchy::{
 };
 
 pub mod c_api;
+pub(crate) mod cancel;
 pub mod math;
 
 mod thread;
 pub use thread::{
-    LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, exit_thread, notify_threads,
-    register_thread_destructor, register_thread_handler, run_thread, run_thread_destructors,
-    spawn_thread, thread_id, wait_until, without_turn, yield_turn,
+    LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, end_if_cancelled, exit_thread,
+    notify_threads, register_thread_destructor, register_thread_handler, run_thread,
+    run_thread_destructors, spawn_thread, thread_id, wait_until, without_turn, yield_turn,
 };
+
+mod complex;
+mod vector;
+pub use complex::{CastFrom, Complex};
+pub use vector::*;
 
 mod atomic;
 pub use atomic::{

@@ -22,7 +22,7 @@ int __cpp2rust_waitid(int type, unsigned id, int *fields, int options);
 #endif
 
 // Not a system header, even if one includes it.
-# 27 "sys/wait.h"
+# 26 "sys/wait.h"
 static inline int waitid(idtype_t type, __id_t id, siginfo_t *info,
                          int options) {
   int fields[5] = {0};

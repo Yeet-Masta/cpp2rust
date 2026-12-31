@@ -198,3 +198,16 @@ fn f52(a0: Ptr<Ptr<i8>>, a1: Ptr<Ptr<i8>>, a2: Ptr<Ptr<i8>>) -> i32 {
 fn f54(a0: FnPtr<fn()>) -> i32 {
     libcc2rs::c_at_quick_exit(a0)
 }
+
+fn f55(a0: u32, a1: Ptr<i8>, a2: usize) -> Ptr<i8> {
+    libcc2rs::c_initstate(a0, a1, a2)
+}
+
+fn f56(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_setstate(a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f57(a0: FnPtr<fn(i32, AnyPtr)>, a1: AnyPtr) -> i32 {
+    libcc2rs::c_on_exit(a0, a1)
+}

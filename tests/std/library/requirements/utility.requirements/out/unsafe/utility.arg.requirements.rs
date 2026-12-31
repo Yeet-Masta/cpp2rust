@@ -1807,24 +1807,6 @@ unsafe fn main_0() -> i32 {
     test_24();
     return 0;
 }
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 pub unsafe fn find_18(
     __return: *mut RandomAccessIterator<table28_result_convertible_to_bool_Badge>,
     first: ParameterObject<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>,

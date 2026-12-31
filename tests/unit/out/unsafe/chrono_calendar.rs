@@ -7,24 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct itimerspec {
-    pub it_interval: ::libc::timespec,
-    pub it_value: ::libc::timespec,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union sigval {
-    pub sival_int: i32,
-    pub sival_ptr: *mut ::libc::c_void,
-}
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i64>>) {
         let count = (count.as_ptr() as *const i64);
@@ -1991,62 +1973,6 @@ pub unsafe fn operator_literal_ns_45(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_46 {
-    pub __low: u32,
-    pub __high: u32,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union __atomic_wide_counter {
-    pub __value64: u64,
-    pub __value32: anon_46,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __pthread_internal_list {
-    pub __prev: *mut __pthread_internal_list,
-    pub __next: *mut __pthread_internal_list,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __pthread_mutex_s {
-    pub __lock: i32,
-    pub __count: u32,
-    pub __owner: i32,
-    pub __nusers: u32,
-    pub __kind: i32,
-    pub __spins: i16,
-    pub __elision: i16,
-    pub __list: __pthread_internal_list,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __pthread_cond_s {
-    pub __wseq: __atomic_wide_counter,
-    pub __g1_start: __atomic_wide_counter,
-    pub __g_refs: [u32; 2],
-    pub __g_size: [u32; 2],
-    pub __g1_orig_size: u32,
-    pub __wrefs: u32,
-    pub __g_signals: [u32; 2],
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_local_t {
     __empty: u8,
 }
@@ -2058,7 +1984,7 @@ pub struct std_chrono_local_t {
 pub struct std_chrono_last_spec {
     __empty: u8,
 }
-pub static mut last_47: libcc2rs::LazyStatic<std_chrono_last_spec> =
+pub static mut last_46: libcc2rs::LazyStatic<std_chrono_last_spec> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_chrono_last_spec>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2562,7 +2488,7 @@ impl std_chrono_year {
         ));
     }
 }
-pub unsafe fn operator_add_48(
+pub unsafe fn operator_add_47(
     a: LvalueRef<Const<std_chrono_year>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year {
@@ -3018,7 +2944,7 @@ impl std_chrono_year_month {
         };
     }
 }
-pub unsafe fn operator_add_49(
+pub unsafe fn operator_add_48(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month {
@@ -3074,7 +3000,7 @@ pub unsafe fn operator_add_49(
         }
     };
 }
-pub unsafe fn operator_add_50(
+pub unsafe fn operator_add_49(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month {
@@ -3094,7 +3020,7 @@ pub unsafe fn operator_add_50(
                             __tmp_135 =
                                 std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
                         );
-                        operator_add_48(LvalueRef::bind(&mut __tmp_135), LvalueRef::bind(n))
+                        operator_add_47(LvalueRef::bind(&mut __tmp_135), LvalueRef::bind(n))
                     })
                 )),
                 LvalueRef::bind(temporary!(
@@ -3105,7 +3031,7 @@ pub unsafe fn operator_add_50(
         }
     };
 }
-pub unsafe fn operator_sub_51(
+pub unsafe fn operator_sub_50(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month {
@@ -3127,11 +3053,11 @@ pub unsafe fn operator_sub_51(
                     ))
                 )
             );
-            operator_add_49(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_137))
+            operator_add_48(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_137))
         })
     };
 }
-pub unsafe fn operator_sub_52(
+pub unsafe fn operator_sub_51(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month {
@@ -3153,7 +3079,7 @@ pub unsafe fn operator_sub_52(
                     ))
                 )
             );
-            operator_add_50(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_139))
+            operator_add_49(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_139))
         })
     };
 }
@@ -3166,7 +3092,7 @@ impl std_chrono_year_month {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month = &(*this);
-            operator_add_49(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_48(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3180,7 +3106,7 @@ impl std_chrono_year_month {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month = &(*this);
-            operator_sub_51(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_50(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3194,7 +3120,7 @@ impl std_chrono_year_month {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month = &(*this);
-            operator_add_50(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_49(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3208,7 +3134,7 @@ impl std_chrono_year_month {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month = &(*this);
-            operator_sub_52(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_51(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3480,7 +3406,7 @@ impl std_chrono_year_month_day {
         };
     }
 }
-pub unsafe fn operator_add_53(
+pub unsafe fn operator_add_52(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day {
@@ -3505,7 +3431,7 @@ pub unsafe fn operator_add_53(
                     ))
                 )
             );
-            operator_add_49(LvalueRef::bind(&mut __tmp_152), LvalueRef::bind(n))
+            operator_add_48(LvalueRef::bind(&mut __tmp_152), LvalueRef::bind(n))
         })
     };
     return {
@@ -3530,7 +3456,7 @@ pub unsafe fn operator_add_53(
         }
     };
 }
-pub unsafe fn operator_add_54(
+pub unsafe fn operator_add_53(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day {
@@ -3551,7 +3477,7 @@ pub unsafe fn operator_add_54(
                             __tmp_159 =
                                 std_chrono_year_month_day::year(LvalueRef::bind(&raw const (*a)),)
                         );
-                        operator_add_48(LvalueRef::bind(&mut __tmp_159), LvalueRef::bind(n))
+                        operator_add_47(LvalueRef::bind(&mut __tmp_159), LvalueRef::bind(n))
                     })
                 )),
                 LvalueRef::bind(temporary!(
@@ -3565,7 +3491,7 @@ pub unsafe fn operator_add_54(
         }
     };
 }
-pub unsafe fn operator_sub_55(
+pub unsafe fn operator_sub_54(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day {
@@ -3587,11 +3513,11 @@ pub unsafe fn operator_sub_55(
                     ))
                 )
             );
-            operator_add_53(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_162))
+            operator_add_52(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_162))
         })
     };
 }
-pub unsafe fn operator_sub_56(
+pub unsafe fn operator_sub_55(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day {
@@ -3613,7 +3539,7 @@ pub unsafe fn operator_sub_56(
                     ))
                 )
             );
-            operator_add_54(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_164))
+            operator_add_53(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_164))
         })
     };
 }
@@ -3626,7 +3552,7 @@ impl std_chrono_year_month_day {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day = &(*this);
-            operator_add_53(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_52(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3640,7 +3566,7 @@ impl std_chrono_year_month_day {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day = &(*this);
-            operator_sub_55(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_54(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3654,7 +3580,7 @@ impl std_chrono_year_month_day {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day = &(*this);
-            operator_add_54(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_53(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3668,7 +3594,7 @@ impl std_chrono_year_month_day {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day = &(*this);
-            operator_sub_56(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_55(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3811,7 +3737,7 @@ impl std_chrono_year_month_day_last {
     }
 }
 impl std_chrono_year_month_day {}
-pub unsafe fn operator_add_57(
+pub unsafe fn operator_add_56(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -3837,7 +3763,7 @@ pub unsafe fn operator_add_57(
                     ))
                 )
             );
-            operator_add_49(LvalueRef::bind(&mut __tmp_172), LvalueRef::bind(n))
+            operator_add_48(LvalueRef::bind(&mut __tmp_172), LvalueRef::bind(n))
         })
     };
     return {
@@ -3866,7 +3792,7 @@ pub unsafe fn operator_add_57(
         }
     };
 }
-pub unsafe fn operator_add_58(
+pub unsafe fn operator_add_57(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -3888,7 +3814,7 @@ pub unsafe fn operator_add_58(
                                 &raw const (*a)
                             ),)
                         );
-                        operator_add_48(LvalueRef::bind(&mut __tmp_179), LvalueRef::bind(n))
+                        operator_add_47(LvalueRef::bind(&mut __tmp_179), LvalueRef::bind(n))
                     })
                 )),
                 LvalueRef::bind(temporary!(
@@ -3907,7 +3833,7 @@ pub unsafe fn operator_add_58(
         }
     };
 }
-pub unsafe fn operator_sub_59(
+pub unsafe fn operator_sub_58(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -3929,11 +3855,11 @@ pub unsafe fn operator_sub_59(
                     ))
                 )
             );
-            operator_add_57(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_182))
+            operator_add_56(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_182))
         })
     };
 }
-pub unsafe fn operator_sub_60(
+pub unsafe fn operator_sub_59(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -3955,7 +3881,7 @@ pub unsafe fn operator_sub_60(
                     ))
                 )
             );
-            operator_add_58(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_184))
+            operator_add_57(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_184))
         })
     };
 }
@@ -3968,7 +3894,7 @@ impl std_chrono_year_month_day_last {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day_last = &(*this);
-            operator_add_57(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_56(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3982,7 +3908,7 @@ impl std_chrono_year_month_day_last {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day_last = &(*this);
-            operator_sub_59(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_58(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -3996,7 +3922,7 @@ impl std_chrono_year_month_day_last {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day_last = &(*this);
-            operator_add_58(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_add_57(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -4010,12 +3936,12 @@ impl std_chrono_year_month_day_last {
         let n = (n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__);
         (*this) = ({
             let _a: *const std_chrono_year_month_day_last = &(*this);
-            operator_sub_60(LvalueRef::bind(_a), LvalueRef::bind(n))
+            operator_sub_59(LvalueRef::bind(_a), LvalueRef::bind(n))
         });
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_div_61(
+pub unsafe fn operator_div_60(
     a: LvalueRef<Const<std_chrono_year>>,
     b: LvalueRef<Const<std_chrono_month>>,
 ) -> std_chrono_year_month {
@@ -4027,7 +3953,7 @@ pub unsafe fn operator_div_61(
         __v
     };
 }
-pub unsafe fn operator_div_62(
+pub unsafe fn operator_div_61(
     a: LvalueRef<Const<std_chrono_year>>,
     mut b: i32,
 ) -> std_chrono_year_month {
@@ -4048,7 +3974,7 @@ pub unsafe fn operator_div_62(
         }
     };
 }
-pub unsafe fn operator_div_63(
+pub unsafe fn operator_div_62(
     a: LvalueRef<Const<std_chrono_year_month>>,
     mut b: i32,
 ) -> std_chrono_year_month_day {
@@ -4076,7 +4002,7 @@ pub unsafe fn operator_div_63(
         }
     };
 }
-pub unsafe fn operator_div_64(
+pub unsafe fn operator_div_63(
     a: LvalueRef<Const<std_chrono_year_month>>,
     mut _a1: std_chrono_last_spec,
 ) -> std_chrono_year_month_day_last {
@@ -4107,7 +4033,7 @@ pub unsafe fn operator_div_64(
         }
     };
 }
-pub unsafe fn __fractional_width_65(mut den: i64) -> u32 {
+pub unsafe fn __fractional_width_64(mut den: i64) -> u32 {
     let mut twos: u32 = 0_u32;
     let mut fives: u32 = 0_u32;
     'loop_: while (((den) % (2_i64)) == (0_i64)) {
@@ -4129,7 +4055,7 @@ pub unsafe fn __fractional_width_65(mut den: i64) -> u32 {
         if ((width) > (18_u32)) { 18_u32 } else { width }
     };
 }
-pub unsafe fn __pow10_66(mut n: u32) -> i64 {
+pub unsafe fn __pow10_65(mut n: u32) -> i64 {
     let mut value: i64 = 1_i64;
     'loop_: while ((n) != (0_u32)) {
         'for_body: {
@@ -4139,8 +4065,8 @@ pub unsafe fn __pow10_66(mut n: u32) -> i64 {
     }
     return value;
 }
-pub static mut fractional_width_67: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_65((1000 as i64)) });
+pub static mut fractional_width_66: libcc2rs::LazyStatic<u32> =
+    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_64((1000 as i64)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4201,7 +4127,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut February_69: libcc2rs::LazyStatic<std_chrono_month> =
+pub static mut February_68: libcc2rs::LazyStatic<std_chrono_month> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
@@ -4209,7 +4135,7 @@ pub static mut February_69: libcc2rs::LazyStatic<std_chrono_month> =
             __v
         }
     });
-pub static mut Thursday_70: libcc2rs::LazyStatic<std_chrono_weekday> =
+pub static mut Thursday_69: libcc2rs::LazyStatic<std_chrono_weekday> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
@@ -4217,7 +4143,7 @@ pub static mut Thursday_70: libcc2rs::LazyStatic<std_chrono_weekday> =
             __v
         }
     });
-pub unsafe fn operator_literal_y_71(mut n: u64) -> std_chrono_year {
+pub unsafe fn operator_literal_y_70(mut n: u64) -> std_chrono_year {
     return {
         let mut __v: std_chrono_year = ZeroInitialization::zero_init();
         std_chrono_year::constructor_2(&raw mut __v, (n as i32));
@@ -4237,11 +4163,11 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_204 = ({
-                    temporary!(__tmp_205 = operator_literal_y_71(2024_u64,));
-                    operator_div_62(LvalueRef::bind(&mut __tmp_205), 2)
+                    temporary!(__tmp_205 = operator_literal_y_70(2024_u64,));
+                    operator_div_61(LvalueRef::bind(&mut __tmp_205), 2)
                 })
             );
-            operator_div_63(LvalueRef::bind(&mut __tmp_204), 29)
+            operator_div_62(LvalueRef::bind(&mut __tmp_204), 29)
         })
     };
     let mut s : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(&raw const d ) , ) ;
@@ -4306,16 +4232,16 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_214 = ({
-                    temporary!(__tmp_215 = operator_literal_y_71(2023_u64,));
-                    operator_div_61(
+                    temporary!(__tmp_215 = operator_literal_y_70(2023_u64,));
+                    operator_div_60(
                         LvalueRef::bind(&mut __tmp_215),
-                        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut February_69))),
+                        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut February_68))),
                     )
                 })
             );
-            operator_div_64(
+            operator_div_63(
                 LvalueRef::bind(&mut __tmp_214),
-                (*libcc2rs::LazyStatic::get(&raw mut last_47)),
+                (*libcc2rs::LazyStatic::get(&raw mut last_46)),
             )
         })
     };
@@ -4352,7 +4278,7 @@ unsafe fn main_0() -> i32 {
                         std_chrono_weekday::constructor_3(&raw mut __tmp_218, LvalueRef::bind(&s))
                     ))),
                 ),
-                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut Thursday_70))),
+                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut Thursday_69))),
             ) as i32),
         )
     };
@@ -4401,7 +4327,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(temporary!(__tmp_231 = 12))
                 )
             );
-            operator_add_53(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_230))
+            operator_add_52(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_230))
         })
     };
     {
@@ -4498,8 +4424,8 @@ unsafe fn main_0() -> i32 {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut is_steady_39);
-    libcc2rs::LazyStatic::get(&raw mut last_47);
-    libcc2rs::LazyStatic::get(&raw mut fractional_width_67);
-    libcc2rs::LazyStatic::get(&raw mut February_69);
-    libcc2rs::LazyStatic::get(&raw mut Thursday_70);
+    libcc2rs::LazyStatic::get(&raw mut last_46);
+    libcc2rs::LazyStatic::get(&raw mut fractional_width_66);
+    libcc2rs::LazyStatic::get(&raw mut February_68);
+    libcc2rs::LazyStatic::get(&raw mut Thursday_69);
 }

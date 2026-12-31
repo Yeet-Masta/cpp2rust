@@ -821,6 +821,11 @@ bool IsBuiltinVaCopy(const clang::CallExpr *expr);
 
 bool IsConstantEvaluatedQuery(const clang::CallExpr *expr);
 
+// The value of a call that is evaluated at compile time, if it may differ from
+// that of the function at run time, whose translation is of the latter.
+std::optional<clang::APValue> GetCompileTimeResult(const clang::ASTContext &ctx,
+                                                   const clang::CallExpr *call);
+
 bool HasConstantEvaluatedInit(const clang::ASTContext &ctx,
                               const clang::VarDecl *decl);
 

@@ -307,7 +307,7 @@ pub fn __cpp2rust_delete_8(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -322,7 +322,7 @@ pub fn __cpp2rust_delete_9(
     let allocator = allocator.const_cast();
     {
         {
-            let __p = object;
+            let __p = (object).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1220,38 +1220,6 @@ impl std_hash_int_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_type_info {
@@ -1469,7 +1437,7 @@ impl std_default_delete_Tree_ {
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!((40usize > 0_usize), "sizeof(T) > 0");;
         {
-            let __p = p;
+            let __p = (p).clone();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1534,7 +1502,7 @@ impl std_default_delete_std_basic_string_char__std_char_traits_char___std_alloca
         let this = this.const_cast();
         const _: () = assert!((32usize > 0_usize), "sizeof(T) > 0");;
         {
-            let __p = p;
+            let __p = (p).clone();
             if !__p.is_null() {
                 for __i in (0..__p.len()).rev() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -6928,8 +6896,6 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_hash_iterator_std_shared
         __return.write(args.read());
     }
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_shared_ptr_Thrower_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_Thrower_::copy_assign is never defined")

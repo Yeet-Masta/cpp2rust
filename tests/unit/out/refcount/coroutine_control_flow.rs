@@ -1544,38 +1544,6 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(32)]
-pub struct itimerspec {
-    #[offset(0)]
-    #[byte_size(16)]
-    pub it_interval: libcc2rs::Timespec,
-    #[offset(16)]
-    #[byte_size(16)]
-    pub it_value: libcc2rs::Timespec,
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct sigval {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl sigval {
-    pub fn sival_int(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn sival_ptr(this: Ptr<Self>) -> Ptr<AnyPtr> {
-        this.reinterpret_cast()
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
@@ -2423,7 +2391,7 @@ pub fn iota_21(__return: Ptr<Generator_int_>, from: i32, mut to: i32) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -2568,7 +2536,7 @@ pub fn walk_22(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -2738,7 +2706,7 @@ pub fn words_23(
                     let v = v.clone();
                     move || {
                         {
-                            let __p = v;
+                            let __p = (v).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -2750,7 +2718,7 @@ pub fn words_23(
                     let __promise = __promise.clone();
                     move || {
                         {
-                            let __p = __promise;
+                            let __p = (__promise).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -3483,7 +3451,7 @@ pub fn addopt_27(
                     let b = b.clone();
                     move || {
                         {
-                            let __p = b;
+                            let __p = (b).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -3495,7 +3463,7 @@ pub fn addopt_27(
                     let a = a.clone();
                     move || {
                         {
-                            let __p = a;
+                            let __p = (a).clone();
                             if !__p.is_null() {
                                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                                 __p.delete();
@@ -4177,8 +4145,6 @@ return ::libcc2rs::Flow::Return ( () ) ;
     ({ Scheduler::run(LvalueRef::bind(s.as_pointer())) });
     0
 }
-libcc2rs::foreign_struct!(sigval);
-libcc2rs::foreign_struct!(itimerspec);
 impl CopyAssignable for std_tuple_char__int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_char__int_::copy_assign is never defined")

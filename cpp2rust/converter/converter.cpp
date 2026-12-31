@@ -27,6 +27,7 @@
 
 #include "compiler.h"
 #include "converter/call_chains.h"
+#include "converter/complex_numbers.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
@@ -40,6 +41,7 @@
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "converter/threads.h"
+#include "converter/variable_arrays.h"
 
 namespace cpp2rust {
 std::unordered_map<std::string, std::string> Converter::inner_structs_;
@@ -48,6 +50,8 @@ std::string Converter::foreign_functions_;
 std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
 std::vector<std::string> Converter::constant_inits_;
+std::multimap<uint64_t, std::string> Converter::early_inits_;
+std::multimap<uint64_t, std::string> Converter::final_calls_;
 std::unordered_map<std::string, std::vector<std::string>>
     Converter::global_references_;
 Converter::RecordIndex Converter::record_decls_;
@@ -350,12 +354,14 @@ void Converter::ConstructStaticInPlace(clang::QualType type,
 void Converter::EmitGlobalInits(Model model, std::string &out) {
   out += model == Model::kUnsafe ? "pub unsafe fn __cpp2rust_init_globals() {\n"
                                  : "pub fn __cpp2rust_init_globals() {\n";
-  for (const auto *inits : {&constant_inits_, &global_inits_}) {
-    for (const auto &line : *inits) {
-      out += line;
-      out += '\n';
-    }
-  }
+  auto emit = [&](const std::string &line) {
+    out += line;
+    out += '\n';
+  };
+  llvm::for_each(llvm::make_second_range(final_calls_), emit);
+  llvm::for_each(constant_inits_, emit);
+  llvm::for_each(llvm::make_second_range(early_inits_), emit);
+  llvm::for_each(global_inits_, emit);
   out += "}\n";
 }
 
@@ -614,6 +620,11 @@ std::string Converter::ConvertPointeeType(clang::QualType ptr_type) {
 }
 
 bool Converter::VisitBuiltinType(clang::BuiltinType *type) {
+  // That of C has the representation of a void *.
+  if (type->isNullPtrType() && !ctx_.getLangOpts().CPlusPlus) {
+    StrCat(GetUnboxedTypeAsString(ctx_.VoidPtrTy));
+    return false;
+  }
   auto mapped = Mapper::Map(*this, clang::QualType(type, 0));
   if (mapped.empty()) {
     llvm::report_fatal_error(llvm::Twine("no type rule for builtin type: ") +
@@ -910,11 +921,49 @@ std::string Converter::ConvertFreshRValue(
   return MakeFresh(std::move(str));
 }
 
+// Whether the Rust type has more bits than the _BitInt.
+static bool IsPaddedBitInt(const clang::ASTContext &ctx, clang::QualType type) {
+  auto *bit_int = type->getAs<clang::BitIntType>();
+  return bit_int && bit_int->getNumBits() != ctx.getTypeSize(type);
+}
+
+bool Converter::VisitBitIntType(clang::BitIntType *type) {
+  auto size = ctx_.getTypeSize(clang::QualType(type, 0));
+  if (size > 128) {
+    ReportUnsupported("a _BitInt of more than 128 bits");
+  }
+  StrCat(std::format("{}{}", type->isUnsigned() ? 'u' : 'i', size));
+  return false;
+}
+
+bool Converter::VisitComplexType(clang::ComplexType *type) {
+  StrCat("::libcc2rs::Complex<");
+  Convert(type->getElementType());
+  StrCat('>');
+  return false;
+}
+
+bool Converter::VisitVectorType(clang::VectorType *type) {
+  if (type->getElementType()->isBooleanType()) {
+    ReportUnsupported("a vector of booleans");
+  }
+  StrCat(std::format("::libcc2rs::Vector<[{}; {}], ::libcc2rs::Align{}>",
+                     GetUnsafeTypeAsString(type->getElementType()),
+                     type->getNumElements(),
+                     ctx_.getTypeAlign(clang::QualType(type, 0)) / 8));
+  return false;
+}
+
 bool Converter::VisitConstantArrayType(clang::ConstantArrayType *type) {
   StrCat('[');
   Convert(type->getElementType());
   auto size = GetNumAsString(type->getSize());
   StrCat(std::format("; {}]", size.c_str()));
+  return false;
+}
+
+bool Converter::VisitVariableArrayType(clang::VariableArrayType *type) {
+  StrCat(std::format("Box<[{}]>", ToString(type->getElementType())));
   return false;
 }
 
@@ -1300,6 +1349,46 @@ static void DumpVerbose(const clang::Decl *decl) {
   }
 }
 
+// The functions with the attributes constructor and destructor run before and
+// after main.
+void Converter::RegisterStartupFunction(const clang::FunctionDecl *decl) {
+  auto *constructor = decl->getAttr<clang::ConstructorAttr>();
+  auto *destructor = decl->getAttr<clang::DestructorAttr>();
+  if (!constructor && !destructor) {
+    return;
+  }
+  auto name = GetNamedDeclAsString(decl->getCanonicalDecl());
+  if (decl->getNumParams() != 0) {
+    ReportUnsupported("a constructor or destructor function with parameters");
+    return;
+  }
+  auto call = std::format("{}();", name);
+  auto get_priority = [&](auto *attr) {
+    clang::Expr::EvalResult result;
+    return attr->getPriority() &&
+                   attr->getPriority()->EvaluateAsInt(result, ctx_)
+               ? result.Val.getInt().getZExtValue()
+               : kDefaultPriority;
+  };
+  if (constructor) {
+    auto priority = get_priority(constructor);
+    if (priority == kDefaultPriority) {
+      // They run before the variables of the file are initialized.
+      global_inits_.insert(global_inits_.begin() + startup_functions_++, call);
+    } else {
+      early_inits_.emplace(priority, call);
+    }
+  }
+  if (destructor) {
+    // The function that is registered first runs last.
+    final_calls_.emplace(
+        get_priority(destructor),
+        std::format("::libcc2rs::register_exit_handler(Box::new(|| {} "
+                    "{{ {} }}));",
+                    keyword_unsafe_, call));
+  }
+}
+
 bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   if (auto method = clang::dyn_cast<clang::CXXMethodDecl>(decl)) {
     return VisitCXXMethodDecl(method);
@@ -1311,6 +1400,7 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
     return false;
   }
   DumpVerbose(decl);
+  RegisterStartupFunction(decl);
   ScopedValue push_fn(curr_function_, decl);
   std::string function_name;
   if (decl->isMain()) {
@@ -1386,6 +1476,7 @@ void Converter::EmitHoistedDecls(clang::Stmt *body) {
 
 void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
   hoisted_decls_.insert(decl);
+  ScopedValue hoisting(hoisting_, true);
   if (ConvertVarDeclSkipInit(decl)) {
     auto *record = decl->getType()->getAsRecordDecl();
     StrCat(token::kAssign,
@@ -1656,6 +1747,7 @@ bool Converter::LeavesDestructorBody(const clang::Stmt *stmt) const {
 }
 
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
+  ScopedValue constant(constant_evaluated_, decl->isConsteval());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     // The derived classes are destroyed already.
     EmitVPtrWrites(dtor->getParent());
@@ -1858,13 +1950,17 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
 }
 
 void Converter::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
-  if (decl->hasInit()) {
+  if (decl->hasInit() || decl->getType()->isVariableArrayType()) {
     EmitVarAssignment(decl, decl->getInit());
   }
 }
 
 void Converter::EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init) {
   StrCat(GetNamedDeclAsString(decl), token::kAssign);
+  if (!init) {
+    StrCat(ConvertVarDefaultInit(decl), token::kSemiColon);
+    return;
+  }
   ScopedValue extending(extending_decl_, decl);
   ScopedValue constant(constant_evaluated_,
                        decl->hasInit() && HasConstantEvaluatedInit(ctx_, decl));
@@ -1995,7 +2091,7 @@ bool Converter::NeedsScopedDestructor(const clang::VarDecl *decl) const {
     return false;
   }
   return VarTypeNeedsDestructor(decl->getType()) ||
-         decl->hasAttr<clang::CleanupAttr>();
+         decl->hasAttr<clang::CleanupAttr>() || GetArrayDeletion(decl);
 }
 
 bool Converter::NeedsStaticDestructor(const clang::VarDecl *decl) const {
@@ -2039,6 +2135,12 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
 std::string Converter::GetScopeGuard(const clang::VarDecl *decl) {
   auto name = GetNamedDeclAsString(decl);
   auto *cleanup = decl->getAttr<clang::CleanupAttr>();
+  if (auto *deletion = GetArrayDeletion(decl)) {
+    PushExprKind push(*this, ExprKind::Void);
+    return std::format("{{ let {0} = {0}.clone(); ScopeGuard::new(move || {1} "
+                       "{{ {2}; }}) }}",
+                       name, keyword_unsafe_, ToString(deletion));
+  }
   if (!cleanup) {
     return DestructorGuard(name);
   }
@@ -3666,8 +3768,11 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   ScopedValue break_goto(break_goto_, "");
   ScopedValue continue_goto(continue_goto_, "");
   // The operators of the iterators of the program are called directly.
-  bool calls_operators = ExprHasUserDefinedDecl(stmt->getCond()) ||
-                         ExprHasUserDefinedDecl(stmt->getInc());
+  // So are the additions for rows of variable length.
+  bool calls_operators =
+      ExprHasUserDefinedDecl(stmt->getCond()) ||
+      ExprHasUserDefinedDecl(stmt->getInc()) ||
+      clang::isa<clang::CompoundAssignOperator>(stmt->getInc()->IgnoreParens());
   ScopedValue break_loop(break_label_, calls_operators ? "'loop_" : "");
   PushBrace scope(*this);
   Convert(stmt->getInit());
@@ -3849,6 +3954,12 @@ std::string Converter::ConvertScalarCast(std::string str, clang::QualType from,
                                          clang::QualType to) {
   if (GetUnsafeTypeAsString(from) == GetUnsafeTypeAsString(to)) {
     return str;
+  }
+  if (from->isAnyComplexType() || to->isAnyComplexType()) {
+    MarkFresh();
+    return std::format("<{} as ::libcc2rs::CastFrom<{}>>::cast_from({})",
+                       GetUnsafeTypeAsString(to), GetUnsafeTypeAsString(from),
+                       str);
   }
 
   Buffer buf(*this);
@@ -4039,10 +4150,126 @@ void Converter::EmitConstant(const clang::APValue &value,
                         number.isNaN() ? "NAN" : "INFINITY"));
 }
 
+// The generic functions of <stdbit.h>, and those of the compiler like
+// __builtin_clzg.
+bool Converter::ConvertBitQuery(clang::CallExpr *expr) {
+  auto *callee = expr->getDirectCallee();
+  if (!callee || !callee->getBuiltinID() || !callee->getIdentifier()) {
+    return false;
+  }
+  auto name = callee->getName();
+  bool is_stdc =
+      name.consume_front("__builtin_stdc_") || name.consume_front("stdc_");
+  if (is_stdc) {
+    for (llvm::StringRef suffix : {"_uc", "_us", "_ui", "_ul", "_ull"}) {
+      if (name.consume_back(suffix)) {
+        break;
+      }
+    }
+  } else if (name != "__builtin_clzg" && name != "__builtin_ctzg" &&
+             name != "__builtin_popcountg") {
+    return false;
+  }
+  auto type = expr->getArg(0)->getType();
+  auto width = ctx_.getIntWidth(type);
+  auto padding = ctx_.getTypeSize(type) - width;
+  auto x = ConvertFreshRValue(expr->getArg(0));
+  if (type->isBooleanType()) {
+    padding = 0;
+    width = 8;
+    x = std::format("({} as u8)", x);
+  }
+  auto leading_zeros =
+      padding ? std::format("({}.leading_zeros() - {})", x, padding)
+              : std::format("{}.leading_zeros()", x);
+  auto leading_ones = padding
+                          ? std::format("({} << {}).leading_ones()", x, padding)
+                          : std::format("{}.leading_ones()", x);
+  auto trailing_zeros =
+      padding ? std::format("{}.trailing_zeros().min({})", x, width)
+              : std::format("{}.trailing_zeros()", x);
+  auto position = [&](const std::string &count) {
+    return std::format("(({} + 1) % {})", count, width + 1);
+  };
+  std::string value;
+  if (name == "leading_zeros") {
+    value = leading_zeros;
+  } else if (name == "leading_ones") {
+    value = leading_ones;
+  } else if (name == "trailing_zeros") {
+    value = trailing_zeros;
+  } else if (name == "trailing_ones") {
+    value = std::format("{}.trailing_ones()", x);
+  } else if (name == "first_leading_zero") {
+    value = position(leading_ones);
+  } else if (name == "first_leading_one") {
+    value = position(leading_zeros);
+  } else if (name == "first_trailing_zero") {
+    value = position(std::format("{}.trailing_ones()", x));
+  } else if (name == "first_trailing_one") {
+    value = position(trailing_zeros);
+  } else if (name == "count_ones" || name == "__builtin_popcountg") {
+    value = std::format("{}.count_ones()", x);
+  } else if (name == "count_zeros") {
+    value = std::format("({} - {}.count_ones())", width, x);
+  } else if (name == "bit_width") {
+    value = std::format("({} - {})", width, leading_zeros);
+  } else if (name == "has_single_bit") {
+    EmitFresh(std::format("{}.is_power_of_two()", x));
+    return true;
+  } else if (name == "bit_floor") {
+    EmitFresh(
+        std::format("{}.checked_ilog2().map_or(0, |bit| (1 as {}) << bit)", x,
+                    GetUnsafeTypeAsString(type)));
+    return true;
+  } else if (name == "bit_ceil") {
+    value = std::format("{}.checked_next_power_of_two().unwrap_or(0)", x);
+    EmitFresh(padding ? TruncateToBitInt(type, value) : value);
+    return true;
+  } else if (name == "__builtin_clzg" || name == "__builtin_ctzg") {
+    value = name == "__builtin_clzg" ? leading_zeros : trailing_zeros;
+    if (expr->getNumArgs() > 1) {
+      EmitFresh(std::format("(match {} as i32 {{ {} => {}, count => count }})",
+                            value, width, ConvertFreshRValue(expr->getArg(1))));
+      return true;
+    }
+  } else {
+    return false;
+  }
+  EmitFresh(
+      std::format("({} as {})", value, GetUnsafeTypeAsString(expr->getType())));
+  return true;
+}
+
 bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   if (IsConstantEvaluatedQuery(expr)) {
     EmitBoolLiteral(constant_evaluated_);
     return true;
+  }
+  if (expr->getBuiltinCallee() == clang::Builtin::BI__builtin_complex) {
+    EmitFresh(std::format("::libcc2rs::Complex::new({}, {})",
+                          ConvertFreshRValue(expr->getArg(0)),
+                          ConvertFreshRValue(expr->getArg(1))));
+    return true;
+  }
+  if (IsStdDecl(expr->getDirectCallee(), "to_underlying")) {
+    auto type = expr->getType();
+    auto loc = expr->getBeginLoc();
+    Convert(clang::CStyleCastExpr::Create(
+        ctx_, type, clang::VK_PRValue, clang::CK_IntegralCast,
+        expr->getArg(0)->IgnoreParenImpCasts(), nullptr,
+        clang::FPOptionsOverride(), ctx_.getTrivialTypeSourceInfo(type, loc),
+        loc, loc));
+    return true;
+  }
+  if (ConvertBitQuery(expr)) {
+    return true;
+  }
+  if (constant_evaluated_) {
+    if (auto value = GetCompileTimeResult(ctx_, expr)) {
+      EmitConstant(*value, expr->getType());
+      return true;
+    }
   }
   if (auto value = GetLibraryConstant(ctx_, expr)) {
     EmitConstant(*value, expr->getType());
@@ -4800,6 +5027,13 @@ bool Converter::VisitIntegerLiteral(clang::IntegerLiteral *expr) {
   return false;
 }
 
+bool Converter::VisitImaginaryLiteral(clang::ImaginaryLiteral *expr) {
+  EmitFresh(std::format("::libcc2rs::Complex::new(0 as {}, {})",
+                        GetUnsafeTypeAsString(expr->getSubExpr()->getType()),
+                        ConvertFreshRValue(expr->getSubExpr())));
+  return false;
+}
+
 bool Converter::VisitFloatingLiteral(clang::FloatingLiteral *expr) {
   EmitFresh(GetNumAsString(expr->getValue()));
   return false;
@@ -5309,6 +5543,13 @@ std::string Converter::ConvertDowncast(std::string ptr, clang::QualType type,
 bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto *sub_expr = expr->getSubExpr();
   auto type = expr->getType();
+  if (IsComplexCast(expr)) {
+    ConvertComplexCast(expr);
+    return false;
+  }
+  if (ConvertBitIntCast(expr) || ConvertVectorCast(expr)) {
+    return false;
+  }
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_LValueToRValue: {
     PushExprKind push(*this, ExprKind::RValue);
@@ -5495,6 +5736,31 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   return false;
 }
 
+// A cast of an integer to a _BitInt with padding.
+bool Converter::ConvertBitIntCast(clang::CastExpr *expr) {
+  auto *sub_expr = expr->getSubExpr();
+  auto type = expr->getType();
+  if (expr->getCastKind() != clang::CK_IntegralCast ||
+      !IsPaddedBitInt(ctx_, type)) {
+    return false;
+  }
+  auto value = ConvertFreshRValue(sub_expr);
+  EmitFresh(TruncateToBitInt(
+      type, std::format("({}) as {}", value, GetUnsafeTypeAsString(type))));
+  return true;
+}
+
+void Converter::ConvertComplexCast(clang::CastExpr *expr) {
+  auto *sub_expr = expr->getSubExpr();
+  auto to = GetUnsafeTypeAsString(expr->getType().getUnqualifiedType());
+  auto from = GetUnsafeTypeAsString(sub_expr->getType().getUnqualifiedType());
+  auto value = ConvertFreshRValue(sub_expr);
+  EmitFresh(to == from
+                ? value
+                : std::format("<{} as ::libcc2rs::CastFrom<{}>>::cast_from({})",
+                              to, from, value));
+}
+
 void Converter::ConvertConstCast(clang::Expr *expr, const char *suffix) {
   {
     PushParen paren(*this, suffix);
@@ -5505,9 +5771,27 @@ void Converter::ConvertConstCast(clang::Expr *expr, const char *suffix) {
   }
 }
 
+// A cast to a union, an extension of GNU C, initializes the first member of the
+// type.
+void Converter::ConvertUnionCast(clang::ExplicitCastExpr *expr) {
+  auto *sub_expr = expr->getSubExpr();
+  auto *list =
+      new (ctx_) clang::InitListExpr(ctx_, expr->getBeginLoc(), sub_expr,
+                                     expr->getEndLoc(), /*isExplicit=*/true);
+  list->setType(expr->getType());
+  list->setInitializedFieldInUnion(const_cast<clang::FieldDecl *>(
+      clang::CastExpr::getTargetFieldForToUnionCast(
+          expr->getType()->getAsRecordDecl(), sub_expr->getType())));
+  Convert(list);
+}
+
 bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   auto type = expr->getTypeAsWritten();
   auto *sub_expr = expr->getSubExpr();
+  if (expr->getCastKind() == clang::CK_ToUnion) {
+    ConvertUnionCast(expr);
+    return false;
+  }
   if (type->isVoidType()) {
     if (!sub_expr->HasSideEffects(ctx_)) {
       EmitFresh(isVoid() ? "" : "()");
@@ -5518,6 +5802,13 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     PushParen paren(*this);
     PushExprKind push(*this, ExprKind::Void);
     Convert(sub_expr);
+    return false;
+  }
+  if (IsComplexCast(expr)) {
+    ConvertComplexCast(expr);
+    return false;
+  }
+  if (ConvertBitIntCast(expr) || ConvertVectorCast(expr)) {
     return false;
   }
 
@@ -5674,6 +5965,17 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
     return false;
   }
 
+  if (ConvertVectorOperator(expr)) {
+    return false;
+  }
+
+  // The operands have values, even if the result isn't used.
+  std::optional<PushExprKind> operands;
+  if (isVoid() && !expr->isAssignmentOp() && !expr->isCommaOp() &&
+      !expr->isLogicalOp()) {
+    operands.emplace(*this, ExprKind::RValue);
+  }
+
   if (expr->isAssignmentOp() && expr->getLHS()->getType()->isArrayType()) {
     // The object of a compound literal.
     auto *ref = clang::cast<clang::DeclRefExpr>(expr->getLHS());
@@ -5719,10 +6021,16 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
   bool needs_cast = (expr->isComparisonOp() || expr->isLogicalOp()) &&
                     expr->getType()->isIntegerType() &&
                     !expr->getType()->isBooleanType();
+  auto start = rs_code_->size();
   PushParen outer(*this, needs_cast);
   {
     PushParen inner(*this, needs_cast);
     ConvertBinaryOperator(expr);
+  }
+  if (auto opcode = expr->getOpcode();
+      opcode == clang::BO_Add || opcode == clang::BO_Sub ||
+      opcode == clang::BO_Mul || opcode == clang::BO_Shl) {
+    TruncateBitIntResult(expr, start);
   }
   if (needs_cast) {
     ConvertCast(expr->getType());
@@ -5767,6 +6075,9 @@ Converter::GetAssignmentOrder(clang::BinaryOperator *expr) {
     return AssignmentOrder::Once;
   }
   if (lhs->getSourceBitField() && !CanBorrowPlace(lhs)) {
+    return AssignmentOrder::Once;
+  }
+  if (compound && IsPaddedBitInt(ctx_, lhs->getType())) {
     return AssignmentOrder::Once;
   }
   if (auto *field = GetTruncatedBitField(lhs);
@@ -5879,8 +6190,23 @@ void Converter::EmitUpdateOnce(
   MarkFresh();
 }
 
+std::string Converter::TruncateToBitInt(clang::QualType type,
+                                        std::string value) const {
+  auto *bit_int = type->castAs<clang::BitIntType>();
+  unsigned size = ctx_.getTypeSize(type);
+  if (bit_int->isUnsigned()) {
+    auto mask = llvm::APInt::getLowBitsSet(size, bit_int->getNumBits());
+    return std::format("(({}) & 0x{})", value, llvm::toString(mask, 16, false));
+  }
+  return std::format("((({0}) << {1}) >> {1})", value,
+                     size - bit_int->getNumBits());
+}
+
 std::string Converter::TruncateToBitField(const clang::Expr *lhs,
                                           std::string value) const {
+  if (IsPaddedBitInt(ctx_, lhs->getType()) && !lhs->getSourceBitField()) {
+    return TruncateToBitInt(lhs->getType(), std::move(value));
+  }
   auto *field = GetTruncatedBitField(lhs);
   return field ? TruncateToBitField(field, std::move(value)) : value;
 }
@@ -5900,7 +6226,8 @@ std::string Converter::TruncateToBitField(const clang::FieldDecl *field,
 bool Converter::ConvertBitFieldIncAndDec(clang::UnaryOperator *expr) {
   auto *lhs = expr->getSubExpr();
   if (!expr->isIncrementDecrementOp() ||
-      (!GetTruncatedBitField(lhs) && !GetPackedBitField(lhs))) {
+      (!GetTruncatedBitField(lhs) && !GetPackedBitField(lhs) &&
+       !IsPaddedBitInt(ctx_, lhs->getType()))) {
     return false;
   }
   bool block = !*keyword_unsafe_;
@@ -6112,6 +6439,19 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
         expr->getOpcode() == clang::BO_SubAssign ? "-" : "", rhs_value);
   }
 
+  if (computation_result_type->isAnyComplexType()) {
+    std::string_view op = expr->getOpcodeStr();
+    op.remove_suffix(1);
+    auto value = ConvertScalarCast(lhs_value.empty() ? ConvertRValue(lhs)
+                                                     : std::string(lhs_value),
+                                   lhs->getType(), computation_result_type);
+    return ConvertScalarCast(std::format("({} {} {})", value, op,
+                                         rhs_value.empty()
+                                             ? ConvertRValue(expr->getRHS())
+                                             : std::string(rhs_value)),
+                             computation_result_type, lhs->getType());
+  }
+
   // The left operand is converted to the type of the computation, and its
   // result back, unless they are the same.
   bool cast = GetUnsafeTypeAsString(lhs->getType()) !=
@@ -6245,6 +6585,18 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
   return true;
 }
 
+// Truncates the unsigned result of the operator that was emitted at start. The
+// overflow of a signed one is undefined.
+void Converter::TruncateBitIntResult(const clang::Expr *expr, size_t start) {
+  if (!expr->getType()->isUnsignedIntegerType() ||
+      !IsPaddedBitInt(ctx_, expr->getType())) {
+    return;
+  }
+  auto value = rs_code_->substr(start);
+  rs_code_->resize(start);
+  EmitFresh(TruncateToBitInt(expr->getType(), std::move(value)));
+}
+
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
   if (auto str = GetMappedAsString(expr); !str.empty()) {
     EmitFresh(str);
@@ -6255,6 +6607,7 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
     return false;
   }
 
+  auto start = rs_code_->size();
   auto opcode = expr->getOpcode();
   auto *sub_expr = expr->getSubExpr();
   switch (opcode) {
@@ -6284,6 +6637,11 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
     MarkFresh();
     break;
   case clang::UO_LNot: {
+    if (expr->getType()->isVectorType()) {
+      EmitFresh(std::format("({}).lanes_eq(Default::default())",
+                            ConvertFreshRValue(sub_expr)));
+      return false;
+    }
     bool needs_int_cast =
         expr->getType()->isIntegerType() && !expr->getType()->isBooleanType();
     PushParen paren_cast(*this, needs_int_cast);
@@ -6323,6 +6681,9 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
     StrCat(expr->getOpcodeStr(opcode));
     Convert(sub_expr);
     MarkFresh();
+  }
+  if (opcode == clang::UO_Minus || opcode == clang::UO_Not) {
+    TruncateBitIntResult(expr, start);
   }
   return false;
 }
@@ -6393,9 +6754,39 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
   return false;
 }
 
+// `a ?: b` of GNU C evaluates a once.
+bool Converter::VisitBinaryConditionalOperator(
+    clang::BinaryConditionalOperator *expr) {
+  auto *conditional = new (ctx_) clang::ConditionalOperator(
+      expr->getCond(), expr->getQuestionLoc(), expr->getTrueExpr(),
+      expr->getColonLoc(), expr->getFalseExpr(), expr->getType(),
+      expr->getValueKind(), expr->getObjectKind());
+  auto *common = expr->getCommon();
+  if (!common->HasSideEffects(ctx_)) {
+    Convert(conditional);
+    return false;
+  }
+  PushBrace block(*this);
+  auto name = NewTempName();
+  StrCat(std::format("let {} = {};", name, ConvertFreshRValue(common)));
+  auto *value = expr->getOpaqueValue();
+  opaque_values_[value] =
+      common->getType()->isPointerType() ? name + ".clone()" : name;
+  Convert(conditional);
+  opaque_values_.erase(value);
+  return false;
+}
+
 bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
   if (in_place_.expr == expr) {
     ConvertConditionalIntoStorage(expr);
+    return false;
+  }
+  if (expr->getCond()->getType()->isVectorType()) {
+    EmitFresh(std::format("({}).select({}, {})",
+                          ConvertFreshRValue(expr->getCond()),
+                          ConvertFreshRValue(expr->getTrueExpr()),
+                          ConvertFreshRValue(expr->getFalseExpr())));
     return false;
   }
   if (ConvertLValueConditional(expr)) {
@@ -6996,6 +7387,10 @@ bool Converter::VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr) {
     Convert(awaiter->second);
     return false;
   }
+  if (auto value = opaque_values_.find(expr); value != opaque_values_.end()) {
+    EmitFresh(value->second);
+    return false;
+  }
   // The common expression of an array init loop uses the indices of the
   // loops outside it.
   auto outer = array_init_outer_depth_.find(expr);
@@ -7042,6 +7437,152 @@ bool Converter::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
   return false;
 }
 
+// The vectors in the list of an OpenCL vector give all their elements.
+void Converter::ConvertVectorInitList(clang::InitListExpr *expr) {
+  auto *type = expr->getType()->castAs<clang::VectorType>();
+  auto name = GetUnsafeTypeAsString(expr->getType());
+  std::string lanes;
+  std::string vectors;
+  unsigned count = 0;
+  for (auto *init : expr->inits()) {
+    auto value = ConvertFreshRValue(init);
+    if (auto *part = init->getType()->getAs<clang::VectorType>()) {
+      if (part->getNumElements() == type->getNumElements()) {
+        StrCat(value);
+        return;
+      }
+      auto var = std::format("__part{}", count);
+      vectors += std::format("let {} = {}; ", var, value);
+      for (unsigned i = 0; i < part->getNumElements(); ++i, ++count) {
+        lanes += std::format("{}[{}], ", var, i);
+      }
+    } else {
+      lanes += value + ", ";
+      ++count;
+    }
+  }
+  auto vector = std::format(
+      "<{}>::{}([{}])", name,
+      count == type->getNumElements() ? "new" : "from_first", lanes);
+  StrCat(vectors.empty() ? vector : std::format("{{ {}{} }}", vectors, vector));
+}
+
+bool Converter::VisitExtVectorElementExpr(clang::ExtVectorElementExpr *expr) {
+  llvm::SmallVector<uint32_t, 4> lanes;
+  expr->getEncodedElementAccess(lanes);
+  auto *base = expr->getBase();
+  auto loc = expr->getBeginLoc();
+  if (expr->isArrow()) {
+    base = clang::UnaryOperator::Create(
+        ctx_, base, clang::UO_Deref, base->getType()->getPointeeType(),
+        clang::VK_LValue, clang::OK_Ordinary, loc, /*CanOverflow=*/false,
+        clang::FPOptionsOverride());
+  }
+  if (lanes.size() == 1) {
+    ConvertArraySubscript(base,
+                          clang::IntegerLiteral::Create(
+                              ctx_, llvm::APInt(32, lanes[0]), ctx_.IntTy, loc),
+                          expr->getType());
+    return false;
+  }
+  if (!isRValue() && (isLValue() || isAddrOf())) {
+    ReportUnsupported("a pointer to several elements of a vector");
+  }
+  EmitFresh(std::format(
+      "<{}>::pick({}, [{}])", GetUnsafeTypeAsString(expr->getType()),
+      ConvertFreshRValue(base),
+      llvm::join(llvm::map_range(
+                     lanes, [](uint32_t lane) { return std::to_string(lane); }),
+                 ", ")));
+  return false;
+}
+
+bool Converter::VisitShuffleVectorExpr(clang::ShuffleVectorExpr *expr) {
+  std::string indices;
+  for (unsigned i = 2; i < expr->getNumSubExprs(); ++i) {
+    auto index = expr->getShuffleMaskIdx(i - 2).getSExtValue();
+    // The element of the index -1 has any value.
+    indices += std::format("{}, ", index < 0 ? 0 : index);
+  }
+  EmitFresh(std::format("<{}>::shuffle({}, {}, [{}])",
+                        GetUnsafeTypeAsString(expr->getType()),
+                        ConvertFreshRValue(expr->getExpr(0)),
+                        ConvertFreshRValue(expr->getExpr(1)), indices));
+  return false;
+}
+
+bool Converter::VisitConvertVectorExpr(clang::ConvertVectorExpr *expr) {
+  EmitFresh(std::format("<{}>::convert_from({})",
+                        GetUnsafeTypeAsString(expr->getType()),
+                        ConvertFreshRValue(expr->getSrcExpr())));
+  return false;
+}
+
+// Those of vectors whose translation differs from that of scalars.
+bool Converter::ConvertVectorOperator(clang::BinaryOperator *expr) {
+  auto *lhs = expr->getLHS();
+  auto *rhs = expr->getRHS();
+  if (!lhs->getType()->isVectorType()) {
+    return false;
+  }
+  if (auto *lanes =
+          clang::dyn_cast<clang::ExtVectorElementExpr>(lhs->IgnoreParens());
+      lanes && expr->getOpcode() == clang::BO_Assign && !lanes->isArrow()) {
+    llvm::SmallVector<uint32_t, 4> indices;
+    lanes->getEncodedElementAccess(indices);
+    std::string list;
+    for (auto index : indices) {
+      list += std::format("{}, ", index);
+    }
+    auto value = ConvertFreshRValue(rhs);
+    PushBrace brace(*this);
+    StrCat(std::format("let __lanes = {};", value));
+    {
+      PushExprKind push(*this, ExprKind::LValue);
+      Convert(lanes->getBase());
+    }
+    StrCat(std::format(".put([{}], __lanes);", list));
+    if (!isVoid()) {
+      StrCat("__lanes");
+    }
+    return true;
+  }
+  if (!expr->isComparisonOp()) {
+    return false;
+  }
+  auto name = expr->getOpcode() == clang::BO_EQ   ? "eq"
+              : expr->getOpcode() == clang::BO_NE ? "ne"
+              : expr->getOpcode() == clang::BO_LT ? "lt"
+              : expr->getOpcode() == clang::BO_LE ? "le"
+              : expr->getOpcode() == clang::BO_GT ? "gt"
+                                                  : "ge";
+  EmitFresh(std::format("({}).lanes_{}({})", ConvertFreshRValue(lhs), name,
+                        ConvertFreshRValue(rhs)));
+  return true;
+}
+
+// The casts to and from vectors.
+bool Converter::ConvertVectorCast(clang::CastExpr *expr) {
+  auto *sub_expr = expr->getSubExpr();
+  auto type = expr->getType();
+  if (expr->getCastKind() == clang::CK_VectorSplat) {
+    EmitFresh(std::format("<{}>::splat({})", GetUnsafeTypeAsString(type),
+                          ConvertFreshRValue(sub_expr)));
+    return true;
+  }
+  if (expr->getCastKind() != clang::CK_BitCast ||
+      (!type->isVectorType() && !sub_expr->getType()->isVectorType())) {
+    return false;
+  }
+  auto from = GetUnsafeTypeAsString(sub_expr->getType());
+  auto to = GetUnsafeTypeAsString(type);
+  auto value = ConvertFreshRValue(sub_expr);
+  EmitFresh(from == to ? value
+                       : std::format("::libcc2rs::bit_cast::<{}, {}>({})", from,
+                                     to, value));
+  return true;
+}
+
 bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
   auto *syntactic = expr->isSyntacticForm() ? expr : expr->getSyntacticForm();
   if (auto form = expr->getSemanticForm())
@@ -7069,7 +7610,13 @@ bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
   }
 
   auto qual_type = expr->getType();
-  if (qual_type->isScalarType()) {
+  if (qual_type->isVectorType()) {
+    ConvertVectorInitList(expr);
+  } else if (qual_type->isAnyComplexType() && expr->getNumInits() == 2) {
+    StrCat(std::format("::libcc2rs::Complex::new({}, {})",
+                       ConvertFreshRValue(expr->getInit(0)),
+                       ConvertFreshRValue(expr->getInit(1))));
+  } else if (qual_type->isScalarType()) {
     ConvertScalarInitList(expr);
   } else if (qual_type->isRecordType()) {
     ConvertRecordInitList(expr, syntactic->getNumInits() == 0);
@@ -7368,8 +7915,6 @@ void Converter::ConvertArrayInitList(clang::InitListExpr *expr) {
   }
   if (expr->hasArrayFiller()) {
     if (auto arr_ty = ctx_.getAsConstantArrayType(expr->getType())) {
-      assert((arr_ty->getSize().getZExtValue() - expr->getNumInits()) &&
-             "Number of initializers should be less than total size of array");
       for (unsigned i = 0;
            i < arr_ty->getSize().getZExtValue() - expr->getNumInits(); ++i) {
         ConvertVarInit(expr->getArrayFiller()->getType(),
@@ -7453,7 +7998,9 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat("Box::leak(Box::new(");
       Convert(init);
       StrCat("))");
-    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
+    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr);
+               construct &&
+               IsUserDefinedDecl(construct->getConstructor()->getParent())) {
       PushBrace block(*this);
       auto record_name =
           GetRecordName(construct->getConstructor()->getParent());
@@ -8098,6 +8645,12 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
 
 bool Converter::VisitUnaryExprOrTypeTraitExpr(
     clang::UnaryExprOrTypeTraitExpr *expr) {
+  // An extension of GNU C, where the size of void and of functions is 1.
+  if (auto type = expr->getTypeOfArgument();
+      type->isVoidType() || type->isFunctionType()) {
+    EmitFresh("1_usize");
+    return false;
+  }
   const char *fn = nullptr;
   switch (expr->getKind()) {
   case clang::UnaryExprOrTypeTrait::UETT_SizeOf:
@@ -8514,6 +9067,16 @@ std::string Converter::GetArrayDefaultAsString(clang::QualType qual_type) {
     return std::format("[{}; {}]", element_type_as_string,
                        size_as_string.c_str());
   }
+  if (auto *array_type = ctx_.getAsVariableArrayType(qual_type)) {
+    if (hoisting_) {
+      return "Default::default()";
+    }
+    auto element_type = array_type->getElementType();
+    return std::format("(0..{}).map(|_| {}).collect::<Box<[{}]>>()",
+                       ConvertFreshRValue(array_type->getSizeExpr()),
+                       GetDefaultAsString(element_type),
+                       ToString(element_type));
+  }
   if (ctx_.getAsIncompleteArrayType(qual_type)) {
     return "[]";
   }
@@ -8539,6 +9102,15 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
 
   if (auto init = Mapper::MapInitializer(*this, qual_type); !init.empty()) {
     return init;
+  }
+
+  if (qual_type->isNullPtrType()) {
+    return GetDefaultAsString(ctx_.VoidPtrTy);
+  }
+
+  if (qual_type->isAnyComplexType() || qual_type->isVectorType()) {
+    return std::format("<{}>::default()",
+                       ToString(qual_type.getUnqualifiedType()));
   }
 
   if (qual_type->isMemberDataPointerType()) {
@@ -8873,6 +9445,9 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
     place.emplace(*this, ExprKind::LValue);
   }
   Convert(base->IgnoreImpCasts());
+  if (base->getType()->isVectorType()) {
+    StrCat(".lanes");
+  }
   ScopedValue no_autoref(autoref_mut_, std::nullopt);
   PushBracket bracket(*this);
   {
@@ -9900,6 +10475,18 @@ void Converter::ConvertUnsignedArithBinaryOperator(clang::BinaryOperator *op,
   }
 }
 
+// Whether the element of the array is known to exist.
+static bool IsInArrayBounds(clang::ASTContext &ctx,
+                            clang::ArraySubscriptExpr *expr) {
+  auto *array = ctx.getAsConstantArrayType(
+      expr->getBase()->IgnoreParenImpCasts()->getType());
+  clang::Expr::EvalResult index;
+  return array && !expr->getIdx()->isValueDependent() &&
+         expr->getIdx()->EvaluateAsInt(index, ctx) &&
+         index.Val.getInt().getExtValue() >= 0 &&
+         array->getSize().ugt(index.Val.getInt().getZExtValue());
+}
+
 void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
   assert(pointer_type->isPointerType());
   if (auto ase =
@@ -9912,6 +10499,14 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
           inner, ase->getIdx(),
           !pointer_type->getPointeeType().isConstQualified());
       MarkFresh();
+      return;
+    }
+    // The element after the last one has an address, too.
+    if (base->IgnoreParenImpCasts()->getType()->isArrayType() &&
+        !IsStringLiteralExpr(base->IgnoreParenImpCasts()) &&
+        !IsInArrayBounds(ctx_, ase)) {
+      ConvertPointerOffset(base, ase->getIdx(), /*is_addition=*/true);
+      ConvertCast(pointer_type);
       return;
     }
   }

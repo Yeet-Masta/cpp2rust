@@ -44,13 +44,12 @@ c_free((*p.borrow()).to_any());
 `Ptr<u8>` versions from [C Strings](./cstr.md) over the byte view of its
 pointee.
 
-> [!WARNING]
->
-> Two `AnyPtr` values are equal only when they were erased from the same pointer
-> type and compare equal as that type. A `void *` obtained from a `Ptr<i32>` and
-> one obtained from a `Ptr<u8>` into the same allocation compare unequal, where
-> C would consider them the same address. This is set to be fixed by comparing
-> through the byte view instead.
+Two `AnyPtr` values are equal if they point to the same byte, whatever types
+they were erased from.
+
+In GNU C the size of `void` is 1, so arithmetic on a `void *` moves by bytes.
+`AnyPtr` has the same operators and `offset` as `Ptr<T>` for this, which return
+pointers erased from a `Ptr<u8>`.
 
 Casts between `AnyPtr` and integers use the same `to_int` and `from_int` as
 [`Ptr<T>`](./rc.md#integer-casts).

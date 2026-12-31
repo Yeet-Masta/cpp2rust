@@ -175,7 +175,7 @@ fn main_0() -> i32 {
     field!(heap, tag).write(1);
     ({ run_0((heap).clone()) });
     {
-        let __p = heap;
+        let __p = (heap).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
