@@ -1115,7 +1115,7 @@ fn main_0() -> i32 {
 return ;
 ;
 } } ) )));
-                                        std_optional_int_ :: and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , __tmp_4.as_pointer() , RvalueRef ::bind ( __tmp_6.as_pointer() ) , )
+                                        std_optional_int_::and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , __tmp_4.as_pointer() , RvalueRef ::bind ( __tmp_6.as_pointer() ) , )
                                     })
                                 );
                                 temporary!(
@@ -1138,14 +1138,14 @@ return ;
                                             }
                                         )))
                                 );
-                                std_optional_double_ :: transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , __tmp_3.as_pointer() , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
+                                std_optional_double_::transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , __tmp_3.as_pointer() , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
                             })
                         );
                         temporary!(__tmp_9 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ > ,)>::new ( | __return: Ptr< std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ > , | { { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(__return.clone(), Ptr::<i8 >::from_string_literal(b"none" ) ) ;
 return ;
 ;
 } } ) )));
-                        std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: or_else_46_class__lambda_at_optional_monadic_cpp_33_27_ ( RvalueRef::bind(__object) , r.clone() , RvalueRef ::bind ( __tmp_9.as_pointer() ) , )
+                        std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::or_else_46_class__lambda_at_optional_monadic_cpp_33_27_ ( RvalueRef::bind(__object) , r.clone() , RvalueRef ::bind ( __tmp_9.as_pointer() ) , )
                     })
                 }
             );
@@ -1202,7 +1202,7 @@ return ;
                     }
                 )))
             );
-            std_optional_std_unique_ptr_int__std_default_delete_int___ :: transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(p .as_pointer() ) , q.clone() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
+            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(p .as_pointer() ) , q.clone() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
         })
     });
     {
@@ -1294,7 +1294,7 @@ return ;
                 },
                 {
                     ((( { std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(temporary!(__tmp_22, ( { temporary!(__tmp_23 = Rc::new(RefCell::new(FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { { let x = x.const_cast(); return x.with(|__s| __s . k ) ;
-} } ) ))); std_optional_M_ :: transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(m .as_pointer() ) , __tmp_22.as_pointer() , RvalueRef ::bind ( __tmp_23.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().read())
+} } ) ))); std_optional_M_::transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(m .as_pointer() ) , __tmp_22.as_pointer() , RvalueRef ::bind ( __tmp_23.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().read())
                 },
             ) {
                 (__tmp_17, mut __tmp_21) => {
@@ -1313,10 +1313,10 @@ return ;
         {
             {
                 let mut __tmp_24 = {
-                    ((( { std_optional_int_ :: value_33 ( RvalueRef::bind(temporary!(__tmp_25, ( { let __object = temporary!(__tmp_26 = Rc::new(RefCell::new(<std_optional_int_ >::default() ))); temporary!(__tmp_27 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< std_optional_int_ > ,)>::new ( | __return: Ptr< std_optional_int_ > , | { { { temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_optional_int_::constructor_6_1(__return.clone(), RvalueRef::bind(temporary!(__tmp_28 = Rc::new(RefCell::new(3 ))) )) } ;
+                    ((( { std_optional_int_::value_33 ( RvalueRef::bind(temporary!(__tmp_25, ( { let __object = temporary!(__tmp_26 = Rc::new(RefCell::new(<std_optional_int_ >::default() ))); temporary!(__tmp_27 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< std_optional_int_ > ,)>::new ( | __return: Ptr< std_optional_int_ > , | { { { temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_optional_int_::constructor_6_1(__return.clone(), RvalueRef::bind(temporary!(__tmp_28 = Rc::new(RefCell::new(3 ))) )) } ;
 return ;
 ;
-} } ) ))); std_optional_int_ :: or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , __tmp_25.as_pointer() , RvalueRef ::bind ( __tmp_27.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().read())
+} } ) ))); std_optional_int_::or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , __tmp_25.as_pointer() , RvalueRef ::bind ( __tmp_27.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().read())
                 };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_24)));
             };

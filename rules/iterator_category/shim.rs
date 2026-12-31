@@ -123,7 +123,7 @@ macro_rules! iterator_tag {
     ($tag:ty: $($category:ident),*) => {
         $(impl $category for $tag {})*
 
-        impl ByteRepr for $tag {}
+        impl ByteRepr for $tag { const IS_OBJECT: bool = true; }
 
         impl crate::ZeroInitialization for $tag {
             fn zero_init() -> Self {
@@ -500,7 +500,9 @@ macro_rules! random_access_iterator {
             }
         }
 
-        impl<T: $bound + 'static> ByteRepr for $name<T> {}
+        impl<T: $bound + 'static> ByteRepr for $name<T> {
+            const IS_OBJECT: bool = true;
+        }
 
         impl<T: $bound> $name<T> {
             fn pointer(&self) -> $ptr {

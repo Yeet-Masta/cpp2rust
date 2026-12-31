@@ -20,6 +20,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std_exception, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std_exception),
+    pub __destroy: unsafe fn(*mut std_exception),
     pub what: unsafe fn(LvalueRef<Const<std_exception>>) -> *const libc::c_char,
 }
 impl std_exception {
@@ -39,6 +40,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
             std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
@@ -63,6 +68,14 @@ impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = (this.as_ptr() as *mut std_exception);
+        let __p = (__p as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -190,6 +203,10 @@ impl std_bad_typeid {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std_bad_typeid, __base) as *mut std_bad_typeid);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_bad_typeid::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -230,6 +247,14 @@ impl std_bad_typeid {
     unsafe fn delete_virtual(__p: *mut std_bad_typeid) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_typeid {
+    unsafe fn destroy_virtual(this: LvalueRef<std_bad_typeid>) {
+        let __p = (this.as_ptr() as *mut std_bad_typeid);
+        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -289,6 +314,7 @@ pub struct std___any_value_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___any_value, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___any_value),
+    pub __destroy: unsafe fn(*mut std___any_value),
     pub clone: unsafe fn(LvalueRef<Const<std___any_value>>) -> *mut std___any_value,
     pub type_: unsafe fn(LvalueRef<Const<std___any_value>>) -> LvalueRef<Const<std_type_info>>,
 }
@@ -306,6 +332,7 @@ impl std___any_value {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
         type_: |__this| pure_virtual_call(),
     };
@@ -340,6 +367,14 @@ impl std___any_value {
     unsafe fn delete_virtual(__p: *mut std___any_value) {
         let __p = (__p as *mut std___any_value);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_value {
+    unsafe fn destroy_virtual(this: LvalueRef<std___any_value>) {
+        let __p = (this.as_ptr() as *mut std___any_value);
+        let __p = (__p as *mut std___any_value);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -431,6 +466,11 @@ impl std___any_holder_double_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___any_holder_double_, __base)
+                as *mut std___any_holder_double_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         clone: |__this| unsafe {
             std___any_holder_double_::clone(LvalueRef::bind(
                 (derived_ptr!(
@@ -491,6 +531,14 @@ impl std___any_holder_double_ {
     unsafe fn delete_virtual(__p: *mut std___any_holder_double_) {
         let __p = (base_ptr!(__p, __base) as *mut std___any_value);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_holder_double_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___any_holder_double_>) {
+        let __p = (this.as_ptr() as *mut std___any_holder_double_);
+        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1165,15 +1213,15 @@ pub struct std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__in
     size_: usize,
     compare_: std_less_std_type_index_,
 }
-impl std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(<std_less_std_type_index_ >::default() ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-} pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+impl std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(<std_less_std_type_index_ >::default() ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__reset ( LvalueRef::bind(this ) , ) ;
+} pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__reset ( LvalueRef::bind(this ) , ) ;
+std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } pub unsafe fn constructor_8(this: *mut Self, other: RvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >, ) { let other = (other.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); (&raw mut (*this).header_).write(( * other ) . header_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); ( * other ) . header_ = (Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ;
-std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __reset ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
+std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); return ( * this ) . size_ ;
-} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
-std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-} pub unsafe fn lower_bound_53 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_type_index >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let key = (key.as_ptr() as *const std_type_index ); return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_::constructor_2(&raw mut __v, std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __lower_bound_71_class_std_type_index ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( key ) , ) ) ;
+} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
+std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__reset ( LvalueRef::bind(this ) , ) ;
+} pub unsafe fn lower_bound_53 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_type_index >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let key = (key.as_ptr() as *const std_type_index ); return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_::constructor_2(&raw mut __v, std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__lower_bound_71_class_std_type_index ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( key ) , ) ) ;
 __v } ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_tree_link , ) -> LvalueRef<Const<std_type_index >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_type_index__int_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_tree_node_std_pair_const_std_type_index__int__, __base) as *const std___cpp2rust_tree_node_std_pair_const_std_type_index__int__ ) ) . value ) , ) ).as_ptr() as *const std_type_index ) ) ;
 } unsafe fn __unique_parent ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_type_index >>, ) -> *mut std___cpp2rust_tree_link { let this = (this.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let key = (key.as_ptr() as *const std_type_index ); let mut parent : *mut std___cpp2rust_tree_link = ( * this ) . header_ ;
@@ -1205,7 +1253,7 @@ __v } ;
 ( * ( * this ) . header_ ) . left = ( * this ) . header_ ;
 ( * ( * this ) . header_ ) . right = ( * this ) . header_ ;
 ( * this ) . size_ = 0_usize ;
-} unsafe fn __destroy ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_tree_link , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); 'loop_: while ! ( ( link ).is_null() ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , ( * link ) . right , ) ;
+} unsafe fn __destroy ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_tree_link , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); 'loop_: while ! ( ( link ).is_null() ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , ( * link ) . right , ) ;
 let mut left : *mut std___cpp2rust_tree_link = ( * link ) . left ;
 ;
 ;
@@ -1247,16 +1295,16 @@ link = ( * link ) . left ;
 } else { link = ( * link ) . right ;
 } } return bound ;
 } }
-impl Destructible for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
+impl Destructible for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
 { let __p = ( * this ) . header_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
-impl CopyAssignable for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: clear ( LvalueRef::bind(this ) , ) ;
+impl CopyAssignable for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::clear ( LvalueRef::bind(this ) , ) ;
 ( * this ) . compare_ = ( * other ) . compare_ ;
-std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl MoveAssignable for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >, ) -> LvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: clear ( LvalueRef::bind(this ) , ) ;
+impl MoveAssignable for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ >, ) -> LvalueRef<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::clear ( LvalueRef::bind(this ) , ) ;
 let mut header : *mut std___cpp2rust_tree_link = ( * this ) . header_ ;
 ;
 ;
@@ -1286,21 +1334,21 @@ impl Upcast<std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__i
 impl Downcast<std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___> for std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ ) -> *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___  { (derived_ptr!(__p, std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___, __base) as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ) } }
 impl std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<std_type_index >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); return LvalueRef ::bind ( { temporary!(__tmp_0: (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_0, std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_0 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
+ } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<std_type_index >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); return LvalueRef ::bind ( { temporary!(__tmp_0: (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_0, std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_0 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ >>, ) { let _a0 = (_a0.as_ptr() as *const std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::constructor_7(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::constructor_8(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn try_emplace_9 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) , key: RvalueRef<std_type_index >, ) { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: __try_emplace_12_class_std_type_index ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
+ } }); } pub unsafe fn try_emplace_9 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) , key: RvalueRef<std_type_index >, ) { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___::__try_emplace_12_class_std_type_index ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
 return ;
 ;
-} unsafe fn __try_emplace_12_class_std_type_index ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) , key: RvalueRef<std_type_index >, ) { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
+} unsafe fn __try_emplace_12_class_std_type_index ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_type_index__int___false_, bool) , key: RvalueRef<std_type_index >, ) { let this = (this.as_ptr() as *mut std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ ); let key = (key.as_ptr() as *mut std_type_index ); let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
 ;
 ;
-if ( parent ).is_null() { __return .write ( ((std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: lower_bound_53 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ), (false )) ) ;
+if ( parent ).is_null() { __return .write ( ((std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::lower_bound_53 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ), (false )) ) ;
 return ;
 ;
-} __return .write ( ((std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: __attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , { let __p: *mut std___cpp2rust_tree_node_std_pair_const_std_type_index__int__  = Box::leak(Box::new(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__ >::zero_init())); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_2_2(__p, <std___cpp2rust_mapped >::default() , RvalueRef::bind(key )) ;
+} __return .write ( ((std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::__attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , { let __p: *mut std___cpp2rust_tree_node_std_pair_const_std_type_index__int__  = Box::leak(Box::new(<std___cpp2rust_tree_node_std_pair_const_std_type_index__int__ >::zero_init())); std___cpp2rust_tree_node_std_pair_const_std_type_index__int__::constructor_2_2(__p, <std___cpp2rust_mapped >::default() , RvalueRef::bind(key )) ;
 __p } , ) ), (true )) ) ;
 return ;
 ;
@@ -1865,8 +1913,8 @@ pub struct std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_ind
     hash_: std_hash_std_type_index_,
     equal_: std_equal_to_std_type_index_,
 }
-impl std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { pub unsafe fn constructor_3(this: *mut Self, values: ParameterObject<CxxInitializerList<(std_type_index, Vec<libc::c_char>)> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_type_index_ >>, equal: LvalueRef<Const<std_equal_to_std_type_index_ >>, ) { let values = (values.as_ptr() as *mut CxxInitializerList<(std_type_index, Vec<libc::c_char>)> ); let hash = (hash.as_ptr() as *const std_hash_std_type_index_ ); let equal = (equal.as_ptr() as *const std_equal_to_std_type_index_ ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * hash ) ); (&raw mut (*this).equal_).write(( * equal ) ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , 1_usize , ) ;
-{ } ( { let _count: usize  = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , _count , ) } ) ;
+impl std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { pub unsafe fn constructor_3(this: *mut Self, values: ParameterObject<CxxInitializerList<(std_type_index, Vec<libc::c_char>)> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_type_index_ >>, equal: LvalueRef<Const<std_equal_to_std_type_index_ >>, ) { let values = (values.as_ptr() as *mut CxxInitializerList<(std_type_index, Vec<libc::c_char>)> ); let hash = (hash.as_ptr() as *const std_hash_std_type_index_ ); let equal = (equal.as_ptr() as *const std_equal_to_std_type_index_ ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * hash ) ); (&raw mut (*this).equal_).write(( * equal ) ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(this ) , 1_usize , ) ;
+{ } ( { let _count: usize  = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(this ) , _count , ) } ) ;
 { ;
 let mut __begin0 : *const (std_type_index, Vec<libc::c_char>) = (( * values ) ).begin() ;
 ;
@@ -1877,17 +1925,17 @@ let mut __end0 : *const (std_type_index, Vec<libc::c_char>) = (( * values ) ).en
 'loop_: for _ in Iterator::new( (& mut __begin0 ).bind_lvalue() , (& mut __end0 ).bind_lvalue_const() ) { let value : *const (std_type_index, Vec<libc::c_char>) = & ( * __begin0 ) ;
 ;
 ;
-{ let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_, bool)  = ZeroInitialization::zero_init(); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: insert_24 ( LvalueRef::bind(this ) , &raw mut __v , LvalueRef ::bind ( value ) , ) ;
+{ let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_, bool)  = ZeroInitialization::zero_init(); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::insert_24 ( LvalueRef::bind(this ) , &raw mut __v , LvalueRef ::bind ( value ) , ) ;
 } ;
-} } } pub unsafe fn constructor_4(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+} } } pub unsafe fn constructor_4(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } pub unsafe fn constructor_5(this: *mut Self, other: RvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >, ) { let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); (&raw mut (*this).head_).write(( * other ) . head_ ); (&raw mut (*this).buckets_).write(( * other ) . buckets_ ); (&raw mut (*this).bucket_count_).write(( * other ) . bucket_count_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).max_load_factor_).write(( * other ) . max_load_factor_ ); (&raw mut (*this).next_resize_).write(( * other ) . next_resize_ ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); ( * other ) . head_ = (Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ;
 ( * other ) . buckets_ = std::ptr::null_mut() ;
 ( * other ) . size_ = 0_usize ;
 ( * other ) . next_resize_ = 0_usize ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
 } pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); return ( * this ) . size_ ;
-} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , ) ;
-( { let _count: usize  = ( * this ) . bucket_count_ ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , _count , ) } ) ;
+} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , ) ;
+( { let _count: usize  = ( * this ) . bucket_count_ ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(this ) , _count , ) } ) ;
 } pub unsafe fn swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); swap((& mut ( * this ) . head_ ).bind_lvalue(), (& mut ( * other ) . head_ ).bind_lvalue()) ;
 swap((& mut ( * this ) . buckets_ ).bind_lvalue(), (& mut ( * other ) . buckets_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
@@ -1899,14 +1947,14 @@ swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).b
 } pub unsafe fn insert_24 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_, bool) , value: LvalueRef<Const<(std_type_index, Vec<libc::c_char>) >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let value = (value.as_ptr() as *const (std_type_index, Vec<libc::c_char>) ); { let mut code : usize = std_hash_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_type_index__std_basic_string_char__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_type_index ) ) , ) ;
 ;
 ;
-{ let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __find_66_class_std_type_index ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_type_index__std_basic_string_char__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_type_index ) ) , code , ) ;
+{ let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__find_66_class_std_type_index ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_type_index__std_basic_string_char__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_type_index ) ) , code , ) ;
 ;
 ;
 if ! ( node ).is_null() { __return .write ( (({ let mut __v: std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ) ;
 __v } ), (false )) ) ;
 return ;
 ;
-} } __return .write ( ((std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __attach ( LvalueRef::bind(this ) , { let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  = Box::leak(Box::new(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init())); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_1(__p, LvalueRef::bind(value )) ;
+} } __return .write ( ((std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__attach ( LvalueRef::bind(this ) , { let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  = Box::leak(Box::new(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init())); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_1_1(__p, LvalueRef::bind(value )) ;
 __p } , code , ) ), (true )) ) ;
 return ;
 ;
@@ -1931,11 +1979,11 @@ if ( ( needed ) >= ( ( ( * this ) . bucket_count_ as f64 ) ) ) { let mut count :
 ;
 ;
 if ( ( count ) < ( ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ) ) { count = ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ;
-} ( { let _count: usize  = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __next_bucket_count ( LvalueRef::bind(this ) , count , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __rehash ( LvalueRef::bind(this ) , _count , ) } ) ;
+} ( { let _count: usize  = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__next_bucket_count ( LvalueRef::bind(this ) , count , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__rehash ( LvalueRef::bind(this ) , _count , ) } ) ;
 } else { ( * this ) . next_resize_ = ( ( ( ( ( ( * this ) . bucket_count_ as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
-} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_ { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __grow ( LvalueRef::bind(this ) , 1_usize , ) ;
+} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_ { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__grow ( LvalueRef::bind(this ) , 1_usize , ) ;
 ( * node ) . code = code ;
-( { let _bucket: usize  = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __link_first ( LvalueRef::bind(this ) , (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) , _bucket , ) } ) ;
+( { let _bucket: usize  = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__link_first ( LvalueRef::bind(this ) , (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) , _bucket , ) } ) ;
 } ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_pair_const_std_type_index__std_basic_string_char____false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ) ;
 __v } ;
@@ -1946,13 +1994,13 @@ return ;
 ;
 } ( * link ) . next = ( * ( * this ) . head_ ) . next ;
 ( * ( * this ) . head_ ) . next = link ;
-if ! ( ( ( * link ) . next ).is_null() ) { ( * ( * this ) . buckets_ . offset ( ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __bucket ( LvalueRef::bind(( this ) .cast_const() ) , ( ( * link ) . next ) .cast_const() , ) ) as isize ) ) = link ;
+if ! ( ( ( * link ) . next ).is_null() ) { ( * ( * this ) . buckets_ . offset ( ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) , ( ( * link ) . next ) .cast_const() , ) ) as isize ) ) = link ;
 } ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) = ( * this ) . head_ ;
 } unsafe fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
 ;
 ;
 ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset_buckets ( LvalueRef::bind(this ) , count , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset_buckets ( LvalueRef::bind(this ) , count , ) ;
 let mut previous : *mut std___cpp2rust_hash_link = std::ptr::null_mut() ;
 ;
 ;
@@ -1962,10 +2010,10 @@ let mut previous_bucket : usize = 0_usize ;
 'loop_: while ! ( ( link ).is_null() ) { let mut next : *mut std___cpp2rust_hash_link = ( * link ) . next ;
 ;
 ;
-let mut bucket : usize = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __bucket ( LvalueRef::bind(( this ) .cast_const() ) , ( link ) .cast_const() , ) ;
+let mut bucket : usize = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) , ( link ) .cast_const() , ) ;
 ;
 ;
-{ std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __link_first ( LvalueRef::bind(this ) , link , bucket , ) ;
+{ std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__link_first ( LvalueRef::bind(this ) , link , bucket , ) ;
 } previous = link ;
 previous_bucket = bucket ;
 link = next ;
@@ -1983,7 +2031,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 } i .prefix_inc() ;
 } } } unsafe fn __reset ( this: LvalueRef<Self> , mut count : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
 ( * this ) . size_ = 0_usize ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset_buckets ( LvalueRef::bind(this ) , count , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset_buckets ( LvalueRef::bind(this ) , count , ) ;
 } unsafe fn __destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
 ;
 ;
@@ -1995,7 +2043,7 @@ if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) ;
 ::std::mem::drop(Box::from_raw(__p)) } } ;
 link = next ;
 } ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
-} unsafe fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(this ) , ( * other ) . bucket_count_ , ) ;
+} unsafe fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(this ) , ( * other ) . bucket_count_ , ) ;
 let mut last : *mut std___cpp2rust_hash_link = ( * this ) . head_ ;
 ;
 ;
@@ -2008,7 +2056,7 @@ __p } ;
 ;
 ( * node ) . code = ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ ) ) . code ;
 ( * last ) . next = (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ;
-let mut bucket : usize = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __bucket ( LvalueRef::bind(( this ) .cast_const() ) , (base_ptr!(node , __base) as *const std___cpp2rust_hash_link ) , ) ;
+let mut bucket : usize = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) , (base_ptr!(node , __base) as *const std___cpp2rust_hash_link ) , ) ;
 ;
 ;
 if ( ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ).is_null() { ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) = last ;
@@ -2024,14 +2072,14 @@ if ( ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ).is_null() { 
 } let mut link : *mut std___cpp2rust_hash_link = ( * ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ) . next ;
 ;
 ;
-'loop_: while ( ! ( ( link ).is_null() ) ) && ( ( ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __bucket ( LvalueRef::bind(this ) , ( link ) .cast_const() , ) ) == ( bucket ) ) ) { let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ ) ;
+'loop_: while ( ! ( ( link ).is_null() ) ) && ( ( ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__bucket ( LvalueRef::bind(this ) , ( link ) .cast_const() , ) ) == ( bucket ) ) ) { let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ ) ;
 ;
 ;
 if ( ( ( ( * node ) . code ) == ( code ) ) ) && ( std_equal_to_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . equal_ ) , LvalueRef ::bind ( key ) , LvalueRef ::bind ( ((std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__key ( ( link ) .cast_const() , ) ).as_ptr() as *const std_type_index ) ) , ) ) { return node ;
 } link = ( * link ) . next ;
 } return std::ptr::null_mut() ;
 } }
-impl Destructible for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , ) ;
+impl Destructible for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , ) ;
 { let __p = ( * this ) . buckets_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
@@ -2040,16 +2088,16 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 { let __p = ( * this ) . head_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
-impl CopyAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __destroy ( LvalueRef::bind(this ) , ) ;
+impl CopyAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__destroy ( LvalueRef::bind(this ) , ) ;
 ( * this ) . hash_ = ( * other ) . hash_ ;
 ( * this ) . equal_ = ( * other ) . equal_ ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl MoveAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: clear ( LvalueRef::bind(this ) , ) ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+impl MoveAssignable for std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::clear ( LvalueRef::bind(this ) , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 ( * other ) . next_resize_ = 0_usize ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 static mut small_9: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
@@ -2312,14 +2360,14 @@ impl Downcast<std_unordered_map_std_type_index__std_basic_string_char___std_hash
 impl std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ { pub unsafe fn operator_index_3 ( this: LvalueRef<Self> , key: RvalueRef<std_type_index >, ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ ); let key = (key.as_ptr() as *mut std_type_index ); let mut code : usize = std_hash_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , LvalueRef ::bind ( key ) , ) ;
 ;
 ;
-let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __find_66_class_std_type_index ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , code , ) ;
+let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__find_66_class_std_type_index ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , code , ) ;
 ;
 ;
 if ( node ).is_null() { node = { let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___  = Box::leak(Box::new(<std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ >::zero_init())); std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___::constructor_2_3(__p, <std___cpp2rust_mapped >::default() , RvalueRef::bind(key )) ;
 __p } ;
-std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , node , code , ) ;
+std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , node , code , ) ;
 } return LvalueRef ::bind ( & mut (( * node ) . value ).1 ) ;
-} pub unsafe fn at_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_type_index >>, ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ ); let key = (key.as_ptr() as *const std_type_index ); let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = ( { let _key: *const std_type_index  = key ; let _code: usize  = std_hash_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , LvalueRef ::bind ( key ) , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: __find_66_class_std_type_index ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( _key ) , _code , ) } ) ;
+} pub unsafe fn at_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_type_index >>, ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *mut std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ ); let key = (key.as_ptr() as *const std_type_index ); let mut node : *mut std___cpp2rust_hash_node_std_pair_const_std_type_index__std_basic_string_char___ = ( { let _key: *const std_type_index  = key ; let _code: usize  = std_hash_std_type_index_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , LvalueRef ::bind ( key ) , ) ; std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::__find_66_class_std_type_index ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( _key ) , _code , ) } ) ;
 ;
 ;
 if ( node ).is_null() { throwing___throw_out_of_range_11 ( c"unordered_map::at" .as_ptr() , ) ;
@@ -2344,6 +2392,7 @@ pub struct B_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut B, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut B),
+    pub __destroy: unsafe fn(*mut B),
 }
 impl B {
     const __VTABLE_0: B_VTable = B_VTable {
@@ -2363,6 +2412,10 @@ impl B {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
 }
 impl Polymorphic for B {
@@ -2379,6 +2432,14 @@ impl B {
     unsafe fn delete_virtual(__p: *mut B) {
         let __p = (__p as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl B {
+    unsafe fn destroy_virtual(this: LvalueRef<B>) {
+        let __p = (this.as_ptr() as *mut B);
+        let __p = (__p as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2446,6 +2507,10 @@ impl D {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
 }
 impl Upcast<B> for D {
@@ -2472,6 +2537,14 @@ impl D {
     unsafe fn delete_virtual(__p: *mut D) {
         let __p = (base_ptr!(__p, __base) as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl D {
+    unsafe fn destroy_virtual(this: LvalueRef<D>) {
+        let __p = (this.as_ptr() as *mut D);
+        let __p = (base_ptr!(__p, __base) as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2638,6 +2711,10 @@ impl M {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, M, __base_1.__base) as *mut M);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
 }
 impl Upcast<Other> for M {
@@ -2684,6 +2761,14 @@ impl M {
     unsafe fn delete_virtual(__p: *mut M) {
         let __p = (base_ptr!(__p, __base_1.__base) as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl M {
+    unsafe fn destroy_virtual(this: LvalueRef<M>) {
+        let __p = (this.as_ptr() as *mut M);
+        let __p = (base_ptr!(__p, __base_1.__base) as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2934,7 +3019,7 @@ __v } ), (std::slice::from_raw_parts((c"D" .as_ptr() ), (0..).take_while(|&i| *(
     {
         temporary!(__tmp_8: std_type_index = ZeroInitialization::zero_init());
         temporary!(__tmp_9: std_type_index = ZeroInitialization::zero_init());
-        libc:: printf ( c"%s %s %zu\n" .as_ptr() as *const libc::c_char , ( (( * ((( { temporary!(__tmp_8, std_type_index::constructor_1(&raw mut __tmp_8, LvalueRef::bind(((type_info_of_0 ( { let __p: *const B  = b ; if __p.is_null() { std::ptr::null() } else { let __p = (__p as *mut B ); (*__p).__vptr.get().__type.name_unsafe() } } , ) ).as_ptr() as *const std_type_info ) )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(&raw mut names ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).as_ptr() ) , ( (( * ((( { temporary!(__tmp_9, std_type_index::constructor_1(&raw mut __tmp_9, LvalueRef::bind(((type_info_of_0 ( c"d" .as_ptr() , ) ).as_ptr() as *const std_type_info ) )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: at_4 ( LvalueRef::bind(&raw mut names ) , LvalueRef ::bind ( & mut __tmp_9 ) , ) } ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).as_ptr() ) , ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_ :: size ( LvalueRef::bind(&raw const names . __base ) , ) ) , )
+        libc:: printf ( c"%s %s %zu\n" .as_ptr() as *const libc::c_char , ( (( * ((( { temporary!(__tmp_8, std_type_index::constructor_1(&raw mut __tmp_8, LvalueRef::bind(((type_info_of_0 ( { let __p: *const B  = b ; if __p.is_null() { std::ptr::null() } else { let __p = (__p as *mut B ); (*__p).__vptr.get().__type.name_unsafe() } } , ) ).as_ptr() as *const std_type_info ) )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(&raw mut names ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).as_ptr() ) , ( (( * ((( { temporary!(__tmp_9, std_type_index::constructor_1(&raw mut __tmp_9, LvalueRef::bind(((type_info_of_0 ( c"d" .as_ptr() , ) ).as_ptr() as *const std_type_info ) )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____::at_4 ( LvalueRef::bind(&raw mut names ) , LvalueRef ::bind ( & mut __tmp_9 ) , ) } ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ).as_ptr() ) , ( std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___true_::size ( LvalueRef::bind(&raw const names . __base ) , ) ) , )
     };
     object!(order, std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___::constructor_1());
     {
@@ -2951,7 +3036,7 @@ __v } ), (std::slice::from_raw_parts((c"D" .as_ptr() ), (0..).take_while(|&i| *(
     };
     {
         temporary!(__tmp_13: std_type_index = ZeroInitialization::zero_init());
-        libc:: printf ( c"%zu %d\n" .as_ptr() as *const libc::c_char , ( std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_ :: size ( LvalueRef::bind(&raw const order . __base ) , ) ) , ( ( * ((( { temporary!(__tmp_13, std_type_index::constructor_1(&raw mut __tmp_13, LvalueRef::bind(((type_info_of_0 ( c"i" .as_ptr() , ) ).as_ptr() as *const std_type_info ) )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut order ) , RvalueRef ::bind ( & mut __tmp_13 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) , )
+        libc:: printf ( c"%zu %d\n" .as_ptr() as *const libc::c_char , ( std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___true_::size ( LvalueRef::bind(&raw const order . __base ) , ) ) , ( ( * ((( { temporary!(__tmp_13, std_type_index::constructor_1(&raw mut __tmp_13, LvalueRef::bind(((type_info_of_0 ( c"i" .as_ptr() , ) ).as_ptr() as *const std_type_info ) )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut order ) , RvalueRef ::bind ( & mut __tmp_13 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) , )
     };
     object!(a, (std_any), |a| {
         temporary!(__tmp_14: f64 = ZeroInitialization::zero_init());
@@ -3074,6 +3159,10 @@ impl std_logic_error {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std_logic_error, __base) as *mut std_logic_error);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_logic_error::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -3114,6 +3203,14 @@ impl std_logic_error {
     unsafe fn delete_virtual(__p: *mut std_logic_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    unsafe fn destroy_virtual(this: LvalueRef<std_logic_error>) {
+        let __p = (this.as_ptr() as *mut std_logic_error);
+        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -3236,6 +3333,11 @@ impl std_out_of_range {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p =
+                (derived_ptr!(__this, std_out_of_range, __base.__base) as *mut std_out_of_range);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_logic_error::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -3281,6 +3383,14 @@ impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_out_of_range {
+    unsafe fn destroy_virtual(this: LvalueRef<std_out_of_range>) {
+        let __p = (this.as_ptr() as *mut std_out_of_range);
+        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

@@ -169,7 +169,7 @@ impl MoveAssignable for std_unique_ptr_M__std_default_delete_M__ {
             ));
             let _arg1: *mut std___unique_ptr_data_M_ptr__std_default_delete_M___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_M_ptr__std_default_delete_M___true_ :: __assign_8_struct_M_ptr_struct_std_default_delete_struct_M__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_M_ptr__std_default_delete_M___true_::__assign_8_struct_M_ptr_struct_std_default_delete_struct_M__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }

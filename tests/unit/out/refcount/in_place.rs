@@ -95,6 +95,7 @@ pub struct std___any_value_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<std___any_value>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___any_value>),
+    pub __destroy: fn(Ptr<std___any_value>),
     pub clone: fn(LvalueRef<Const<std___any_value>>) -> Ptr<std___any_value>,
     pub type_: fn(LvalueRef<Const<std___any_value>>) -> LvalueRef<Const<std_type_info>>,
 }
@@ -112,6 +113,7 @@ impl std___any_value {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
         type_: |__this| pure_virtual_call(),
     };
@@ -141,6 +143,14 @@ impl std___any_value {
     fn delete_virtual(__p: Ptr<std___any_value>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_value {
+    fn destroy_virtual(this: LvalueRef<std___any_value>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -228,6 +238,11 @@ impl std___any_holder_P_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std___any_holder_P_>(offset_of_field!(std___any_holder_P_, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         clone: |__this| {
             std___any_holder_P_::clone(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<std___any_holder_P_>(offset_of_field!(
@@ -285,6 +300,14 @@ impl std___any_holder_P_ {
     fn delete_virtual(__p: Ptr<std___any_holder_P_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_holder_P_ {
+    fn destroy_virtual(this: LvalueRef<std___any_holder_P_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

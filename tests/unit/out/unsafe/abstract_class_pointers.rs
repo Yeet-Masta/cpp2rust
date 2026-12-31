@@ -17,6 +17,7 @@ pub struct Obs_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Obs, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Obs),
+    pub __destroy: unsafe fn(*mut Obs),
     pub on: unsafe fn(LvalueRef<Obs>, i32) -> i32,
 }
 impl Obs {
@@ -33,6 +34,7 @@ impl Obs {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         on: |__this, __a0| pure_virtual_call(),
     };
     pub unsafe fn on_virtual(this: LvalueRef<Obs>, __a0: i32) -> i32 {
@@ -54,6 +56,14 @@ impl Obs {
     unsafe fn delete_virtual(__p: *mut Obs) {
         let __p = (__p as *mut Obs);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Obs {
+    unsafe fn destroy_virtual(this: LvalueRef<Obs>) {
+        let __p = (this.as_ptr() as *mut Obs);
+        let __p = (__p as *mut Obs);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -106,6 +116,10 @@ impl P {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, P, __base) as *mut P);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         on: |__this, __a0| unsafe {
             P::on(
                 LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut Obs), P, __base) as *mut P)),
@@ -144,6 +158,14 @@ impl P {
     unsafe fn delete_virtual(__p: *mut P) {
         let __p = (base_ptr!(__p, __base) as *mut Obs);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl P {
+    unsafe fn destroy_virtual(this: LvalueRef<P>) {
+        let __p = (this.as_ptr() as *mut P);
+        let __p = (base_ptr!(__p, __base) as *mut Obs);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

@@ -85,7 +85,9 @@ impl CDir {
     }
 }
 
-impl ByteRepr for CDir {}
+impl ByteRepr for CDir {
+    const IS_OBJECT: bool = true;
+}
 
 impl ByteRepr for ::libc::dirent {}
 

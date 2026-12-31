@@ -681,7 +681,7 @@ impl std_deque_int__std_allocator_int__ {
                 std_deque_int__std_allocator_int__::begin_17(LvalueRef::bind(&raw const (*other)));
             let _last: std___cpp2rust_deque_iterator_int__true_ =
                 std_deque_int__std_allocator_int__::end_20(LvalueRef::bind(&raw const (*other)));
-            std_deque_int__std_allocator_int__ :: __append_63_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(this ) , _first , _last , )
+            std_deque_int__std_allocator_int__::__append_63_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(this ) , _first , _last , )
         });
     }
     pub unsafe fn begin_16(this: LvalueRef<Self>) -> std___cpp2rust_deque_iterator_int__false_ {
@@ -1207,7 +1207,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
     ) -> std___cpp2rust_deque_iterator_std_basic_string_char___false_ {
         let this = (this.as_ptr()
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___);
-        return std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: __iterator ( LvalueRef::bind(( this ) .cast_const() ) , 0_usize , ) ;
+        return std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__iterator ( LvalueRef::bind(( this ) .cast_const() ) , 0_usize , ) ;
     }
     pub unsafe fn end_19(
         this: LvalueRef<Self>,
@@ -1231,7 +1231,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
             );
         }
         'loop_: while (((*this).size_) < (count)) {
-            std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: emplace_back_44 ( LvalueRef::bind(this ) , ) ;
+            std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::emplace_back_44 ( LvalueRef::bind(this ) , ) ;
         }
     }
     pub unsafe fn resize_33(
@@ -1871,7 +1871,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     );
-    std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: emplace_front_47_const_char__ref_arr2arr ( LvalueRef::bind(&raw mut s ) , & std::mem::transmute(*b"z\0") , ) ;
+    std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::emplace_front_47_const_char__ref_arr2arr ( LvalueRef::bind(&raw mut s ) , & std::mem::transmute(*b"z\0") , ) ;
     std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::resize_32(
         LvalueRef::bind(&raw mut s),
         5_usize,

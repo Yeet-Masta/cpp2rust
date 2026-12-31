@@ -221,6 +221,7 @@ pub struct std___cpp2rust_callable_base_int__Base_ref__int__VTable {
         ::std::any::TypeId,
     ) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>),
+    pub __destroy: fn(Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>),
     pub call: fn(
         LvalueRef<std___cpp2rust_callable_base_int__Base_ref__int_>,
         LvalueRef<Base>,
@@ -249,6 +250,7 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
                 None
             },
             __delete: |_| pure_virtual_call(),
+            __destroy: |_| pure_virtual_call(),
             call: |__this, __a0, __a1| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
         };
@@ -284,6 +286,14 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_base_int__Base_ref__int_ {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__Base_ref__int_>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -361,6 +371,10 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
             },
+            __destroy: |__this| {
+                let __p = (__this).derived_ptr::<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>(offset_of_field!(std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_, __base));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+            },
             call: |__this, __a0, __a1| {
                 std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::call(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>(offset_of_field!(std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_, __base))), __a0,__a1,)
             },
@@ -429,6 +443,16 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
+    fn destroy_virtual(
+        this: LvalueRef<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>,
+    ) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -757,7 +781,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
         let this = this.as_pointer();
         let args = args.as_pointer();
         return ({
-            std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ :: __call_4_0_1_int ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( (args ).clone() ) , )
+            std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__::__call_4_0_1_int ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( (args ).clone() ) , )
         });
     }
     fn __call_4_0_1_int(
@@ -955,6 +979,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Base>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Base>),
+    pub __destroy: fn(Ptr<Base>),
     pub v: fn(LvalueRef<Base>, i32) -> i32,
 }
 impl Base {
@@ -974,6 +999,10 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         v: |__this, __a0| Base::v(LvalueRef::bind(__this.as_pointer()), __a0),
     };
@@ -997,6 +1026,14 @@ impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1073,6 +1110,10 @@ impl Derived {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Derived>(offset_of_field!(Derived, __base_1));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         v: |__this, __a0| {
             Derived::v(
                 LvalueRef::bind(
@@ -1125,6 +1166,14 @@ impl Derived {
     fn delete_virtual(__p: Ptr<Derived>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base_1));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Derived {
+    fn destroy_virtual(this: LvalueRef<Derived>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base_1));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

@@ -65,6 +65,10 @@ bool IsCodeUnitStringLiteral(const clang::StringLiteral *expr);
 
 bool IsUserDefinedDecl(const clang::Decl *decl);
 
+// Whether decl is the union that std::aligned_storage gives, or a member of it,
+// which has no translation rule, as its size is part of its type.
+bool IsAlignedStorage(const clang::Decl *decl);
+
 // A RecursiveASTVisitor visits the specializations of a class template at its
 // first declaration. Calls fn, until it returns false, on those of a template
 // that decl defines, if that first declaration is in a system header.
@@ -695,6 +699,10 @@ bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type);
 
 bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
+
+// The type and the number of the elements of a std::array.
+std::optional<std::pair<clang::QualType, uint64_t>>
+GetStdArray(clang::QualType type);
 
 // Whether field is a member of a union with a non-trivial copy or destructor,
 // which is constructed and destroyed as an object rather than by its bytes.

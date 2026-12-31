@@ -18,6 +18,7 @@ pub struct S_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut S, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut S),
+    pub __destroy: unsafe fn(*mut S),
     pub area: unsafe fn(LvalueRef<Const<S>>) -> f64,
 }
 impl S {
@@ -34,6 +35,7 @@ impl S {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         area: |__this| pure_virtual_call(),
     };
     pub unsafe fn area_virtual(this: LvalueRef<Const<S>>) -> f64 {
@@ -55,6 +57,14 @@ impl S {
     unsafe fn delete_virtual(__p: *mut S) {
         let __p = (__p as *mut S);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl S {
+    unsafe fn destroy_virtual(this: LvalueRef<S>) {
+        let __p = (this.as_ptr() as *mut S);
+        let __p = (__p as *mut S);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -114,6 +124,10 @@ impl Q {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Q, __base) as *mut Q);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| unsafe {
             Q::area(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const S), Q, __base) as *const Q),
@@ -150,6 +164,14 @@ impl Q {
     unsafe fn delete_virtual(__p: *mut Q) {
         let __p = (base_ptr!(__p, __base) as *mut S);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Q {
+    unsafe fn destroy_virtual(this: LvalueRef<Q>) {
+        let __p = (this.as_ptr() as *mut Q);
+        let __p = (base_ptr!(__p, __base) as *mut S);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

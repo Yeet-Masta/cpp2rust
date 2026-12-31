@@ -206,6 +206,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Base>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Base>),
+    pub __destroy: fn(Ptr<Base>),
     pub get: fn(LvalueRef<Const<Base>>) -> i32,
 }
 impl Base {
@@ -224,6 +225,10 @@ impl Base {
         __delete: |__this| {
             let __p = __this;
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         get: |__this| Base::get(LvalueRef::bind(__this.const_cast())),
     };
@@ -247,6 +252,14 @@ impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -306,6 +319,10 @@ impl Der {
             let __p = (__this).derived_ptr::<Der>(offset_of_field!(Der, __base));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Der>(offset_of_field!(Der, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         get: |__this| {
             Der::get(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Der>(offset_of_field!(Der, __base)),
@@ -343,6 +360,14 @@ impl Der {
     fn delete_virtual(__p: Ptr<Der>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Der {
+    fn destroy_virtual(this: LvalueRef<Der>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

@@ -299,6 +299,7 @@ pub struct std___control_block_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___control_block, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___control_block),
+    pub __destroy: unsafe fn(*mut std___control_block),
     pub dispose: unsafe fn(LvalueRef<std___control_block>),
     pub deleter: unsafe fn(
         LvalueRef<std___control_block>,
@@ -319,6 +320,7 @@ impl std___control_block {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
@@ -359,6 +361,14 @@ impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    unsafe fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = (this.as_ptr() as *mut std___control_block);
+        let __p = (__p as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -460,6 +470,11 @@ impl std___pointer_block_InOut_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___pointer_block_InOut_, __base)
+                as *mut std___pointer_block_InOut_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___pointer_block_InOut_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -507,6 +522,14 @@ impl std___pointer_block_InOut_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_InOut_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_InOut_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_InOut_>) {
+        let __p = (this.as_ptr() as *mut std___pointer_block_InOut_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -583,6 +606,11 @@ impl std___pointer_block_In_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___pointer_block_In_, __base)
+                as *mut std___pointer_block_In_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___pointer_block_In_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -630,6 +658,14 @@ impl std___pointer_block_In_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_In_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_In_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_In_>) {
+        let __p = (this.as_ptr() as *mut std___pointer_block_In_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1136,6 +1172,7 @@ pub struct Io_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Io, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Io),
+    pub __destroy: unsafe fn(*mut Io),
 }
 impl Io {
     const __VTABLE_0: Io_VTable = Io_VTable {
@@ -1155,6 +1192,10 @@ impl Io {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
 }
 impl Polymorphic for Io {
@@ -1171,6 +1212,14 @@ impl Io {
     unsafe fn delete_virtual(__p: *mut Io) {
         let __p = (__p as *mut Io);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Io {
+    unsafe fn destroy_virtual(this: LvalueRef<Io>) {
+        let __p = (this.as_ptr() as *mut Io);
+        let __p = (__p as *mut Io);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1233,6 +1282,10 @@ impl In {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (VirtualBase::<Io>::owner(__this as *mut _) as *mut In);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
     const __VTABLE_1: In_VTable = In_VTable {
         __type: TypeInfo::of::<In>(c"2In"),
@@ -1275,6 +1328,14 @@ impl In {
     unsafe fn delete_virtual(__p: *mut In) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl In {
+    unsafe fn destroy_virtual(this: LvalueRef<In>) {
+        let __p = (this.as_ptr() as *mut In);
+        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1373,6 +1434,10 @@ impl Out {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (VirtualBase::<Io>::owner(__this as *mut _) as *mut Out);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
     const __VTABLE_1: Out_VTable = Out_VTable {
         __type: TypeInfo::of::<Out>(c"3Out"),
@@ -1417,6 +1482,14 @@ impl Out {
     unsafe fn delete_virtual(__p: *mut Out) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Out {
+    unsafe fn destroy_virtual(this: LvalueRef<Out>) {
+        let __p = (this.as_ptr() as *mut Out);
+        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1522,6 +1595,10 @@ impl InOut {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (VirtualBase::<Io>::owner(__this as *mut _) as *mut InOut);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
     };
     const __VTABLE_1: In_VTable = In_VTable {
         __type: TypeInfo::of::<InOut>(c"5InOut"),
@@ -1622,6 +1699,14 @@ impl InOut {
     unsafe fn delete_virtual(__p: *mut InOut) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl InOut {
+    unsafe fn destroy_virtual(this: LvalueRef<InOut>) {
+        let __p = (this.as_ptr() as *mut InOut);
+        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

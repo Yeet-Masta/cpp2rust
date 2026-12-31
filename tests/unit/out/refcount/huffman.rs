@@ -130,7 +130,7 @@ impl std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_pt
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
-                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
+                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
             });
         }
     }
@@ -142,7 +142,7 @@ impl std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_pt
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
         ({
-            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __reset ( LvalueRef::bind(this.clone()) , (p ).clone() , )
+            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__reset ( LvalueRef::bind(this.clone()) , (p ).clone() , )
         });
     }
 }
@@ -202,7 +202,7 @@ impl std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
-                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
+                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
             });
         }
     }
@@ -216,7 +216,7 @@ impl std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
         ({
-            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __reset ( LvalueRef::bind(this.clone()) , (p ).clone() , )
+            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__reset ( LvalueRef::bind(this.clone()) , (p ).clone() , )
         });
     }
 }
@@ -355,7 +355,7 @@ impl std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarr
         >,
     ) {
         let other = other.as_pointer();
-        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
     }
     pub fn operator_index(
         this: LvalueRef<Const<Self>>,
@@ -381,7 +381,7 @@ impl Destructible
         let this = this.as_pointer();
         if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
             ({
-                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Ptr<MinHeapNode>>::null());
@@ -400,7 +400,7 @@ impl MoveAssignable
         let this = this.as_pointer();
         let other = other.as_pointer();
         ({
-            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __assign_8_class_MinHeapNode_ptrptr_struct_std_default_delete_class_MinHeapNode_ptrarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__assign_8_class_MinHeapNode_ptrptr_struct_std_default_delete_class_MinHeapNode_ptrarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
         });
         return LvalueRef::bind((this).clone());
     }
@@ -430,7 +430,7 @@ impl std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ {
         other: RvalueRef<std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__>,
     ) {
         let other = other.as_pointer();
-        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<MinHeapNode> {
         let this = this.const_cast();
@@ -451,7 +451,7 @@ impl Destructible for std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHe
         let this = this.as_pointer();
         if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
             ({
-                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<MinHeapNode>::null());
@@ -465,7 +465,7 @@ impl MoveAssignable for std_unique_ptr_MinHeapNodearrarr__std_default_delete_Min
         let this = this.as_pointer();
         let other = other.as_pointer();
         ({
-            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __assign_8_class_MinHeapNode_ptr_struct_std_default_delete_class_MinHeapNodearrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__assign_8_class_MinHeapNode_ptr_struct_std_default_delete_class_MinHeapNodearrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
         });
         return LvalueRef::bind((this).clone());
     }
@@ -814,7 +814,7 @@ impl MinHeap {
             'loop_: while (i < n) {
                 'for_body: {
                     let __rhs = ({
-                        MinHeap :: Alloc ( LvalueRef::bind(this.clone()) , ((( { std_unique_ptr_chararrarr__std_default_delete_chararrarr__ :: operator_index ( LvalueRef::bind((data ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) , ((( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((freq ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) , )
+                        MinHeap::Alloc ( LvalueRef::bind(this.clone()) , ((( { std_unique_ptr_chararrarr__std_default_delete_chararrarr__ :: operator_index ( LvalueRef::bind((data ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) , ((( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((freq ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) , )
                     });
                     (( { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , arr) ) , ( field!(this , size) .with_mut(|__v| __v. postfix_inc ()) as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
                 }

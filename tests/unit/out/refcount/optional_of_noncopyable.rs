@@ -21,6 +21,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
     pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
 }
 impl std_exception {
@@ -40,6 +41,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
     };
@@ -63,6 +68,14 @@ impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -128,6 +141,11 @@ impl std_runtime_error {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| {
             std_runtime_error::what(LvalueRef::bind(
                 (__this.const_cast())
@@ -168,6 +186,14 @@ impl std_runtime_error {
     fn delete_virtual(__p: Ptr<std_runtime_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -223,6 +249,7 @@ pub struct std_error_category_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<std_error_category>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std_error_category>),
+    pub __destroy: fn(Ptr<std_error_category>),
     pub name: fn(LvalueRef<Const<std_error_category>>) -> Ptr<i8>,
     pub message: fn(LvalueRef<Const<std_error_category>>, Ptr<Vec<i8>>, i32),
     pub default_error_condition:
@@ -249,6 +276,7 @@ impl std_error_category {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         name: |__this| pure_virtual_call(),
         message: |__this, __a0, __a1| pure_virtual_call(),
         default_error_condition: |__this, __a0| {
@@ -316,6 +344,14 @@ impl std_error_category {
     fn delete_virtual(__p: Ptr<std_error_category>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_error_category {
+    fn destroy_virtual(this: LvalueRef<std_error_category>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -637,6 +673,13 @@ impl std___cpp2rust_generic_category {
             ));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         name: |__this| {
             std___cpp2rust_generic_category::name(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
@@ -716,6 +759,14 @@ impl std___cpp2rust_generic_category {
     }
 }
 impl std___cpp2rust_generic_category {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_generic_category>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_generic_category {
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
         return Ptr::<i8>::from_string_literal(b"generic");
@@ -770,6 +821,13 @@ impl std___cpp2rust_system_category {
                 __base
             ));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         name: |__this| {
             std___cpp2rust_system_category::name(LvalueRef::bind(
@@ -866,6 +924,14 @@ impl std___cpp2rust_system_category {
     }
 }
 impl std___cpp2rust_system_category {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_system_category>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_system_category {
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
         return Ptr::<i8>::from_string_literal(b"system");
@@ -956,6 +1022,12 @@ impl std_system_error {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| {
             std_runtime_error::what(LvalueRef::bind(
                 (__this.const_cast())
@@ -1004,6 +1076,14 @@ impl std_system_error {
     fn delete_virtual(__p: Ptr<std_system_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_system_error {
+    fn destroy_virtual(this: LvalueRef<std_system_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1354,7 +1434,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         ({
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_int__std_default_delete_int__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_int__std_default_delete_int__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
         });
         return LvalueRef::bind((this).clone());
     }

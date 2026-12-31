@@ -8,7 +8,9 @@ use crate::{ByteRepr, CChar, StringChars, ZeroInitialization, ZeroInitialization
 #[derive(Default, Clone, Copy)]
 pub struct StringHash;
 
-impl ByteRepr for StringHash {}
+impl ByteRepr for StringHash {
+    const IS_OBJECT: bool = true;
+}
 
 impl ZeroInitialization for StringHash {
     fn zero_init() -> Self {

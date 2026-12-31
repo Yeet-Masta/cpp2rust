@@ -17,7 +17,8 @@ fn byte_size(attrs: &[Attribute]) -> Option<Expr> {
     attr_arg(attrs, "byte_size")
 }
 
-pub fn expand(input: TokenStream) -> TokenStream {
+// Records also have a zero-initialized value.
+pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let Data::Struct(data) = &input.data else {
@@ -38,6 +39,28 @@ pub fn expand(input: TokenStream) -> TokenStream {
         quote! {
             fn byte_align() -> usize {
                 #align
+            }
+        }
+    });
+
+    // Whether a field has no bytes.
+    let is_object = fields
+        .iter()
+        .filter(|field| !crate::record::is_bit_field(field))
+        .map(|field| {
+            let ty = &field.ty;
+            if crate::record::is_object(field) {
+                quote! { true }
+            } else {
+                quote! { <#ty as ::libcc2rs::ByteRepr>::IS_OBJECT }
+            }
+        });
+    let object = is_record.then(|| {
+        quote! {
+            const IS_OBJECT: bool = false #(|| #is_object)*;
+
+            fn zero_object(_size: usize) -> Self {
+                ::libcc2rs::ZeroInitialization::zero_init()
             }
         }
     });
@@ -94,6 +117,8 @@ pub fn expand(input: TokenStream) -> TokenStream {
             }
 
             #align
+
+            #object
 
             #[allow(unused_variables)]
             fn to_bytes(&self, buf: &mut [u8]) {

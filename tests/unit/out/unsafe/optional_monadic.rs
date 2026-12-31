@@ -1120,7 +1120,7 @@ unsafe fn main_0() -> i32 {
 return ;
 ;
 } } ) );
-                                        std_optional_int_ :: and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_6 , RvalueRef ::bind ( & mut __tmp_8 ) , )
+                                        std_optional_int_::and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_6 , RvalueRef ::bind ( & mut __tmp_8 ) , )
                                     })
                                 )));
                                 temporary!(
@@ -1142,14 +1142,14 @@ return ;
                                         }
                                     )
                                 );
-                                std_optional_double_ :: transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_5 , RvalueRef ::bind ( & mut __tmp_10 ) , )
+                                std_optional_double_::transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_5 , RvalueRef ::bind ( & mut __tmp_10 ) , )
                             })
                         )));
                         temporary!(__tmp_11 = FnPtr::<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)>::new ( | __return: *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ , | { unsafe { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(__return, & std::mem::transmute(*b"none\0") ) ;
 return ;
 ;
 } } ) );
-                        std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: or_else_46_class__lambda_at_optional_monadic_cpp_33_27_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_11 ) , )
+                        std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::or_else_46_class__lambda_at_optional_monadic_cpp_33_27_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_11 ) , )
                     })
                 }
             );
@@ -1197,7 +1197,7 @@ return ;
                     }
                 )
             );
-            std_optional_std_unique_ptr_int__std_default_delete_int___ :: transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(&raw mut p ) , q , RvalueRef ::bind ( & mut __tmp_14 ) , )
+            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(&raw mut p ) , q , RvalueRef ::bind ( & mut __tmp_14 ) , )
         })
     });
     {
@@ -1280,7 +1280,7 @@ return ;
             {
                 (__tmp_19,) => {
                     (( * __tmp_19 ) ).put((( * ((std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_23, ( { temporary!(__tmp_24 = FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { unsafe { let x = (x.as_ptr() as *const M ); return ( * x ) . k ;
-} } ) ); std_optional_M_ :: transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(&raw const m ) , &raw mut __tmp_23 , RvalueRef ::bind ( & mut __tmp_24 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) ) ));
+} } ) ); std_optional_M_::transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(&raw const m ) , &raw mut __tmp_23 , RvalueRef ::bind ( & mut __tmp_24 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) ) ));
                 }
             };
             {
@@ -1295,10 +1295,10 @@ return ;
         {
             {
                 let mut __tmp_25 = {
-                    ( * ((std_optional_int_ :: value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_26, ( { let __object = &mut ( * (temporary!(__tmp_27 = <std_optional_int_ >::default() ) ) ) ; temporary!(__tmp_28 = FnPtr::<fn(*mut std_optional_int_ ,)>::new ( | __return: *mut std_optional_int_ , | { unsafe { { temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());std_optional_int_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_29 = 3 ) )) } ;
+                    ( * ((std_optional_int_::value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_26, ( { let __object = &mut ( * (temporary!(__tmp_27 = <std_optional_int_ >::default() ) ) ) ; temporary!(__tmp_28 = FnPtr::<fn(*mut std_optional_int_ ,)>::new ( | __return: *mut std_optional_int_ , | { unsafe { { temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());std_optional_int_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_29 = 3 ) )) } ;
 return ;
 ;
-} } ) ); std_optional_int_ :: or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , &raw mut __tmp_26 , RvalueRef ::bind ( & mut __tmp_28 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) )
+} } ) ); std_optional_int_::or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , &raw mut __tmp_26 , RvalueRef ::bind ( & mut __tmp_28 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) )
                 };
                 (*libcc2rs::cout_unsafe()).put((__tmp_25));
             };

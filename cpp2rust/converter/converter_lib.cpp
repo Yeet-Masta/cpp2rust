@@ -295,6 +295,19 @@ static bool IsAnonymousUnionObject(const clang::Decl *decl) {
   return record && record->isAnonymousStructOrUnion();
 }
 
+bool IsAlignedStorage(const clang::Decl *decl) {
+  for (auto *context = decl->getDeclContext(); context->isRecord();
+       context = context->getParent()) {
+    auto *record =
+        clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(context);
+    if (record && record->isInStdNamespace() &&
+        record->getName() == "aligned_storage") {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool IsUserDefinedDecl(const clang::Decl *decl) {
   const auto &ctx = decl->getASTContext();
   const auto &src_mgr = ctx.getSourceManager();
@@ -323,6 +336,9 @@ bool IsUserDefinedDecl(const clang::Decl *decl) {
     if (!use_definition(tag, tag->getDefinition())) {
       return false;
     }
+  }
+  if (clang::isa<clang::CXXRecordDecl>(decl) && IsAlignedStorage(decl)) {
+    return true;
   }
   auto src_loc = decl->getLocation();
   if (auto *spec =
@@ -4061,6 +4077,17 @@ bool RefersToPointer(const clang::Stmt *stmt) {
 bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   return !cxx || cxx->hasTrivialDefaultConstructor();
+}
+
+std::optional<std::pair<clang::QualType, uint64_t>>
+GetStdArray(clang::QualType type) {
+  auto *spec = clang::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+      type->getAsCXXRecordDecl());
+  if (!spec || !spec->isInStdNamespace() || spec->getName() != "array") {
+    return std::nullopt;
+  }
+  auto &args = spec->getTemplateArgs();
+  return std::pair(args[0].getAsType(), args[1].getAsIntegral().getZExtValue());
 }
 
 bool IsObjectInUnion(const clang::FieldDecl *field) {

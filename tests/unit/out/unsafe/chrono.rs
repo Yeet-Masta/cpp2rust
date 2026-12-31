@@ -19,7 +19,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = (other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__);
-        (&raw mut (*this).count_).write({ temporary!(__tmp_0: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__ :: count ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = duration_cast_0 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_0: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = duration_cast_0 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -93,7 +93,7 @@ impl std_chrono_duration_long__std_ratio_1__1000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = (other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__);
-        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000__ :: count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_1 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_1 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -158,7 +158,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = (other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__);
-        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__ :: count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_2 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_2 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -207,7 +207,7 @@ impl std_chrono_duration_double__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     ) {
         let other = (other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000__);
-        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_double__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_double__std_ratio_1__1__ :: count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_3 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_double__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_double__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_3 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -756,8 +756,8 @@ pub unsafe fn operator_sub_16(
         temporary!(__tmp_27: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         temporary!(__tmp_28: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_27 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ :: time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
-            temporary!(__tmp_28 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ :: time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            temporary!(__tmp_27 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_28 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
             operator_sub_10(
                 LvalueRef::bind(&mut __tmp_27),
                 LvalueRef::bind(&mut __tmp_28),
@@ -814,7 +814,7 @@ impl std_chrono_system_clock {
             (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
                 &(*(temporary!(
                     __tmp_31 = ({
-                        temporary!(__tmp_32 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ :: time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
+                        temporary!(__tmp_32 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
                         duration_cast_4(LvalueRef::bind(&mut __tmp_32))
                     })
                 ))),
@@ -1004,7 +1004,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut now: std_chrono_duration_long__std_ratio_1__1000000000__ = {
         temporary!(__tmp_46: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
-        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ :: time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_46 = std_chrono_system_clock::now ( ) ) ) ) ) , )
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_46 = std_chrono_system_clock::now ( ) ) ) ) ) , )
     };
     {
         temporary!(__tmp_47: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());

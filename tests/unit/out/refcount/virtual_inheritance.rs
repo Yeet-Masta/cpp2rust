@@ -24,6 +24,7 @@ pub struct A_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<A>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<A>),
+    pub __destroy: fn(Ptr<A>),
     pub f: fn(LvalueRef<Const<A>>) -> i32,
     pub g: fn(LvalueRef<A>) -> i32,
 }
@@ -44,6 +45,10 @@ impl A {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| A::f(LvalueRef::bind(__this.const_cast())),
         g: |__this| A::g(LvalueRef::bind(__this.as_pointer())),
@@ -72,6 +77,14 @@ impl A {
     fn delete_virtual(__p: Ptr<A>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl A {
+    fn destroy_virtual(this: LvalueRef<A>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -163,6 +176,10 @@ impl B {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = VirtualBase::<A>::owner::<B>(&(__this));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| {
             B::f(LvalueRef::bind(VirtualBase::<A>::owner::<B>(
                 &(__this.const_cast()),
@@ -201,6 +218,14 @@ impl B {
     fn delete_virtual(__p: Ptr<B>) {
         let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl B {
+    fn destroy_virtual(this: LvalueRef<B>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -321,6 +346,10 @@ impl C {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = VirtualBase::<A>::owner::<C>(&(__this));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| {
             A::f(LvalueRef::bind(
                 (VirtualBase::<A>::owner::<C>(&(__this.const_cast())))
@@ -384,6 +413,14 @@ impl C {
     fn delete_virtual(__p: Ptr<C>) {
         let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl C {
+    fn destroy_virtual(this: LvalueRef<C>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -520,6 +557,10 @@ impl D {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = VirtualBase::<A>::owner::<D>(&(__this));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| {
             B::f(LvalueRef::bind(
                 (VirtualBase::<A>::owner::<D>(&(__this.const_cast())))
@@ -614,6 +655,14 @@ impl D {
     fn delete_virtual(__p: Ptr<D>) {
         let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl D {
+    fn destroy_virtual(this: LvalueRef<D>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -800,6 +849,10 @@ impl E {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = VirtualBase::<A>::owner::<E>(&(__this));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| {
             E::f(LvalueRef::bind(VirtualBase::<A>::owner::<E>(
                 &(__this.const_cast()),
@@ -920,6 +973,14 @@ impl E {
     fn delete_virtual(__p: Ptr<E>) {
         let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl E {
+    fn destroy_virtual(this: LvalueRef<E>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

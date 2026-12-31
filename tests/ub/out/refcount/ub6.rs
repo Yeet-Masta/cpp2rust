@@ -74,7 +74,7 @@ impl Destructible for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrar
         let this = this.as_pointer();
         if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
             ({
-                std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Ptr<i32>>::null());

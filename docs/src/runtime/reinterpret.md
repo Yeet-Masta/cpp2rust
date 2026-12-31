@@ -59,7 +59,9 @@ The primitive types serialize to their native-endian bytes, matching what C sees
 on the host. The [libc shims](./libc-shims.md#the-sockaddr-family) implement the
 trait by hand with the byte layout of their C structs. Types with no meaningful
 C layout, such as `std::fs::File` or `Vec<T>`, implement the trait with defaults
-that panic, so reinterpreting one is caught at run time.
+that panic, so reading the bytes of one is caught at run time. They set
+`IS_OBJECT`, as do the structs that contain them, so that they can still be
+constructed in [raw memory](#objects-in-raw-memory).
 
 ### derive(ByteRepr)
 
@@ -125,7 +127,38 @@ larger than 64 bytes). When the original allocation is a `u8` buffer, as it is
 for everything that comes from `malloc`, reads and writes copy the bytes
 directly instead of serializing the elements one by one.
 
+## Objects in raw memory
+
+C++ programs construct objects in memory that they allocated as bytes, e.g., the
+buffer of a vector, an arena, or a `std::aligned_storage` member that holds
+small objects:
+
+```cpp
+void *memory = std::malloc(2 * sizeof(std::string));
+auto *strings = static_cast<std::string *>(memory);
+new (strings + 1) std::string("abc");
+```
+
+A string has no bytes that could be stored in the buffer. The pointer `strings`
+is a view of the buffer as any other, with the same comparisons, offsets and
+casts, but its accesses are those of a value that is kept aside, in a table that
+is indexed by the allocation, the offset in it and the type (see
+`raw_objects.rs`). The value is created by the first write at that address. The
+next object of the same type at the address reuses it, and it is dropped after
+the memory is freed. Pointers to the fields and to the bases of the object are
+those of any other object.
+
+Types with an `IS_OBJECT` of `true` are accessed this way; all others are stored
+in the bytes of the buffer. The bytes of an object are thus not those that a C++
+program would see: copying an object with `memcpy` doesn't copy it, which is
+undefined behavior in C++ for the types concerned.
+
+Closures are stored as the address of their captures, which identifies them in
+another table until they are destroyed.
+
 ## Known limitations
+
+An array of arrays can't be constructed in raw memory.
 
 Reading a struct through a reinterpreted pointer builds a fresh struct with
 `from_bytes`, which exists only for the duration of the `with` closure, or as

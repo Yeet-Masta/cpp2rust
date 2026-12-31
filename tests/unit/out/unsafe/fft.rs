@@ -140,7 +140,7 @@ impl std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
     ) {
         let other = (other.as_ptr()
             as *mut std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__);
-        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
+        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
     }
     pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Complex> {
         let this = (this.as_ptr()
@@ -162,7 +162,7 @@ impl Destructible for std_unique_ptr_Complexarrarr__std_default_delete_Complexar
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut Complex = (*this).data_.pointer_;
-                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();

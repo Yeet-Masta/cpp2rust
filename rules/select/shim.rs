@@ -10,7 +10,9 @@ pub struct CFdSet {
     fds: BTreeSet<i32>,
 }
 
-impl crate::ByteRepr for CFdSet {}
+impl crate::ByteRepr for CFdSet {
+    const IS_OBJECT: bool = true;
+}
 
 impl crate::ZeroInitialization for CFdSet {
     fn zero_init() -> Self {

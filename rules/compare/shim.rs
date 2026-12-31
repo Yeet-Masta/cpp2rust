@@ -17,7 +17,9 @@ macro_rules! comparison_category {
         #[derive(Clone, Copy, Debug, Default)]
         pub struct $name(i8);
 
-        impl ByteRepr for $name {}
+        impl ByteRepr for $name {
+            const IS_OBJECT: bool = true;
+        }
 
         impl FnPtrArg for $name {
             #[inline]

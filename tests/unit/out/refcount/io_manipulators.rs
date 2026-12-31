@@ -170,6 +170,7 @@ pub struct std___cpp2rust_callable_base_int__int__VTable {
         ::std::any::TypeId,
     ) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___cpp2rust_callable_base_int__int_>),
+    pub __destroy: fn(Ptr<std___cpp2rust_callable_base_int__int_>),
     pub call: fn(LvalueRef<std___cpp2rust_callable_base_int__int_>, i32) -> i32,
     pub clone: fn(
         LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
@@ -192,6 +193,7 @@ impl std___cpp2rust_callable_base_int__int_ {
                 None
             },
             __delete: |_| pure_virtual_call(),
+            __destroy: |_| pure_virtual_call(),
             call: |__this, __a0| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
         };
@@ -221,6 +223,14 @@ impl std___cpp2rust_callable_base_int__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_int__int_>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_base_int__int_ {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__int_>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -299,6 +309,13 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                     );
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
+            },
+            __destroy: |__this| {
+                let __p = (__this)
+                    .derived_ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>(
+                        offset_of_field!(std___cpp2rust_callable_int__ptr__int___int__int_, __base),
+                    );
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             call: |__this, __a0| {
                 std___cpp2rust_callable_int__ptr__int___int__int_::call(
@@ -383,6 +400,14 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_int__ptr__int___int__int_ {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -493,6 +518,12 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
             },
+            __destroy: |__this| {
+                let __p = (__this).derived_ptr::<std___cpp2rust_callable_Tag__int__int_>(
+                    offset_of_field!(std___cpp2rust_callable_Tag__int__int_, __base),
+                );
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+            },
             call: |__this, __a0| {
                 std___cpp2rust_callable_Tag__int__int_::call(
                     LvalueRef::bind(
@@ -560,6 +591,14 @@ impl std___cpp2rust_callable_Tag__int__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_Tag__int__int_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_Tag__int__int_ {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_Tag__int__int_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

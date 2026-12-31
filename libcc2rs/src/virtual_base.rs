@@ -71,6 +71,8 @@ impl<T: ZeroInitialization> ZeroInitialization for VirtualBase<T> {
 }
 
 impl<T: ByteRepr> ByteRepr for VirtualBase<T> {
+    const IS_OBJECT: bool = true;
+
     fn byte_size() -> usize {
         T::byte_size()
     }

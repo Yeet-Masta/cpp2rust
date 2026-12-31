@@ -48,7 +48,9 @@ pub struct BrotliDecoderState {
     taken: Ptr<u8>,
 }
 
-impl ByteRepr for BrotliDecoderState {}
+impl ByteRepr for BrotliDecoderState {
+    const IS_OBJECT: bool = true;
+}
 
 impl crate::ZeroInitialization for BrotliDecoderState {
     fn zero_init() -> Self {

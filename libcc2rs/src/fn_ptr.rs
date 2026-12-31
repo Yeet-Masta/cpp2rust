@@ -69,6 +69,11 @@ trait Adapted: Any {
 
     fn destroy(&self) {}
 
+    // Whether this is an object, whose copies have their own captures.
+    fn is_closure(&self) -> bool {
+        false
+    }
+
     fn specializations(&self) -> &[Rc<dyn Any>] {
         panic!("ub: not a generic lambda");
     }
@@ -122,6 +127,10 @@ impl<T: FnSig> Adapted for Closure<T> {
 
     fn destroy(&self) {
         self.0.destroy();
+    }
+
+    fn is_closure(&self) -> bool {
+        true
     }
 }
 
@@ -251,6 +260,7 @@ impl<T: FnSig> FnPtr<T> {
         if let Some(original) = &self.original {
             original.destroy();
         }
+        self.forget();
     }
 
     fn boxed_original(&self) -> Option<Rc<dyn Adapted>> {
@@ -755,16 +765,36 @@ crate::thread::runtime_static! {
 }
 
 impl<T: FnSig> FnPtr<T> {
-    // The address of the function, which `from_address` gives the pointer of.
+    // The address of the function, which `from_address` gives the pointer of, or
+    // that of the captures of a closure.
     pub(crate) fn save(&self, offset: isize) -> usize {
+        let addr = self.closure_address().unwrap_or(self.addr);
         if self.current.is_some() || self.original.is_some() {
             SAVED.with_borrow_mut(|saved| {
                 saved
-                    .entry((self.addr, offset, TypeId::of::<T>()))
+                    .entry((addr, offset, TypeId::of::<T>()))
                     .or_insert_with(|| Box::new(self.clone()));
             });
         }
-        self.addr
+        addr
+    }
+
+    fn closure_address(&self) -> Option<usize> {
+        let original = self.original.as_ref()?;
+        original
+            .is_closure()
+            .then_some(Rc::as_ptr(original) as *const () as usize)
+    }
+
+    // Forgets a closure that was destroyed.
+    fn forget(&self) {
+        if let Some(addr) = self.closure_address()
+            && Rc::strong_count(self.original.as_ref().unwrap()) > 1
+        {
+            // The closure is dropped once the table isn't borrowed.
+            let _closure =
+                SAVED.with_borrow_mut(|saved| saved.remove(&(addr, 0, TypeId::of::<T>())));
+        }
     }
 
     // An address of no function, like that of a pointer whose bytes are being

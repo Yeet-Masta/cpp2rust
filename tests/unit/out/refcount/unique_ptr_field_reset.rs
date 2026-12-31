@@ -163,7 +163,7 @@ impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         ({
-            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ :: __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Data__std_default_delete_Data__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Data__std_default_delete_Data__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
         });
         return LvalueRef::bind((this).clone());
     }

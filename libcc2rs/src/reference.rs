@@ -485,7 +485,9 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: 'static> ByteRepr for $name<T> {}
+        impl<T: 'static> ByteRepr for $name<T> {
+            const IS_OBJECT: bool = true;
+        }
 
         impl<T> fmt::Debug for $name<T> {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

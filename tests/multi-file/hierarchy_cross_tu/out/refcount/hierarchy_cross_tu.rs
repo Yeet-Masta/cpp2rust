@@ -18,6 +18,7 @@ pub struct Shape_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Shape>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Shape>),
+    pub __destroy: fn(Ptr<Shape>),
     pub area: fn(LvalueRef<Const<Shape>>) -> i32,
 }
 impl Shape {
@@ -34,6 +35,7 @@ impl Shape {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         area: |__this| pure_virtual_call(),
     };
     pub fn area_virtual(this: LvalueRef<Const<Shape>>) -> i32 {
@@ -56,6 +58,14 @@ impl Shape {
     fn delete_virtual(__p: Ptr<Shape>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Shape {
+    fn destroy_virtual(this: LvalueRef<Shape>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -136,6 +146,10 @@ impl Square {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Square>(offset_of_field!(Square, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| {
             Square::area(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Square>(offset_of_field!(Square, __base)),
@@ -173,6 +187,14 @@ impl Square {
     fn delete_virtual(__p: Ptr<Square>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Square {
+    fn destroy_virtual(this: LvalueRef<Square>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -242,6 +264,10 @@ impl Circle {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Circle>(offset_of_field!(Circle, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| {
             Circle::area(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Circle>(offset_of_field!(Circle, __base)),
@@ -279,6 +305,14 @@ impl Circle {
     fn delete_virtual(__p: Ptr<Circle>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Circle {
+    fn destroy_virtual(this: LvalueRef<Circle>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

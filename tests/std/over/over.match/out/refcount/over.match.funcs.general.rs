@@ -200,7 +200,7 @@ pub fn test_2() {
         temporary!(__tmp_0: Value<p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter :: bump ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter >::default() )))) , )
+                p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter::bump ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter >::default() )))) , )
             }) == 2)
         )
     };

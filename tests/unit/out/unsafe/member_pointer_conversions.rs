@@ -224,6 +224,7 @@ pub struct std___cpp2rust_callable_base_int__Base_ref__int__VTable {
         ::std::any::TypeId,
     ) -> *mut (),
     pub __delete: unsafe fn(*mut std___cpp2rust_callable_base_int__Base_ref__int_),
+    pub __destroy: unsafe fn(*mut std___cpp2rust_callable_base_int__Base_ref__int_),
     pub call: unsafe fn(
         LvalueRef<std___cpp2rust_callable_base_int__Base_ref__int_>,
         LvalueRef<Base>,
@@ -252,6 +253,7 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
                 ::core::ptr::null_mut()
             },
             __delete: |_| pure_virtual_call(),
+            __destroy: |_| pure_virtual_call(),
             call: |__this, __a0, __a1| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
         };
@@ -292,6 +294,14 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int__Base_ref__int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_base_int__Base_ref__int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__Base_ref__int_>) {
+        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
+        let __p = (__p as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -375,6 +385,15 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
             },
+            __destroy: |__this| unsafe {
+                let __p = (derived_ptr!(
+                    __this,
+                    std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_,
+                    __base
+                )
+                    as *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_);
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+            },
             call: |__this, __a0, __a1| unsafe {
                 std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::call(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___cpp2rust_callable_base_int__Base_ref__int_ ), std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_, __base) as *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ )), __a0,__a1,)
             },
@@ -451,6 +470,17 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
     ) {
         let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
+    unsafe fn destroy_virtual(
+        this: LvalueRef<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>,
+    ) {
+        let __p = (this.as_ptr()
+            as *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_);
+        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -796,7 +826,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
     pub unsafe fn operator_call_2_int(this: LvalueRef<Self>, args: RvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *mut std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ );
         let args = (args.as_ptr() as *mut i32);
-        return std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ :: __call_4_0_1_int ( LvalueRef::bind(this ) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( args ) , ) ;
+        return std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__::__call_4_0_1_int ( LvalueRef::bind(this ) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( args ) , ) ;
     }
     unsafe fn __call_4_0_1_int(
         this: LvalueRef<Self>,
@@ -985,6 +1015,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Base, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Base),
+    pub __destroy: unsafe fn(*mut Base),
     pub v: unsafe fn(LvalueRef<Base>, i32) -> i32,
 }
 impl Base {
@@ -1004,6 +1035,10 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         v: |__this, __a0| unsafe { Base::v(LvalueRef::bind((__this.as_ptr() as *mut Base)), __a0) },
     };
@@ -1026,6 +1061,14 @@ impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    unsafe fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = (this.as_ptr() as *mut Base);
+        let __p = (__p as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1093,6 +1136,10 @@ impl Derived {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Derived, __base_1) as *mut Derived);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         v: |__this, __a0| unsafe {
             Derived::v(
                 LvalueRef::bind(
@@ -1144,6 +1191,14 @@ impl Derived {
     unsafe fn delete_virtual(__p: *mut Derived) {
         let __p = (base_ptr!(__p, __base_1) as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Derived {
+    unsafe fn destroy_virtual(this: LvalueRef<Derived>) {
+        let __p = (this.as_ptr() as *mut Derived);
+        let __p = (base_ptr!(__p, __base_1) as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

@@ -940,7 +940,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -1752,9 +1752,9 @@ unsafe fn main_0() -> i32 {
                 .second)
                 == (14)))
     );
-    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( - 1_i32 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( - 1_i32 ) ) ) ));
+    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__::back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( - 1_i32 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__::back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( - 1_i32 ) ) ) ));
     emplace_deque_self_read_13(LvalueRef::bind(&mut queue));
-    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( 6 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__ :: back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( 14 ) ) ) ));
+    assert!((( ( ( ( * ((std_deque_Pair__std_allocator_Pair__::back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( 6 ) ) ) && ( ( ( ( * ((std_deque_Pair__std_allocator_Pair__::back_40 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( 14 ) ) ) ));
     let mut owners: std_deque_Owner__std_allocator_Owner__ =
         <std_deque_Owner__std_allocator_Owner__>::default();
     let _dtor_owners = DestroyGuard::new(&raw mut owners);

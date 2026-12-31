@@ -20,6 +20,7 @@ pub struct S_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<S>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<S>),
+    pub __destroy: fn(Ptr<S>),
     pub area: fn(LvalueRef<Const<S>>) -> f64,
 }
 impl S {
@@ -36,6 +37,7 @@ impl S {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         area: |__this| pure_virtual_call(),
     };
     pub fn area_virtual(this: LvalueRef<Const<S>>) -> f64 {
@@ -58,6 +60,14 @@ impl S {
     fn delete_virtual(__p: Ptr<S>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl S {
+    fn destroy_virtual(this: LvalueRef<S>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -122,6 +132,10 @@ impl Q {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Q>(offset_of_field!(Q, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| {
             Q::area(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Q>(offset_of_field!(Q, __base)),
@@ -159,6 +173,14 @@ impl Q {
     fn delete_virtual(__p: Ptr<Q>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Q {
+    fn destroy_virtual(this: LvalueRef<Q>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

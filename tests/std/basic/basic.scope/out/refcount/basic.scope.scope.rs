@@ -334,7 +334,7 @@ pub fn test_15() {
         temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )))) , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_2 ( RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )))) , 2 , )
             }) == 112)
         )
     };
@@ -382,7 +382,7 @@ pub fn test_18() {
         temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads :: get_2 ( RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() )))) , )
+                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2 ( RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() )))) , )
             }) == 4)
         )
     };
@@ -495,7 +495,7 @@ pub fn test_22() {
     let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( LvalueRef::bind(object .as_pointer() ) , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads::get_1_int ( LvalueRef::bind(object .as_pointer() ) , 10 , )
         }) == 13)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
@@ -504,7 +504,7 @@ pub fn test_22() {
         temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( RvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )))) , 10 , )
+                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads::get_2_int ( RvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )))) , 10 , )
             }) == 14)
         )
     };
@@ -512,7 +512,7 @@ pub fn test_22() {
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 1));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( RvalueRef::bind(object .as_pointer() ) , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads::get_2_int ( RvalueRef::bind(object .as_pointer() ) , 10 , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));

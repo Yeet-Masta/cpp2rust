@@ -24,7 +24,7 @@ pub struct FalseType;
 
 macro_rules! impl_empty_class {
     ($($ty:ty),*) => {$(
-        impl ByteRepr for $ty {}
+        impl ByteRepr for $ty { const IS_OBJECT: bool = true; }
 
         impl ZeroInitialization for $ty {
             fn zero_init() -> Self {

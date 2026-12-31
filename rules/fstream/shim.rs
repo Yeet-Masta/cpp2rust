@@ -3,4 +3,6 @@
 
 use crate::ByteRepr;
 
-impl ByteRepr for std::fs::File {}
+impl ByteRepr for std::fs::File {
+    const IS_OBJECT: bool = true;
+}

@@ -286,7 +286,7 @@ pub unsafe fn operator_eq_0(
     return {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        Cpp17EqualityComparable::is_equal((temporary!(__tmp_4, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_4 , ) )).bind_lvalue_const(), (temporary!(__tmp_5, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_5 , ) )).bind_lvalue_const())
+        Cpp17EqualityComparable::is_equal((temporary!(__tmp_4, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_4 , ) )).bind_lvalue_const(), (temporary!(__tmp_5, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_5 , ) )).bind_lvalue_const())
     };
 }
 pub unsafe fn operator_ne_1(
@@ -298,7 +298,7 @@ pub unsafe fn operator_ne_1(
     return {
         temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        NotEqualComparable::is_not_equal((temporary!(__tmp_6, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_6 , ) )).bind_lvalue_const(), (temporary!(__tmp_7, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_7 , ) )).bind_lvalue_const())
+        NotEqualComparable::is_not_equal((temporary!(__tmp_6, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_6 , ) )).bind_lvalue_const(), (temporary!(__tmp_7, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_7 , ) )).bind_lvalue_const())
     };
 }
 pub unsafe fn operator_ne_2(
@@ -314,7 +314,7 @@ pub unsafe fn operator_ne_2(
     return {
         temporary!(__tmp_8: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        NotEqualComparable::is_not_equal((temporary!(__tmp_8, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_8 , ) )).bind_lvalue_const(), (temporary!(__tmp_9, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_9 , ) )).bind_lvalue_const())
+        NotEqualComparable::is_not_equal((temporary!(__tmp_8, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_8 , ) )).bind_lvalue_const(), (temporary!(__tmp_9, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_9 , ) )).bind_lvalue_const())
     };
 }
 pub unsafe fn operator_lt_3(
@@ -326,7 +326,7 @@ pub unsafe fn operator_lt_3(
     return {
         temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_11: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        LessThanComparable::is_less((temporary!(__tmp_10, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_10 , ) )).bind_lvalue_const(), (temporary!(__tmp_11, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_11 , ) )).bind_lvalue_const())
+        LessThanComparable::is_less((temporary!(__tmp_10, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_10 , ) )).bind_lvalue_const(), (temporary!(__tmp_11, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_11 , ) )).bind_lvalue_const())
     };
 }
 pub unsafe fn operator_gt_4(
@@ -338,7 +338,7 @@ pub unsafe fn operator_gt_4(
     return {
         temporary!(__tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        LessThanComparable::is_less((temporary!(__tmp_12, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_12 , ) )).bind_lvalue_const(), (temporary!(__tmp_13, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_13 , ) )).bind_lvalue_const())
+        LessThanComparable::is_less((temporary!(__tmp_12, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_12 , ) )).bind_lvalue_const(), (temporary!(__tmp_13, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_13 , ) )).bind_lvalue_const())
     };
 }
 pub unsafe fn operator_le_5(
@@ -350,7 +350,7 @@ pub unsafe fn operator_le_5(
     return {
         temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_15: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        ! ( ( LessThanComparable::is_less((temporary!(__tmp_14, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_14 , ) )).bind_lvalue_const(), (temporary!(__tmp_15, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_15 , ) )).bind_lvalue_const()) ) )
+        ! ( ( LessThanComparable::is_less((temporary!(__tmp_14, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_14 , ) )).bind_lvalue_const(), (temporary!(__tmp_15, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_15 , ) )).bind_lvalue_const()) ) )
     };
 }
 pub unsafe fn operator_ge_6(
@@ -362,7 +362,7 @@ pub unsafe fn operator_ge_6(
     return {
         temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_17: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        ! ( ( LessThanComparable::is_less((temporary!(__tmp_16, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_16 , ) )).bind_lvalue_const(), (temporary!(__tmp_17, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_17 , ) )).bind_lvalue_const()) ) )
+        ! ( ( LessThanComparable::is_less((temporary!(__tmp_16, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_16 , ) )).bind_lvalue_const(), (temporary!(__tmp_17, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_17 , ) )).bind_lvalue_const()) ) )
     };
 }
 pub unsafe fn operator_sub_7(
@@ -374,7 +374,7 @@ pub unsafe fn operator_sub_7(
     return {
         temporary!(__tmp_19: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_19, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_19 , ) ) as *const RandomAccessIterator<i32> ), (temporary!(__tmp_21, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_21 , ) ) as *const RandomAccessIterator<i32> ),) { (__tmp_18, __tmp_20,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_18 ).bind_lvalue_const(), (__tmp_20 ).bind_lvalue_const()); __r} } }
+        match ((temporary!(__tmp_19, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_19 , ) ) as *const RandomAccessIterator<i32> ), (temporary!(__tmp_21, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_21 , ) ) as *const RandomAccessIterator<i32> ),) { (__tmp_18, __tmp_20,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_18 ).bind_lvalue_const(), (__tmp_20 ).bind_lvalue_const()); __r} } }
     };
 }
 pub unsafe fn operator_sub_8(
@@ -403,7 +403,7 @@ pub unsafe fn operator_sub_9(
     return {
         temporary!(__tmp_23: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_25: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_23, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_23 , ) ) as *const RandomAccessIterator<libc::c_char> ), (temporary!(__tmp_25, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_25 , ) ) as *const RandomAccessIterator<libc::c_char> ),) { (__tmp_22, __tmp_24,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_22 ).bind_lvalue_const(), (__tmp_24 ).bind_lvalue_const()); __r} } }
+        match ((temporary!(__tmp_23, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_23 , ) ) as *const RandomAccessIterator<libc::c_char> ), (temporary!(__tmp_25, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_25 , ) ) as *const RandomAccessIterator<libc::c_char> ),) { (__tmp_22, __tmp_24,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_22 ).bind_lvalue_const(), (__tmp_24 ).bind_lvalue_const()); __r} } }
     };
 }
 pub unsafe fn make_reverse_iterator_10(mut it: *mut i32) -> std_reverse_iterator_int_ptr_ {
@@ -482,7 +482,7 @@ unsafe fn main_0() -> i32 {
     object!(found, (std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ ), |found| { temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());temporary!(__tmp_37: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());temporary!(__tmp_38: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());match ((temporary!(__tmp_36 = 2 ) as *const i32 ),) { (__tmp_35,) => { {let __it = (temporary!(__tmp_37 = vector_rbegin_11 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_38 = vector_rend_12 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( Indirection::indirection(__it.bind_lvalue_const()), ((&( * __tmp_35 ) )).bind_lvalue_const(), ) { PrefixIncrement::prefix_increment(__it.bind_lvalue()); } Constructor::construct((found), (__it.bind_rvalue(),));} } }  });
     {
         temporary!(__tmp_39: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        assert!((( ( ( ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(&raw const found ) , ) ).as_ptr() as *mut i32 ) ) ) == ( 2 ) ) ) && ( ( ( ( * ((Indirection::indirection((temporary!(__tmp_39, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: base ( LvalueRef::bind(&raw const found ) , &raw mut __tmp_39 , ) )).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) == ( 3 ) ) ) ))
+        assert!((( ( ( ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(&raw const found ) , ) ).as_ptr() as *mut i32 ) ) ) == ( 2 ) ) ) && ( ( ( ( * ((Indirection::indirection((temporary!(__tmp_39, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const found ) , &raw mut __tmp_39 , ) )).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) == ( 3 ) ) ) ))
     };
     {
         temporary!(__tmp_40: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());

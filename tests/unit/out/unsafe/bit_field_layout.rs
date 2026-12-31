@@ -144,6 +144,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Base, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Base),
+    pub __destroy: unsafe fn(*mut Base),
     pub get: unsafe fn(LvalueRef<Const<Base>>) -> i32,
 }
 impl Base {
@@ -162,6 +163,10 @@ impl Base {
         __delete: |__this| unsafe {
             let __p = __this;
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         get: |__this| unsafe { Base::get(LvalueRef::bind((__this.as_ptr() as *const Base))) },
     };
@@ -184,6 +189,14 @@ impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    unsafe fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = (this.as_ptr() as *mut Base);
+        let __p = (__p as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -237,6 +250,10 @@ impl Der {
             let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         get: |__this| unsafe {
             Der::get(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Base), Der, __base) as *const Der),
@@ -273,6 +290,14 @@ impl Der {
     unsafe fn delete_virtual(__p: *mut Der) {
         let __p = (base_ptr!(__p, __base) as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Der {
+    unsafe fn destroy_virtual(this: LvalueRef<Der>) {
+        let __p = (this.as_ptr() as *mut Der);
+        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

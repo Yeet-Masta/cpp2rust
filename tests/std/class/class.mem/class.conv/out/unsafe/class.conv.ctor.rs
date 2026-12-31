@@ -149,7 +149,7 @@ pub unsafe fn test_3() {
         ))
     );
     assert!(((direct.from) == (1)));
-    let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( LvalueRef::bind(&raw const source ) , ) ;
+    let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source::to_p2_explicit_constructor_and_conversion_function_Target ( LvalueRef::bind(&raw const source ) , ) ;
     assert!(((copied.from) == (2)));
 }
 pub fn main() {

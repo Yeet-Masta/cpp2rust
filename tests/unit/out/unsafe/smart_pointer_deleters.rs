@@ -20,6 +20,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std_exception, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std_exception),
+    pub __destroy: unsafe fn(*mut std_exception),
     pub what: unsafe fn(LvalueRef<Const<std_exception>>) -> *const libc::c_char,
 }
 impl std_exception {
@@ -39,6 +40,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
             std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
@@ -63,6 +68,14 @@ impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = (this.as_ptr() as *mut std_exception);
+        let __p = (__p as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1236,6 +1249,10 @@ impl std_bad_weak_ptr {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std_bad_weak_ptr, __base) as *mut std_bad_weak_ptr);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_bad_weak_ptr::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -1280,6 +1297,14 @@ impl std_bad_weak_ptr {
     }
 }
 impl std_bad_weak_ptr {
+    unsafe fn destroy_virtual(this: LvalueRef<std_bad_weak_ptr>) {
+        let __p = (this.as_ptr() as *mut std_bad_weak_ptr);
+        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_weak_ptr {
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = (this.as_ptr() as *const std_bad_weak_ptr);
         return c"bad_weak_ptr".as_ptr();
@@ -1311,6 +1336,7 @@ pub struct std___control_block_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___control_block, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___control_block),
+    pub __destroy: unsafe fn(*mut std___control_block),
     pub dispose: unsafe fn(LvalueRef<std___control_block>),
     pub deleter: unsafe fn(
         LvalueRef<std___control_block>,
@@ -1331,6 +1357,7 @@ impl std___control_block {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
@@ -1371,6 +1398,14 @@ impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    unsafe fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = (this.as_ptr() as *mut std___control_block);
+        let __p = (__p as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1472,6 +1507,11 @@ impl std___pointer_block_Node_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___pointer_block_Node_, __base)
+                as *mut std___pointer_block_Node_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___pointer_block_Node_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -1519,6 +1559,14 @@ impl std___pointer_block_Node_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_Node_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_Node_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_Node_>) {
+        let __p = (this.as_ptr() as *mut std___pointer_block_Node_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1591,6 +1639,11 @@ impl std___pointer_block_Der_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___pointer_block_Der_, __base)
+                as *mut std___pointer_block_Der_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___pointer_block_Der_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -1638,6 +1691,14 @@ impl std___pointer_block_Der_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_Der_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_Der_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_Der_>) {
+        let __p = (this.as_ptr() as *mut std___pointer_block_Der_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1711,6 +1772,11 @@ impl std___array_block_int_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___array_block_int_, __base)
+                as *mut std___array_block_int_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___array_block_int_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -1758,6 +1824,14 @@ impl std___array_block_int_ {
     unsafe fn delete_virtual(__p: *mut std___array_block_int_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___array_block_int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___array_block_int_>) {
+        let __p = (this.as_ptr() as *mut std___array_block_int_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1848,6 +1922,15 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(
+                __this,
+                std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__,
+                __base
+            )
+                as *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__::dispose(LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut std___control_block ), std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__, __base) as *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ )), )
         },
@@ -1908,6 +1991,17 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
     ) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ {
+    unsafe fn destroy_virtual(
+        this: LvalueRef<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__>,
+    ) {
+        let __p = (this.as_ptr()
+            as *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2031,6 +2125,14 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(
+                __this,
+                std___deleter_block_int_ptr__void__ptr__int_ptr__,
+                __base
+            ) as *mut std___deleter_block_int_ptr__void__ptr__int_ptr__);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___deleter_block_int_ptr__void__ptr__int_ptr__::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -2113,6 +2215,14 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
     unsafe fn delete_virtual(__p: *mut std___deleter_block_int_ptr__void__ptr__int_ptr__) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___deleter_block_int_ptr__void__ptr__int_ptr__>) {
+        let __p = (this.as_ptr() as *mut std___deleter_block_int_ptr__void__ptr__int_ptr__);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2346,6 +2456,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Base, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Base),
+    pub __destroy: unsafe fn(*mut Base),
     pub f: unsafe fn(LvalueRef<Const<Base>>) -> i32,
 }
 impl Base {
@@ -2365,6 +2476,10 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe { Base::f(LvalueRef::bind((__this.as_ptr() as *const Base))) },
     };
@@ -2387,6 +2502,14 @@ impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    unsafe fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = (this.as_ptr() as *mut Base);
+        let __p = (__p as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2444,6 +2567,10 @@ impl Der {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| unsafe {
             Der::f(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Base), Der, __base) as *const Der),
@@ -2480,6 +2607,14 @@ impl Der {
     unsafe fn delete_virtual(__p: *mut Der) {
         let __p = (base_ptr!(__p, __base) as *mut Base);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Der {
+    unsafe fn destroy_virtual(this: LvalueRef<Der>) {
+        let __p = (this.as_ptr() as *mut Der);
+        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

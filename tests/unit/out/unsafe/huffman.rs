@@ -187,7 +187,7 @@ impl std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_pt
         let mut old: *mut *mut MinHeapNode = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
-            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(this ) , old , ) ;
+            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__destroy ( LvalueRef::bind(this ) , old , ) ;
         }
     }
     pub unsafe fn __assign_8_class_MinHeapNode_ptrptr_struct_std_default_delete_class_MinHeapNode_ptrarrarr__1(
@@ -197,7 +197,7 @@ impl std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_pt
     ) {
         let this = (this.as_ptr() as *mut std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ );
         let _a1 = (_a1.as_ptr() as *mut std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ );
-        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __reset ( LvalueRef::bind(this ) , p , ) ;
+        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__reset ( LvalueRef::bind(this ) , p , ) ;
     }
 }
 impl Default
@@ -251,7 +251,7 @@ impl std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr
         let mut old: *mut MinHeapNode = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
-            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __destroy ( LvalueRef::bind(this ) , old , ) ;
+            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__destroy ( LvalueRef::bind(this ) , old , ) ;
         }
     }
     pub unsafe fn __assign_8_class_MinHeapNode_ptr_struct_std_default_delete_class_MinHeapNodearrarr__1(
@@ -263,7 +263,7 @@ impl std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr
     ) {
         let this = (this.as_ptr() as *mut std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ );
         let _a1 = (_a1.as_ptr() as *mut std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ );
-        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __reset ( LvalueRef::bind(this ) , p , ) ;
+        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__reset ( LvalueRef::bind(this ) , p , ) ;
     }
 }
 impl Default
@@ -388,7 +388,7 @@ impl std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarr
         >,
     ) {
         let other = (other.as_ptr() as *mut std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ );
-        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
+        std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
     }
     pub unsafe fn operator_index(
         this: LvalueRef<Const<Self>>,
@@ -412,7 +412,7 @@ impl Destructible
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut *mut MinHeapNode = (*this).data_.pointer_;
-                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -431,9 +431,9 @@ impl MoveAssignable
         let this = (this.as_ptr() as *mut std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ );
         let other = (other.as_ptr() as *mut std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ );
         ({
-            let _p: *mut *mut MinHeapNode  = std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
+            let _p: *mut *mut MinHeapNode  = std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
             let _arg1: *mut std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_  = & mut ( * other ) . data_ ;
-            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ :: __assign_8_class_MinHeapNode_ptrptr_struct_std_default_delete_class_MinHeapNode_ptrarrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_::__assign_8_class_MinHeapNode_ptrptr_struct_std_default_delete_class_MinHeapNode_ptrarrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -462,7 +462,7 @@ impl std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ {
     ) {
         let other = (other.as_ptr()
             as *mut std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__);
-        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
+        std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
     }
     pub unsafe fn operator_index(
         this: LvalueRef<Const<Self>>,
@@ -487,7 +487,7 @@ impl Destructible for std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHe
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut MinHeapNode = (*this).data_.pointer_;
-                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -508,7 +508,7 @@ impl MoveAssignable for std_unique_ptr_MinHeapNodearrarr__std_default_delete_Min
                     LvalueRef::bind(&raw mut (*other)),
                 );
             let _arg1: *mut std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_  = & mut ( * other ) . data_ ;
-            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ :: __assign_8_class_MinHeapNode_ptr_struct_std_default_delete_class_MinHeapNodearrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_::__assign_8_class_MinHeapNode_ptr_struct_std_default_delete_class_MinHeapNodearrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -837,7 +837,7 @@ i = ( ( ( ( ( i ) - ( 1 ) ) ) ) / ( 2 ) ) ;
             let mut i: i32 = 0;
             'loop_: while ((i) < (n)) {
                 'for_body: {
-                    ( * ((( { let _i: usize  = ( ( * this ) . size .postfix_inc() as usize ) ; std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * this ) . arr ) , _i , ) } ) ).as_ptr() as *mut *mut MinHeapNode ) ) = ( { let _data: libc::c_char  = ( * ((std_unique_ptr_chararrarr__std_default_delete_chararrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * data ) ) , ( i as usize ) , ) ).as_ptr() as *mut libc::c_char ) ) ; let _freq: i32  = ( * ((std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * freq ) ) , ( i as usize ) , ) ).as_ptr() as *mut i32 ) ) ; MinHeap :: Alloc ( LvalueRef::bind(this ) , _data , _freq , ) } ) ;
+                    ( * ((( { let _i: usize  = ( ( * this ) . size .postfix_inc() as usize ) ; std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * this ) . arr ) , _i , ) } ) ).as_ptr() as *mut *mut MinHeapNode ) ) = ( { let _data: libc::c_char  = ( * ((std_unique_ptr_chararrarr__std_default_delete_chararrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * data ) ) , ( i as usize ) , ) ).as_ptr() as *mut libc::c_char ) ) ; let _freq: i32  = ( * ((std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * freq ) ) , ( i as usize ) , ) ).as_ptr() as *mut i32 ) ) ; MinHeap::Alloc ( LvalueRef::bind(this ) , _data , _freq , ) } ) ;
                 }
                 i.prefix_inc();
             }

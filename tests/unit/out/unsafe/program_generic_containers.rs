@@ -28,6 +28,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std_exception, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std_exception),
+    pub __destroy: unsafe fn(*mut std_exception),
     pub what: unsafe fn(LvalueRef<Const<std_exception>>) -> *const libc::c_char,
 }
 impl std_exception {
@@ -47,6 +48,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
             std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
@@ -71,6 +76,14 @@ impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = (this.as_ptr() as *mut std_exception);
+        let __p = (__p as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -130,7 +143,7 @@ pub unsafe fn operator_eq_0(
     return {
         temporary!(__tmp_0: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-        Cpp17EqualityComparable::is_equal((temporary!(__tmp_0, std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_0 , ) )).bind_lvalue_const(), (temporary!(__tmp_1, std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_1 , ) )).bind_lvalue_const())
+        Cpp17EqualityComparable::is_equal((temporary!(__tmp_0, std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_0 , ) )).bind_lvalue_const(), (temporary!(__tmp_1, std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_1 , ) )).bind_lvalue_const())
     };
 }
 impl std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
@@ -615,6 +628,10 @@ impl std_logic_error {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std_logic_error, __base) as *mut std_logic_error);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_logic_error::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -655,6 +672,14 @@ impl std_logic_error {
     unsafe fn delete_virtual(__p: *mut std_logic_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    unsafe fn destroy_virtual(this: LvalueRef<std_logic_error>) {
+        let __p = (this.as_ptr() as *mut std_logic_error);
+        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -777,6 +802,11 @@ impl std_out_of_range {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p =
+                (derived_ptr!(__this, std_out_of_range, __base.__base) as *mut std_out_of_range);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| unsafe {
             std_logic_error::what(LvalueRef::bind(
                 (derived_ptr!(
@@ -822,6 +852,14 @@ impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_out_of_range {
+    unsafe fn destroy_virtual(this: LvalueRef<std_out_of_range>) {
+        let __p = (this.as_ptr() as *mut std_out_of_range);
+        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -908,8 +946,8 @@ std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_alloc
 ;
 ;
 ( * this ) . pointer_ = p ;
-if ! ( ( old ).is_null() ) { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ :: __destroy ( LvalueRef::bind(this ) , old , ) ;
-} } pub unsafe fn __assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( this: LvalueRef<Self> , mut p : *mut SList_std_basic_string_char___Node , _a1: LvalueRef<std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ >, ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ ); let _a1 = (_a1.as_ptr() as *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ ); std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ :: __reset ( LvalueRef::bind(this ) , p , ) ;
+if ! ( ( old ).is_null() ) { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__destroy ( LvalueRef::bind(this ) , old , ) ;
+} } pub unsafe fn __assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( this: LvalueRef<Self> , mut p : *mut SList_std_basic_string_char___Node , _a1: LvalueRef<std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ >, ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ ); let _a1 = (_a1.as_ptr() as *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ ); std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__reset ( LvalueRef::bind(this ) , p , ) ;
 } }
 impl Default for std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ { fn default() -> Self { unsafe { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ { pointer_ : std::ptr::null_mut() , } } } }
 impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { pub unsafe fn constructor_1_1(this: *mut Self, ) { (&raw mut (*this).data_).write(<std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ >::default() ); } }
@@ -921,7 +959,7 @@ impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allo
 #[is_three_way_comparable]
 #[derive(CppRecord)]
 pub struct std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { data_ : std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ , }
-impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { pub unsafe fn constructor_6(this: *mut Self, other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) { let other = (other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
+impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { pub unsafe fn constructor_6(this: *mut Self, other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) { let other = (other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
 } pub unsafe fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> *mut SList_std_basic_string_char___Node { let this = (this.as_ptr() as *const std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); return ( * this ) . data_ . pointer_ ;
 } pub unsafe fn get ( this: LvalueRef<Const<Self>> , ) -> *mut SList_std_basic_string_char___Node { let this = (this.as_ptr() as *const std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); return ( * this ) . data_ . pointer_ ;
 } pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); return ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) ;
@@ -931,10 +969,10 @@ impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allo
 ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 return p ;
 } }
-impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut SList_std_basic_string_char___Node  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
+impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut SList_std_basic_string_char___Node  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
 } ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 } }
-impl MoveAssignable for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) -> LvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); let other = (other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); ( { let _p: *mut SList_std_basic_string_char___Node  = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ; let _arg1: *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_  = & mut ( * other ) . data_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ :: __assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , ) } ) ;
+impl MoveAssignable for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) -> LvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); let other = (other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); ( { let _p: *mut SList_std_basic_string_char___Node  = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ; let _arg1: *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_  = & mut ( * other ) . data_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , ) } ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 pub unsafe fn make_unique_10(
@@ -1122,7 +1160,7 @@ impl SList_std_basic_string_char___iterator {
         this: LvalueRef<Self>,
     ) -> LvalueRef<SList_std_basic_string_char___iterator> {
         let this = (this.as_ptr() as *mut SList_std_basic_string_char___iterator);
-        ( * this ) . p_ = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: get ( LvalueRef::bind(&raw const ( * ( * this ) . p_ ) . next ) , ) ;
+        ( * this ) . p_ = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::get ( LvalueRef::bind(&raw const ( * ( * this ) . p_ ) . next ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_eq(
@@ -1187,7 +1225,7 @@ impl SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
         let this = (this.as_ptr()
             as *mut SList_std_basic_string_char__std_char_traits_char___std_allocator_char___);
         object!(r, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::constructor_1_1());
-        'loop_: while std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: to_bool ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) { object!(n, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::constructor_6(RvalueRef::bind(& mut ( * std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) ) . next ))); ;
+        'loop_: while std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::to_bool ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) { object!(n, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::constructor_6(RvalueRef::bind(& mut ( * std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) ) . next ))); ;
 ;
 assign!(( * std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) ) . next  = RvalueRef(r )) ;
 assign!(r  = RvalueRef(( * this ) . h_ )) ;
@@ -1200,7 +1238,7 @@ assign!(( * this ) . h_  = RvalueRef(n )) ;
             as *mut SList_std_basic_string_char__std_char_traits_char___std_allocator_char___);
         return {
             let mut __v: SList_std_basic_string_char___iterator = ZeroInitialization::zero_init();
-            SList_std_basic_string_char___iterator::constructor_1(&raw mut __v, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ :: get ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) ) ;
+            SList_std_basic_string_char___iterator::constructor_1(&raw mut __v, std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::get ( LvalueRef::bind(&raw const ( * this ) . h_ ) , ) ) ;
             __v
         };
     }
@@ -1796,8 +1834,8 @@ unsafe fn main_0() -> i32 {
             match ((match (({
                 let mut __tmp_18 = {
                     (({
-                        let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: begin ( LvalueRef::bind(&raw mut l ) , ) ;
-                        let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: end ( LvalueRef::bind(&raw mut l ) , ) ;
+                        let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ;
+                        let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ;
                         distance_22(_first, _last)
                     }) as i64)
                 };
@@ -1808,13 +1846,13 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream),)
             {
                 (__tmp_17,) => {
-                    (( * __tmp_17 ) ).put((( ( { let __object = & ( * (temporary!(__tmp_19 = ( { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: end ( LvalueRef::bind(&raw mut l ) , ) ; find_23 ( _first , _last , & std::mem::transmute(*b"b\0") , ) } ) ) ) ) ; temporary!(__tmp_20 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_20 ) , ) } ) ) ));
+                    (( * __tmp_17 ) ).put((( ( { let __object = & ( * (temporary!(__tmp_19 = ( { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ; find_23 ( _first , _last , & std::mem::transmute(*b"b\0") , ) } ) ) ) ) ; temporary!(__tmp_20 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_20 ) , ) } ) ) ));
                     &raw mut (*__tmp_17)
                 }
             } as *mut Stream),)
             {
                 (__tmp_16,) => {
-                    (( * __tmp_16 ) ).put((( ( ((( * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = next_24 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
+                    (( * __tmp_16 ) ).put((( ( ((( * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = next_24 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
                 }
             };
             {

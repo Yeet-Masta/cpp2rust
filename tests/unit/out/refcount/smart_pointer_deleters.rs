@@ -21,6 +21,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
     pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
 }
 impl std_exception {
@@ -40,6 +41,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
     };
@@ -63,6 +68,14 @@ impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -550,7 +563,7 @@ impl std_shared_ptr_Node_ {
     fn __share_this_44_struct_Node(this: LvalueRef<Self>, mut p: Ptr<Node>) {
         let this = this.as_pointer();
         ({
-            std_shared_ptr_Node_ :: __share_42_struct_Node_class_std_enable_shared_from_this_struct_Node_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0 , )
+            std_shared_ptr_Node_::__share_42_struct_Node_class_std_enable_shared_from_this_struct_Node_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0 , )
         });
     }
 }
@@ -1294,6 +1307,11 @@ impl std_bad_weak_ptr {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| {
             std_bad_weak_ptr::what(LvalueRef::bind(
                 (__this.const_cast())
@@ -1334,6 +1352,14 @@ impl std_bad_weak_ptr {
     fn delete_virtual(__p: Ptr<std_bad_weak_ptr>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_weak_ptr {
+    fn destroy_virtual(this: LvalueRef<std_bad_weak_ptr>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1380,6 +1406,7 @@ pub struct std___control_block_VTable {
     pub __cast:
         fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___control_block>),
+    pub __destroy: fn(Ptr<std___control_block>),
     pub dispose: fn(LvalueRef<std___control_block>),
     pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
 }
@@ -1397,6 +1424,7 @@ impl std___control_block {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| {
             std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
@@ -1429,6 +1457,14 @@ impl std___control_block {
     fn delete_virtual(__p: Ptr<std___control_block>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1537,6 +1573,13 @@ impl std___pointer_block_Node_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___pointer_block_Node_>(offset_of_field!(
+                std___pointer_block_Node_,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___pointer_block_Node_::dispose(LvalueRef::bind(
                 (__this.as_pointer()).derived_ptr::<std___pointer_block_Node_>(offset_of_field!(
@@ -1585,6 +1628,14 @@ impl std___pointer_block_Node_ {
     fn delete_virtual(__p: Ptr<std___pointer_block_Node_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_Node_ {
+    fn destroy_virtual(this: LvalueRef<std___pointer_block_Node_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1670,6 +1721,13 @@ impl std___pointer_block_Der_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___pointer_block_Der_>(offset_of_field!(
+                std___pointer_block_Der_,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___pointer_block_Der_::dispose(LvalueRef::bind(
                 (__this.as_pointer()).derived_ptr::<std___pointer_block_Der_>(offset_of_field!(
@@ -1718,6 +1776,14 @@ impl std___pointer_block_Der_ {
     fn delete_virtual(__p: Ptr<std___pointer_block_Der_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_Der_ {
+    fn destroy_virtual(this: LvalueRef<std___pointer_block_Der_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1804,6 +1870,13 @@ impl std___array_block_int_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___array_block_int_>(offset_of_field!(
+                std___array_block_int_,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___array_block_int_::dispose(LvalueRef::bind(
                 (__this.as_pointer()).derived_ptr::<std___array_block_int_>(offset_of_field!(
@@ -1852,6 +1925,14 @@ impl std___array_block_int_ {
     fn delete_virtual(__p: Ptr<std___array_block_int_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___array_block_int_ {
+    fn destroy_virtual(this: LvalueRef<std___array_block_int_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1931,6 +2012,10 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__>(offset_of_field!(std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__::dispose(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__>(offset_of_field!(std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__, __base))), )
         },
@@ -1992,6 +2077,16 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
     ) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ {
+    fn destroy_virtual(
+        this: LvalueRef<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__>,
+    ) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -2115,6 +2210,12 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___deleter_block_int_ptr__void__ptr__int_ptr__>(
+                offset_of_field!(std___deleter_block_int_ptr__void__ptr__int_ptr__, __base),
+            );
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___deleter_block_int_ptr__void__ptr__int_ptr__::dispose(LvalueRef::bind(
                 (__this.as_pointer())
@@ -2189,6 +2290,14 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
     fn delete_virtual(__p: Ptr<std___deleter_block_int_ptr__void__ptr__int_ptr__>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
+    fn destroy_virtual(this: LvalueRef<std___deleter_block_int_ptr__void__ptr__int_ptr__>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -2428,6 +2537,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Base>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Base>),
+    pub __destroy: fn(Ptr<Base>),
     pub f: fn(LvalueRef<Const<Base>>) -> i32,
 }
 impl Base {
@@ -2447,6 +2557,10 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| Base::f(LvalueRef::bind(__this.const_cast())),
     };
@@ -2470,6 +2584,14 @@ impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -2532,6 +2654,10 @@ impl Der {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Der>(offset_of_field!(Der, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| {
             Der::f(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Der>(offset_of_field!(Der, __base)),
@@ -2569,6 +2695,14 @@ impl Der {
     fn delete_virtual(__p: Ptr<Der>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Der {
+    fn destroy_virtual(this: LvalueRef<Der>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

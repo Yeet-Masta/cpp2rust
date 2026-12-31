@@ -18,6 +18,7 @@ pub struct Shape_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Shape, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Shape),
+    pub __destroy: unsafe fn(*mut Shape),
     pub hello: unsafe fn(LvalueRef<Const<Shape>>),
     pub area: unsafe fn(LvalueRef<Const<Shape>>) -> f64,
     pub scaled: unsafe fn(LvalueRef<Const<Shape>>, f64) -> f64,
@@ -36,6 +37,7 @@ impl Shape {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         hello: |__this| unsafe { Shape::hello(LvalueRef::bind((__this.as_ptr() as *const Shape))) },
         area: |__this| pure_virtual_call(),
         scaled: |__this, __a0| unsafe {
@@ -69,6 +71,14 @@ impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
         let __p = (__p as *mut Shape);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Shape {
+    unsafe fn destroy_virtual(this: LvalueRef<Shape>) {
+        let __p = (this.as_ptr() as *mut Shape);
+        let __p = (__p as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -146,6 +156,10 @@ impl Sq {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Sq, __base) as *mut Sq);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         hello: |__this| unsafe {
             Sq::hello(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Shape), Sq, __base) as *const Sq),
@@ -195,6 +209,14 @@ impl Sq {
     unsafe fn delete_virtual(__p: *mut Sq) {
         let __p = (base_ptr!(__p, __base) as *mut Shape);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Sq {
+    unsafe fn destroy_virtual(this: LvalueRef<Sq>) {
+        let __p = (this.as_ptr() as *mut Sq);
+        let __p = (base_ptr!(__p, __base) as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -277,6 +299,10 @@ impl Cube {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Cube, __base.__base) as *mut Cube);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         hello: |__this| unsafe {
             Cube::hello(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Shape), Cube, __base.__base)
@@ -356,6 +382,14 @@ impl Cube {
     }
 }
 impl Cube {
+    unsafe fn destroy_virtual(this: LvalueRef<Cube>) {
+        let __p = (this.as_ptr() as *mut Cube);
+        let __p = (base_ptr!(__p, __base.__base) as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl Cube {
     pub unsafe fn constructor_1(this: *mut Self, mut s: f64) {
         Sq::constructor_1(&raw mut (*this).__base, s);
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&Cube::__VTABLE_0));
@@ -405,6 +439,7 @@ pub struct Printer_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Printer, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Printer),
+    pub __destroy: unsafe fn(*mut Printer),
     pub print: unsafe fn(LvalueRef<Printer>, *const libc::c_char),
 }
 impl Printer {
@@ -423,6 +458,10 @@ impl Printer {
         __delete: |__this| unsafe {
             let __p = __this;
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         print: |__this, __a0| unsafe {
             Printer::print(LvalueRef::bind((__this.as_ptr() as *mut Printer)), __a0)
@@ -447,6 +486,14 @@ impl Printer {
     unsafe fn delete_virtual(__p: *mut Printer) {
         let __p = (__p as *mut Printer);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Printer {
+    unsafe fn destroy_virtual(this: LvalueRef<Printer>) {
+        let __p = (this.as_ptr() as *mut Printer);
+        let __p = (__p as *mut Printer);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -506,6 +553,10 @@ impl Both {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Both, __base) as *mut Both);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         print: |__this, __a0| unsafe {
             Both::print(
                 LvalueRef::bind(
@@ -540,6 +591,10 @@ impl Both {
             let __p = (derived_ptr!(__this, Both, __base_1.__base) as *mut Both);
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Both, __base_1.__base) as *mut Both);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         hello: |__this| unsafe {
             Sq::hello(LvalueRef::bind(
@@ -612,6 +667,14 @@ impl Both {
     unsafe fn delete_virtual(__p: *mut Both) {
         let __p = (base_ptr!(__p, __base) as *mut Printer);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Both {
+    unsafe fn destroy_virtual(this: LvalueRef<Both>) {
+        let __p = (this.as_ptr() as *mut Both);
+        let __p = (base_ptr!(__p, __base) as *mut Printer);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

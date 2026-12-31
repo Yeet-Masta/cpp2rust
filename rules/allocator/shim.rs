@@ -51,7 +51,13 @@ impl<T: ByteRepr, C: Constructor<Args>, Args> crate::Cpp17AllocatorConstruct<C, 
 
 impl<T: ByteRepr, C: ByteRepr> crate::Cpp17AllocatorDestroy<C> for CxxAllocator<T> {}
 
-impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
+impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {
+    const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        ZeroInitialization::zero_init()
+    }
+}
 
 impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
     fn construct(this: Ptr<Self>, _: ()) {

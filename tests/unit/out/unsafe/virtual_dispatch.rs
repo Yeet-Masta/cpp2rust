@@ -21,6 +21,7 @@ pub struct B_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut B, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut B),
+    pub __destroy: unsafe fn(*mut B),
     pub f: unsafe fn(LvalueRef<B>) -> i32,
 }
 impl B {
@@ -40,6 +41,10 @@ impl B {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe { B::f(LvalueRef::bind((__this.as_ptr() as *mut B))) },
     };
@@ -62,6 +67,14 @@ impl B {
     unsafe fn delete_virtual(__p: *mut B) {
         let __p = (__p as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl B {
+    unsafe fn destroy_virtual(this: LvalueRef<B>) {
+        let __p = (this.as_ptr() as *mut B);
+        let __p = (__p as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -125,6 +138,10 @@ impl D {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| unsafe {
             D::f(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *mut B), D, __base) as *mut D),
@@ -161,6 +178,14 @@ impl D {
     unsafe fn delete_virtual(__p: *mut D) {
         let __p = (base_ptr!(__p, __base) as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl D {
+    unsafe fn destroy_virtual(this: LvalueRef<D>) {
+        let __p = (this.as_ptr() as *mut D);
+        let __p = (base_ptr!(__p, __base) as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -221,6 +246,10 @@ impl E {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, E, __base.__base) as *mut E);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         f: |__this| unsafe {
             E::f(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *mut B), E, __base.__base) as *mut E),
@@ -267,6 +296,14 @@ impl E {
     unsafe fn delete_virtual(__p: *mut E) {
         let __p = (base_ptr!(__p, __base.__base) as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl E {
+    unsafe fn destroy_virtual(this: LvalueRef<E>) {
+        let __p = (this.as_ptr() as *mut E);
+        let __p = (base_ptr!(__p, __base.__base) as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

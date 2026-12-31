@@ -53,7 +53,9 @@ impl<T: crate::reinterpret::ByteRepr + 'static> From<crate::rc::Ptr<T>> for VaAr
     }
 }
 
-impl crate::reinterpret::ByteRepr for VaArg {}
+impl crate::reinterpret::ByteRepr for VaArg {
+    const IS_OBJECT: bool = true;
+}
 
 /// The `va_list`, which points to its next argument.
 pub trait VaArgs {

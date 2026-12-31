@@ -13,6 +13,7 @@ use std::{
 
 use crate::escape;
 use crate::field::Root;
+use crate::raw_objects;
 use crate::reinterpret::{ByteRepr, OriginalAlloc, with_scratch};
 
 pub type Value<T> = Rc<RefCell<T>>;
@@ -318,9 +319,14 @@ pub enum Place {
 }
 
 impl Place {
-    // The place of byte `offset` of the Value.
+    // The place of byte `offset` of the Value, or of the memory that the object
+    // of the Value was constructed in.
     pub(crate) fn in_value<A: ?Sized>(value: &Weak<A>, offset: usize) -> Self {
-        Place::Value(value.as_ptr() as *const () as usize, offset)
+        let key = escape::key(value);
+        match raw_objects::location_of(key) {
+            Some((memory, start)) => Place::Value(memory, start.wrapping_add(offset)),
+            None => Place::Value(key, offset),
+        }
     }
 
     pub(crate) fn offset(self, bytes: usize) -> Self {
@@ -635,7 +641,10 @@ impl<T> Ptr<T> {
     }
 
     #[inline(always)]
-    pub fn upgrade(&self) -> StrongPtr<T> {
+    pub fn upgrade(&self) -> StrongPtr<T>
+    where
+        T: ByteRepr,
+    {
         match &self.kind {
             PtrKind::Null => null_deref(),
             PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => {
@@ -661,6 +670,9 @@ impl<T> Ptr<T> {
                 field: *field,
                 shape: *shape,
             },
+            PtrKind::Reinterpreted(data) if T::IS_OBJECT => StrongPtr::StackSingle(upgrade(
+                &raw_objects::get(&data.alloc, self.offset, data.elem_byte_size, false),
+            )),
             PtrKind::Reinterpreted(data) => StrongPtr::Reinterpreted {
                 alloc: data.alloc.clone(),
                 byte_offset: self.offset,
@@ -807,12 +819,17 @@ impl<T> Ptr<T> {
             panic!("cannot reinterpret_cast to zero-sized type");
         }
         // An object that isn't in the field that the pointer was made to is the
-        // one that contains it, like that of the container_of macro.
-        let (alloc, byte_offset) = if alloc.is_outside_field(byte_offset, T::byte_size()) {
-            alloc.in_value(byte_offset)
-        } else {
-            (alloc, byte_offset)
-        };
+        // one that contains it, like that of the container_of macro, and so is
+        // one that has no bytes, e.g., the union that an object is in.
+        let native = T::IS_OBJECT
+            && byte_offset.is_multiple_of(T::byte_size())
+            && Self::native(&alloc, 0).is_some();
+        let (alloc, byte_offset) =
+            if !native && (T::IS_OBJECT || alloc.is_outside_field(byte_offset, T::byte_size())) {
+                alloc.in_value(byte_offset)
+            } else {
+                (alloc, byte_offset)
+            };
         // Storage of Ts is accessed through a pointer to its elements, rather
         // than through a view of its bytes.
         if byte_offset.is_multiple_of(T::byte_size())
@@ -964,6 +981,15 @@ impl<T> Ptr<T> {
     where
         T: ByteRepr,
     {
+        if T::IS_OBJECT {
+            let value = upgrade(&raw_objects::get::<T>(
+                &data.alloc,
+                offset,
+                data.elem_byte_size,
+                true,
+            ));
+            return f(&mut value.borrow_mut());
+        }
         with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             let mut val = T::from_bytes(buf);
@@ -1038,6 +1064,15 @@ impl<T> Ptr<T> {
     where
         T: ByteRepr,
     {
+        if T::IS_OBJECT {
+            let value = upgrade(&raw_objects::get::<T>(
+                &data.alloc,
+                offset,
+                data.elem_byte_size,
+                false,
+            ));
+            return f(&value.borrow());
+        }
         with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             f(&T::from_bytes(buf))
@@ -1217,6 +1252,12 @@ impl<T: ByteRepr> Ptr<T> {
     // and so, unless they are elements of the same array, they are swapped
     // through a temporary that `take` moves the value of self into.
     pub fn swap_with(&self, other: &Self, take: impl FnOnce(&Self) -> T) {
+        if let Some(object) = self.raw_object() {
+            return object.swap_with(other, take);
+        }
+        if let Some(object) = other.raw_object() {
+            return self.swap_with(&object, take);
+        }
         if matches!(self.kind, PtrKind::Reinterpreted(_))
             || matches!(other.kind, PtrKind::Reinterpreted(_))
         {
@@ -1512,7 +1553,30 @@ impl<T: ByteRepr> Ptr<Vec<T>> {
                 kind: PtrKind::Nested(Rc::new(self.clone())),
             },
             PtrKind::Address(_) => Ptr::at_address(self.offset),
-            _ => panic!("ub: invalid decay"),
+            PtrKind::Reinterpreted(_) => match self.raw_object() {
+                Some(object) => object.decay(),
+                None => panic!("ub: invalid decay"),
+            },
+        }
+    }
+}
+
+impl<T: ByteRepr> Ptr<T> {
+    // The pointer to the Value of the object that a pointer to raw memory points
+    // to, if it is one, which may be about to be constructed.
+    #[inline(always)]
+    pub(crate) fn raw_object(&self) -> Option<Self> {
+        match &self.kind {
+            PtrKind::Reinterpreted(data) if T::IS_OBJECT => Some(Ptr {
+                offset: 0,
+                kind: PtrKind::StackSingle(raw_objects::get(
+                    &data.alloc,
+                    self.offset,
+                    data.elem_byte_size,
+                    true,
+                )),
+            }),
+            _ => None,
         }
     }
 }

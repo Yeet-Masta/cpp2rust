@@ -150,7 +150,7 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
-        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . first ) , ) } ) );
+        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . first ) , ) } ) );
     }
 }
 pub fn test_11() {

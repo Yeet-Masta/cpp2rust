@@ -264,7 +264,9 @@ impl PartialEq for ExceptionPtr {
     }
 }
 
-impl ByteRepr for ExceptionPtr {}
+impl ByteRepr for ExceptionPtr {
+    const IS_OBJECT: bool = true;
+}
 
 impl ZeroInitialization for ExceptionPtr {
     fn zero_init() -> Self {

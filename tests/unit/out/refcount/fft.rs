@@ -115,7 +115,7 @@ impl std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
         other: RvalueRef<std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__>,
     ) {
         let other = other.as_pointer();
-        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Complex> {
         let this = this.const_cast();
@@ -136,7 +136,7 @@ impl Destructible for std_unique_ptr_Complexarrarr__std_default_delete_Complexar
         let this = this.as_pointer();
         if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
             ({
-                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Complex>::null());

@@ -88,6 +88,7 @@ pub struct std___any_value_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___any_value, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___any_value),
+    pub __destroy: unsafe fn(*mut std___any_value),
     pub clone: unsafe fn(LvalueRef<Const<std___any_value>>) -> *mut std___any_value,
     pub type_: unsafe fn(LvalueRef<Const<std___any_value>>) -> LvalueRef<Const<std_type_info>>,
 }
@@ -105,6 +106,7 @@ impl std___any_value {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
         type_: |__this| pure_virtual_call(),
     };
@@ -139,6 +141,14 @@ impl std___any_value {
     unsafe fn delete_virtual(__p: *mut std___any_value) {
         let __p = (__p as *mut std___any_value);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_value {
+    unsafe fn destroy_virtual(this: LvalueRef<std___any_value>) {
+        let __p = (this.as_ptr() as *mut std___any_value);
+        let __p = (__p as *mut std___any_value);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -220,6 +230,11 @@ impl std___any_holder_P_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p =
+                (derived_ptr!(__this, std___any_holder_P_, __base) as *mut std___any_holder_P_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         clone: |__this| unsafe {
             std___any_holder_P_::clone(LvalueRef::bind(
                 (derived_ptr!(
@@ -280,6 +295,14 @@ impl std___any_holder_P_ {
     unsafe fn delete_virtual(__p: *mut std___any_holder_P_) {
         let __p = (base_ptr!(__p, __base) as *mut std___any_value);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___any_holder_P_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___any_holder_P_>) {
+        let __p = (this.as_ptr() as *mut std___any_holder_P_);
+        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

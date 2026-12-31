@@ -171,6 +171,7 @@ pub struct std___cpp2rust_callable_base_int__int__VTable {
     pub __cast:
         unsafe fn(*mut std___cpp2rust_callable_base_int__int_, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___cpp2rust_callable_base_int__int_),
+    pub __destroy: unsafe fn(*mut std___cpp2rust_callable_base_int__int_),
     pub call: unsafe fn(LvalueRef<std___cpp2rust_callable_base_int__int_>, i32) -> i32,
     pub clone: unsafe fn(
         LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
@@ -193,6 +194,7 @@ impl std___cpp2rust_callable_base_int__int_ {
                 ::core::ptr::null_mut()
             },
             __delete: |_| pure_virtual_call(),
+            __destroy: |_| pure_virtual_call(),
             call: |__this, __a0| pure_virtual_call(),
             clone: |__this| pure_virtual_call(),
         };
@@ -232,6 +234,14 @@ impl std___cpp2rust_callable_base_int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int__int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_base_int__int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__int_>) {
+        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -309,6 +319,15 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                     as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
+            },
+            __destroy: |__this| unsafe {
+                let __p = (derived_ptr!(
+                    __this,
+                    std___cpp2rust_callable_int__ptr__int___int__int_,
+                    __base
+                )
+                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             call: |__this, __a0| unsafe {
                 std___cpp2rust_callable_int__ptr__int___int__int_::call(
@@ -397,6 +416,14 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_int__ptr__int___int__int_) {
         let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_int__ptr__int___int__int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>) {
+        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -516,6 +543,11 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
             },
+            __destroy: |__this| unsafe {
+                let __p = (derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
+                    as *mut std___cpp2rust_callable_Tag__int__int_);
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+            },
             call: |__this, __a0| unsafe {
                 std___cpp2rust_callable_Tag__int__int_::call(
                     LvalueRef::bind(
@@ -594,6 +626,14 @@ impl std___cpp2rust_callable_Tag__int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_Tag__int__int_) {
         let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_callable_Tag__int__int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_Tag__int__int_>) {
+        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_);
+        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

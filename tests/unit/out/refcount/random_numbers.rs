@@ -1071,7 +1071,7 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
 #[byte_size(16)]
 pub struct std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { #[offset(0)] #[byte_size(8)] f_ : std_uniform_int_distribution_int_ , #[offset(8)] #[byte_size(8)] bound_ : std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ , }
 impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 = _a0.as_pointer(); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_  } ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_5(field_ptr!(this, bound_), RvalueRef::bind(field_ptr!(_a0 , bound_) )) ;
-} pub fn operator_call_2 ( this: LvalueRef<Self> , ) -> i32 { let this = this.as_pointer(); return ( { std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: __call_4_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
+} pub fn operator_call_2 ( this: LvalueRef<Self> , ) -> i32 { let this = this.as_pointer(); return ( { std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::__call_4_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) } ) ;
 } fn __call_4_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) -> i32 { let this = this.as_pointer(); return ( { __invoke_12 ( LvalueRef ::bind ( field_ptr!(this , f_) ) , LvalueRef ::bind ( (( { std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_::get_1 ( LvalueRef ::bind ( (( { get_14 ( LvalueRef ::bind ( field_ptr!(this , bound_) ) , ) } ) ).as_pointer() ) , ) } ) ).as_pointer() ) , ) } ) ;
 } }
 #[derive(TypeTraits)]
@@ -1535,7 +1535,7 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
         };
     }
 }
-impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) } ) ;
+impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) } ) ;
 } }
 thread_local!(
     pub static default_seed_41: Value<u64> = Rc::new(RefCell::new(5489_u64));
@@ -1575,8 +1575,8 @@ pub struct std_mersenne_twister_engine_unsigned_long__32__624__397__31__25674836
 }
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub fn min ( ) -> u64 { return 0_u64 ;
 } pub fn max ( ) -> u64 { return ( ! 0_u64 >> ( ( ( (64 as i32 ) as u64 ) ) . wrapping_sub ( ( 32_u64 as u64 ) ) ) ) ;
-} pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: seed ( LvalueRef::bind(this.clone()) , (5489 as u64 ) , ) } ) ;
-} pub  fn constructor_2(this: Ptr<Self>, mut value: u64 , ) { field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: seed ( LvalueRef::bind(this.clone()) , value , ) } ) ;
+} pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed ( LvalueRef::bind(this.clone()) , (5489 as u64 ) , ) } ) ;
+} pub  fn constructor_2(this: Ptr<Self>, mut value: u64 , ) { field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed ( LvalueRef::bind(this.clone()) , value , ) } ) ;
 } pub fn seed ( this: LvalueRef<Self> , mut value : u64 , ) { let this = this.as_pointer(); let __rhs = ( value & ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::max ( ) } ) ) ;
 array_elem!(this , x_, 0 ) .write( __rhs ) ;
 { let mut i : usize = 1_usize ;
@@ -1591,7 +1591,7 @@ array_elem!(this , x_, i ) .write( __rhs ) ;
 } } field!(this , next_) .write( ( 624_u64 as usize ) ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
-} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 624_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: __generate ( LvalueRef::bind(this.clone()) , ) } ) ;
+} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 624_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
 } let mut z : u64 = ( array_elem!(this , x_, this .with(|__s| __s . next_ ) ) .read() ) ;
 ;
 ;
@@ -1618,7 +1618,7 @@ array_elem!(this , x_, i ) .write( ( ( ( array_elem!(this , x_, ( ( ( ( i as u64
 ;
 object!(mut values, (CxxVector<u32> ), |values| CxxVector::construct((values), ((( ( ( 624_u64 as u64 ) ) . wrapping_mul ( ( words as u64 ) ) as usize ) ),)) ); ;
 ;
-{ temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_5: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_4 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_5 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq :: generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind((seq ).clone()) , ParameterObject::bind(__tmp_4.as_pointer()) , ParameterObject::bind(__tmp_5.as_pointer()) , ) } ) } ;
+{ temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_5: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_4 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_5 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind((seq ).clone()) , ParameterObject::bind(__tmp_4.as_pointer()) , ParameterObject::bind(__tmp_5.as_pointer()) , ) } ) } ;
 let mut zero : bool = true ;
 ;
 ;
@@ -1659,8 +1659,8 @@ pub struct std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109
 }
 impl std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ { pub fn min ( ) -> u64 { return 0_u64 ;
 } pub fn max ( ) -> u64 { return ( ! 0_u64 >> ( ( ( (64 as i32 ) as u64 ) ) . wrapping_sub ( ( 64_u64 as u64 ) ) ) ) ;
-} pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, x_).write((0..312).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: seed ( LvalueRef::bind(this.clone()) , (5489 as u64 ) , ) } ) ;
-} pub  fn constructor_2(this: Ptr<Self>, mut value: u64 , ) { field!(this, x_).write((0..312).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: seed ( LvalueRef::bind(this.clone()) , value , ) } ) ;
+} pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, x_).write((0..312).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::seed ( LvalueRef::bind(this.clone()) , (5489 as u64 ) , ) } ) ;
+} pub  fn constructor_2(this: Ptr<Self>, mut value: u64 , ) { field!(this, x_).write((0..312).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize ); ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::seed ( LvalueRef::bind(this.clone()) , value , ) } ) ;
 } pub fn seed ( this: LvalueRef<Self> , mut value : u64 , ) { let this = this.as_pointer(); let __rhs = ( value & ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::max ( ) } ) ) ;
 array_elem!(this , x_, 0 ) .write( __rhs ) ;
 { let mut i : usize = 1_usize ;
@@ -1675,7 +1675,7 @@ array_elem!(this , x_, i ) .write( __rhs ) ;
 } } field!(this , next_) .write( ( 312_u64 as usize ) ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
-} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 312_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: __generate ( LvalueRef::bind(this.clone()) , ) } ) ;
+} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 312_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
 } let mut z : u64 = ( array_elem!(this , x_, this .with(|__s| __s . next_ ) ) .read() ) ;
 ;
 ;
@@ -2112,9 +2112,9 @@ pub struct std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long
 impl std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ { pub fn min ( ) -> u64 { return ( { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::min ( ) } ) ;
 } pub fn max ( ) -> u64 { return ( { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::max ( ) } ) ;
 } pub  fn constructor_1(this: Ptr<Self>, ) { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::constructor_1(field_ptr!(this, engine_)) ;
-field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 ); ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: __initialize ( LvalueRef::bind(this.clone()) , ) } ) ;
+field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 ); ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::__initialize ( LvalueRef::bind(this.clone()) , ) } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, mut value: u64 , ) { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::constructor_2(field_ptr!(this, engine_), value ) ;
-field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 ); ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: __initialize ( LvalueRef::bind(this.clone()) , ) } ) ;
+field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 ); ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::__initialize ( LvalueRef::bind(this.clone()) , ) } ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
 } } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); let mut j : usize = ( ( ( ( 256_u64 as f64 ) * ( ( ( ( ( this .with(|__s| __s . y_ ) ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) / ( ( ( ( ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::max ( ) } ) as u64 ) ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) + 1_f64 ) ) ) ) ) ) as usize ) ;
@@ -3546,7 +3546,7 @@ impl std_lognormal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return (({ ({ ( { std_lognormal_distribution___param_type :: s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type :: m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
+        return (({ ({ ( { std_lognormal_distribution___param_type::s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type::m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
     }
     pub fn operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_(
         this: LvalueRef<Self>,
@@ -3556,7 +3556,7 @@ impl std_lognormal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return (({ ({ ( { std_lognormal_distribution___param_type :: s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type :: m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
+        return (({ ({ ( { std_lognormal_distribution___param_type::s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type::m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
     }
     pub fn operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_(
         this: LvalueRef<Self>,
@@ -3566,7 +3566,7 @@ impl std_lognormal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return (({ ({ ( { std_lognormal_distribution___param_type :: s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type :: m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
+        return (({ ({ ( { std_lognormal_distribution___param_type::s ( LvalueRef::bind((param ).clone()) , ) } )  } * { ( { std_normal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) } )  })  } + { ( { std_lognormal_distribution___param_type::m ( LvalueRef::bind((param ).clone()) , ) } )  }) ).exp() ;
     }
 }
 #[derive(TypeTraits)]
@@ -7539,7 +7539,7 @@ pub fn engines_154(mut name: Ptr<i8>) {
     std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(77_u64 ));
     ({
-        std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
+        std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
     printf!(
         b"%s %llu %llu %llu %llu\n",
@@ -7563,7 +7563,7 @@ pub fn engines_155(mut name: Ptr<i8>) {
     std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::constructor_2(77_u64 ));
     ({
-        std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
+        std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
     printf!(
         b"%s %llu %llu %llu %llu\n",
@@ -7692,7 +7692,7 @@ pub fn engines_159(mut name: Ptr<i8>) {
     std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::constructor_3(77_u64 ));
     ({
-        std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
+        std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
     printf!(
         b"%s %llu %llu %llu %llu\n",
@@ -7716,7 +7716,7 @@ pub fn engines_160(mut name: Ptr<i8>) {
     std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::constructor_3(77_u64 ));
     ({
-        std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
+        std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
     printf!(
         b"%s %llu %llu %llu %llu\n",
@@ -7740,7 +7740,7 @@ pub fn engines_161(mut name: Ptr<i8>) {
     std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::constructor_3(77_u64 ));
     ({
-        std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
+        std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::discard ( LvalueRef::bind(h .as_pointer() ) , 1000_u64 , )
     });
     printf!(
         b"%s %llu %llu %llu %llu\n",

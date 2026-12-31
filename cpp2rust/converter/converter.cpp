@@ -257,6 +257,9 @@ bool Converter::Convert(clang::QualType qual_type) {
   if (auto decl = qual_type->getAsRecordDecl();
       decl && IsUserDefinedDecl(decl)) {
     record_decls_.MarkReferenced(GetRecordName(decl));
+    if (IsAlignedStorage(decl)) {
+      aligned_storages_.insert(clang::cast<clang::CXXRecordDecl>(decl));
+    }
   }
 
   auto mapped = Mapper::Map(*this, qual_type);
@@ -672,6 +675,9 @@ bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
     }
   }
   EmitRequirementImpls();
+  for (size_t i = 0; i < aligned_storages_.size(); ++i) {
+    VisitCXXRecordDecl(aligned_storages_[i]);
+  }
   return false;
 }
 
@@ -5921,8 +5927,7 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(member);
       method && IsMethodOnPtr(method) && !Mapper::Contains(ctx_, expr)) {
     SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-    StrCat(GetUFCSName(method), token::kDoubleColon,
-           GetCalledMethodName(method, expr));
+    StrCat(GetCalledMethodPath(method, expr));
     MarkFresh();
     return false;
   }
@@ -8276,6 +8281,18 @@ Converter::GetVirtualMethodName(const clang::CXXMethodDecl *method) {
   return GetMethodName(method) + "_virtual";
 }
 
+std::string Converter::GetCalledMethodPath(const clang::CXXMethodDecl *method,
+                                           const clang::MemberExpr *member) {
+  auto name = GetCalledMethodName(method, member);
+  // The virtual call of a destructor isn't a method of its trait.
+  bool in_trait = !clang::isa<clang::CXXDestructorDecl>(method) ||
+                  name == GetMethodName(method);
+  return std::format("{}::{}",
+                     in_trait ? GetUFCSName(method)
+                              : GetRecordSpelling(method->getParent()),
+                     name);
+}
+
 std::string Converter::GetCalledMethodName(const clang::CXXMethodDecl *method,
                                            const clang::MemberExpr *member) {
   if (!method->isVirtual() || !UsesVTable(method->getParent()) ||
@@ -8509,6 +8526,12 @@ std::string Converter::ConvertVTable(const clang::CXXRecordDecl *decl,
                : std::format("__delete: |__this| {} {{ let __p = {}; {} }},",
                              keyword_unsafe_, complete,
                              ConvertDeletedObject(decl));
+    out += decl->isAbstract()
+               ? "__destroy: |_| pure_virtual_call(),"
+               : std::format("__destroy: |__this| {} {{ let __p = {}; "
+                             "Destructible::destroy(ReferenceBinding::bind_"
+                             "lvalue(__p)) }},",
+                             keyword_unsafe_, complete);
   }
   for (const auto *method : GetVTableMethods(base)) {
     out += std::format("{}: {},", GetMethodName(method),
@@ -8543,10 +8566,11 @@ std::string Converter::ConvertToVPtrBase(const std::string &ptr,
                       : ConvertUpcast(ptr, type, path);
 }
 
-// Deletes the object that __p, a pointer to decl that isn't null, is a base
-// of, if decl has a virtual destructor.
+// Deletes, or only destroys, the object that __p, a pointer to decl that isn't
+// null, is a base of, if decl has a virtual destructor.
 std::string
-Converter::ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl) {
+Converter::ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl,
+                                    std::string_view entry) {
   if (!UsesVTable(decl)) {
     return {};
   }
@@ -8554,8 +8578,9 @@ Converter::ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl) {
     auto *base =
         path.empty() ? decl : path.back()->getType()->getAsCXXRecordDecl();
     if (IntroducesVirtualDestructor(base)) {
-      return std::format("let __p = {}; let __f = {}.__delete; __f(__p);",
-                         ConvertToVPtrBase("__p", decl, path), ReadVPtr("__p"));
+      return std::format("let __p = {}; let __f = {}.{}; __f(__p);",
+                         ConvertToVPtrBase("__p", decl, path), ReadVPtr("__p"),
+                         entry);
     }
   }
   return {};
@@ -8640,6 +8665,13 @@ void Converter::EmitPointerConversions(const clang::CXXRecordDecl *decl) {
   if (auto call = ConvertVirtualDeleteCall(decl); !call.empty()) {
     StrCat(std::format("impl {} {{ {} fn delete_virtual(__p: {}) {{ {} }} }}",
                        name, keyword_unsafe_, ToString(type), call));
+    StrCat(std::format(
+        "impl {0} {{ {1} fn destroy_virtual(this: LvalueRef<{0}>) {{ "
+        "let __p = {2}; {3} }} }}",
+        name, keyword_unsafe_,
+        GetReferredObjectPointer("this", ctx_.getLValueReferenceType(
+                                             ctx_.getCanonicalTagType(decl))),
+        ConvertVirtualDeleteCall(decl, "__destroy")));
   }
 }
 
@@ -8732,7 +8764,8 @@ void Converter::EmitVTables(clang::CXXRecordDecl *decl) {
                        keyword_unsafe_, ptr_type, GetCastResultType()));
     if (IntroducesVirtualDestructor(decl)) {
       StrCat(
-          std::format("pub __delete: {} fn({}),", keyword_unsafe_, ptr_type));
+          std::format("pub __delete: {0} fn({1}), pub __destroy: {0} fn({1}),",
+                      keyword_unsafe_, ptr_type));
     }
     for (const auto *method : GetVTableMethods(decl)) {
       auto signature = GetVirtualSignature(method);

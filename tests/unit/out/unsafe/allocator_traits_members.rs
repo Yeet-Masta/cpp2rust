@@ -254,7 +254,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_3 ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_3 ) , )
         })
     };
     {
@@ -267,7 +267,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_4 ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_4 ) , )
         })
     };
     {
@@ -280,7 +280,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_5 ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(&raw mut w ) , LvalueRef ::bind ( & mut __tmp_5 ) , )
         })
     };
     libc::printf(

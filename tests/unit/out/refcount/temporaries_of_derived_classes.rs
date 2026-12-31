@@ -23,6 +23,7 @@ pub struct B_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<B>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<B>),
+    pub __destroy: fn(Ptr<B>),
     pub n: fn(LvalueRef<Const<B>>, Ptr<Vec<i8>>),
 }
 impl B {
@@ -42,6 +43,10 @@ impl B {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         n: |__this, __a0| B::n(LvalueRef::bind(__this.const_cast()), __a0),
     };
@@ -65,6 +70,14 @@ impl B {
     fn delete_virtual(__p: Ptr<B>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl B {
+    fn destroy_virtual(this: LvalueRef<B>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -138,6 +151,10 @@ impl D {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<D>(offset_of_field!(D, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         n: |__this, __a0| {
             D::n(
                 LvalueRef::bind(
@@ -179,6 +196,14 @@ impl D {
     fn delete_virtual(__p: Ptr<D>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl D {
+    fn destroy_virtual(this: LvalueRef<D>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

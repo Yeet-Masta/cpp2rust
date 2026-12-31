@@ -21,6 +21,7 @@ pub struct B_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut B, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut B),
+    pub __destroy: unsafe fn(*mut B),
     pub n: unsafe fn(LvalueRef<Const<B>>, *mut Vec<libc::c_char>),
 }
 impl B {
@@ -40,6 +41,10 @@ impl B {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         n: |__this, __a0| unsafe { B::n(LvalueRef::bind((__this.as_ptr() as *const B)), __a0) },
     };
@@ -62,6 +67,14 @@ impl B {
     unsafe fn delete_virtual(__p: *mut B) {
         let __p = (__p as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl B {
+    unsafe fn destroy_virtual(this: LvalueRef<B>) {
+        let __p = (this.as_ptr() as *mut B);
+        let __p = (__p as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -132,6 +145,10 @@ impl D {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         n: |__this, __a0| unsafe {
             D::n(
                 LvalueRef::bind(
@@ -172,6 +189,14 @@ impl D {
     unsafe fn delete_virtual(__p: *mut D) {
         let __p = (base_ptr!(__p, __base) as *mut B);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl D {
+    unsafe fn destroy_virtual(this: LvalueRef<D>) {
+        let __p = (this.as_ptr() as *mut D);
+        let __p = (base_ptr!(__p, __base) as *mut B);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

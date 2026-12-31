@@ -125,6 +125,7 @@ pub struct Shape_VTable {
     pub __type: TypeInfo,
     pub __cast: /* the pointer to a type that dynamic_cast asks for */,
     pub __delete: /* destroys and frees the whole object */,
+    pub __destroy: /* destroys the whole object, as p->~Shape() */,
     pub area: unsafe fn(LvalueRef<Const<Shape>>) -> i32,
 }
 pub struct Square {

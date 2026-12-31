@@ -17,6 +17,7 @@ pub struct Shape_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Shape, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Shape),
+    pub __destroy: unsafe fn(*mut Shape),
     pub area: unsafe fn(LvalueRef<Const<Shape>>) -> i32,
 }
 impl Shape {
@@ -33,6 +34,7 @@ impl Shape {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         area: |__this| pure_virtual_call(),
     };
     pub unsafe fn area_virtual(this: LvalueRef<Const<Shape>>) -> i32 {
@@ -54,6 +56,14 @@ impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
         let __p = (__p as *mut Shape);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Shape {
+    unsafe fn destroy_virtual(this: LvalueRef<Shape>) {
+        let __p = (this.as_ptr() as *mut Shape);
+        let __p = (__p as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -131,6 +141,10 @@ impl Square {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Square, __base) as *mut Square);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| unsafe {
             Square::area(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Shape), Square, __base) as *const Square),
@@ -167,6 +181,14 @@ impl Square {
     unsafe fn delete_virtual(__p: *mut Square) {
         let __p = (base_ptr!(__p, __base) as *mut Shape);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Square {
+    unsafe fn destroy_virtual(this: LvalueRef<Square>) {
+        let __p = (this.as_ptr() as *mut Square);
+        let __p = (base_ptr!(__p, __base) as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -225,6 +247,10 @@ impl Circle {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Circle, __base) as *mut Circle);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         area: |__this| unsafe {
             Circle::area(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Shape), Circle, __base) as *const Circle),
@@ -261,6 +287,14 @@ impl Circle {
     unsafe fn delete_virtual(__p: *mut Circle) {
         let __p = (base_ptr!(__p, __base) as *mut Shape);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Circle {
+    unsafe fn destroy_virtual(this: LvalueRef<Circle>) {
+        let __p = (this.as_ptr() as *mut Circle);
+        let __p = (base_ptr!(__p, __base) as *mut Shape);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

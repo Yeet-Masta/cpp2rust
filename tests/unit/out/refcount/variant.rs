@@ -569,7 +569,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                             __bytes
                         }))
                     );
-                    std_variant_int__std_basic_string_char___double_ :: emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , )
+                    std_variant_int__std_basic_string_char___double_::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , )
                 })
             };
         }
@@ -3385,7 +3385,7 @@ fn main_0() -> i32 {
         ({
             temporary!(__tmp_13 = Rc::new(RefCell::new(3)));
             temporary!(__tmp_14 = Rc::new(RefCell::new(('x' as i8))));
-            std_variant_int__std_basic_string_char___double_ :: emplace_15_class_std_basic_string_char__int_char_0 ( LvalueRef::bind(w .as_pointer() ) , RvalueRef ::bind ( __tmp_13.as_pointer() ) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , )
+            std_variant_int__std_basic_string_char___double_::emplace_15_class_std_basic_string_char__int_char_0 ( LvalueRef::bind(w .as_pointer() ) , RvalueRef ::bind ( __tmp_13.as_pointer() ) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , )
         })
     };
     {

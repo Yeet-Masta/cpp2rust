@@ -290,7 +290,7 @@ impl std_list_int__std_allocator_int__ {
             )
         }) {
             ({
-                std_list_int__std_allocator_int__ :: __link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_list_node_int_::constructor_1_1(__p.clone(), RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(( { Sq :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) } ) ))) )) } ;
+                std_list_int__std_allocator_int__::__link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_list_node_int_::constructor_1_1(__p.clone(), RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(( { Sq :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) } ) ))) )) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             });
             Sq::operator_inc_2(LvalueRef::bind(first.as_pointer()));

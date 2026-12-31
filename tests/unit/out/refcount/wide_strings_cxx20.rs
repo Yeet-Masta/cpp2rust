@@ -210,7 +210,7 @@ impl std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocato
         let chars = chars.const_cast();
         return {
             temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            StringHash::hash((&(*temporary!(__tmp_0 = Rc::new(RefCell::new({ let mut __tmp_1 = { ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: data_113 ( LvalueRef::bind((chars ).clone()) , ) } ) .reinterpret_cast::<i8>()  };let mut __tmp_2 = { ( ( ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: size ( LvalueRef::bind((chars ).clone()) , ) } ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize )  }; let mut __v = Vec::with_capacity((__tmp_2 ) + 1); (__tmp_1 ).with_slice((__tmp_2 ), |__s| __v.extend_from_slice(__s)); __v.push(0); __v } ))) .upgrade().deref()) ))
+            StringHash::hash((&(*temporary!(__tmp_0 = Rc::new(RefCell::new({ let mut __tmp_1 = { ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::data_113 ( LvalueRef::bind((chars ).clone()) , ) } ) .reinterpret_cast::<i8>()  };let mut __tmp_2 = { ( ( ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::size ( LvalueRef::bind((chars ).clone()) , ) } ) as u64 ) ) . wrapping_mul ( ( ::std::mem::size_of::<u16>() as u64 ) ) as usize )  }; let mut __v = Vec::with_capacity((__tmp_2 ) + 1); (__tmp_1 ).with_slice((__tmp_2 ), |__s| __v.extend_from_slice(__s)); __v.push(0); __v } ))) .upgrade().deref()) ))
         };
     }
 }
@@ -232,7 +232,7 @@ impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
             temporary!(__tmp_5: Value<CxxAllocator<u16> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_4: Value<std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                temporary!(__tmp_4, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_9(__tmp_4.as_pointer(), ( { std_basic_string_view_char16_t__std_char_traits_char16_t__ :: data ( LvalueRef::bind((chars ).clone()) , ) } ) , ( { std_basic_string_view_char16_t__std_char_traits_char16_t__ :: size ( LvalueRef::bind((chars ).clone()) , ) } ) , LvalueRef::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
+                temporary!(__tmp_4, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_9(__tmp_4.as_pointer(), ( { std_basic_string_view_char16_t__std_char_traits_char16_t__::data ( LvalueRef::bind((chars ).clone()) , ) } ) , ( { std_basic_string_view_char16_t__std_char_traits_char16_t__::size ( LvalueRef::bind((chars ).clone()) , ) } ) , LvalueRef::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
                 std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(<std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ >::default() )))) , LvalueRef ::bind ( __tmp_4.as_pointer() ) , )
             })
         };
@@ -835,7 +835,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             ),
         );
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_61_const_char_ptr_void ( LvalueRef::bind(this.clone()) , (first ).clone() , (last ).clone() , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this.clone()) , (first ).clone() , (last ).clone() , )
         });
     }
 }
@@ -852,7 +852,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             ),
         );
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , )
         });
     }
 }
@@ -865,7 +865,7 @@ pub fn operator_add_19(
     mut b: Ptr<i32>,
 ) {
     let a = a.as_pointer();
-    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(__return.clone(), RvalueRef::bind((( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_57 ( LvalueRef::bind((a ).clone()) , (b ).clone() , ) } ) ).as_pointer() )) ;
+    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(__return.clone(), RvalueRef::bind((( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_57 ( LvalueRef::bind((a ).clone()) , (b ).clone() , ) } ) ).as_pointer() )) ;
     return;
 }
 pub fn operator_cmp_20(
@@ -881,10 +881,10 @@ pub fn operator_cmp_20(
     return ({
         operator_cmp_14(
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((a ).clone()) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((a ).clone()) , )
             }),
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((b ).clone()) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((b ).clone()) , )
             }),
         )
     });
@@ -978,7 +978,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_view_wchar_t__std_char_traits_wchar_t__::constructor_3(
                 __v.as_pointer(),
                 ({
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_113 ( LvalueRef::bind(this.clone()) , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
                 this.with(|__s| __s.size_),
             );
@@ -1041,11 +1041,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         let this = this.as_pointer();
         if (n > this.with(|__s| __s.size_)) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_60 ( LvalueRef::bind(this.clone()) , ( n ) . wrapping_sub ( this .with(|__s| __s . size_ ) ) , c , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_60 ( LvalueRef::bind(this.clone()) , ( n ) . wrapping_sub ( this .with(|__s| __s . size_ ) ) , c , )
             });
         } else {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __set_size ( LvalueRef::bind(this.clone()) , n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , n , )
             });
         }
     }
@@ -1105,7 +1105,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1116,7 +1116,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( (chars ).clone() , ) } ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( (chars ).clone() , ) } ) , ) } ) ).as_pointer() ) ;
     }
     pub fn append_58(
         this: LvalueRef<Self>,
@@ -1127,7 +1127,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         let other = other.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() ) ;
     }
     pub fn append_60(
         this: LvalueRef<Self>,
@@ -1160,7 +1160,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1182,7 +1182,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: replace_96 ( LvalueRef::bind(this.clone()) , 0_usize , this .with(|__s| __s . size_ ) , chars , n , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_96 ( LvalueRef::bind(this.clone()) , 0_usize , this .with(|__s| __s . size_ ) , chars , n , ) } ) ).as_pointer() ) ;
     }
     pub fn erase_93(
         this: LvalueRef<Self>,
@@ -1216,7 +1216,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 )
             });
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1225,7 +1225,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         let this = this.as_pointer();
         let mut pos: usize = ((((first).clone()
             - ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: begin_24 ( LvalueRef::bind(this.clone()) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this.clone()) , )
             })) as i64) as usize);
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93(
@@ -1265,15 +1265,15 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         });
         if (chars_n == 0_usize) {
-            return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
+            return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
         }
         let mut size: usize = ((this.with(|__s| __s.size_)).wrapping_sub(n)).wrapping_add(chars_n);
-        let mut replaced : Ptr< i32 > = Ptr::alloc_array((0..( ( if ( size > this .with(|__s| __s . capacity_ ) ) { ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , size , ) } ) } else { this .with(|__s| __s . capacity_ ) } ) ) . wrapping_add ( 1_usize ) ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
+        let mut replaced : Ptr< i32 > = Ptr::alloc_array((0..( ( if ( size > this .with(|__s| __s . capacity_ ) ) { ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , ) } ) } else { this .with(|__s| __s . capacity_ ) } ) ) . wrapping_add ( 1_usize ) ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (replaced).clone(),
                 ({
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_114 ( LvalueRef::bind(this.clone()) , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , )
                 }),
                 pos,
             )
@@ -1286,11 +1286,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
         });
         let __rhs = if (size > this.with(|__s| __s.capacity_)) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , size , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
             })
         } else {
             this.with(|__s| __s.capacity_)
@@ -1342,7 +1342,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                     LvalueRef::bind(temporary!(
                         __tmp_8 = Rc::new(RefCell::new(
                             ({
-                                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((this ).clone()) , )
+                                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind((this ).clone()) , )
                             })
                         ))
                     )),
@@ -1354,7 +1354,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub fn starts_with_158(this: LvalueRef<Const<Self>>, mut chars: Ptr<i32>) -> bool {
         let this = this.const_cast();
         return ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: starts_with_156 ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_wchar_t__std_char_traits_wchar_t__::constructor_4(__v.as_pointer(), (chars ).clone() ) ;
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::starts_with_156 ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_wchar_t__std_char_traits_wchar_t__::constructor_4(__v.as_pointer(), (chars ).clone() ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         });
     }
@@ -1438,17 +1438,17 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let this = this.const_cast();
         if (n
             > ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: max_size ( LvalueRef::bind(this.clone()) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::max_size ( LvalueRef::bind(this.clone()) , )
             }))
         {
             std::process::abort();
         }
-        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_21___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
+        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_21___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
     }
     fn __grow(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         let mut capacity: usize = ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , n , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
         let mut grown: Ptr<i32> = Ptr::alloc_array(
             (0..(capacity).wrapping_add(1_usize))
@@ -1474,7 +1474,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
     {
         let this = this.as_pointer();
         let chars = chars.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: assign_80_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_80_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , ) } ) ).as_pointer() ) ;
     }
     pub fn __resize_and_overwrite_43_class__lambda_at__usr_lib_gcc_x86_64neglinuxneggnu_14_____________include_c___14_bits_basic_string_h_4535_9_(
         this: LvalueRef<Self>,
@@ -1494,7 +1494,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
                 LvalueRef::bind(this.clone()),
                 {
                     (({
-                        (*f.borrow()) .call ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: __data ( LvalueRef::bind(this.clone()) , ) } ) , ( n as i32 ) , )
+                        (*f.borrow()) .call ( ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__data ( LvalueRef::bind(this.clone()) , ) } ) , ( n as i32 ) , )
                     }) as usize)
                 },
             )
@@ -1517,12 +1517,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             'for_body: {
                 ({
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: push_back ( LvalueRef::bind(chars .as_pointer() ) , ( ( first .read() ) as i32 ) , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(chars .as_pointer() ) , ( ( first .read() ) as i32 ) , )
                 });
             }
             first.prefix_inc();
         }
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_58 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( chars .as_pointer() ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_58 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( chars .as_pointer() ) , ) } ) ).as_pointer() ) ;
     }
     pub fn append_63_class_std_basic_string_view_wchar_t_(
         this: LvalueRef<Self>,
@@ -1533,7 +1533,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let chars = chars.const_cast();
         let view: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> =
             Rc::new(RefCell::new(chars.read()));
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__ :: data ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__ :: size ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ) } ) ).as_pointer() ) ;
     }
     pub fn operator_add_assign_69_class_std_basic_string_view_wchar_t_(
         this: LvalueRef<Self>,
@@ -1542,7 +1542,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
     {
         let this = this.as_pointer();
         let chars = chars.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (chars ).clone() ) , ) } ) ).as_pointer() ) ;
     }
     pub fn assign_80_class_std_basic_string_view_wchar_t_(
         this: LvalueRef<Self>,
@@ -1553,7 +1553,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let chars = chars.const_cast();
         let view: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> =
             Rc::new(RefCell::new(chars.read()));
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: assign_74 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__ :: data ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__ :: size ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(view .as_pointer() ) , ) } ) , ) } ) ).as_pointer() ) ;
     }
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
@@ -1590,10 +1590,10 @@ pub fn operator_cmp_23(
     return ({
         operator_cmp_13(
             ({
-                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind((a ).clone()) , )
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind((a ).clone()) , )
             }),
             ({
-                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind((b ).clone()) , )
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind((b ).clone()) , )
             }),
         )
     });
@@ -1630,7 +1630,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let _a2 = _a2.const_cast();
         this.write ( <std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ >::default() ) ;
         ({
-            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
         });
     }
     pub fn constructor_10(
@@ -1641,7 +1641,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let _a1 = _a1.const_cast();
         this.write ( <std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ >::default() ) ;
         ({
-            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__length ( (chars ).clone() , ) } ) , )
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__length ( (chars ).clone() , ) } ) , )
         });
     }
     pub fn to_std_basic_string_view_char16_t__std_char_traits_char16_t__(
@@ -1654,7 +1654,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
             std_basic_string_view_char16_t__std_char_traits_char16_t__::constructor_3(
                 __v.as_pointer(),
                 ({
-                    std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: data_113 ( LvalueRef::bind(this.clone()) , )
+                    std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
                 this.with(|__s| __s.size_),
             );
@@ -1688,7 +1688,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
             let mut old: Ptr<u16> = ({
-                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: __grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
             ({
                 std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
@@ -1701,7 +1701,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1752,17 +1752,17 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let this = this.const_cast();
         if (n
             > ({
-                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: max_size ( LvalueRef::bind(this.clone()) , )
+                std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::max_size ( LvalueRef::bind(this.clone()) , )
             }))
         {
             std::process::abort();
         }
-        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_24___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
+        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_24___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
     }
     fn __grow(this: LvalueRef<Self>, mut n: usize) -> Ptr<u16> {
         let this = this.as_pointer();
         let mut capacity: usize = ({
-            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , n , )
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
         let mut grown: Ptr<u16> = Ptr::alloc_array(
             (0..(capacity).wrapping_add(1_usize))
@@ -1818,10 +1818,10 @@ pub fn operator_cmp_26(
     return ({
         operator_cmp_16(
             ({
-                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind((a ).clone()) , )
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind((a ).clone()) , )
             }),
             ({
-                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind((b ).clone()) , )
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind((b ).clone()) , )
             }),
         )
     });
@@ -1858,7 +1858,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let _a2 = _a2.const_cast();
         this.write ( <std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ >::default() ) ;
         ({
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , n , )
         });
     }
     pub fn constructor_10(
@@ -1869,7 +1869,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let _a1 = _a1.const_cast();
         this.write ( <std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ >::default() ) ;
         ({
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( (chars ).clone() , ) } ) , )
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( (chars ).clone() , ) } ) , )
         });
     }
     pub fn to_std_basic_string_view_char32_t__std_char_traits_char32_t__(
@@ -1882,7 +1882,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
             std_basic_string_view_char32_t__std_char_traits_char32_t__::constructor_3(
                 __v.as_pointer(),
                 ({
-                    std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: data_113 ( LvalueRef::bind(this.clone()) , )
+                    std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
                 this.with(|__s| __s.size_),
             );
@@ -1916,7 +1916,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let this = this.as_pointer();
         if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
             let mut old: Ptr<u32> = ({
-                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: __grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__grow ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
             ({
                 std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__copy ( this .with(|__s| __s . data_ .clone()) . offset ( ( this .with(|__s| __s . size_ ) ) as isize ) , (chars ).clone() , n , )
@@ -1929,7 +1929,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -1940,7 +1940,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     ) -> LvalueRef<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__>
     {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( (chars ).clone() , ) } ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this.clone()) , (chars ).clone() , ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( (chars ).clone() , ) } ) , ) } ) ).as_pointer() ) ;
     }
     pub fn operator_add_assign_66(
         this: LvalueRef<Self>,
@@ -1948,7 +1948,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     ) -> LvalueRef<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__>
     {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: append_57 ( LvalueRef::bind(this.clone()) , chars , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_57 ( LvalueRef::bind(this.clone()) , chars , ) } ) ).as_pointer() ) ;
     }
     pub fn data_113(this: LvalueRef<Const<Self>>) -> Ptr<u32> {
         let this = this.const_cast();
@@ -1970,7 +1970,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         {
             'for_body: {
                 if ({
-                    std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: __has_at ( LvalueRef::bind(this.clone()) , pos , (chars ).clone() , n , )
+                    std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__has_at ( LvalueRef::bind(this.clone()) , pos , (chars ).clone() , n , )
                 }) {
                     return pos;
                 }
@@ -2029,17 +2029,17 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let this = this.const_cast();
         if (n
             > ({
-                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: max_size ( LvalueRef::bind(this.clone()) , )
+                std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::max_size ( LvalueRef::bind(this.clone()) , )
             }))
         {
             std::process::abort();
         }
-        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_27___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
+        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_27___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
     }
     fn __grow(this: LvalueRef<Self>, mut n: usize) -> Ptr<u32> {
         let this = this.as_pointer();
         let mut capacity: usize = ({
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , n , )
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
         let mut grown: Ptr<u32> = Ptr::alloc_array(
             (0..(capacity).wrapping_add(1_usize))
@@ -2123,10 +2123,10 @@ pub fn operator_cmp_30(
     return ({
         operator_cmp_15(
             ({
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind((a ).clone()) , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind((a ).clone()) , )
             }),
             ({
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind((b ).clone()) , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind((b ).clone()) , )
             }),
         )
     });
@@ -2203,7 +2203,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             std_basic_string_view_char8_t__std_char_traits_char8_t__::constructor_3(
                 __v.as_pointer(),
                 ({
-                    std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: data_113 ( LvalueRef::bind(this.clone()) , )
+                    std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
                 this.with(|__s| __s.size_),
             );
@@ -2263,7 +2263,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: __set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -2322,17 +2322,17 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
         let this = this.const_cast();
         if (n
             > ({
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: max_size ( LvalueRef::bind(this.clone()) , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::max_size ( LvalueRef::bind(this.clone()) , )
             }))
         {
             std::process::abort();
         }
-        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_31___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
+        return if ( ( n < ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) ) ) && ( ( n > ( anon_31___local as usize ) ) ) { ( 2_usize ) . wrapping_mul ( ( { std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::capacity ( LvalueRef::bind(this.clone()) , ) } ) ) } else { n } ;
     }
     fn __grow(this: LvalueRef<Self>, mut n: usize) -> Ptr<u8> {
         let this = this.as_pointer();
         let mut capacity: usize = ({
-            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__ :: __next_capacity ( LvalueRef::bind(this.clone()) , n , )
+            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__next_capacity ( LvalueRef::bind(this.clone()) , n , )
         });
         let mut grown: Ptr<u8> = Ptr::alloc_array(
             (0..(capacity).wrapping_add(1_usize))
@@ -3053,7 +3053,7 @@ fn main_0() -> i32 {
         (({
             operator_eq_11(
                 ({
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(w .as_pointer() ) , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(w .as_pointer() ) , )
                 }),
                 ({
                     operator_literal_sv_17(
@@ -3066,10 +3066,10 @@ fn main_0() -> i32 {
             )
         }) as i32),
         (({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: starts_with_158 ( LvalueRef::bind(w .as_pointer() ) , Ptr::<i32 >::from_string_literal(&[105 as i32 , 101 as i32 , 0 as i32 , ] ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::starts_with_158 ( LvalueRef::bind(w .as_pointer() ) , Ptr::<i32 >::from_string_literal(&[105 as i32 , 101 as i32 , 0 as i32 , ] ) , )
         }) as i32),
         (({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: ends_with_160 ( LvalueRef::bind(w .as_pointer() ) , ( 120 as i32 ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::ends_with_160 ( LvalueRef::bind(w .as_pointer() ) , ( 120 as i32 ) , )
         }) as i32)
     );
     object!(
@@ -3099,7 +3099,7 @@ fn main_0() -> i32 {
     let back: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> = Rc::new(
         RefCell::new(
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(x .as_pointer() ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(x .as_pointer() ) , )
             }),
         ),
     );
@@ -3325,7 +3325,7 @@ pub fn narrow_number_48(
     {
         let __begin2: Value<Ptr<i32>> = Rc::new(RefCell::new(
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: begin_25 ( LvalueRef::bind((string ).clone()) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind((string ).clone()) , )
             }),
         ));
         let __end2: Value<Ptr<i32>> = Rc::new(RefCell::new(
@@ -3385,7 +3385,7 @@ pub fn widen_number_49(
                     .const_cast()
                     .read());
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: push_back ( LvalueRef::bind(chars .as_pointer() ) , ( c as i32 ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(chars .as_pointer() ) , ( c as i32 ) , )
             });
         }
     }

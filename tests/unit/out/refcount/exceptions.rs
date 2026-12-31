@@ -40,6 +40,7 @@ pub struct Base_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Base>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Base>),
+    pub __destroy: fn(Ptr<Base>),
     pub id: fn(LvalueRef<Const<Base>>) -> i32,
 }
 impl Base {
@@ -59,6 +60,10 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         id: |__this| Base::id(LvalueRef::bind(__this.const_cast())),
     };
@@ -82,6 +87,14 @@ impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Base {
+    fn destroy_virtual(this: LvalueRef<Base>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -149,6 +162,10 @@ impl Derived {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<Derived>(offset_of_field!(Derived, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         id: |__this| {
             Derived::id(LvalueRef::bind(
                 (__this.const_cast()).derived_ptr::<Derived>(offset_of_field!(Derived, __base)),
@@ -186,6 +203,14 @@ impl Derived {
     fn delete_virtual(__p: Ptr<Derived>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Derived {
+    fn destroy_virtual(this: LvalueRef<Derived>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

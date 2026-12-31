@@ -525,6 +525,17 @@ impl<
 }
 
 impl<T: ByteRepr, A: ByteRepr> ByteRepr for CxxVector<T, A> {
+    const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        Self {
+            start: Ptr::null(),
+            len: 0,
+            cap: 0,
+            alloc: Rc::new(RefCell::new(A::zero_object(0))),
+        }
+    }
+
     fn byte_size() -> usize {
         24
     }
@@ -3465,6 +3476,12 @@ unsafe fn relocate_unsafe<
 // The bytes of a string have no representation, but pointers to it have an
 // address.
 impl<T: ByteRepr> ByteRepr for Vec<T> {
+    const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        ZeroInitialization::zero_init()
+    }
+
     fn byte_size() -> usize {
         32
     }

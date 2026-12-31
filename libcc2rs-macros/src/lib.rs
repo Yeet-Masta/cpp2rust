@@ -192,7 +192,7 @@ pub fn goto(_input: TokenStream) -> TokenStream {
 
 #[proc_macro_derive(ByteRepr, attributes(offset, bits, byte_size, byte_align))]
 pub fn derive_byte_repr(input: TokenStream) -> TokenStream {
-    byte_repr::expand(input)
+    byte_repr::expand(input, false)
 }
 
 #[proc_macro_derive(VaArg)]
@@ -236,7 +236,7 @@ pub fn derive_record(input: TokenStream) -> TokenStream {
 )]
 pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
     let mut impls = record::expand(input.clone());
-    impls.extend(byte_repr::expand(input.clone()));
+    impls.extend(byte_repr::expand(input.clone(), true));
     impls.extend(initialization::expand(input.clone()));
     impls.extend(fn_ptr_arg::expand(input));
     impls

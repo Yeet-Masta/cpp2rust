@@ -769,7 +769,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_ :: __assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }
@@ -793,7 +793,7 @@ impl std_unique_ptr_SafePointer__std_default_delete_SafePointer__ {
     ) {
         let other =
             (other.as_ptr() as *mut std_unique_ptr_SafePointer__std_default_delete_SafePointer__);
-        std___unique_ptr_data_SafePointer_ptr__std_default_delete_SafePointer___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_SafePointer__std_default_delete_SafePointer__ :: release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
+        std___unique_ptr_data_SafePointer_ptr__std_default_delete_SafePointer___true_::constructor_4_1(&raw mut (*this).data_, std_unique_ptr_SafePointer__std_default_delete_SafePointer__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) , LvalueRef::bind(& mut ( * other ) . data_ ), TrueType ) ;
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<SafePointer> {
         let this =
@@ -815,7 +815,7 @@ impl Destructible for std_unique_ptr_SafePointer__std_default_delete_SafePointer
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut SafePointer = (*this).data_.pointer_;
-                std___unique_ptr_data_SafePointer_ptr__std_default_delete_SafePointer___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_SafePointer_ptr__std_default_delete_SafePointer___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -991,7 +991,7 @@ impl
         return LvalueRef::bind(&mut (*(*this).data_.pointer_.offset((i) as isize)));
     }
 }
-impl Destructible for std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut Vec<libc::c_char>  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
+impl Destructible for std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut Vec<libc::c_char>  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_basic_string_char__ptr__std_default_delete_std_basic_string_char_arrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
 } ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 } }
 impl std_unique_ptr_Point__std_default_delete_Point__ {
@@ -1065,7 +1065,7 @@ impl Destructible for std_unique_ptr_SelfPointer__std_default_delete_SelfPointer
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut SelfPointer = (*this).data_.pointer_;
-                std___unique_ptr_data_SelfPointer_ptr__std_default_delete_SelfPointer___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_SelfPointer_ptr__std_default_delete_SelfPointer___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -1097,7 +1097,7 @@ impl Destructible for std_unique_ptr_Incremented__std_default_delete_Incremented
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut Incremented = (*this).data_.pointer_;
-                std___unique_ptr_data_Incremented_ptr__std_default_delete_Incremented___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_Incremented_ptr__std_default_delete_Incremented___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -1129,7 +1129,7 @@ impl Destructible for std_unique_ptr_MoveCounter__std_default_delete_MoveCounter
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut MoveCounter = (*this).data_.pointer_;
-                std___unique_ptr_data_MoveCounter_ptr__std_default_delete_MoveCounter___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_MoveCounter_ptr__std_default_delete_MoveCounter___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -1197,7 +1197,7 @@ impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut u64 = (*this).data_.pointer_;
-                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -1229,7 +1229,7 @@ impl Destructible for std_unique_ptr_DestroyCounter__std_default_delete_DestroyC
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut DestroyCounter = (*this).data_.pointer_;
-                std___unique_ptr_data_DestroyCounter_ptr__std_default_delete_DestroyCounter___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_DestroyCounter_ptr__std_default_delete_DestroyCounter___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -1738,7 +1738,7 @@ pub unsafe fn RndStuff_23() {
             'for_body: {
                 assert!((((*p3_0.offset((i) as isize)).x) == (1)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (2)));
-                Pair :: inc ( LvalueRef::bind(&raw mut ( * ((std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__ :: operator_index ( LvalueRef::bind(&raw const x3 ) , ( i as usize ) , ) ).as_ptr() as *mut Pair ) ) ) , 10 , ) ;
+                Pair::inc ( LvalueRef::bind(&raw mut ( * ((std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__ :: operator_index ( LvalueRef::bind(&raw const x3 ) , ( i as usize ) , ) ).as_ptr() as *mut Pair ) ) ) , 10 , ) ;
                 assert!((((*p3_0.offset((i) as isize)).x) == (11)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (12)));
             }
@@ -1780,7 +1780,7 @@ pub unsafe fn RndStuff_23() {
             'for_body: {
                 assert!((((*p3_1.offset((i) as isize)).x) == (-1_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-2_i32)));
-                Pair :: inc ( LvalueRef::bind(&raw mut ( * ((std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__ :: operator_index ( LvalueRef::bind(&raw const x3 ) , ( i as usize ) , ) ).as_ptr() as *mut Pair ) ) ) , - 10_i32 , ) ;
+                Pair::inc ( LvalueRef::bind(&raw mut ( * ((std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__ :: operator_index ( LvalueRef::bind(&raw const x3 ) , ( i as usize ) , ) ).as_ptr() as *mut Pair ) ) ) , - 10_i32 , ) ;
                 assert!((((*p3_1.offset((i) as isize)).x) == (-11_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-12_i32)));
             }

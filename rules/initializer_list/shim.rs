@@ -50,7 +50,9 @@ impl<T: ByteRepr> ZeroInitialization for CxxInitializerList<T> {
     }
 }
 
-impl<T: ByteRepr> ByteRepr for CxxInitializerList<T> {}
+impl<T: ByteRepr> ByteRepr for CxxInitializerList<T> {
+    const IS_OBJECT: bool = true;
+}
 
 // TODO: remove, once records and copies of library objects use
 // CopyConstructible instead of Clone.

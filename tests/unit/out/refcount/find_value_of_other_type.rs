@@ -380,7 +380,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: insert_49_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_49_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1.as_pointer()) , ParameterObject::bind(__tmp_2.as_pointer()) , )
             })
         };
@@ -499,7 +499,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             ((last).clone()).bind_lvalue_const(),
         ) {
             ({
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: __link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(__p.clone(), LvalueRef::bind((Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() )) ;
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::__link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(__p.clone(), LvalueRef::bind((Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             });
             PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
@@ -666,7 +666,7 @@ fn main_0() -> i32 {
             match (
                 {
                     let mut __tmp_18 = {
-                        ((*(( { std___cpp2rust_list_iterator_std_basic_string_char___false_ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(( { find_12 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: begin_16 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , Ptr::<i8 >::from_string_literal(b"c" ) , ) } ) )))) , ) } ) ).as_pointer().upgrade().deref()) ).clone()
+                        ((*(( { std___cpp2rust_list_iterator_std_basic_string_char___false_ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(( { find_12 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_16 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , Ptr::<i8 >::from_string_literal(b"c" ) , ) } ) )))) , ) } ) ).as_pointer().upgrade().deref()) ).clone()
                     };
                     libcc2rs::cout()
                         .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_18))));
@@ -680,10 +680,10 @@ fn main_0() -> i32 {
                                     temporary!(__tmp_22, std_basic_string_view_char__std_char_traits_char__::constructor_4(__tmp_22.as_pointer(), Ptr::<i8 >::from_string_literal(b"zz" ) ) );
                                     find_13(
                                         ({
-                                            std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: begin_16 ( LvalueRef::bind(l .as_pointer() ) , )
+                                            std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_16 ( LvalueRef::bind(l .as_pointer() ) , )
                                         }),
                                         ({
-                                            std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(l .as_pointer() ) , )
+                                            std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(l .as_pointer() ) , )
                                         }),
                                         LvalueRef::bind(__tmp_22.as_pointer()),
                                     )
@@ -693,7 +693,7 @@ fn main_0() -> i32 {
                         temporary!(
                             __tmp_23 = Rc::new(RefCell::new(
                                 ({
-                                    std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(l .as_pointer() ) , )
+                                    std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(l .as_pointer() ) , )
                                 })
                             ))
                         );

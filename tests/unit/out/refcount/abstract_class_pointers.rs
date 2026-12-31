@@ -18,6 +18,7 @@ pub struct Obs_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<Obs>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<Obs>),
+    pub __destroy: fn(Ptr<Obs>),
     pub on: fn(LvalueRef<Obs>, i32) -> i32,
 }
 impl Obs {
@@ -34,6 +35,7 @@ impl Obs {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         on: |__this, __a0| pure_virtual_call(),
     };
     pub fn on_virtual(this: LvalueRef<Obs>, __a0: i32) -> i32 {
@@ -56,6 +58,14 @@ impl Obs {
     fn delete_virtual(__p: Ptr<Obs>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl Obs {
+    fn destroy_virtual(this: LvalueRef<Obs>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -112,6 +122,10 @@ impl P {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<P>(offset_of_field!(P, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         on: |__this, __a0| {
             P::on(
                 LvalueRef::bind(
@@ -153,6 +167,14 @@ impl P {
     fn delete_virtual(__p: Ptr<P>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl P {
+    fn destroy_virtual(this: LvalueRef<P>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

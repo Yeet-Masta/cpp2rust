@@ -52,7 +52,7 @@ impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long__
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
-                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
             });
         }
     }
@@ -99,7 +99,7 @@ impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
     pub fn reset(this: LvalueRef<Self>, mut p: Ptr<u64>) {
         let this = this.as_pointer();
         ({
-            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __reset ( LvalueRef::bind(field_ptr!(this , data_) ) , (p ).clone() , )
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__reset ( LvalueRef::bind(field_ptr!(this , data_) ) , (p ).clone() , )
         });
     }
 }
@@ -108,7 +108,7 @@ impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_
         let this = this.as_pointer();
         if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
             ({
-                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<u64>::null());
@@ -309,7 +309,7 @@ impl std_shared_ptr_unsigned_long_ {
     fn __share_this_43_unsigned_long(this: LvalueRef<Self>, mut p: Ptr<u64>) {
         let this = this.as_pointer();
         ({
-            std_shared_ptr_unsigned_long_ :: __share_42_unsigned_long_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0_i64 , )
+            std_shared_ptr_unsigned_long_::__share_42_unsigned_long_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0_i64 , )
         });
     }
 }
@@ -336,6 +336,7 @@ pub struct std___control_block_VTable {
     pub __cast:
         fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___control_block>),
+    pub __destroy: fn(Ptr<std___control_block>),
     pub dispose: fn(LvalueRef<std___control_block>),
     pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
 }
@@ -353,6 +354,7 @@ impl std___control_block {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| {
             std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
@@ -385,6 +387,14 @@ impl std___control_block {
     fn delete_virtual(__p: Ptr<std___control_block>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -492,6 +502,12 @@ impl std___pointer_block_unsigned_long_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
             },
+            __destroy: |__this| {
+                let __p = (__this).derived_ptr::<std___pointer_block_unsigned_long_>(
+                    offset_of_field!(std___pointer_block_unsigned_long_, __base),
+                );
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+            },
             dispose: |__this| {
                 std___pointer_block_unsigned_long_::dispose(LvalueRef::bind(
                     (__this.as_pointer()).derived_ptr::<std___pointer_block_unsigned_long_>(
@@ -539,6 +555,14 @@ impl std___pointer_block_unsigned_long_ {
     fn delete_virtual(__p: Ptr<std___pointer_block_unsigned_long_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_unsigned_long_ {
+    fn destroy_virtual(this: LvalueRef<std___pointer_block_unsigned_long_>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }

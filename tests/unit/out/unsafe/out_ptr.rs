@@ -555,6 +555,7 @@ pub struct std___control_block_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___control_block, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___control_block),
+    pub __destroy: unsafe fn(*mut std___control_block),
     pub dispose: unsafe fn(LvalueRef<std___control_block>),
     pub deleter: unsafe fn(
         LvalueRef<std___control_block>,
@@ -575,6 +576,7 @@ impl std___control_block {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
@@ -615,6 +617,14 @@ impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    unsafe fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = (this.as_ptr() as *mut std___control_block);
+        let __p = (__p as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -731,6 +741,15 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(
+                __this,
+                std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
+                __base
+            )
+                as *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -817,6 +836,17 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
     ) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
+    unsafe fn destroy_virtual(
+        this: LvalueRef<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>,
+    ) {
+        let __p =
+            (this.as_ptr() as *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1210,7 +1240,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_8: FnPtr<fn(*mut i32 ,)> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_ = ZeroInitialization::zero_init());
-        open_17 ( std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_ :: to_pmutpmuti32 ( LvalueRef::bind(& ( * (temporary!(__tmp_7, ( { temporary!(__tmp_8 = FnPtr::<fn(*mut i32 ,)>::new ( | mut p : *mut i32 , | { unsafe { libc::puts((c"del" .as_ptr() )) ;
+        open_17 ( std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(& ( * (temporary!(__tmp_7, ( { temporary!(__tmp_8 = FnPtr::<fn(*mut i32 ,)>::new ( | mut p : *mut i32 , | { unsafe { libc::puts((c"del" .as_ptr() )) ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } } ) ); out_ptr_15 ( &raw mut __tmp_7 , LvalueRef ::bind ( & mut s ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ) ) ) ) , ) , 5 , )

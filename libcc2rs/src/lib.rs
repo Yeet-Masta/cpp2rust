@@ -13,6 +13,7 @@ mod rc;
 pub use rc::*;
 
 mod escape;
+mod raw_objects;
 
 mod field;
 pub use field::{ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, Record, VecElem};

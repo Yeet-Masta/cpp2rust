@@ -262,7 +262,7 @@ impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
             );
             let _arg1: *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ :: __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
         });
         return LvalueRef::bind(&mut (*this));
     }

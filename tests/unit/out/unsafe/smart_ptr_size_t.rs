@@ -57,7 +57,7 @@ impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long__
         let mut old: *mut u64 = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
-            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(this ) , old , ) ;
+            std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(this ) , old , ) ;
         }
     }
 }
@@ -116,7 +116,7 @@ impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut u64 = (*this).data_.pointer_;
-                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
@@ -299,7 +299,7 @@ impl std_shared_ptr_unsigned_long_ {
     }
     unsafe fn __share_this_43_unsigned_long(this: LvalueRef<Self>, mut p: *mut u64) {
         let this = (this.as_ptr() as *mut std_shared_ptr_unsigned_long_);
-        std_shared_ptr_unsigned_long_ :: __share_42_unsigned_long_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this ) , p , FalseType , 0_i64 , ) ;
+        std_shared_ptr_unsigned_long_::__share_42_unsigned_long_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this ) , p , FalseType , 0_i64 , ) ;
     }
 }
 impl Destructible for std_shared_ptr_unsigned_long_ {
@@ -320,6 +320,7 @@ pub struct std___control_block_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut std___control_block, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut std___control_block),
+    pub __destroy: unsafe fn(*mut std___control_block),
     pub dispose: unsafe fn(LvalueRef<std___control_block>),
     pub deleter: unsafe fn(
         LvalueRef<std___control_block>,
@@ -340,6 +341,7 @@ impl std___control_block {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
@@ -380,6 +382,14 @@ impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    unsafe fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = (this.as_ptr() as *mut std___control_block);
+        let __p = (__p as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -481,6 +491,11 @@ impl std___pointer_block_unsigned_long_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, std___pointer_block_unsigned_long_, __base)
+                as *mut std___pointer_block_unsigned_long_);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| unsafe {
             std___pointer_block_unsigned_long_::dispose(LvalueRef::bind(
                 (derived_ptr!(
@@ -531,6 +546,14 @@ impl std___pointer_block_unsigned_long_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_unsigned_long_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_unsigned_long_ {
+    unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_unsigned_long_>) {
+        let __p = (this.as_ptr() as *mut std___pointer_block_unsigned_long_);
+        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }

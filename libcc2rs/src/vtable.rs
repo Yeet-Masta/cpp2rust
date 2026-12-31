@@ -42,6 +42,8 @@ impl<T> Clone for VPtr<T> {
 impl<T> Copy for VPtr<T> {}
 
 impl<T> ByteRepr for VPtr<T> {
+    const IS_OBJECT: bool = true;
+
     fn byte_size() -> usize {
         size_of::<usize>()
     }

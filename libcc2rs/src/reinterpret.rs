@@ -10,6 +10,7 @@ use std::{
 
 use crate::escape;
 use crate::field::Root;
+use crate::raw_objects;
 use crate::rc::{ElemStorage, Place, Ptr, SliceParent, SliceRoot, reclaim, upgrade};
 
 pub trait ByteRepr: 'static {
@@ -42,6 +43,21 @@ pub trait ByteRepr: 'static {
     {
         panic!(
             "from_bytes is not implemented for {}",
+            std::any::type_name::<Self>()
+        )
+    }
+    // Whether the values of the type have no bytes, as those of a string or of
+    // a struct with one. They can't be accessed through views of bytes, but
+    // may be constructed in raw memory (see raw_objects.rs).
+    const IS_OBJECT: bool = false;
+    // The value of an object of `size` bytes that is about to be constructed in
+    // raw memory.
+    fn zero_object(_size: usize) -> Self
+    where
+        Self: Sized,
+    {
+        panic!(
+            "{} can't be constructed in raw memory",
             std::any::type_name::<Self>()
         )
     }
@@ -128,9 +144,12 @@ impl ByteRepr for bool {
 }
 
 impl ByteRepr for () {}
-impl<T: ByteRepr> ByteRepr for Option<T> {}
+impl<T: ByteRepr> ByteRepr for Option<T> {
+    const IS_OBJECT: bool = true;
+}
 // The bytes of a Value, like a field stored in one, are those of its value.
 impl<T: ByteRepr> ByteRepr for std::rc::Rc<T> {
+    const IS_OBJECT: bool = T::IS_OBJECT;
     #[inline]
     fn byte_size() -> usize {
         T::byte_size()
@@ -148,6 +167,7 @@ impl<T: ByteRepr> ByteRepr for std::rc::Rc<T> {
     }
 }
 impl<T: ByteRepr> ByteRepr for std::cell::RefCell<T> {
+    const IS_OBJECT: bool = T::IS_OBJECT;
     #[inline]
     fn byte_size() -> usize {
         T::byte_size()
@@ -165,6 +185,15 @@ impl<T: ByteRepr> ByteRepr for std::cell::RefCell<T> {
     }
 }
 impl<T: ByteRepr> ByteRepr for Box<[T]> {
+    const IS_OBJECT: bool = T::IS_OBJECT;
+
+    fn zero_object(size: usize) -> Self {
+        let elem_size = T::byte_size();
+        (0..size / elem_size)
+            .map(|_| T::zero_object(elem_size))
+            .collect()
+    }
+
     fn byte_align() -> usize {
         T::byte_align()
     }
@@ -199,8 +228,12 @@ impl<T: ByteRepr> ByteRepr for Box<[T]> {
         buf.chunks(elem_size).map(T::from_bytes).collect()
     }
 }
-impl<T: ByteRepr> ByteRepr for Box<T> {}
-impl<T: ByteRepr, const N: usize> ByteRepr for [T; N] {}
+impl<T: ByteRepr> ByteRepr for Box<T> {
+    const IS_OBJECT: bool = true;
+}
+impl<T: ByteRepr, const N: usize> ByteRepr for [T; N] {
+    const IS_OBJECT: bool = true;
+}
 impl<T: 'static> ByteRepr for *const T {}
 impl<T: 'static> ByteRepr for *mut T {}
 
@@ -223,6 +256,8 @@ pub(crate) fn with_scratch<T: Copy + Default, R>(len: usize, f: impl FnOnce(&mut
 // storage itself (a `RefCell<S>`, `RefCell<Vec<S>>` or `RefCell<Box<[S]>>`) is
 // passed in type-erased.
 pub(crate) trait AllocOps {
+    // Whether the storage is of values that have no bytes.
+    fn holds_objects(&self) -> bool;
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]);
     fn write_bytes(&self, cell: &dyn Any, byte_offset: usize, data: &[u8]);
     fn total_byte_len(&self, cell: &dyn Any) -> usize;
@@ -336,6 +371,11 @@ impl OriginalAlloc {
         }
     }
 
+    // Whether the storage holds values that have no bytes.
+    pub(crate) fn holds_objects(&self) -> bool {
+        self.ops.holds_objects()
+    }
+
     pub(crate) fn is_freed(&self) -> bool {
         self.value().unwrap().strong_count() == 0
     }
@@ -427,7 +467,11 @@ impl OriginalAlloc {
     // the byte in it, for the integers that pointers are cast to.
     pub(crate) fn in_value(self, offset: usize) -> (Self, usize) {
         match &self.storage {
-            Storage::Alloc(_) => (self, offset),
+            // An object constructed in raw memory is in that memory.
+            Storage::Alloc(value) => match raw_objects::memory_of(value) {
+                Some((memory, start)) => (memory, start.wrapping_add(offset)),
+                None => (self, offset),
+            },
             Storage::Field(root, field) => (
                 upgrade(root).original_alloc(root.clone()),
                 field.wrapping_add(offset),
@@ -564,6 +608,10 @@ fn slice_write_bytes<S: ByteRepr>(slice: &mut [S], byte_offset: usize, data: &[u
 struct SingleOps<T>(PhantomData<fn() -> T>);
 
 impl<T: ByteRepr> AllocOps for SingleOps<T> {
+    fn holds_objects(&self) -> bool {
+        T::IS_OBJECT
+    }
+
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
         slice_read_bytes(std::slice::from_ref(&*cell.borrow()), byte_offset, buf);
@@ -678,6 +726,10 @@ impl<S: ByteRepr> AsSlice for Box<[S]> {
 struct SliceOps<T>(PhantomData<fn() -> T>);
 
 impl<T: AsSlice> AllocOps for SliceOps<T> {
+    fn holds_objects(&self) -> bool {
+        <T::Elem as ByteRepr>::IS_OBJECT
+    }
+
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
         let val = cell.borrow();
@@ -736,6 +788,10 @@ impl<T: AsSlice> AllocOps for SliceOps<T> {
 struct FieldOps<T>(PhantomData<fn() -> T>);
 
 impl<T: ByteRepr> AllocOps for FieldOps<T> {
+    fn holds_objects(&self) -> bool {
+        T::IS_OBJECT
+    }
+
     fn read_bytes(&self, storage: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let storage = storage.downcast_ref::<FieldStorage>().unwrap();
         let field = Ptr::<T>::borrow_field(&*storage.root, storage.field);
@@ -760,6 +816,10 @@ impl<T: ByteRepr> AllocOps for FieldOps<T> {
 struct NestedOps<T>(PhantomData<fn() -> T>);
 
 impl<T: ByteRepr> AllocOps for NestedOps<T> {
+    fn holds_objects(&self) -> bool {
+        T::IS_OBJECT
+    }
+
     fn read_bytes(&self, parent: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let parent = parent.downcast_ref::<Rc<dyn SliceParent<T>>>().unwrap();
         let root = parent.root();

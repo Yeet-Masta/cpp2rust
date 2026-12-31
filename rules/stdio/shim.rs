@@ -163,7 +163,9 @@ impl CFile {
     }
 }
 
-impl crate::ByteRepr for CFile {}
+impl crate::ByteRepr for CFile {
+    const IS_OBJECT: bool = true;
+}
 
 // Like getdelim: reads a line to `*line`, which has `*capacity` bytes.
 pub fn c_getdelim(

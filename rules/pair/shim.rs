@@ -81,7 +81,9 @@ macro_rules! impl_tuple_get {
 
 impl_tuple_get!((T0, T1); 0 T0, 1 T1);
 
-impl<A: ByteRepr, B: ByteRepr> ByteRepr for (A, B) {}
+impl<A: ByteRepr, B: ByteRepr> ByteRepr for (A, B) {
+    const IS_OBJECT: bool = true;
+}
 
 impl<A: crate::IsNothrowMoveConstructible, B: crate::IsNothrowMoveConstructible>
     crate::IsNothrowMoveConstructible for (A, B)

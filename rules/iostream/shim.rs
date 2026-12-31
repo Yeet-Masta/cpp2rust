@@ -1246,7 +1246,9 @@ impl StreamGet for SetWidth {
     }
 }
 
-impl crate::ByteRepr for Stream {}
+impl crate::ByteRepr for Stream {
+    const IS_OBJECT: bool = true;
+}
 
 impl crate::IsNothrowMoveConstructible for Stream {
     type Type = crate::FalseType;

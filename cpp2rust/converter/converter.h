@@ -338,6 +338,9 @@ public:
   std::string GetVirtualMethodName(const clang::CXXMethodDecl *method);
   // The name of the method that a call to method calls, through member unless
   // it is an operator.
+  // The path of the function that a call of method through member calls.
+  std::string GetCalledMethodPath(const clang::CXXMethodDecl *method,
+                                  const clang::MemberExpr *member);
   std::string GetCalledMethodName(const clang::CXXMethodDecl *method,
                                   const clang::MemberExpr *member);
   virtual void EmitVPtrField(const clang::CXXRecordDecl *decl);
@@ -363,7 +366,8 @@ public:
   virtual std::string ConvertToVPtrBase(const std::string &ptr,
                                         const clang::CXXRecordDecl *decl,
                                         const BasePath &path);
-  std::string ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl);
+  std::string ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl,
+                                       std::string_view entry = "__delete");
   bool ConvertVirtualDelete(clang::CXXDeleteExpr *expr);
   void EmitPointerConversions(const clang::CXXRecordDecl *decl);
   virtual std::string GetGenericPointer(const std::string &type) const;
@@ -1816,6 +1820,8 @@ protected:
   DeferredBlock &VirtualMethodsFor(const clang::CXXRecordDecl *decl);
 
   std::string hoisted_records_;
+  // The unions of std::aligned_storage that the program uses.
+  llvm::SetVector<clang::CXXRecordDecl *> aligned_storages_;
 
   enum class ExprKind : uint8_t {
     Callee,

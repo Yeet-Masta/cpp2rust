@@ -44,6 +44,7 @@ pub struct std_exception_VTable {
     pub __type: TypeInfo,
     pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
     pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
 }
 impl std_exception {
@@ -63,6 +64,10 @@ impl std_exception {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
     };
@@ -86,6 +91,14 @@ impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -317,7 +330,7 @@ impl std_ranges___access__Begin {
         {
             {
                 ({
-                    std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ :: begin ( LvalueRef::bind((t_ ).clone()) , __return.clone() , )
+                    std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::begin ( LvalueRef::bind((t_ ).clone()) , __return.clone() , )
                 });
                 return;
             }
@@ -418,7 +431,7 @@ impl std_ranges___access__End {
         {
             {
                 return ({
-                    std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ :: end ( LvalueRef::bind((t_ ).clone()) , )
+                    std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::end ( LvalueRef::bind((t_ ).clone()) , )
                 });
             }
         }
@@ -1248,6 +1261,11 @@ impl std_runtime_error {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         what: |__this| {
             std_runtime_error::what(LvalueRef::bind(
                 (__this.const_cast())
@@ -1288,6 +1306,14 @@ impl std_runtime_error {
     fn delete_virtual(__p: Ptr<std_runtime_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1587,7 +1613,7 @@ pub fn operator_eq_27(
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return ({
-        std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel :: __equal ( LvalueRef::bind((y_ ).clone()) , LvalueRef ::bind ( (x_ ).clone() ) , )
+        std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel::__equal ( LvalueRef::bind((y_ ).clone()) , LvalueRef ::bind ( (x_ ).clone() ) , )
     });
 }
 #[derive(TypeTraits)]
@@ -1802,7 +1828,7 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         }) {
             {
                 temporary!(__tmp_4: Value<std_generator_int__Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_2(__return.clone(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_4, ( { std_ranges___detail__CachedPosition_std_generator_int__void__void__ :: _M_get ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , __tmp_4.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) } ) )) )
+                std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_2(__return.clone(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_4, ( { std_ranges___detail__CachedPosition_std_generator_int__void__void__::_M_get ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , __tmp_4.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) } ) )) )
             };
             return;
         }
@@ -1939,10 +1965,10 @@ pub fn operator_eq_32(
     let y_ = y_.const_cast();
     let x_ = x_.const_cast();
     return (({
-        std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ :: count ( LvalueRef::bind((y_ ).clone()) , )
+        std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::count ( LvalueRef::bind((y_ ).clone()) , )
     }) == 0_i64)
         || ({
-            operator_eq_27 ( LvalueRef ::bind ( (( { std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ :: base_5 ( LvalueRef::bind((y_ ).clone()) , ) } ) ).const_cast() ) , LvalueRef ::bind ( field_ptr!(x_ , _M_end) ) , )
+            operator_eq_27 ( LvalueRef ::bind ( (( { std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::base_5 ( LvalueRef::bind((y_ ).clone()) , ) } ) ).const_cast() ) , LvalueRef ::bind ( field_ptr!(x_ , _M_end) ) , )
         });
 }
 #[derive(TypeTraits)]
@@ -2244,18 +2270,18 @@ impl std_generator_int__promise_type_Nested_std_generator_int__void__void__ {
                     __base
                 )),
                 ({
-                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
                 }),
                 ({
-                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
                 }),
                 ({
-                    std___generator_promise_int_refref_ :: root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_int__void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , )
+                    std___generator_promise_int_refref_::root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , )
                 }),
             )
         });
         return ({
-            std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
+            std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Self>) {
@@ -2346,7 +2372,7 @@ impl std_generator_int__promise_type {
             std___generator_promise_int_refref_::start(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 ({
-                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
                 }),
             )
         });
@@ -2539,7 +2565,7 @@ pub fn operator_eq_45(
 ) -> bool {
     let i = i.const_cast();
     return ({
-        std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: done ( LvalueRef::bind(field_ptr!(i , handle_) ) , )
+        std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::done ( LvalueRef::bind(field_ptr!(i , handle_) ) , )
     });
 }
 #[derive(TypeTraits)]
@@ -2558,7 +2584,7 @@ impl std_generator_std_basic_string_char___Iterator {
         let this = this.const_cast();
         return RvalueRef::bind(
             ({
-                std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
             }),
         );
     }
@@ -2567,7 +2593,7 @@ impl std_generator_std_basic_string_char___Iterator {
     ) -> LvalueRef<std_generator_std_basic_string_char___Iterator> {
         let this = this.as_pointer();
         ({
-            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
         });
         return LvalueRef::bind((this).clone());
     }
@@ -2596,7 +2622,7 @@ impl std_generator_std_basic_string_char___promise_type_Copy {
         let this = this.as_pointer();
         let handle : Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ >  = Rc::new(RefCell::new(handle)) ;
         ({
-            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: set_value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , (field_ref!(this , value).as_pointer() ) , )
+            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , (field_ref!(this , value).as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Const<Self>>) {
@@ -2644,7 +2670,7 @@ impl std_generator_std_basic_string_char___promise_type {
         let this = this.as_pointer();
         let handle : Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_promise ( LvalueRef ::bind ( (this ).clone() ) , ) } ) )) ;
         ({
-            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: start ( LvalueRef::bind(field_ptr!(this , __base) ) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , )
+            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::start ( LvalueRef::bind(field_ptr!(this , __base) ) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , )
         });
         std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_::constructor_3(__return.clone(), { ((*handle.borrow()) ).clone()  }) ;
         return;
@@ -2654,7 +2680,7 @@ impl std_generator_std_basic_string_char___promise_type {
         let this = this.as_pointer();
         let value = value.as_pointer();
         ({
-            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: set_value ( LvalueRef::bind(field_ptr!(this , __base) ) , ((value ).clone()) , )
+            std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(field_ptr!(this , __base) ) , ((value ).clone()) , )
         });
         return <std_suspend_always>::default();
     }
@@ -2707,7 +2733,7 @@ impl std_generator_std_basic_string_char__std_char_traits_char___std_allocator_c
     ) {
         let this = this.as_pointer();
         ({
-            std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: resume ( LvalueRef::bind(field_ptr!(this , handle_) ) , )
+            std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::resume ( LvalueRef::bind(field_ptr!(this , handle_) ) , )
         });
         std_generator_std_basic_string_char___Iterator::constructor_1(
             __return.clone(),
@@ -2727,7 +2753,7 @@ impl std_generator_std_basic_string_char__std_char_traits_char___std_allocator_c
         field!(this, handle_).write((handle).clone());
     }
 }
-impl Destructible for std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: to_bool ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) { ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: destroy ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
+impl Destructible for std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_bool ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) { ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::destroy ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
 } } }
 pub fn operator_eq_46(
     i: LvalueRef<Const<std_generator_const_std_basic_string_char__ref__Iterator>>,
@@ -2735,7 +2761,7 @@ pub fn operator_eq_46(
 ) -> bool {
     let i = i.const_cast();
     return ({
-        std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: done ( LvalueRef::bind(field_ptr!(i , handle_) ) , )
+        std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::done ( LvalueRef::bind(field_ptr!(i , handle_) ) , )
     });
 }
 #[derive(TypeTraits)]
@@ -2754,7 +2780,7 @@ impl std_generator_const_std_basic_string_char__ref__Iterator {
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
             }),
         );
     }
@@ -2763,7 +2789,7 @@ impl std_generator_const_std_basic_string_char__ref__Iterator {
     ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__Iterator> {
         let this = this.as_pointer();
         ({
-            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
         });
         return LvalueRef::bind((this).clone());
     }
@@ -2822,7 +2848,7 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
         let this = this.as_pointer();
         let handle : Value<std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ > = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_promise ( LvalueRef ::bind ( (this ).clone() ) , ) } ) )) ;
         ({
-            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: start ( LvalueRef::bind(field_ptr!(this , __base) ) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , )
+            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::start ( LvalueRef::bind(field_ptr!(this , __base) ) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , )
         });
         std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_::constructor_3(__return.clone(), { ((*handle.borrow()) ).clone()  }) ;
         return;
@@ -2835,7 +2861,7 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
         let this = this.as_pointer();
         let value = value.const_cast();
         ({
-            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: set_value ( LvalueRef::bind(field_ptr!(this , __base) ) , ((value ).clone()) , )
+            std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::set_value ( LvalueRef::bind(field_ptr!(this , __base) ) , ((value ).clone()) , )
         });
         return <std_suspend_always>::default();
     }
@@ -2869,13 +2895,13 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
 pub struct std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ , #[offset(0)] #[byte_size(8)] handle_ : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , }
 impl Upcast<std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__> for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ {  fn upcast(__p: Ptr< std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ > ) -> Ptr< std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
 impl Downcast<std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_> for std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ {  fn downcast(__p: Ptr< std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ > ) -> Ptr< std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_>(offset_of_field!(std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_, __base))) } }
-impl std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub fn begin ( this: LvalueRef<Self> , __return: Ptr< std_generator_const_std_basic_string_char__ref__Iterator > , ) { let this = this.as_pointer(); ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: resume ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
+impl std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub fn begin ( this: LvalueRef<Self> , __return: Ptr< std_generator_const_std_basic_string_char__ref__Iterator > , ) { let this = this.as_pointer(); ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::resume ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
 std_generator_const_std_basic_string_char__ref__Iterator::constructor_1(__return.clone(), this .with(|__s| __s . handle_ .clone()) ) ;
 return ;
 ;
 } pub fn end ( this: LvalueRef<Const<Self>> , ) -> std_default_sentinel_t { let this = this.const_cast(); return default_sentinel_0 .with(|rc| *rc.borrow()) ;
 }  fn constructor_3(this: Ptr<Self>, mut handle: std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , ) { field!(this, __base).write(<std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ >::default() ); field!(this, handle_).write((handle ).clone() ); } }
-impl Destructible for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: to_bool ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) { ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: destroy ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
+impl Destructible for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_bool ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) { ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::destroy ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
 } } }
 pub fn operator_eq_47(
     i: LvalueRef<Const<std_generator_int_ref__Iterator>>,
@@ -2908,7 +2934,7 @@ impl std_generator_int_ref__Iterator {
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                std___generator_promise_int_ref_ :: value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_int_ref_::value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
             }),
         );
     }
@@ -2984,7 +3010,7 @@ impl std_generator_int_ref__promise_type {
             std___generator_promise_int_ref_::start(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 ({
-                    std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
                 }),
             )
         });
@@ -3138,7 +3164,7 @@ impl std_generator_const_int_ref__Iterator {
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                std___generator_promise_const_int_ref_ :: value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_const_int_ref_::value ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
             }),
         );
     }
@@ -3147,7 +3173,7 @@ impl std_generator_const_int_ref__Iterator {
     ) -> LvalueRef<std_generator_const_int_ref__Iterator> {
         let this = this.as_pointer();
         ({
-            std___generator_promise_const_int_ref_ :: resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
+            std___generator_promise_const_int_ref_::resume ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ).as_pointer() , __base) ) , )
         });
         return LvalueRef::bind((this).clone());
     }
@@ -3195,10 +3221,10 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
             }),
         ));
         ({
-            std___generator_promise_const_int_ref_ :: nest ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: promise ( LvalueRef::bind(nested .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , ) } ) , ( { std___generator_promise_const_int_ref_ :: root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ) } ) , )
+            std___generator_promise_const_int_ref_::nest ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::promise ( LvalueRef::bind(nested .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , ) } ) , ( { std___generator_promise_const_int_ref_::root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ) } ) , )
         });
         return ({
-            std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
+            std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Self>) {
@@ -3206,7 +3232,7 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
         {
             temporary!(__tmp_14: Value<std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std___generator_promise_const_int_ref_ :: rethrow ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: promise ( LvalueRef::bind(temporary!(__tmp_14 = Rc::new(RefCell::new(( { std_generator_const_int_ref__int__void_ :: handle ( LvalueRef::bind(field_ptr!(this , generator) ) , ) } ) )))) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_const_int_ref_::rethrow ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::promise ( LvalueRef::bind(temporary!(__tmp_14 = Rc::new(RefCell::new(( { std_generator_const_int_ref__int__void_::handle ( LvalueRef::bind(field_ptr!(this , generator) ) , ) } ) )))) , ) } ) ).as_pointer() , __base) ) , )
             })
         };
     }
@@ -3261,10 +3287,10 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
             }),
         ));
         ({
-            std___generator_promise_const_int_ref_ :: nest ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(nested .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , ) } ) , ( { std___generator_promise_const_int_ref_ :: root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ) } ) , )
+            std___generator_promise_const_int_ref_::nest ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(nested .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , ) } ) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , ) } ) , ( { std___generator_promise_const_int_ref_::root ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ) , ) } ) , )
         });
         return ({
-            std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
+            std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(nested .as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Self>) {
@@ -3272,7 +3298,7 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
         {
             temporary!(__tmp_15: Value<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std___generator_promise_const_int_ref_ :: rethrow ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { std_generator_const_int_ref__void__void_ :: handle ( LvalueRef::bind(field_ptr!(this , generator) ) , ) } ) )))) , ) } ) ).as_pointer() , __base) ) , )
+                std___generator_promise_const_int_ref_::rethrow ( LvalueRef::bind(field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { std_generator_const_int_ref__void__void_::handle ( LvalueRef::bind(field_ptr!(this , generator) ) , ) } ) )))) , ) } ) ).as_pointer() , __base) ) , )
             })
         };
     }
@@ -3343,7 +3369,7 @@ impl std_generator_const_int_ref__promise_type {
             std___generator_promise_const_int_ref_::start(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 ({
-                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
                 }),
             )
         });
@@ -3529,7 +3555,7 @@ impl std_generator_const_int_ref__promise_type {
                                                 std_suspend_always::await_suspend(
                                                     LvalueRef::bind((__awaiter_0).clone()),
                                                     ({
-                                                        std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                        std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                     }),
                                                 )
                                             })
@@ -3546,9 +3572,9 @@ impl std_generator_const_int_ref__promise_type {
                             })
                         }
                     };
-                    let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { 'loop_: while NotEqualComparable::is_not_equal(((i ).clone()).bind_lvalue_const(), ((s ).clone()).bind_lvalue_const()) { 'for_body: { { temporary!(__tmp_20: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_20 = Rc::new(RefCell::new(( { std_generator_const_int_ref__int__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (Indirection::indirection(((i ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_21: Value<std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
+                    let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { 'loop_: while NotEqualComparable::is_not_equal(((i ).clone()).bind_lvalue_const(), ((s ).clone()).bind_lvalue_const()) { 'for_body: { { temporary!(__tmp_20: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_20 = Rc::new(RefCell::new(( { std_generator_const_int_ref__int__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (Indirection::indirection(((i ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_21: Value<std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
 } PrefixIncrement::prefix_increment(((i ).clone()).bind_lvalue()).as_pointer() ;
-} } ( { std___generator_promise_const_int_ref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} } ( { std___generator_promise_const_int_ref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -3590,7 +3616,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                     LvalueRef::bind(temporary!(
                                                         __tmp_23 = Rc::new(RefCell::new(
                                                             ({
-                                                                std___generator_promise_const_int_ref__Final :: await_suspend_2_struct_std_generator_const_int_ref__int__promise_type ( LvalueRef::bind((__awaiter_2 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                                std___generator_promise_const_int_ref__Final::await_suspend_2_struct_std_generator_const_int_ref__int__promise_type ( LvalueRef::bind((__awaiter_2 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                             })
                                                         ))
                                                     )),
@@ -3808,7 +3834,7 @@ impl std_generator_const_int_ref__int__promise_type {
             std___generator_promise_const_int_ref_::start(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 ({
-                    std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
+                    std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(handle .as_pointer() ) , )
                 }),
             )
         });
@@ -4151,7 +4177,7 @@ impl std___generator_promise_std_basic_string_char__refref__Final {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let handle : Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ >  = Rc::new(RefCell::new(handle)) ;
-        let promise : Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > = field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
+        let promise : Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > = field_ptr!((( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
         if !({ std_coroutine_handle_void_::to_bool(LvalueRef::bind(field_ptr!(promise, parent_))) })
         {
             return {
@@ -4179,14 +4205,14 @@ impl std___generator_promise_std_basic_string_char__refref__Final {
 pub struct std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { #[offset(0)] #[byte_size(8)] value_ : Ptr< Vec<i8> > , #[offset(8)] #[byte_size(8)] root_ : Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > , #[offset(16)] #[byte_size(8)] top_ : std_coroutine_handle_void_ , #[offset(24)] #[byte_size(8)] parent_ : std_coroutine_handle_void_ , #[offset(32)] #[byte_size(8)] exception_ : ExceptionPtr , }
 impl std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { pub fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this = this.const_cast(); return <std_suspend_always >::default() ;
 } pub fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_std_basic_string_char__refref__Final { let this = this.const_cast(); return <std___generator_promise_std_basic_string_char__refref__Final >::default() ;
-} pub fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); } pub fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( { std_coroutine_handle_void_ :: to_bool ( LvalueRef::bind(field_ptr!(this , parent_) ) , ) } ) ) { ::libcc2rs::rethrow() ;
+} pub fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); } pub fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( { std_coroutine_handle_void_::to_bool ( LvalueRef::bind(field_ptr!(this , parent_) ) , ) } ) ) { ::libcc2rs::rethrow() ;
 } let __rhs = libcc2rs::current_exception() ;
 field!(this , exception_) .write( __rhs ) ;
 } pub fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = this.as_pointer(); field!(this , top_) .write( (handle ).clone() ) ;
-} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_ :: resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
+} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
 } pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return this .with(|__s| __s . value_ .clone()) ;
 } pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > { let this = this.as_pointer(); return if ! ( this .with(|__s| __s . root_ .clone()) ).is_null() { this .with(|__s| __s . root_ .clone()) } else { (this ).clone() } ;
-} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
+} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } }
@@ -4211,7 +4237,7 @@ impl std___generator_promise_const_std_basic_string_char__ref__Final {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let handle : Value<std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ >  = Rc::new(RefCell::new(handle)) ;
-        let promise : Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > = field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
+        let promise : Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > = field_ptr!((( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
         if !({ std_coroutine_handle_void_::to_bool(LvalueRef::bind(field_ptr!(promise, parent_))) })
         {
             return {
@@ -4239,14 +4265,14 @@ impl std___generator_promise_const_std_basic_string_char__ref__Final {
 pub struct std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { #[offset(0)] #[byte_size(8)] value_ : Ptr< Vec<i8> > , #[offset(8)] #[byte_size(8)] root_ : Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > , #[offset(16)] #[byte_size(8)] top_ : std_coroutine_handle_void_ , #[offset(24)] #[byte_size(8)] parent_ : std_coroutine_handle_void_ , #[offset(32)] #[byte_size(8)] exception_ : ExceptionPtr , }
 impl std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { pub fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this = this.const_cast(); return <std_suspend_always >::default() ;
 } pub fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_const_std_basic_string_char__ref__Final { let this = this.const_cast(); return <std___generator_promise_const_std_basic_string_char__ref__Final >::default() ;
-} pub fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); } pub fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( { std_coroutine_handle_void_ :: to_bool ( LvalueRef::bind(field_ptr!(this , parent_) ) , ) } ) ) { ::libcc2rs::rethrow() ;
+} pub fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); } pub fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( { std_coroutine_handle_void_::to_bool ( LvalueRef::bind(field_ptr!(this , parent_) ) , ) } ) ) { ::libcc2rs::rethrow() ;
 } let __rhs = libcc2rs::current_exception() ;
 field!(this , exception_) .write( __rhs ) ;
 } pub fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = this.as_pointer(); field!(this , top_) .write( (handle ).clone() ) ;
-} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_ :: resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
+} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
 } pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return this .with(|__s| __s . value_ .clone()) ;
 } pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > { let this = this.as_pointer(); return if ! ( this .with(|__s| __s . root_ .clone()) ).is_null() { this .with(|__s| __s . root_ .clone()) } else { (this ).clone() } ;
-} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
+} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } }
@@ -4422,7 +4448,7 @@ impl std___generator_promise_const_int_ref__Final {
         let handle: Value<
             std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_,
         > = Rc::new(RefCell::new(handle));
-        let promise : Ptr< std___generator_promise_const_int_ref_ > = field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
+        let promise : Ptr< std___generator_promise_const_int_ref_ > = field_ptr!((( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(handle .as_pointer() ) , ) } ) ).as_pointer() , __base) ;
         if !({ std_coroutine_handle_void_::to_bool(LvalueRef::bind(field_ptr!(promise, parent_))) })
         {
             return {
@@ -4650,7 +4676,7 @@ pub fn iota_51(__return: Ptr<std_generator_int__void__void_>, mut n: i32) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_3).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -4668,9 +4694,9 @@ pub fn iota_51(__return: Ptr<std_generator_int__void__void_>, mut n: i32) {
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { let i : Value<i32 > = Rc::new(RefCell::new(0 )) ;
 ;
 ;
-'loop_: while ( (*i.borrow()) < n ) { 'for_body: { { temporary!(__tmp_34: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_4: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_34 = Rc::new(RefCell::new(( { std_generator_int__promise_type :: yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy :: await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy :: await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy :: await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) } } ;
+'loop_: while ( (*i.borrow()) < n ) { 'for_body: { { temporary!(__tmp_34: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_4: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_34 = Rc::new(RefCell::new(( { std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) } } ;
 } (*i.borrow_mut()) . prefix_inc () ;
-} } } ( { std___generator_promise_int_refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} } } ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -4712,7 +4738,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_36 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_refref__Final :: await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_5 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_refref__Final::await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_5 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -4773,7 +4799,7 @@ pub fn strs_52(
                         let __awaiter_6: Ptr<std_suspend_always> = temporary!(
                             __tmp_37 = Rc::new(RefCell::new(
                                 ({
-                                    std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: initial_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
+                                    std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::initial_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
                                 })
                             ))
                         );
@@ -4790,7 +4816,7 @@ pub fn strs_52(
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_6).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -4809,16 +4835,16 @@ pub fn strs_52(
 ;
 let _dtor_s = DestroyGuard::new(&s) ;
 ;
-{ temporary!(__tmp_39: Value<std_generator_std_basic_string_char___promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_7: Ptr< std_generator_std_basic_string_char___promise_type_Copy >  = temporary!(__tmp_39, ( { std_generator_std_basic_string_char___promise_type :: yield_value_3 ( LvalueRef::bind((__promise ).clone()) , __tmp_39.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , ) } ) ) ;if !(( { std_generator_std_basic_string_char___promise_type_Copy :: await_ready ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_7 = __awaiter_7.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_std_basic_string_char___promise_type_Copy :: await_suspend ( LvalueRef::bind((__awaiter_7 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_std_basic_string_char___promise_type_Copy :: await_resume ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_40: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_8: Ptr< std_suspend_always >  = temporary!(__tmp_40 = Rc::new(RefCell::new(( { temporary!(__tmp_41 = Rc::new(RefCell::new({let mut r = ({ ((*s.borrow()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"r" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); std_generator_std_basic_string_char___promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_41.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_8 = __awaiter_8.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_42: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_8 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_44: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_43 = Rc::new(RefCell::new(( { temporary!(__tmp_44 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"lit" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_generator_std_basic_string_char___promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_44.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_39: Value<std_generator_std_basic_string_char___promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_7: Ptr< std_generator_std_basic_string_char___promise_type_Copy >  = temporary!(__tmp_39, ( { std_generator_std_basic_string_char___promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , __tmp_39.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , ) } ) ) ;if !(( { std_generator_std_basic_string_char___promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_7 = __awaiter_7.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_std_basic_string_char___promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_7 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_std_basic_string_char___promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_40: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_8: Ptr< std_suspend_always >  = temporary!(__tmp_40 = Rc::new(RefCell::new(( { temporary!(__tmp_41 = Rc::new(RefCell::new({let mut r = ({ ((*s.borrow()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"r" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_41.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_8 = __awaiter_8.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_42: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_8 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_44: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_43 = Rc::new(RefCell::new(( { temporary!(__tmp_44 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"lit" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_44.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
 {let mut __bytes = ((s .decay() ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() { true => 0, false => -1, }} ;
-} ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
                 if let Err(__caught) = __result {
-                    ::libcc2rs::coroutine::unhandled(&__frame, __caught, ||  { ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: unhandled_exception ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+                    ::libcc2rs::coroutine::unhandled(&__frame, __caught, ||  { ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::unhandled_exception ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 ; }).await;
                 }
                 {
@@ -4829,12 +4855,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                         > = temporary!(
                             __tmp_46 = Rc::new(RefCell::new(
                                 ({
-                                    std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ :: final_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
+                                    std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::final_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
                                 })
                             ))
                         );
                         if !({
-                            std___generator_promise_std_basic_string_char__refref__Final :: await_ready ( LvalueRef::bind((__awaiter_10 ).clone()) , )
+                            std___generator_promise_std_basic_string_char__refref__Final::await_ready ( LvalueRef::bind((__awaiter_10 ).clone()) , )
                         }) {
                             let __await_suspend = {
                                 let __awaiter_10 = __awaiter_10.clone();
@@ -4847,7 +4873,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_47 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_std_basic_string_char__refref__Final :: await_suspend_2_struct_std_generator_class_std_basic_string_char____promise_type ( LvalueRef::bind((__awaiter_10 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_std_basic_string_char__refref__Final::await_suspend_2_struct_std_generator_class_std_basic_string_char____promise_type ( LvalueRef::bind((__awaiter_10 ).clone()) , ( { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -4859,7 +4885,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                             ::libcc2rs::coroutine::suspend_last(&__frame, __await_suspend).await;
                         }
                         ({
-                            std___generator_promise_std_basic_string_char__refref__Final :: await_resume ( LvalueRef::bind((__awaiter_10 ).clone()) , )
+                            std___generator_promise_std_basic_string_char__refref__Final::await_resume ( LvalueRef::bind((__awaiter_10 ).clone()) , )
                         })
                     }
                 };
@@ -4907,7 +4933,7 @@ pub fn refs_53(
                         let __awaiter_11: Ptr<std_suspend_always> = temporary!(
                             __tmp_48 = Rc::new(RefCell::new(
                                 ({
-                                    std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: initial_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
+                                    std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::initial_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
                                 })
                             ))
                         );
@@ -4924,7 +4950,7 @@ pub fn refs_53(
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_11).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_49 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_49 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -4951,13 +4977,13 @@ let __end1 : Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(((*v.u
 'loop_: for _ in Iterator::new( (__begin1 .as_pointer() ).bind_lvalue() , (__end1 .as_pointer() ).bind_lvalue_const() ) { let s : Ptr< Vec<i8> > = (Indirection::indirection((__begin1 .as_pointer() ).bind_lvalue_const())).const_cast() ;
 ;
 ;
-{ temporary!(__tmp_50: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_12: Ptr< std_suspend_always >  = temporary!(__tmp_50 = Rc::new(RefCell::new(( { std_generator_const_std_basic_string_char__ref__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (s ).clone() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_12 = __awaiter_12.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_51: Value<std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_12 ).clone()) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_51 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) } } ;
-} } } ( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+{ temporary!(__tmp_50: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_12: Ptr< std_suspend_always >  = temporary!(__tmp_50 = Rc::new(RefCell::new(( { std_generator_const_std_basic_string_char__ref__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (s ).clone() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_12 = __awaiter_12.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_51: Value<std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_12 ).clone()) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_51 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_12 ).clone()) , ) } ) } } ;
+} } } ( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
                 if let Err(__caught) = __result {
-                    ::libcc2rs::coroutine::unhandled(&__frame, __caught, ||  { ( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: unhandled_exception ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+                    ::libcc2rs::coroutine::unhandled(&__frame, __caught, ||  { ( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::unhandled_exception ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 ; }).await;
                 }
                 {
@@ -4968,12 +4994,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
                         > = temporary!(
                             __tmp_52 = Rc::new(RefCell::new(
                                 ({
-                                    std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ :: final_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
+                                    std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::final_suspend ( LvalueRef::bind(field_ptr!(__promise , __base) ) , )
                                 })
                             ))
                         );
                         if !({
-                            std___generator_promise_const_std_basic_string_char__ref__Final :: await_ready ( LvalueRef::bind((__awaiter_13 ).clone()) , )
+                            std___generator_promise_const_std_basic_string_char__ref__Final::await_ready ( LvalueRef::bind((__awaiter_13 ).clone()) , )
                         }) {
                             let __await_suspend = {
                                 let __awaiter_13 = __awaiter_13.clone();
@@ -4986,7 +5012,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_53 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_const_std_basic_string_char__ref__Final :: await_suspend_2_struct_std_generator_const_class_std_basic_string_char__ref__promise_type ( LvalueRef::bind((__awaiter_13 ).clone()) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_const_std_basic_string_char__ref__Final::await_suspend_2_struct_std_generator_const_class_std_basic_string_char__ref__promise_type ( LvalueRef::bind((__awaiter_13 ).clone()) , ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -4998,7 +5024,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                             ::libcc2rs::coroutine::suspend_last(&__frame, __await_suspend).await;
                         }
                         ({
-                            std___generator_promise_const_std_basic_string_char__ref__Final :: await_resume ( LvalueRef::bind((__awaiter_13 ).clone()) , )
+                            std___generator_promise_const_std_basic_string_char__ref__Final::await_resume ( LvalueRef::bind((__awaiter_13 ).clone()) , )
                         })
                     }
                 };
@@ -5063,7 +5089,7 @@ pub fn muts_54(__return: Ptr<std_generator_int_ref__void__void_>, v: LvalueRef<C
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_14).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5090,8 +5116,8 @@ let __end1 : Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(((*v.upgra
 'loop_: for _ in Iterator::new( (__begin1 .as_pointer() ).bind_lvalue() , (__end1 .as_pointer() ).bind_lvalue_const() ) { let i : Ptr< i32 > = (Indirection::indirection((__begin1 .as_pointer() ).bind_lvalue_const())).as_pointer() ;
 ;
 ;
-{ temporary!(__tmp_56: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_15: Ptr< std_suspend_always >  = temporary!(__tmp_56 = Rc::new(RefCell::new(( { std_generator_int_ref__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (i ).clone() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_15 = __awaiter_15.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_57: Value<std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_15 ).clone()) , ( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) } } ;
-} } } ( { std___generator_promise_int_ref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+{ temporary!(__tmp_56: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_15: Ptr< std_suspend_always >  = temporary!(__tmp_56 = Rc::new(RefCell::new(( { std_generator_int_ref__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( (i ).clone() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_15 = __awaiter_15.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_57: Value<std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_15 ).clone()) , ( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_57 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_15 ).clone()) , ) } ) } } ;
+} } } ( { std___generator_promise_int_ref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5133,7 +5159,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_59 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_ref__Final :: await_suspend_2_struct_std_generator_int_ref__promise_type ( LvalueRef::bind((__awaiter_16 ).clone()) , ( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_ref__Final::await_suspend_2_struct_std_generator_int_ref__promise_type ( LvalueRef::bind((__awaiter_16 ).clone()) , ( { std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5225,7 +5251,7 @@ pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree>) 
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_17).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5242,10 +5268,10 @@ pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree>) 
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( t ).is_null() { { temporary!(__tmp_64: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_63: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_62: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_62, ( { temporary!(__tmp_63 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, ( { walk_55 ( __tmp_64.as_pointer() , t .with(|__s| __s . l .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type :: yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_62.as_pointer() , ParameterObject::bind(__tmp_63.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_ :: address ( LvalueRef::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_66: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_19: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_66 = Rc::new(RefCell::new(( { std_generator_int__promise_type :: yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(t , v) ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy :: await_ready ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_19 = __awaiter_19.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy :: await_suspend ( LvalueRef::bind((__awaiter_19 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy :: await_resume ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_69: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_68: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_67: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_67, ( { temporary!(__tmp_68 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, ( { walk_55 ( __tmp_69.as_pointer() , t .with(|__s| __s . r .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type :: yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_67.as_pointer() , ParameterObject::bind(__tmp_68.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_ :: address ( LvalueRef::bind(temporary!(__tmp_70 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
-} } ( { std___generator_promise_int_refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( t ).is_null() { { temporary!(__tmp_64: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_63: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_62: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_62, ( { temporary!(__tmp_63 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, ( { walk_55 ( __tmp_64.as_pointer() , t .with(|__s| __s . l .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_62.as_pointer() , ParameterObject::bind(__tmp_63.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_66: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_19: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_66 = Rc::new(RefCell::new(( { std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(t , v) ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_19 = __awaiter_19.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_19 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_69: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_68: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_67: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_67, ( { temporary!(__tmp_68 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, ( { walk_55 ( __tmp_69.as_pointer() , t .with(|__s| __s . r .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_67.as_pointer() , ParameterObject::bind(__tmp_68.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_70 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
+} } ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5287,7 +5313,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_72 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_refref__Final :: await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_21 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_refref__Final::await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_21 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5365,7 +5391,7 @@ pub fn crefs_56(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_22).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_74 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_74 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5382,8 +5408,8 @@ pub fn crefs_56(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_76: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_75: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_23: Ptr< std_suspend_always >  = temporary!(__tmp_75 = Rc::new(RefCell::new(( { temporary!(__tmp_76 = Rc::new(RefCell::new(5 ))); std_generator_const_int_ref__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_76.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_23 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_23 = __awaiter_23.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_77: Value<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_23 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_23 ).clone()) , ) } ) } } ;
-} ( { std___generator_promise_const_int_ref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_76: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_75: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_23: Ptr< std_suspend_always >  = temporary!(__tmp_75 = Rc::new(RefCell::new(( { temporary!(__tmp_76 = Rc::new(RefCell::new(5 ))); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_76.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_23 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_23 = __awaiter_23.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_77: Value<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_23 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_23 ).clone()) , ) } ) } } ;
+} ( { std___generator_promise_const_int_ref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5425,7 +5451,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_79 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_const_int_ref__Final :: await_suspend_2_struct_std_generator_const_int_ref__promise_type ( LvalueRef::bind((__awaiter_24 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_const_int_ref__Final::await_suspend_2_struct_std_generator_const_int_ref__promise_type ( LvalueRef::bind((__awaiter_24 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5503,7 +5529,7 @@ pub fn mixed_57(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_25).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_81 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_81 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5522,10 +5548,10 @@ pub fn mixed_57(__return: Ptr<std_generator_const_int_ref__void__void_>) {
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { object!(v, (CxxVector<i32> ), |v| CxxVector::construct((v.clone()), (((Rc::new(RefCell::new(CxxInitializerList::new(((Rc::new(RefCell::new(Box::<[_]>::from( [ 7 , 8 , ] ) ))).decay() ), 2) ))).as_pointer()).bind_parameter_object(),)) ); ;
 ;
-{ temporary!(__tmp_83: Value<std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_82: Value<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_26: Ptr< std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ >  = temporary!(__tmp_82, ( { temporary!(__tmp_83 = Rc::new(RefCell::new(std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ { range : v .as_pointer() , allocator : CxxAllocator::zero_init() , } ))); std_generator_const_int_ref__promise_type :: yield_value_6_class_std_vector_int__ref_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_82.as_pointer() , ParameterObject::bind(__tmp_83.as_pointer()) , ) } ) ) ;if !(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ :: await_ready ( LvalueRef::bind((__awaiter_26 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_26 = __awaiter_26.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_84: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_ :: address ( LvalueRef::bind(temporary!(__tmp_84 = Rc::new(RefCell::new(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ :: await_suspend ( LvalueRef::bind((__awaiter_26 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ :: await_resume ( LvalueRef::bind((__awaiter_26 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_87: Value<std_generator_const_int_ref__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_86: Value<std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_85: Value<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_27: Ptr< std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ >  = temporary!(__tmp_85, ( { temporary!(__tmp_86 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_87, ( { crefs_56 ( __tmp_87.as_pointer() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_const_int_ref__promise_type :: yield_value_4_const_int_ref_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_85.as_pointer() , ParameterObject::bind(__tmp_86.as_pointer()) , ) } ) ) ;if !(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ :: await_ready ( LvalueRef::bind((__awaiter_27 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_27 = __awaiter_27.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_88: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_ :: address ( LvalueRef::bind(temporary!(__tmp_88 = Rc::new(RefCell::new(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ :: await_suspend ( LvalueRef::bind((__awaiter_27 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ :: await_resume ( LvalueRef::bind((__awaiter_27 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_90: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_89: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_28: Ptr< std_suspend_always >  = temporary!(__tmp_89 = Rc::new(RefCell::new(( { temporary!(__tmp_90 = Rc::new(RefCell::new(99 ))); std_generator_const_int_ref__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_90.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_28 = __awaiter_28.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_91: Value<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_28 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) } } ;
-} ( { std___generator_promise_const_int_ref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+{ temporary!(__tmp_83: Value<std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_82: Value<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_26: Ptr< std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ >  = temporary!(__tmp_82, ( { temporary!(__tmp_83 = Rc::new(RefCell::new(std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ { range : v .as_pointer() , allocator : CxxAllocator::zero_init() , } ))); std_generator_const_int_ref__promise_type::yield_value_6_class_std_vector_int__ref_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_82.as_pointer() , ParameterObject::bind(__tmp_83.as_pointer()) , ) } ) ) ;if !(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_ready ( LvalueRef::bind((__awaiter_26 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_26 = __awaiter_26.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_84: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_84 = Rc::new(RefCell::new(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_suspend ( LvalueRef::bind((__awaiter_26 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_resume ( LvalueRef::bind((__awaiter_26 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_87: Value<std_generator_const_int_ref__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_86: Value<std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_85: Value<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_27: Ptr< std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ >  = temporary!(__tmp_85, ( { temporary!(__tmp_86 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_87, ( { crefs_56 ( __tmp_87.as_pointer() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_const_int_ref__promise_type::yield_value_4_const_int_ref_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_85.as_pointer() , ParameterObject::bind(__tmp_86.as_pointer()) , ) } ) ) ;if !(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_ready ( LvalueRef::bind((__awaiter_27 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_27 = __awaiter_27.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_88: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_88 = Rc::new(RefCell::new(( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_suspend ( LvalueRef::bind((__awaiter_27 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_resume ( LvalueRef::bind((__awaiter_27 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_90: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_89: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_28: Ptr< std_suspend_always >  = temporary!(__tmp_89 = Rc::new(RefCell::new(( { temporary!(__tmp_90 = Rc::new(RefCell::new(99 ))); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( __tmp_90.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_28 = __awaiter_28.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_91: Value<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_28 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_28 ).clone()) , ) } ) } } ;
+} ( { std___generator_promise_const_int_ref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5567,7 +5593,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_93 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_const_int_ref__Final :: await_suspend_2_struct_std_generator_const_int_ref__promise_type ( LvalueRef::bind((__awaiter_29 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_const_int_ref__Final::await_suspend_2_struct_std_generator_const_int_ref__promise_type ( LvalueRef::bind((__awaiter_29 ).clone()) , ( { std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5643,7 +5669,7 @@ pub fn thrower_58(__return: Ptr<std_generator_int__void__void_>) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_30).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_95 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_95 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5660,10 +5686,10 @@ pub fn thrower_58(__return: Ptr<std_generator_int__void__void_>) {
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_97: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_96: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_31: Ptr< std_suspend_always >  = temporary!(__tmp_96 = Rc::new(RefCell::new(( { temporary!(__tmp_97 = Rc::new(RefCell::new(1 ))); std_generator_int__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_97.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_31 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_31 = __awaiter_31.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_98: Value<std_coroutine_handle_std_generator_int__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_31 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_98 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_31 ).clone()) , ) } ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_97: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_96: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_31: Ptr< std_suspend_always >  = temporary!(__tmp_96 = Rc::new(RefCell::new(( { temporary!(__tmp_97 = Rc::new(RefCell::new(1 ))); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_97.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_31 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_31 = __awaiter_31.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_98: Value<std_coroutine_handle_std_generator_int__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_31 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_98 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_31 ).clone()) , ) } ) } } ;
 ::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); std_runtime_error::constructor_2(__p.clone(), Ptr::<i8 >::from_string_literal(b"inner" ) ) ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ]) ;
-} ( { std___generator_promise_int_refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5705,7 +5731,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_100 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_refref__Final :: await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_32 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_refref__Final::await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_32 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5781,7 +5807,7 @@ pub fn outer_59(__return: Ptr<std_generator_int__void__void_>) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_33).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_102 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_102 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5798,14 +5824,14 @@ pub fn outer_59(__return: Ptr<std_generator_int__void__void_>) {
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { match ::libcc2rs::coroutine::catch::<()>(&["St9exception", ], async {  { { temporary!(__tmp_105: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_104: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_103: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_34: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_103, ( { temporary!(__tmp_104 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_105, ( { thrower_58 ( __tmp_105.as_pointer() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type :: yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_103.as_pointer() , ParameterObject::bind(__tmp_104.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_ready ( LvalueRef::bind((__awaiter_34 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_34 = __awaiter_34.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_106: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_ :: address ( LvalueRef::bind(temporary!(__tmp_106 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_suspend ( LvalueRef::bind((__awaiter_34 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__ :: await_resume ( LvalueRef::bind((__awaiter_34 ).clone()) , ) } ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { match ::libcc2rs::coroutine::catch::<()>(&["St9exception", ], async {  { { temporary!(__tmp_105: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_104: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_103: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_34: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_103, ( { temporary!(__tmp_104 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_105, ( { thrower_58 ( __tmp_105.as_pointer() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_103.as_pointer() , ParameterObject::bind(__tmp_104.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_34 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_34 = __awaiter_34.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_106: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_106 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_34 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_34 ).clone()) , ) } ) } } ;
 ; ::libcc2rs::Flow::Next } }).await { Ok(::libcc2rs::Flow::Next) => {} Err(__caught) => { if let Some(__thrown) = __caught.get::<Ptr< std_exception > >("St9exception") { let e : Ptr< std_exception > = (__thrown ).clone() ;
-printf!( b"[%s] " , ( { std_exception :: what_virtual ( LvalueRef::bind((e ).clone()) , ) } ) ) ;
+printf!( b"[%s] " , ( { std_exception::what_virtual ( LvalueRef::bind((e ).clone()) , ) } ) ) ;
 } else { unreachable!() } } _ => unreachable!(), } ;
-{ temporary!(__tmp_108: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_107: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_35: Ptr< std_suspend_always >  = temporary!(__tmp_107 = Rc::new(RefCell::new(( { temporary!(__tmp_108 = Rc::new(RefCell::new(2 ))); std_generator_int__promise_type :: yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_108.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always :: await_ready ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_35 = __awaiter_35.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_109: Value<std_coroutine_handle_std_generator_int__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always :: await_suspend ( LvalueRef::bind((__awaiter_35 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_109 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always :: await_resume ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_108: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_107: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_35: Ptr< std_suspend_always >  = temporary!(__tmp_107 = Rc::new(RefCell::new(( { temporary!(__tmp_108 = Rc::new(RefCell::new(2 ))); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_108.as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_35 = __awaiter_35.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_109: Value<std_coroutine_handle_std_generator_int__void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_35 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_109 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_35 ).clone()) , ) } ) } } ;
 ::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); std_runtime_error::constructor_2(__p.clone(), Ptr::<i8 >::from_string_literal(b"outer" ) ) ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ]) ;
-} ( { std___generator_promise_int_refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -5847,7 +5873,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_111 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_refref__Final :: await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_36 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_refref__Final::await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_36 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -5944,7 +5970,7 @@ pub fn forever_60(__return: Ptr<std_generator_int__void__void_>) {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_37).clone()),
                                                 ({
-                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_ :: to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_113 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
+                                                    std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_113 = Rc::new(RefCell::new(( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
                                                 }),
                                             )
                                         })
@@ -5968,9 +5994,9 @@ let _dtor_g = DestroyGuard::new(&g) ;
 { let i : Value<i32 > = Rc::new(RefCell::new(0 )) ;
 ;
 ;
-'loop_: while true { 'for_body: { { temporary!(__tmp_114: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_38: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_114 = Rc::new(RefCell::new(( { std_generator_int__promise_type :: yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy :: await_ready ( LvalueRef::bind((__awaiter_38 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_38 = __awaiter_38.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy :: await_suspend ( LvalueRef::bind((__awaiter_38 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy :: await_resume ( LvalueRef::bind((__awaiter_38 ).clone()) , ) } ) } } ;
+'loop_: while true { 'for_body: { { temporary!(__tmp_114: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_38: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_114 = Rc::new(RefCell::new(( { std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_38 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_38 = __awaiter_38.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_38 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_38 ).clone()) , ) } ) } } ;
 } (*i.borrow_mut()) . prefix_inc () ;
-} } } ( { std___generator_promise_int_refref_ :: return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
+} } } ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 ; ::libcc2rs::Flow::Next } }).await;
@@ -6012,7 +6038,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                                 temporary!(
                                                     __tmp_116 = Rc::new(RefCell::new(
                                                         ({
-                                                            std___generator_promise_int_refref__Final :: await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_39 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
+                                                            std___generator_promise_int_refref__Final::await_suspend_2_struct_std_generator_int__promise_type ( LvalueRef::bind((__awaiter_39 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , )
                                                         })
                                                     ))
                                                 ),
@@ -6085,12 +6111,12 @@ fn main_0() -> i32 {
             __begin1,
             (std_generator_std_basic_string_char___Iterator),
             |__begin1| ({
-                std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ :: begin ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , )
+                std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_::begin ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , )
             })
         );
         let __end1: Value<std_default_sentinel_t> = Rc::new(RefCell::new(
             ({
-                std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ :: end ( LvalueRef::bind((__range1 ).clone()) , )
+                std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_::end ( LvalueRef::bind((__range1 ).clone()) , )
             }),
         ));
         'loop_: while !({
@@ -6145,12 +6171,12 @@ fn main_0() -> i32 {
             __begin1,
             (std_generator_const_std_basic_string_char__ref__Iterator),
             |__begin1| ({
-                std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ :: begin ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , )
+                std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_::begin ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , )
             })
         );
         let __end1: Value<std_default_sentinel_t> = Rc::new(RefCell::new(
             ({
-                std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ :: end ( LvalueRef::bind((__range1 ).clone()) , )
+                std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_::end ( LvalueRef::bind((__range1 ).clone()) , )
             }),
         ));
         'loop_: while !({
@@ -6443,8 +6469,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_126: Value<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1 : Ptr< std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ > = temporary!(__tmp_126, ( { temporary!(__tmp_127, ( { temporary!(__tmp_128, ( { forever_60 ( __tmp_128.as_pointer() , ) } ) ); temporary!(__tmp_129 = Rc::new(RefCell::new(( { temporary!(__tmp_130 = Rc::new(RefCell::new(FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { { return ( x % 2 ) ;
 } } ) ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_std_generator_cpp_100_47_ ( LvalueRef::bind(field_ptr!(filter_31.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_130.as_pointer() ) , ) } ) ))); operator_bitor_25 ( __tmp_127.as_pointer() , RvalueRef ::bind ( __tmp_128.as_pointer() ) , RvalueRef ::bind ( __tmp_129.as_pointer() ) , ) } ) ); temporary!(__tmp_131 = Rc::new(RefCell::new(( { temporary!(__tmp_132 = Rc::new(RefCell::new(3 ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_39.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_132.as_pointer() ) , ) } ) ))); operator_bitor_26 ( __tmp_126.as_pointer() , RvalueRef ::bind ( __tmp_127.as_pointer() ) , RvalueRef ::bind ( __tmp_131.as_pointer() ) , ) } ) ) ;
-        object!(__begin1, (std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ), |__begin1| ( { std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ :: begin_5 ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , ) } ) );
-        let __end1 : Value<std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ > = Rc::new(RefCell::new(( { std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ :: end_7 ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
+        object!(__begin1, (std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ), |__begin1| ( { std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___::begin_5 ( LvalueRef::bind((__range1 ).clone()) , __begin1.clone() , ) } ) );
+        let __end1 : Value<std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ > = Rc::new(RefCell::new(( { std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___::end_7 ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
         'loop_: while !({
             operator_eq_32(
                 LvalueRef::bind(__begin1.as_pointer()),

@@ -270,6 +270,9 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
     {
         match &self.kind {
             PtrKind::Reinterpreted(_) => {
+                if let Some(object) = self.raw_object() {
+                    return object.array_field_ptr(get, get_mut, offset);
+                }
                 let (alloc, byte_offset) = self.original_alloc().unwrap();
                 Ptr::from_original_alloc(alloc, byte_offset.wrapping_add(offset(&S::OFFSETS)))
             }
@@ -313,6 +316,9 @@ impl<S: Record> Ptr<S> {
                 };
             }
             PtrKind::Reinterpreted(_) => {
+                if let Some(object) = self.raw_object() {
+                    return object.field_ptr_at(get, get_mut, offset);
+                }
                 let (alloc, byte_offset) = self.original_alloc().unwrap();
                 return Ptr::from_original_alloc(alloc, byte_offset.wrapping_add(offset));
             }
@@ -340,9 +346,11 @@ impl<S: Record> Ptr<S> {
             PtrKind::StackSingle(w) | PtrKind::HeapSingle(w) => self.in_root(w.clone()),
             PtrKind::StackArray(w) | PtrKind::HeapArray(w) => self.in_root(w.clone()),
             PtrKind::StackVec(w) | PtrKind::HeapVec(w) => self.in_root(w.clone()),
-            PtrKind::Reinterpreted(_) | PtrKind::Address(_) => {
-                return self.field_ptr_at(get, get_mut, offset);
-            }
+            PtrKind::Reinterpreted(_) => match self.raw_object() {
+                Some(object) => return object.overlapped_field_ptr_at(get, get_mut, offset),
+                None => return self.field_ptr_at(get, get_mut, offset),
+            },
+            PtrKind::Address(_) => return self.field_ptr_at(get, get_mut, offset),
         };
         Ptr {
             offset: 0,
@@ -392,6 +400,9 @@ impl<S: Record> Ptr<S> {
     {
         if let PtrKind::Address(_) = self.kind {
             crate::escape::invalid(self.offset)
+        }
+        if let Some(object) = self.raw_object() {
+            return object.elems_of(get, get_mut, offset);
         }
         let idx = self.offset;
         // The byte offset of the field in the Value.

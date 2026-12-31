@@ -234,6 +234,10 @@ public:
   void ConvertUnionValue(clang::QualType type, const clang::FieldDecl *field,
                          clang::Expr *init) override;
   std::string GetZeroUnionAsString(clang::QualType type) override;
+  // The cast of a pointer to one to pointee, whose Rust type is type.
+  std::string GetReinterpretCast(clang::QualType pointee,
+                                 std::string_view type);
+  std::string ConvertReinterpretCast(clang::QualType type);
   std::string GetUnionMemberReceiver(const clang::FieldDecl *field,
                                      std::string_view receiver) override;
   void ConvertArrayInitList(clang::InitListExpr *expr) override;

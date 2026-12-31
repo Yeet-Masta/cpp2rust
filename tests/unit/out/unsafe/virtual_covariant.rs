@@ -441,14 +441,14 @@ pub struct std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rus
     size_: usize,
     compare_: std_less_int_,
 }
-impl std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(<std_less_int_ >::default() ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-} pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+impl std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(<std_less_int_ >::default() ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__reset ( LvalueRef::bind(this ) , ) ;
+} pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); (&raw mut (*this).header_).write((Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__reset ( LvalueRef::bind(this ) , ) ;
+std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } pub unsafe fn constructor_8(this: *mut Self, other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >, ) { let other = (other.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); (&raw mut (*this).header_).write(( * other ) . header_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).compare_).write(( * other ) . compare_ ); ( * other ) . header_ = (Box::leak(Box::<std___cpp2rust_tree_link >::new(<std___cpp2rust_tree_link >::default() )) as *mut std___cpp2rust_tree_link ) ;
-std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __reset ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
-} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
-std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __reset ( LvalueRef::bind(this ) , ) ;
-} pub unsafe fn lower_bound_53 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let key = (key.as_ptr() as *const i32 ); return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_::constructor_2(&raw mut __v, std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __lower_bound_71_int ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( key ) , ) ) ;
+std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
+} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
+std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__reset ( LvalueRef::bind(this ) , ) ;
+} pub unsafe fn lower_bound_53 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let key = (key.as_ptr() as *const i32 ); return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_::constructor_2(&raw mut __v, std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__lower_bound_71_int ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( key ) , ) ) ;
 __v } ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_tree_link , ) -> LvalueRef<Const<i32 >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_map_int__Node_ptr_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__, __base) as *const std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ ) ) . value ) , ) ).as_ptr() as *const i32 ) ) ;
 } unsafe fn __unique_parent ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, ) -> *mut std___cpp2rust_tree_link { let this = (this.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let key = (key.as_ptr() as *const i32 ); let mut parent : *mut std___cpp2rust_tree_link = ( * this ) . header_ ;
@@ -480,7 +480,7 @@ __v } ;
 ( * ( * this ) . header_ ) . left = ( * this ) . header_ ;
 ( * ( * this ) . header_ ) . right = ( * this ) . header_ ;
 ( * this ) . size_ = 0_usize ;
-} unsafe fn __destroy ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_tree_link , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); 'loop_: while ! ( ( link ).is_null() ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __destroy ( LvalueRef::bind(this ) , ( * link ) . right , ) ;
+} unsafe fn __destroy ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_tree_link , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); 'loop_: while ! ( ( link ).is_null() ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__destroy ( LvalueRef::bind(this ) , ( * link ) . right , ) ;
 let mut left : *mut std___cpp2rust_tree_link = ( * link ) . left ;
 ;
 ;
@@ -522,16 +522,16 @@ link = ( * link ) . left ;
 } else { link = ( * link ) . right ;
 } } return bound ;
 } }
-impl Destructible for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
+impl Destructible for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); ( { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__destroy ( LvalueRef::bind(this ) , _link , ) } ) ;
 { let __p = ( * this ) . header_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
-impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: clear ( LvalueRef::bind(this ) , ) ;
+impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let other = (other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::clear ( LvalueRef::bind(this ) , ) ;
 ( * this ) . compare_ = ( * other ) . compare_ ;
-std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl MoveAssignable for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: clear ( LvalueRef::bind(this ) , ) ;
+impl MoveAssignable for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ >, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::clear ( LvalueRef::bind(this ) , ) ;
 let mut header : *mut std___cpp2rust_tree_link = ( * this ) . header_ ;
 ;
 ;
@@ -571,7 +571,7 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
         let key = (key.as_ptr() as *mut i32);
         return LvalueRef::bind({
             temporary!(__tmp_0: (std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_, bool) = ZeroInitialization::zero_init());
-            & mut (( * std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_0, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ :: try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_0 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1
+            & mut (( * std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_0, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_0 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1
         });
     }
     pub unsafe fn constructor_3(
@@ -604,7 +604,7 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
     ) {
         let this = (this.as_ptr() as *mut std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ );
         let key = (key.as_ptr() as *mut i32);
-        std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ :: __try_emplace_12_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
+        std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___::__try_emplace_12_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
         return;
     }
     unsafe fn __try_emplace_12_int(
@@ -617,12 +617,12 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
     ) {
         let this = (this.as_ptr() as *mut std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ );
         let key = (key.as_ptr() as *mut i32);
-        let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
+        let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
         if (parent).is_null() {
-            __return .write ( ((std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: lower_bound_53 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ), (false )) ) ;
+            __return .write ( ((std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::lower_bound_53 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ), (false )) ) ;
             return;
         }
-        __return .write ( ((std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_ :: __attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , { let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  = Box::leak(Box::new(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ >::zero_init())); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_2_2(__p, <std___cpp2rust_mapped >::default() , RvalueRef::bind(key )) ;
+        __return .write ( ((std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___true_::__attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , { let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  = Box::leak(Box::new(<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ >::zero_init())); std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__::constructor_2_2(__p, <std___cpp2rust_mapped >::default() , RvalueRef::bind(key )) ;
 __p } , ) ), (true )) ) ;
         return;
     }
@@ -637,6 +637,7 @@ pub struct Node_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Node, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Node),
+    pub __destroy: unsafe fn(*mut Node),
     pub eval: unsafe fn(LvalueRef<Const<Node>>) -> i32,
     pub clone: unsafe fn(LvalueRef<Const<Node>>) -> *mut Node,
     pub label: unsafe fn(LvalueRef<Const<Node>>) -> LvalueRef<Const<Vec<libc::c_char>>>,
@@ -655,6 +656,7 @@ impl Node {
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         eval: |__this| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
         label: |__this| unsafe { Node::label(LvalueRef::bind((__this.as_ptr() as *const Node))) },
@@ -688,6 +690,14 @@ impl Node {
     unsafe fn delete_virtual(__p: *mut Node) {
         let __p = (__p as *mut Node);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Node {
+    unsafe fn destroy_virtual(this: LvalueRef<Node>) {
+        let __p = (this.as_ptr() as *mut Node);
+        let __p = (__p as *mut Node);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -763,6 +773,10 @@ impl Num {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Num, __base) as *mut Num);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         eval: |__this| unsafe {
             Num::eval(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Node), Num, __base) as *const Num),
@@ -812,6 +826,14 @@ impl Num {
     unsafe fn delete_virtual(__p: *mut Num) {
         let __p = (base_ptr!(__p, __base) as *mut Node);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Num {
+    unsafe fn destroy_virtual(this: LvalueRef<Num>) {
+        let __p = (this.as_ptr() as *mut Num);
+        let __p = (base_ptr!(__p, __base) as *mut Node);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -879,6 +901,10 @@ impl Bin {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Bin, __base) as *mut Bin);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         eval: |__this| unsafe {
             Bin::eval(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Node), Bin, __base) as *const Bin),
@@ -939,6 +965,14 @@ impl Bin {
     unsafe fn delete_virtual(__p: *mut Bin) {
         let __p = (base_ptr!(__p, __base) as *mut Node);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Bin {
+    unsafe fn destroy_virtual(this: LvalueRef<Bin>) {
+        let __p = (this.as_ptr() as *mut Bin);
+        let __p = (base_ptr!(__p, __base) as *mut Node);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1112,6 +1146,7 @@ pub struct Handler_int__VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Handler_int_, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Handler_int_),
+    pub __destroy: unsafe fn(*mut Handler_int_),
     pub handle: unsafe fn(LvalueRef<Handler_int_>, i32) -> i32,
 }
 impl Handler_int_ {
@@ -1130,6 +1165,10 @@ impl Handler_int_ {
         __delete: |__this| unsafe {
             let __p = __this;
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         handle: |__this, __a0| unsafe {
             Handler_int_::handle(
@@ -1157,6 +1196,14 @@ impl Handler_int_ {
     unsafe fn delete_virtual(__p: *mut Handler_int_) {
         let __p = (__p as *mut Handler_int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Handler_int_ {
+    unsafe fn destroy_virtual(this: LvalueRef<Handler_int_>) {
+        let __p = (this.as_ptr() as *mut Handler_int_);
+        let __p = (__p as *mut Handler_int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1192,6 +1239,7 @@ pub struct Handler_std_basic_string_char___VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Handler_std_basic_string_char__, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Handler_std_basic_string_char__),
+    pub __destroy: unsafe fn(*mut Handler_std_basic_string_char__),
     pub handle: unsafe fn(
         LvalueRef<Handler_std_basic_string_char__>,
         *mut Vec<libc::c_char>,
@@ -1217,6 +1265,10 @@ impl Handler_std_basic_string_char__ {
             __delete: |__this| unsafe {
                 let __p = __this;
                 ::std::mem::drop(Box::from_raw(__p));
+            },
+            __destroy: |__this| unsafe {
+                let __p = __this;
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             handle: |__this, __a0, __a1| unsafe {
                 Handler_std_basic_string_char__::handle(
@@ -1252,6 +1304,14 @@ impl Handler_std_basic_string_char__ {
     unsafe fn delete_virtual(__p: *mut Handler_std_basic_string_char__) {
         let __p = (__p as *mut Handler_std_basic_string_char__);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Handler_std_basic_string_char__ {
+    unsafe fn destroy_virtual(this: LvalueRef<Handler_std_basic_string_char__>) {
+        let __p = (this.as_ptr() as *mut Handler_std_basic_string_char__);
+        let __p = (__p as *mut Handler_std_basic_string_char__);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1350,6 +1410,10 @@ impl Dbl {
             let __p = (derived_ptr!(__this, Dbl, __base) as *mut Dbl);
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Dbl, __base) as *mut Dbl);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         handle: |__this, __a0| unsafe {
             Dbl::handle(
                 LvalueRef::bind(
@@ -1390,6 +1454,14 @@ impl Dbl {
     unsafe fn delete_virtual(__p: *mut Dbl) {
         let __p = (base_ptr!(__p, __base) as *mut Handler_int_);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Dbl {
+    unsafe fn destroy_virtual(this: LvalueRef<Dbl>) {
+        let __p = (this.as_ptr() as *mut Dbl);
+        let __p = (base_ptr!(__p, __base) as *mut Handler_int_);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1443,6 +1515,10 @@ impl Cat {
             __delete: |__this| unsafe {
                 let __p = (derived_ptr!(__this, Cat, __base) as *mut Cat);
                 ::std::mem::drop(Box::from_raw(__p));
+            },
+            __destroy: |__this| unsafe {
+                let __p = (derived_ptr!(__this, Cat, __base) as *mut Cat);
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             handle: |__this, __a0, __a1| unsafe {
                 Cat::handle(
@@ -1501,6 +1577,14 @@ impl Cat {
     }
 }
 impl Cat {
+    unsafe fn destroy_virtual(this: LvalueRef<Cat>) {
+        let __p = (this.as_ptr() as *mut Cat);
+        let __p = (base_ptr!(__p, __base) as *mut Handler_std_basic_string_char__);
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl Cat {
     pub unsafe fn handle(
         this: LvalueRef<Self>,
         __return: *mut Vec<libc::c_char>,
@@ -1554,6 +1638,7 @@ pub struct Cmp_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Cmp, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Cmp),
+    pub __destroy: unsafe fn(*mut Cmp),
     pub operator_call: unsafe fn(LvalueRef<Const<Cmp>>, i32, i32) -> bool,
 }
 impl Cmp {
@@ -1573,6 +1658,10 @@ impl Cmp {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         operator_call: |__this, __a0, __a1| unsafe {
             Cmp::operator_call(LvalueRef::bind((__this.as_ptr() as *const Cmp)), __a0, __a1)
@@ -1597,6 +1686,14 @@ impl Cmp {
     unsafe fn delete_virtual(__p: *mut Cmp) {
         let __p = (__p as *mut Cmp);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Cmp {
+    unsafe fn destroy_virtual(this: LvalueRef<Cmp>) {
+        let __p = (this.as_ptr() as *mut Cmp);
+        let __p = (__p as *mut Cmp);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1653,6 +1750,10 @@ impl Rev {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Rev, __base) as *mut Rev);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         operator_call: |__this, __a0, __a1| unsafe {
             Rev::operator_call(
                 LvalueRef::bind(
@@ -1699,6 +1800,14 @@ impl Rev {
     }
 }
 impl Rev {
+    unsafe fn destroy_virtual(this: LvalueRef<Rev>) {
+        let __p = (this.as_ptr() as *mut Rev);
+        let __p = (base_ptr!(__p, __base) as *mut Cmp);
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl Rev {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> bool {
         let this = (this.as_ptr() as *const Rev);
         return ((a) > (b));
@@ -1736,6 +1845,7 @@ pub struct Acc_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Acc, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Acc),
+    pub __destroy: unsafe fn(*mut Acc),
     pub fee: unsafe fn(LvalueRef<Const<Acc>>) -> i32,
     pub wd_3: unsafe fn(LvalueRef<Acc>, i32),
 }
@@ -1756,6 +1866,10 @@ impl Acc {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         fee: |__this| unsafe { Acc::fee(LvalueRef::bind((__this.as_ptr() as *const Acc))) },
         wd_3: |__this, __a0| unsafe {
@@ -1785,6 +1899,14 @@ impl Acc {
     unsafe fn delete_virtual(__p: *mut Acc) {
         let __p = (__p as *mut Acc);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Acc {
+    unsafe fn destroy_virtual(this: LvalueRef<Acc>) {
+        let __p = (this.as_ptr() as *mut Acc);
+        let __p = (__p as *mut Acc);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -1855,6 +1977,10 @@ impl Sav {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Sav, __base) as *mut Sav);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         fee: |__this| unsafe {
             Sav::fee(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *const Acc), Sav, __base) as *const Sav),
@@ -1909,6 +2035,14 @@ impl Sav {
     }
 }
 impl Sav {
+    unsafe fn destroy_virtual(this: LvalueRef<Sav>) {
+        let __p = (this.as_ptr() as *mut Sav);
+        let __p = (base_ptr!(__p, __base) as *mut Acc);
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl Sav {
     unsafe fn fee(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Sav);
         return 5;
@@ -1948,6 +2082,7 @@ pub struct Log_VTable {
     pub __type: TypeInfo,
     pub __cast: unsafe fn(*mut Log, ::std::any::TypeId) -> *mut (),
     pub __delete: unsafe fn(*mut Log),
+    pub __destroy: unsafe fn(*mut Log),
     pub id: unsafe fn(LvalueRef<Log>) -> i32,
 }
 impl Log {
@@ -1967,6 +2102,10 @@ impl Log {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         id: |__this| unsafe { Log::id(LvalueRef::bind((__this.as_ptr() as *mut Log))) },
     };
@@ -1989,6 +2128,14 @@ impl Log {
     unsafe fn delete_virtual(__p: *mut Log) {
         let __p = (__p as *mut Log);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Log {
+    unsafe fn destroy_virtual(this: LvalueRef<Log>) {
+        let __p = (this.as_ptr() as *mut Log);
+        let __p = (__p as *mut Log);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2048,6 +2195,10 @@ impl Log2 {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
+        __destroy: |__this| unsafe {
+            let __p = (derived_ptr!(__this, Log2, __base) as *mut Log2);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         id: |__this| unsafe {
             Log2::id(LvalueRef::bind(
                 (derived_ptr!((__this.as_ptr() as *mut Log), Log2, __base) as *mut Log2),
@@ -2084,6 +2235,14 @@ impl Log2 {
     unsafe fn delete_virtual(__p: *mut Log2) {
         let __p = (base_ptr!(__p, __base) as *mut Log);
         let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl Log2 {
+    unsafe fn destroy_virtual(this: LvalueRef<Log2>) {
+        let __p = (this.as_ptr() as *mut Log2);
+        let __p = (base_ptr!(__p, __base) as *mut Log);
+        let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
@@ -2294,7 +2453,7 @@ __p } , __base) as *mut Node )
     };
     {
         temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( Node :: eval_virtual ( LvalueRef::bind(&raw const ( * ( ( * ((( { temporary!(__tmp_8 = 1 ); std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ :: operator_index_4 ( LvalueRef::bind(&raw mut mm ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ).as_ptr() as *mut *mut Node ) ) ) .cast_const() ) ) , ) ) , )
+        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( Node::eval_virtual ( LvalueRef::bind(&raw const ( * ( ( * ((( { temporary!(__tmp_8 = 1 ); std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ :: operator_index_4 ( LvalueRef::bind(&raw mut mm ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) } ) ).as_ptr() as *mut *mut Node ) ) ) .cast_const() ) ) , ) ) , )
     };
     {
         temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());

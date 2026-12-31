@@ -1442,8 +1442,7 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     } else if (sub_expr->getType()->isVoidPointerType() &&
                expr->getType()->isPointerType()) {
       Convert(sub_expr);
-      EmitFresh(std::format(".reinterpret_cast::<{}>()",
-                            ConvertPointeeType(expr->getType())));
+      EmitFresh(ConvertReinterpretCast(expr->getType()));
     } else {
       Convert(sub_expr);
     }
@@ -1698,9 +1697,8 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     }
     assert(expr->getType()->isPointerType() &&
            "Only pointer casts are supported in reinterpret_cast");
-    EmitFresh(std::format("{}.reinterpret_cast::<{}>()",
-                          ToString(expr->getSubExpr()),
-                          ConvertPointeeType(expr->getType())));
+    EmitFresh(ToString(expr->getSubExpr()) +
+              ConvertReinterpretCast(expr->getType()));
     return false;
   case clang::Stmt::CStyleCastExprClass:
   case clang::Stmt::CXXStaticCastExprClass:
@@ -1712,8 +1710,7 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     } else if (expr->getSubExpr()->getType()->isVoidPointerType() &&
                expr->getType()->isPointerType()) {
       Convert(expr->getSubExpr());
-      EmitFresh(std::format(".reinterpret_cast::<{}>()",
-                            ConvertPointeeType(expr->getType())));
+      EmitFresh(ConvertReinterpretCast(expr->getType()));
       return false;
     } else if (expr->getType()->isVoidPointerType() &&
                expr->getSubExpr()->getType()->isPointerType()) {
@@ -1736,15 +1733,13 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
         StrCat(ConvertObject(sub_expr, ObjectShape::Element));
         if (!ctx_.hasSameUnqualifiedType(element_type,
                                          expr->getType()->getPointeeType())) {
-          StrCat(std::format(".reinterpret_cast::<{}>()",
-                             ConvertPointeeType(expr->getType())));
+          StrCat(ConvertReinterpretCast(expr->getType()));
         }
         MarkFresh();
         return false;
       }
 
-      EmitFresh(std::format("{}.reinterpret_cast::<{}>()", ToString(sub_expr),
-                            ConvertPointeeType(expr->getType())));
+      EmitFresh(ToString(sub_expr) + ConvertReinterpretCast(expr->getType()));
       return false;
     }
     return Converter::VisitExplicitCastExpr(expr);
@@ -2002,8 +1997,7 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
       method && !known) {
     if (IsMethodOnPtr(method)) {
       SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-      StrCat(GetUFCSName(method), token::kDoubleColon,
-             GetCalledMethodName(method, expr));
+      StrCat(GetCalledMethodPath(method, expr));
       MarkFresh();
       return false;
     }
@@ -2308,6 +2302,27 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   return false;
 }
 
+// The type of an array doesn't hold its length, and so a pointer to one is made
+// from a pointer to its first element.
+std::string ConverterRefCount::GetReinterpretCast(clang::QualType pointee,
+                                                  std::string_view type) {
+  auto array = GetStdArray(pointee);
+  if (auto *type = ctx_.getAsConstantArrayType(pointee)) {
+    array.emplace(type->getElementType(), type->getSize().getZExtValue());
+  }
+  if (array && !array->first->isArrayType() && !GetStdArray(array->first)) {
+    PushConversionKind push(*this, ConversionKind::Unboxed);
+    return std::format(".reinterpret_cast::<{}>().to_array({})",
+                       ToString(array->first.getUnqualifiedType()),
+                       array->second);
+  }
+  return std::format(".reinterpret_cast::<{}>()", type);
+}
+
+std::string ConverterRefCount::ConvertReinterpretCast(clang::QualType type) {
+  return GetReinterpretCast(type->getPointeeType(), ConvertPointeeType(type));
+}
+
 std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
   auto type =
       GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
@@ -2316,8 +2331,9 @@ std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
         "let __p = Ptr::alloc(<{} as ZeroInitialization>::zero_init());", type);
   }
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  return std::format("let __p = ({}).reinterpret_cast::<{}>();",
-                     ConvertRValue(expr->getPlacementArg(0)), type);
+  return std::format("let __p = ({}){};",
+                     ConvertRValue(expr->getPlacementArg(0)),
+                     GetReinterpretCast(expr->getAllocatedType(), type));
 }
 
 bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {

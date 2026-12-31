@@ -262,7 +262,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_3.as_pointer() ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_3.as_pointer() ) , )
         })
     };
     {
@@ -275,7 +275,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_4.as_pointer() ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_4.as_pointer() ) , )
         })
     };
     {
@@ -288,7 +288,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_5.as_pointer() ) , )
+            Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push ( LvalueRef::bind(w .as_pointer() ) , LvalueRef ::bind ( __tmp_5.as_pointer() ) , )
         })
     };
     printf!(

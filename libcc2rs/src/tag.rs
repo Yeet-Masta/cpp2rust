@@ -31,7 +31,9 @@ impl<T> Default for Tag<T> {
     }
 }
 
-impl<T: 'static> ByteRepr for Tag<T> {}
+impl<T: 'static> ByteRepr for Tag<T> {
+    const IS_OBJECT: bool = true;
+}
 
 // The tags of the library, like std::piecewise_construct, are also bound to
 // references.

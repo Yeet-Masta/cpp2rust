@@ -570,6 +570,7 @@ pub struct std___control_block_VTable {
     pub __cast:
         fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
     pub __delete: fn(Ptr<std___control_block>),
+    pub __destroy: fn(Ptr<std___control_block>),
     pub dispose: fn(LvalueRef<std___control_block>),
     pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
 }
@@ -587,6 +588,7 @@ impl std___control_block {
             None
         },
         __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| {
             std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
@@ -619,6 +621,14 @@ impl std___control_block {
     fn delete_virtual(__p: Ptr<std___control_block>) {
         let __p = __p.clone();
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -742,6 +752,16 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>(
+                    offset_of_field!(
+                        std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
+                        __base
+                    ),
+                );
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
         dispose: |__this| {
             std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__::dispose(LvalueRef::bind(
                 (__this.as_pointer())
@@ -823,6 +843,16 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
     fn delete_virtual(__p: Ptr<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
+    fn destroy_virtual(
+        this: LvalueRef<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>,
+    ) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
@@ -1201,7 +1231,7 @@ fn main_0() -> i32 {
         ({
             open_17(
                 ({
-                    std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ :: to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_5, ( { out_ptr_14 ( __tmp_5.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
+                    std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_5, ( { out_ptr_14 ( __tmp_5.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
                 }),
                 4,
             )
@@ -1222,7 +1252,7 @@ fn main_0() -> i32 {
         ({
             change_18(
                 ({
-                    std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ :: to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_6, ( { inout_ptr_16 ( __tmp_6.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
+                    std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_6, ( { inout_ptr_16 ( __tmp_6.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
                 }),
             )
         })
@@ -1245,7 +1275,7 @@ fn main_0() -> i32 {
         ({
             open_17(
                 ({
-                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_ :: to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7, ( { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() { true => 0, false => -1, }} ;
+                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7, ( { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() { true => 0, false => -1, }} ;
 p .delete() ;
 } } ) ))); out_ptr_15 ( __tmp_7.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) } ) )) , )
                 }),

@@ -94,10 +94,10 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({
-            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ :: getf ( LvalueRef::bind(t .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
+            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__::getf ( LvalueRef::bind(t .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
         }),
         ({
-            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ :: getg ( LvalueRef::bind(t .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
+            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__::getg ( LvalueRef::bind(t .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
         })
     );
     let r: Ptr<FnPtr<fn(i32) -> i32>> = overlapped_field_ptr!(t.as_pointer(), g);
@@ -112,10 +112,10 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({
-            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ :: getf ( LvalueRef::bind(v .decay() .offset(1 ) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
+            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__::getf ( LvalueRef::bind(v .decay() .offset(1 ) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
         }),
         ({
-            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ :: getg ( LvalueRef::bind(v .decay() .offset(1 ) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
+            ({ ((*(( { Two__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__::getg ( LvalueRef::bind(v .decay() .offset(1 ) ) , ) } ) ).as_pointer().upgrade().deref()) ).clone() }) .call ( 2 , )
         })
     );
     let x : Value<Boxes__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ > = Rc::new(RefCell::new(Boxes__lambda_at_no_unique_address_lambdas_cpp_22_12____lambda_at_no_unique_address_lambdas_cpp_23_12__ { f : Box__lambda_at_no_unique_address_lambdas_cpp_22_12__ { f : (*a.borrow()) .copy_from() , } , g : Box__lambda_at_no_unique_address_lambdas_cpp_23_12__ { f : (*b.borrow()) .copy_from() , } , } )) ;

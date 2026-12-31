@@ -89,7 +89,7 @@ impl Destructible for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrar
         if !(((*this).data_.pointer_).is_null()) {
             ({
                 let _p: *mut *mut i32 = (*this).data_.pointer_;
-                std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ :: __destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
+                std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
             });
         }
         (*this).data_.pointer_ = std::ptr::null_mut();

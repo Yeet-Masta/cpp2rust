@@ -214,7 +214,7 @@ pub fn operator_eq_1(
     return {
         temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Cpp17EqualityComparable::is_equal((temporary!(__tmp_1, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((a ).clone()) , __tmp_1.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_2, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((b ).clone()) , __tmp_2.as_pointer() , ) } ) )).bind_lvalue_const())
+        Cpp17EqualityComparable::is_equal((temporary!(__tmp_1, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((a ).clone()) , __tmp_1.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_2, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((b ).clone()) , __tmp_2.as_pointer() , ) } ) )).bind_lvalue_const())
     };
 }
 pub fn operator_eq_2(
@@ -226,7 +226,7 @@ pub fn operator_eq_2(
     return {
         temporary!(__tmp_3: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Cpp17EqualityComparable::is_equal((temporary!(__tmp_3, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((a ).clone()) , __tmp_3.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_4, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((b ).clone()) , __tmp_4.as_pointer() , ) } ) )).bind_lvalue_const())
+        Cpp17EqualityComparable::is_equal((temporary!(__tmp_3, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((a ).clone()) , __tmp_3.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_4, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((b ).clone()) , __tmp_4.as_pointer() , ) } ) )).bind_lvalue_const())
     };
 }
 pub fn operator_eq_3(
@@ -246,14 +246,14 @@ pub fn operator_eq_3(
             temporary!(
                 __tmp_5 = Rc::new(RefCell::new(
                     ({
-                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: base ( LvalueRef::bind((a ).clone()) , )
+                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__::base ( LvalueRef::bind((a ).clone()) , )
                     })
                 ))
             );
             temporary!(
                 __tmp_6 = Rc::new(RefCell::new(
                     ({
-                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: base ( LvalueRef::bind((b ).clone()) , )
+                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__::base ( LvalueRef::bind((b ).clone()) , )
                     })
                 ))
             );
@@ -273,7 +273,7 @@ pub fn operator_ne_5(
     return {
         temporary!(__tmp_7: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ! ( ( Cpp17EqualityComparable::is_equal((temporary!(__tmp_7, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((a ).clone()) , __tmp_7.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_8, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((b ).clone()) , __tmp_8.as_pointer() , ) } ) )).bind_lvalue_const()) ) )
+        ! ( ( Cpp17EqualityComparable::is_equal((temporary!(__tmp_7, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((a ).clone()) , __tmp_7.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_8, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((b ).clone()) , __tmp_8.as_pointer() , ) } ) )).bind_lvalue_const()) ) )
     };
 }
 pub fn operator_ne_6(
@@ -285,7 +285,7 @@ pub fn operator_ne_6(
     return {
         temporary!(__tmp_9: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_10: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ! ( ( Cpp17EqualityComparable::is_equal((temporary!(__tmp_9, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((a ).clone()) , __tmp_9.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_10, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((b ).clone()) , __tmp_10.as_pointer() , ) } ) )).bind_lvalue_const()) ) )
+        ! ( ( Cpp17EqualityComparable::is_equal((temporary!(__tmp_9, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((a ).clone()) , __tmp_9.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_10, ( { std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((b ).clone()) , __tmp_10.as_pointer() , ) } ) )).bind_lvalue_const()) ) )
     };
 }
 pub fn operator_ne_7(
@@ -305,14 +305,14 @@ pub fn operator_ne_7(
             temporary!(
                 __tmp_11 = Rc::new(RefCell::new(
                     ({
-                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: base ( LvalueRef::bind((a ).clone()) , )
+                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__::base ( LvalueRef::bind((a ).clone()) , )
                     })
                 ))
             );
             temporary!(
                 __tmp_12 = Rc::new(RefCell::new(
                     ({
-                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: base ( LvalueRef::bind((b ).clone()) , )
+                        std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__::base ( LvalueRef::bind((b ).clone()) , )
                     })
                 ))
             );
@@ -332,7 +332,7 @@ pub fn operator_lt_8(
     return {
         temporary!(__tmp_13: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_14: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        LessThanComparable::is_less((temporary!(__tmp_13, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((a ).clone()) , __tmp_13.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_14, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((b ).clone()) , __tmp_14.as_pointer() , ) } ) )).bind_lvalue_const())
+        LessThanComparable::is_less((temporary!(__tmp_13, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((a ).clone()) , __tmp_13.as_pointer() , ) } ) )).bind_lvalue_const(), (temporary!(__tmp_14, ( { std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((b ).clone()) , __tmp_14.as_pointer() , ) } ) )).bind_lvalue_const())
     };
 }
 pub fn operator_sub_9(
@@ -348,13 +348,13 @@ pub fn operator_sub_9(
             temporary!(
                 __tmp_16,
                 ({
-                    std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((a ).clone()) , __tmp_16.as_pointer() , )
+                    std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((a ).clone()) , __tmp_16.as_pointer() , )
                 })
             ),
             temporary!(
                 __tmp_18,
                 ({
-                    std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____ :: base ( LvalueRef::bind((b ).clone()) , __tmp_18.as_pointer() , )
+                    std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____::base ( LvalueRef::bind((b ).clone()) , __tmp_18.as_pointer() , )
                 })
             ),
         ) {
@@ -383,13 +383,13 @@ pub fn operator_sub_10(
             temporary!(
                 __tmp_20,
                 ({
-                    std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((a ).clone()) , __tmp_20.as_pointer() , )
+                    std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((a ).clone()) , __tmp_20.as_pointer() , )
                 })
             ),
             temporary!(
                 __tmp_22,
                 ({
-                    std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ :: base ( LvalueRef::bind((b ).clone()) , __tmp_22.as_pointer() , )
+                    std_move_iterator___gnu_cxx___normal_iterator_std_unique_ptr_int__std_default_delete_int___ptr__std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______::base ( LvalueRef::bind((b ).clone()) , __tmp_22.as_pointer() , )
                 })
             ),
         ) {
@@ -643,7 +643,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
         {
             temporary!(__tmp_25: Value<std___cpp2rust_list_iterator_std_basic_string_char___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: insert_49_const_class_std_basic_string_char__ptr_0 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_25 = Rc::new(RefCell::new(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_49_const_class_std_basic_string_char__ptr_0 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_25 = Rc::new(RefCell::new(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ({ ((*values.upgrade().deref()) ).begin() }) , ({ ((*values.upgrade().deref()) ).end() }) , )
             })
         };
@@ -760,7 +760,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ({ ((*values.upgrade().deref(
             position.__link_.with(|__s| __s.previous.clone());
         'loop_: while ({ (first).clone() } != { (last).clone() }) {
             ({
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: __link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(__p.clone(), LvalueRef::bind((first ).clone() )) ;
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::__link ( LvalueRef::bind(this.clone()) , (position . __link_ ).clone() , ({ let __p = Ptr::alloc(<std___cpp2rust_list_node_std_basic_string_char__  as ZeroInitialization>::zero_init()); std___cpp2rust_list_node_std_basic_string_char__::constructor_1_1(__p.clone(), LvalueRef::bind((first ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             });
             first.prefix_inc();
@@ -1232,7 +1232,7 @@ fn main_0() -> i32 {
     CxxVector::reserve((d.as_pointer()).bind_lvalue(), (5_usize));
     {
         temporary!(__tmp_57: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::insert_iterators((d .as_pointer() ).bind_lvalue(), (temporary!(__tmp_57, Constructor::construct((__tmp_57.as_pointer()), ((({ Rc::new(RefCell::new(((*d.borrow()) ).end() )) }).as_pointer()).bind_lvalue_const(),)) )).bind_parameter_object(), ((Rc::new(RefCell::new(( { make_move_iterator_13 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: begin_16 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { make_move_iterator_13 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ) } ) ))).as_pointer()).bind_parameter_object())
+        CxxVector::insert_iterators((d .as_pointer() ).bind_lvalue(), (temporary!(__tmp_57, Constructor::construct((__tmp_57.as_pointer()), ((({ Rc::new(RefCell::new(((*d.borrow()) ).end() )) }).as_pointer()).bind_lvalue_const(),)) )).bind_parameter_object(), ((Rc::new(RefCell::new(( { make_move_iterator_13 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_16 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { make_move_iterator_13 ( ( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(l .as_pointer() ) , ) } ) , ) } ) ))).as_pointer()).bind_parameter_object())
     };
     {
         temporary!(__tmp_58: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1262,14 +1262,14 @@ fn main_0() -> i32 {
             ({
                 make_move_iterator_13(
                     ({
-                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: begin_16 ( LvalueRef::bind(l .as_pointer() ) , )
+                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_16 ( LvalueRef::bind(l .as_pointer() ) , )
                     }),
                 )
             }),
             ({
                 make_move_iterator_13(
                     ({
-                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: end_19 ( LvalueRef::bind(l .as_pointer() ) , )
+                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_19 ( LvalueRef::bind(l .as_pointer() ) , )
                     }),
                 )
             }),
@@ -1284,7 +1284,7 @@ fn main_0() -> i32 {
                 libcc2rs::cout()
             },
             {
-                ((*(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___ :: front_33 ( LvalueRef::bind(l .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).len() <= 1
+                ((*(( { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::front_33 ( LvalueRef::bind(l .as_pointer() ) , ) } ) ).as_pointer().upgrade().deref()) ).len() <= 1
             },
         ) {
             (__tmp_60, mut __tmp_62) => {

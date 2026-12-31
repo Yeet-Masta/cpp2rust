@@ -772,7 +772,7 @@ impl std_deque_int__std_allocator_int__ {
         field!(this, first_).write(0_usize);
         field!(this, size_).write(0_usize);
         ({
-            std_deque_int__std_allocator_int__ :: __append_63_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(this.clone()) , ( { std_deque_int__std_allocator_int__ :: begin_17 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_int__std_allocator_int__ :: end_20 ( LvalueRef::bind((other ).clone()) , ) } ) , )
+            std_deque_int__std_allocator_int__::__append_63_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(this.clone()) , ( { std_deque_int__std_allocator_int__::begin_17 ( LvalueRef::bind((other ).clone()) , ) } ) , ( { std_deque_int__std_allocator_int__::end_20 ( LvalueRef::bind((other ).clone()) , ) } ) , )
         });
     }
     pub fn begin_16(this: LvalueRef<Self>) -> std___cpp2rust_deque_iterator_int__false_ {
@@ -1389,7 +1389,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         }
         'loop_: while (this.with(|__s| __s.size_) < count) {
             ({
-                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: emplace_back_44 ( LvalueRef::bind(this.clone()) , )
+                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::emplace_back_44 ( LvalueRef::bind(this.clone()) , )
             });
         }
     }
@@ -1405,7 +1405,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         }
         'loop_: while (this.with(|__s| __s.size_) < count) {
             ({
-                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: push_back_42 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (value ).clone() ) , )
+                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::push_back_42 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (value ).clone() ) , )
             });
         }
     }
@@ -2084,7 +2084,7 @@ fn main_0() -> i32 {
         }
     );
     ({
-        std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: emplace_front_47_const_char__ref_arr2arr ( LvalueRef::bind(s .as_pointer() ) , Ptr::<i8 >::from_string_literal(b"z" ) , )
+        std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::emplace_front_47_const_char__ref_arr2arr ( LvalueRef::bind(s .as_pointer() ) , Ptr::<i8 >::from_string_literal(b"z" ) , )
     });
     ({
         std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::resize_32(
@@ -2096,7 +2096,7 @@ fn main_0() -> i32 {
         let __begin1: Value<std___cpp2rust_deque_iterator_std_basic_string_char___false_> = Rc::new(
             RefCell::new(
                 ({
-                    std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: begin_16 ( LvalueRef::bind(s .as_pointer() ) , )
+                    std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::begin_16 ( LvalueRef::bind(s .as_pointer() ) , )
                 }),
             ),
         );

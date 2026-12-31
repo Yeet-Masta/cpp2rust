@@ -124,7 +124,7 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).first)
             .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
-        (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( LvalueRef::bind(( this ) .cast_const() ) , _amount , ) } ) );
+        (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled ( LvalueRef::bind(( this ) .cast_const() ) , _amount , ) } ) );
     }
 }
 pub unsafe fn test_11() {

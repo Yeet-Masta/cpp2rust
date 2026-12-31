@@ -457,7 +457,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                             .to_vec()
                         }
                     );
-                    std_variant_int__std_basic_string_char___double_ :: emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut __tmp_2 ) , )
+                    std_variant_int__std_basic_string_char___double_::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut __tmp_2 ) , )
                 })
             };
         }
@@ -2734,7 +2734,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_14 = 3);
             temporary!(__tmp_15 = ('x' as libc::c_char));
-            std_variant_int__std_basic_string_char___double_ :: emplace_15_class_std_basic_string_char__int_char_0 ( LvalueRef::bind(&raw mut w ) , RvalueRef ::bind ( & mut __tmp_14 ) , RvalueRef ::bind ( & mut __tmp_15 ) , )
+            std_variant_int__std_basic_string_char___double_::emplace_15_class_std_basic_string_char__int_char_0 ( LvalueRef::bind(&raw mut w ) , RvalueRef ::bind ( & mut __tmp_14 ) , RvalueRef ::bind ( & mut __tmp_15 ) , )
         })
     };
     {
