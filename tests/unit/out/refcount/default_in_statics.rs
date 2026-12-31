@@ -110,6 +110,7 @@ thread_local!(
     ])));
 );
 pub fn check_local_static_5() {
+    let _ = local_outer_6.with(|_| ());
     assert!((({ (*local_outer_6.with(Value::clone).borrow()).p1.clone() }).is_null()));
     assert!((({ (*local_outer_6.with(Value::clone).borrow()).fn_.clone() }).is_null()));
     assert!(({ (*local_fn_7.with(Value::clone).borrow()).is_null() }));

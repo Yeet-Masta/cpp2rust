@@ -46,20 +46,25 @@ libcc2rs build script finds every such file and includes it as a module of the
 crate, re-exported at the crate root, so a shim refers to other runtime items
 through `crate::` and translated code reaches it as `libcc2rs::Stat`.
 
-| Rule dir  | C types                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------ |
-| `stdio`   | `FILE` (`CFile`)                                                                                 |
-| `dirent`  | `struct dirent`, `DIR` (`Dirent`, `CDir`)                                                        |
-| `select`  | `fd_set` (`CFdSet`)                                                                              |
-| `ifaddrs` | `struct ifaddrs` (`Ifaddrs`)                                                                     |
-| `ip`      | `struct in_addr`, `struct in6_addr` (`InAddr`, `In6Addr`)                                        |
-| `netdb`   | `struct addrinfo` (`Addrinfo`)                                                                   |
-| `poll`    | `struct pollfd` (`Pollfd`)                                                                       |
-| `pwd`     | `struct passwd` (`Passwd`)                                                                       |
-| `socket`  | the `sockaddr` family (`Sockaddr`, `SockaddrIn`, `SockaddrIn6`, `SockaddrUn`, `SockaddrStorage`) |
-| `stat`    | `struct stat` (`Stat`)                                                                           |
-| `termios` | `struct termios`, `struct winsize` (`Termios`, `Winsize`)                                        |
-| `time`    | `struct tm`, `struct timeval`, `struct timespec` (`Tm`, `Timeval`, `Timespec`)                   |
+| Rule dir  | C types                                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `stdio`   | `FILE` (`CFile`)                                                                                                        |
+| `dirent`  | `struct dirent`, `DIR` (`Dirent`, `CDir`)                                                                               |
+| `select`  | `fd_set` (`CFdSet`)                                                                                                     |
+| `ifaddrs` | `struct ifaddrs` (`Ifaddrs`)                                                                                            |
+| `ip`      | `struct in_addr`, `struct in6_addr` (`InAddr`, `In6Addr`)                                                               |
+| `netdb`   | `struct addrinfo`, `struct hostent`, `struct servent`, `struct protoent` (`Addrinfo`, `Hostent`, `Servent`, `Protoent`) |
+| `poll`    | `struct pollfd` (`Pollfd`)                                                                                              |
+| `ftw`     | `struct FTW` (`Ftw`)                                                                                                    |
+| `glob`    | `glob_t` (`Glob`)                                                                                                       |
+| `grp`     | `struct group` (`Group`)                                                                                                |
+| `regex`   | `regex_t`, `regmatch_t` (`Regex`, `Regmatch`)                                                                           |
+| `search`  | `ENTRY` (`TableEntry`)                                                                                                  |
+| `pwd`     | `struct passwd` (`Passwd`)                                                                                              |
+| `socket`  | the `sockaddr` family (`Sockaddr`, `SockaddrIn`, `SockaddrIn6`, `SockaddrUn`, `SockaddrStorage`)                        |
+| `stat`    | `struct stat` (`Stat`)                                                                                                  |
+| `termios` | `struct termios`, `struct winsize` (`Termios`, `Winsize`)                                                               |
+| `time`    | `struct tm`, `struct timeval`, `struct timespec` (`Tm`, `Timeval`, `Timespec`)                                          |
 
 Most shims are plain data plus conversions like `Stat`. `CFile` carries the
 stdio stream logic (see [I/O and Formatting](./io.md)), and the `time` shims
@@ -76,10 +81,46 @@ present.
 
 A function of a system header of C that has no rule is called directly, with
 `foreign_function!` or `foreign_function_unsafe!` of `libcc2rs/src/foreign.rs`,
-which declare it. Its parameters and its result have to be scalars, or, in the
-unsafe model, pointers to them. The refcount model also passes a `const char *`,
-as a copy of the string. The functions with variadic arguments and those with
-structs need rules.
+which declare it. The enums of C are integers there. In the unsafe model the
+parameters and the result may be scalars, structs, and pointers to them.
+
+The program has one such definition per function, as in
+`foreign_function!(getpid_foreign = getpid() -> i32)`, so the pointers to a
+function are equal.
+
+The structs that have no rule, like `struct rusage`, are translated like those
+of the program, which have the same layout. `CollectForeignRecords`, in
+`cpp2rust/converter/foreign_records.cpp`, finds the ones that the program uses.
+
+In the refcount model a pointer may only be
+
+- one to numbers or characters;
+- one to structs without pointers in them, like `struct rusage`;
+- a `void *` that a size follows, as it is a buffer.
+
+`foreign_function!` gives the function a copy of the array, from the pointer to
+its end, and writes back what the function changes. The copy ends where a page
+that can't be accessed starts. Hence, if the function goes past the end of the
+array, the program stops with a segmentation fault, and no other object changes.
+If the function returns a `char *`, it is a pointer to the same place of the
+argument, or else to a copy of the string.
+
+The rest needs rules: the functions with variadic arguments, those that call a
+function of the program or keep a pointer, and in the refcount model those that
+make a file descriptor, which has to be registered, and those of threads, which
+have identifiers of the runtime. `ConverterRefCount::IsForeignFunction` has the
+names of the functions that the types don't tell apart.
+
+A rule that only `tgt_refcount.rs` has a version of, like those of `<regex.h>`,
+isn't used by the unsafe model, which calls the function directly.
+
+## Mappings
+
+The refcount model can't give out the memory of `mmap`. `c_mmap` allocates
+memory like `malloc`, and reads the file to it. `msync` and `munmap` write the
+pages that the program changed to the file, if the mapping is shared. Hence,
+other processes don't see changes earlier, and those of a shared mapping without
+a file not at all. `mprotect` has no effect.
 
 ## CFdSet
 

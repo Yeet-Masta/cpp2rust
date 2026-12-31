@@ -486,3 +486,11 @@ fn f54(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
 fn f55(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
     libcc2rs::c_strchrnul(a0, a1)
 }
+
+fn f56(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> usize {
+    libcc2rs::c_strlcpy(a0, a1, a2)
+}
+
+fn f57(a0: Ptr<i8>, a1: Ptr<i8>, a2: usize) -> usize {
+    libcc2rs::c_strlcat(a0, a1, a2)
+}

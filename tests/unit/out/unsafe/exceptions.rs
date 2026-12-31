@@ -374,6 +374,15 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
         }
         __v if __v == 3 => {
             {
+                d_1_guard.init_unsafe(|| unsafe {
+                    let __static: Derived = {
+                        let mut __v: Derived = ZeroInitialization::zero_init();
+                        Derived::constructor_1(&raw mut __v, 9);
+                        __v
+                    };
+                    libcc2rs::put_static_value(__static);
+                    std::cell::LazyCell::force(&*&raw const d_1);
+                });
                 ::libcc2rs::throw_unsafe(
                     (Box::leak(Box::new(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_1))
@@ -429,11 +438,7 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
 }
 static mut d_1: std::cell::LazyCell<Derived> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static: Derived = {
-            let mut __v: Derived = ZeroInitialization::zero_init();
-            Derived::constructor_1(&raw mut __v, 9);
-            __v
-        };
+        let __static: Derived = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 std::cell::LazyCell::force_mut(&mut *&raw mut d_1),
@@ -442,6 +447,7 @@ static mut d_1: std::cell::LazyCell<Derived> = std::cell::LazyCell::new(|| unsaf
         __static
     }
 });
+static d_1_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub unsafe fn g_2(mut k: i32) -> i32 {
     {
         let mut i: i32 = 0;

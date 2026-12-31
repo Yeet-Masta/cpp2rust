@@ -126,11 +126,11 @@ fn f34(a0: Ptr<u32>) -> i32 {
 }
 
 fn f35(a0: usize, a1: usize) -> AnyPtr {
-    libcc2rs::c_malloc(a1)
+    libcc2rs::c_aligned_alloc(a0, a1)
 }
 
 fn f36(a0: Ptr<AnyPtr>, a1: usize, a2: usize) -> i32 {
-    libcc2rs::c_posix_memalign(a0, a2)
+    libcc2rs::c_posix_memalign(a0, a1, a2)
 }
 
 fn f37(a0: Ptr<i8>, a1: Ptr<i8>, a2: i32) -> i32 {
@@ -173,4 +173,28 @@ fn f45(a0: AnyPtr, a1: usize, a2: usize) -> AnyPtr {
 
 fn f47(a0: Ptr<i8>) -> Ptr<i8> {
     libcc2rs::c_mkdtemp(a0)
+}
+
+fn f48(a0: f64, a1: i32, a2: Ptr<i32>, a3: Ptr<i32>) -> Ptr<i8> {
+    libcc2rs::c_ecvt(a0, a1, a2, a3)
+}
+
+fn f49(a0: f64, a1: i32, a2: Ptr<i32>, a3: Ptr<i32>) -> Ptr<i8> {
+    libcc2rs::c_fcvt(a0, a1, a2, a3)
+}
+
+fn f50(a0: f64, a1: i32, a2: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_gcvt(a0, a1, a2)
+}
+
+fn f51(a0: Ptr<i8>) -> i32 {
+    libcc2rs::c_putenv(a0)
+}
+
+fn f52(a0: Ptr<Ptr<i8>>, a1: Ptr<Ptr<i8>>, a2: Ptr<Ptr<i8>>) -> i32 {
+    libcc2rs::c_getsubopt(a0, a1, a2)
+}
+
+fn f54(a0: FnPtr<fn()>) -> i32 {
+    libcc2rs::c_at_quick_exit(a0)
 }

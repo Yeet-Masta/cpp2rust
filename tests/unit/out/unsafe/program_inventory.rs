@@ -6747,6 +6747,7 @@ pub unsafe fn balanced_102(s: LvalueRef<Const<Vec<libc::c_char>>>) -> bool {
         st,
         std_stack_char__std_deque_char__std_allocator_char___::constructor_1()
     );
+    std::cell::LazyCell::force(&*&raw const m_103);
     {
         let mut __begin1: RandomAccessIterator<libc::c_char> =
             RandomAccessIterator::Vec((*s).as_ptr().cast_mut());

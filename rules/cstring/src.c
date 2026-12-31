@@ -127,3 +127,13 @@ char *f50(const char *a0, const char *a1) { return (strcasestr)(a0, a1); }
 #ifndef __cplusplus
 char *f51(const char *a0, int a1) { return (strchrnul)(a0, a1); }
 #endif
+
+#if defined(__GLIBC__) && __GLIBC_PREREQ(2, 38)
+size_t f56(char *a0, const char *a1, size_t a2) {
+  return (strlcpy)(a0, a1, a2);
+}
+
+size_t f57(char *a0, const char *a1, size_t a2) {
+  return (strlcat)(a0, a1, a2);
+}
+#endif

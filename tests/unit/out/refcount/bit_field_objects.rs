@@ -690,6 +690,7 @@ fn main_0() -> i32 {
         ({ (*a.borrow()).a } as i32),
         ({ (*a.borrow()).b } as i32)
     );
+    let _ = sw_4.with(|_| ());
     {
         match ({ ({ k_5.with(|rc| *rc.borrow()).b } as u64) }, {
             sw_4.with(|v| v.as_pointer())

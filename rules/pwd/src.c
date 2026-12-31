@@ -13,3 +13,12 @@ int f2(uid_t uid, struct passwd *pwd, char *buf, size_t buflen,
        struct passwd **result) {
   return getpwuid_r(uid, pwd, buf, buflen, result);
 }
+
+struct passwd *f3(const char *a0) { return getpwnam(a0); }
+
+int f4(const char *a0, struct passwd *a1, char *a2, size_t a3,
+       struct passwd **a4) {
+  return getpwnam_r(a0, a1, a2, a3, a4);
+}
+
+struct passwd *f5(void) { return getpwent(); }

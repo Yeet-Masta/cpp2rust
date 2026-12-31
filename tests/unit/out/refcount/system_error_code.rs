@@ -1460,9 +1460,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub fn generic_category_11() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_18.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_18.with(|v| v.as_pointer()), __base));
 }
 pub fn system_category_13() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_19.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_19.with(|v| v.as_pointer()), __base));
 }
 pub fn operator_shl_20(
@@ -2686,6 +2688,7 @@ impl Cat {
     }
 }
 pub fn cat_28() -> LvalueRef<Const<std_error_category>> {
+    let _ = c_29.with(|_| ());
     return LvalueRef::bind(field_ptr!(c_29.with(|v| v.as_pointer()), __base));
 }
 thread_local!(

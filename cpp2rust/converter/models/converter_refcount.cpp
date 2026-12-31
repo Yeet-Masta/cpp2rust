@@ -7,6 +7,7 @@
 #include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/OperatorKinds.h>
 #include <clang/Lex/Lexer.h>
+#include <llvm/ADT/StringSet.h>
 #include <llvm/Support/ErrorHandling.h>
 
 #include <algorithm>
@@ -15,6 +16,7 @@
 
 #include "compiler.h"
 #include "converter/converter_lib.h"
+#include "converter/foreign_records.h"
 #include "converter/lex.h"
 #include "converter/mapper.h"
 #include "converter/rules/registry.h"
@@ -566,6 +568,13 @@ std::string ConverterRefCount::TemporaryPointer(std::string_view name,
          (is_static ? ".with(Value::as_pointer)" : ".as_pointer()");
 }
 
+std::string
+ConverterRefCount::GuardedStaticTemporaryPointer(std::string_view name,
+                                                 clang::QualType type, bool) {
+  return TemporaryPointer(std::format("{}.as_value()", name), type,
+                          /*is_static=*/false);
+}
+
 std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
                                                          clang::QualType type) {
   if (type->isConstantArrayType()) {
@@ -1103,14 +1112,80 @@ std::string ConverterRefCount::StaticDestructorCall(std::string_view name,
                      name);
 }
 
-bool ConverterRefCount::IsForeignType(clang::QualType type,
-                                      bool is_result) const {
-  // The runtime makes a copy of a string.
-  if (type->isPointerType()) {
-    auto pointee = type->getPointeeType();
-    return !is_result && pointee->isCharType() && pointee.isConstQualified();
+bool ConverterRefCount::IsForeignType(clang::QualType type) const {
+  return !type->isPointerType() && !type->isRecordType() &&
+         Converter::IsForeignType(type);
+}
+
+bool ConverterRefCount::IsForeignFunction(
+    const clang::FunctionDecl *function) const {
+  // These use the address of their argument, or keep it.
+  static const llvm::StringSet<> excluded = {
+      "get_mempolicy", "initstate",        "mbind",
+      "mincore",       "mlock2",           "pkey_mprotect",
+      "posix_madvise", "remap_file_pages", "setstate"};
+  // The runtime has its own threads.
+  return !(function->getIdentifier() &&
+           (excluded.contains(function->getName()) ||
+            function->getName().starts_with("pthread_"))) &&
+         Converter::IsForeignFunction(function);
+}
+
+bool ConverterRefCount::IsForeignResult(clang::QualType type) const {
+  return IsForeignType(type) ||
+         (type->isPointerType() && type->getPointeeType()->isCharType());
+}
+
+bool ConverterRefCount::IsForeignParam(const clang::FunctionDecl *function,
+                                       unsigned index) const {
+  auto *param = function->getParamDecl(index);
+  auto type = param->getType();
+  if (!type->isPointerType()) {
+    return IsForeignType(type);
   }
-  return Converter::IsForeignType(type, is_result);
+  // The runtime makes a copy of the objects for the function.
+  auto pointee = type->getPointeeType();
+  if (auto *record = pointee->getAsRecordDecl()) {
+    return HasForeignBytes(record->getDefinitionOrSelf());
+  }
+  if (pointee->isVoidType()) {
+    // A buffer, and not a handle, such as timer_t.
+    return !type->getAs<clang::TypedefType>() && IsFollowedBySize(param);
+  }
+  return pointee->isArithmeticType() && !pointee->isBooleanType() &&
+         IsForeignType(pointee);
+}
+
+bool ConverterRefCount::IsFollowedBySize(const clang::ParmVarDecl *param) {
+  auto *function = clang::cast<clang::FunctionDecl>(param->getDeclContext());
+  auto params =
+      function->parameters().drop_front(param->getFunctionScopeIndex() + 1);
+  // Several buffers may have the same size, as for swab.
+  while (param->getType()->isVoidPointerType() && !params.empty() &&
+         params.front()->getType()->isVoidPointerType()) {
+    params = params.drop_front();
+  }
+  return !params.empty() && params.front()->getType()->isIntegerType();
+}
+
+std::string
+ConverterRefCount::GetForeignExtent(const clang::FunctionDecl *function,
+                                    unsigned index) const {
+  auto *param = function->getParamDecl(index);
+  auto type = param->getType();
+  // A string that has a size may have no zero at its end.
+  bool is_string =
+      type->isPointerType() && type->getPointeeType()->isCharType() &&
+      type->getPointeeType().isConstQualified() && !IsFollowedBySize(param);
+  return is_string ? "[libcc2rs::ForeignExtent::String]" : "";
+}
+
+void ConverterRefCount::ConvertForeignRecord(clang::RecordDecl *record) {
+  Converter::ConvertForeignRecord(record);
+  auto name = GetRecordName(record);
+  if (HasForeignBytes(record) && decl_ids_.insert("foreign " + name).second) {
+    StrCat(std::format("libcc2rs::foreign_struct!({});", name));
+  }
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
@@ -3344,6 +3419,13 @@ std::string
 ConverterRefCount::ConvertStaticStorage(const clang::VarDecl *decl) {
   return decl->getType()->isArrayType() ? ConvertVarDefaultInit(decl)
                                         : ConvertVarZeroInit(decl);
+}
+
+void ConverterRefCount::ConvertStaticLocalInit(clang::VarDecl *decl) {
+  PushConversionKind push(*this, VarConversionKind(decl));
+  PushExprKind push_kind(*this, ExprKind::AddrOf,
+                         decl->getType()->isReferenceType());
+  Converter::ConvertStaticLocalInit(decl);
 }
 
 std::string ConverterRefCount::ForceGlobalInit(const clang::VarDecl *decl) {

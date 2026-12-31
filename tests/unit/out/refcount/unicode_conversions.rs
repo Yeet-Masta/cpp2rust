@@ -26,6 +26,7 @@ pub fn mbrtowc_1(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_2.with(|_| ());
     if (ps).is_null() {
         ps = (internal_2.with(|v| v.as_pointer()));
     }
@@ -103,6 +104,7 @@ pub fn mbsnrtowcs_4(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_5.with(|_| ());
     if (ps).is_null() {
         ps = (internal_5.with(|v| v.as_pointer()));
     }
@@ -152,6 +154,7 @@ pub fn mbsrtowcs_6(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_7.with(|_| ());
     return ({
         mbsnrtowcs_4(
             to,
@@ -425,6 +428,7 @@ pub fn mbrtoc32_21(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_22.with(|_| ());
     let c: Value<i32> = Rc::new(RefCell::new(0_i32));
     let mut length: usize = ({
         mbrtowc_1(
@@ -452,6 +456,7 @@ pub fn mbrtoc16_24(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_25.with(|_| ());
     if (ps).is_null() {
         ps = (internal_25.with(|v| v.as_pointer()));
     }
@@ -485,6 +490,7 @@ pub fn mbrtoc16_24(
     return length;
 }
 pub fn c16rtomb_26(mut to: Ptr<i8>, mut c: u16, mut ps: Ptr<__mbstate_t>) -> usize {
+    let _ = internal_27.with(|_| ());
     if (ps).is_null() {
         ps = (internal_27.with(|v| v.as_pointer()));
     }
@@ -514,6 +520,7 @@ pub fn mbrtoc8_28(
     mut size: usize,
     mut ps: Ptr<__mbstate_t>,
 ) -> usize {
+    let _ = internal_29.with(|_| ());
     if (ps).is_null() {
         ps = (internal_29.with(|v| v.as_pointer()));
     }
@@ -571,6 +578,7 @@ pub fn mbrtoc8_28(
     return length;
 }
 pub fn c8rtomb_30(mut to: Ptr<i8>, mut c: u8, mut ps: Ptr<__mbstate_t>) -> usize {
+    let _ = internal_31.with(|_| ());
     if (ps).is_null() {
         ps = (internal_31.with(|v| v.as_pointer()));
     }

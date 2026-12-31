@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{FdRegistry, Ptr, VaArg, cpp2rust_errno};
+use crate::{AnyPtr, FdRegistry, Ptr, VaArg, cpp2rust_errno};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::os::unix::process::ExitStatusExt;
@@ -13,6 +13,22 @@ pub struct CFile {
     pub err: bool,
     // The characters of ungetc, the next one last.
     unread: Vec<u8>,
+    memory: Option<Memory>,
+}
+
+// Where a stream in memory writes the contents of its file, which is a
+// temporary one.
+enum Memory {
+    // The buffer of fmemopen.
+    Buffer {
+        // The program may have none.
+        buffer: Option<Ptr<u8>>,
+        size: usize,
+        was_full: bool,
+        is_written: bool,
+    },
+    // Where open_memstream stores its buffer and the length of it.
+    Growing(Ptr<Ptr<i8>>, Ptr<usize>),
 }
 
 impl CFile {
@@ -22,6 +38,7 @@ impl CFile {
             eof: false,
             err: false,
             unread: Vec::new(),
+            memory: None,
         }
     }
 
@@ -83,7 +100,20 @@ impl CFile {
         n
     }
 
-    pub fn write(&mut self, buf: &[u8]) -> usize {
+    pub fn write(&mut self, mut buf: &[u8]) -> usize {
+        if let Some(Memory::Buffer {
+            size, is_written, ..
+        }) = &mut self.memory
+        {
+            *is_written = true;
+            let size = *size;
+            let room = size.saturating_sub(self.tell().max(0) as usize);
+            if buf.len() > room {
+                self.err = true;
+                cpp2rust_errno().write(libc::ENOSPC);
+                buf = &buf[..room];
+            }
+        }
         let mut n = 0;
         while n < buf.len() {
             match FdRegistry::with_fd(self.fd, |b| nix::unistd::write(b, &buf[n..])) {
@@ -158,7 +188,60 @@ impl CFile {
         self.err = false;
     }
 
+    fn contents(&self) -> Vec<u8> {
+        let mut contents = Vec::new();
+        let mut part = [0; 4096];
+        FdRegistry::with_fd(self.fd, |fd| {
+            while let Ok(n @ 1..) = nix::sys::uio::pread(fd, &mut part, contents.len() as i64) {
+                contents.extend_from_slice(&part[..n]);
+            }
+        });
+        contents
+    }
+
+    /// Only the streams in memory have a buffer.
+    pub fn flush(&self) -> i32 {
+        match &self.memory {
+            Some(Memory::Buffer {
+                buffer: Some(buffer),
+                size,
+                was_full,
+                is_written: true,
+            }) => {
+                let mut contents = self.contents();
+                if contents.len() < *size {
+                    contents.push(0);
+                } else if let Some(last) = contents.last_mut()
+                    && !was_full
+                {
+                    // The end of the string takes the place of a character.
+                    *last = 0;
+                }
+                buffer.with_slice_mut(contents.len(), |to| to.copy_from_slice(&contents));
+                if self.err {
+                    return libc::EOF;
+                }
+            }
+            None | Some(Memory::Buffer { .. }) => {}
+            Some(Memory::Growing(buffer, size)) => {
+                let contents = self.contents();
+                let old = buffer.read();
+                if !old.is_null() {
+                    old.delete();
+                }
+                size.write(contents.len().min(self.tell().max(0) as usize));
+                buffer.write(Ptr::alloc_c_str(&contents));
+            }
+        }
+        0
+    }
+
     pub fn close(&self) -> i32 {
+        self.flush();
+        if let Some(Memory::Growing(buffer, size)) = &self.memory {
+            // The rest of the buffer is dropped.
+            buffer.read().offset(size.read()).write(0);
+        }
         FdRegistry::close(self.fd)
     }
 }
@@ -222,6 +305,57 @@ pub fn c_tmpfile() -> Ptr<CFile> {
             Ptr::null()
         }
     }
+}
+
+pub fn c_fflush(file: Ptr<CFile>) -> i32 {
+    if file.is_null() {
+        return 0;
+    }
+    file.with(CFile::flush)
+}
+
+pub fn c_fmemopen(buffer: AnyPtr, size: usize, mode: Ptr<i8>) -> Ptr<CFile> {
+    let stream = c_tmpfile();
+    if stream.is_null() {
+        return stream;
+    }
+    let mode = mode.to_c_u8_bytes();
+    let (kind, updates) = (mode[0], mode.contains(&b'+'));
+    let buffer = (!buffer.is_null()).then(|| buffer.reinterpret_cast::<u8>());
+    let mut contents = Vec::new();
+    match &buffer {
+        Some(buffer) if kind == b'w' && updates => buffer.write(0),
+        Some(buffer) if kind != b'w' => {
+            buffer.with_slice(size, |bytes| contents.extend_from_slice(bytes));
+            if kind == b'a' {
+                contents.truncate(contents.iter().position(|&c| c == 0).unwrap_or(size));
+            }
+        }
+        _ => {}
+    }
+    stream.with_mut(|file| {
+        file.write(&contents);
+        if kind != b'a' {
+            file.rewind();
+        }
+        file.memory = Some(Memory::Buffer {
+            buffer,
+            size,
+            was_full: contents.len() == size,
+            is_written: false,
+        });
+    });
+    stream
+}
+
+pub fn c_open_memstream(buffer: Ptr<Ptr<i8>>, size: Ptr<usize>) -> Ptr<CFile> {
+    let stream = c_tmpfile();
+    if !stream.is_null() {
+        buffer.write(Ptr::null());
+        size.write(0);
+        stream.with_mut(|file| file.memory = Some(Memory::Growing(buffer, size)));
+    }
+    stream
 }
 
 crate::thread::runtime_static! {
@@ -751,5 +885,40 @@ pub mod unsafe_va {
             }
             result
         }
+    }
+}
+
+pub fn c_fputc(c: i32, file: Ptr<CFile>) -> i32 {
+    let byte = c as u8;
+    let written = crate::c_fwrite(Ptr::alloc(byte).to_any(), 1, 1, file);
+    if written == 1 {
+        i32::from(byte)
+    } else {
+        libc::EOF
+    }
+}
+
+// The streams have no locks, and the size of their buffers is fixed.
+pub fn c_use_file(file: Ptr<CFile>) {
+    file.with(|_| ());
+}
+
+pub fn c_getw(file: Ptr<CFile>) -> i32 {
+    let mut bytes = [0; 4];
+    for byte in &mut bytes {
+        match file.with_mut(CFile::getc) {
+            libc::EOF => return libc::EOF,
+            c => *byte = c as u8,
+        }
+    }
+    i32::from_ne_bytes(bytes)
+}
+
+pub fn c_putw(value: i32, file: Ptr<CFile>) -> i32 {
+    let is_written = |&byte: &u8| c_fputc(byte.into(), file.clone()) != libc::EOF;
+    if value.to_ne_bytes().iter().all(is_written) {
+        0
+    } else {
+        libc::EOF
     }
 }

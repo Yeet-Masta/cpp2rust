@@ -95,3 +95,7 @@ char *f29(const char *a0, const char *a1, struct tm *a2) {
 }
 
 int f30(clockid_t a0, struct timespec *a1) { return clock_getres(a0, a1); }
+
+char *f31(const struct tm *a0, char *a1) { return asctime_r(a0, a1); }
+
+char *f32(const time_t *a0, char *a1) { return ctime_r(a0, a1); }

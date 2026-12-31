@@ -1319,6 +1319,7 @@ pub fn test_54() {
     wrapper.delete();
 }
 pub fn once_55() -> bool {
+    let _ = alive_56.with(|_| ());
     return alive_56.with(|rc| *rc.borrow());
 }
 pub fn test_57() {
@@ -2520,6 +2521,7 @@ thread_local!(
     };
 );
 pub fn bind_local_103() {
+    let _ = local_104.with(|_| ());
     assert!((local_104.with(Ptr::clone).with(|__s| __s.id) == 4));
 }
 pub fn test_105() {

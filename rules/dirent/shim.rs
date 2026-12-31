@@ -6,6 +6,7 @@ use crate::{
     CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
     TriviallyDefaultConstructible,
 };
+use crate::{FdRegistry, FnPtr, Ptr, c_status};
 use std::cell::Cell;
 use std::mem::{offset_of, size_of};
 
@@ -94,3 +95,96 @@ impl ByteRepr for ::libc::dirent {}
 crate::constructor::impl_trivial_copy_move!(::libc::dirent,);
 
 crate::constructor::impl_default_by_zeroed!(::libc::dirent,);
+
+pub fn c_fdopendir(fd: i32) -> Ptr<CDir> {
+    let dir = FdRegistry::with_fd(fd, |fd| fd.try_clone_to_owned())
+        .and_then(|fd| nix::dir::Dir::from_fd(fd).map_err(Into::into));
+    let mut result = Ptr::null();
+    c_status(dir.map(|dir| result = Ptr::alloc(CDir::from_dir(dir))));
+    result
+}
+
+type Compare = FnPtr<fn(Ptr<Ptr<Dirent>>, Ptr<Ptr<Dirent>>) -> i32>;
+
+/// Without functions, scandir takes all the entries and doesn't sort them.
+pub fn c_scandir(
+    path: Ptr<i8>,
+    list: Ptr<Ptr<Ptr<Dirent>>>,
+    filter: FnPtr<fn(Ptr<Dirent>) -> i32>,
+    compare: Compare,
+) -> i32 {
+    let dir = path.with_c_bytes(|path| {
+        nix::dir::Dir::open(
+            path,
+            nix::fcntl::OFlag::O_RDONLY,
+            nix::sys::stat::Mode::empty(),
+        )
+    });
+    let dir = match dir {
+        Ok(dir) => CDir::from_dir(dir),
+        Err(error) => return c_status(Err(error)),
+    };
+    let mut entries = Vec::new();
+    for (ino, name, kind) in &dir.entries {
+        let entry = Ptr::alloc(Dirent::from_entry(*ino, name, *kind));
+        if filter.is_null() || filter.call(entry.clone()) != 0 {
+            entries.push(entry);
+        } else {
+            entry.delete();
+        }
+    }
+    if !compare.is_null() {
+        // The function takes pointers to elements of an array.
+        entries.sort_by(|a, b| {
+            let pair = Ptr::alloc_array(vec![a.clone(), b.clone()].into_boxed_slice());
+            let order = compare.call(pair.clone(), pair.offset(1)).cmp(&0);
+            pair.delete();
+            order
+        });
+    }
+    let count = entries.len() as i32;
+    list.write(Ptr::alloc_array(entries.into_boxed_slice()));
+    count
+}
+
+pub fn c_alphasort(a: Ptr<Ptr<Dirent>>, b: Ptr<Ptr<Dirent>>) -> i32 {
+    let name = |entry: Ptr<Ptr<Dirent>>| {
+        entry.read().with(|entry| {
+            let name = entry.d_name.iter().map(|&c| c as u8);
+            let name: Vec<u8> = name.take_while(|&c| c != 0).collect();
+            std::ffi::CString::new(name).expect("no zero is in a C string")
+        })
+    };
+    unsafe { libc::strcoll(name(a).as_ptr(), name(b).as_ptr()) }
+}
+
+/// The functions of the unsafe model.
+pub mod unsafe_dirent {
+    use libc::{c_char, dirent};
+
+    unsafe extern "C" {
+        pub fn scandir(
+            path: *const c_char,
+            list: *mut *mut *mut dirent,
+            filter: Option<extern "C" fn(*const dirent) -> i32>,
+            compare: Option<extern "C" fn(*mut *const dirent, *mut *const dirent) -> i32>,
+        ) -> i32;
+        pub fn alphasort(a: *mut *const dirent, b: *mut *const dirent) -> i32;
+    }
+}
+
+pub fn c_readdir_r(dir: Ptr<CDir>, entry: Ptr<Dirent>, result: Ptr<Ptr<Dirent>>) -> i32 {
+    let next = dir.with(|dir| {
+        let (ino, name, kind) = dir.entries.get(dir.pos.get())?;
+        dir.pos.set(dir.pos.get() + 1);
+        Some(Dirent::from_entry(*ino, name, *kind))
+    });
+    match next {
+        Some(next) => {
+            entry.write(next);
+            result.write(entry);
+        }
+        None => result.write(Ptr::null()),
+    }
+    0
+}

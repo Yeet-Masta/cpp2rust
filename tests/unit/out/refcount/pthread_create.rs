@@ -6,6 +6,37 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct __pthread_internal_list {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __prev: Ptr<__pthread_internal_list>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub __next: Ptr<__pthread_internal_list>,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(40)]
+pub struct __pthread_mutex_s {
+    #[offset(0)]
+    pub __lock: i32,
+    #[offset(4)]
+    pub __count: u32,
+    #[offset(8)]
+    pub __owner: i32,
+    #[offset(12)]
+    pub __nusers: u32,
+    #[offset(16)]
+    pub __kind: i32,
+    #[offset(20)]
+    pub __spins: i16,
+    #[offset(22)]
+    pub __elision: i16,
+    #[offset(24)]
+    #[byte_size(16)]
+    pub __list: __pthread_internal_list,
+}
 libcc2rs::shared_static!(
     pub static m_0: Value<PthreadMutex> = Rc::new(RefCell::new(Default::default()));
 );

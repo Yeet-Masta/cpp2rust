@@ -90,6 +90,8 @@ pub struct Holder {
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub unsafe fn local_static_12() -> i32 {
+    std::cell::LazyCell::force(&*&raw const once_13);
+    std::cell::LazyCell::force(&*&raw const local_ctor_14);
     return ((*std::cell::LazyCell::force_mut(&mut *&raw mut once_13))
         + ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_ctor_14)).v));
 }
@@ -114,6 +116,7 @@ impl Singleton {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn instance() -> LvalueRef<Singleton> {
+        std::cell::LazyCell::force(&*&raw const s_15);
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15)));
     }
 }

@@ -315,3 +315,7 @@ unsafe fn f61(
 ) -> i32 {
     libcc2rs::c_pthread_mutex_clocklock_unsafe(a0, a1, a2)
 }
+
+unsafe fn f63(a0: Option<unsafe fn()>, a1: Option<unsafe fn()>, a2: Option<unsafe fn()>) -> i32 {
+    libcc2rs::unsafe_atfork::pthread_atfork(a0, a1, a2)
+}

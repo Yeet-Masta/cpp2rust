@@ -60,3 +60,11 @@ fn f6(a0: i32, a1: AnyPtr, a2: Ptr<i8>, a3: u32) -> Ptr<i8> {
         }
     }
 }
+
+fn f7(a0: InAddr) -> Ptr<i8> {
+    Ptr::<i8>::alloc_c_str(
+        std::net::Ipv4Addr::from(u32::from_be(a0.s_addr))
+            .to_string()
+            .as_bytes(),
+    )
+}

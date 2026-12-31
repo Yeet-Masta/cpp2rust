@@ -22,3 +22,11 @@ ssize_t f3(int a0, void *a1, size_t a2, off_t a3) {
 ssize_t f4(int a0, const void *a1, size_t a2, off_t a3) {
   return pwrite(a0, a1, a2, a3);
 }
+
+ssize_t f5(int a0, const struct iovec *a1, int a2, off_t a3) {
+  return preadv(a0, a1, a2, a3);
+}
+
+ssize_t f6(int a0, const struct iovec *a1, int a2, off_t a3) {
+  return pwritev(a0, a1, a2, a3);
+}

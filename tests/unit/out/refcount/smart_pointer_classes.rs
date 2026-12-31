@@ -1432,7 +1432,7 @@ impl std_bad_typeid {
 #[byte_size(1)]
 pub struct std_default_delete_Tree_ {}
 impl std_default_delete_Tree_ {
-    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Tree>) {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Tree_>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!((40usize > 0_usize), "sizeof(T) > 0");;
@@ -1542,7 +1542,7 @@ impl std_default_delete_int_ {
 impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     pub fn constructor_4_1(
         this: Ptr<Self>,
-        mut p: Ptr<Tree>,
+        mut p: Ptr<Tree_>,
         _a1: LvalueRef<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>,
         _a2: TrueType,
     ) {
@@ -1559,24 +1559,24 @@ impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
 pub struct std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     #[offset(0)]
     #[byte_size(8)]
-    pub pointer_: Ptr<Tree>,
+    pub pointer_: Ptr<Tree_>,
 }
 impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Tree>) {
+    pub fn constructor_2(this: Ptr<Self>, mut p: Ptr<Tree_>) {
         field!(this, pointer_).write((p).clone());
     }
-    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Tree>) {
+    pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<Tree_>) {
         let this = this.as_pointer();
         let deleter: Value<std_default_delete_Tree_> =
             Rc::new(RefCell::new(<std_default_delete_Tree_>::default()));
         std_default_delete_Tree_::operator_call(LvalueRef::bind(deleter.as_pointer()), (p).clone());
     }
-    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Tree>) {
+    pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Tree_>) {
         let this = this.as_pointer();
-        let mut old: Ptr<Tree> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<Tree_> = this.with(|__s| __s.pointer_.clone());
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -1589,7 +1589,7 @@ impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     }
     pub fn __assign_8_struct_Tree_ptr_struct_std_default_delete_struct_Tree__1(
         this: LvalueRef<Self>,
-        mut p: Ptr<Tree>,
+        mut p: Ptr<Tree_>,
         _a1: LvalueRef<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>,
     ) {
         let this = this.as_pointer();
@@ -1606,7 +1606,7 @@ impl Default for std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_
     fn default() -> Self {
         {
             std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
-                pointer_: Ptr::<Tree>::null(),
+                pointer_: Ptr::<Tree_>::null(),
             }
         }
     }
@@ -1902,7 +1902,7 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
     }
 }
 impl std_unique_ptr_Tree__std_default_delete_Tree__ {
-    pub fn constructor_3_3(this: Ptr<Self>, mut p: Ptr<Tree>) {
+    pub fn constructor_3_3(this: Ptr<Self>, mut p: Ptr<Tree_>) {
         std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_::constructor_2(
             field_ptr!(this, data_),
             (p).clone(),
@@ -1936,7 +1936,7 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
             TrueType,
         );
     }
-    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Tree> {
+    pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Tree_> {
         let this = this.const_cast();
         return this.with(|__s| __s.data_.pointer_.clone());
     }
@@ -1944,13 +1944,13 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
         let this = this.const_cast();
         return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
     }
-    pub fn release(this: LvalueRef<Self>) -> Ptr<Tree> {
+    pub fn release(this: LvalueRef<Self>) -> Ptr<Tree_> {
         let this = this.as_pointer();
-        let mut p: Ptr<Tree> = this.with(|__s| __s.data_.pointer_.clone());
-        field!(field!(this, data_), pointer_).write(Ptr::<Tree>::null());
+        let mut p: Ptr<Tree_> = this.with(|__s| __s.data_.pointer_.clone());
+        field!(field!(this, data_), pointer_).write(Ptr::<Tree_>::null());
         return p;
     }
-    pub fn reset(this: LvalueRef<Self>, mut p: Ptr<Tree>) {
+    pub fn reset(this: LvalueRef<Self>, mut p: Ptr<Tree_>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         ({
@@ -1973,7 +1973,7 @@ impl Destructible for std_unique_ptr_Tree__std_default_delete_Tree__ {
                 )
             });
         }
-        field!(field!(this, data_), pointer_).write(Ptr::<Tree>::null());
+        field!(field!(this, data_), pointer_).write(Ptr::<Tree_>::null());
     }
 }
 impl MoveAssignable for std_unique_ptr_Tree__std_default_delete_Tree__ {
@@ -2433,8 +2433,8 @@ pub fn make_unique_29(__return: Ptr<std_unique_ptr_Square__std_default_delete_Sq
 }
 pub fn make_unique_30(__return: Ptr<std_unique_ptr_Tree__std_default_delete_Tree__>) {
     std_unique_ptr_Tree__std_default_delete_Tree__::constructor_3_3(__return.clone(), {
-        let __p = Ptr::alloc(<Tree as ZeroInitialization>::zero_init());
-        Tree::constructor_1(__p.clone());
+        let __p = Ptr::alloc(<Tree_ as ZeroInitialization>::zero_init());
+        Tree_::constructor_1(__p.clone());
         __p
     });
     return;
@@ -2466,7 +2466,7 @@ pub fn make_unique_32(
 pub struct std_shared_ptr_Tree_ {
     #[offset(0)]
     #[byte_size(8)]
-    pointer_: Ptr<Tree>,
+    pointer_: Ptr<Tree_>,
     #[offset(8)]
     #[byte_size(8)]
     block_: Ptr<std___control_block>,
@@ -3093,7 +3093,7 @@ impl Destructible for std_shared_ptr_Thrower_ {
 pub struct std_weak_ptr_Tree_ {
     #[offset(0)]
     #[byte_size(8)]
-    pointer_: Ptr<Tree>,
+    pointer_: Ptr<Tree_>,
     #[offset(8)]
     #[byte_size(8)]
     block_: Ptr<std___control_block>,
@@ -3113,7 +3113,7 @@ impl Default for std_weak_ptr_Tree_ {
     fn default() -> Self {
         {
             std_weak_ptr_Tree_ {
-                pointer_: Ptr::<Tree>::null(),
+                pointer_: Ptr::<Tree_>::null(),
                 block_: Ptr::<std___control_block>::null(),
             }
         }
@@ -5807,7 +5807,7 @@ impl Destructible for Square {
 }
 #[derive(TypeTraits, CppRecord)]
 #[byte_size(40)]
-pub struct Tree {
+pub struct Tree_ {
     #[offset(0)]
     pub v: i32,
     #[offset(8)]
@@ -5820,7 +5820,7 @@ pub struct Tree {
     #[byte_size(16)]
     pub up: std_weak_ptr_Tree_,
 }
-impl Tree {
+impl Tree_ {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(0_i32);
         std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(field_ptr!(this, l));
@@ -5846,7 +5846,7 @@ impl Tree {
         });
     }
 }
-impl Destructible for Tree {
+impl Destructible for Tree_ {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
@@ -6021,7 +6021,7 @@ fn main_0() -> i32 {
                     l
                 )),
                 {
-                    let __p = Ptr::alloc(<Tree as ZeroInitialization>::zero_init());
+                    let __p = Ptr::alloc(<Tree_ as ZeroInitialization>::zero_init());
                     {
                         (field_ptr!(__p.clone(), v)).write(2);
                         std_unique_ptr_Tree__std_default_delete_Tree__::constructor_2_2(

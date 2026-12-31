@@ -3,6 +3,7 @@
 
 #undef _GNU_SOURCE
 #define _GNU_SOURCE
+#include <stdio.h>
 #include <unistd.h>
 
 int f1(int fd) { return close(fd); }
@@ -72,3 +73,23 @@ unsigned f30(unsigned seconds) { return alarm(seconds); }
 int f31(void) { return pause(); }
 
 int f32(int a0, int a1) { return dup2(a0, a1); }
+
+int f33(int a0, gid_t *a1) { return getgroups(a0, a1); }
+
+char *f34(void) { return getlogin(); }
+
+char *f35(char *a0) { return ctermid(a0); }
+
+char *f36(int a0) { return ttyname(a0); }
+
+size_t f37(int a0, char *a1, size_t a2) { return confstr(a0, a1, a2); }
+
+int f38(void *a0, size_t a1) { return getentropy(a0, a1); }
+
+#ifdef __linux__
+#include <sys/random.h>
+
+char *f39(void) { return get_current_dir_name(); }
+
+ssize_t f40(void *a0, size_t a1, unsigned a2) { return getrandom(a0, a1, a2); }
+#endif

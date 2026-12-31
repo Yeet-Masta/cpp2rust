@@ -351,10 +351,28 @@ private:
         }
         AddIterator(type, record);
       }
+      AddForeignFields(type->getAsRecordDecl()->getDefinition());
       return;
     }
     type.dump();
     assert(0 && "type is not scanned");
+  }
+
+  // A struct of C that has no rule is translated with its fields.
+  void AddForeignFields(const clang::RecordDecl *record) {
+    if (!record ||
+        !ctx_.getSourceManager().isInSystemHeader(record->getLocation())) {
+      return;
+    }
+    const clang::DeclContext *context = record;
+    while (context->isRecord()) {
+      context = context->getParent()->getRedeclContext();
+    }
+    if (context->isTranslationUnit()) {
+      for (const auto *field : record->fields()) {
+        AddType(field->getType());
+      }
+    }
   }
 
   void AddSpecialMembers(clang::CXXRecordDecl *record) {
@@ -1583,11 +1601,29 @@ private:
     return sema_.BuildCallExpr(nullptr, callee, loc, args, loc);
   }
 
+  // The type of the function with the first member of each transparent union,
+  // such as the pointers to addresses of sockets, in place of the union.
+  clang::QualType GetPlainType(const clang::FunctionDecl *function) const {
+    auto *proto = function->getType()->castAs<clang::FunctionProtoType>();
+    llvm::SmallVector<clang::QualType> params(proto->param_types());
+    bool has_union = false;
+    for (auto &param : params) {
+      auto *record = param->getAsRecordDecl();
+      if (record && record->hasAttr<clang::TransparentUnionAttr>()) {
+        param = (*record->field_begin())->getType().getUnqualifiedType();
+        has_union = true;
+      }
+    }
+    return has_union ? ctx_.getFunctionType(proto->getReturnType(), params,
+                                            proto->getExtProtoInfo())
+                     : function->getType();
+  }
+
   clang::FunctionDecl *MakeWrapper(clang::FunctionDecl *function,
                                    clang::SourceLocation loc) {
     auto *unit = ctx_.getTranslationUnitDecl();
     auto *method = llvm::dyn_cast<clang::CXXMethodDecl>(function);
-    auto type = method ? GetWrapperType(method) : function->getType();
+    auto type = method ? GetWrapperType(method) : GetPlainType(function);
     auto &name = ctx_.Idents.get(GetWrapperName(function));
     auto *wrapper = clang::FunctionDecl::Create(
         ctx_, unit, loc, loc, &name, type, ctx_.getTrivialTypeSourceInfo(type),

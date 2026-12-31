@@ -183,6 +183,10 @@ void addRule(clang::ASTContext &ctx, const std::string &dir,
       target = model_;
     }
   }
+  if (!rule && model_ == Model::kUnsafe) {
+    // This model uses the type or the function of C itself.
+    return;
+  }
   assert(rule && "rule has no target");
   if (!name.starts_with('f')) {
     auto keys = RuleKeys::GetTypeKeys(*sema_, decl);

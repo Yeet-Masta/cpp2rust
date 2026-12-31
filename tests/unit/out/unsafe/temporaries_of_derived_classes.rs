@@ -805,6 +805,38 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
         }
     };
+    st_6_guard.init_unsafe(|| unsafe {
+        let __static: *const B = {
+            let __tmp_34 = libcc2rs::StaticTemporary::<D>::new();
+            &(*({
+                __tmp_34.init({
+                    temporary!(__tmp_35: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    {
+                        let mut __v: D = ZeroInitialization::zero_init();
+                        D::constructor_1(
+                            &raw mut __v,
+                            ParameterObject::bind(temporary!(
+                                __tmp_35 = std::slice::from_raw_parts(
+                                    (c"st".as_ptr()),
+                                    (0..).take_while(|&i| *(c"st".as_ptr()).add(i) != 0).count()
+                                        + 1
+                                )
+                                .to_vec()
+                            )),
+                        );
+                        __v
+                    }
+                });
+                libcc2rs::register_exit_handler(Box::new(move || unsafe {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(&mut *__tmp_34.get_mut()))
+                }));
+                &mut *__tmp_34.get_mut()
+            }))
+            .__base
+        };
+        libcc2rs::put_static_value(__static);
+        std::cell::LazyCell::force(&*&raw const st_6);
+    });
     {
         temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
@@ -877,34 +909,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut __tmp_34: std::cell::LazyCell<D> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: D = {
-            temporary!(__tmp_35: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            {
-                let mut __v: D = ZeroInitialization::zero_init();
-                D::constructor_1(
-                    &raw mut __v,
-                    ParameterObject::bind(temporary!(
-                        __tmp_35 = std::slice::from_raw_parts(
-                            (c"st".as_ptr()),
-                            (0..).take_while(|&i| *(c"st".as_ptr()).add(i) != 0).count() + 1
-                        )
-                        .to_vec()
-                    )),
-                );
-                __v
-            }
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_34),
-            ))
-        });
-        __static
-    }
-});
-static mut st_6: std::cell::LazyCell<*const B> = std::cell::LazyCell::new(|| unsafe {
-    &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_34))).__base
-});
+static mut st_6: std::cell::LazyCell<*const B> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
+static st_6_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub unsafe fn __cpp2rust_init_globals() {}

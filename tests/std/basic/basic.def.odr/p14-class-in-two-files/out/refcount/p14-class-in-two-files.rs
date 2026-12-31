@@ -121,6 +121,7 @@ thread_local!(
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
     pub fn instance() -> LvalueRef<LifetimeTracked> {
+        let _ = local_6.with(|_| ());
         return LvalueRef::bind(local_6.with(|v| v.as_pointer()));
     }
 }

@@ -238,8 +238,19 @@ public:
   bool InitRefersToItself(const clang::VarDecl *decl);
   // Such a variable is zero until its initializer stores its value.
   void ConvertSelfReferentialGlobal(clang::VarDecl *decl);
+  std::string ConvertSelfReferentialInit(clang::VarDecl *decl);
   virtual std::string GetGlobalObject(const clang::VarDecl *decl);
   virtual std::string ConvertStaticStorage(const clang::VarDecl *decl);
+
+  // The statement that initializes a static local variable when its declaration
+  // is passed, unless it can as well be initialized when it is used.
+  virtual void ConvertStaticLocalInit(clang::VarDecl *decl);
+  bool HasStaticGuard(const clang::VarDecl *decl);
+  void ConvertStaticGuard(const clang::VarDecl *decl);
+
+  // The value of a static variable, and its type.
+  void ConvertStaticValue(clang::VarDecl *decl);
+  std::string GetStaticType(const clang::VarDecl *decl);
 
   // The type that constructs a static object when it is used first. decl is
   // null for a temporary.
@@ -944,7 +955,29 @@ public:
   // Whether a Rust reference to the object that expr designates can be made.
   virtual bool CanBorrowPlace(const clang::Expr *expr) const { return true; }
   // Whether pointers to var may be made.
-  virtual bool IsForeignType(clang::QualType type, bool is_result) const;
+  virtual bool IsForeignType(clang::QualType type) const;
+
+  virtual bool IsForeignFunction(const clang::FunctionDecl *function) const;
+
+  virtual bool IsForeignResult(clang::QualType type) const;
+
+  virtual bool IsForeignParam(const clang::FunctionDecl *function,
+                              unsigned index) const;
+
+  // Whether decl is an enum of a system header that has no rule.
+  bool IsForeignEnum(const clang::EnumDecl *decl) const;
+
+  // What the function gets a copy of for a pointer parameter, in brackets, if
+  // it isn't the rest of the array.
+  virtual std::string GetForeignExtent(const clang::FunctionDecl *,
+                                       unsigned) const {
+    return "";
+  }
+
+  std::string GetForeignEnumerator(const clang::EnumConstantDecl *decl,
+                                   clang::QualType type);
+
+  virtual void ConvertForeignRecord(clang::RecordDecl *record);
   virtual bool MayBePointedTo(const clang::VarDecl *var);
   // Whether reading var to find an object keeps var borrowed while the object
   // is written.
@@ -2011,6 +2044,13 @@ protected:
 
   Temporary CreateTemporary(clang::Expr *init, clang::QualType bound_type);
 
+  void CreateTemporaryOfGuardedStatic(Temporary &temporary, clang::Expr *init,
+                                      clang::QualType bound_type);
+
+  virtual std::string GuardedStaticTemporaryPointer(std::string_view name,
+                                                    clang::QualType type,
+                                                    bool in_place);
+
   virtual std::string TemporaryType(clang::QualType type);
 
   virtual std::string TemporaryValue(clang::Expr *init,
@@ -2038,8 +2078,11 @@ private:
   // translation rule, so that the generated code can't use it.
   // Whether the function of C, which has no translation rule, can be called
   // with the values that the model has for its arguments.
-  bool IsForeignFunction(const clang::FunctionDecl *function) const;
+  // The name of the function that calls it, whose definition is added to
+  // foreign_functions_.
   std::string GetForeignFunction(const clang::FunctionDecl *function);
+
+  static std::string foreign_functions_;
   void WarnIfUnmapped(const clang::NamedDecl *decl);
 
   // Reports an error at the source code being converted, and exits.
@@ -2066,6 +2109,13 @@ private:
       global_references_;
   // Whether the variable that is converted gets its value after it is defined.
   bool stores_global_later_ = false;
+
+  // Whether the initializer of the static variable takes the value from the
+  // declaration, which computes it.
+  bool takes_static_value_ = false;
+
+  // The static local variables whose initializers refer to them.
+  std::unordered_set<const clang::VarDecl *> self_referential_statics_;
   clang::Sema *sema_ = nullptr;
 };
 } // namespace cpp2rust

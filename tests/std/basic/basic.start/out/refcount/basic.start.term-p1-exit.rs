@@ -44,6 +44,7 @@ thread_local!(
     };
 );
 pub fn exit_from_nested_call_1() {
+    let _ = local_static_2.with(|_| ());
     printf!(b"local static %d\n", {
         (*local_static_2.with(Value::clone).borrow()).tag
     });

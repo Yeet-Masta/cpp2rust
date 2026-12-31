@@ -989,13 +989,13 @@ impl Observer {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     pub key: i32,
     #[offset(4)]
     pub mutated: bool,
 }
-impl Entry {
+impl Entry_ {
     pub fn constructor_1(this: Ptr<Self>, e: LvalueRef<(Value<i32>, Value<i32>)>) {
         let e = e.as_pointer();
         field!(this, key).write((*(*e.upgrade().deref()).0.borrow()));
@@ -1239,7 +1239,7 @@ fn main_0() -> i32 {
         ((({ (*v10.borrow()).element((0_usize)) }).with(|__s| __s.mutated))
             && ({ (*counters.borrow())[(0) as usize].hits } == 3))
     );
-    object!(mut v11, (CxxVector<Entry>), |v11| {
+    object!(mut v11, (CxxVector<Entry_>), |v11| {
         CxxVector::construct_range((v11), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ())
     });
     {
@@ -1248,7 +1248,7 @@ fn main_0() -> i32 {
     };
     let cm: Ptr<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___> =
         m.as_pointer();
-    object!(mut v12, (CxxVector<Entry>), |v12| {
+    object!(mut v12, (CxxVector<Entry_>), |v12| {
         CxxVector::construct_range((v12), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(field_ptr!(cm , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ((Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(field_ptr!(cm , __base) ) , ) } ) ))).as_pointer()).bind_parameter_object(), ())
     });
     {
@@ -1339,18 +1339,18 @@ impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
         Observer::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
-impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
+impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry_ {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Entry::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+        Entry_::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
-impl Constructor<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry {
+impl Constructor<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry_ {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
-        Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        Entry_::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>
@@ -1382,7 +1382,7 @@ impl Constructor<(RvalueRef<Self>,)> for Observer {
         __return.write(args.read());
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Entry {
+impl Constructor<(RvalueRef<Self>,)> for Entry_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

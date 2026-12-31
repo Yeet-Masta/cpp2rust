@@ -75,6 +75,7 @@ pub unsafe fn f_4(mut cond: bool, mut p: Option<unsafe fn()>) {
         f_4(
             false,
             Some(|| unsafe {
+                std::cell::LazyCell::force(&*&raw const local_5);
                 LifetimeTracked::use_(LvalueRef::bind(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_5)),
                 ));

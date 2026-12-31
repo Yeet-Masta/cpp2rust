@@ -808,6 +808,7 @@ pub struct Reg {
 }
 impl Reg {
     pub unsafe fn all() -> LvalueRef<CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>> {
+        std::cell::LazyCell::force(&*&raw const v_4);
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut v_4)));
     }
     pub unsafe fn constructor_1(

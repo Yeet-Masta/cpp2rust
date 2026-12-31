@@ -203,7 +203,7 @@ fn f39(a0: Ptr<PthreadAttr>, a1: i32) -> i32 {
 }
 
 fn f40(a0: Ptr<PthreadAttr>, a1: usize) -> i32 {
-    0
+    libcc2rs::c_pthread_attr_setstacksize(a0, a1)
 }
 
 fn f41() -> i32 {
@@ -282,7 +282,7 @@ fn f58(a0: Ptr<PthreadRwLock>, a1: Ptr<Timespec>) -> i32 {
 
 #[cfg(target_os = "linux")]
 fn f59(a0: u64, a1: Ptr<i8>) -> i32 {
-    0
+    libcc2rs::c_pthread_setname_np(a0, a1)
 }
 
 #[cfg(target_os = "linux")]
@@ -293,4 +293,28 @@ fn f60(a0: Ptr<PthreadCond>, a1: Ptr<PthreadMutex>, a2: i32, a3: Ptr<Timespec>) 
 #[cfg(target_os = "linux")]
 fn f61(a0: Ptr<PthreadMutex>, a1: i32, a2: Ptr<Timespec>) -> i32 {
     libcc2rs::c_pthread_mutex_clocklock(a0, a1, a2)
+}
+
+fn f62(a0: Ptr<PthreadAttr>, a1: Ptr<usize>) -> i32 {
+    libcc2rs::c_pthread_attr_getstacksize(a0, a1)
+}
+
+fn f64(a0: u64, a1: Ptr<i8>, a2: usize) -> i32 {
+    libcc2rs::c_pthread_getname_np(a0, a1, a2)
+}
+
+fn f65(a0: i32, a1: Ptr<i32>) -> i32 {
+    libcc2rs::c_pthread_setcancel(a0, a1, false)
+}
+
+fn f66(a0: i32, a1: Ptr<i32>) -> i32 {
+    libcc2rs::c_pthread_setcancel(a0, a1, true)
+}
+
+fn f67() {
+    ()
+}
+
+fn f63(a0: FnPtr<fn()>, a1: FnPtr<fn()>, a2: FnPtr<fn()>) -> i32 {
+    libcc2rs::c_pthread_atfork(a0, a1, a2)
 }

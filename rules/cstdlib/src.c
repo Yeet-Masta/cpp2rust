@@ -117,3 +117,17 @@ void *f45(void *a0, size_t a1, size_t a2) { return reallocarray(a0, a1, a2); }
 char *f46(const char *a0) { return secure_getenv(a0); }
 
 char *f47(char *a0) { return mkdtemp(a0); }
+
+char *f48(double a0, int a1, int *a2, int *a3) { return ecvt(a0, a1, a2, a3); }
+
+char *f49(double a0, int a1, int *a2, int *a3) { return fcvt(a0, a1, a2, a3); }
+
+char *f50(double a0, int a1, char *a2) { return gcvt(a0, a1, a2); }
+
+int f51(char *a0) { return putenv(a0); }
+
+int f52(char **a0, char *const *a1, char **a2) { return getsubopt(a0, a1, a2); }
+
+void f53(int a0) { return quick_exit(a0); }
+
+int f54(void (*a0)(void)) { return at_quick_exit(a0); }

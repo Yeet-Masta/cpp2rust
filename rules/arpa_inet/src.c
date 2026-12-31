@@ -11,3 +11,5 @@ int f5(int af, const char *src, void *dst) { return inet_pton(af, src, dst); }
 const char *f6(int af, const void *src, char *dst, socklen_t size) {
   return inet_ntop(af, src, dst, size);
 }
+
+char *f7(struct in_addr a0) { return inet_ntoa(a0); }

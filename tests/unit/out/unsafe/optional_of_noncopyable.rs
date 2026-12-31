@@ -11,6 +11,30 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_exception {
@@ -991,9 +1015,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_0() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_3);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_3)).__base);
 }
 pub unsafe fn system_category_1() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_4);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_4)).__base);
 }
 #[repr(C)]

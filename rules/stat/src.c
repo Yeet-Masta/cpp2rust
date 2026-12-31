@@ -49,3 +49,7 @@ int f14(int fd, struct statvfs *buf) { return fstatvfs(fd, buf); }
 time_t f15(struct stat a0) { return a0.st_atime; }
 time_t f16(struct stat a0) { return a0.st_mtime; }
 time_t f17(struct stat a0) { return a0.st_ctime; }
+
+int f18(int a0, const char *a1, struct stat *a2, int a3) {
+  return fstatat(a0, a1, a2, a3);
+}

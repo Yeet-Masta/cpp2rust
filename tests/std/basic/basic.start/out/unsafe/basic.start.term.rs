@@ -68,6 +68,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn never_called_1() {
+    std::cell::LazyCell::force(&*&raw const never_constructed_2);
     Tracker::touch(LvalueRef::bind(
         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut never_constructed_2)),
     ));
@@ -94,6 +95,7 @@ static mut never_constructed_2: std::cell::LazyCell<Tracker> =
         }
     });
 pub unsafe fn local_static_during_global_init_4() -> LvalueRef<Const<Tracker>> {
+    std::cell::LazyCell::force(&*&raw const during_init_5);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut during_init_5)));
 }
 pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
@@ -195,6 +197,7 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
         }
     });
 pub unsafe fn run_local_static_12() {
+    std::cell::LazyCell::force(&*&raw const during_main_13);
     Tracker::touch(LvalueRef::bind(
         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut during_main_13)),
     ));

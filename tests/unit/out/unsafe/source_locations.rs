@@ -63,13 +63,13 @@ impl std_source_location {
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-pub struct Entry {
+pub struct Entry_ {
     pub text: Vec<libc::c_char>,
     pub where_: std_source_location,
 }
-impl Entry {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Entry>) {
-        let _a0 = (_a0.as_ptr() as *mut Entry);
+impl Entry_ {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Entry_>) {
+        let _a0 = (_a0.as_ptr() as *mut Entry_);
         (&raw mut (*this).text).write(std::mem::replace((&mut (*_a0).text), vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -90,11 +90,11 @@ impl Entry {
         std_source_location::constructor_1(&raw mut (*this).where_);
     }
 }
-pub static mut entries_0: std::cell::LazyCell<CxxVector<Entry>> =
+pub static mut entries_0: std::cell::LazyCell<CxxVector<Entry_>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static: CxxVector<Entry> = {
-                let mut __v: CxxVector<Entry> = ZeroInitialization::zero_init();
+            let __static: CxxVector<Entry_> = {
+                let mut __v: CxxVector<Entry_> = ZeroInitialization::zero_init();
                 Constructor::construct((&raw mut __v), ());
                 __v
             };
@@ -109,11 +109,11 @@ pub static mut entries_0: std::cell::LazyCell<CxxVector<Entry>> =
 pub unsafe fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
     let v = (v.as_ptr() as *const i32);
     {
-        temporary!(__tmp_0: Entry = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Entry_ = ZeroInitialization::zero_init());
         CxxVector::push_back(
             (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_0))).bind_lvalue(),
             (temporary!(
-                __tmp_0 = Entry {
+                __tmp_0 = Entry_ {
                     text: (*v)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -130,11 +130,11 @@ pub unsafe fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
 pub unsafe fn note_2(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
     let v = (v.as_ptr() as *const f64);
     {
-        temporary!(__tmp_1: Entry = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Entry_ = ZeroInitialization::zero_init());
         CxxVector::push_back(
             (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_0))).bind_lvalue(),
             (temporary!(
-                __tmp_1 = Entry {
+                __tmp_1 = Entry_ {
                     text: libcc2rs::format_c(b"%f", &[VaArg::Double((*v) as f64)])
                         .into_iter()
                         .map(|__b| __b as libc::c_char)
@@ -376,17 +376,17 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        let mut __begin1: RandomAccessIterator<Entry> =
+        let mut __begin1: RandomAccessIterator<Entry_> =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_0)).begin();
-        let mut __end1: RandomAccessIterator<Entry> =
+        let mut __end1: RandomAccessIterator<Entry_> =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_0)).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let e: *mut Entry =
+            let e: *mut Entry_ =
                 &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
-                    as *mut Entry));
+                    as *mut Entry_));
             libc::printf(
                 c"%s %u\n".as_ptr() as *const libc::c_char,
                 (((*e).text).as_ptr()),
@@ -489,11 +489,11 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-impl Constructor<(RvalueRef<Self>,)> for Entry {
+impl Constructor<(RvalueRef<Self>,)> for Entry_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Entry::constructor_3(__return, RvalueRef::bind(args));
+        Entry_::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

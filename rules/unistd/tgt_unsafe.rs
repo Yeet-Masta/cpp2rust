@@ -131,3 +131,25 @@ fn f31() -> i32 {
 unsafe fn f32(a0: i32, a1: i32) -> i32 {
     libc::dup2(a0, a1)
 }
+
+unsafe extern "C" {
+    fn f33(a0: i32, a1: *mut u32) -> i32;
+    fn f34() -> *mut libc::c_char;
+    fn f36(a0: i32) -> *mut libc::c_char;
+    fn f37(a0: i32, a1: *mut libc::c_char, a2: usize) -> usize;
+    fn f38(a0: *mut ::libc::c_void, a1: usize) -> i32;
+}
+
+unsafe fn f35(a0: *mut libc::c_char) -> *mut libc::c_char {
+    libcc2rs::unsafe_unistd::ctermid(a0)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f39() -> *mut libc::c_char {
+    libcc2rs::unsafe_unistd::get_current_dir_name()
+}
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    fn f40(a0: *mut ::libc::c_void, a1: usize, a2: u32) -> isize;
+}

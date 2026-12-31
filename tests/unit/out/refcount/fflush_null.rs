@@ -12,6 +12,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut file_ptr: Ptr<CFile> = Ptr::null();
-    return 0;
+    return libcc2rs::c_fflush(((file_ptr).clone()));
 }
 pub fn __cpp2rust_init_globals() {}

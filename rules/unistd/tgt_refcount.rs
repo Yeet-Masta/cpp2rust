@@ -192,3 +192,37 @@ fn f31() -> i32 {
 fn f32(a0: i32, a1: i32) -> i32 {
     libcc2rs::c_dup2(a0, a1)
 }
+
+fn f33(a0: i32, a1: Ptr<u32>) -> i32 {
+    libcc2rs::c_getgroups(a0, a1)
+}
+
+fn f34() -> Ptr<i8> {
+    libcc2rs::c_getlogin()
+}
+
+fn f35(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_ctermid(a0)
+}
+
+fn f36(a0: i32) -> Ptr<i8> {
+    libcc2rs::c_ttyname(a0)
+}
+
+fn f37(a0: i32, a1: Ptr<i8>, a2: usize) -> usize {
+    libcc2rs::c_confstr(a0, a1, a2)
+}
+
+fn f38(a0: AnyPtr, a1: usize) -> i32 {
+    libcc2rs::c_getentropy(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+fn f39() -> Ptr<i8> {
+    libcc2rs::c_getcwd(Ptr::null(), 0)
+}
+
+#[cfg(target_os = "linux")]
+fn f40(a0: AnyPtr, a1: usize, a2: u32) -> isize {
+    libcc2rs::c_getrandom(a0, a1, a2)
+}

@@ -56,6 +56,7 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     }));
     temporary!(__tmp_5: Pair = ZeroInitialization::zero_init());
     let rvalue: *const i32 = &(*(temporary!(__tmp_5 = make_pair_1()))).y;
+    std::cell::LazyCell::force(&*&raw const once_5);
     assert!(((*field) == (2)));
     assert!(((*nested) == (1)));
     assert!(((*element) == (4)));

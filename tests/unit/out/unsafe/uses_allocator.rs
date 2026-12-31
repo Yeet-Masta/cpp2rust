@@ -11,6 +11,30 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_exception {
@@ -3780,10 +3804,12 @@ impl std_pmr___cpp2rust_new_delete_resource {
     }
 }
 pub unsafe fn new_delete_resource_96() -> *mut std_pmr_memory_resource {
+    std::cell::LazyCell::force(&*&raw const resource_97);
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut resource_97));
 }
 pub unsafe fn __cpp2rust_default_resource_98() -> LvalueRef<std_atomic_std_pmr_memory_resource_ptr_>
 {
+    std::cell::LazyCell::force(&*&raw const resource_99);
     return LvalueRef::bind(
         &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut resource_99)),
     );

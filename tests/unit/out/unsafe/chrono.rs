@@ -910,6 +910,30 @@ pub unsafe fn operator_literal_ms_23(mut n: u64) -> std_chrono_duration_long__st
         }
     };
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
 pub unsafe fn sleep_for_24(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>) {
     let time = (time.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000__);
     if {

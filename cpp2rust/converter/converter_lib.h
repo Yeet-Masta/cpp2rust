@@ -691,6 +691,10 @@ void ForEachGlobal(const clang::Stmt *stmt,
 
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var);
 
+// Whether expr uses an object of the function it is in: a parameter, a local
+// variable that expr doesn't declare, or the object of the method.
+bool UsesFunctionState(const clang::Expr *expr);
+
 bool IsAllocaCall(const clang::Stmt *stmt);
 
 // Whether stmt allocates memory that is freed when its function returns.

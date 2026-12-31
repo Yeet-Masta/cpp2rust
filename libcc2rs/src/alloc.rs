@@ -8,6 +8,16 @@ pub fn c_malloc(a0: usize) -> AnyPtr {
     Ptr::alloc_array(vec![0u8; a0].into_boxed_slice()).to_any()
 }
 
+pub fn c_aligned_alloc(align: usize, size: usize) -> AnyPtr {
+    if !align.is_power_of_two() {
+        crate::cpp2rust_errno().write(libc::EINVAL);
+        return AnyPtr::default();
+    }
+    let memory = c_malloc(size);
+    crate::escape::align_address(&memory, align);
+    memory
+}
+
 pub fn c_free(a0: AnyPtr) {
     if !a0.is_null() {
         a0.reinterpret_cast::<u8>().delete();

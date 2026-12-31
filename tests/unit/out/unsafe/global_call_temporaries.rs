@@ -185,6 +185,7 @@ pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
         }
     });
 pub unsafe fn get_13() -> usize {
+    std::cell::LazyCell::force(&*&raw const value_14);
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut value_14));
 }
 static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
@@ -234,6 +235,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut accumulated_5)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut call_assigned_6)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_selected_9)) == (9)));
+    std::cell::LazyCell::force(&*&raw const aggregate_static_16);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_static_16)) == (17)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut mapped_selected_12)) == (3_usize)));
     assert!(((get_13()) == (7_usize)));

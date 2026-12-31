@@ -86,6 +86,7 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
+    let _ = once_5.with(|_| ());
     assert!(((field.read()) == 2));
     assert!(((nested.read()) == 1));
     assert!(((element.read()) == 4));

@@ -156,8 +156,11 @@ pub fn c_rand_r(seed: Ptr<u32>) -> i32 {
     result
 }
 
-pub fn c_posix_memalign(result: Ptr<AnyPtr>, size: usize) -> i32 {
-    result.write(crate::c_malloc(size));
+pub fn c_posix_memalign(result: Ptr<AnyPtr>, align: usize, size: usize) -> i32 {
+    if !align.is_power_of_two() || !align.is_multiple_of(size_of::<usize>()) {
+        return libc::EINVAL;
+    }
+    result.write(crate::c_aligned_alloc(align, size));
     0
 }
 
@@ -318,4 +321,115 @@ mod tests {
         assert_eq!(parse(b"1e-999\0"), (0.0, 6));
         assert_eq!(cpp2rust_errno().read(), libc::ERANGE);
     }
+}
+
+/// The functions of the unsafe model that the libc crate doesn't have.
+pub mod unsafe_stdlib {
+    use libc::c_char;
+
+    pub type Digits = unsafe extern "C" fn(f64, i32, *mut i32, *mut i32) -> *mut c_char;
+
+    unsafe extern "C" {
+        pub fn ecvt(value: f64, digits: i32, point: *mut i32, sign: *mut i32) -> *mut c_char;
+        pub fn fcvt(value: f64, digits: i32, point: *mut i32, sign: *mut i32) -> *mut c_char;
+        pub fn gcvt(value: f64, digits: i32, buffer: *mut c_char) -> *mut c_char;
+        pub fn getsubopt(
+            option: *mut *mut c_char,
+            tokens: *const *mut c_char,
+            value: *mut *mut c_char,
+        ) -> i32;
+    }
+}
+
+pub fn c_ecvt(value: f64, digits: i32, point: Ptr<i32>, sign: Ptr<i32>) -> Ptr<i8> {
+    convert_digits(value, digits, point, sign, unsafe_stdlib::ecvt)
+}
+
+pub fn c_fcvt(value: f64, digits: i32, point: Ptr<i32>, sign: Ptr<i32>) -> Ptr<i8> {
+    convert_digits(value, digits, point, sign, unsafe_stdlib::fcvt)
+}
+
+fn convert_digits(
+    value: f64,
+    digits: i32,
+    point: Ptr<i32>,
+    sign: Ptr<i32>,
+    convert: unsafe_stdlib::Digits,
+) -> Ptr<i8> {
+    let (mut c_point, mut c_sign) = (0, 0);
+    let string = unsafe {
+        let string = convert(value, digits, &mut c_point, &mut c_sign);
+        std::ffi::CStr::from_ptr(string).to_bytes()
+    };
+    point.write(c_point);
+    sign.write(c_sign);
+    Ptr::alloc_c_str(string)
+}
+
+pub fn c_gcvt(value: f64, digits: i32, buffer: Ptr<i8>) -> Ptr<i8> {
+    // More digits than a double has are zeros, which aren't written.
+    let digits = digits.clamp(0, 17);
+    let mut string = [0_u8; 64];
+    unsafe { unsafe_stdlib::gcvt(value, digits, string.as_mut_ptr().cast()) };
+    let end = string.iter().position(|&c| c == 0).unwrap();
+    buffer.write_c_bytes(&string[..=end]);
+    buffer
+}
+
+/// Changes of the string after the call don't change the environment.
+pub fn c_putenv(string: Ptr<i8>) -> i32 {
+    let bytes = string.to_c_u8_bytes();
+    let name = Ptr::alloc_c_str(bytes.split(|&c| c == b'=').next().unwrap());
+    let result = match bytes.iter().position(|&c| c == b'=') {
+        Some(i) => c_setenv(name.clone(), string.offset(i + 1), 1),
+        None => c_unsetenv(name.clone()),
+    };
+    name.delete();
+    result
+}
+
+pub fn c_getsubopt(option: Ptr<Ptr<i8>>, tokens: Ptr<Ptr<i8>>, value: Ptr<Ptr<i8>>) -> i32 {
+    let start = option.read();
+    let bytes = start.to_c_u8_bytes();
+    if bytes.is_empty() {
+        return -1;
+    }
+    let end = bytes.iter().position(|&c| c == b',').unwrap_or(bytes.len());
+    let equals = bytes[..end].iter().position(|&c| c == b'=');
+    if end < bytes.len() {
+        start.offset(end).write(0);
+        option.write(start.offset(end + 1));
+    } else {
+        option.write(start.offset(end));
+    }
+    let name = &bytes[..equals.unwrap_or(end)];
+    let known = (0..)
+        .map(|i| tokens.offset(i).read())
+        .take_while(|token| !token.is_null())
+        .position(|token| token.to_c_u8_bytes() == name);
+    match known {
+        Some(i) => {
+            value.write(equals.map_or(Ptr::null(), |equals| start.offset(equals + 1)));
+            i as i32
+        }
+        None => {
+            value.write(start);
+            -1
+        }
+    }
+}
+
+pub fn c_at_quick_exit(handler: FnPtr<fn()>) -> i32 {
+    crate::register_quick_exit_handler(Box::new(move || handler.call()));
+    0
+}
+
+/// # Safety
+///
+/// The handler must be valid to call at the exit of the program.
+pub unsafe fn c_at_quick_exit_unsafe(handler: Option<unsafe fn()>) -> i32 {
+    if let Some(handler) = handler {
+        crate::register_quick_exit_handler(Box::new(move || unsafe { handler() }));
+    }
+    0
 }

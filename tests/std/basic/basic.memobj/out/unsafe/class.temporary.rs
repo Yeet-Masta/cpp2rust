@@ -1258,6 +1258,7 @@ pub unsafe fn test_54() {
     };
 }
 pub unsafe fn once_55() -> bool {
+    std::cell::LazyCell::force(&*&raw const alive_56);
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_56));
 }
 pub unsafe fn test_57() {
@@ -2305,6 +2306,7 @@ pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Stat
         }
     });
 pub unsafe fn bind_local_103() {
+    std::cell::LazyCell::force(&*&raw const local_104);
     assert!((((*(*std::cell::LazyCell::force_mut(&mut *&raw mut local_104))).id) == (4)));
 }
 pub unsafe fn test_105() {

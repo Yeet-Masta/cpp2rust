@@ -370,6 +370,7 @@ pub unsafe fn test_parentheses_and_pointers_15() {
     let mut whole: *mut [u32; 2] = (&raw mut a as *mut [u32; 2]);
     (*whole)[(1) as usize] = 12_u32;
     assert!(((a[(1) as usize]) == (12)));
+    std::cell::LazyCell::force(&*&raw const lit_16);
     assert!(
         (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut lit_16)))[(2) as usize] as i32)
             == (('c' as libc::c_char) as i32))

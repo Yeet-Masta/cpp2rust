@@ -134,6 +134,7 @@ public:
   std::string ForceGlobalInit(const clang::VarDecl *decl) override;
   std::string GetGlobalObject(const clang::VarDecl *decl) override;
   std::string ConvertStaticStorage(const clang::VarDecl *decl) override;
+  void ConvertStaticLocalInit(clang::VarDecl *decl) override;
 
   void ConvertGlobalVarDecl(clang::VarDecl *decl) override;
 
@@ -225,7 +226,22 @@ public:
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }
-  bool IsForeignType(clang::QualType type, bool is_result) const override;
+  bool IsForeignType(clang::QualType type) const override;
+
+  bool IsForeignFunction(const clang::FunctionDecl *function) const override;
+
+  bool IsForeignResult(clang::QualType type) const override;
+
+  // Whether the next parameter may be the size of the buffer.
+  static bool IsFollowedBySize(const clang::ParmVarDecl *param);
+
+  bool IsForeignParam(const clang::FunctionDecl *function,
+                      unsigned index) const override;
+
+  std::string GetForeignExtent(const clang::FunctionDecl *function,
+                               unsigned index) const override;
+
+  void ConvertForeignRecord(clang::RecordDecl *record) override;
   bool MayBePointedTo(const clang::VarDecl *var) override {
     return !IsUnboxedVar(var);
   }
@@ -528,6 +544,10 @@ private:
 
   std::string TemporaryReferencePointer(std::string pointer,
                                         clang::QualType type) override;
+
+  std::string GuardedStaticTemporaryPointer(std::string_view name,
+                                            clang::QualType type,
+                                            bool in_place) override;
 
   std::string TemporaryPointer(std::string_view name, clang::QualType type,
                                bool is_static) override;

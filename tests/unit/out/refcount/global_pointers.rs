@@ -11,7 +11,7 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
@@ -20,18 +20,18 @@ pub struct Entry {
     pub p: Ptr<i32>,
 }
 thread_local!(
-    pub static single_entry_0: Value<Entry> = Rc::new(RefCell::new(Entry {
+    pub static single_entry_0: Value<Entry_> = Rc::new(RefCell::new(Entry_ {
         name: Ptr::<i8>::from_string_literal(b"alone"),
         p: Ptr::<i32>::null(),
     }));
 );
 thread_local!(
-    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Entry {
+    pub static entries_1: Value<Box<[Entry_]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"first"),
             p: Ptr::<i32>::null(),
         },
-        Entry {
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"second"),
             p: Ptr::<i32>::null(),
         },

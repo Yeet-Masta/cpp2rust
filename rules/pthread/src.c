@@ -133,3 +133,21 @@ int f61(pthread_mutex_t *a0, clockid_t a1, const struct timespec *a2) {
   return pthread_mutex_clocklock(a0, a1, a2);
 }
 #endif
+
+int f62(const pthread_attr_t *a0, size_t *a1) {
+  return pthread_attr_getstacksize(a0, a1);
+}
+
+int f64(pthread_t a0, char *a1, size_t a2) {
+  return pthread_getname_np(a0, a1, a2);
+}
+
+int f65(int a0, int *a1) { return pthread_setcancelstate(a0, a1); }
+
+int f66(int a0, int *a1) { return pthread_setcanceltype(a0, a1); }
+
+void f67(void) { return pthread_testcancel(); }
+
+int f63(void (*a0)(void), void (*a1)(void), void (*a2)(void)) {
+  return pthread_atfork(a0, a1, a2);
+}

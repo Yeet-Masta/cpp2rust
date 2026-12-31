@@ -12,7 +12,7 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Entry {
+pub struct Entry_ {
     pub bits: u8,
     pub value: u16,
 }
@@ -23,46 +23,46 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut table: [Entry; 8] = [
-        Entry {
+    let mut table: [Entry_; 8] = [
+        Entry_ {
             bits: 1_u8,
             value: 4369_u16,
         },
-        Entry {
+        Entry_ {
             bits: 2_u8,
             value: 8738_u16,
         },
-        Entry {
+        Entry_ {
             bits: 3_u8,
             value: 13107_u16,
         },
-        Entry {
+        Entry_ {
             bits: 4_u8,
             value: 17476_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
     ];
     let mut table_size: usize = 4_usize;
     {
-        let mut __tmp_0 = { ((&mut table[(table_size)] as *mut Entry) as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut table[(0) as usize] as *mut Entry) as *const ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut table[(table_size)] as *mut Entry_) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut table[(0) as usize] as *mut Entry_) as *const ::libc::c_void) };
         let mut __tmp_2 = {
-            ((table_size as u64).wrapping_mul((::std::mem::size_of::<Entry>() as u64)) as usize)
+            ((table_size as u64).wrapping_mul((::std::mem::size_of::<Entry_>() as u64)) as usize)
         };
         if (__tmp_2) != 0 {
             ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (__tmp_2))

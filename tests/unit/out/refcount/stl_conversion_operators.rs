@@ -92,6 +92,43 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct __pthread_internal_list {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __prev: Ptr<__pthread_internal_list>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub __next: Ptr<__pthread_internal_list>,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(40)]
+pub struct __pthread_mutex_s {
+    #[offset(0)]
+    pub __lock: i32,
+    #[offset(4)]
+    pub __count: u32,
+    #[offset(8)]
+    pub __owner: i32,
+    #[offset(12)]
+    pub __nusers: u32,
+    #[offset(16)]
+    pub __kind: i32,
+    #[offset(20)]
+    pub __spins: i16,
+    #[offset(22)]
+    pub __elision: i16,
+    #[offset(24)]
+    #[byte_size(16)]
+    pub __list: __pthread_internal_list,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]

@@ -86,6 +86,7 @@ impl X {
                 LvalueRef::bind(this),
                 false,
                 Some(|| unsafe {
+                    std::cell::LazyCell::force(&*&raw const local_4);
                     LifetimeTracked::use_(LvalueRef::bind(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
                     ));
@@ -136,6 +137,7 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&raw mut x),
         true,
         Some(|| unsafe {
+            std::cell::LazyCell::force(&*&raw const local_4);
             LifetimeTracked::use_(LvalueRef::bind(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
             ));
@@ -154,6 +156,7 @@ pub unsafe fn b_call_6() {
         LvalueRef::bind(&raw mut x),
         true,
         Some(|| unsafe {
+            std::cell::LazyCell::force(&*&raw const local_4);
             LifetimeTracked::use_(LvalueRef::bind(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
             ));

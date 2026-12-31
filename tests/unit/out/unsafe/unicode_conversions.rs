@@ -25,6 +25,7 @@ pub unsafe fn mbrtowc_1(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_2);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_2))
             as *mut __mbstate_t);
@@ -95,6 +96,7 @@ pub unsafe fn mbsnrtowcs_4(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_5);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_5))
             as *mut __mbstate_t);
@@ -143,6 +145,7 @@ pub unsafe fn mbsrtowcs_6(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_7);
     return ({
         let _from: *mut *const libc::c_char = from;
         let _bytes: usize = (libc::strlen((*from))).wrapping_add(1_usize);
@@ -390,6 +393,7 @@ pub unsafe fn mbrtoc32_21(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_22);
     let mut c: i32 = 0_i32;
     let mut length: usize = mbrtowc_1(
         (&mut c as *mut i32),
@@ -420,6 +424,7 @@ pub unsafe fn mbrtoc16_24(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_25);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_25))
             as *mut __mbstate_t);
@@ -458,6 +463,7 @@ pub unsafe fn c16rtomb_26(
     mut c: u16,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_27);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_27))
             as *mut __mbstate_t);
@@ -487,6 +493,7 @@ pub unsafe fn mbrtoc8_28(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_29);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_29))
             as *mut __mbstate_t);
@@ -541,6 +548,7 @@ pub unsafe fn mbrtoc8_28(
     return length;
 }
 pub unsafe fn c8rtomb_30(mut to: *mut libc::c_char, mut c: u8, mut ps: *mut __mbstate_t) -> usize {
+    std::cell::LazyCell::force(&*&raw const internal_31);
     if (ps).is_null() {
         ps = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_31))
             as *mut __mbstate_t);

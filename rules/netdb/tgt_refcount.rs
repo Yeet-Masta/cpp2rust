@@ -109,3 +109,35 @@ fn f2(a0: Ptr<Addrinfo>) {
         __cur = __next;
     }
 }
+
+fn t2() -> Hostent {
+    <Hostent>::zero_init()
+}
+
+fn t3() -> Servent {
+    <Servent>::zero_init()
+}
+
+fn t4() -> Protoent {
+    <Protoent>::zero_init()
+}
+
+fn f3(a0: Ptr<i8>) -> Ptr<Hostent> {
+    libcc2rs::c_gethostbyname(a0)
+}
+
+fn f4(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<Servent> {
+    libcc2rs::c_getservbyname(a0, a1)
+}
+
+fn f5(a0: i32, a1: Ptr<i8>) -> Ptr<Servent> {
+    libcc2rs::c_getservbyport(a0, a1)
+}
+
+fn f6(a0: Ptr<i8>) -> Ptr<Protoent> {
+    libcc2rs::c_getprotobyname(a0)
+}
+
+fn f7(a0: i32) -> Ptr<Protoent> {
+    libcc2rs::c_getprotobynumber(a0)
+}

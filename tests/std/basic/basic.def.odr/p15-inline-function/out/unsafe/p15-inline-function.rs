@@ -71,6 +71,7 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub unsafe fn instance_4() -> LvalueRef<LifetimeTracked> {
+    std::cell::LazyCell::force(&*&raw const t_5);
     return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5)));
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {

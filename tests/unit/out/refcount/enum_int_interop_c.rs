@@ -21,7 +21,7 @@ pub const Tag_enum_TAG_ONE: Tag_enum = 1;
 pub const Tag_enum_TAG_TWO: Tag_enum = 2;
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
@@ -40,18 +40,18 @@ thread_local!(
     pub static global_tag_2: Value<Tag_enum> = Rc::new(RefCell::new(Tag_enum_TAG_TWO));
 );
 thread_local!(
-    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Entry {
+    pub static entries_3: Value<Box<[Entry_]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"first"),
             color: Color_RED,
             opt: Option__OPT_NONE,
         },
-        Entry {
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"second"),
             color: Color_GREEN,
             opt: Option__OPT_A,
         },
-        Entry {
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"third"),
             color: Color_BLUE,
             opt: Option__OPT_C,
@@ -211,7 +211,7 @@ fn main_0() -> i32 {
     );
     let mut pp: Ptr<Ptr<i8>> = (names.decay().offset((idx) as isize));
     assert!((((elem!((pp.read()), 0).read()) as i32) == ('g' as i32)));
-    let mut pe: Ptr<Entry> = (entries_3.with(|v| v.decay()).offset((idx) as isize));
+    let mut pe: Ptr<Entry_> = (entries_3.with(|v| v.decay()).offset((idx) as isize));
     assert!(((pe.with(|__s| __s.opt) as u32) == ((Option__OPT_A as i32) as u32)));
     return 0;
 }

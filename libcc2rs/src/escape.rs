@@ -116,6 +116,17 @@ crate::thread::runtime_static! {
 
 // The address of byte `offset` of the Value, which is given addresses if it
 // has none.
+/// Gives the allocation of the pointer an address with the alignment.
+pub(crate) fn align_address(pointer: &crate::AnyPtr, align: usize) {
+    ESCAPED.with_borrow_mut(|escaped| {
+        escaped.next_address = escaped
+            .next_address
+            .checked_next_multiple_of(align)
+            .unwrap_or_else(|| out_of_addresses());
+    });
+    pointer.to_int();
+}
+
 pub(crate) fn address_of(value: OriginalAlloc, offset: usize) -> usize {
     let key = value.key();
     let capacity = value.byte_capacity();

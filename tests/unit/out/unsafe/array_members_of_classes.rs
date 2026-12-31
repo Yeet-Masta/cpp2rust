@@ -157,6 +157,7 @@ unsafe fn main_0() -> i32 {
         __s.push(0);
         (loc[(1) as usize]) = __s;
     };
+    std::cell::LazyCell::force(&*&raw const st_0);
     let mut p: *mut B = libcc2rs::leak_array({
         let __n = (2_usize) as usize;
         let __p: &mut [B] = Box::leak((0..__n).map(|_| <B>::zero_init()).collect::<Box<[B]>>());

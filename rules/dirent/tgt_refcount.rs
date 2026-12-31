@@ -44,3 +44,37 @@ fn f3(a0: Ptr<CDir>) -> i32 {
     a0.delete();
     0
 }
+
+fn f4(a0: Ptr<CDir>) {
+    a0.with(|__d| __d.pos.set(0))
+}
+
+fn f5(a0: Ptr<CDir>) -> i64 {
+    a0.with(|__d| __d.pos.get() as i64)
+}
+
+fn f6(a0: Ptr<CDir>, a1: i64) {
+    let __pos = a1 as usize;
+    a0.with(|__d| __d.pos.set(__pos))
+}
+
+fn f7(a0: i32) -> Ptr<CDir> {
+    libcc2rs::c_fdopendir(a0)
+}
+
+fn f8(
+    a0: Ptr<i8>,
+    a1: Ptr<Ptr<Ptr<Dirent>>>,
+    a2: FnPtr<fn(Ptr<Dirent>) -> i32>,
+    a3: FnPtr<fn(Ptr<Ptr<Dirent>>, Ptr<Ptr<Dirent>>) -> i32>,
+) -> i32 {
+    libcc2rs::c_scandir(a0, a1, a2, a3)
+}
+
+fn f9(a0: Ptr<Ptr<Dirent>>, a1: Ptr<Ptr<Dirent>>) -> i32 {
+    libcc2rs::c_alphasort(a0, a1)
+}
+
+fn f10(a0: Ptr<CDir>, a1: Ptr<Dirent>, a2: Ptr<Ptr<Dirent>>) -> i32 {
+    libcc2rs::c_readdir_r(a0, a1, a2)
+}

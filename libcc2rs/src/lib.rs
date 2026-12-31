@@ -37,8 +37,8 @@ pub mod math;
 mod thread;
 pub use thread::{
     LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, exit_thread, notify_threads,
-    register_thread_destructor, run_thread, run_thread_destructors, spawn_thread, thread_id,
-    wait_until, without_turn, yield_turn,
+    register_thread_destructor, register_thread_handler, run_thread, run_thread_destructors,
+    spawn_thread, thread_id, wait_until, without_turn, yield_turn,
 };
 
 mod atomic;
@@ -50,7 +50,7 @@ pub use atomic::{
 };
 
 mod foreign;
-pub use foreign::{ForeignArg, with_foreign_errno};
+pub use foreign::*;
 
 mod handlers;
 pub use handlers::{VolatileAccess, defer_signal, is_accessing};

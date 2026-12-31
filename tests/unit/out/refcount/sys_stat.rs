@@ -68,7 +68,7 @@ pub fn test_fstat_1() {
         true => 0,
         false => -1,
     };
-    0;
+    libcc2rs::c_fflush(((fp).clone()));
     let mut fd: i32 = (fp).with(|__f| __f.fd);
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     assert!(

@@ -4066,9 +4066,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_45() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_48);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_48)).__base);
 }
 pub unsafe fn system_category_46() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_49);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_49)).__base);
 }
 #[repr(C)]

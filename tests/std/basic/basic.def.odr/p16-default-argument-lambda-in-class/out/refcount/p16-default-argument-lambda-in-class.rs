@@ -100,6 +100,7 @@ impl X {
                     LvalueRef::bind(this.clone()),
                     false,
                     FnPtr::<fn()>::new(|| {
+                        let _ = local_4.with(|_| ());
                         ({
                             LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
                         });
@@ -151,6 +152,7 @@ fn main_0() -> i32 {
             LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
+                let _ = local_4.with(|_| ());
                 ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )
@@ -169,6 +171,7 @@ pub fn b_call_6() {
             LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
+                let _ = local_4.with(|_| ());
                 ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )

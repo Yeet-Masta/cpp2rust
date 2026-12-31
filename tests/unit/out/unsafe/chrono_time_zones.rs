@@ -4253,6 +4253,30 @@ pub const std_errc_too_many_links: std_errc = 31;
 pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
 pub const std_errc_value_too_large: std_errc = 75;
 pub const std_errc_wrong_protocol_type: std_errc = 91;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
 pub unsafe fn operator_eq_111(
     _a0: LvalueRef<Const<std_to_chars_result>>,
     _a1: LvalueRef<Const<std_to_chars_result>>,
@@ -7154,9 +7178,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_153() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_156);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_156)).__base);
 }
 pub unsafe fn system_category_154() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_157);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_157)).__base);
 }
 #[repr(C)]
@@ -14617,6 +14643,29 @@ impl std_chrono_leap_second {
     }
 }
 pub unsafe fn __leap_seconds_246() -> LvalueRef<Const<CxxVector<std_chrono_leap_second>>> {
+    leaps_247_guard.init_unsafe(|| unsafe { let __static: CxxVector<std_chrono_leap_second>  = { let mut __v: CxxVector<std_chrono_leap_second>  = ZeroInitialization::zero_init(); FnPtr::<fn(*mut CxxVector<std_chrono_leap_second> ,)>::new ( | __return: *mut CxxVector<std_chrono_leap_second> , | { unsafe { object!(list, (CxxVector<std_chrono_leap_second> ), |list| Constructor::construct((list), ()) ); ;
+;
+{ temporary!(__tmp_477: [ i32 ; 27] = ZeroInitialization::zero_init());temporary!(__tmp_476: CxxInitializerList<i32> = ZeroInitialization::zero_init()); let __range3 : *mut CxxInitializerList<i32> = temporary!(__tmp_476 = CxxInitializerList::new(((temporary!(__tmp_477 = [ 912 , 1096 , 1461 , 1826 , 2191 , 2557 , 2922 , 3287 , 3652 , 4199 , 4564 , 4929 , 5660 , 6574 , 7305 , 7670 , 8217 , 8582 , 8947 , 9496 , 10043 , 10592 , 13149 , 14245 , 15522 , 16617 , 17167 , ] )  as *const i32 )), 27) ) ;
+;
+;
+let mut __begin3 : *const i32 = (( * __range3 ) ).begin() ;
+;
+;
+let mut __end3 : *const i32 = (( * __range3 ) ).end() ;
+;
+;
+'loop_: for _ in Iterator::new( (& mut __begin3 ).bind_lvalue() , (& mut __end3 ).bind_lvalue_const() ) { let mut day : i32 = ( * __begin3 ) ;
+;
+;
+{ temporary!(__tmp_479: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_478: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());temporary!(__tmp_480: i32 = ZeroInitialization::zero_init());CxxVector::push_back((& mut list ).bind_lvalue(), ({ let mut __v: std_chrono_leap_second  = ZeroInitialization::zero_init(); std_chrono_leap_second::constructor_1(&raw mut __v, { let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init(); std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_478, std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(&raw mut __tmp_478, LvalueRef::bind(temporary!(__tmp_479, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(&raw mut __tmp_479, LvalueRef::bind(& day )) ) )) ) )) ;
+__v } , { let mut __v: std_chrono_duration_long__std_ratio_1__1__  = ZeroInitialization::zero_init(); std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_480 = 1 ) )) ;
+__v } ) ;
+__v } )) } ;
+} } Constructor::construct((__return), ((& mut list ).bind_rvalue(),)) ;
+return ;
+;
+} } ) .call ( &raw mut __v , ) ;
+__v } ; libcc2rs::put_static_value(__static); std::cell::LazyCell::force(&*&raw const leaps_247); });
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut leaps_247)));
 }
 pub static mut is_steady_248: std::cell::LazyCell<bool> =
@@ -15508,32 +15557,7 @@ pub unsafe fn clock_cast_260(
 static mut leaps_247: std::cell::LazyCell<CxxVector<std_chrono_leap_second>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static: CxxVector<std_chrono_leap_second> = {
-                let mut __v: CxxVector<std_chrono_leap_second> = ZeroInitialization::zero_init();
-                FnPtr::<fn(*mut CxxVector<std_chrono_leap_second> ,)>::new ( | __return: *mut CxxVector<std_chrono_leap_second> , | { unsafe { object!(list, (CxxVector<std_chrono_leap_second> ), |list| Constructor::construct((list), ()) ); ;
-;
-{ temporary!(__tmp_477: [ i32 ; 27] = ZeroInitialization::zero_init());temporary!(__tmp_476: CxxInitializerList<i32> = ZeroInitialization::zero_init()); let __range3 : *mut CxxInitializerList<i32> = temporary!(__tmp_476 = CxxInitializerList::new(((temporary!(__tmp_477 = [ 912 , 1096 , 1461 , 1826 , 2191 , 2557 , 2922 , 3287 , 3652 , 4199 , 4564 , 4929 , 5660 , 6574 , 7305 , 7670 , 8217 , 8582 , 8947 , 9496 , 10043 , 10592 , 13149 , 14245 , 15522 , 16617 , 17167 , ] )  as *const i32 )), 27) ) ;
-;
-;
-let mut __begin3 : *const i32 = (( * __range3 ) ).begin() ;
-;
-;
-let mut __end3 : *const i32 = (( * __range3 ) ).end() ;
-;
-;
-'loop_: for _ in Iterator::new( (& mut __begin3 ).bind_lvalue() , (& mut __end3 ).bind_lvalue_const() ) { let mut day : i32 = ( * __begin3 ) ;
-;
-;
-{ temporary!(__tmp_479: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_478: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());temporary!(__tmp_480: i32 = ZeroInitialization::zero_init());CxxVector::push_back((& mut list ).bind_lvalue(), ({ let mut __v: std_chrono_leap_second  = ZeroInitialization::zero_init(); std_chrono_leap_second::constructor_1(&raw mut __v, { let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init(); std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_478, std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(&raw mut __tmp_478, LvalueRef::bind(temporary!(__tmp_479, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(&raw mut __tmp_479, LvalueRef::bind(& day )) ) )) ) )) ;
-__v } , { let mut __v: std_chrono_duration_long__std_ratio_1__1__  = ZeroInitialization::zero_init(); std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_480 = 1 ) )) ;
-__v } ) ;
-__v } )) } ;
-} } Constructor::construct((__return), ((& mut list ).bind_rvalue(),)) ;
-return ;
-;
-} } ) .call ( &raw mut __v , ) ;
-                __v
-            };
+            let __static: CxxVector<std_chrono_leap_second> = libcc2rs::take_static_value();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
                     std::cell::LazyCell::force_mut(&mut *&raw mut leaps_247),
@@ -15542,6 +15566,7 @@ return ;
             __static
         }
     });
+static leaps_247_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17248,6 +17273,7 @@ impl std_chrono_time_zone {
     }
     unsafe fn __load(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const std_chrono_time_zone);
+        std::cell::LazyCell::force(&*&raw const loading_274);
         object!(
             lock,
             std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(
@@ -19276,6 +19302,15 @@ impl std_chrono_tzdb_list {
     }
 }
 pub unsafe fn get_tzdb_list_283() -> LvalueRef<std_chrono_tzdb_list> {
+    list_284_guard.init_unsafe(|| unsafe {
+        let __static: Box<std_chrono_tzdb_list> = {
+            let mut __v: Box<std_chrono_tzdb_list> = Box::new(ZeroInitialization::zero_init());
+            std_chrono_tzdb_list::constructor_1(&raw mut *__v);
+            __v
+        };
+        libcc2rs::put_static_value(__static);
+        std::cell::LazyCell::force(&*&raw const list_284);
+    });
     return LvalueRef::bind(&mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_284)));
 }
 pub unsafe fn get_tzdb_285() -> LvalueRef<Const<std_chrono_tzdb>> {
@@ -19502,11 +19537,7 @@ static mut loading_274: std::cell::LazyCell<std_mutex> = std::cell::LazyCell::ne
 static mut list_284: std::cell::LazyCell<Box<std_chrono_tzdb_list>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static: Box<std_chrono_tzdb_list> = {
-                let mut __v: Box<std_chrono_tzdb_list> = Box::new(ZeroInitialization::zero_init());
-                std_chrono_tzdb_list::constructor_1(&raw mut *__v);
-                __v
-            };
+            let __static: Box<std_chrono_tzdb_list> = libcc2rs::take_static_value();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
                     &mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_284),
@@ -19515,6 +19546,7 @@ static mut list_284: std::cell::LazyCell<Box<std_chrono_tzdb_list>> =
             __static
         }
     });
+static list_284_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub static mut __chrono_year_291: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 1 });
 pub static mut __chrono_month_292: std::cell::LazyCell<i32> =

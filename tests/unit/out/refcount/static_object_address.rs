@@ -470,6 +470,7 @@ thread_local!(
     };
 );
 pub fn count_9() -> i32 {
+    let _ = buffer_10.with(|_| ());
     ({
         Buffer::push(
             LvalueRef::bind(buffer_10.with(|v| v.as_pointer())),

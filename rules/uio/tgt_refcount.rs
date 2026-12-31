@@ -22,3 +22,11 @@ fn f3(a0: i32, a1: AnyPtr, a2: usize, a3: i64) -> isize {
 fn f4(a0: i32, a1: AnyPtr, a2: usize, a3: i64) -> isize {
     libcc2rs::c_pwrite(a0, a1, a2, a3)
 }
+
+fn f5(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64) -> isize {
+    libcc2rs::c_preadv(a0, a1, a2, a3)
+}
+
+fn f6(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64) -> isize {
+    libcc2rs::c_pwritev(a0, a1, a2, a3)
+}

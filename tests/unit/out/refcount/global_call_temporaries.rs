@@ -119,6 +119,7 @@ thread_local!(
     ));
 );
 pub fn get_13() -> usize {
+    let _ = value_14.with(|_| ());
     return value_14.with(|rc| *rc.borrow());
 }
 thread_local!(
@@ -158,6 +159,7 @@ fn main_0() -> i32 {
     assert!((accumulated_5.with(|rc| *rc.borrow()) == 2));
     assert!((call_assigned_6.with(|rc| *rc.borrow()) == 5));
     assert!((aggregate_selected_9.with(|rc| *rc.borrow()) == 9));
+    let _ = aggregate_static_16.with(|_| ());
     assert!((aggregate_static_16.with(|rc| *rc.borrow()) == 17));
     assert!((mapped_selected_12.with(|rc| *rc.borrow()) == 3_usize));
     assert!((({ get_13() }) == 7_usize));

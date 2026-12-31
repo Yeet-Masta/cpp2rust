@@ -1083,4 +1083,6 @@ impl std_aligned_storage_48__16__type {
         this.reinterpret_cast()
     }
 }
+libcc2rs::foreign_struct!(std_aligned_storage_48__16__type);
+libcc2rs::foreign_struct!(anon_3);
 pub fn __cpp2rust_init_globals() {}

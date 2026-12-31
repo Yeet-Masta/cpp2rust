@@ -32,7 +32,7 @@ fn main_0() -> i32 {
     libcc2rs::set_terminate(
         (FnPtr::<fn()>::new(|| {
             printf!(b"terminate\n");
-            0;
+            libcc2rs::c_fflush((libcc2rs::c_stdout()));
             libcc2rs::cpp2rust_quick_exit((0));
         })),
     );

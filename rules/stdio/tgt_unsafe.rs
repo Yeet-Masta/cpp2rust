@@ -274,3 +274,8 @@ fn t4() -> ::libc::FILE {
 unsafe extern "C" {
     fn f63(a0: *mut libc::c_char, a1: *const libc::c_char, ...) -> i32;
 }
+
+unsafe extern "C" {
+    fn f64(a0: *mut ::libc::c_void, a1: usize, a2: *const libc::c_char) -> *mut ::libc::FILE;
+    fn f65(a0: *mut *mut libc::c_char, a1: *mut usize) -> *mut ::libc::FILE;
+}

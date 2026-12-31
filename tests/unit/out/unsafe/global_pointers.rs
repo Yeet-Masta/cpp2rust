@@ -12,23 +12,23 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Entry {
+pub struct Entry_ {
     pub name: *const libc::c_char,
     pub p: *mut i32,
 }
-pub static mut single_entry_0: std::cell::LazyCell<Entry> = std::cell::LazyCell::new(|| unsafe {
-    Entry {
+pub static mut single_entry_0: std::cell::LazyCell<Entry_> = std::cell::LazyCell::new(|| unsafe {
+    Entry_ {
         name: c"alone".as_ptr(),
         p: std::ptr::null_mut(),
     }
 });
-pub static mut entries_1: std::cell::LazyCell<[Entry; 2]> = std::cell::LazyCell::new(|| unsafe {
+pub static mut entries_1: std::cell::LazyCell<[Entry_; 2]> = std::cell::LazyCell::new(|| unsafe {
     [
-        Entry {
+        Entry_ {
             name: c"first".as_ptr(),
             p: std::ptr::null_mut(),
         },
-        Entry {
+        Entry_ {
             name: c"second".as_ptr(),
             p: std::ptr::null_mut(),
         },

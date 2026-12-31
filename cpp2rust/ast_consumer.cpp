@@ -12,6 +12,7 @@
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
+#include "converter/foreign_records.h"
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
 #include "converter/rules/registry.h"
@@ -54,6 +55,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   ResetBaseFields();
   CollectHierarchies(ctx);
   RuleRegistry::Load(CI_.getSema(), model_);
+  CollectForeignRecords(ctx, model_);
   auto converter = CreateConverter(rs_code_, ctx, model_, rules_dir_);
   converter->SetSema(CI_.getSema());
   converter->SetRequirements(requirements_);

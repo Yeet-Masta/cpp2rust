@@ -644,6 +644,7 @@ unsafe fn main_0() -> i32 {
         (a.__bits0.bits::<u32>(0, 3) as i32),
         (a.__bits0.bits::<u32>(3, 13) as i32),
     );
+    std::cell::LazyCell::force(&*&raw const sw_4);
     match (
         {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut k_5))

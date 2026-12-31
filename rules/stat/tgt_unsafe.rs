@@ -76,3 +76,7 @@ unsafe fn f16(a0: *mut ::libc::stat) -> *mut ::libc::time_t {
 unsafe fn f17(a0: *mut ::libc::stat) -> *mut ::libc::time_t {
     &raw mut (*a0).st_ctime
 }
+
+unsafe extern "C" {
+    fn f18(a0: i32, a1: *const libc::c_char, a2: *mut ::libc::stat, a3: i32) -> i32;
+}

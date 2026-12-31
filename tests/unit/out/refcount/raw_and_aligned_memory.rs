@@ -428,6 +428,7 @@ fn main_0() -> i32 {
     ({ destroy_at_10((sp).clone()) });
     let mm: Value<[u128; 2]> = Rc::new(RefCell::new([0; 2]));
     printf!(b"%zu\n", 16usize);
+    let _ = ls_11.with(|_| ());
     printf!(b"%s\n", (ls_11.with(Ptr::clone).decay()));
     return 0;
 }

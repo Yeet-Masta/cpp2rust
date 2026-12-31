@@ -47,6 +47,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn exit_from_nested_call_1() {
+    std::cell::LazyCell::force(&*&raw const local_static_2);
     libc::printf(
         c"local static %d\n".as_ptr() as *const libc::c_char,
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),

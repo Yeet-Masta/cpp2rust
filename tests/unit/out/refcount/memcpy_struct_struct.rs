@@ -11,7 +11,7 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     pub bits: u8,
     #[offset(2)]
@@ -22,36 +22,36 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let table: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Entry {
+    let table: Value<Box<[Entry_]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Entry_ {
             bits: 1_u8,
             value: 4369_u16,
         },
-        Entry {
+        Entry_ {
             bits: 2_u8,
             value: 8738_u16,
         },
-        Entry {
+        Entry_ {
             bits: 3_u8,
             value: 13107_u16,
         },
-        Entry {
+        Entry_ {
             bits: 4_u8,
             value: 17476_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },
-        Entry {
+        Entry_ {
             bits: 0_u8,
             value: 0_u16,
         },

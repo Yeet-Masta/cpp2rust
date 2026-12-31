@@ -276,3 +276,11 @@ unsafe fn f54(a0: *const libc::c_char, a1: i32) -> *const libc::c_char {
 unsafe fn f55(a0: *mut libc::c_char, a1: i32) -> *mut libc::c_char {
     libc::strchrnul(a0.cast_const(), a1)
 }
+
+unsafe fn f56(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> usize {
+    libcc2rs::unsafe_cstring::strlcpy(a0, a1, a2)
+}
+
+unsafe fn f57(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> usize {
+    libcc2rs::unsafe_cstring::strlcat(a0, a1, a2)
+}

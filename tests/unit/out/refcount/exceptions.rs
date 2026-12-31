@@ -396,6 +396,16 @@ pub fn f_0(mut k: i32) -> i32 {
         }
         __v if __v == 3 => {
             {
+                d_1_guard.init(|| {
+                    let __static: Value<Derived> = Rc::new(RefCell::new({
+                        let __v: Value<Derived> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Derived::constructor_1(__v.as_pointer(), 9);
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }));
+                    libcc2rs::put_static_value(__static);
+                    let _ = d_1.with(|_| ());
+                });
                 ::libcc2rs::throw(
                     Ptr::alloc((d_1.with(|v| v.as_pointer()))),
                     "Derived *",
@@ -442,11 +452,7 @@ pub fn f_0(mut k: i32) -> i32 {
 }
 thread_local!(
     static d_1: Value<Derived> = {
-        let __static: Value<Derived> = Rc::new(RefCell::new({
-            let __v: Value<Derived> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Derived::constructor_1(__v.as_pointer(), 9);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static: Value<Derived> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 d_1.with(Value::clone).as_pointer(),
@@ -455,6 +461,7 @@ thread_local!(
         __static
     };
 );
+static d_1_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn g_2(mut k: i32) -> i32 {
     {
         let mut i: i32 = 0;

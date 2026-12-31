@@ -96,6 +96,8 @@ thread_local!(
     pub static member_10: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
 pub fn local_static_12() -> i32 {
+    let _ = once_13.with(|_| ());
+    let _ = local_ctor_14.with(|_| ());
     return (once_13.with(|rc| *rc.borrow()) + { local_ctor_14.with(|rc| *rc.borrow()).v });
 }
 thread_local!(
@@ -122,6 +124,7 @@ impl Singleton {
         this.write(<Self as Default>::default());
     }
     pub fn instance() -> LvalueRef<Singleton> {
+        let _ = s_15.with(|_| ());
         return LvalueRef::bind(s_15.with(|v| v.as_pointer()));
     }
 }

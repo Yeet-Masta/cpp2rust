@@ -26,11 +26,51 @@ In the unsafe model a global is a `static mut`, and one whose initializer isn't
 a constant expression is wrapped in a `LazyCell`. In a program with threads it
 is a `LazyStatic`, which waits as above, or a `LazyThreadLocal`.
 
+## Static local variables
+
+C++ initializes a static local variable when control passes its declaration for
+the first time. If the initializer isn't a constant expression, or the object
+has a destructor, `ConvertStaticLocalInit` accesses the variable at the
+declaration, which initializes it, even if the function doesn't use it.
+
+That isn't enough for an initializer that uses the variables of the function, or
+`this`, as the initializer of a Rust `static` can't. It also isn't for one that
+may throw, after which the next call tries again. `HasStaticGuard` finds these
+variables. They have a `StaticGuard`, which runs the initializer in the
+function, once, and passes the value to the `static`:
+
+```rust
+static n_1: Value<i32> = libcc2rs::take_static_value();
+static n_1_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+
+n_1_guard.init(|| {
+    let __static: Value<i32> = Rc::new(RefCell::new((*x.borrow())));
+    libcc2rs::put_static_value(__static);
+    let _ = n_1.with(|_| ());
+});
+```
+
+The temporaries that such a reference is bound to are `StaticTemporary` objects,
+which live until the program or the thread ends.
+
+## Declarations of headers
+
+A variable with internal linkage of a header is a different object in each file
+that includes it. So is a static local variable of a function with internal
+linkage. With `--dir`, `GetID` therefore adds the name of the file to the
+identity of such variables, and to that of the functions with internal linkage
+that use them, directly or through others. The other `static` functions of
+headers are translated once.
+
+## Objects that don't move
+
 An object that may hold its own address is constructed where it stays, and not
 moved there. These are the objects of the classes for which `MayHoldOwnAddress`
 returns true: they have a virtual base, or a constructor and a pointer, or a
 base or a member with these. In the unsafe model they are in a `Box`, which the
 `LazyCell` holds.
+
+## Self-referential initializers
 
 An initializer may refer to its own variable, directly or through those of
 others:
@@ -46,6 +86,8 @@ constant initializers before it initializes the other globals, as C++ does.
 `InitRefersToItself` finds these variables. As it looks at the variables that
 are converted already, only one of a cycle is initialized this way, even if they
 are in several files.
+
+## Finding the threads
 
 `CollectThreads`, in `cpp2rust/converter/threads.cpp`, decides which of these a
 program needs. With `--dir`, the files are translated one after another, and

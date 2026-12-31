@@ -18,3 +18,7 @@ unsafe fn f2(
 ) -> i32 {
     libc::getpwuid_r(a0, a1, a2, a3, a4)
 }
+
+unsafe extern "C" {
+    fn f3(a0: *const libc::c_char) -> *mut ::libc::passwd;
+}

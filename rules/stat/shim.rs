@@ -239,3 +239,17 @@ impl ByteRepr for ::libc::statvfs {}
 crate::constructor::impl_trivial_copy_move!(::libc::statvfs,);
 
 crate::constructor::impl_default_by_zeroed!(::libc::statvfs,);
+
+pub fn c_fstatat(directory: i32, path: Ptr<i8>, stat: Ptr<Stat>, flags: i32) -> i32 {
+    let path = std::ffi::CString::new(path.to_c_u8_bytes()).expect("no zero is in a C string");
+    let mut found: ::libc::stat = unsafe { std::mem::zeroed() };
+    let status = crate::with_foreign_errno(|| {
+        crate::with_directory(directory, |fd| unsafe {
+            ::libc::fstatat(fd, path.as_ptr(), &mut found, flags)
+        })
+    });
+    if status == 0 {
+        stat.with_mut(|stat| *stat = Stat::from_libc(&found));
+    }
+    status
+}

@@ -111,6 +111,9 @@ pub struct PthreadCondAttr {
 pub struct PthreadAttr {
     #[offset(0)]
     pub(crate) detached: i32,
+    // 0 is the default size.
+    #[offset(8)]
+    pub(crate) stack: u64,
 }
 
 #[derive(
@@ -262,6 +265,10 @@ struct Threads {
     values: BTreeMap<(u64, u32), AnyPtr>,
     // The value that pthread_exit was called with, by thread.
     exits: BTreeMap<u64, AnyPtr>,
+    names: BTreeMap<u64, Vec<u8>>,
+    // The state and the type of the cancellation, by thread.
+    cancellation: BTreeMap<(u64, bool), i32>,
+    fork_handlers: Vec<[ForkHandler; 3]>,
 }
 
 crate::thread::runtime_static! {
@@ -650,6 +657,159 @@ pub fn c_pthread_rwlock_unlock(lock: Ptr<PthreadRwLock>) -> i32 {
     });
     notify_threads();
     0
+}
+
+pub fn c_pthread_attr_setstacksize(attr: Ptr<PthreadAttr>, size: usize) -> i32 {
+    if size < libc::PTHREAD_STACK_MIN {
+        return libc::EINVAL;
+    }
+    attr.with_mut(|attr| attr.stack = size as u64);
+    0
+}
+
+pub fn c_pthread_attr_getstacksize(attr: Ptr<PthreadAttr>, size: Ptr<usize>) -> i32 {
+    size.write(match attr.with(|attr| attr.stack) {
+        0 => 8 << 20,
+        size => size as usize,
+    });
+    0
+}
+
+// The names are only known to the program.
+pub fn c_pthread_setname_np(id: u64, name: Ptr<i8>) -> i32 {
+    let name = name.to_c_u8_bytes();
+    if name.len() > 15 {
+        return libc::ERANGE;
+    }
+    THREADS.with_borrow_mut(|threads| threads.names.insert(id, name));
+    0
+}
+
+pub fn c_pthread_getname_np(id: u64, name: Ptr<i8>, size: usize) -> i32 {
+    let mut value = THREADS
+        .with_borrow(|threads| threads.names.get(&id).cloned())
+        .unwrap_or_else(|| {
+            let program = std::env::args_os().next().unwrap_or_default();
+            let program = std::path::Path::new(&program).file_name();
+            let mut program = program.unwrap_or_default().as_encoded_bytes().to_vec();
+            program.truncate(15);
+            program
+        });
+    if size < 16 {
+        return libc::ERANGE;
+    }
+    value.push(0);
+    name.write_c_bytes(&value);
+    0
+}
+
+/// Threads can't be cancelled, but the program may set whether they can.
+pub fn c_pthread_setcancel(value: i32, old: Ptr<i32>, is_type: bool) -> i32 {
+    if !(0..2).contains(&value) {
+        return libc::EINVAL;
+    }
+    let key = (thread_id(), is_type);
+    let previous = THREADS.with_borrow_mut(|threads| threads.cancellation.insert(key, value));
+    if !old.is_null() {
+        old.write(previous.unwrap_or(0));
+    }
+    0
+}
+
+type ForkHandler = FnPtr<fn()>;
+
+fn run_fork_handlers(index: usize) {
+    let mut handlers: Vec<ForkHandler> = THREADS.with_borrow(|threads| {
+        let handlers = threads.fork_handlers.iter();
+        handlers.map(|handlers| handlers[index].clone()).collect()
+    });
+    // Those that run before the fork are called in reverse order.
+    if index == 0 {
+        handlers.reverse();
+    }
+    for handler in handlers {
+        if !handler.is_null() {
+            handler.call();
+        }
+    }
+}
+
+extern "C" fn prepare_fork() {
+    run_fork_handlers(0);
+}
+
+extern "C" fn after_fork_in_parent() {
+    run_fork_handlers(1);
+}
+
+extern "C" fn after_fork_in_child() {
+    run_fork_handlers(2);
+}
+
+pub fn c_pthread_atfork(prepare: ForkHandler, parent: ForkHandler, child: ForkHandler) -> i32 {
+    let is_first = THREADS.with_borrow_mut(|threads| {
+        threads.fork_handlers.push([prepare, parent, child]);
+        threads.fork_handlers.len() == 1
+    });
+    if is_first {
+        unsafe {
+            libc::pthread_atfork(
+                Some(prepare_fork),
+                Some(after_fork_in_parent),
+                Some(after_fork_in_child),
+            )
+        }
+    } else {
+        0
+    }
+}
+
+pub mod unsafe_atfork {
+    type Handler = Option<unsafe fn()>;
+
+    static HANDLERS: std::sync::Mutex<Vec<[Handler; 3]>> = std::sync::Mutex::new(Vec::new());
+
+    fn run(index: usize) {
+        let mut handlers: Vec<Handler> = {
+            let handlers = HANDLERS.lock().unwrap();
+            handlers.iter().map(|handlers| handlers[index]).collect()
+        };
+        if index == 0 {
+            handlers.reverse();
+        }
+        for handler in handlers.into_iter().flatten() {
+            unsafe { handler() };
+        }
+    }
+
+    extern "C" fn prepare_fork() {
+        run(0);
+    }
+
+    extern "C" fn after_fork_in_parent() {
+        run(1);
+    }
+
+    extern "C" fn after_fork_in_child() {
+        run(2);
+    }
+
+    /// # Safety
+    /// Same contract as C's `pthread_atfork`.
+    pub unsafe fn pthread_atfork(prepare: Handler, parent: Handler, child: Handler) -> i32 {
+        let mut handlers = HANDLERS.lock().unwrap();
+        handlers.push([prepare, parent, child]);
+        if handlers.len() > 1 {
+            return 0;
+        }
+        unsafe {
+            libc::pthread_atfork(
+                Some(prepare_fork),
+                Some(after_fork_in_parent),
+                Some(after_fork_in_child),
+            )
+        }
+    }
 }
 
 pub fn c_pthread_attr_setdetachstate(attr: Ptr<PthreadAttr>, state: i32) -> i32 {

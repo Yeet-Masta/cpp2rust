@@ -76,7 +76,7 @@ impl std_source_location {
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     #[byte_size(32)]
     pub text: Vec<i8>,
@@ -84,8 +84,8 @@ pub struct Entry {
     #[byte_size(24)]
     pub where_: std_source_location,
 }
-impl Entry {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Entry>) {
+impl Entry_ {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Entry_>) {
         let _a0 = _a0.as_pointer();
         field!(this, text).write(field!(_a0, text).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -108,9 +108,9 @@ impl Entry {
     }
 }
 thread_local!(
-    pub static entries_0: Value<CxxVector<Entry>> = {
-        let __static: Value<CxxVector<Entry>> = Rc::new(RefCell::new({
-            let __v: Value<CxxVector<Entry>> =
+    pub static entries_0: Value<CxxVector<Entry_>> = {
+        let __static: Value<CxxVector<Entry_>> = Rc::new(RefCell::new({
+            let __v: Value<CxxVector<Entry_>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CxxVector::construct((__v.as_pointer()), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -126,11 +126,11 @@ thread_local!(
 pub fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
     let v = v.const_cast();
     {
-        temporary!(__tmp_0: Value<Entry > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Entry_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
             (entries_0.with(|v| v.as_pointer())).bind_lvalue(),
             (temporary!(
-                __tmp_0 = Rc::new(RefCell::new(Entry {
+                __tmp_0 = Rc::new(RefCell::new(Entry_ {
                     text: (v.read())
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -147,11 +147,11 @@ pub fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
 pub fn note_2(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
     let v = v.const_cast();
     {
-        temporary!(__tmp_1: Value<Entry > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Entry_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
             (entries_0.with(|v| v.as_pointer())).bind_lvalue(),
             (temporary!(
-                __tmp_1 = Rc::new(RefCell::new(Entry {
+                __tmp_1 = Rc::new(RefCell::new(Entry_ {
                     text: libcc2rs::format_c(b"%f", &[VaArg::Double((v.read()) as f64)])
                         .into_iter()
                         .map(|__b| __b as i8)
@@ -454,16 +454,16 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __begin1: Value<RandomAccessIterator<Entry>> = Rc::new(RefCell::new(
+        let __begin1: Value<RandomAccessIterator<Entry_>> = Rc::new(RefCell::new(
             (*entries_0.with(Value::clone).borrow()).begin(),
         ));
-        let __end1: Value<RandomAccessIterator<Entry>> =
+        let __end1: Value<RandomAccessIterator<Entry_>> =
             Rc::new(RefCell::new((*entries_0.with(Value::clone).borrow()).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let e: Ptr<Entry> =
+            let e: Ptr<Entry_> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
             printf!(
@@ -581,11 +581,11 @@ fn main_0() -> i32 {
     };
     0
 }
-impl Constructor<(RvalueRef<Self>,)> for Entry {
+impl Constructor<(RvalueRef<Self>,)> for Entry_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Entry::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        Entry_::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

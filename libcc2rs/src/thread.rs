@@ -338,14 +338,19 @@ macro_rules! thread_static {
 }
 
 thread_local! {
-    static THREAD_DESTRUCTORS: RefCell<Vec<fn()>> = const { RefCell::new(Vec::new()) };
+    static THREAD_DESTRUCTORS: RefCell<Vec<Box<dyn FnOnce()>>> = const { RefCell::new(Vec::new()) };
     static LAZY_THREAD_LOCALS: RefCell<BTreeMap<usize, Box<dyn Any>>> =
         const { RefCell::new(BTreeMap::new()) };
 }
 
 /// Registers a function that destroys a thread_local object.
 pub fn register_thread_destructor(destructor: fn()) {
-    THREAD_DESTRUCTORS.with_borrow_mut(|destructors| destructors.push(destructor));
+    register_thread_handler(Box::new(destructor));
+}
+
+// Like register_exit_handler, but the handler is called when the thread ends.
+pub fn register_thread_handler(handler: Box<dyn FnOnce()>) {
+    THREAD_DESTRUCTORS.with_borrow_mut(|handlers| handlers.push(handler));
 }
 
 /// Destroys the thread_local objects of the thread, in reverse order.

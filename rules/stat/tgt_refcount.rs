@@ -104,3 +104,7 @@ fn f16(a0: Ptr<Stat>) -> Ptr<i64> {
 fn f17(a0: Ptr<Stat>) -> Ptr<i64> {
     field_ptr!(field_ptr!(a0, st_ctim), tv_sec)
 }
+
+fn f18(a0: i32, a1: Ptr<i8>, a2: Ptr<Stat>, a3: i32) -> i32 {
+    libcc2rs::c_fstatat(a0, a1, a2, a3)
+}

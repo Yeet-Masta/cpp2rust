@@ -192,6 +192,7 @@ fn main_0() -> i32 {
         let __s = (Ptr::<i8>::from_string_literal(b"e")).to_c_bytes();
         ((*loc.borrow_mut())[(1) as usize]).replace_chars(0, usize::MAX, &__s);
     };
+    let _ = st_0.with(|_| ());
     let mut p: Ptr<B> = {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(

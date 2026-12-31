@@ -30,6 +30,7 @@
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
+#include "converter/foreign_records.h"
 #include "converter/jumps.h"
 #include "converter/lex.h"
 #include "converter/library_uses.h"
@@ -43,6 +44,7 @@
 namespace cpp2rust {
 std::unordered_map<std::string, std::string> Converter::inner_structs_;
 std::unordered_set<std::string> Converter::decl_ids_;
+std::string Converter::foreign_functions_;
 std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
 std::vector<std::string> Converter::constant_inits_;
@@ -79,6 +81,7 @@ void Converter::EmitDeferredBlock(const DeferredBlock &block,
 }
 
 void Converter::EmitDeferredImpls(std::string &out) {
+  out += foreign_functions_;
   for (const auto &[header, impl] : deferred_impls_) {
     EmitDeferredBlock(impl, out);
   }
@@ -173,12 +176,19 @@ void Converter::ConvertSelfReferentialGlobal(clang::VarDecl *decl) {
     ScopedValue later(stores_global_later_, true);
     ConvertGlobalVarDecl(decl);
   }
+  bool constant = HasConstantEvaluatedInit(ctx_, decl);
+  if (self_referential_statics_.contains(decl)) {
+    return;
+  }
+  auto name = "__init_" + GetNamedDeclAsString(decl);
+  auto body = ConvertSelfReferentialInit(decl);
+  StrCat(std::format("{} fn {}() {{ {} }}", keyword_unsafe_, name, body));
+  (constant ? constant_inits_ : global_inits_).push_back(name + "();");
+}
+
+std::string Converter::ConvertSelfReferentialInit(clang::VarDecl *decl) {
   auto *init = decl->getInit();
   bool constant = HasConstantEvaluatedInit(ctx_, decl);
-  if (decl->isStaticLocal() && !constant) {
-    ReportUnsupported("a self-referential initializer of a static local "
-                      "variable that isn't constant");
-  }
   std::string body;
   {
     Buffer buf(*this);
@@ -201,9 +211,87 @@ void Converter::ConvertSelfReferentialGlobal(clang::VarDecl *decl) {
     StrCat(token::kSemiColon);
     body = std::move(buf).str();
   }
-  auto name = "__init_" + GetNamedDeclAsString(decl);
-  StrCat(std::format("{} fn {}() {{ {} }}", keyword_unsafe_, name, body));
-  (constant ? constant_inits_ : global_inits_).push_back(name + "();");
+  return body;
+}
+
+bool Converter::HasStaticGuard(const clang::VarDecl *decl) {
+  auto *init = decl->getInit();
+  return init && !HasConstantEvaluatedInit(ctx_, decl) &&
+         (self_referential_statics_.contains(decl) || UsesFunctionState(init) ||
+          (CatchesExceptions() && sema_->canThrow(init) != clang::CT_Cannot));
+}
+
+void Converter::ConvertStaticGuard(const clang::VarDecl *decl) {
+  auto guard = std::format("static {}_guard: libcc2rs::StaticGuard = "
+                           "libcc2rs::StaticGuard::new();",
+                           GetNamedDeclAsString(decl));
+  StrCat(IsThreadLocal(decl) ? std::format("thread_local!({});", guard)
+                             : guard);
+}
+
+std::string Converter::GetStaticType(const clang::VarDecl *decl) {
+  if (ConstructsStaticInPlace(decl)) {
+    return StaticPlaceType(decl->getType());
+  }
+  Buffer buf(*this);
+  Convert(GetConvertedVarType(decl));
+  return std::move(buf).str();
+}
+
+void Converter::ConvertStaticValue(clang::VarDecl *decl) {
+  HoistMaterializedTempBindings hoist_temps(*this, /*as_block=*/true);
+  ScopedValue extending(extending_decl_, decl);
+  std::string declarations;
+  ScopedValue scope(full_expression_temporaries_, &declarations);
+  std::string value;
+  {
+    Buffer buf(*this);
+    if (ConstructsStaticInPlace(decl)) {
+      ConvertStaticInPlace(decl);
+    } else {
+      ConvertVarInit(decl->getType(), decl->getInit());
+    }
+    value = std::move(buf).str();
+  }
+  StrCat(declarations.empty() ? value
+                              : std::format("{{ {}{} }}", declarations, value));
+}
+
+void Converter::ConvertStaticLocalInit(clang::VarDecl *decl) {
+  bool registers_destructor = NeedsStaticDestructor(decl);
+  if (!decl->hasInit() ||
+      (HasConstantEvaluatedInit(ctx_, decl) && !registers_destructor)) {
+    return;
+  }
+  auto name = GetNamedDeclAsString(decl);
+  if (!HasStaticGuard(decl)) {
+    StrCat(ForceGlobalInit(decl));
+    return;
+  }
+  std::string body;
+  if (self_referential_statics_.contains(decl)) {
+    body = ConvertSelfReferentialInit(decl);
+    if (registers_destructor) {
+      body += std::format("libcc2rs::register_{}_destructor(|| {});",
+                          IsThreadLocal(decl) ? "thread" : "static",
+                          StaticDestructorCall(name, decl));
+    }
+  } else {
+    auto type = GetStaticType(decl);
+    std::string value;
+    {
+      Buffer buf(*this);
+      ConvertStaticValue(decl);
+      value = std::move(buf).str();
+    }
+    body = std::format(
+        "let __static: {} = {}; libcc2rs::put_static_value(__static); {}", type,
+        value, ForceGlobalInit(decl));
+  }
+  StrCat(std::format("{}_guard{}{}(|| {} {{ {} }}){};", name,
+                     IsThreadLocal(decl) ? ".with(|__guard| __guard." : ".",
+                     *keyword_unsafe_ ? "init_unsafe" : "init", keyword_unsafe_,
+                     body, IsThreadLocal(decl) ? ")" : ""));
 }
 
 std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
@@ -352,9 +440,18 @@ void Converter::WarnIfUnmapped(const clang::NamedDecl *decl) {
   diags.Report(curr_loc_, id) << decl;
 }
 
-bool Converter::IsForeignType(clang::QualType type, bool) const {
+bool Converter::IsForeignType(clang::QualType type) const {
   while (type->isPointerType()) {
     type = type->getPointeeType();
+  }
+  if (auto *record = type->getAsRecordDecl()) {
+    auto mapped = Mapper::Map(ctx_, type);
+    llvm::StringRef name = mapped;
+    name.consume_front("::");
+    return IsForeignRecordOrMember(record) || name.starts_with("libc::");
+  }
+  if (auto *type_of_enum = type->getAsCanonical<clang::EnumType>()) {
+    return IsForeignEnum(type_of_enum->getDecl());
   }
   if (auto *builtin = type->getAs<clang::BuiltinType>()) {
     return type->isVoidType() || type->isIntegerType() ||
@@ -364,32 +461,58 @@ bool Converter::IsForeignType(clang::QualType type, bool) const {
   return false;
 }
 
+// Whether it isn't one that only the compiler has, like __builtin_expect.
+static bool IsLibraryFunction(const clang::FunctionDecl *function) {
+  auto id = function->getBuiltinID();
+  return !id ||
+         function->getASTContext().BuiltinInfo.isPredefinedLibFunction(id);
+}
+
 bool Converter::IsForeignFunction(const clang::FunctionDecl *function) const {
   auto *proto = function->getType()->getAs<clang::FunctionProtoType>();
   return proto && !proto->isVariadic() && function->isExternC() &&
-         !function->getBuiltinID() && !IsUserDefinedDecl(function) &&
-         !function->isDefined() &&
-         IsForeignType(proto->getReturnType(), /*is_result=*/true) &&
-         llvm::all_of(proto->param_types(), [&](clang::QualType type) {
-           return IsForeignType(type, /*is_result=*/false);
-         });
+         IsLibraryFunction(function) && !IsUserDefinedDecl(function) &&
+         !Mapper::HasFunctionOfRuntime(function) && !function->isDefined() &&
+         IsForeignResult(proto->getReturnType()) &&
+         llvm::all_of(llvm::seq(function->getNumParams()),
+                      [&](unsigned i) { return IsForeignParam(function, i); });
+}
+
+bool Converter::IsForeignResult(clang::QualType type) const {
+  return IsForeignType(type);
+}
+
+bool Converter::IsForeignParam(const clang::FunctionDecl *function,
+                               unsigned index) const {
+  return IsForeignType(function->getParamDecl(index)->getType());
+}
+
+bool Converter::IsForeignEnum(const clang::EnumDecl *decl) const {
+  return !IsUserDefinedDecl(decl) && !decl->isScoped() &&
+         !Mapper::Contains(ctx_, ctx_.getCanonicalTagType(decl));
 }
 
 std::string Converter::GetForeignFunction(const clang::FunctionDecl *function) {
   std::string params;
   for (unsigned i = 0; i < function->getNumParams(); ++i) {
     params += std::format(
-        "a{}: {}, ", i,
+        "a{}: {}{}, ", i,
         GetUnboxedTypeAsString(
-            function->getParamDecl(i)->getType().getUnqualifiedType()));
+            function->getParamDecl(i)->getType().getUnqualifiedType()),
+        GetForeignExtent(function, i));
   }
   auto type = function->getReturnType();
-  return std::format("::libcc2rs::foreign_function{}!({}({}) -> {})",
-                     *keyword_unsafe_ ? "_unsafe" : "",
-                     function->getName().str(), params,
-                     function->isNoReturn() ? "!"
-                     : type->isVoidType()   ? "()"
-                                            : GetUnboxedTypeAsString(type));
+  auto name = std::format("{}_foreign", function->getName().str());
+  if (decl_ids_.insert(name).second) {
+    foreign_functions_ +=
+        std::format("::libcc2rs::foreign_function{}!({} = {}({}) -> {});\n",
+                    *keyword_unsafe_ ? "_unsafe" : "", name,
+                    function->getName().str(), params,
+                    function->isNoReturn() ? "!"
+                    : type->isVoidType()   ? "()"
+                                           : GetUnboxedTypeAsString(type));
+  }
+  return name;
 }
 
 void Converter::ReportUnsupported(const llvm::Twine &message) {
@@ -410,6 +533,13 @@ bool Converter::Convert(clang::QualType qual_type) {
   // Catch va_list before desugaring
   if (IsVaListType(qual_type)) {
     StrCat("*const VaArg");
+    return false;
+  }
+
+  // glob.h has a type of its own for size_t.
+  if (auto *alias = qual_type->getAs<clang::TypedefType>();
+      alias && alias->getDecl()->getName() == "__size_t") {
+    StrCat("usize");
     return false;
   }
 
@@ -513,6 +643,10 @@ bool Converter::VisitRecordType(clang::RecordType *type) {
 }
 
 bool Converter::VisitEnumType(clang::EnumType *type) {
+  // The enums of C are integers.
+  if (IsForeignEnum(type->getDecl())) {
+    return Convert(type->getDecl()->getIntegerType());
+  }
   WarnIfUnmapped(type->getDecl());
   StrCat(GetRecordSpelling(type->getDecl()));
   return false;
@@ -607,6 +741,11 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
   const auto &name = temporary.name;
+  if (extended && !is_static && extending_decl_->isStaticLocal()) {
+    CreateTemporaryOfGuardedStatic(temporary, init, bound_type);
+    borrows_ = outer_borrows;
+    return temporary;
+  }
   if (auto *placement = GetTemporaryPlacementInitializer(ctx_, init, type);
       placement && !is_static) {
     Buffer buf(*this);
@@ -672,6 +811,47 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   }
   borrows_ = outer_borrows;
   return temporary;
+}
+
+// The initializer of the static variable runs in the function, but the
+// temporary lives as long as the variable.
+void Converter::CreateTemporaryOfGuardedStatic(Temporary &temporary,
+                                               clang::Expr *init,
+                                               clang::QualType bound_type) {
+  auto type = bound_type.getNonReferenceType();
+  auto *placement = GetTemporaryPlacementInitializer(ctx_, init, type);
+  bool in_place = placement && MayHoldOwnAddress(type);
+  auto storage_type = in_place ? StaticPlaceType(type) : TemporaryType(type);
+  std::string value;
+  {
+    Buffer buf(*this);
+    if (in_place) {
+      ConstructStaticInPlace(type, placement);
+    } else {
+      ConvertFullExpression([&] { StrCat(TemporaryValue(init, bound_type)); });
+    }
+    value = std::move(buf).str();
+  }
+  const auto &name = temporary.name;
+  *materialized_temp_bindings_ += std::format(
+      "let {} = libcc2rs::StaticTemporary::<{}>::new();", name, storage_type);
+  temporary.ref = GuardedStaticTemporaryPointer(name, type, in_place);
+  temporary.binding = std::format("{}.init({});", name, value);
+  if (type.isDestructedType()) {
+    temporary.binding += std::format(
+        "libcc2rs::register_{}_handler(Box::new(move || {} {{ "
+        "Destructible::destroy(ReferenceBinding::bind_lvalue({})) }}));",
+        IsThreadLocal(extending_decl_) ? "thread" : "exit", keyword_unsafe_,
+        temporary.ref);
+  }
+  temporary.expression =
+      std::format("{{ {} {} }}", temporary.binding, temporary.ref);
+}
+
+std::string Converter::GuardedStaticTemporaryPointer(std::string_view name,
+                                                     clang::QualType,
+                                                     bool in_place) {
+  return std::format("&mut {}{}.get_mut()", in_place ? "**" : "*", name);
 }
 
 std::string Converter::TemporaryType(clang::QualType type) {
@@ -856,11 +1036,22 @@ void Converter::ConvertTopLevelDecls(clang::DeclContext *decls) {
   }
 }
 
+void Converter::ConvertForeignRecord(clang::RecordDecl *record) {
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record)) {
+    VisitCXXRecordDecl(cxx);
+  } else {
+    VisitRecordDecl(record);
+  }
+}
+
 bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
   ConvertTopLevelDecls(decl);
   EmitRequirementImpls();
   for (size_t i = 0; i < aligned_storages_.size(); ++i) {
     VisitCXXRecordDecl(aligned_storages_[i]);
+  }
+  for (auto *record : GetForeignRecords()) {
+    ConvertForeignRecord(record);
   }
   return false;
 }
@@ -1631,20 +1822,17 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
-  bool registers_destructor = NeedsStaticDestructor(decl);
+  // The one of a static local variable is registered when it is initialized.
+  bool registers_destructor =
+      NeedsStaticDestructor(decl) &&
+      !(stores_global_later_ && self_referential_statics_.contains(decl));
   bool in_place = ConstructsStaticInPlace(decl);
   if (registers_destructor) {
-    std::string type;
-    if (in_place) {
-      type = StaticPlaceType(decl->getType());
-    } else {
-      Buffer buf(*this);
-      Convert(decl->getType());
-      type = std::move(buf).str();
-    }
-    StrCat(std::format("{{ let __static: {} = ", type));
+    StrCat(std::format("{{ let __static: {} = ", GetStaticType(decl)));
   }
-  if (stores_global_later_) {
+  if (takes_static_value_) {
+    StrCat("libcc2rs::take_static_value()");
+  } else if (stores_global_later_) {
     StrCat(ConvertStaticStorage(decl));
   } else if (in_place) {
     ScopedValue constant(constant_evaluated_,
@@ -1776,8 +1964,13 @@ bool Converter::VisitVarDecl(clang::VarDecl *decl) {
 
   if (IsGlobalVar(decl)) {
     if (InitRefersToItself(decl)) {
+      if (decl->isStaticLocal() && !HasConstantEvaluatedInit(ctx_, decl)) {
+        self_referential_statics_.insert(decl);
+      }
       ConvertSelfReferentialGlobal(decl);
     } else {
+      ScopedValue takes_value(takes_static_value_,
+                              decl->isStaticLocal() && HasStaticGuard(decl));
       ConvertGlobalVarDecl(decl);
     }
     EmitScopedDestructor(decl);
@@ -2909,9 +3102,18 @@ bool Converter::VisitDeclStmt(clang::DeclStmt *stmt) {
     }
     auto *var = clang::dyn_cast<clang::VarDecl>(decl);
     if (clang::isa<clang::TagDecl>(decl) || (var && var->isStaticLocal())) {
-      Buffer buf(*this);
-      Convert(decl);
-      hoisted_records_ += std::move(buf).str();
+      {
+        Buffer buf(*this);
+        bool is_first = var && !globals_.contains(GetNamedDeclAsString(var));
+        Convert(decl);
+        if (is_first && HasStaticGuard(var)) {
+          ConvertStaticGuard(var);
+        }
+        hoisted_records_ += std::move(buf).str();
+      }
+      if (var) {
+        ConvertStaticLocalInit(var);
+      }
       continue;
     }
     if (var && IsAliasOfInit(ctx_, var)) {
@@ -4767,6 +4969,12 @@ bool Converter::VisitCXXNoexceptExpr(clang::CXXNoexceptExpr *expr) {
   return false;
 }
 
+std::string Converter::GetForeignEnumerator(const clang::EnumConstantDecl *decl,
+                                            clang::QualType type) {
+  return std::format("({}_{})", llvm::toString(decl->getInitVal(), 10),
+                     ToString(type));
+}
+
 void Converter::ConvertIntegerToEnumeralCast(clang::Expr *to,
                                              clang::Expr *from) {
   // Short circuit `(X as i32) as Enum` to `X`
@@ -4776,10 +4984,19 @@ void Converter::ConvertIntegerToEnumeralCast(clang::Expr *to,
       auto src_enum = clang::dyn_cast<clang::EnumDecl>(ec->getDeclContext());
       auto dst_enum = to->getType()->getAs<clang::EnumType>();
       if (src_enum && dst_enum && dst_enum->getDecl() == src_enum) {
-        EmitFresh(EnumeratorName(ec));
+        EmitFresh(IsForeignEnum(src_enum)
+                      ? GetForeignEnumerator(ec, src_enum->getIntegerType())
+                      : EnumeratorName(ec));
         return;
       }
     }
+  }
+  if (auto *type = to->getType()->getAsCanonical<clang::EnumType>();
+      type && IsForeignEnum(type->getDecl())) {
+    StrCat(std::format("({} as {})", ConvertRValue(from),
+                       ToString(type->getDecl()->getIntegerType())));
+    MarkFresh();
+    return;
   }
   PushParen paren(*this);
   {
@@ -6193,12 +6410,13 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
 
   if (auto enum_constant = clang::dyn_cast<clang::EnumConstantDecl>(decl)) {
     auto *type = llvm::cast<clang::EnumDecl>(enum_constant->getDeclContext());
-    if (!type->getIdentifier() && !IsUserDefinedDecl(type)) {
+    if (IsForeignEnum(type) ||
+        (!type->getIdentifier() && !IsUserDefinedDecl(type))) {
       // Such as PTHREAD_MUTEX_RECURSIVE.
-      return std::format(
-          "({}_{})", llvm::toString(enum_constant->getInitVal(), 10),
-          ToString(expr->getType()->isEnumeralType() ? type->getIntegerType()
-                                                     : expr->getType()));
+      return GetForeignEnumerator(enum_constant,
+                                  expr->getType()->isEnumeralType()
+                                      ? type->getIntegerType()
+                                      : expr->getType());
     }
     auto name = EnumeratorName(enum_constant);
     if (!expr->getType()->isEnumeralType()) {

@@ -3861,6 +3861,43 @@ impl std_pmr_polymorphic_allocator_std___cpp2rust_tree_node_std_pair_const_int__
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct __pthread_internal_list {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __prev: Ptr<__pthread_internal_list>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub __next: Ptr<__pthread_internal_list>,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(40)]
+pub struct __pthread_mutex_s {
+    #[offset(0)]
+    pub __lock: i32,
+    #[offset(4)]
+    pub __count: u32,
+    #[offset(8)]
+    pub __owner: i32,
+    #[offset(12)]
+    pub __nusers: u32,
+    #[offset(16)]
+    pub __kind: i32,
+    #[offset(20)]
+    pub __spins: i16,
+    #[offset(22)]
+    pub __elision: i16,
+    #[offset(24)]
+    #[byte_size(16)]
+    pub __list: __pthread_internal_list,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
@@ -5468,13 +5505,42 @@ impl std_pmr___cpp2rust_null_resource {
 }
 pub fn new_delete_resource_103() -> Ptr<std_pmr_memory_resource> {
     let _noexcept = ::libcc2rs::NoExcept::new();
+    resource_104_guard.init(|| {
+        let __static: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
+            ({
+                let __p = Ptr::alloc(
+                    <std_pmr___cpp2rust_new_delete_resource as ZeroInitialization>::zero_init(),
+                );
+                std_pmr___cpp2rust_new_delete_resource::constructor_1(__p.clone());
+                __p
+            })
+            .map_non_null(|__p| field_ptr!(__p, __base)),
+        ));
+        libcc2rs::put_static_value(__static);
+        let _ = resource_104.with(|_| ());
+    });
     return (*resource_104.with(Value::clone).borrow()).clone();
 }
 pub fn null_memory_resource_105() -> Ptr<std_pmr_memory_resource> {
     let _noexcept = ::libcc2rs::NoExcept::new();
+    resource_106_guard.init(|| {
+        let __static: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
+            ({
+                let __p = Ptr::alloc(
+                    <std_pmr___cpp2rust_null_resource as ZeroInitialization>::zero_init(),
+                );
+                std_pmr___cpp2rust_null_resource::constructor_1(__p.clone());
+                __p
+            })
+            .map_non_null(|__p| field_ptr!(__p, __base)),
+        ));
+        libcc2rs::put_static_value(__static);
+        let _ = resource_106.with(|_| ());
+    });
     return (*resource_106.with(Value::clone).borrow()).clone();
 }
 pub fn __cpp2rust_default_resource_107() -> LvalueRef<std_atomic_std_pmr_memory_resource_ptr_> {
+    let _ = resource_108.with(|_| ());
     return LvalueRef::bind(resource_108.with(|v| v.as_pointer()));
 }
 pub fn get_default_resource_85() -> Ptr<std_pmr_memory_resource> {
@@ -5608,28 +5674,13 @@ pub fn operator_eq_65(
     });
 }
 thread_local!(
-    static resource_104: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
-        ({
-            let __p = Ptr::alloc(
-                <std_pmr___cpp2rust_new_delete_resource as ZeroInitialization>::zero_init(),
-            );
-            std_pmr___cpp2rust_new_delete_resource::constructor_1(__p.clone());
-            __p
-        })
-        .map_non_null(|__p| field_ptr!(__p, __base)),
-    ));
+    static resource_104: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
+static resource_104_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 thread_local!(
-    static resource_106: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
-        ({
-            let __p =
-                Ptr::alloc(<std_pmr___cpp2rust_null_resource as ZeroInitialization>::zero_init());
-            std_pmr___cpp2rust_null_resource::constructor_1(__p.clone());
-            __p
-        })
-        .map_non_null(|__p| field_ptr!(__p, __base)),
-    ));
+    static resource_106: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
+static resource_106_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 thread_local!(
     static resource_108: Value<std_atomic_std_pmr_memory_resource_ptr_> = {
         let __v: Value<std_atomic_std_pmr_memory_resource_ptr_> =
@@ -7072,9 +7123,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub fn generic_category_110() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_113.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_113.with(|v| v.as_pointer()), __base));
 }
 pub fn system_category_111() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_114.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_114.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]

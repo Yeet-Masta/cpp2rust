@@ -5205,17 +5205,17 @@ return ::libcc2rs::Flow::Return ( () ) ;
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-pub struct Tree {
+pub struct Tree_ {
     #[offset(0)]
     pub v: i32,
     #[offset(8)]
     #[byte_size(8)]
-    pub l: Ptr<Tree>,
+    pub l: Ptr<Tree_>,
     #[offset(16)]
     #[byte_size(8)]
-    pub r: Ptr<Tree>,
+    pub r: Ptr<Tree_>,
 }
-pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree>) {
+pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree_>) {
     let __promise = {
         let __p = Ptr::alloc(<std_generator_int__promise_type as ZeroInitialization>::zero_init());
         std_generator_int__promise_type::constructor_1(__p.clone());
@@ -6277,27 +6277,27 @@ fn main_0() -> i32 {
         (({ (*m.borrow()).element((0_usize)) }).read()),
         (({ (*m.borrow()).element((2_usize)) }).read())
     );
-    let a: Value<Tree> = Rc::new(RefCell::new(Tree {
+    let a: Value<Tree_> = Rc::new(RefCell::new(Tree_ {
         v: 1,
-        l: Ptr::<Tree>::null(),
-        r: Ptr::<Tree>::null(),
+        l: Ptr::<Tree_>::null(),
+        r: Ptr::<Tree_>::null(),
     }));
-    let c: Value<Tree> = Rc::new(RefCell::new(Tree {
+    let c: Value<Tree_> = Rc::new(RefCell::new(Tree_ {
         v: 3,
-        l: Ptr::<Tree>::null(),
-        r: Ptr::<Tree>::null(),
+        l: Ptr::<Tree_>::null(),
+        r: Ptr::<Tree_>::null(),
     }));
-    let d: Value<Tree> = Rc::new(RefCell::new(Tree {
+    let d: Value<Tree_> = Rc::new(RefCell::new(Tree_ {
         v: 5,
-        l: Ptr::<Tree>::null(),
-        r: Ptr::<Tree>::null(),
+        l: Ptr::<Tree_>::null(),
+        r: Ptr::<Tree_>::null(),
     }));
-    let b: Value<Tree> = Rc::new(RefCell::new(Tree {
+    let b: Value<Tree_> = Rc::new(RefCell::new(Tree_ {
         v: 2,
         l: (a.as_pointer()),
         r: (c.as_pointer()),
     }));
-    let e: Value<Tree> = Rc::new(RefCell::new(Tree {
+    let e: Value<Tree_> = Rc::new(RefCell::new(Tree_ {
         v: 4,
         l: (b.as_pointer()),
         r: (d.as_pointer()),

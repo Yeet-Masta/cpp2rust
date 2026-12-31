@@ -108,6 +108,7 @@ pub struct HasInlineMembers {
 }
 impl HasInlineMembers {
     pub unsafe fn instance() -> LvalueRef<LifetimeTracked> {
+        std::cell::LazyCell::force(&*&raw const local_6);
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_6)));
     }
 }

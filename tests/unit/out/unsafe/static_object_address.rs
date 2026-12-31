@@ -423,6 +423,7 @@ pub static mut list_8: std::cell::LazyCell<Box<List>> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn count_9() -> i32 {
+    std::cell::LazyCell::force(&*&raw const buffer_10);
     Buffer::push(
         LvalueRef::bind(
             &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut buffer_10)),

@@ -296,7 +296,7 @@ fn main_0() -> i32 {
         )
     });
     printf!(b"%d\n", (*seen.borrow()));
-    0;
+    libcc2rs::c_fflush((libcc2rs::c_stdout()));
     ({
         to_fd_6(
             1,

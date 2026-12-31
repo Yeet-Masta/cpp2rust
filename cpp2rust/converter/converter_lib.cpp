@@ -38,6 +38,7 @@
 
 #include "compiler.h"
 #include "converter/converter.h"
+#include "converter/foreign_records.h"
 #include "converter/lex.h"
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
@@ -312,6 +313,10 @@ bool IsAlignedStorage(const clang::Decl *decl) {
 }
 
 bool IsUserDefinedDecl(const clang::Decl *decl) {
+  if (IsForeignRecordOrMember(decl) &&
+      (!decl->isImplicit() || IsAnonymousUnionObject(decl))) {
+    return true;
+  }
   const auto &ctx = decl->getASTContext();
   const auto &src_mgr = ctx.getSourceManager();
   // Look at the definition, if any; otherwise, a declaration in a system
@@ -2568,6 +2573,95 @@ unsigned GetArraySize(clang::QualType array_type) {
   return constant_array_ty->getSize().getZExtValue();
 }
 
+namespace {
+// Finds the functions with internal linkage of headers that use a variable that
+// each file has its own of.
+class FileStateFinder : public clang::RecursiveASTVisitor<FileStateFinder> {
+public:
+  // Whether decl is a variable or a function of a header that is a different
+  // one in each file, in a way that a program can tell. Other functions with
+  // internal linkage are translated once.
+  static bool IsPerFile(const clang::NamedDecl *decl) {
+    if (decl->getFormalLinkage() != clang::Linkage::Internal ||
+        IsInMainFile(decl) || !IsUserDefinedDecl(decl)) {
+      return false;
+    }
+    if (clang::isa<clang::VarDecl>(decl)) {
+      return true;
+    }
+    auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
+    if (!function) {
+      return false;
+    }
+    static std::unordered_map<const clang::FunctionDecl *, bool> known;
+    auto *canonical = function->getCanonicalDecl();
+    if (auto it = known.find(canonical); it != known.end()) {
+      return it->second;
+    }
+    FileStateFinder finder;
+    finder.pending_.push_back(function);
+    while (!finder.found_ && !finder.pending_.empty()) {
+      auto *next = finder.pending_.back();
+      finder.pending_.pop_back();
+      if (finder.seen_.insert(next->getCanonicalDecl()).second &&
+          next->hasBody()) {
+        finder.TraverseStmt(next->getBody());
+      }
+    }
+    return known[canonical] = finder.found_;
+  }
+
+  bool shouldVisitImplicitCode() const { return true; }
+
+  bool VisitVarDecl(clang::VarDecl *decl) {
+    found_ |= decl->isStaticLocal() && !IsConstant(decl);
+    return !found_;
+  }
+
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    if (auto *var = clang::dyn_cast<clang::VarDecl>(expr->getDecl())) {
+      found_ |= !IsConstant(var) && IsPerFile(var);
+    } else if (auto *function =
+                   clang::dyn_cast<clang::FunctionDecl>(expr->getDecl());
+               function &&
+               function->getFormalLinkage() == clang::Linkage::Internal &&
+               !IsInMainFile(function)) {
+      pending_.push_back(function);
+    }
+    return !found_;
+  }
+
+private:
+  static bool IsConstant(const clang::VarDecl *var) {
+    return var->getType().isConstQualified() &&
+           HasConstantEvaluatedInit(var->getASTContext(), var);
+  }
+
+  std::vector<const clang::FunctionDecl *> pending_;
+  std::unordered_set<const clang::FunctionDecl *> seen_;
+  bool found_ = false;
+};
+} // namespace
+
+// The file that decl belongs to, if each file has its own.
+static std::string GetFileOfDecl(const clang::Decl *decl) {
+  while (decl) {
+    if (auto *named = clang::dyn_cast<clang::NamedDecl>(decl);
+        named && clang::isa<clang::VarDecl, clang::FunctionDecl>(decl) &&
+        FileStateFinder::IsPerFile(named)) {
+      const auto &src_mgr = decl->getASTContext().getSourceManager();
+      auto main = src_mgr.getFileEntryRefForID(src_mgr.getMainFileID());
+      return main ? '@' + main->getName().str() : "";
+    }
+    auto *context = decl->getDeclContext();
+    if (!context || context->isTranslationUnit()) {
+      break;
+    }
+    decl = clang::cast<clang::Decl>(context);
+  }
+  return "";
+}
+
 static std::string GetLocationID(const clang::Decl *decl) {
   auto id = std::format("{}:{}:{}", GetFileName(decl), GetLineNumber(decl),
                         GetColumnNumber(decl));
@@ -2576,7 +2670,7 @@ static std::string GetLocationID(const clang::Decl *decl) {
     id += std::format(":{}:{}", src_mgr.getSpellingLineNumber(loc),
                       src_mgr.getSpellingColumnNumber(loc));
   }
-  return id;
+  return id + GetFileOfDecl(decl);
 }
 
 static std::string GetParamSignature(const clang::Decl *decl) {
@@ -4084,6 +4178,44 @@ bool IsAllocaCall(const clang::Stmt *stmt) {
 
 bool CallsAlloca(const clang::Stmt *stmt) {
   return AnyStmt(stmt, IsAllocaCall);
+}
+
+namespace {
+class FunctionStateFinder
+    : public clang::RecursiveASTVisitor<FunctionStateFinder> {
+public:
+  bool Found() const { return found_; }
+
+  bool VisitVarDecl(clang::VarDecl *decl) {
+    declared_.insert(decl);
+    return true;
+  }
+
+  bool VisitCXXThisExpr(clang::CXXThisExpr *) {
+    found_ = true;
+    return false;
+  }
+
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    auto *decl = expr->getDecl();
+    if (auto *var = clang::dyn_cast<clang::VarDecl>(decl)) {
+      found_ |= var->hasLocalStorage() && !declared_.contains(var);
+    } else if (clang::isa<clang::BindingDecl>(decl)) {
+      found_ |= decl->getDeclContext()->isFunctionOrMethod();
+    }
+    return !found_;
+  }
+
+private:
+  std::unordered_set<const clang::VarDecl *> declared_;
+  bool found_ = false;
+};
+} // namespace
+
+bool UsesFunctionState(const clang::Expr *expr) {
+  FunctionStateFinder finder;
+  finder.TraverseStmt(const_cast<clang::Expr *>(expr));
+  return finder.Found();
 }
 
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var) {

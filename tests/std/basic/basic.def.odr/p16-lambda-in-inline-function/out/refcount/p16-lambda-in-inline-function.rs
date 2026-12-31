@@ -91,6 +91,7 @@ pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
             f_4(
                 false,
                 FnPtr::<fn()>::new(|| {
+                    let _ = local_5.with(|_| ());
                     ({ LifetimeTracked::use_(LvalueRef::bind(local_5.with(|v| v.as_pointer()))) });
                 }),
             )

@@ -23,8 +23,11 @@ fn main_0() -> i32 {
     assert!((({ b_scaled_4(2,) }) == 6));
     return 0;
 }
+thread_local!(
+    pub static factor_5: Value<i32> = Rc::new(RefCell::new(3));
+);
 pub fn b_factor_address_2() -> Ptr<i32> {
-    return (factor_0.with(|v| v.as_pointer()));
+    return (factor_5.with(|v| v.as_pointer()));
 }
 pub fn b_scaled_address_3() -> FnPtr<fn(i32) -> i32> {
     return (FnPtr::<fn(i32) -> i32>::new(scaled_1));
@@ -34,4 +37,5 @@ pub fn b_scaled_4(mut v: i32) -> i32 {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = factor_0.with(|_| ());
+    let _ = factor_5.with(|_| ());
 }

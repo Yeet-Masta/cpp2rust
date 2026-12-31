@@ -1502,9 +1502,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_11() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_18);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_18)).__base);
 }
 pub unsafe fn system_category_13() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_19);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_19)).__base);
 }
 pub unsafe fn operator_shl_20(
@@ -2655,6 +2657,7 @@ impl Cat {
     }
 }
 pub unsafe fn cat_28() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const c_29);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut c_29)).__base);
 }
 static mut c_29: std::cell::LazyCell<Cat> = std::cell::LazyCell::new(|| unsafe {

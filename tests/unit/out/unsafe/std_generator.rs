@@ -4561,12 +4561,12 @@ return ::libcc2rs::Flow::Return ( () ) ;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Tree {
+pub struct Tree_ {
     pub v: i32,
-    pub l: *mut Tree,
-    pub r: *mut Tree,
+    pub l: *mut Tree_,
+    pub r: *mut Tree_,
 }
-pub unsafe fn walk_55(__return: *mut std_generator_int__void__void_, mut t: *mut Tree) {
+pub unsafe fn walk_55(__return: *mut std_generator_int__void__void_, mut t: *mut Tree_) {
     let __promise = {
         let __p: *mut std_generator_int__promise_type =
             Box::leak(Box::new(<std_generator_int__promise_type>::zero_init()));
@@ -5341,36 +5341,36 @@ unsafe fn main_0() -> i32 {
         (*(m).element((0_usize))),
         (*(m).element((2_usize))),
     );
-    let mut a: Tree = Tree {
+    let mut a: Tree_ = Tree_ {
         v: 1,
         l: std::ptr::null_mut(),
         r: std::ptr::null_mut(),
     };
-    let mut c: Tree = Tree {
+    let mut c: Tree_ = Tree_ {
         v: 3,
         l: std::ptr::null_mut(),
         r: std::ptr::null_mut(),
     };
-    let mut d: Tree = Tree {
+    let mut d: Tree_ = Tree_ {
         v: 5,
         l: std::ptr::null_mut(),
         r: std::ptr::null_mut(),
     };
-    let mut b: Tree = Tree {
+    let mut b: Tree_ = Tree_ {
         v: 2,
-        l: (&mut a as *mut Tree),
-        r: (&mut c as *mut Tree),
+        l: (&mut a as *mut Tree_),
+        r: (&mut c as *mut Tree_),
     };
-    let mut e: Tree = Tree {
+    let mut e: Tree_ = Tree_ {
         v: 4,
-        l: (&mut b as *mut Tree),
-        r: (&mut d as *mut Tree),
+        l: (&mut b as *mut Tree_),
+        r: (&mut d as *mut Tree_),
     };
     {
         temporary!(__tmp_122: std_generator_int__void__void_ = ZeroInitialization::zero_init());
         let __range1: *mut std_generator_int__void__void_ = temporary!(
             __tmp_122,
-            walk_55(&raw mut __tmp_122, (&mut e as *mut Tree),)
+            walk_55(&raw mut __tmp_122, (&mut e as *mut Tree_),)
         );
         object!(__begin1, (std_generator_int__Iterator), |__begin1| {
             std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut (*__range1)), __begin1)

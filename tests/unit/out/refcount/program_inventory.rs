@@ -7107,6 +7107,7 @@ pub fn balanced_102(s: LvalueRef<Const<Vec<i8>>>) -> bool {
         st,
         std_stack_char__std_deque_char__std_allocator_char___::constructor_1()
     );
+    let _ = m_103.with(|_| ());
     {
         let __begin1: Value<RandomAccessIterator<i8>> =
             Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay()))));

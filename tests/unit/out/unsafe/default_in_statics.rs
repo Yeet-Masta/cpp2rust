@@ -78,6 +78,7 @@ pub static mut static_foo_array_4: std::cell::LazyCell<[Foo; 2]> =
         ]
     });
 pub unsafe fn check_local_static_5() {
+    std::cell::LazyCell::force(&*&raw const local_outer_6);
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).p1).is_null()));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).fn_).is_none()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut local_fn_7)).is_none()));

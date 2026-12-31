@@ -71,12 +71,15 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub unsafe fn count_4() -> i32 {
+    std::cell::LazyCell::force(&*&raw const t_5);
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)).prefix_inc());
 }
 pub unsafe fn count_7() -> i32 {
+    std::cell::LazyCell::force(&*&raw const t_8);
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_9)).prefix_inc());
 }
 pub unsafe fn count_10() -> i32 {
+    std::cell::LazyCell::force(&*&raw const t_11);
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_12)).prefix_inc());
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
@@ -168,6 +171,7 @@ pub struct S_14 {
     __empty: u8,
 }
 pub unsafe fn count_18() -> i32 {
+    std::cell::LazyCell::force(&*&raw const t_19);
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
 }
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {

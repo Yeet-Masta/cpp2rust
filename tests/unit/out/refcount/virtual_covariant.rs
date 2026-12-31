@@ -943,6 +943,7 @@ impl Node {
 impl Node {
     pub fn label(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<i8>>> {
         let this = this.const_cast();
+        let _ = s_16.with(|_| ());
         return LvalueRef::bind(s_16.with(|v| v.as_pointer()));
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Node>>) {

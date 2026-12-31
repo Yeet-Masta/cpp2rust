@@ -44,11 +44,27 @@ fn status(result: nix::Result<usize>) -> isize {
 }
 
 pub fn c_readv(fd: i32, buffers: Ptr<Iovec>, count: i32) -> isize {
+    read_buffers(buffers, count, |bytes| {
+        FdRegistry::with_fd(fd, |fd| nix::unistd::read(fd, bytes))
+    })
+}
+
+pub fn c_preadv(fd: i32, buffers: Ptr<Iovec>, count: i32, offset: i64) -> isize {
+    read_buffers(buffers, count, |bytes| {
+        FdRegistry::with_fd(fd, |fd| nix::sys::uio::pread(fd, bytes, offset))
+    })
+}
+
+fn read_buffers(
+    buffers: Ptr<Iovec>,
+    count: i32,
+    read: impl FnOnce(&mut [u8]) -> nix::Result<usize>,
+) -> isize {
     let buffers: Vec<Iovec> = (0..count as usize)
         .map(|i| buffers.offset(i).read())
         .collect();
     let mut bytes = vec![0; buffers.iter().map(|b| b.iov_len).sum()];
-    let result = FdRegistry::with_fd(fd, |fd| nix::unistd::read(fd, &mut bytes));
+    let result = read(&mut bytes);
     let mut read = &bytes[..result.unwrap_or(0)];
     for buffer in buffers {
         let (part, rest) = read.split_at(buffer.iov_len.min(read.len()));
@@ -64,6 +80,18 @@ pub fn c_readv(fd: i32, buffers: Ptr<Iovec>, count: i32) -> isize {
 }
 
 pub fn c_writev(fd: i32, buffers: Ptr<Iovec>, count: i32) -> isize {
+    let bytes = bytes_of_buffers(buffers, count);
+    status(FdRegistry::with_fd(fd, |fd| nix::unistd::write(fd, &bytes)))
+}
+
+pub fn c_pwritev(fd: i32, buffers: Ptr<Iovec>, count: i32, offset: i64) -> isize {
+    let bytes = bytes_of_buffers(buffers, count);
+    status(FdRegistry::with_fd(fd, |fd| {
+        nix::sys::uio::pwrite(fd, &bytes, offset)
+    }))
+}
+
+fn bytes_of_buffers(buffers: Ptr<Iovec>, count: i32) -> Vec<u8> {
     let mut bytes = Vec::new();
     for i in 0..count as usize {
         let buffer = buffers.offset(i).read();
@@ -74,7 +102,7 @@ pub fn c_writev(fd: i32, buffers: Ptr<Iovec>, count: i32) -> isize {
                 .with_slice(buffer.iov_len, |from| bytes.extend_from_slice(from));
         }
     }
-    status(FdRegistry::with_fd(fd, |fd| nix::unistd::write(fd, &bytes)))
+    bytes
 }
 
 pub fn c_pread(fd: i32, to: AnyPtr, count: usize, offset: i64) -> isize {

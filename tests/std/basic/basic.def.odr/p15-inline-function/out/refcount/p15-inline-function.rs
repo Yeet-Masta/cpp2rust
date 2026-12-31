@@ -86,6 +86,7 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub fn instance_4() -> LvalueRef<LifetimeTracked> {
+    let _ = t_5.with(|_| ());
     return LvalueRef::bind(t_5.with(|v| v.as_pointer()));
 }
 thread_local!(

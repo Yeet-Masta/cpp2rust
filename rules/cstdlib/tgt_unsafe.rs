@@ -239,3 +239,35 @@ unsafe fn f46(a0: *const libc::c_char) -> *mut libc::c_char {
 unsafe fn f47(a0: *mut libc::c_char) -> *mut libc::c_char {
     libc::mkdtemp(a0)
 }
+
+unsafe fn f48(a0: f64, a1: i32, a2: *mut i32, a3: *mut i32) -> *mut libc::c_char {
+    libcc2rs::unsafe_stdlib::ecvt(a0, a1, a2, a3)
+}
+
+unsafe fn f49(a0: f64, a1: i32, a2: *mut i32, a3: *mut i32) -> *mut libc::c_char {
+    libcc2rs::unsafe_stdlib::fcvt(a0, a1, a2, a3)
+}
+
+unsafe fn f50(a0: f64, a1: i32, a2: *mut libc::c_char) -> *mut libc::c_char {
+    libcc2rs::unsafe_stdlib::gcvt(a0, a1, a2)
+}
+
+unsafe fn f51(a0: *mut libc::c_char) -> i32 {
+    libc::putenv(a0)
+}
+
+unsafe fn f52(
+    a0: *mut *mut libc::c_char,
+    a1: *const *mut libc::c_char,
+    a2: *mut *mut libc::c_char,
+) -> i32 {
+    libcc2rs::unsafe_stdlib::getsubopt(a0, a1, a2)
+}
+
+fn f53(a0: i32) {
+    libcc2rs::c_quick_exit(a0);
+}
+
+unsafe fn f54(a0: Option<unsafe fn()>) -> i32 {
+    libcc2rs::c_at_quick_exit_unsafe(a0)
+}

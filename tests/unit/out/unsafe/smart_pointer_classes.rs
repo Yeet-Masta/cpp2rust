@@ -1402,11 +1402,11 @@ pub struct std_default_delete_Tree_ {
     __empty: u8,
 }
 impl std_default_delete_Tree_ {
-    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Tree) {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Tree_) {
         let this = (this.as_ptr() as *const std_default_delete_Tree_);
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!(
-            ((::std::mem::size_of::<Tree>()) > (0_usize)),
+            ((::std::mem::size_of::<Tree_>()) > (0_usize)),
             "sizeof(T) > 0"
         );;
         {
@@ -1556,7 +1556,7 @@ impl std_default_delete_int_ {
 impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     pub unsafe fn constructor_4_1(
         this: *mut Self,
-        mut p: *mut Tree,
+        mut p: *mut Tree_,
         _a1: LvalueRef<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>,
         mut _a2: TrueType,
     ) {
@@ -1571,25 +1571,25 @@ impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
-    pub pointer_: *mut Tree,
+    pub pointer_: *mut Tree_,
 }
 impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Tree) {
+    pub unsafe fn constructor_2(this: *mut Self, mut p: *mut Tree_) {
         (&raw mut (*this).pointer_).write(p);
     }
-    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Tree) {
+    pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Tree_) {
         let this =
             (this.as_ptr() as *mut std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_);
         let mut deleter: std_default_delete_Tree_ = <std_default_delete_Tree_>::default();
         std_default_delete_Tree_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
-    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Tree) {
+    pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Tree_) {
         let this =
             (this.as_ptr() as *mut std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_);
-        let mut old: *mut Tree = (*this).pointer_;
+        let mut old: *mut Tree_ = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
             std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_::__destroy(
@@ -1600,7 +1600,7 @@ impl std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ {
     }
     pub unsafe fn __assign_8_struct_Tree_ptr_struct_std_default_delete_struct_Tree__1(
         this: LvalueRef<Self>,
-        mut p: *mut Tree,
+        mut p: *mut Tree_,
         _a1: LvalueRef<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>,
     ) {
         let this =
@@ -1889,7 +1889,7 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
     }
 }
 impl std_unique_ptr_Tree__std_default_delete_Tree__ {
-    pub unsafe fn constructor_3_3(this: *mut Self, mut p: *mut Tree) {
+    pub unsafe fn constructor_3_3(this: *mut Self, mut p: *mut Tree_) {
         std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_::constructor_2(
             &raw mut (*this).data_,
             p,
@@ -1919,7 +1919,7 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
             TrueType,
         );
     }
-    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Tree {
+    pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Tree_ {
         let this = (this.as_ptr() as *const std_unique_ptr_Tree__std_default_delete_Tree__);
         return (*this).data_.pointer_;
     }
@@ -1927,13 +1927,13 @@ impl std_unique_ptr_Tree__std_default_delete_Tree__ {
         let this = (this.as_ptr() as *const std_unique_ptr_Tree__std_default_delete_Tree__);
         return !(((*this).data_.pointer_).is_null());
     }
-    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Tree {
+    pub unsafe fn release(this: LvalueRef<Self>) -> *mut Tree_ {
         let this = (this.as_ptr() as *mut std_unique_ptr_Tree__std_default_delete_Tree__);
-        let mut p: *mut Tree = (*this).data_.pointer_;
+        let mut p: *mut Tree_ = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
     }
-    pub unsafe fn reset(this: LvalueRef<Self>, mut p: *mut Tree) {
+    pub unsafe fn reset(this: LvalueRef<Self>, mut p: *mut Tree_) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = (this.as_ptr() as *mut std_unique_ptr_Tree__std_default_delete_Tree__);
         std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_::__reset(
@@ -1948,7 +1948,7 @@ impl Destructible for std_unique_ptr_Tree__std_default_delete_Tree__ {
         let this = (this.as_ptr() as *mut std_unique_ptr_Tree__std_default_delete_Tree__);
         if !(((*this).data_.pointer_).is_null()) {
             ({
-                let _p: *mut Tree = (*this).data_.pointer_;
+                let _p: *mut Tree_ = (*this).data_.pointer_;
                 std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
@@ -1967,7 +1967,7 @@ impl MoveAssignable for std_unique_ptr_Tree__std_default_delete_Tree__ {
         let this = (this.as_ptr() as *mut std_unique_ptr_Tree__std_default_delete_Tree__);
         let other = (other.as_ptr() as *mut std_unique_ptr_Tree__std_default_delete_Tree__);
         ({
-            let _p: *mut Tree = std_unique_ptr_Tree__std_default_delete_Tree__::release(
+            let _p: *mut Tree_ = std_unique_ptr_Tree__std_default_delete_Tree__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_ =
@@ -2421,8 +2421,8 @@ pub unsafe fn make_unique_29(__return: *mut std_unique_ptr_Square__std_default_d
 }
 pub unsafe fn make_unique_30(__return: *mut std_unique_ptr_Tree__std_default_delete_Tree__) {
     std_unique_ptr_Tree__std_default_delete_Tree__::constructor_3_3(__return, {
-        let __p: *mut Tree = Box::leak(Box::new(<Tree>::zero_init()));
-        Tree::constructor_1(__p);
+        let __p: *mut Tree_ = Box::leak(Box::new(<Tree_>::zero_init()));
+        Tree_::constructor_1(__p);
         __p
     });
     return;
@@ -2452,7 +2452,7 @@ pub unsafe fn make_unique_32(
 #[is_three_way_comparable]
 #[derive(CppRecord)]
 pub struct std_shared_ptr_Tree_ {
-    pointer_: *mut Tree,
+    pointer_: *mut Tree_,
     block_: *mut std___control_block,
 }
 impl std_shared_ptr_Tree_ {}
@@ -3047,7 +3047,7 @@ impl Destructible for std_shared_ptr_Thrower_ {
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct std_weak_ptr_Tree_ {
-    pointer_: *mut Tree,
+    pointer_: *mut Tree_,
     block_: *mut std___control_block,
 }
 impl std_weak_ptr_Tree_ {
@@ -5631,13 +5631,13 @@ impl Destructible for Square {
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
-pub struct Tree {
+pub struct Tree_ {
     pub v: i32,
     pub l: std_unique_ptr_Tree__std_default_delete_Tree__,
     pub r: std_unique_ptr_Tree__std_default_delete_Tree__,
     pub up: std_weak_ptr_Tree_,
 }
-impl Tree {
+impl Tree_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(0_i32);
         std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(&raw mut (*this).l);
@@ -5663,10 +5663,10 @@ impl Tree {
         });
     }
 }
-impl Destructible for Tree {
+impl Destructible for Tree_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Tree);
+        let this = (this.as_ptr() as *mut Tree_);
         libc::printf(c"~T%d ".as_ptr() as *const libc::c_char, ((*this).v));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).up));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).r));
@@ -5834,7 +5834,7 @@ unsafe fn main_0() -> i32 {
                 .l,
             ),
             {
-                let __p: *mut Tree = Box::leak(Box::new(<Tree>::zero_init()));
+                let __p: *mut Tree_ = Box::leak(Box::new(<Tree_>::zero_init()));
                 {
                     (&raw mut (*__p).v).write(2);
                     std_unique_ptr_Tree__std_default_delete_Tree__::constructor_2_2(

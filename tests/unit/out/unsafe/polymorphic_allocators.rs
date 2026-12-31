@@ -3696,6 +3696,30 @@ impl std_pmr_polymorphic_allocator_std___cpp2rust_tree_node_std_pair_const_int__
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     __empty: u8,
 }
@@ -5299,14 +5323,42 @@ impl std_pmr___cpp2rust_null_resource {
 }
 pub unsafe fn new_delete_resource_103() -> *mut std_pmr_memory_resource {
     let _noexcept = ::libcc2rs::NoExcept::new();
+    resource_104_guard.init_unsafe(|| unsafe {
+        let __static: *mut std_pmr_memory_resource = (base_ptr!(
+            {
+                let __p: *mut std_pmr___cpp2rust_new_delete_resource = Box::leak(Box::new(
+                    <std_pmr___cpp2rust_new_delete_resource>::zero_init(),
+                ));
+                std_pmr___cpp2rust_new_delete_resource::constructor_1(__p);
+                __p
+            },
+            __base
+        ) as *mut std_pmr_memory_resource);
+        libcc2rs::put_static_value(__static);
+        std::cell::LazyCell::force(&*&raw const resource_104);
+    });
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut resource_104));
 }
 pub unsafe fn null_memory_resource_105() -> *mut std_pmr_memory_resource {
     let _noexcept = ::libcc2rs::NoExcept::new();
+    resource_106_guard.init_unsafe(|| unsafe {
+        let __static: *mut std_pmr_memory_resource = (base_ptr!(
+            {
+                let __p: *mut std_pmr___cpp2rust_null_resource =
+                    Box::leak(Box::new(<std_pmr___cpp2rust_null_resource>::zero_init()));
+                std_pmr___cpp2rust_null_resource::constructor_1(__p);
+                __p
+            },
+            __base
+        ) as *mut std_pmr_memory_resource);
+        libcc2rs::put_static_value(__static);
+        std::cell::LazyCell::force(&*&raw const resource_106);
+    });
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut resource_106));
 }
 pub unsafe fn __cpp2rust_default_resource_107() -> LvalueRef<std_atomic_std_pmr_memory_resource_ptr_>
 {
+    std::cell::LazyCell::force(&*&raw const resource_108);
     return LvalueRef::bind(
         &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut resource_108)),
     );
@@ -5407,30 +5459,11 @@ pub unsafe fn operator_eq_65(
     });
 }
 static mut resource_104: std::cell::LazyCell<*mut std_pmr_memory_resource> =
-    std::cell::LazyCell::new(|| unsafe {
-        (base_ptr!(
-            {
-                let __p: *mut std_pmr___cpp2rust_new_delete_resource = Box::leak(Box::new(
-                    <std_pmr___cpp2rust_new_delete_resource>::zero_init(),
-                ));
-                std_pmr___cpp2rust_new_delete_resource::constructor_1(__p);
-                __p
-            },
-            __base
-        ) as *mut std_pmr_memory_resource)
-    });
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
+static resource_104_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 static mut resource_106: std::cell::LazyCell<*mut std_pmr_memory_resource> =
-    std::cell::LazyCell::new(|| unsafe {
-        (base_ptr!(
-            {
-                let __p: *mut std_pmr___cpp2rust_null_resource =
-                    Box::leak(Box::new(<std_pmr___cpp2rust_null_resource>::zero_init()));
-                std_pmr___cpp2rust_null_resource::constructor_1(__p);
-                __p
-            },
-            __base
-        ) as *mut std_pmr_memory_resource)
-    });
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
+static resource_106_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 static mut resource_108: std::cell::LazyCell<Box<std_atomic_std_pmr_memory_resource_ptr_>> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -6841,9 +6874,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_110() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_113);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_113)).__base);
 }
 pub unsafe fn system_category_111() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_114);
     return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_114)).__base);
 }
 #[repr(C)]

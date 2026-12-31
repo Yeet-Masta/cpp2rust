@@ -1,7 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{FdRegistry, Ptr, c_status};
+use crate::{AnyPtr, FdRegistry, Ptr, c_status, with_foreign_errno};
+use std::ffi::c_char;
+use std::os::fd::AsRawFd;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 
 pub fn c_link(from: Ptr<i8>, to: Ptr<i8>) -> i32 {
@@ -83,4 +85,90 @@ pub fn c_dup2(old: i32, new: i32) -> i32 {
 
 pub fn c_fsync(fd: i32) -> i32 {
     c_status(FdRegistry::with_fd(fd, |fd| nix::unistd::fsync(fd)))
+}
+
+pub fn c_getgroups(count: i32, groups: Ptr<u32>) -> i32 {
+    let mut found = vec![0; usize::try_from(count).unwrap_or(0)];
+    let result = with_foreign_errno(|| unsafe { libc::getgroups(count, found.as_mut_ptr()) });
+    if count > 0 {
+        for (i, group) in found.iter().take(result.max(0) as usize).enumerate() {
+            groups.offset(i).write(*group);
+        }
+    }
+    result
+}
+
+// The string that a function of C writes to a buffer.
+fn string_from(fill: impl FnOnce(*mut c_char, usize) -> i32) -> Ptr<i8> {
+    let mut buffer = vec![0_u8; 256];
+    match fill(buffer.as_mut_ptr().cast(), buffer.len() - 1) {
+        0 => {
+            buffer.truncate(buffer.iter().position(|&c| c == 0).unwrap());
+            Ptr::alloc_c_str(&buffer)
+        }
+        error => {
+            crate::cpp2rust_errno().write(error);
+            Ptr::null()
+        }
+    }
+}
+
+pub fn c_getlogin() -> Ptr<i8> {
+    string_from(|buffer, size| unsafe { unsafe_unistd::getlogin_r(buffer, size) })
+}
+
+pub fn c_ttyname(fd: i32) -> Ptr<i8> {
+    string_from(|buffer, size| {
+        FdRegistry::with_fd(fd, |fd| unsafe {
+            libc::ttyname_r(fd.as_raw_fd(), buffer, size)
+        })
+    })
+}
+
+pub fn c_ctermid(buffer: Ptr<i8>) -> Ptr<i8> {
+    if buffer.is_null() {
+        return Ptr::alloc_c_str(b"/dev/tty");
+    }
+    buffer.write_c_bytes(b"/dev/tty\0");
+    buffer
+}
+
+pub fn c_confstr(name: i32, buffer: Ptr<i8>, size: usize) -> usize {
+    let mut value = vec![0_u8; size];
+    let place = if size == 0 {
+        std::ptr::null_mut()
+    } else {
+        value.as_mut_ptr().cast()
+    };
+    let needed = with_foreign_errno(|| unsafe { libc::confstr(name, place, size) });
+    if needed > 0 && size > 0 {
+        value.truncate(needed.min(size));
+        buffer.write_c_bytes(&value);
+    }
+    needed
+}
+
+pub fn c_getentropy(buffer: AnyPtr, size: usize) -> i32 {
+    buffer.reinterpret_cast::<u8>().with_slice_mut(size, |to| {
+        with_foreign_errno(|| unsafe { libc::getentropy(to.as_mut_ptr().cast(), size) })
+    })
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_getrandom(buffer: AnyPtr, size: usize, flags: u32) -> isize {
+    buffer.reinterpret_cast::<u8>().with_slice_mut(size, |to| {
+        with_foreign_errno(|| unsafe { libc::getrandom(to.as_mut_ptr().cast(), size, flags) })
+    })
+}
+
+/// The functions of the unsafe model that the libc crate doesn't have.
+pub mod unsafe_unistd {
+    use libc::c_char;
+
+    unsafe extern "C" {
+        pub fn getlogin_r(buffer: *mut c_char, size: usize) -> i32;
+        pub fn ctermid(buffer: *mut c_char) -> *mut c_char;
+        #[cfg(target_os = "linux")]
+        pub fn get_current_dir_name() -> *mut c_char;
+    }
 }

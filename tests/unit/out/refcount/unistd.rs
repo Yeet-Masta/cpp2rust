@@ -318,7 +318,7 @@ pub fn test_ftruncate_5() {
         true => 0,
         false => -1,
     };
-    0;
+    libcc2rs::c_fflush(((fp).clone()));
     let mut fd: i32 = (fp).with(|__f| __f.fd);
     assert!(
         (match FdRegistry::with_fd((fd), |__fd| nix::unistd::ftruncate(

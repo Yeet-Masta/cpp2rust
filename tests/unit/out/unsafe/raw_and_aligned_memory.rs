@@ -399,6 +399,7 @@ unsafe fn main_0() -> i32 {
         c"%zu\n".as_ptr() as *const libc::c_char,
         (::std::mem::align_of::<[u128; 2]>()),
     );
+    std::cell::LazyCell::force(&*&raw const ls_11);
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
         ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut ls_11))).as_ptr()),

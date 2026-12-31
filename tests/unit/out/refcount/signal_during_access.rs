@@ -276,14 +276,12 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                ({
-                    ::libcc2rs::foreign_function!(ualarm(a0: u32, a1: u32) -> u32)(200_u32, 200_u32)
-                });
+                ({ ualarm_foreign(200_u32, 200_u32) });
                 'loop_: while (::libcc2rs::VolatileAccess::new()
                     .get({ n_5.with(|rc| *rc.borrow()) })
                     < (300 * (i + 1)))
                 {}
-                ({ ::libcc2rs::foreign_function!(ualarm(a0: u32, a1: u32) -> u32)(0_u32, 0_u32) });
+                ({ ualarm_foreign(0_u32, 0_u32) });
             }
             i.postfix_inc();
         }
@@ -325,6 +323,7 @@ fn main_0() -> i32 {
     );
     0
 }
+::libcc2rs::foreign_function!(ualarm_foreign = ualarm(a0: u32 , a1: u32 , ) -> u32 );
 pub fn __cpp2rust_init_globals() {
     let _ = __cpp2rust_actions_1.with(|_| ());
     let _ = n_5.with(|_| ());

@@ -226,3 +226,11 @@ fn f30(a0: i32, a1: Ptr<Timespec>) -> i32 {
         }
     }
 }
+
+fn f31(a0: Ptr<Tm>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_time_text(libcc2rs::c_asctime(a0), a1)
+}
+
+fn f32(a0: Ptr<i64>, a1: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_time_text(libcc2rs::c_ctime(a0), a1)
+}

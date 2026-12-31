@@ -20,7 +20,7 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d %d\n",
-        ({ ::libcc2rs::foreign_function!(getpgid(a0: i32) -> i32)(-5_i32,) }),
+        ({ getpgid_foreign(-5_i32,) }),
         (((libcc2rs::cpp2rust_errno().read()) == libc::ESRCH) as i32)
     );
     printf!(
@@ -34,29 +34,14 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        ((({
-            apply_0(
-                FnPtr::<fn(i32) -> i32>::new(::libcc2rs::foreign_function!(getsid(a0: i32) -> i32)),
-                0,
-            )
-        }) > 0) as i32)
+        ((({ apply_0(FnPtr::<fn(i32) -> i32>::new(getsid_foreign), 0,) }) > 0) as i32)
     );
-    printf!(
-        b"%f\n",
-        ({ ::libcc2rs::foreign_function!(drem(a0: f64, a1: f64) -> f64)(7.5_f64, 2_f64,) })
-    );
-    printf!(
-        b"%d\n",
-        ((({ ::libcc2rs::foreign_function!(nice(a0: i32) -> i32)(0,) }) >= -20_i32) as i32)
-    );
+    printf!(b"%f\n", ({ drem_foreign(7.5_f64, 2_f64,) }));
+    printf!(b"%d\n", ((({ nice_foreign(0,) }) >= -20_i32) as i32));
     libcc2rs::cpp2rust_errno().write(0);
     printf!(
         b"%ld\n",
-        ({
-            ::libcc2rs::foreign_function!(a64l(a0: Ptr<i8>) -> i64)(Ptr::<i8>::from_string_literal(
-                b"abc",
-            ))
-        })
+        ({ a64l_foreign(Ptr::<i8>::from_string_literal(b"abc"),) })
     );
     printf!(
         b"%d\n",
@@ -74,14 +59,10 @@ fn main_0() -> i32 {
         b"%d\n",
         (((libcc2rs::cpp2rust_errno().read()) == libc::ENOTDIR) as i32)
     );
-    printf!(
-        b"%d %d\n",
-        ({ ::libcc2rs::foreign_function!(ffsl(a0: i64) -> i32)(8_i64,) }),
-        {
-            ::std::thread::sleep(::std::time::Duration::from_micros((1_u32) as u64));
-            0
-        }
-    );
+    printf!(b"%d %d\n", ({ ffsl_foreign(8_i64,) }), {
+        ::std::thread::sleep(::std::time::Duration::from_micros((1_u32) as u64));
+        0
+    });
     libcc2rs::c_setenv(
         (Ptr::<i8>::from_string_literal(b"X_Y")),
         (Ptr::<i8>::from_string_literal(b"1")),
@@ -98,4 +79,10 @@ fn main_0() -> i32 {
     });
     0
 }
+::libcc2rs::foreign_function!(getpgid_foreign = getpgid(a0: i32 , ) -> i32 );
+::libcc2rs::foreign_function!(getsid_foreign = getsid(a0: i32 , ) -> i32 );
+::libcc2rs::foreign_function!(drem_foreign = drem(a0: f64 , a1: f64 , ) -> f64 );
+::libcc2rs::foreign_function!(nice_foreign = nice(a0: i32 , ) -> i32 );
+::libcc2rs::foreign_function!(a64l_foreign = a64l(a0: Ptr< i8 > [libcc2rs::ForeignExtent::String], ) -> i64 );
+::libcc2rs::foreign_function!(ffsl_foreign = ffsl(a0: i64 , ) -> i32 );
 pub fn __cpp2rust_init_globals() {}

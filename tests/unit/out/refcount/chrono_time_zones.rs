@@ -5101,6 +5101,43 @@ pub const std_errc_too_many_links: std_errc = 31;
 pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
 pub const std_errc_value_too_large: std_errc = 75;
 pub const std_errc_wrong_protocol_type: std_errc = 91;
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(16)]
+pub struct __pthread_internal_list {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __prev: Ptr<__pthread_internal_list>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub __next: Ptr<__pthread_internal_list>,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(40)]
+pub struct __pthread_mutex_s {
+    #[offset(0)]
+    pub __lock: i32,
+    #[offset(4)]
+    pub __count: u32,
+    #[offset(8)]
+    pub __owner: i32,
+    #[offset(12)]
+    pub __nusers: u32,
+    #[offset(16)]
+    pub __kind: i32,
+    #[offset(20)]
+    pub __spins: i16,
+    #[offset(22)]
+    pub __elision: i16,
+    #[offset(24)]
+    #[byte_size(16)]
+    pub __list: __pthread_internal_list,
+}
 pub fn operator_eq_111(
     _a0: LvalueRef<Const<std_to_chars_result>>,
     _a1: LvalueRef<Const<std_to_chars_result>>,
@@ -8122,9 +8159,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub fn generic_category_153() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_156.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_156.with(|v| v.as_pointer()), __base));
 }
 pub fn system_category_154() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_157.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_157.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
@@ -16500,6 +16539,29 @@ impl std_chrono_leap_second {
     }
 }
 pub fn __leap_seconds_246() -> LvalueRef<Const<CxxVector<std_chrono_leap_second>>> {
+    leaps_247_guard.init(||  { let __static: Value<CxxVector<std_chrono_leap_second> >  = Rc::new(RefCell::new({ let __v: Value<CxxVector<std_chrono_leap_second> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { ({ (FnPtr::<fn(Ptr< CxxVector<std_chrono_leap_second> > ,)>::new ( | __return: Ptr< CxxVector<std_chrono_leap_second> > , | { { object!(list, (CxxVector<std_chrono_leap_second> ), |list| CxxVector::construct((list.clone()), ()) ); ;
+;
+{ temporary!(__tmp_482: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..27).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_481: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range3 : Ptr< CxxInitializerList<i32> > = temporary!(__tmp_481 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_482 = Rc::new(RefCell::new(Box::<[_]>::from( [ 912 , 1096 , 1461 , 1826 , 2191 , 2557 , 2922 , 3287 , 3652 , 4199 , 4564 , 4929 , 5660 , 6574 , 7305 , 7670 , 8217 , 8582 , 8947 , 9496 , 10043 , 10592 , 13149 , 14245 , 15522 , 16617 , 17167 , ] ) ))).decay() ), 27) ))) ;
+;
+;
+let __begin3 : Value<Ptr< i32 > > = Rc::new(RefCell::new(({ ((*__range3.upgrade().deref()) ).begin() }) )) ;
+;
+;
+let __end3 : Value<Ptr< i32 > > = Rc::new(RefCell::new(({ ((*__range3.upgrade().deref()) ).end() }) )) ;
+;
+;
+'loop_: for _ in Iterator::new( (__begin3 .as_pointer() ).bind_lvalue() , (__end3 .as_pointer() ).bind_lvalue_const() ) { let day : Value<i32 > = Rc::new(RefCell::new(( (*__begin3.borrow()) .read() ) )) ;
+;
+;
+{ temporary!(__tmp_484: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_483: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_485: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));CxxVector::push_back((list .as_pointer() ).bind_lvalue(), ({ let __v: Value<std_chrono_leap_second > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_leap_second::constructor_1(__v.as_pointer(), { let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_483, std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(__tmp_483.as_pointer(), LvalueRef::bind(temporary!(__tmp_484, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(__tmp_484.as_pointer(), LvalueRef::bind(day .as_pointer() )) ) )) ) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { let __v: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_485 = Rc::new(RefCell::new(1 ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } ;
+} } CxxVector::construct((__return.clone()), ((list .as_pointer() ).bind_rvalue(),)) ;
+return ;
+;
+} } ) ).clone() }) .call ( __v.as_pointer() , ) } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ; libcc2rs::put_static_value(__static); let _ = leaps_247.with(|_| ()); });
     return LvalueRef::bind(leaps_247.with(|v| v.as_pointer()));
 }
 thread_local!(
@@ -17517,35 +17579,7 @@ pub fn clock_cast_260(
 }
 thread_local!(
     static leaps_247: Value<CxxVector<std_chrono_leap_second>> = {
-        let __static: Value<CxxVector<std_chrono_leap_second>> = Rc::new(RefCell::new({
-            let __v: Value<CxxVector<std_chrono_leap_second>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
-                ({ (FnPtr::<fn(Ptr< CxxVector<std_chrono_leap_second> > ,)>::new ( | __return: Ptr< CxxVector<std_chrono_leap_second> > , | { { object!(list, (CxxVector<std_chrono_leap_second> ), |list| CxxVector::construct((list.clone()), ()) ); ;
-;
-{ temporary!(__tmp_482: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..27).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_481: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range3 : Ptr< CxxInitializerList<i32> > = temporary!(__tmp_481 = Rc::new(RefCell::new(CxxInitializerList::new((temporary!(__tmp_482 = Rc::new(RefCell::new(Box::<[_]>::from( [ 912 , 1096 , 1461 , 1826 , 2191 , 2557 , 2922 , 3287 , 3652 , 4199 , 4564 , 4929 , 5660 , 6574 , 7305 , 7670 , 8217 , 8582 , 8947 , 9496 , 10043 , 10592 , 13149 , 14245 , 15522 , 16617 , 17167 , ] ) ))).decay() ), 27) ))) ;
-;
-;
-let __begin3 : Value<Ptr< i32 > > = Rc::new(RefCell::new(({ ((*__range3.upgrade().deref()) ).begin() }) )) ;
-;
-;
-let __end3 : Value<Ptr< i32 > > = Rc::new(RefCell::new(({ ((*__range3.upgrade().deref()) ).end() }) )) ;
-;
-;
-'loop_: for _ in Iterator::new( (__begin3 .as_pointer() ).bind_lvalue() , (__end3 .as_pointer() ).bind_lvalue_const() ) { let day : Value<i32 > = Rc::new(RefCell::new(( (*__begin3.borrow()) .read() ) )) ;
-;
-;
-{ temporary!(__tmp_484: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_483: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_485: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));CxxVector::push_back((list .as_pointer() ).bind_lvalue(), ({ let __v: Value<std_chrono_leap_second > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_leap_second::constructor_1(__v.as_pointer(), { let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_483, std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(__tmp_483.as_pointer(), LvalueRef::bind(temporary!(__tmp_484, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(__tmp_484.as_pointer(), LvalueRef::bind(day .as_pointer() )) ) )) ) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { let __v: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_chrono_duration_long__std_ratio_1__1__::constructor_3_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_485 = Rc::new(RefCell::new(1 ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } ;
-} } CxxVector::construct((__return.clone()), ((list .as_pointer() ).bind_rvalue(),)) ;
-return ;
-;
-} } ) ).clone() }) .call ( __v.as_pointer() , )
-            });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static: Value<CxxVector<std_chrono_leap_second>> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 leaps_247.with(Value::clone).as_pointer(),
@@ -17554,6 +17588,7 @@ return ;
         __static
     };
 );
+static leaps_247_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -19534,6 +19569,7 @@ impl std_chrono_time_zone {
     }
     fn __load(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
+        let _ = loading_274.with(|_| ());
         object!(
             lock,
             std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(
@@ -21747,6 +21783,16 @@ impl std_chrono_tzdb_list {
     }
 }
 pub fn get_tzdb_list_283() -> LvalueRef<std_chrono_tzdb_list> {
+    list_284_guard.init(|| {
+        let __static: Value<std_chrono_tzdb_list> = {
+            let __v: Value<std_chrono_tzdb_list> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_chrono_tzdb_list::constructor_1(__v.as_pointer());
+            __v
+        };
+        libcc2rs::put_static_value(__static);
+        let _ = list_284.with(|_| ());
+    });
     return LvalueRef::bind(list_284.with(|v| v.as_pointer()));
 }
 pub fn get_tzdb_285() -> LvalueRef<Const<std_chrono_tzdb>> {
@@ -21997,12 +22043,7 @@ thread_local!(
 );
 thread_local!(
     static list_284: Value<std_chrono_tzdb_list> = {
-        let __static: Value<std_chrono_tzdb_list> = {
-            let __v: Value<std_chrono_tzdb_list> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_tzdb_list::constructor_1(__v.as_pointer());
-            __v
-        };
+        let __static: Value<std_chrono_tzdb_list> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 list_284.with(Value::clone).as_pointer(),
@@ -22011,6 +22052,7 @@ thread_local!(
         __static
     };
 );
+static list_284_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 thread_local!(
     pub static __chrono_year_291: Value<i32> = Rc::new(RefCell::new(1));
 );

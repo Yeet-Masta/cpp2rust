@@ -86,12 +86,15 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub fn count_4() -> i32 {
+    let _ = t_5.with(|_| ());
     return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn count_7() -> i32 {
+    let _ = t_8.with(|_| ());
     return (*(*n_9.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn count_10() -> i32 {
+    let _ = t_11.with(|_| ());
     return (*(*n_12.with(Value::clone).borrow_mut()).prefix_inc());
 }
 thread_local!(
@@ -188,6 +191,7 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
+    let _ = t_19.with(|_| ());
     return (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc());
 }
 thread_local!(

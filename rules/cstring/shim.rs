@@ -178,3 +178,49 @@ pub fn c_memccpy(to: AnyPtr, from: AnyPtr, c: i32, size: usize) -> AnyPtr {
     }
     AnyPtr::default()
 }
+
+pub fn c_strlcpy(to: Ptr<i8>, from: Ptr<i8>, size: usize) -> usize {
+    let mut bytes = from.to_c_u8_bytes();
+    let length = bytes.len();
+    if size > 0 {
+        bytes.truncate(size - 1);
+        bytes.push(0);
+        to.write_c_bytes(&bytes);
+    }
+    length
+}
+
+pub fn c_strlcat(to: Ptr<i8>, from: Ptr<i8>, size: usize) -> usize {
+    let length = (0..size)
+        .find(|&i| to.offset(i).read() == 0)
+        .unwrap_or(size);
+    length + c_strlcpy(to.offset(length), from, size - length)
+}
+
+/// The functions of the unsafe model, which old C libraries don't have.
+pub mod unsafe_cstring {
+    use std::ffi::{CStr, c_char};
+
+    /// # Safety
+    /// Same contract as C's `strlcpy`.
+    pub unsafe fn strlcpy(to: *mut c_char, from: *const c_char, size: usize) -> usize {
+        let length = unsafe { CStr::from_ptr(from) }.count_bytes();
+        if size > 0 {
+            let copied = length.min(size - 1);
+            unsafe {
+                to.copy_from_nonoverlapping(from, copied);
+                to.add(copied).write(0);
+            }
+        }
+        length
+    }
+
+    /// # Safety
+    /// Same contract as C's `strlcat`.
+    pub unsafe fn strlcat(to: *mut c_char, from: *const c_char, size: usize) -> usize {
+        unsafe {
+            let length = libc::strnlen(to, size);
+            length + strlcpy(to.add(length), from, size - length)
+        }
+    }
+}

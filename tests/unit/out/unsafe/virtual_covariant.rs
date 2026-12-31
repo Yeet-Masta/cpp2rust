@@ -907,6 +907,7 @@ impl Node {
 impl Node {
     pub unsafe fn label(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<libc::c_char>>> {
         let this = (this.as_ptr() as *const Node);
+        std::cell::LazyCell::force(&*&raw const s_16);
         return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut s_16)));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Node>>) {

@@ -22,7 +22,7 @@ pub const Tag_enum_TAG_ONE: Tag_enum = 1;
 pub const Tag_enum_TAG_TWO: Tag_enum = 2;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Entry {
+pub struct Entry_ {
     pub name: *const libc::c_char,
     pub color: Color,
     pub opt: Option_,
@@ -33,19 +33,19 @@ pub static mut global_opt_1: std::cell::LazyCell<Option_> =
     std::cell::LazyCell::new(|| unsafe { Option__OPT_B });
 pub static mut global_tag_2: std::cell::LazyCell<Tag_enum> =
     std::cell::LazyCell::new(|| unsafe { Tag_enum_TAG_TWO });
-pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell::new(|| unsafe {
+pub static mut entries_3: std::cell::LazyCell<[Entry_; 3]> = std::cell::LazyCell::new(|| unsafe {
     [
-        Entry {
+        Entry_ {
             name: (c"first".as_ptr().cast_mut()).cast_const(),
             color: Color_RED,
             opt: Option__OPT_NONE,
         },
-        Entry {
+        Entry_ {
             name: (c"second".as_ptr().cast_mut()).cast_const(),
             color: Color_GREEN,
             opt: Option__OPT_A,
         },
-        Entry {
+        Entry_ {
             name: (c"third".as_ptr().cast_mut()).cast_const(),
             color: Color_BLUE,
             opt: Option__OPT_C,
@@ -211,8 +211,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut pp: *mut *const libc::c_char = (&mut names[(idx) as usize] as *mut *const libc::c_char);
     assert!((((*(*pp).offset((0) as isize)) as i32) == ('g' as i32)));
-    let mut pe: *mut Entry = (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))
-        [(idx) as usize] as *mut Entry);
+    let mut pe: *mut Entry_ = (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))
+        [(idx) as usize] as *mut Entry_);
     assert!((((*pe).opt as u32) == ((Option__OPT_A as i32) as u32)));
     return 0;
 }

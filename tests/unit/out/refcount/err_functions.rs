@@ -87,7 +87,7 @@ fn main_0() -> i32 {
         return 1;
     }
     ({ print_0(FnPtr::<fn(Ptr<i8>, Box<[VaArg]>)>::new(warnx_pointer_3)) });
-    0;
+    libcc2rs::c_fflush((libcc2rs::c_stderr()));
     ({ show_2({ (*fds.borrow())[(0) as usize] }) });
     libcc2rs::cpp2rust_errno().write(libc::ENOENT);
     ({ print_0(FnPtr::<fn(Ptr<i8>, Box<[VaArg]>)>::new(warn_pointer_4)) });

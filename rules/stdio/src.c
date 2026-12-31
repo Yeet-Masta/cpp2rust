@@ -164,3 +164,41 @@ typedef struct _IO_FILE t4;
 #endif
 
 int (*f63)(char *, const char *, ...) = sprintf;
+
+FILE *f64(void *a0, size_t a1, const char *a2) { return fmemopen(a0, a1, a2); }
+
+FILE *f65(char **a0, size_t *a1) { return open_memstream(a0, a1); }
+
+int f66(FILE *a0) { return (getc_unlocked)(a0); }
+
+int f67(FILE *a0) { return fgetc_unlocked(a0); }
+
+int f68(void) { return (getchar_unlocked)(); }
+
+int f69(int a0, FILE *a1) { return (putc_unlocked)(a0, a1); }
+
+int f70(int a0, FILE *a1) { return fputc_unlocked(a0, a1); }
+
+int f71(int a0) { return (putchar_unlocked)(a0); }
+
+size_t f72(void *a0, size_t a1, size_t a2, FILE *a3) {
+  return fread_unlocked(a0, a1, a2, a3);
+}
+
+size_t f73(const void *a0, size_t a1, size_t a2, FILE *a3) {
+  return fwrite_unlocked(a0, a1, a2, a3);
+}
+
+void f74(FILE *a0) { return flockfile(a0); }
+
+void f75(FILE *a0) { return funlockfile(a0); }
+
+int f76(FILE *a0) { return ftrylockfile(a0); }
+
+void f77(FILE *a0, char *a1, size_t a2) { return setbuffer(a0, a1, a2); }
+
+void f78(FILE *a0) { return setlinebuf(a0); }
+
+int f79(FILE *a0) { return getw(a0); }
+
+int f80(int a0, FILE *a1) { return putw(a0, a1); }

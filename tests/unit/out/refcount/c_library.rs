@@ -218,16 +218,18 @@ pub fn numbers_3() {
     let mut r: i32 = libcc2rs::c_rand_r((seed.as_pointer()));
     printf!(b"%d %u\n", r, (*seed.borrow()));
     let m: Value<AnyPtr> = Rc::new(RefCell::new((AnyPtr::default())));
-    if (libcc2rs::c_posix_memalign((m.as_pointer()), (128_usize)) == 0) {
+    if (libcc2rs::c_posix_memalign((m.as_pointer()), (64_usize), (128_usize)) == 0) {
         {
             (*m.borrow()).memset((1) as u8, (128_usize));
             ({ (*m.borrow()).clone() })
         };
         libcc2rs::c_free(({ (*m.borrow()).clone() }));
     }
-    let mut q: Ptr<i32> =
-        libcc2rs::c_malloc(((16_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
-            .reinterpret_cast::<i32>();
+    let mut q: Ptr<i32> = libcc2rs::c_aligned_alloc(
+        (16_usize),
+        ((16_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))),
+    )
+    .reinterpret_cast::<i32>();
     elem!(q, 3).write(4);
     printf!(b"%d\n", (elem!(q, 3).read()));
     libcc2rs::c_free(((q).to_any()));
@@ -498,7 +500,7 @@ pub fn files_6() {
     };
     let mut status: i32 = libcc2rs::c_pclose(((p).clone()));
     printf!(b"%s%d\n", buf.decay(), status);
-    0;
+    libcc2rs::c_fflush((libcc2rs::c_stdout()));
     printf!(
         b"%d\n",
         libcc2rs::c_system((Ptr::<i8>::from_string_literal(b"exit 2")))
@@ -536,7 +538,7 @@ pub fn files_6() {
         })
         .is_null()) as i32)
     );
-    0;
+    libcc2rs::c_fflush((libcc2rs::c_stdout()));
     libcc2rs::c_dprintf(
         (1),
         (Ptr::<i8>::from_string_literal(b"direct %d\n")),

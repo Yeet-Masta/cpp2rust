@@ -68,6 +68,7 @@ thread_local!(
     };
 );
 pub fn never_called_1() {
+    let _ = never_constructed_2.with(|_| ());
     ({
         Tracker::touch(LvalueRef::bind(
             never_constructed_2.with(|v| v.as_pointer()),
@@ -93,6 +94,7 @@ thread_local!(
     };
 );
 pub fn local_static_during_global_init_4() -> LvalueRef<Const<Tracker>> {
+    let _ = during_init_5.with(|_| ());
     return LvalueRef::bind(during_init_5.with(|v| v.as_pointer()));
 }
 thread_local!(
@@ -197,6 +199,7 @@ thread_local!(
     };
 );
 pub fn run_local_static_12() {
+    let _ = during_main_13.with(|_| ());
     ({ Tracker::touch(LvalueRef::bind(during_main_13.with(|v| v.as_pointer()))) });
 }
 pub fn test_14() {

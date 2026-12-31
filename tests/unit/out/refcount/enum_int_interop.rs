@@ -24,7 +24,7 @@ pub const Tag__TAG_TWO: Tag_ = 2;
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct Entry {
+pub struct Entry_ {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
@@ -43,18 +43,18 @@ thread_local!(
     pub static global_tag_2: Value<Tag_> = Rc::new(RefCell::new(Tag__TAG_TWO));
 );
 thread_local!(
-    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Entry {
+    pub static entries_3: Value<Box<[Entry_]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"first"),
             color: Color_RED,
             opt: Option__OPT_NONE,
         },
-        Entry {
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"second"),
             color: Color_GREEN,
             opt: Option__OPT_A,
         },
-        Entry {
+        Entry_ {
             name: Ptr::<i8>::from_string_literal(b"third"),
             color: Color_BLUE,
             opt: Option__OPT_C,

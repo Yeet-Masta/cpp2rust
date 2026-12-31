@@ -212,14 +212,12 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (3)) {
             'for_body: {
-                ::libcc2rs::foreign_function_unsafe!(ualarm(a0: u32, a1: u32) -> u32)(
-                    200_u32, 200_u32,
-                );
+                ualarm_foreign(200_u32, 200_u32);
                 'loop_: while ((::libcc2rs::volatile_load_unsafe(
                     &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_5)),
                 )) < ((300) * ((i) + (1))))
                 {}
-                ::libcc2rs::foreign_function_unsafe!(ualarm(a0: u32, a1: u32) -> u32)(0_u32, 0_u32);
+                ualarm_foreign(0_u32, 0_u32);
             }
             i.postfix_inc();
         }
@@ -269,6 +267,7 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
+::libcc2rs::foreign_function_unsafe!(ualarm_foreign = ualarm(a0: u32 , a1: u32 , ) -> u32 );
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const __cpp2rust_actions_1);
     std::cell::LazyCell::force(&*&raw const n_5);

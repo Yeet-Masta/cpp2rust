@@ -887,6 +887,8 @@ fn main_0() -> i32 {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
+    st_6_guard.init(||  { let __static: Ptr< B >  = { let __tmp_45 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_45.init({ temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_46 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"st" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_45.as_value().as_pointer())) })); __tmp_45.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = st_6.with(|_| ()); });
     {
         {
             let mut __tmp_47 = {
@@ -964,31 +966,7 @@ fn main_0() -> i32 {
     0
 }
 thread_local!(
-    static __tmp_45: Value<D> = {
-        let __static: Value<D> = {
-            temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Rc::new(RefCell::new({
-                let __v: Value<D> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                D::constructor_1(
-                    __v.as_pointer(),
-                    ParameterObject::bind(temporary!(
-                        __tmp_46 = Rc::new(RefCell::new({
-                            let mut __bytes = (Ptr::<i8>::from_string_literal(b"st")).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        }))
-                    )),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                __tmp_45.with(Value::clone).as_pointer(),
-            ))
-        });
-        __static
-    };
-    static st_6: Ptr<B> = field_ptr!(__tmp_45.with(Value::as_pointer), __base);
+    static st_6: Ptr<B> = libcc2rs::take_static_value();
 );
+static st_6_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn __cpp2rust_init_globals() {}

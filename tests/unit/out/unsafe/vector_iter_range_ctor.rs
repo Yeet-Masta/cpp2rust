@@ -960,11 +960,11 @@ impl Observer {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Entry {
+pub struct Entry_ {
     pub key: i32,
     pub mutated: bool,
 }
-impl Entry {
+impl Entry_ {
     pub unsafe fn constructor_1(this: *mut Self, e: LvalueRef<(i32, i32)>) {
         let e = (e.as_ptr() as *mut (i32, i32));
         (&raw mut (*this).key).write((*e).0);
@@ -1220,13 +1220,13 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!((((*(v10).element((0_usize))).mutated) && ((counters[(0) as usize].hits) == (3))));
-    object!(v11, (CxxVector<Entry>), |v11| {
+    object!(v11, (CxxVector<Entry_>), |v11| {
         temporary!(__tmp_30: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_31: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
         {
             Constructor::construct((v11), ());
             let mut __pos = (*(v11)).end();
-            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v11).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_30 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_31 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), );
+            CxxVector::<Entry_ , CxxAllocator<Entry_> >::insert_iterators( (v11).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_30 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_31 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) )).bind_parameter_object(), );
         }
     });
     {
@@ -1234,13 +1234,13 @@ unsafe fn main_0() -> i32 {
         assert!((( (*(v11 ).element((0_usize ))) . mutated ) && ( ( ( (*(v11 ).element((2_usize ))) . key ) == ( 3 ) ) ) && ( ( ( ( * ((( { temporary!(__tmp_32 = 3 ); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_32 ) , ) } ) ).as_ptr() as *mut i32 ) ) ) == ( 31 ) ) ) ))
     };
     let cm: *const std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ = &m;
-    object!(v12, (CxxVector<Entry>), |v12| {
+    object!(v12, (CxxVector<Entry_>), |v12| {
         temporary!(__tmp_33: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ = ZeroInitialization::zero_init());
         temporary!(__tmp_34: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ = ZeroInitialization::zero_init());
         {
             Constructor::construct((v12), ());
             let mut __pos = (*(v12)).end();
-            CxxVector::<Entry , CxxAllocator<Entry> >::insert_iterators( (v12).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_33 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_34 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), );
+            CxxVector::<Entry_ , CxxAllocator<Entry_> >::insert_iterators( (v12).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_33 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_19 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), (temporary!(__tmp_34 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_22 ( LvalueRef::bind(&raw const ( * cm ) . __base ) , ) )).bind_parameter_object(), );
         }
     });
     {
@@ -1331,18 +1331,18 @@ impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
         Observer::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-impl Constructor<(LvalueRef<(i32, i32)>,)> for Entry {
+impl Constructor<(LvalueRef<(i32, i32)>,)> for Entry_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut (i32, i32));
-        Entry::constructor_1(__return, LvalueRef::bind(args));
+        Entry_::constructor_1(__return, LvalueRef::bind(args));
     }
 }
-impl Constructor<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
+impl Constructor<(LvalueRef<Const<(i32, i32)>>,)> for Entry_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<(i32, i32)>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const (i32, i32));
-        Entry::constructor_2(__return, LvalueRef::bind(args));
+        Entry_::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>
@@ -1374,7 +1374,7 @@ impl Constructor<(RvalueRef<Self>,)> for Observer {
         __return.write((*args));
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Entry {
+impl Constructor<(RvalueRef<Self>,)> for Entry_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);

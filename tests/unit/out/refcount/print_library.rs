@@ -4224,9 +4224,11 @@ impl std___cpp2rust_system_category {
     }
 }
 pub fn generic_category_45() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_48.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_48.with(|v| v.as_pointer()), __base));
 }
 pub fn system_category_46() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_49.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_49.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]

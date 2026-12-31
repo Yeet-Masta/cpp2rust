@@ -2699,7 +2699,7 @@ fn main_0() -> i32 {
             printf!(b"%d ", x);
         }
     }
-    0;
+    libcc2rs::c_fflush((libcc2rs::c_stdout()));
     object!(l, std_list_int__std_allocator_int__::constructor_1());
     {
         temporary!(__tmp_18: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

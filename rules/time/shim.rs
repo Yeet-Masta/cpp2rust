@@ -241,3 +241,15 @@ pub fn c_strptime(string: Ptr<i8>, format: Ptr<i8>, time: Ptr<Tm>) -> Ptr<i8> {
     time.write(Tm::from_libc(&tm));
     string.offset(unsafe { end.offset_from(text.as_ptr()) })
 }
+
+/// Moves the text to the buffer of the program.
+pub fn c_time_text(text: Ptr<i8>, buffer: Ptr<i8>) -> Ptr<i8> {
+    if text.is_null() {
+        return text;
+    }
+    let mut bytes = text.to_c_u8_bytes();
+    bytes.push(0);
+    text.delete();
+    buffer.write_c_bytes(&bytes);
+    buffer
+}

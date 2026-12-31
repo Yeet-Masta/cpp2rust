@@ -812,6 +812,7 @@ pub fn cb_3(s: LvalueRef<Const<Vec<i8>>>) -> i32 {
 pub struct Reg {}
 impl Reg {
     pub fn all() -> LvalueRef<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> {
+        let _ = v_4.with(|_| ());
         return LvalueRef::bind(v_4.with(|v| v.as_pointer()));
     }
     pub fn constructor_1(this: Ptr<Self>, mut f: FnPtr<fn(LvalueRef<Base>, i32) -> i32>) {

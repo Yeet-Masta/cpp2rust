@@ -451,6 +451,7 @@ pub fn test_parentheses_and_pointers_15() {
     let mut whole: Ptr<Box<[u32]>> = (a.decay().reinterpret_cast::<u32>().to_array(2));
     index!(whole, 1).write(12_u32);
     assert!(({ ((*a.borrow())[(1) as usize] == 12) }));
+    let _ = lit_16.with(|_| ());
     assert!((((elem!(lit_16.with(Ptr::clone), 2).read()) as i32) == (('c' as i8) as i32)));
 }
 thread_local!(

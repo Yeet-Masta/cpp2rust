@@ -42,7 +42,7 @@ fn f6(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
 }
 
 fn f7(a0: Ptr<CFile>) -> i32 {
-    0
+    libcc2rs::c_fflush(a0)
 }
 
 fn f8() -> Ptr<CFile> {
@@ -365,4 +365,73 @@ fn f63(a0: Ptr<i8>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
     a0.write_c_bytes(&__b);
     elem!(a0, __b.len()).write(0);
     __b.len() as i32
+}
+
+fn f64(a0: AnyPtr, a1: usize, a2: Ptr<i8>) -> Ptr<CFile> {
+    libcc2rs::c_fmemopen(a0, a1, a2)
+}
+
+fn f65(a0: Ptr<Ptr<i8>>, a1: Ptr<usize>) -> Ptr<CFile> {
+    libcc2rs::c_open_memstream(a0, a1)
+}
+
+fn f66(a0: Ptr<CFile>) -> i32 {
+    a0.with_mut(|__f| __f.getc())
+}
+
+fn f67(a0: Ptr<CFile>) -> i32 {
+    a0.with_mut(|__f| __f.getc())
+}
+
+fn f68() -> i32 {
+    libcc2rs::c_stdin().with_mut(|__f| __f.getc())
+}
+
+fn f69(a0: i32, a1: Ptr<CFile>) -> i32 {
+    libcc2rs::c_fputc(a0, a1)
+}
+
+fn f70(a0: i32, a1: Ptr<CFile>) -> i32 {
+    libcc2rs::c_fputc(a0, a1)
+}
+
+fn f71(a0: i32) -> i32 {
+    libcc2rs::c_fputc(a0, libcc2rs::c_stdout())
+}
+
+fn f72(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
+    libcc2rs::c_fread(a0, a1, a2, a3)
+}
+
+fn f73(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
+    libcc2rs::c_fwrite(a0, a1, a2, a3)
+}
+
+fn f74(a0: Ptr<CFile>) {
+    libcc2rs::c_use_file(a0)
+}
+
+fn f75(a0: Ptr<CFile>) {
+    libcc2rs::c_use_file(a0)
+}
+
+fn f76(a0: Ptr<CFile>) -> i32 {
+    libcc2rs::c_use_file(a0);
+    0
+}
+
+fn f77(a0: Ptr<CFile>, a1: Ptr<i8>, a2: usize) {
+    libcc2rs::c_use_file(a0)
+}
+
+fn f78(a0: Ptr<CFile>) {
+    libcc2rs::c_use_file(a0)
+}
+
+fn f79(a0: Ptr<CFile>) -> i32 {
+    libcc2rs::c_getw(a0)
+}
+
+fn f80(a0: i32, a1: Ptr<CFile>) -> i32 {
+    libcc2rs::c_putw(a0, a1)
 }

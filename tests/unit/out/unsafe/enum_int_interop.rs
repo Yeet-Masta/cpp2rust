@@ -25,7 +25,7 @@ pub const Tag__TAG_TWO: Tag_ = 2;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Entry {
+pub struct Entry_ {
     pub name: *const libc::c_char,
     pub color: Color,
     pub opt: Option_,
@@ -36,19 +36,19 @@ pub static mut global_opt_1: std::cell::LazyCell<Option_> =
     std::cell::LazyCell::new(|| unsafe { Option__OPT_B });
 pub static mut global_tag_2: std::cell::LazyCell<Tag_> =
     std::cell::LazyCell::new(|| unsafe { Tag__TAG_TWO });
-pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell::new(|| unsafe {
+pub static mut entries_3: std::cell::LazyCell<[Entry_; 3]> = std::cell::LazyCell::new(|| unsafe {
     [
-        Entry {
+        Entry_ {
             name: c"first".as_ptr(),
             color: Color_RED,
             opt: Option__OPT_NONE,
         },
-        Entry {
+        Entry_ {
             name: c"second".as_ptr(),
             color: Color_GREEN,
             opt: Option__OPT_A,
         },
-        Entry {
+        Entry_ {
             name: c"third".as_ptr(),
             color: Color_BLUE,
             opt: Option__OPT_C,
