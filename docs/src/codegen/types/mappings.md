@@ -118,6 +118,31 @@ a[1] = 7;
 `shuffle` and `convert_from`. A cast between vectors of the same size keeps the
 bytes. The vectors of `bool` are not supported.
 
+The functions `__builtin_elementwise_*` and `__builtin_reduce_*` become closures
+on the elements.
+
+### SIMD instructions
+
+The functions of `<immintrin.h>` and of the other headers for x86 up to AVX2 are
+those with the same names in `std::arch`, which `libcc2rs::simd!` calls. The
+types `__m128i` and so on are `Vector`s that convert from and to those of
+`std::arch`:
+
+```rust
+let sum: Vector<[f32; 4], Align16> =
+    Vector::from(simd!(_mm_add_ps((a).into(), (b).into())));
+```
+
+`cpp2rust/library` has a version of each of these headers. It declares as
+functions the macros that take an immediate value, and defines the functions
+that take pointers, like `_mm_loadu_si128`, in C, so that the refcount model
+translates them, too.
+
+`std::arch` only inlines a function if the program is compiled for its
+instructions, with `-C target-feature=+avx2` or `-C target-cpu=native`. The
+program works without them if the processor has them. The vectors of MMX
+(`__m64`), which Rust doesn't have, and the headers of AVX-512 aren't supported.
+
 ## Typedefs and qualifiers
 
 Typedef names are looked up as type rules before being desugared, which is how

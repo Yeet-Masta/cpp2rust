@@ -43,6 +43,8 @@ pub use thread::{
 };
 
 mod complex;
+#[cfg(target_arch = "x86_64")]
+mod simd;
 mod vector;
 pub use complex::{CastFrom, Complex};
 pub use vector::*;

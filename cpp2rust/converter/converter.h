@@ -765,6 +765,10 @@ public:
 
   bool ConvertBitQuery(clang::CallExpr *expr);
 
+  bool ConvertElementwiseCall(clang::CallExpr *expr);
+
+  bool ConvertSimdCall(clang::CallExpr *expr);
+
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
   bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;

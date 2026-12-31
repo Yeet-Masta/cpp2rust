@@ -342,6 +342,20 @@ impl<L: Lanes, A: Alignment> crate::ZeroInitializationUnsafe for Vector<L, A> {
     }
 }
 
+impl<T: Lane, const N: usize, A: Alignment> Vector<[T; N], A> {
+    /// The results of `f` for the elements with the same index of each vector.
+    #[inline]
+    pub fn each<const K: usize>(vectors: [Self; K], f: impl Fn([T; K]) -> T) -> Self {
+        Self::new(std::array::from_fn(|i| f(vectors.map(|v| v.lanes[i]))))
+    }
+}
+
+/// Calls `f` like `Vector::each`, for scalars.
+#[inline]
+pub fn apply<T, const K: usize>(values: [T; K], f: impl Fn([T; K]) -> T) -> T {
+    f(values)
+}
+
 // The place of an element is found in the slice of them.
 impl<T, const N: usize, A> std::ops::Deref for Vector<[T; N], A> {
     type Target = [T];

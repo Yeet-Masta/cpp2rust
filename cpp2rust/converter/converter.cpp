@@ -13,9 +13,11 @@
 #include <clang/Sema/Template.h>
 #include <llvm/ADT/DenseMap.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/ADT/StringSwitch.h>
 #include <llvm/Support/ConvertUTF.h>
 #include <llvm/Support/ErrorHandling.h>
 #include <llvm/Support/Path.h>
+#include <llvm/Support/Regex.h>
 
 #include <algorithm>
 #include <format>
@@ -4088,6 +4090,27 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
     MarkFresh();
     return true;
   }
+  if (name == "__rdtsc" || name == "__builtin_ia32_rdtsc") {
+    EmitFresh(std::format("(::libcc2rs::simd!(_rdtsc()) as {})",
+                          GetUnsafeTypeAsString(expr->getType())));
+    return true;
+  }
+  if (name == "__builtin_ia32_pause") {
+    EmitFresh("::std::hint::spin_loop()");
+    return true;
+  }
+  if (name == "__builtin_cpu_init") {
+    EmitFresh("0");
+    return true;
+  }
+  if (name == "__builtin_cpu_supports") {
+    auto *feature = clang::cast<clang::StringLiteral>(
+        expr->getArg(0)->IgnoreParenImpCasts());
+    EmitFresh(std::format(
+        "(::std::arch::is_x86_feature_detected!(\"{}\") as {})",
+        feature->getString().str(), GetUnsafeTypeAsString(expr->getType())));
+    return true;
+  }
   if (name == "__builtin_assume_aligned") {
     auto *pointer = expr->getArg(0);
     bool is_const = pointer->getType()->getPointeeType().isConstQualified();
@@ -4241,6 +4264,156 @@ bool Converter::ConvertBitQuery(clang::CallExpr *expr) {
   return true;
 }
 
+// The builtin functions of clang on each element of vectors, or on a scalar,
+// and those that combine the elements of a vector.
+bool Converter::ConvertElementwiseCall(clang::CallExpr *expr) {
+  auto *callee = expr->getDirectCallee();
+  if (!callee || !callee->getBuiltinID()) {
+    return false;
+  }
+  auto name = callee->getName();
+  bool reduces = name.consume_front("__builtin_reduce_");
+  if (!reduces && !name.consume_front("__builtin_elementwise_")) {
+    return false;
+  }
+  auto type = expr->getArg(0)->getType();
+  auto *vector = type->getAs<clang::VectorType>();
+  auto element = vector ? vector->getElementType() : type;
+  bool is_float = element->isRealFloatingType();
+  llvm::StringRef value =
+      llvm::StringSwitch<llvm::StringRef>(name)
+          .Cases({"max", "maxnum"}, is_float ? "x.max(y)" : "Ord::max(x, y)")
+          .Cases({"min", "minnum"}, is_float ? "x.min(y)" : "Ord::min(x, y)")
+          .Case("add", "x.wrapping_add(y)")
+          .Case("mul", "x.wrapping_mul(y)")
+          .Case("and", "x & y")
+          .Case("or", "x | y")
+          .Case("xor", "x ^ y")
+          .Cases({"in_order_fadd", "assoc_fadd"}, "x + y")
+          .Case("abs", is_float ? "x.abs()" : "x.wrapping_abs()")
+          .Case("ceil", "x.ceil()")
+          .Case("floor", "x.floor()")
+          .Case("trunc", "x.trunc()")
+          .Case("round", "x.round()")
+          .Cases({"rint", "nearbyint", "roundeven"}, "x.round_ties_even()")
+          .Case("sqrt", "x.sqrt()")
+          .Case("sin", "x.sin()")
+          .Case("cos", "x.cos()")
+          .Case("tan", "x.tan()")
+          .Case("asin", "x.asin()")
+          .Case("acos", "x.acos()")
+          .Case("atan", "x.atan()")
+          .Case("sinh", "x.sinh()")
+          .Case("cosh", "x.cosh()")
+          .Case("tanh", "x.tanh()")
+          .Case("exp", "x.exp()")
+          .Case("exp2", "x.exp2()")
+          .Case("log", "x.ln()")
+          .Case("log2", "x.log2()")
+          .Case("log10", "x.log10()")
+          .Case("atan2", "x.atan2(y)")
+          .Case("pow", "x.powf(y)")
+          .Case("fmod", "x % y")
+          .Case("copysign", "x.copysign(y)")
+          .Case("fma", "x.mul_add(y, z)")
+          .Case("add_sat", "x.saturating_add(y)")
+          .Case("sub_sat", "x.saturating_sub(y)")
+          .Case("popcount", "x.count_ones() as _")
+          .Case("bitreverse", "x.reverse_bits()")
+          .Default("");
+  if (value.empty()) {
+    ReportUnsupported("the function " + callee->getName());
+    return true;
+  }
+  std::vector<std::string> args;
+  for (auto *arg : expr->arguments()) {
+    args.push_back(ConvertFreshRValue(arg));
+  }
+  if (reduces) {
+    auto lanes = std::format("({}).lanes.into_iter()", args[0]);
+    EmitFresh(
+        args.size() > 1
+            ? std::format("{}.fold({}, |x, y| {})", lanes, args[1], value.str())
+            : std::format("{}.reduce(|x, y| {}).unwrap()", lanes, value.str()));
+    return true;
+  }
+  auto element_type = GetUnsafeTypeAsString(element);
+  auto params = llvm::StringRef("x, y, z").take_front(3 * args.size() - 2);
+  auto closure =
+      std::format("|[{}]: [{}; {}]| -> {} {{ {} }}", params.str(), element_type,
+                  args.size(), element_type, value.str());
+  EmitFresh(std::format(
+      "{}([{}], {})", vector ? "::libcc2rs::Vector::each" : "::libcc2rs::apply",
+      llvm::join(args, ", "), closure));
+  return true;
+}
+
+// Whether the function is declared by a header for the instructions of x86,
+// like <immintrin.h>, and isn't one that cpp2rust/library defines.
+static bool IsSimdFunction(const clang::FunctionDecl *decl) {
+  if (!decl || !decl->getIdentifier() || !decl->getName().starts_with("_")) {
+    return false;
+  }
+  const auto &src_mgr = decl->getASTContext().getSourceManager();
+  auto loc = src_mgr.getExpansionLoc(decl->getLocation());
+  auto file = src_mgr.getFilename(loc);
+  return src_mgr.isInSystemHeader(loc) &&
+         llvm::sys::path::filename(file).contains("intrin") &&
+         !decl->getName().starts_with("__builtin");
+}
+
+// Those functions are the ones with the same names in std::arch. Constant
+// arguments are literals, as they may be constant parameters.
+bool Converter::ConvertSimdCall(clang::CallExpr *expr) {
+  auto *callee = expr->getDirectCallee();
+  if (!IsSimdFunction(callee)) {
+    return false;
+  }
+  std::string name = llvm::StringSwitch<llvm::StringRef>(callee->getName())
+                         .Case("__crc32b", "_mm_crc32_u8")
+                         .Case("__crc32w", "_mm_crc32_u16")
+                         .Case("__crc32d", "_mm_crc32_u32")
+                         .Case("__crc32q", "_mm_crc32_u64")
+                         .Default(callee->getName())
+                         .str();
+  std::vector<std::string> args;
+  for (auto *arg : expr->arguments()) {
+    auto type = arg->getType();
+    if (type->isVectorType()) {
+      if (ctx_.getTypeSize(type) < 128) {
+        ReportUnsupported("the vectors of MMX");
+        return true;
+      }
+      args.push_back(std::format("({}).into()", ConvertFreshRValue(arg)));
+      continue;
+    }
+    clang::Expr::EvalResult result;
+    if (type->isIntegerType() && arg->EvaluateAsInt(result, ctx_)) {
+      args.push_back(llvm::toString(result.Val.getInt(), 10));
+      continue;
+    }
+    args.push_back(std::format("({}) as _", ConvertFreshRValue(arg)));
+  }
+  // The count of a shift is a constant parameter in Rust.
+  static const llvm::Regex kShift("^(_mm[0-9]*_s[lr][la])i(_epi(16|32|64))$");
+  llvm::SmallVector<llvm::StringRef> parts;
+  if (args.size() == 2 && args[1].ends_with(" as _") &&
+      kShift.match(name, &parts)) {
+    name = (parts[1] + parts[2]).str();
+    args[1] = std::format("::libcc2rs::simd!(_mm_cvtsi32_si128({}))", args[1]);
+  }
+  auto call =
+      std::format("::libcc2rs::simd!({}({}))", name, llvm::join(args, ", "));
+  auto type = expr->getType();
+  if (type->isVectorType()) {
+    call = std::format("::libcc2rs::Vector::from({})", call);
+  } else if (!type->isVoidType()) {
+    call = std::format("({} as {})", call, GetUnsafeTypeAsString(type));
+  }
+  EmitFresh(call);
+  return true;
+}
+
 bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   if (IsConstantEvaluatedQuery(expr)) {
     EmitBoolLiteral(constant_evaluated_);
@@ -4262,7 +4435,8 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
         loc, loc));
     return true;
   }
-  if (ConvertBitQuery(expr)) {
+  if (ConvertBitQuery(expr) || ConvertElementwiseCall(expr) ||
+      ConvertSimdCall(expr)) {
     return true;
   }
   if (constant_evaluated_) {
